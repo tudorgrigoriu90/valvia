@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "lastRun": "2026-11-23",
   "seen": {
     "doi:10.1016/j.echo.2009.03.030": "2026-11-16",
     "doi:10.1016/j.echo.2016.01.015": "2026-11-16",
@@ -51,6 +52,5 @@
   "pages": {
     "https://www.asecho.org/guidelines-search/": "d86b356ae788b8a2643b0ce7027557c11a1c4e6dd39e5852c38e4962bf5592db",
     "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/": "5fcc687ed8e6b9985b89ae24e72f1d95d4614a531578eecceea8f8a67b0ff9b8"
-  },
-  "lastRun": "2026-11-16"
+  }
 }
