@@ -203,3 +203,48 @@ blocks:
       source: ase-2023-rheumatic-heart-disease
       locator:
         page: '8–9'
+  - id: clinically-severe
+    type: threshold-list
+    tag: CRIT
+    title: 'Clinically severe rheumatic MS (ESC/EACTS 2025)'
+    values:
+      - parameter: mitral-valve-area
+        context: diagnostic-criterion
+        operator: '<='
+        value: 1.5
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Indicates clinically severe MS together with clinical factors (symptoms, high thromboembolic risk or haemodynamic decompensation). Section 10.2.3 prints the intervention threshold as below 1.5 cm².',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.1', page: '4680' } }
+  - id: low-gradient-severe
+    type: threshold-list
+    tag: CRIT
+    title: Low-gradient severe MS
+    values:
+      - parameter: mitral-valve-area
+        context: diagnostic-criterion
+        operator: '<'
+        value: 1.5
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.3', page: '4680' } }
+      - parameter: mitral-mean-gradient
+        context: diagnostic-criterion
+        operator: '<'
+        value: 10
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Often older patients with unfavourable anatomy; treatment is challenging.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.3', page: '4680' } }
+  - id: evaluation
+    type: note
+    tag: METH
+    title: Evaluation
+    text: '2D planimetry is the most commonly used measure of MVA; 3D TTE and TOE add diagnostic value. Mean gradient and pulmonary pressures reflect the consequences of stenosis and carry prognostic value. Exercise echo is preferred over dobutamine stress when symptoms are absent, equivocal or discordant with severity. TOE is systematic in PMC candidates to exclude LA thrombus.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.1', page: '4680' } }

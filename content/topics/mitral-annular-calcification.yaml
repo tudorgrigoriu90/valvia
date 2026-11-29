@@ -7,3 +7,10 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: transcatheter-implications
+    type: note
+    tag: CRIT
+    title: Implications for transcatheter therapy
+    text: 'CT is instrumental for surgical and transcatheter planning in MAC because of its sensitivity for calcium, and assesses annulus size and the risk of LVOT obstruction for TMVI. Valve-in-MAC with TAVI prostheses carries frequent LVOT obstruction, valve embolisation, stroke and haemolysis from paravalvular leak; dedicated TMVI devices appear safer. TMVI may be considered for symptomatic extensive MAC with severe MV dysfunction at experienced centres (Class IIb).'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.3.2', page: '4682' } }

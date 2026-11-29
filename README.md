@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.4: mitral regurgitation criteria and thresholds (ESC/EACTS 2025) |
-| Next task | FT-03.4: mitral stenosis and MAC (ESC/EACTS 2025) |
+| Last completed task | FT-03.4: mitral stenosis and MAC (ESC/EACTS 2025) |
+| Next task | FT-03.5: tricuspid regurgitation thresholds (ESC/EACTS 2025) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

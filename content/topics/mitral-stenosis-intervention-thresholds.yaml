@@ -7,3 +7,81 @@ order: 3
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: asymptomatic-pmc
+    type: threshold-list
+    tag: INTV
+    title: 'Asymptomatic clinically severe rheumatic MS: PMC should be considered (Class IIa)'
+    values:
+      - parameter: spap
+        context: intervention-threshold
+        operator: '>'
+        value: 50
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'At rest: high risk of haemodynamic decompensation (also: major non-cardiac surgery, pregnancy or desire for pregnancy). Requires no unfavourable clinical or anatomical characteristics for PMC. High thromboembolic risk (systemic embolism, dense LA spontaneous contrast, new-onset or paroxysmal AF) is the other trigger.',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 8', page: '4682' } }
+  - id: pmc-contraindications
+    type: criteria-checklist
+    tag: FEAS
+    title: Contraindications to PMC in rheumatic MS (Table 8)
+    criteria:
+      - text: 'MVA above 1.5 cm² (PMC may still be considered if symptoms have no other cause and anatomy is favourable)'
+        category: unsuitable
+        values:
+          - parameter: mitral-valve-area
+            context: feasibility
+            grade: Unsuitable
+            operator: '>'
+            value: 1.5
+            unit: cm²
+            modality: Echo
+            population: { ageGroup: adult }
+            citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'LA thrombus (LAA thrombus: PMC may be considered after 1–3 months of anticoagulation if repeat TOE shows resolution, when surgery is contraindicated or not urgent)'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'More than mild MR'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'Severe or bi-commissural calcification'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'Absence of commissural fusion'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'Severe concomitant aortic valve disease, or severe combined tricuspid stenosis and regurgitation requiring surgery'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+      - text: 'Concomitant CAD requiring bypass surgery'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '8', page: '4682' } }
+  - id: unfavourable-characteristics
+    type: note
+    tag: CRIT
+    title: Unfavourable characteristics for PMC
+    text: 'Anatomical: echocardiographic score above 8, Cormier score group 3 (any valve calcification on fluoroscopy), severe TR. Clinical: old age, previous commissurotomy, NYHA class IV, permanent AF, severe pulmonary hypertension. PMC is recommended in symptomatic patients without unfavourable characteristics, and in any symptomatic patient with a contraindication to or high risk for surgery (Class I); surgery is recommended when PMC is unsuitable (Class I). The scores are defined in the guideline supplement (Table S3).'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 8', page: '4682' } }
+  - id: anticoagulation-la
+    type: note
+    tag: CRIT
+    title: Anticoagulation in sinus rhythm
+    text: 'In MS with sinus rhythm, oral anticoagulation should also be considered when TOE shows dense spontaneous contrast or the LA is enlarged (M-mode diameter above 50 mm or LA volume above 60 mL/m²). DOACs should be avoided with an MVA of 2.0 cm² or less.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.2', page: '4680' } }
+  - id: follow-up
+    type: note
+    tag: METH
+    title: Follow-up
+    text: 'Asymptomatic clinically severe MS without intervention: yearly TTE; moderate MS: every 2–3 years. After PMC, the post-procedural MVA and mean gradient guide long-term follow-up because restenosis may be silent.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.4', page: '4680' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Management of clinically severe rheumatic MS (ESC/EACTS 2025, Figure 14)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '14', page: '4681' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

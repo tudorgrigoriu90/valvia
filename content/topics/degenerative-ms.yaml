@@ -7,3 +7,16 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: evaluation
+    type: note
+    tag: METH
+    title: Evaluation of degenerative MS with MAC
+    text: 'Echo is often limited by acoustic shadowing; planimetry is less reliable than in rheumatic MS, so use TOE liberally. MR often coexists. The mean transmitral gradient is associated with mortality irrespective of MR severity. ECG-gated CT is needed to map the extent and location of calcium (usually posterior annulus), especially before intervention.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.3.1', page: '4681' } }
+  - id: intervention
+    type: note
+    tag: CRIT
+    title: Intervention
+    text: 'Intervene in symptomatic patients unresponsive to medical therapy, weighing high procedural risk; one-year mortality remains 10%–30% even after successful treatment. PMC is not suitable (no commissural fusion). TMVI may be considered in symptomatic patients with extensive MAC and severe MV dysfunction at experienced centres (Class IIb); dedicated TMVI devices appear safer than valve-in-MAC with TAVI prostheses (LVOT obstruction, embolisation, paravalvular leak).'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '10.3.2', page: '4682' } }
