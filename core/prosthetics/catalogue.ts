@@ -126,11 +126,37 @@ export interface ModelTable {
   footnotes: string[];
 }
 
+/**
+ * One value per parameter, in the source table's column order: each size lists its values left to right, so a parameter
+ * that comes after another in any size comes after it in the table (topological order, ties by first appearance).
+ */
+function orderedByColumn(valve: LoadedProsthetic): LoadedExpectedValue[] {
+  const first = new Map<string, LoadedExpectedValue>();
+  const after = new Map<string, Set<string>>();
+  for (const size of valve.sizes) {
+    size.values.forEach((value, index) => {
+      if (!first.has(value.parameter)) first.set(value.parameter, value);
+      const before = after.get(value.parameter) ?? new Set<string>();
+      for (const earlier of size.values.slice(0, index))
+        if (earlier.parameter !== value.parameter) before.add(earlier.parameter);
+      after.set(value.parameter, before);
+    });
+  }
+  const result: LoadedExpectedValue[] = [];
+  const pending = [...first.keys()];
+  while (pending.length > 0) {
+    const index = pending.findIndex((p) => [...(after.get(p) ?? [])].every((q) => !pending.includes(q)));
+    const [next] = pending.splice(index === -1 ? 0 : index, 1);
+    const value = next === undefined ? undefined : first.get(next);
+    if (value !== undefined) result.push(value);
+  }
+  return result;
+}
+
 export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<string, Parameter>): ModelTable {
   const columns: ModelColumn[] = [];
   const footnotes: string[] = [];
-  const all = valve.sizes.flatMap((size) => size.values);
-  for (const value of all) {
+  for (const value of orderedByColumn(valve)) {
     if (columns.some((c) => c.parameter === value.parameter)) continue;
     const parameter = parameters.get(value.parameter);
     columns.push({

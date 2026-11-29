@@ -187,6 +187,51 @@ describe('modelTable', () => {
     expect(table.footnotes).toEqual(['Limited data.']);
   });
 
+  it('keeps the column order of the source even when early sizes skip a column', () => {
+    const mean = value({
+      parameter: 'aortic-mean-gradient',
+      unit: 'mmHg',
+      mean: 9.7,
+      sd: 4.2,
+      published: { mean: '9.7', sd: '4.2' },
+    });
+    const peak = value({
+      parameter: 'aortic-peak-gradient',
+      unit: 'mmHg',
+      mean: 1.7,
+      sd: 0.3,
+      published: { mean: '1.7', sd: '0.3' },
+    });
+    const table = modelTable(
+      valve({
+        sizes: [
+          { size: '17-19', values: [mean, value()] },
+          { size: '22', values: [peak, value()] },
+        ],
+      }),
+      PARAMETERS,
+    );
+    expect(table.columns.map((c) => c.parameter)).toEqual([
+      'aortic-mean-gradient',
+      'aortic-peak-gradient',
+      'prosthetic-eoa',
+    ]);
+  });
+
+  it('falls back to first appearance when sizes list the columns in contradicting orders', () => {
+    const mean = value({ parameter: 'aortic-mean-gradient', unit: 'mmHg', published: { mean: '9', sd: '4' } });
+    const table = modelTable(
+      valve({
+        sizes: [
+          { size: '21', values: [mean, value()] },
+          { size: '23', values: [value(), mean] },
+        ],
+      }),
+      PARAMETERS,
+    );
+    expect(table.columns.map((c) => c.parameter)).toEqual(['aortic-mean-gradient', 'prosthetic-eoa']);
+  });
+
   it('shows the unit in the cell when a value uses another unit than the column', () => {
     const table = modelTable(
       valve({

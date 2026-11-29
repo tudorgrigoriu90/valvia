@@ -14,7 +14,7 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-87: Fix: "Report a problemon GitHub" (flex link collapsed the space) |
+| Last completed task | CH-88: Catalogue tables keep the source's column order when early sizes skip  |
 | Next task | CH-81: catalogue data, surgical aortic (Table A4) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
