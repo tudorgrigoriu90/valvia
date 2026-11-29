@@ -25,6 +25,7 @@ function citationsOf(block: LoadedBlock): Citation[] {
     case 'algorithm-reference':
       return [block.citation];
     case 'parameter-glossary':
+    case 'prosthetic-catalogue':
       return [];
   }
 }

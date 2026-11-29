@@ -120,12 +120,10 @@
 
 ## 4. Prosthetic valves & valve interventions (W1; 4.1 in W2)
 
-- **4.1 Prosthetic valve reference values by model and size** (W2) `NORM`
-  - 4.1.1 Surgical aortic bioprostheses (stented, stentless)
-  - 4.1.2 Mechanical aortic prostheses
-  - 4.1.3 Transcatheter aortic valves
-  - 4.1.4 Mitral prostheses (biological, mechanical, transcatheter)
-  - 4.1.5 Tricuspid & pulmonary prostheses
+- **4.1 Normal prosthetic valve values by model and size** (W2) `NORM` — a catalogue, not a list of leaves (decision
+  PO-9, 29 Nov 2026): position (aortic, mitral, tricuspid, pulmonary) → bioprosthetic / mechanical / transcatheter →
+  manufacturer (as printed) → model → size, from the ASE 2024 appendix Tables A1–A9 (`content/prosthetics/`). The former
+  leaves 4.1.1–4.1.5 (never populated) were removed.
   - *Only values published in ESC / EACVI / ASE documents (e.g. guideline appendices); manufacturer charts excluded (decision 2).*
 - **4.2 Prosthetic aortic valve (surgical and transcatheter)**
   - 4.2.1 Stenosis / obstruction grading (normal, possible, significant) `GRADE`

@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-79 Prosthetic catalogue schema: manufacturer and model fields |
-| Next up | CH-80: catalogue pages |
+| Last completed | CH-80 Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue ( |
+| Next up | CH-81: catalogue data, surgical aortic (Table A4) |
 
 ## Next up: R0 sequence
 
@@ -163,7 +163,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | TS-04.7.1 | Adult / paediatric switch (global, persisted) | 2 | done | Replaced by the four-category switch (PO-5, CH-20) |
 | TS-04.7.2 | "Previous recommendations" history view (source, year, superseded by) | 2 | done | E2E pending superseded content |
 | TS-04.7.3 | Modality badges (Echo / CT / CMR) | 1 | done |  |
-| TS-04.7.4 | Prosthetic valve picker (lookup only) | 3 | blocked | Catalogue schema ready (TS-02.2.8); the picker needs catalogue data to be built and tested against, which waits for publisher permission (CH-51) |
+| TS-04.7.4 | Prosthetic valve picker (lookup only) | 3 | done | Delivered as the catalogue on node 4.1 (CH-80, PO-9) |
 
 ### EP-05: Mobile, performance & offline (MVP)
 
@@ -371,7 +371,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | done |  |
 | CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | done |  |
 | CH-79 | Prosthetic catalogue schema: manufacturer and model fields | 1 | done | Extends TS-02.2.8; the group (bioprosthetic / mechanical / transcatheter) follows from `type` |
-| CH-80 | Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue (its five empty leaves removed); position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
+| CH-80 | Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue (its five empty leaves removed); position → group → manufacturer → model → size table (TS-04.7.4) | 3 | done |  |
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | todo |  |
 | CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | todo |  |
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
@@ -578,3 +578,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-78 | New minimal mark: two valve leaflets meeting at the coaptation point, forming a V (replaces the ring with three spokes that read as a peace sign); header logo and app icon (white on #0b5c8c), checked at 20–64 px in light and dark mode | `CH-78: replace the logo with a two-leaflet V mark` |
 | 2026-11-29 | CH-74 | Erratum issues: #6 applied (CH-73) and closed; #2 closed (ESC 2025 VHD added); #3, #4, #5, #7–#12 answered: correction texts are behind the publisher's bot protection and the asecho.org PDFs predate them, so the SME is asked to paste the text, which the comment handler then applies | `CH-74: answer the erratum issues and close the resolved ones` |
 | 2026-11-29 | CH-79 | Prosthetic schema gains optional manufacturer and model (as printed in the source) for the catalogue grouping; generated types; content model doc; plan rows refined (CH-80 page design, CH-86 tricuspid tables A8–A9) | `CH-79: add manufacturer and model to the prosthetic schema` |
+| 2026-11-29 | CH-80 | Prosthetic catalogue: core logic (group from type, position → group → manufacturer → model tree, model slugs, values formatted as published, size table with footnotes, page list), prosthetic-catalogue block, generated catalogue pages through the topic route (topic markup moved to TopicPage), node 4.1 retitled and its five empty leaves removed; TS-04.7.4 done | `CH-80: prosthetic valve catalogue pages on node 4.1` |

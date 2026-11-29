@@ -1,0 +1,223 @@
+---
+/** A prosthetic valve catalogue page (CH-80): position, group, manufacturer or model (size table). */
+import type { CataloguePage } from '../../core/prosthetics/catalogue';
+import { modelTable } from '../../core/prosthetics/catalogue';
+import { withBase } from '../../core/site/base-path';
+import { reviewStatus } from '../../core/site/version';
+import { describeLocator } from '../../core/values/criteria';
+import Base from '../layouts/Base.astro';
+import { cataloguePath, getCatalogue } from '../lib/catalogue';
+import { getContent } from '../lib/content';
+import SocietyBadge from './SocietyBadge.astro';
+
+interface Props {
+  page: CataloguePage;
+}
+const { page } = Astro.props;
+const catalogue = getCatalogue();
+if (catalogue === null) throw new Error('catalogue page without a catalogue topic');
+const { bundle, navigation } = getContent();
+const base = import.meta.env.BASE_URL;
+const href = (segments: readonly string[]): string => withBase(base, cataloguePath(catalogue, segments));
+const plural = (n: number): string => `${String(n)} ${n === 1 ? 'model' : 'models'}`;
+const { position, group, manufacturer, valve } = page;
+
+const crumbs: { label: string; href: string }[] = [
+  ...navigation
+    .ancestors(catalogue.topic.id)
+    .map((t) => ({ label: t.title, href: withBase(base, navigation.urlPath(t.id)) })),
+  { label: catalogue.topic.title, href: withBase(base, catalogue.basePath) },
+  ...(page.kind === 'position' ? [] : [{ label: position.label, href: href([position.id]) }]),
+  ...(group === undefined || page.kind === 'group'
+    ? []
+    : [{ label: group.label, href: href([position.id, group.id]) }]),
+  ...(manufacturer === undefined || page.kind === 'manufacturer'
+    ? []
+    : [{ label: manufacturer.label, href: href([position.id, group?.id ?? '', manufacturer.id]) }]),
+];
+const title =
+  page.kind === 'position'
+    ? `${position.label} prostheses`
+    : page.kind === 'group'
+      ? `${position.label} ${group?.label.toLowerCase() ?? ''} prostheses`
+      : page.kind === 'manufacturer'
+        ? `${manufacturer?.label ?? ''}: ${position.label.toLowerCase()} ${group?.label.toLowerCase() ?? ''} prostheses`
+        : (valve?.name ?? '');
+const slugOf = (id: string): string =>
+  catalogue.pages.find((p) => p.kind === 'model' && p.valve?.id === id)?.segments.at(-1) ?? id;
+const table = valve === undefined ? undefined : modelTable(valve, bundle.parameters);
+const citations =
+  valve === undefined
+    ? []
+    : [
+        ...new Map(
+          valve.sizes.flatMap((s) => s.values).map((v) => [v.citation.source, [] as string[]] as const),
+        ).keys(),
+      ].map((id) => ({
+        source: bundle.sources.get(id),
+        locators: [
+          ...new Set(
+            valve.sizes
+              .flatMap((s) => s.values)
+              .filter((v) => v.citation.source === id)
+              .map((v) => describeLocator(v.citation.locator)),
+          ),
+        ],
+      }));
+const review = reviewStatus(catalogue.topic);
+const context = crumbs.map((c) => c.label).join(' › ');
+---
+
+<Base title={title}>
+  <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <ol>
+      <li>
+        <a href={withBase(base, '/')}>Home</a>
+      </li>
+      {crumbs.map((crumb) => (
+        <li>
+          <a href={crumb.href}>{crumb.label}</a>
+        </li>
+      ))}
+      <li aria-current="page">{page.kind === 'model' ? (valve?.model ?? valve?.name) : title}</li>
+    </ol>
+  </nav>
+  <article
+    data-pagefind-body={page.kind === 'model' ? '' : undefined}
+    data-pagefind-meta={page.kind === 'model' ? `context:${context}` : undefined}
+  >
+    <h1 data-pagefind-meta="title">{title}</h1>
+    {page.kind === 'position' && position.groups.length === 0 && (
+      <p class="gap">The ASE 2024 appendix gives no model-specific values for this position.</p>
+    )}
+    {page.kind === 'position' && (
+      <ul class="topic-list">
+        {position.groups.map((g) => (
+          <li>
+            <a href={href([position.id, g.id])}>
+              <span class="topic-list__title">{g.label}</span>
+              <span class="topic-list__meta">{plural(g.count)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {page.kind === 'group' && group !== undefined && (
+      <ul class="topic-list">
+        {group.manufacturers.map((m) => (
+          <li>
+            <a href={href([position.id, group.id, m.id])}>
+              <span class="topic-list__title">{m.label}</span>
+              <span class="topic-list__meta">{plural(m.models.length)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {page.kind === 'manufacturer' && group !== undefined && manufacturer !== undefined && (
+      <ul class="topic-list">
+        {manufacturer.models.map((m) => (
+          <li>
+            <a href={href([position.id, group.id, manufacturer.id, slugOf(m.id)])}>
+              <span class="topic-list__title">{m.name}</span>
+              {m.typeLabel !== undefined && <span class="topic-list__meta">{m.typeLabel}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {valve !== undefined && table !== undefined && (
+      <>
+        <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
+          {review.label}
+        </p>
+        <p class="catalogue__meta">
+          {[position.label, group?.label, valve.typeLabel].filter((part) => part !== undefined).join(' · ')}
+          {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
+        </p>
+        <div class="table-scroll" role="region" aria-label={`${valve.name} by size (scrollable table)`} tabindex="0">
+          <table class="grading-table catalogue-table" aria-label={`${valve.name}: normal values by size`}>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                {table.columns.map((column) => (
+                  <th scope="col">
+                    <abbr title={column.name}>{column.label}</abbr>
+                    <span class="unit">{column.unit === '1' ? '' : column.unit}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr>
+                  <th scope="row">
+                    {row.size}
+                    {row.setting !== undefined && <span class="population">{row.setting}</span>}
+                  </th>
+                  {row.cells.map((cell) =>
+                    cell === undefined ? (
+                      <td>
+                        <span aria-label="Not reported">–</span>
+                      </td>
+                    ) : (
+                      <td>
+                        {cell.text}
+                        {cell.footnotes.map((n) => (
+                          <sup>
+                            <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>
+                              {n}
+                            </a>
+                          </sup>
+                        ))}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {table.footnotes.length > 0 && (
+          <ol class="footnotes" aria-label="Notes">
+            {table.footnotes.map((note, index) => (
+              <li id={`catalogue-fn-${String(index + 1)}`}>{note}</li>
+            ))}
+          </ol>
+        )}
+        <p class="catalogue__meta">
+          Values as published (mean ± SD, median (interquartile range) or limit); – not reported. Manufacturer and model
+          as printed in the source.
+        </p>
+        <div class="source-chips">
+          {citations.map(({ source, locators }) =>
+            source === undefined ? null : (
+              <details class="source-chip">
+                <summary>
+                  <span class="visually-hidden">Source: </span>
+                  <SocietyBadge issuers={source.issuers} />
+                  <span>
+                    {source.shortTitle ?? source.title} · {locators.join('; ')}
+                  </span>
+                </summary>
+                <div class="source-chip__body">
+                  <p>
+                    {source.title}. <em>{source.journal}</em> {source.year}.
+                  </p>
+                  {source.doi !== undefined && (
+                    <p>
+                      <a href={`https://doi.org/${source.doi}`} rel="noopener" target="_blank">
+                        doi:{source.doi}
+                        <span class="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </details>
+            ),
+          )}
+        </div>
+      </>
+    )}
+  </article>
+</Base>

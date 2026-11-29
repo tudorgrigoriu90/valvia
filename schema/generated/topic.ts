@@ -17,7 +17,8 @@ export type Block = {
     | 'criteria-checklist'
     | 'note'
     | 'algorithm-reference'
-    | 'parameter-glossary';
+    | 'parameter-glossary'
+    | 'prosthetic-catalogue';
 } & (
   | GradingTableBlock
   | NormalRangeTableBlock
@@ -26,6 +27,7 @@ export type Block = {
   | NoteBlock
   | AlgorithmReferenceBlock
   | ParameterGlossaryBlock
+  | ProstheticCatalogueBlock
 );
 /**
  * One published number (or range) for a parameter, with who it applies to and where it comes from (TS-02.2.2). Stored exactly as published.
@@ -1047,6 +1049,24 @@ export interface ParameterGlossaryBlock {
    * Taxonomy content tag.
    */
   tag: 'METH';
+  /**
+   * Non-empty single-line text.
+   */
+  title?: string;
+}
+/**
+ * Prosthetic valve catalogue (CH-80, PO-9): lists every valve in content/prosthetics by position, group, manufacturer and model; holds no values itself.
+ */
+export interface ProstheticCatalogueBlock {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  type: 'prosthetic-catalogue';
+  /**
+   * Taxonomy content tag.
+   */
+  tag: 'NORM';
   /**
    * Non-empty single-line text.
    */

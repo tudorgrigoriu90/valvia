@@ -1093,3 +1093,28 @@ html[data-society='ase'] .value:not([data-societies~='ase']) {
   font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
+
+/* CH-80: prosthetic valve catalogue. */
+.catalogue__empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.catalogue__meta {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.grading-table.catalogue-table {
+  width: auto;
+  min-width: 0;
+}
+
+.catalogue-table td {
+  white-space: nowrap;
+}

@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-79: Prosthetic catalogue schema: manufacturer and model fields |
-| Next task | CH-80: catalogue pages |
+| Last completed task | CH-80: Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue ( |
+| Next task | CH-81: catalogue data, surgical aortic (Table A4) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

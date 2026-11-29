@@ -1,0 +1,37 @@
+---
+/** Catalogue block (CH-80): the four valve positions, each linking into the prosthetic valve catalogue. */
+import { withBase } from '../../core/site/base-path';
+import { cataloguePath, getCatalogue } from '../lib/catalogue';
+
+const catalogue = getCatalogue();
+const base = import.meta.env.BASE_URL;
+const plural = (n: number): string => `${String(n)} ${n === 1 ? 'model' : 'models'}`;
+---
+
+{catalogue !== null && (
+  <>
+    <ul class="topic-list">
+      {catalogue.positions.map((position) =>
+        position.count > 0 ? (
+          <li>
+            <a href={withBase(base, cataloguePath(catalogue, [position.id]))}>
+              <span class="topic-list__title">{position.label}</span>
+              <span class="topic-list__meta">{plural(position.count)}</span>
+            </a>
+          </li>
+        ) : (
+          <li class="catalogue__empty">
+            <span class="topic-list__title">{position.label}</span>
+            <span class="topic-list__meta">No model-specific values yet</span>
+          </li>
+        ),
+      )}
+    </ul>
+    <p class="note">
+      Normal Doppler values of prosthetic valves as published in the appendix of the ASE 2024 prosthetic valve
+      guideline, by position, type (bioprosthetic, mechanical, transcatheter), manufacturer, model and size.
+      Manufacturer and model names are shown as printed in the appendix. Lookup only: compare with the values for the
+      same model and size; nothing is calculated.
+    </p>
+  </>
+)}

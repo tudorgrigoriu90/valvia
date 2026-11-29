@@ -179,6 +179,7 @@ Leaf topics hold `blocks:` in display order. The `type` selects the block shape 
 | `criteria-checklist` | FEAS · CRIT | `criteria[]`: `text`, optional `category` (favourable · challenging · unsuitable), optional `values`, `citation` | Checklist |
 | `note` | METH · CRIT | `text`, optional `citation` | Paragraph |
 | `algorithm-reference` | ALG | `title`, `citation`, optional https `url` | Link to the source algorithm (never redrawn) |
+| `prosthetic-catalogue` | NORM | optional `title`; no values | Entry to the prosthetic valve catalogue (CH-80): the four positions, each opening generated pages position → group → manufacturer → model (size table) built from `content/prosthetics/` |
 | `parameter-glossary` | METH | optional `title`; no values | Generated list of every registered parameter (abbreviation, name, synonyms, comparison unit, modalities) from `content/parameters` (CH-61); used by the 14.1 glossary leaf |
 
 Every block has `id` (anchor, unique within the topic), `type`, `tag` and an optional `title`.
@@ -289,8 +290,9 @@ Unit/quantity consistency (e.g. `quantity: area` with `unit: cm²`) is enforced 
 
 ## Prosthetic valve (`prosthetic.schema.json`, TS-02.2.8)
 
-One file per model **and position**: `content/prosthetics/<position>-<model>.yaml`. It feeds the prosthetic picker
-(TS-04.7.4: position → type → model → size → expected values). Values are stored as the source prints them; nothing is
+One file per model **and position**: `content/prosthetics/<position>-<model>.yaml`. It feeds the prosthetic catalogue on node 4.1
+(CH-80, TS-04.7.4: position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size table; `homograft` and
+`valved-conduit` are listed under bioprosthetic, entries without `manufacturer` under "Homografts and other"). Values are stored as the source prints them; nothing is
 computed for a patient. Entering the ASE 2024 appendix tables waits for publisher permission
 ([copyright assessment](safety/copyright-assessment.md), CH-51).
 

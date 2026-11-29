@@ -9,6 +9,7 @@ const DEFAULTS: Readonly<Record<LoadedBlock['type'], string>> = {
   note: 'Note',
   'algorithm-reference': 'Algorithm',
   'parameter-glossary': 'Parameters and abbreviations',
+  'prosthetic-catalogue': 'Prosthetic valves by model and size',
 };
 
 export const blockHeading = (block: LoadedBlock): string => block.title ?? DEFAULTS[block.type];

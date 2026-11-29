@@ -15,6 +15,7 @@ describe('blockHeading (TS-04.2.3)', () => {
     ['note', 'Note'],
     ['algorithm-reference', 'Algorithm'],
     ['parameter-glossary', 'Parameters and abbreviations'],
+    ['prosthetic-catalogue', 'Prosthetic valves by model and size'],
   ] as const)('falls back to a readable heading for %s blocks', (type, heading) => {
     expect(blockHeading({ id: 'some-id', type } as LoadedBlock)).toBe(heading);
   });
