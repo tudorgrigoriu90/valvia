@@ -1,0 +1,36 @@
+id: pulmonary-shelhigh-valved-conduit
+name: 'Shelhigh valved conduit'
+manufacturer: 'Shelhigh'
+model: 'Valved conduit'
+position: pulmonary
+type: valved-conduit
+typeLabel: 'Valved conduit'
+sizes:
+  - size: '10-24'
+    values:
+      - parameter: pulmonary-mean-gradient
+        statistic: threshold
+        operator: '<'
+        value: 15
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: threshold
+        operator: '<'
+        value: 2.2
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'

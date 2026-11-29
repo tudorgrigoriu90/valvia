@@ -1,0 +1,38 @@
+id: pulmonary-melody
+name: 'Melody'
+manufacturer: 'Medtronic'
+model: 'Melody'
+position: pulmonary
+type: transcatheter
+typeLabel: 'Percutaneous pulmonary valve'
+sizes:
+  - size: '16 (≤20)'
+    values:
+      - parameter: pulmonary-peak-velocity
+        statistic: threshold
+        operator: '<'
+        value: 2.4
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+  - size: '18 (≤22)'
+    values:
+      - parameter: pulmonary-peak-velocity
+        statistic: threshold
+        operator: '<'
+        value: 2.4
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'

@@ -1,0 +1,47 @@
+id: pulmonary-homograft
+name: 'Homograft'
+position: pulmonary
+type: homograft
+typeLabel: 'Homograft valves'
+sizes:
+  - size: 'Not specified'
+    values:
+      - parameter: pulmonary-peak-gradient
+        statistic: threshold
+        operator: '<'
+        value: 25
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-mean-gradient
+        statistic: threshold
+        operator: '<'
+        value: 15
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: threshold
+        operator: '<'
+        value: 2.5
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'

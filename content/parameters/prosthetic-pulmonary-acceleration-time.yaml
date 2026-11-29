@@ -1,0 +1,7 @@
+id: prosthetic-pulmonary-acceleration-time
+name: Acceleration time of the prosthetic pulmonary valve
+abbreviation: AT
+quantity: time
+unit: ms
+modalities: [Echo]
+synonyms: [pulmonary prosthesis acceleration time, prosthetic pulmonary AT]

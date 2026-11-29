@@ -1,0 +1,319 @@
+id: mitral-sapien-mitral-position
+name: 'SAPIEN (mitral position)'
+manufacturer: 'Edwards'
+model: 'SAPIEN (mitral position)'
+position: mitral
+type: transcatheter
+sizes:
+  - size: 'All sizes (Guerrero et al.)'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: median-iqr
+        median: 7
+        q1: 6
+        q3: 9
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: median-iqr
+        median: 7
+        q1: 6
+        q3: 9
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-ring'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: median-iqr
+        median: 6
+        q1: 4
+        q3: 8
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-MAC'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: median-iqr
+        median: 7
+        q1: 5
+        q3: 9
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'all procedures'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+  - size: 'All sizes (Whisenant et al.)'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 7.3
+        sd: 2.73
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+  - size: 'All sizes (Eleid et al.)'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.7
+        sd: 2.5
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.7
+        sd: 2.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-ring'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.3
+        sd: 2.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-MAC'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.5
+        sd: 2.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'all procedures'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+  - size: '23'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.4
+        sd: 2.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5
+        sd: 2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-ring'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean
+        mean: 8
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-MAC'
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Limited data, no SD reported.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.25
+        sd: 2.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'all procedures'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+  - size: '26'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 7.0
+        sd: 2.6
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6
+        sd: 1.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-ring'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean
+        mean: 4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-MAC'
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Limited data, no SD reported.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.5
+        sd: 2.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'all procedures'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.9
+        sd: 2.1
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6
+        sd: 3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-ring'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 2.5
+        sd: 0.5
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-MAC'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.8
+        sd: 2.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'all procedures'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A6
+            page: '61'

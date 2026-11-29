@@ -78,3 +78,33 @@ test('lists transcatheter aortic valves with native and valve-in-valve rows', as
   ]);
   await expect(table.getByRole('row', { name: /valve-in-valve, 1 year/ })).toContainText('33.93 ± 10.11');
 });
+
+// CH-84: SAPIEN in the mitral position (Table A6) and pulmonary prostheses (Table A7).
+test('shows transcatheter mitral values per study and setting, with the limited-data note', async ({ page }) => {
+  await page.goto(`${CATALOGUE}mitral/transcatheter/edwards/sapien-mitral-position/`);
+  const table = page.getByRole('table', { name: /SAPIEN \(mitral position\)/ });
+  await expect(table.getByRole('row', { name: /^All sizes \(Guerrero et al\.\) valve-in-MAC/ })).toContainText(
+    '6 (4–8)',
+  );
+  await expect(table.getByRole('row', { name: /^23 mm valve-in-MAC/ })).toContainText('8');
+  await expect(page.getByRole('list', { name: 'Notes' })).toContainText('Limited data, no SD reported.');
+});
+
+test('shows pulmonary prostheses with limits and medians as printed', async ({ page }) => {
+  await page.goto(`${CATALOGUE}pulmonary/`);
+  await expect(page.getByRole('link', { name: /^Mechanical/ })).toBeVisible();
+  await page.goto(`${CATALOGUE}pulmonary/bioprosthetic/other/homograft/`);
+  await expect(page.getByRole('row', { name: /^Not specified/ }).getByRole('cell')).toHaveText([
+    '< 25',
+    '< 15',
+    '< 2.5',
+  ]);
+  await page.goto(`${CATALOGUE}pulmonary/mechanical/st-jude-medical/st-jude-medical/`);
+  await expect(page.getByRole('row', { name: /^21 mm/ }).getByRole('cell')).toHaveText([
+    '20 (19–21)',
+    '12 (11–13)',
+    '2.2',
+    '98 (85–110)',
+    '1.73',
+  ]);
+});

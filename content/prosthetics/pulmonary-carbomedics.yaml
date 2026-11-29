@@ -1,0 +1,284 @@
+id: pulmonary-carbomedics
+name: 'Carbomedics'
+manufacturer: 'Carbomedics'
+model: 'Carbomedics'
+position: pulmonary
+type: mechanical
+typeLabel: 'Mechanical'
+sizes:
+  - size: '23'
+    values:
+      - parameter: pulmonary-peak-gradient
+        statistic: median-iqr
+        median: 19
+        q1: 17
+        q3: 20
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-mean-gradient
+        statistic: mean
+        mean: 12
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: median-iqr
+        median: 2
+        q1: 1.8
+        q3: 2.2
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-pulmonary-acceleration-time
+        statistic: median-iqr
+        median: 78
+        q1: 70
+        q3: 85
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 1.7
+        q1: 1.3
+        q3: 2.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+  - size: '25'
+    values:
+      - parameter: pulmonary-peak-gradient
+        statistic: median-iqr
+        median: 20
+        q1: 11
+        q3: 30
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-mean-gradient
+        statistic: median-iqr
+        median: 11
+        q1: 5
+        q3: 33
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: median-iqr
+        median: 2
+        q1: 1.6
+        q3: 2.7
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-pulmonary-acceleration-time
+        statistic: median-iqr
+        median: 89
+        q1: 64
+        q3: 108
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 3.3
+        q1: 1.5
+        q3: 4.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+  - size: '27'
+    values:
+      - parameter: pulmonary-peak-gradient
+        statistic: median-iqr
+        median: 19
+        q1: 10
+        q3: 28
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-mean-gradient
+        statistic: median-iqr
+        median: 10
+        q1: 6
+        q3: 14
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: median-iqr
+        median: 1.9
+        q1: 1.4
+        q3: 2.4
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-pulmonary-acceleration-time
+        statistic: median-iqr
+        median: 78
+        q1: 75
+        q3: 80
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 4.1
+        q1: 4
+        q3: 4.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+  - size: '29'
+    values:
+      - parameter: pulmonary-peak-gradient
+        statistic: mean
+        mean: 14
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-mean-gradient
+        statistic: mean
+        mean: 7
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: pulmonary-peak-velocity
+        statistic: mean
+        mean: 1.7
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-pulmonary-acceleration-time
+        statistic: mean
+        mean: 76
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 2.6
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A7
+            page: '62'
