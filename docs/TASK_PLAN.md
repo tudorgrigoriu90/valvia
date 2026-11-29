@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-91 Fix: catalogue count in the plan is 103 entries, not 129 (written with |
-| Next up | Remaining work needs the product owner (see README) |
+| Last completed | CH-92 README section "Waiting on the product owner" (the status pointed to a |
+| Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
 
@@ -382,6 +382,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-89 | Catalogue: entries without a manufacturer are grouped as "Other or not specified" (also used for transcatheter entries) | 0 | done | Found with Table A8 |
 | CH-90 | Plan sync after the catalogue: FT-03.8 status, SME questions in issue #13 | 0 | done |  |
 | CH-91 | Fix: catalogue count in the plan is 103 entries, not 129 (written without counting) | 0 | done |  |
+| CH-92 | README section "Waiting on the product owner" (the status pointed to a section that did not exist) | 0 | done |  |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | done | Not entered: Contegra and Medtronic conduits, Alterra and Harmony (sizes or 'No data' only); Melody → Medtronic and SAPIEN → Edwards not printed (SME to confirm) |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -594,3 +595,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-86 | Catalogue data from ASE 2024 Table A8 (p. 62, transcatheter tricuspid ViV/ViR, one study) and Table A9 (p. 63): 8 surgical tricuspid prostheses with PHT, mean gradient, E velocity, VTI, VTI ratio, EOA and indexed EOA by size; new parameter prosthetic-tricuspid-vti; all four positions now have models; E2E | `CH-86: add tricuspid prostheses from ASE 2024 Tables A8–A9` |
 | 2026-11-29 | CH-90 | Plan sync: FT-03.8 seeded as draft (103 entries from ASE 2024 Tables A1–A9); open grouping and data questions for the SME collected in issue #13 | `CH-90: plan sync after the prosthetic catalogue` |
 | 2026-11-29 | CH-91 | Plan corrected: the prosthetic catalogue has 103 entries (A4 49, A5 30, A1–A3 6, A6 1, A7 8, A8 1, A9 8), not 129 | `CH-91: correct the catalogue count in the plan` |
+| 2026-11-29 | CH-92 | README gains 'Waiting on the product owner': scheduled comment handler off (usage credits), erratum texts, SME issue #13, source PDFs for 26 empty leaves, repository settings, pre-go-live reviews | `CH-92: list what waits on the product owner in the README` |

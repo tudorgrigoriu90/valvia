@@ -14,9 +14,23 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-91: Fix: catalogue count in the plan is 103 entries, not 129 (written with |
-| Next task | Remaining work needs the product owner (see README) |
+| Last completed task | CH-92: README section "Waiting on the product owner" (the status pointed to a |
+| Next task | Remaining work needs the product owner (README, Waiting on the product owner) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
+
+## Waiting on the product owner
+
+Everything Claude can do without you is done; these need a person (details in [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md)):
+
+- **SME comment handler:** the Claude scheduled task exists but is switched off because its model needs usage credits;
+  turn it back on (or pick another model) under scheduled tasks in Claude ([runbook](docs/runbooks/sme-comments.md)).
+- **Erratum texts:** issues #3–#5 and #7–#12 need the correction text pasted (the publisher blocks automated access).
+- **SME questions:** issue #13 (prosthetic catalogue grouping and odd printed values).
+- **Source PDFs** for the 26 empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
+- **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
+  auto-merge (TS-01.3.5, TS-06.3.2).
+- **Reviews before go-live:** MDR memo and copyright assessment (now also the catalogue, PO-9), screen-reader and
+  real-device checks ([go-live checklist](docs/runbooks/go-live-checklist.md)).
 
 ## Quick start
 
