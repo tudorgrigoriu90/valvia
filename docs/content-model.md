@@ -297,7 +297,9 @@ computed for a patient. Entering the ASE 2024 appendix tables waits for publishe
 | Field | Required | Type | Meaning |
 |---|---|---|---|
 | `id` | yes | `id` | e.g. `aortic-sapien-3` |
-| `name` | yes | `text` | Model name as printed, e.g. `SAPIEN 3` |
+| `name` | yes | `text` | Full name as printed, e.g. `SAPIEN 3`, `Carpentier Edwards Perimount` |
+| `manufacturer` | no | `text` | Manufacturer or brand as printed in the source (catalogue grouping, CH-79); omitted for homografts and generic entries |
+| `model` | no | `text` | Model without the manufacturer, e.g. `Perimount` |
 | `position` | yes | `aortic` · `mitral` · `tricuspid` · `pulmonary` | Implant position |
 | `type` | yes | `mechanical` · `bioprosthetic-stented` · `bioprosthetic-stentless` · `homograft` · `valved-conduit` · `transcatheter` | Picker step 2 |
 | `typeLabel` | no | `text` | More specific printed type, e.g. `Bileaflet` |

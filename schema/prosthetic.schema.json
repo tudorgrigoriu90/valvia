@@ -12,7 +12,15 @@
       "$ref": "common.schema.json#/$defs/id"
     },
     "name": {
-      "description": "Model name as printed in the source table, e.g. 'SAPIEN 3' or 'Abbott Trifecta'.",
+      "description": "Full name as printed in the source table, e.g. 'SAPIEN 3' or 'Abbott Trifecta'.",
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "manufacturer": {
+      "description": "Manufacturer or brand as printed in the source table (e.g. 'Carpentier Edwards', 'Sorin'); groups the catalogue. Omitted for generic entries such as homografts.",
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "model": {
+      "description": "Model name without the manufacturer (e.g. 'Perimount'), shown in the catalogue.",
       "$ref": "common.schema.json#/$defs/text"
     },
     "position": {

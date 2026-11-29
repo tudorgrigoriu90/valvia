@@ -3,6 +3,8 @@ import { validateContentFile } from './validate-file';
 
 const VALID = `id: aortic-example-valve
 name: Example Valve
+manufacturer: Example Medical
+model: Valve
 position: aortic
 type: transcatheter
 typeLabel: Balloon-expandable
@@ -102,6 +104,16 @@ describe('validateContentFile(prosthetic) (TS-02.2.8)', () => {
     const joined = messages(text).join('\n');
     expect(joined).toMatch(/population/);
     expect(joined).toMatch(/citation/);
+  });
+
+  it('accepts a valve without manufacturer or model (e.g. homografts), grouped as printed', () => {
+    expect(validate(VALID.replace('manufacturer: Example Medical\nmodel: Valve\n', '')).problems).toEqual([]);
+  });
+
+  it('rejects an empty manufacturer name with a readable error', () => {
+    expect(messages(VALID.replace('manufacturer: Example Medical', "manufacturer: ''")).join('\n')).toMatch(
+      /manufacturer/,
+    );
   });
 
   it('requires the file name to match the id', () => {

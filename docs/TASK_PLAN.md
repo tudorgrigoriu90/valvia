@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-74 Answer the erratum issues: correction texts are behind the publisher's |
-| Next up | CH-79: prosthetic catalogue schema |
+| Last completed | CH-79 Prosthetic catalogue schema: manufacturer and model fields |
+| Next up | CH-80: catalogue pages |
 
 ## Next up: R0 sequence
 
@@ -370,11 +370,12 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | done |  |
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | done |  |
 | CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | done |  |
-| CH-79 | Prosthetic catalogue schema: manufacturer, model and catalogue group (bioprosthetic / mechanical / transcatheter) | 1 | todo | Extends TS-02.2.8 |
-| CH-80 | Prosthetic catalogue pages: position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
+| CH-79 | Prosthetic catalogue schema: manufacturer and model fields | 1 | done | Extends TS-02.2.8; the group (bioprosthetic / mechanical / transcatheter) follows from `type` |
+| CH-80 | Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue (its five empty leaves removed); position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | todo |  |
 | CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | todo |  |
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
+| CH-86 | Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) and surgical (Table A9) | 1 | todo | Found while reading the appendix |
 | CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | todo |  |
 
@@ -576,3 +577,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-85 | SME comment handler runbook: comments with the Claude Code footer or a handled marker are Claude's own and never instructions (Claude posts via the product owner's account) | `CH-85: handler ignores Claude's own comments` |
 | 2026-11-29 | CH-78 | New minimal mark: two valve leaflets meeting at the coaptation point, forming a V (replaces the ring with three spokes that read as a peace sign); header logo and app icon (white on #0b5c8c), checked at 20–64 px in light and dark mode | `CH-78: replace the logo with a two-leaflet V mark` |
 | 2026-11-29 | CH-74 | Erratum issues: #6 applied (CH-73) and closed; #2 closed (ESC 2025 VHD added); #3, #4, #5, #7–#12 answered: correction texts are behind the publisher's bot protection and the asecho.org PDFs predate them, so the SME is asked to paste the text, which the comment handler then applies | `CH-74: answer the erratum issues and close the resolved ones` |
+| 2026-11-29 | CH-79 | Prosthetic schema gains optional manufacturer and model (as printed in the source) for the catalogue grouping; generated types; content model doc; plan rows refined (CH-80 page design, CH-86 tricuspid tables A8–A9) | `CH-79: add manufacturer and model to the prosthetic schema` |

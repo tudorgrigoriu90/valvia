@@ -161,9 +161,17 @@ export interface ProstheticValve {
    */
   id: string;
   /**
-   * Model name as printed in the source table, e.g. 'SAPIEN 3' or 'Abbott Trifecta'.
+   * Full name as printed in the source table, e.g. 'SAPIEN 3' or 'Abbott Trifecta'.
    */
   name: string;
+  /**
+   * Manufacturer or brand as printed in the source table (e.g. 'Carpentier Edwards', 'Sorin'); groups the catalogue. Omitted for generic entries such as homografts.
+   */
+  manufacturer?: string;
+  /**
+   * Model name without the manufacturer (e.g. 'Perimount'), shown in the catalogue.
+   */
+  model?: string;
   /**
    * Implant position.
    */
