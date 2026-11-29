@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-68: git-ignore locally supplied source PDFs |
-| Next task | FT-03.3: aortic valve intervention thresholds from ESC/EACTS 2025 (content seed from supplied PDFs) |
+| Last completed task | FT-03.3: aortic stenosis flow states and intervention triggers (ESC/EACTS 2025) |
+| Next task | FT-03.3: aortic regurgitation intervention thresholds (ESC/EACTS 2025) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

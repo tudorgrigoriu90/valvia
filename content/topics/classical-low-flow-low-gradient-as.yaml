@@ -146,3 +146,102 @@ blocks:
       locator:
         table: '4'
         page: '384'
+  - id: esc-definition
+    type: threshold-list
+    tag: CRIT
+    title: 'Definition: low-flow, low-gradient AS with reduced LVEF'
+    values:
+      - parameter: aortic-mean-gradient
+        context: diagnostic-criterion
+        operator: '<'
+        value: 40
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-area
+        context: diagnostic-criterion
+        operator: '<='
+        value: 1
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: stroke-volume-index
+        context: diagnostic-criterion
+        operator: '<='
+        value: 35
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Conventional threshold between low and normal flow; sex-specific thresholds have been proposed.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: lvef
+        context: diagnostic-criterion
+        operator: '<'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: dobutamine-stress
+    type: threshold-list
+    tag: CRIT
+    title: Dobutamine stress echocardiography (true severe vs pseudo-severe AS)
+    values:
+      - parameter: dse-stroke-volume-increase
+        context: diagnostic-criterion
+        operator: '>='
+        value: 20
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Defines flow reserve. With a stroke volume increase of 10%–20%, the projected AVA is calculated.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+      - parameter: aortic-valve-area
+        context: diagnostic-criterion
+        operator: '<='
+        value: 1
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'During dobutamine, with flow reserve: severe AS. An AVA above 1 cm² with flow reserve indicates pseudo-severe AS.',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+  - id: calcium-score
+    type: threshold-list
+    tag: CRIT
+    title: CT aortic valve calcium score indicating severe AS
+    values:
+      - parameter: aortic-valve-calcium-score
+        context: diagnostic-criterion
+        operator: '>'
+        value: 2000
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: male }
+        caveats: ['Complements dobutamine stress echo; if one test is inconclusive, use the other.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+      - parameter: aortic-valve-calcium-score
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1200
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: female }
+        caveats: ['Complements dobutamine stress echo; if one test is inconclusive, use the other.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+  - id: management
+    type: note
+    tag: CRIT
+    title: Management
+    text: 'Intervention is recommended in symptomatic patients with low-flow, low-gradient AS and reduced LVEF once severe AS is confirmed by CT calcium scoring or stress echocardiography (Class I). Pseudo-severe AS is treated with guideline-directed medical therapy. Absent flow reserve carries higher risk but does not by itself exclude benefit from intervention.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.4.1', page: '4665' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

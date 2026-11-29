@@ -7,3 +7,45 @@ order: 5
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: anatomical-factors
+    type: criteria-checklist
+    tag: FEAS
+    title: Anatomical factors in choosing TAVI or SAVR
+    criteria:
+      - text: 'Transfemoral access feasible (the advantages of TAVI in trials are largely confined to transfemoral access)'
+        category: favourable
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Porcelain aorta, severe chest deformity or intact grafts after CABG (favour TAVI)'
+        category: favourable
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Aortic annulus dimensions outside the sizing recommendations of available transcatheter devices'
+        category: unsuitable
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Excessive or bulky calcification of the annulus or LVOT (risk of paravalvular leak and annular rupture)'
+        category: challenging
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Risk of coronary obstruction: cusp height above coronary height with shallow sinuses of Valsalva, or heavy calcification of the corresponding cusp'
+        category: challenging
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Bicuspid valve, especially with heavy cusp calcification or a calcified raphe; data on two-sinus (Sievers type 0) valves are scarce'
+        category: challenging
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Iliofemoral disease precluding transfemoral access (SAVR preferred; non-transfemoral TAVI if unsuitable for surgery)'
+        category: challenging
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+      - text: 'Small annulus relative to body size (risk of prosthesis–patient mismatch; supra-annular TAVI or SAVR with annular enlargement)'
+        category: challenging
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+  - id: ct-role
+    type: note
+    tag: METH
+    title: Role of CT and TOE
+    text: 'Cardiac CT is the key tool for TAVI suitability and planning: annulus size, root and ascending aorta dimensions, extent and distribution of valve and LVOT calcium, coronary ostial heights, fluoroscopic projections and vascular access. TOE or CMR may be considered when CT is difficult to interpret or relatively contraindicated (e.g. renal failure). When life expectancy may exceed valve durability, CT analysis should anticipate a future valve-in-valve procedure.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.3', page: '4663' } }
+  - id: factors-figure
+    type: algorithm-reference
+    tag: ALG
+    title: Factors to consider when selecting the mode of intervention for AS (ESC/EACTS 2025, Figure 9)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

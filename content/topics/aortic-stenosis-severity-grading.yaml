@@ -255,3 +255,75 @@ blocks:
       source: eacvi-ase-2017-aortic-stenosis
       locator:
         page: '383'
+  - id: esc-severe-criteria
+    type: threshold-list
+    tag: CRIT
+    title: 'Severe, high-gradient AS: concordant criteria (ESC/EACTS 2025)'
+    values:
+      - parameter: aortic-mean-gradient
+        context: diagnostic-criterion
+        operator: '>='
+        value: 40
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Mean gradient is the most robust parameter. High-gradient AS is considered severe irrespective of LV function and flow.',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: av-peak-velocity
+        context: diagnostic-criterion
+        operator: '>='
+        value: 4.0
+        unit: m/s
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-area
+        context: diagnostic-criterion
+        operator: '<='
+        value: 1
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-area-index
+        context: diagnostic-criterion
+        operator: '<='
+        value: 0.6
+        unit: cm²/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: esc-moderate-definition
+    type: threshold-list
+    tag: CRIT
+    title: 'Moderate AS, for concomitant SAVR at CABG or aortic surgery (ESC/EACTS 2025)'
+    values:
+      - parameter: aortic-valve-area
+        context: diagnostic-criterion
+        operator: range
+        min: 1.0
+        max: 1.5
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['In normal-flow conditions.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 5', page: '4671' } }
+      - parameter: aortic-mean-gradient
+        context: diagnostic-criterion
+        operator: range
+        min: 25
+        max: 40
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Alternative to AVA, in normal-flow conditions.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 5', page: '4671' } }
+  - id: esc-integrative-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

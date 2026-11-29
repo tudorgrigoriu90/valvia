@@ -49,3 +49,94 @@ blocks:
       source: eacvi-ase-2017-aortic-stenosis
       locator:
         page: '389'
+  - id: intervention-triggers
+    type: threshold-list
+    tag: INTV
+    title: Imaging triggers for intervention in asymptomatic severe AS
+    values:
+      - parameter: lvef
+        context: intervention-threshold
+        operator: '<'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Without another cause: intervention recommended (Class I).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+      - parameter: lvef
+        context: intervention-threshold
+        operator: '<'
+        value: 55
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Without another cause, if procedural risk is low: intervention should be considered (Class IIa).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+      - parameter: aortic-mean-gradient
+        context: intervention-threshold
+        operator: '>='
+        value: 60
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          ['Very severe AS with LVEF ≥50% and low procedural risk: intervention should be considered (Class IIa).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+      - parameter: av-peak-velocity
+        context: intervention-threshold
+        operator: '>'
+        value: 5.0
+        unit: m/s
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          ['Very severe AS with LVEF ≥50% and low procedural risk: intervention should be considered (Class IIa).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+      - parameter: aortic-valve-calcium-score
+        context: intervention-threshold
+        operator: '>'
+        value: 2000
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: male }
+        caveats:
+          [
+            'Severe valve calcification combined with Vmax progression of 0.3 m/s per year or more, low procedural risk (Class IIa).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
+      - parameter: aortic-valve-calcium-score
+        context: intervention-threshold
+        operator: '>'
+        value: 1200
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: female }
+        caveats:
+          [
+            'Severe valve calcification combined with Vmax progression of 0.3 m/s per year or more, low procedural risk (Class IIa).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
+  - id: other-triggers
+    type: note
+    tag: CRIT
+    title: Non-imaging triggers and early intervention
+    text: 'Intervention should also be considered (Class IIa) with markedly elevated BNP or NT-proBNP (more than three times the age- and sex-corrected normal range, confirmed and unexplained) or a sustained fall in blood pressure of more than 20 mmHg during exercise testing. In asymptomatic severe high-gradient AS with LVEF of 50% or more and low procedural risk, early intervention should be considered as an alternative to close active surveillance (Class IIa); confirm the absence of symptoms with an exercise test where feasible.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+  - id: prognostic-gls
+    type: note
+    tag: METH
+    title: Global longitudinal strain
+    text: 'GLS helps risk stratification; a threshold of −15% may help identify asymptomatic severe AS at increased risk of clinical deterioration or premature death.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.2', page: '4663' } }
+  - id: surveillance
+    type: note
+    tag: METH
+    title: Surveillance
+    text: 'Asymptomatic severe AS: reassess at least every 6 months (promptly if symptoms occur), watching LVEF and other echo parameters. Moderate AS with significant calcification: at least yearly. Young patients with mild AS and little calcification: every 2–3 years.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.6', page: '4671' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

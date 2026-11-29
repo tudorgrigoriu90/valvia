@@ -50,3 +50,119 @@ blocks:
       source: eacvi-ase-2017-aortic-stenosis
       locator:
         page: '387'
+  - id: discordant-high-gradient
+    type: threshold-list
+    tag: CRIT
+    title: 'Definition: discordant high-gradient AS'
+    values:
+      - parameter: aortic-mean-gradient
+        context: diagnostic-criterion
+        operator: '>='
+        value: 40
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['With an AVA above 1 cm². Considered severe unless caused by a reversible high-flow state.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-area
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1
+        unit: cm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: calcium-score
+    type: grading-table
+    tag: GRADE
+    title: CT aortic valve calcium score and likelihood of severe AS
+    grades: ['Severe AS unlikely', 'Severe AS (sensitive and specific)', 'Severe AS (very specific)']
+    values:
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS unlikely
+        operator: '<'
+        value: 1600
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: male }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS unlikely
+        operator: '<'
+        value: 800
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: female }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS (sensitive and specific)
+        operator: '>'
+        value: 2000
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: male }
+        caveats: ['Sensitivity and specificity about 85%.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS (sensitive and specific)
+        operator: '>'
+        value: 1200
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: female }
+        caveats: ['Sensitivity and specificity about 85%.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS (very specific)
+        operator: '>'
+        value: 3000
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: male }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+      - parameter: aortic-valve-calcium-score
+        context: grading
+        grade: Severe AS (very specific)
+        operator: '>'
+        value: 1600
+        unit: AU
+        modality: CT
+        population: { ageGroup: adult, sex: female }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: calcium-caveat
+    type: note
+    tag: METH
+    title: When calcium scoring can mislead
+    text: 'Interpret with caution when severe AS can develop without much calcification: bicuspid valves, concomitant amyloidosis, and predominantly fibrotic stenosis (post-rheumatic, radiation-induced or inflammatory).'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: supportive-parameters
+    type: threshold-list
+    tag: CRIT
+    title: Supportive parameters when grading is equivocal
+    values:
+      - parameter: av-velocity-ratio
+        context: diagnostic-criterion
+        operator: '<'
+        value: 0.25
+        unit: '1'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['LVOT to aortic valve VTI ratio: severe AS highly likely. Does not need the LVOT area.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.2', page: '4663' } }
+  - id: integrated-assessment
+    type: note
+    tag: METH
+    title: Integrated assessment
+    text: 'First exclude measurement errors (verify the LVOT diameter, interrogate from several windows). When tests remain equivocal, integrate clinical judgement (typical symptoms without another cause), valve morphology, LV hypertrophy without hypertension, and consistent findings across methods: TTE and TOE, invasive assessment, and AV planimetry by CT or MRI (the figure gives a cut-off of 1.2 cm²).'
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

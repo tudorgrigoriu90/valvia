@@ -1,0 +1,8 @@
+id: dse-stroke-volume-increase
+name: Stroke volume increase with low-dose dobutamine (flow reserve)
+abbreviation: ΔSV
+quantity: percent
+unit: '%'
+modalities: [Echo]
+synonyms: [flow reserve, contractile reserve, dobutamine stress echo, DSE]
+method: Relative increase in LVOT stroke volume from rest to low-dose dobutamine infusion.
