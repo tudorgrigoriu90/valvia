@@ -1,0 +1,8 @@
+id: laa-emptying-velocity
+name: LAA emptying velocity
+abbreviation: LAA velocity
+quantity: velocity-blood
+unit: m/s
+modalities: [Echo]
+synonyms: [left atrial appendage velocity, LAA flow velocity, LAA filling velocity]
+method: Pulsed Doppler on TOE, sample volume in the proximal third of the appendage.

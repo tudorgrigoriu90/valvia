@@ -135,7 +135,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | FT-03.14 | 9 Stress echocardiography (W2) | 5 | in progress | 6/6 leaves seeded as draft, SME review pending |
 | FT-03.15 | 10 Aortic disease (W2) | 3 | in progress | 2/3 leaves seeded as draft, SME review pending; 10.2 needs an ESC document |
 | FT-03.16 | 11 Cardio-oncology (W2) | 3 | in progress | 2/2 leaves seeded as draft, SME review pending |
-| FT-03.17 | 12 Cardiac masses & embolic sources (W2) | 3 | in progress | 4/4 leaves seeded as draft, SME review pending |
+| FT-03.17 | 12 Cardiac masses & embolic sources (W2) | 3 | done | EACVI 2021 embolic sources (supplied PDF) |
 | FT-03.18 | 13 Special populations (W2) | 3 | todo | 0/3 leaves with own values; 13.2 Athletes points to 6.8 (pointer page, CH-67); 13.1 pregnancy needs the ESC 2025 pregnancy PDF; 13.3 points to 1.8, which is still empty |
 | FT-03.19 | 14 Reference & methodology (glossary, units, DuBois BSA, formulas) (W1) | 2 | done | CH-60 to CH-64; BSA convention open as SME question F8 |
 
@@ -361,7 +361,7 @@ cannot drift; the other leaves are short notes, and formulas only from documents
 | CH-59 | Search-engine indexing: `noindex` only on draft topics and pages that list them; published topics indexable; sitemap | 1 | todo | Today every page is `noindex` (PO-3); do once the first topics are published |
 | CH-68 | Keep locally supplied source PDFs (`docs/resources/`) out of Git | 0 | done | 56 PDFs supplied 2026-11-09 for the content seed; copyrighted |
 | CH-69 | Windows local setup: `.gitattributes` with `eol=lf` (CRLF checkouts fail Prettier), npm scripts without `>/dev/null` (cmd.exe), E2E web-server notes | 1 | todo | Found 2026-11-09; worked around locally (autocrlf false, bash as npm script shell) |
-| CH-70 | Unit `mm/mmHg` (and a coupling-ratio quantity) for TAPSE/sPAP, plus an invasive modality decision for haemodynamic thresholds (mPAP, PAWP, PVR) | 1 | todo | Found 2026-11-10 while seeding ESC/ERS 2022 PH and ESC VHD TR; values kept in notes until then |
+| CH-70 | Invasive-modality decision for haemodynamic thresholds (mPAP, PAWP, PVR) | 1 | todo | Found 2026-11-10 while seeding ESC/ERS 2022 PH; the mm/mmHg coupling unit is done in CH-58; TAPSE/sPAP <0.55 (ESC/ERS 2022) can now be entered via a content PR |
 | CH-71 | Population qualifier for first-degree relatives (screening thresholds), so index-patient and relative thresholds are not grouped as one discrepancy | 1 | todo | Found 2026-11-10: HCM 15 mm vs 13 mm (relatives) from ASE 2022 and ESC 2023; ESC values kept as a note |
 
 ## Push log
@@ -543,3 +543,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-10 | FT-03.10 | Cardiomyopathies from ESC 2023 (supplied PDF): HCM diagnostic criteria note, LVOTO ≥30 / ≥50 mmHg and provocation (Figure 12 linked), SCD markers (wall ≥30 mm, LGE ≥15%, LVEF <50%; LVEF differs from ASE ≤50% and is flagged), DCM thresholds by sex, NDLVC, ARVC, RCM and hypertrabeculation definitions | `FT-03.10: cardiomyopathy definitions and HCM thresholds (ESC 2023)` |
 | 2026-11-10 | FT-03.11 | Pericardial disease from ESC 2025 myocarditis/pericarditis (supplied PDF): effusion size grading and classification (Table 10), pericarditis/myocarditis diagnostic criteria note (Table 4), echo role note, Figures 4, 7, 12, 13 linked | `FT-03.11: pericarditis criteria and effusion size (ESC 2025)` |
 | 2026-11-10 | FT-03.6 | Infective endocarditis (3.6) from ESC 2023 (supplied PDF): imaging major criterion and classification (Table 10), modality strengths, vegetation ≥10 mm (Rec. Table 12) and >20 mm right-sided (Rec. Table 21) surgical thresholds, other surgical indications, echo indications (Rec. Table 5); Figures 5, 6, 10 linked; new parameter vegetation-length | `FT-03.6: infective endocarditis imaging criteria and thresholds (ESC 2023)` |
+| 2026-11-10 | FT-03.17 | Cardiac masses and embolic sources (12) from EACVI 2021 (supplied PDF): LV thrombus imaging note, LAA velocity <20 cm/s and SEC grades, vegetation size embolic risk (>10/>15/>30 mm), myxoma/fibroelastoma/thrombus features, aortic atheroma grades I–IV added next to ASE/EACVI 2015 (shared parameter aortic-plaque-thickness); new parameter laa-emptying-velocity | `FT-03.17: cardiac masses and embolic sources (EACVI 2021)` |

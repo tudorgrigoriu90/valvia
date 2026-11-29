@@ -40,3 +40,9 @@ blocks:
       source: ase-2016-cardiac-source-of-embolism
       locator:
         page: '14'
+  - id: imaging
+    type: note
+    tag: CRIT
+    title: 'Imaging for LV thrombus (EACVI 2021)'
+    text: 'TTE is recommended in conditions at risk of LV thrombus (myocardial infarction, cardiomyopathy, severe LV systolic dysfunction, non-compaction, takotsubo). TOE is not indicated to look for LV thrombus. Consider contrast and 3D echo to characterise a thrombus; CMR is more sensitive and should be used when TTE is suboptimal or negative with a suspected apical thrombus. Repeat TTE after 4–6 weeks of anticoagulation to check resolution.'
+    citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e38' } }

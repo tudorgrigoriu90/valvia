@@ -28,3 +28,41 @@ blocks:
           source: ase-2016-cardiac-source-of-embolism
           locator:
             page: '19'
+  - id: vegetation-embolic-risk
+    type: threshold-list
+    tag: PROG
+    title: 'Vegetation size and embolic risk'
+    values:
+      - parameter: vegetation-length
+        context: prognostic-marker
+        operator: '>'
+        value: 10
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Higher risk of embolism; size and mobility are the strongest independent predictors.']
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e40' } }
+      - parameter: vegetation-length
+        context: prognostic-marker
+        operator: '>'
+        value: 15
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Very large and mobile vegetations: even greater risk, especially in staphylococcal endocarditis.']
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e40' } }
+      - parameter: vegetation-length
+        context: prognostic-marker
+        operator: '>'
+        value: 30
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Highest risk of neurological complications in one observational study.']
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e40' } }
+  - id: tumour-vs-thrombus
+    type: note
+    tag: METH
+    title: 'Myxoma, fibroelastoma or thrombus'
+    text: 'Myxoma: TTE first, TOE for the attachment point; on CMR homogeneous high T2 signal, isointense T1, low early and intense late gadolinium enhancement (often a hypointense core); gadolinium imaging separates myxoma from thrombus, which CT may not. Papillary fibroelastoma: small pedunculated mobile mass with high-frequency oscillation, attached mid-valve (most often aortic) without valve destruction, rarely above 3 cm. Embolic risk rises with mobility, size, irregular surface and atypical site.'
+    citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e39' } }

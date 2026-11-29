@@ -31,3 +31,26 @@ blocks:
           source: ase-2016-cardiac-source-of-embolism
           locator:
             page: '14'
+  - id: laa-velocity
+    type: threshold-list
+    tag: PROG
+    title: 'LAA function'
+    values:
+      - parameter: laa-emptying-velocity
+        context: prognostic-marker
+        operator: '<'
+        value: 20
+        unit: 'cm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'LAA emptying and filling velocities: associated with higher risk of LAA thrombus and thromboembolic events, also in sinus rhythm.',
+          ]
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e33' } }
+  - id: sec-grading
+    type: note
+    tag: CRIT
+    title: 'Spontaneous echo contrast (Fatkin grades 0–4)'
+    text: 'Grade 1, mild: minimal echogenicity in the LAA or sparse in the LA, possibly only transient and invisible at usual gain. Grade 2, mild to moderate: denser swirling than grade 1 with a similar distribution, visible without extra gain. Grade 3, moderate: dense swirling in the LAA, usually less intense in the main cavity, seen throughout the cycle. Grade 4, severe: intense echodensity with very slow swirling in the LAA, usually similar in the cavity. Sludge (dynamic, viscid, layered echodensity without a discrete mass, seen throughout the cycle) is an early thrombotic stage. SEC is associated with ischaemic stroke in AF; TOE grades it.'
+    citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e32' } }

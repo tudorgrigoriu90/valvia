@@ -91,3 +91,44 @@ blocks:
       locator:
         table: '26'
         page: '164'
+  - id: eacvi-2021-grading
+    type: grading-table
+    tag: GRADE
+    title: 'Aortic atheroma severity (EACVI 2021)'
+    grades: ['Mild (grade I)', 'Moderate (grade II)', 'Severe (grade III)']
+    values:
+      - parameter: aortic-plaque-thickness
+        context: grading
+        grade: 'Mild (grade I)'
+        operator: 'range'
+        min: 2
+        max: 3
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Focal or diffuse intimal thickening.']
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
+      - parameter: aortic-plaque-thickness
+        context: grading
+        grade: 'Moderate (grade II)'
+        operator: '<'
+        value: 4
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
+      - parameter: aortic-plaque-thickness
+        context: grading
+        grade: 'Severe (grade III)'
+        operator: '>='
+        value: 4
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
+  - id: eacvi-2021-complex
+    type: note
+    tag: CRIT
+    title: 'Complex atheroma, grade IV (EACVI 2021)'
+    text: 'Any grade with mobile or ulcerated components is complex (grade IV). TOE characterises thickness, ulceration, calcification and superimposed mobile thrombus; CT angiography and MRI are alternatives for the arch.'
+    citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
