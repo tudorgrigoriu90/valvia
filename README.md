@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | TS-06.2.3: Source acquisition: download open-access PDF, else request attachment  |
-| Next task | CH-59 when topics are published; remaining tasks need the user |
+| Last completed task | CH-68: git-ignore locally supplied source PDFs |
+| Next task | FT-03.3: aortic valve intervention thresholds from ESC/EACTS 2025 (content seed from supplied PDFs) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

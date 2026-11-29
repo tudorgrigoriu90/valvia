@@ -9,3 +9,6 @@ test-results/
 .DS_Store
 .env
 .env.*
+
+# Source PDFs supplied locally for content seeding (copyrighted, never committed)
+docs/resources/

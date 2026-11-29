@@ -33,6 +33,9 @@ flowchart LR
 - If the publisher notes that part of a document is replaced (e.g. ASE's note on the 2009 stenosis recommendations
   for mitral stenosis), do not enter that part.
 - ESC/EACVI full texts on academic.oup.com cannot be fetched automatically; a person downloads and supplies them.
+- Supplied PDFs live in `docs/resources/` on the local machine only: the folder is git-ignored and must never be
+  committed (copyright). Documents in it from other societies (ACC/AHA, ISHLT, national societies, journals) are not
+  sources and are not entered.
 
 ## 3. Reading tables reliably
 

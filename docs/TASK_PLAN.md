@@ -359,6 +359,8 @@ cannot drift; the other leaves are short notes, and formulas only from documents
 | Key | Summary | SP | Status | Notes |
 |---|---|---|---|---|
 | CH-59 | Search-engine indexing: `noindex` only on draft topics and pages that list them; published topics indexable; sitemap | 1 | todo | Today every page is `noindex` (PO-3); do once the first topics are published |
+| CH-68 | Keep locally supplied source PDFs (`docs/resources/`) out of Git | 0 | done | 56 PDFs supplied 2026-11-09 for the content seed; copyrighted |
+| CH-69 | Windows local setup: `.gitattributes` with `eol=lf` (CRLF checkouts fail Prettier), npm scripts without `>/dev/null` (cmd.exe), E2E web-server notes | 1 | todo | Found 2026-11-09; worked around locally (autocrlf false, bash as npm script shell) |
 
 ## Push log
 
@@ -529,3 +531,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-13 | CH-66 | Plan sync: FT-03.x rows show seeded/total leaves and what each gap needs (mostly ESC/EACVI documents); FT-03.8 blocked on permission; TS-06.3.1 done (template checklist), TS-06.3.2/06.3.6 manual, TS-06.2.2/06.3.4 blocked on the Claude credential, TS-07.4.2 in progress | `CH-66: sync content feature status and EP-06 blockers in the plan` |
 | 2026-11-13 | CH-67 | Taxonomy cross-links shown: See also on topic pages (visible targets, never pointer pages) and pointer pages ('Covered under') for empty leaves whose cross-link leads to content (1.5, 3.2.1.9, 8.11, 8.12, 13.2); pointers do not count as content; Special populations now has a page; topic-list counts only on nodes with children | `CH-67: show taxonomy cross-links and pointer pages` |
 | 2026-11-13 | TS-06.2.3 | Source acquisition: PubMed candidates carry the article's own PMC id; issues link the free PMC full text or ask for the PDF to be attached (no PDFs stored in the repo); elink pubmed_pmc_refs (citing articles) deliberately not used | `TS-06.2.3: link free full text or request the PDF in watcher issues` |
+| 2026-11-09 | CH-68 | `docs/resources/` git-ignored; content guide says where supplied PDFs live and that they are never committed | `CH-68: git-ignore locally supplied source PDFs` |
