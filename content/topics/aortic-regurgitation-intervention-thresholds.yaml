@@ -7,3 +7,116 @@ order: 1
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: class-i
+    type: threshold-list
+    tag: INTV
+    title: 'Asymptomatic severe AR: surgery recommended (Class I)'
+    values:
+      - parameter: lvesd
+        context: intervention-threshold
+        operator: '>'
+        value: 50
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lvesd-index
+        context: intervention-threshold
+        operator: '>'
+        value: 25
+        unit: mm/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Especially in patients with small body size (BSA below 1.68 m²).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lvef
+        context: intervention-threshold
+        operator: '<='
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Resting LVEF.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+  - id: class-iib
+    type: threshold-list
+    tag: INTV
+    title: 'Asymptomatic severe AR, low surgical risk: surgery may be considered (Class IIb)'
+    values:
+      - parameter: lvesd-index
+        context: intervention-threshold
+        operator: '>'
+        value: 22
+        unit: mm/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lv-esv-index
+        context: intervention-threshold
+        operator: '>'
+        value: 45
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Echocardiography or CMR. Especially in patients with small body size (BSA below 1.68 m²).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lv-esv-index
+        context: intervention-threshold
+        operator: '>'
+        value: 45
+        unit: mL/m²
+        modality: CMR
+        population: { ageGroup: adult }
+        caveats: ['Echocardiography or CMR. Especially in patients with small body size (BSA below 1.68 m²).']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lvef
+        context: intervention-threshold
+        operator: '<='
+        value: 55
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Resting LVEF.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+      - parameter: lvedd
+        context: intervention-threshold
+        operator: '>'
+        value: 65
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Significant LV dilatation with progressive increase of LV diameters and/or decrease of LVEF during follow-up, in selected low-risk patients (text, not a recommendation table).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
+  - id: cmr-volume
+    type: threshold-list
+    tag: PROG
+    title: Proposed CMR volumetric cut-off
+    values:
+      - parameter: lv-esv-index
+        context: prognostic-marker
+        operator: '>='
+        value: 43
+        unit: mL/m²
+        modality: CMR
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Recently proposed to guide management of asymptomatic patients; appears to predict better than LV diameter.',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
+  - id: other-indications
+    type: note
+    tag: CRIT
+    title: Other indications
+    text: 'Surgery is recommended in symptomatic severe AR regardless of LV function, and in severe AR at the time of CABG or ascending aorta surgery (Class I). When AV surgery is indicated and surgical risk is low, replacement of the aortic root or ascending aorta should be considered at a maximal diameter of 45 mm or more (Class IIa). Exercise testing is advised in severe AR without symptoms or surgical criteria. Follow up asymptomatic severe AR yearly, and every 3–6 months when approaching thresholds or progressing.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Management of patients with aortic regurgitation (ESC/EACTS 2025, Figure 5)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '5', page: '4661' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

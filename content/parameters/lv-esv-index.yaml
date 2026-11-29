@@ -3,5 +3,5 @@ name: LV end-systolic volume index
 abbreviation: LV ESVi
 quantity: indexed-volume
 unit: mL/m²
-modalities: [Echo]
+modalities: [Echo, CMR]
 synonyms: [ESVi, indexed ESV]

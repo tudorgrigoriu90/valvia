@@ -7,3 +7,10 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: tavi-ar
+    type: note
+    tag: CRIT
+    title: Role of TAVI in aortic regurgitation
+    text: 'TAVI may be considered (Class IIb) for symptomatic severe AR in patients ineligible for surgery according to the Heart Team, at experienced centres and if the anatomy is suitable. Non-dedicated transcatheter valves are off-label for AR and carry a higher risk of malpositioning, residual AR, second valve implantation (about 10%) or surgical conversion than TAVI for AS. Dedicated devices appear to reduce valve migration and residual AR but have a high new pacemaker rate (24%). The guideline gives no numeric anatomical criteria.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
