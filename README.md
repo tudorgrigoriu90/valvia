@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.17: cardiac masses and embolic sources (EACVI 2021) |
-| Next task | FT-03.12: adult congenital heart disease (ESC 2020) |
+| Last completed task | CH-72: Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 |
+| Next task | CH-73: TnECHO correction (PAAT/RVET) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

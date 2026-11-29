@@ -1,7 +1,7 @@
 # Decision log
 
 > **Purpose:** product-owner and SME decisions that change how Valvia is built or governed.
-> **Audience:** everyone. **Last updated:** 2026-11-13
+> **Audience:** everyone. **Last updated:** 2026-11-29
 > Architecture decisions live in [`../adr/`](../adr/README.md). The SME's clinical decisions are summarised below; their full wording
 > and effect on the topic tree are in the [taxonomy](../product/valvia-taxonomy.md#sme-decisions-2-nov-2026).
 
@@ -13,6 +13,9 @@
 | PO-4 | 2026-11-09 | Product owner | **Units as published:** every value is shown in the unit printed in the guideline; no conversion to house units | Supersedes NFR-15 house units, the display part of TS-02.2.7 and pending SME question F4; the unit layer only compares values across sources (discrepancies); CH-18 |
 | PO-5 | 2026-11-09 | Product owner | **Four main categories:** Adults, Children, **TEE** and **Stress echo**, chosen in the header; TEE and stress values are their own categories | New value field `technique`; new top-level TEE branch; TEE and stress content from ASE / EACVI documents; CH-19 to CH-21, CH-24 to CH-28 |
 | PO-6 | 2026-11-09 | Product owner | Besides normal and abnormal cut-offs, show **mildly, moderately and severely abnormal** grades wherever the source publishes them | Content only, never derived; CH-22, CH-23 |
+| PO-7 | 2026-11-29 | Product owner | **Draft corrections without a PR:** while a topic is `draft` (not yet SME-reviewed), corrections requested by the product owner or the SME (issue or PR comments, erratum notices) are made by Claude and pushed directly to `main`. A scheduled Claude task reads the SME's comments and applies them | The SME instructs by comment instead of editing; every fix is recorded in the task plan and answered on the issue; `published` topics keep the PR flow (`CLAUDE.md` §3.3); CH-72, CH-77 |
+| PO-8 | 2026-11-29 | Product owner | **BSA:** use the DuBois formula **when the source does not specify** another formula (answers F8) | 14.2 note updated; documents that name another formula (e.g. Haycock in CHD) are followed; Valvia still computes no BSA; CH-76 |
+| PO-9 | 2026-11-29 | Product owner | **Prosthetic catalogue now:** list the normal Doppler values of every prosthesis in the ASE 2024 appendix (Tables A1–A7), grouped by position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size | Supersedes the wait for publisher permission (CH-51); the product owner accepts the copyright risk; the permission request in the copyright assessment stays recommended; CH-79 to CH-84 |
 
 ## SME decisions (2 Nov 2026, TS-00.2)
 
@@ -38,7 +41,7 @@
 | F3 | Do other ESC associations (EAPCI, HFA, EHRA) count as ESC? | 2026-11-02 | Accepted with a warning by the registry rules |
 | F5 | Gaps in prosthetic coverage without manufacturer charts | 2026-11-02 | Gaps shown as "no society-endorsed value" |
 | F7 | RV diastolic grading: Table 1 vs Table 6 of ASE 2025 right heart | 2026-11-10 | Not entered |
-| F8 | BSA formula: DuBois (SME-8) vs ASE advice against DuBois in congenital heart disease | 2026-11-13 | 14.2 states that Valvia computes no BSA and cites the ASE advice |
+| F8 | ~~BSA formula~~ | 2026-11-13 | Answered by PO-8 (2026-11-29): DuBois unless the source specifies another formula |
 
 Full wording: [taxonomy, Appendix B](../product/valvia-taxonomy.md).
 

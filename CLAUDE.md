@@ -90,7 +90,11 @@ For the **initial** content the product owner waived approval (2026-11-02, [`doc
 - Every seeded topic has `status: draft`; the site must label draft topics **"Not yet clinically reviewed"**.
 - Values are transcribed only from a document actually read in the session, each with its locator. If a document
   cannot be obtained, its values are not entered (no values from memory, no placeholders).
-- Once seeded, any change to existing content goes through the PR flow in §3.2, and a topic becomes `published` only after SME review.
+- Once seeded, a topic becomes `published` only after SME review; changes to **published** topics go through the PR flow in §3.2.
+- **Draft corrections (decision PO-7):** while a topic is still `draft`, corrections requested by the product owner or the
+  SME (comments on issues or PRs, erratum notices) are applied by Claude and pushed directly to `main`, one task per push,
+  with a reply on the issue. A scheduled Claude task reads new comments by the SME (`ovidiu40k`) and applies them
+  (runbook added in CH-77).
 
 ### 3.4 Commit messages
 
@@ -268,7 +272,7 @@ Applies to every content PR and every piece of code that handles content.
 - **Units (decision PO-4):** store **and display** values with the number and unit **as published** in the guideline;
   never convert for display. `core/units` converts only to *compare* values across sources (discrepancies,
   plausibility), with exact decimal shifts, every conversion unit-tested ([`docs/units.md`](docs/units.md)).
-- **BSA:** DuBois formula, for indexation conventions only (display; no patient calculation).
+- **BSA (decision PO-8):** DuBois formula unless the source specifies another, for indexation conventions only (display; no patient calculation).
 - **History:** values from superseded sources are kept and shown under "Previous recommendations"
   with year and superseding document. Never delete a superseded value.
 - **Discrepancies:** same parameter + population + grade + context, different numbers from different

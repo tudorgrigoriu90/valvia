@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-11-13
+> **Last updated:** 2026-11-29
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | TS-06.2.3 Source acquisition: download open-access PDF, else request attachment  |
-| Next up | CH-59 when topics are published; remaining tasks need the user |
+| Last completed | CH-72 Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 |
+| Next up | CH-73: TnECHO correction (PAAT/RVET) |
 
 ## Next up: R0 sequence
 
@@ -88,7 +88,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | TS-01.3.1 | CI: build, schema validation, unit tests, Lighthouse CI, axe, broken-link check | 3 | done | Schema validation, axe, Lighthouse and link checks join CI with their own tasks (EP-02, CH-2, TS-07.4.2, TS-05.2.1) |
 | TS-01.3.2 | Deploy to GitHub Pages via Actions on merge to `main` | 1 | done | Actions Pages deploy since CH-5 ([ADR 0005](adr/0005-pages-actions-deploy-no-previews.md)) |
 | TS-01.3.3 | PR previews with `pr-preview-action` (deploy, comment link, clean up on close); exclude previews from search engines | 2 | dropped | PO decision 2026-11-02: no `gh-pages` branch; content PRs reviewed in the PR (ADR 0005) |
-| TS-01.3.4 | CODEOWNERS: `/content/**` → SME only; everything else → engineer | 1 | todo | CODEOWNERS now only matters for `/content/**` PRs |
+| TS-01.3.4 | CODEOWNERS: `/content/**` → SME only; everything else → engineer | 1 | in progress | CODEOWNERS now only matters for `/content/**` PRs |
 | TS-01.3.5 | Branch ruleset on `main`: PR required, required checks, CODEOWNER review, auto-merge allowed, delete branch on merge; admin bypass reserved for emergency reverts | 1 | manual | Adapt: allow direct pushes for code; block direct changes to `/content/**` (CI path guard) |
 
 ### EP-02: Content model & source registry (MVP)
@@ -329,7 +329,7 @@ subcategory from a document already downloaded from asecho.org; leaves that need
 | CH-48 | Content: aortic stenosis sub-leaves (3.1.1.2–3.1.1.5) from EACVI/ASE 2017 | 2 | done |  |
 | CH-49 | Content: MR/TR mechanism and secondary MR (3.2.1, 3.3.1) from ASE 2017 native regurgitation | 2 | done |  |
 | CH-50 | Content: regurgitation after transcatheter interventions (4.5) from ASE 2019 | 2 | done |  |
-| CH-51 | Content: prosthetic reference values by model and size (4.1) from ASE 2024 appendix | 3 | blocked | Values are mean ± SD per model and size: catalogue schema done (TS-02.2.8); per the copyright assessment (TS-07.2.1) it waits for permission from Elsevier/ASE, requested by the engineer |
+| CH-51 | Content: prosthetic reference values by model and size (4.1) from ASE 2024 appendix | 3 | dropped | Superseded by CH-79 to CH-84 (PO-9); Values are mean ± SD per model and size: catalogue schema done (TS-02.2.8); per the copyright assessment (TS-07.2.1) it waits for permission from Elsevier/ASE, requested by the engineer |
 | CH-52 | Content: masses and thrombus (12.1–12.3) from ASE 2016 embolism | 1 | done |  |
 | CH-53 | Content: endocarditis (3.6) from ASE 2016 embolism | 1 | done |  |
 | CH-54 | Content: cardiomyopathies (6.x) from ASE 2025 strain and others | 2 | done |  |
@@ -353,6 +353,29 @@ cannot drift; the other leaves are short notes, and formulas only from documents
 | CH-67 | Show taxonomy cross-links: See also lists and pointer pages for empty leaves that point to a topic with content | 1 | done | Found while syncing FT-03.18: `seeAlso` was stored but never shown |
 | CH-65 | Fix the page reference in F8 (journal p. 120, not 'p. 8 of the PDF') | 0 | done |  |
 | CH-64 | Content 14.3 key formulas transcribed from documents read in the session (rendered-page check) | 2 | done |  |
+
+## Change request 2026-11-29 (decisions PO-7 to PO-9)
+
+The product owner asked (2026-11-29): handle the SME's comments automatically, apply the published corrections (incl. the
+PAAT/RVET contradiction), use DuBois when unspecified, add a prosthetic valve catalogue from the ASE 2024 appendix,
+add the SME as code owner and replace the logo. ESC content from the supplied PDFs was pushed by the product owner
+(FT-03.3 to FT-03.17, 2026-11-29).
+
+| Key | Summary | SP | Status | Notes |
+|---|---|---|---|---|
+| CH-72 | Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 | 0 | done |  |
+| CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | todo |  |
+| CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
+| CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | todo |  |
+| CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | todo |  |
+| CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | todo |  |
+| CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | todo |  |
+| CH-79 | Prosthetic catalogue schema: manufacturer, model and catalogue group (bioprosthetic / mechanical / transcatheter) | 1 | todo | Extends TS-02.2.8 |
+| CH-80 | Prosthetic catalogue pages: position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
+| CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | todo |  |
+| CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | todo |  |
+| CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
+| CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | todo |  |
 
 ## Go-live follow-ups (found in TS-08.8)
 
@@ -544,3 +567,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-10 | FT-03.11 | Pericardial disease from ESC 2025 myocarditis/pericarditis (supplied PDF): effusion size grading and classification (Table 10), pericarditis/myocarditis diagnostic criteria note (Table 4), echo role note, Figures 4, 7, 12, 13 linked | `FT-03.11: pericarditis criteria and effusion size (ESC 2025)` |
 | 2026-11-10 | FT-03.6 | Infective endocarditis (3.6) from ESC 2023 (supplied PDF): imaging major criterion and classification (Table 10), modality strengths, vegetation ≥10 mm (Rec. Table 12) and >20 mm right-sided (Rec. Table 21) surgical thresholds, other surgical indications, echo indications (Rec. Table 5); Figures 5, 6, 10 linked; new parameter vegetation-length | `FT-03.6: infective endocarditis imaging criteria and thresholds (ESC 2023)` |
 | 2026-11-10 | FT-03.17 | Cardiac masses and embolic sources (12) from EACVI 2021 (supplied PDF): LV thrombus imaging note, LAA velocity <20 cm/s and SEC grades, vegetation size embolic risk (>10/>15/>30 mm), myxoma/fibroelastoma/thrombus features, aortic atheroma grades I–IV added next to ASE/EACVI 2015 (shared parameter aortic-plaque-thickness); new parameter laa-emptying-velocity | `FT-03.17: cardiac masses and embolic sources (EACVI 2021)` |
+| 2026-11-29 | CH-72 | Change request 2026-11-29 planned (CH-72 to CH-84); decisions PO-7 (draft corrections pushed directly, SME comment handler), PO-8 (DuBois unless specified, answers F8), PO-9 (prosthetic catalogue from the ASE 2024 appendix now); CLAUDE.md §3.3 and §12 updated | `CH-72: plan change request 2026-11-29 and record PO-7 to PO-9` |
