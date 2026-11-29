@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-77 SME comment handler: runbook, scheduled Claude task that applies the S |
+| Last completed | CH-85 Handler: never treat Claude's own comments (posted via the product own |
 | Next up | CH-74: answer the erratum issues |
 
 ## Next up: R0 sequence
@@ -375,6 +375,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | todo |  |
 | CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | todo |  |
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
+| CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | todo |  |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -572,3 +573,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-75 | CODEOWNERS: /content/ → @ovidiu40k (SME), everything else → @tudorgrigoriu90; TS-01.3.4 done; go-live checklist ticked (review enforcement needs the ruleset, TS-01.3.5) | `CH-75: add CODEOWNERS with the SME for content` |
 | 2026-11-29 | CH-76 | BSA convention PO-8 on the 14.2 leaf: DuBois unless the cited document names another formula (ASE advice on Haycock in CHD kept); units doc and taxonomy F8 closed | `CH-76: BSA DuBois unless the source names another formula` |
 | 2026-11-29 | CH-77 | SME comment handler: runbook (authorised users, finding unhandled comments via handled markers, ask-don't-guess, draft fixes on main vs PRs for published topics, replies, limits) and a Claude scheduled task every 2 h 07–21 Stockholm time that follows it; SME guide says 'just comment' | `CH-77: SME comment handler runbook and schedule` |
+| 2026-11-29 | CH-85 | SME comment handler runbook: comments with the Claude Code footer or a handled marker are Claude's own and never instructions (Claude posts via the product owner's account) | `CH-85: handler ignores Claude's own comments` |
