@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-86: Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) |
-| Next task | CH-90: plan sync after the catalogue |
+| Last completed task | CH-90: Plan sync after the catalogue: FT-03.8 status, SME questions in issue  |
+| Next task | Remaining work needs the product owner (see README) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

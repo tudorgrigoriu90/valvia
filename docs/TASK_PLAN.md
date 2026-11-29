@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-86 Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) |
-| Next up | CH-90: plan sync after the catalogue |
+| Last completed | CH-90 Plan sync after the catalogue: FT-03.8 status, SME questions in issue  |
+| Next up | Remaining work needs the product owner (see README) |
 
 ## Next up: R0 sequence
 
@@ -126,7 +126,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | FT-03.5 | 3.3–3.5 VHD: tricuspid, pulmonary, multiple & mixed (W1) | 5 | in progress | TR, PR, TS, PS done (ASE); TR criteria, mechanism, intervention and transcatheter notes (ESC/EACTS 2025) done; 3.5 multiple/mixed pending |
 | FT-03.6 | 3.6 VHD: infective endocarditis (W1) | 3 | done | ESC 2023 endocarditis (supplied PDF) |
 | FT-03.7 | 4.2–4.6 Prosthetic valves & valve interventions (grading, PPM, post-repair, BVD) (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME review pending; 4.2.4, 4.5.3, 4.6 need ESC/EACVI documents |
-| FT-03.8 | 4.1 Prosthetic valve reference values by model and size (W2) | 8 | blocked | 0/5 leaves; catalogue schema done (TS-02.2.8); data waits for publisher permission (CH-51) |
+| FT-03.8 | 4.1 Prosthetic valve reference values by model and size (W2) | 8 | in progress | Catalogue seeded as draft from ASE 2024 Tables A1–A9 (129 models, CH-79 to CH-89, PO-9); SME questions in issue #13 |
 | FT-03.9 | 5 Pulmonary hypertension & right heart (W1) | 6 | in progress | Right heart (ASE 2025) done; PH definitions, echo probability, RV–PA coupling and exercise notes (ESC/ERS 2022) done; acute PE (ESC 2019 PDF not supplied) and paediatric PH pending |
 | FT-03.10 | 6 Cardiomyopathies & heart failure (W1) | 8 | in progress | HCM (ASE 2022) done; ESC 2023 HCM additions, DCM/NDLVC, ARVC, RCM, hypertrabeculation done; amyloidosis red flags, HF LVEF categories (ESC 2026 HF, not yet registered) pending |
 | FT-03.11 | 7 Pericardial disease (W1) | 3 | done | Pericardial (ASE 2013): 7.1-7.3 done; ESC 2025 effusion size, 7.4 pericarditis criteria and algorithms done |
@@ -380,6 +380,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-87 | Fix: "Report a problemon GitHub" (flex link collapsed the space) | 0 | done | Found in the CH-80 screenshots |
 | CH-88 | Catalogue tables keep the source's column order when early sizes skip a column | 0 | done | Found while generating Table A4 (homograft rows) |
 | CH-89 | Catalogue: entries without a manufacturer are grouped as "Other or not specified" (also used for transcatheter entries) | 0 | done | Found with Table A8 |
+| CH-90 | Plan sync after the catalogue: FT-03.8 status, SME questions in issue #13 | 0 | done |  |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | done | Not entered: Contegra and Medtronic conduits, Alterra and Harmony (sizes or 'No data' only); Melody → Medtronic and SAPIEN → Edwards not printed (SME to confirm) |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -590,3 +591,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-89 | Catalogue group for entries without a manufacturer renamed 'Other or not specified' (was 'Homografts and other'), so it also fits transcatheter studies without a named valve | `CH-89: rename the catalogue group for unnamed manufacturers` |
 | 2026-11-29 | CH-84 | Catalogue data from ASE 2024 Table A6 (p. 61): SAPIEN in the mitral position, mean gradient per study/size and setting (ViV, ViR, ViMAC, all; 'limited data' note), and Table A7 (p. 62): pulmonary homograft, Shelhigh conduit, bioprosthetic limits, Melody, SAPIEN, St. Jude, Carbomedics and On-X mechanical valves with medians (IQR) and limits as printed; new parameter prosthetic-pulmonary-acceleration-time; E2E | `CH-84: add transcatheter mitral and pulmonary prostheses (A6–A7)` |
 | 2026-11-29 | CH-86 | Catalogue data from ASE 2024 Table A8 (p. 62, transcatheter tricuspid ViV/ViR, one study) and Table A9 (p. 63): 8 surgical tricuspid prostheses with PHT, mean gradient, E velocity, VTI, VTI ratio, EOA and indexed EOA by size; new parameter prosthetic-tricuspid-vti; all four positions now have models; E2E | `CH-86: add tricuspid prostheses from ASE 2024 Tables A8–A9` |
+| 2026-11-29 | CH-90 | Plan sync: FT-03.8 seeded as draft (129 models from ASE 2024 Tables A1–A9); open grouping and data questions for the SME collected in issue #13 | `CH-90: plan sync after the prosthetic catalogue` |
