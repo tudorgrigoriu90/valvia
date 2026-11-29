@@ -1,0 +1,227 @@
+id: aortic-sapien-xt
+name: 'SAPIEN XT'
+manufacturer: 'Edwards'
+model: 'SAPIEN XT'
+position: aortic
+type: transcatheter
+sizes:
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 10.41
+        sd: 3.74
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.41
+        sd: 0.30
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.52
+        sd: 0.10
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: '26'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.24
+        sd: 3.57
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.74
+        sd: 0.42
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.54
+        sd: 0.11
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: '29'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8.36
+        sd: 3.14
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.06
+        sd: 0.52
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.53
+        sd: 0.11
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: 'All sizes'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.52
+        sd: 3.64
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.67
+        sd: 0.46
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.53
+        sd: 0.11
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: 'All'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 31.31
+        sd: 3.75
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 18.02
+        sd: 4.22
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.31
+        sd: 0.25
+        unit: 'cm²'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'

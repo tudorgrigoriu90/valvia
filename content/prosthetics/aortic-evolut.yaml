@@ -1,0 +1,51 @@
+id: aortic-evolut
+name: 'Evolut'
+manufacturer: 'Medtronic'
+model: 'Evolut'
+position: aortic
+type: transcatheter
+sizes:
+  - size: 'All'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 22.43
+        sd: 5.72
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 14.70
+        sd: 9.11
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.36
+        sd: 0.07
+        unit: 'cm²'
+        modality: Echo
+        setting: 'valve-in-valve, 1 year after the procedure'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A3
+            page: '52'

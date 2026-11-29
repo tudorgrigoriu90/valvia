@@ -1,0 +1,227 @@
+id: aortic-evolut-r
+name: 'Evolut R'
+manufacturer: 'Medtronic'
+model: 'Evolut R'
+position: aortic
+type: transcatheter
+sizes:
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 14.97
+        sd: 7.15
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.09
+        sd: 0.26
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.42
+        sd: 0.04
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+  - size: '26'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.53
+        sd: 2.65
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.69
+        sd: 0.40
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.61
+        sd: 0.13
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+  - size: '29'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.85
+        sd: 3.08
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.97
+        sd: 0.54
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.59
+        sd: 0.14
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+  - size: '34'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 6.30
+        sd: 3.23
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.60
+        sd: 0.75
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.58
+        sd: 0.15
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+  - size: 'All sizes'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.52
+        sd: 3.19
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.01
+        sd: 0.65
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.59
+        sd: 0.14
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis, 30 days'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A2
+            page: '51'

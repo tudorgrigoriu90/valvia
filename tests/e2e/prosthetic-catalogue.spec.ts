@@ -62,3 +62,19 @@ test('shows surgical mitral prostheses with gradients, velocity, PHT and EOA', a
     '1.0',
   ]);
 });
+
+// CH-83: transcatheter aortic valves (Tables A1–A3), native AS and valve-in-valve rows.
+test('lists transcatheter aortic valves with native and valve-in-valve rows', async ({ page }) => {
+  await page.goto(`${CATALOGUE}aortic/transcatheter/`);
+  await expect(page.getByRole('link', { name: /Edwards/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Medtronic/ })).toBeVisible();
+  await page.goto(`${CATALOGUE}aortic/transcatheter/edwards/sapien-3/`);
+  const table = page.getByRole('table', { name: /SAPIEN 3: normal values by size/ });
+  await expect(table.getByRole('row', { name: /^20 mm native aortic stenosis/ }).getByRole('cell')).toHaveText([
+    '–',
+    '16.23 ± 5.01',
+    '1.22 ± 0.22',
+    '0.42 ± 0.07',
+  ]);
+  await expect(table.getByRole('row', { name: /valve-in-valve, 1 year/ })).toContainText('33.93 ± 10.11');
+});

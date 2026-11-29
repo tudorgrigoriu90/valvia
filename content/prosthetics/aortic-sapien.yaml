@@ -1,0 +1,139 @@
+id: aortic-sapien
+name: 'SAPIEN'
+manufacturer: 'Edwards'
+model: 'SAPIEN'
+position: aortic
+type: transcatheter
+sizes:
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.92
+        sd: 4.27
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.56
+        sd: 0.43
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.53
+        sd: 0.13
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: '26'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8.76
+        sd: 3.89
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.84
+        sd: 0.52
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.53
+        sd: 0.13
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+  - size: 'All sizes'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.36
+        sd: 4.13
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.70
+        sd: 0.49
+        unit: 'cm²'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
+      - parameter: av-velocity-ratio
+        statistic: mean-sd
+        mean: 0.53
+        sd: 0.13
+        unit: '1'
+        modality: Echo
+        setting: 'native aortic stenosis'
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A1
+            page: '51'
