@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-72 Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 |
-| Next up | CH-73: TnECHO correction (PAAT/RVET) |
+| Last completed | CH-73 Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and |
+| Next up | CH-75: CODEOWNERS |
 
 ## Next up: R0 sequence
 
@@ -364,7 +364,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | Key | Summary | SP | Status | Notes |
 |---|---|---|---|---|
 | CH-72 | Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 | 0 | done |  |
-| CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | todo |  |
+| CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | done |  |
 | CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
 | CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | todo |  |
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | todo |  |
@@ -568,3 +568,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-10 | FT-03.6 | Infective endocarditis (3.6) from ESC 2023 (supplied PDF): imaging major criterion and classification (Table 10), modality strengths, vegetation ≥10 mm (Rec. Table 12) and >20 mm right-sided (Rec. Table 21) surgical thresholds, other surgical indications, echo indications (Rec. Table 5); Figures 5, 6, 10 linked; new parameter vegetation-length | `FT-03.6: infective endocarditis imaging criteria and thresholds (ESC 2023)` |
 | 2026-11-10 | FT-03.17 | Cardiac masses and embolic sources (12) from EACVI 2021 (supplied PDF): LV thrombus imaging note, LAA velocity <20 cm/s and SEC grades, vegetation size embolic risk (>10/>15/>30 mm), myxoma/fibroelastoma/thrombus features, aortic atheroma grades I–IV added next to ASE/EACVI 2015 (shared parameter aortic-plaque-thickness); new parameter laa-emptying-velocity | `FT-03.17: cardiac masses and embolic sources (EACVI 2021)` |
 | 2026-11-29 | CH-72 | Change request 2026-11-29 planned (CH-72 to CH-84); decisions PO-7 (draft corrections pushed directly, SME comment handler), PO-8 (DuBois unless specified, answers F8), PO-9 (prosthetic catalogue from the ASE 2024 appendix now); CLAUDE.md §3.3 and §12 updated | `CH-72: plan change request 2026-11-29 and record PO-7 to PO-9` |
+| 2026-11-29 | CH-73 | TnECHO correction applied (JASE 2024;37(7):722, read from the asecho.org PDF): PVR index normal RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (were '<4' and '<0.25', contradictory); caveat on both values, erratum DOI in the source notes; issue #6 | `CH-73: apply the TnECHO correction to the PVR index normals` |

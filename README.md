@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-72: Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 |
-| Next task | CH-73: TnECHO correction (PAAT/RVET) |
+| Last completed task | CH-73: Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and |
+| Next task | CH-75: CODEOWNERS |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

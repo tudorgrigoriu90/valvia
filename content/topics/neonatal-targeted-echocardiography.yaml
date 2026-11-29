@@ -94,8 +94,8 @@ blocks:
             page: '180'
       - parameter: rvet-to-paat-ratio
         context: normal-range
-        operator: '<'
-        value: 4
+        operator: '<='
+        value: 4.0
         unit: '1'
         modality: Echo
         population:
@@ -103,6 +103,7 @@ blocks:
         caveats:
           - Pulmonary vascular resistance index; may be expressed as RVET/PAAT or PAAT/RVET.
           - Neonates in the NICU.
+          - As corrected in JASE 2024;37(7):722 (the original Table 3 printed 'normal <4').
         citation:
           source: ase-2024-targeted-neonatal-echo
           locator:
@@ -110,7 +111,7 @@ blocks:
             page: '180'
       - parameter: paat-to-rvet-ratio
         context: normal-range
-        operator: '<'
+        operator: '>='
         value: 0.25
         unit: '1'
         modality: Echo
@@ -119,6 +120,7 @@ blocks:
         caveats:
           - Pulmonary vascular resistance index; may be expressed as RVET/PAAT or PAAT/RVET.
           - Neonates in the NICU.
+          - As corrected in JASE 2024;37(7):722 (the original Table 3 printed 'normal <0.25').
         citation:
           source: ase-2024-targeted-neonatal-echo
           locator:
