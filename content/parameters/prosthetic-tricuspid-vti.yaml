@@ -1,0 +1,7 @@
+id: prosthetic-tricuspid-vti
+name: Velocity-time integral of the tricuspid prosthesis
+abbreviation: VTI TVP
+quantity: length
+unit: mm
+modalities: [Echo]
+synonyms: [VTI TVP, tricuspid prosthesis VTI, prosthetic tricuspid VTI]

@@ -1,0 +1,60 @@
+id: tricuspid-transcatheter-valve-in-valve-valve-in-ring
+name: 'Transcatheter valve-in-valve / valve-in-ring'
+model: 'Valve-in-valve / valve-in-ring (McElhinney et al.)'
+position: tricuspid
+type: transcatheter
+sizes:
+  - size: 'All sizes'
+    values:
+      - parameter: tricuspid-mean-gradient
+        statistic: mean-sd
+        mean: 3.8
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve (93%) or valve-in-ring (7%)'
+        population:
+          ageGroup: adult
+        caveats:
+          - 'One study (McElhinney et al., n = 306, age 40 (1–86) years, so it includes children); EOA and peak velocity not reported.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A8
+            page: '62'
+  - size: '≥29 mm'
+    values:
+      - parameter: tricuspid-mean-gradient
+        statistic: mean-sd
+        mean: 3.6
+        sd: 1.8
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve (93%) or valve-in-ring (7%)'
+        population:
+          ageGroup: adult
+        caveats:
+          - 'One study (McElhinney et al., n = 306, age 40 (1–86) years, so it includes children); EOA and peak velocity not reported.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A8
+            page: '62'
+  - size: '<29 mm'
+    values:
+      - parameter: tricuspid-mean-gradient
+        statistic: mean-sd
+        mean: 4.2
+        sd: 2.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'valve-in-valve (93%) or valve-in-ring (7%)'
+        population:
+          ageGroup: adult
+        caveats:
+          - 'One study (McElhinney et al., n = 306, age 40 (1–86) years, so it includes children); EOA and peak velocity not reported.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A8
+            page: '62'

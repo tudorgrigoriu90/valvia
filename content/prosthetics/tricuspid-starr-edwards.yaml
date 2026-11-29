@@ -1,0 +1,267 @@
+id: tricuspid-starr-edwards
+name: 'Starr-Edwards'
+manufacturer: 'Starr-Edwards'
+model: 'Starr-Edwards'
+position: tricuspid
+type: mechanical
+typeLabel: 'Mechanical'
+sizes:
+  - size: '30'
+    values:
+      - parameter: pressure-half-time
+        statistic: mean
+        mean: 132
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: tricuspid-mean-gradient
+        statistic: mean
+        mean: 5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: tricuspid-e-velocity
+        statistic: mean
+        mean: 1.5
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti
+        statistic: mean
+        mean: 41
+        unit: 'cm'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti-ratio
+        statistic: mean
+        mean: 1.5
+        unit: '1'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 2.07
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: eoa-index
+        statistic: mean
+        mean: 1.51
+        unit: 'cm²/m²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+  - size: '32'
+    values:
+      - parameter: tricuspid-mean-gradient
+        statistic: mean-sd
+        mean: 4.0
+        sd: 1.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: tricuspid-e-velocity
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.44
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti
+        statistic: mean-sd
+        mean: 39
+        sd: 14.2
+        unit: 'cm'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti-ratio
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.68
+        unit: '1'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.87
+        sd: 0.33
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: eoa-index
+        statistic: mean-sd
+        mean: 0.96
+        sd: 0.18
+        unit: 'cm²/m²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+  - size: '34'
+    values:
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 118
+        sd: 32.9
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: tricuspid-mean-gradient
+        statistic: mean-sd
+        mean: 5.7
+        sd: 1.63
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: tricuspid-e-velocity
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.28
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti
+        statistic: mean-sd
+        mean: 44
+        sd: 7.8
+        unit: 'cm'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-tricuspid-vti-ratio
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.32
+        unit: '1'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.81
+        sd: 0.48
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'
+      - parameter: eoa-index
+        statistic: mean-sd
+        mean: 1.08
+        sd: 0.29
+        unit: 'cm²/m²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A9
+            page: '63'

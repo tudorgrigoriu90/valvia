@@ -108,3 +108,21 @@ test('shows pulmonary prostheses with limits and medians as printed', async ({ p
     '1.73',
   ]);
 });
+
+// CH-86: tricuspid prostheses (Tables A8–A9).
+test('shows tricuspid prostheses: surgical by model and size, transcatheter ViV/ViR', async ({ page }) => {
+  await page.goto(`${CATALOGUE}tricuspid/`);
+  for (const group of ['Bioprosthetic', 'Mechanical', 'Transcatheter']) {
+    await expect(page.getByRole('link', { name: new RegExp(`^${group}`) })).toBeVisible();
+  }
+  await page.goto(`${CATALOGUE}tricuspid/mechanical/starr-edwards/starr-edwards/`);
+  await expect(page.getByRole('row', { name: /^32 mm/ }).getByRole('cell')).toHaveText([
+    '–',
+    '4.0 ± 1.0',
+    '1.5 ± 0.44',
+    '39 ± 14.2',
+    '2.0 ± 0.68',
+    '1.87 ± 0.33',
+    '0.96 ± 0.18',
+  ]);
+});

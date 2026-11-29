@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-84: Catalogue data: transcatheter mitral (Table A6) and pulmonary prosthes |
-| Next task | CH-86: tricuspid prostheses (Tables A8–A9) |
+| Last completed task | CH-86: Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) |
+| Next task | CH-90: plan sync after the catalogue |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

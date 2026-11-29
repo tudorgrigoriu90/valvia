@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-84 Catalogue data: transcatheter mitral (Table A6) and pulmonary prosthes |
-| Next up | CH-86: tricuspid prostheses (Tables A8–A9) |
+| Last completed | CH-86 Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) |
+| Next up | CH-90: plan sync after the catalogue |
 
 ## Next up: R0 sequence
 
@@ -375,7 +375,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | done | SME to confirm: group for models without a printed type (Epic, Trifecta, Trilogy, 3F Enable, Inspiris Resilia, Intuity, Edwards Mosaic, Avalus, Perceval → bioprosthetic); homograft peak gradients 1.7 / 1.4 mmHg as printed |
 | CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | done | SME to confirm: Hancock II and Medtronic Mosaic rows identical as printed (caveat on both); group for Epic, Mitris, Mosaic (type not printed) |
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | done | Manufacturer not printed in A1–A3: SAPIEN → Edwards, CoreValve/Evolut → Medtronic (SME to confirm) |
-| CH-86 | Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) and surgical (Table A9) | 1 | todo | Found while reading the appendix |
+| CH-86 | Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) and surgical (Table A9) | 1 | done | Found while reading the appendix |
 | CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
 | CH-87 | Fix: "Report a problemon GitHub" (flex link collapsed the space) | 0 | done | Found in the CH-80 screenshots |
 | CH-88 | Catalogue tables keep the source's column order when early sizes skip a column | 0 | done | Found while generating Table A4 (homograft rows) |
@@ -589,3 +589,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-83 | Catalogue data from ASE 2024 Tables A1–A3 (pp. 51–52): SAPIEN, SAPIEN XT, SAPIEN 3, CoreValve, Evolut R and Evolut with EOA, mean gradient and DVI by size in native AS, and valve-in-valve rows at 1 year (peak/mean gradient, EOA); setting shown per row; E2E | `CH-83: add transcatheter aortic valves from ASE 2024 Tables A1–A3` |
 | 2026-11-29 | CH-89 | Catalogue group for entries without a manufacturer renamed 'Other or not specified' (was 'Homografts and other'), so it also fits transcatheter studies without a named valve | `CH-89: rename the catalogue group for unnamed manufacturers` |
 | 2026-11-29 | CH-84 | Catalogue data from ASE 2024 Table A6 (p. 61): SAPIEN in the mitral position, mean gradient per study/size and setting (ViV, ViR, ViMAC, all; 'limited data' note), and Table A7 (p. 62): pulmonary homograft, Shelhigh conduit, bioprosthetic limits, Melody, SAPIEN, St. Jude, Carbomedics and On-X mechanical valves with medians (IQR) and limits as printed; new parameter prosthetic-pulmonary-acceleration-time; E2E | `CH-84: add transcatheter mitral and pulmonary prostheses (A6–A7)` |
+| 2026-11-29 | CH-86 | Catalogue data from ASE 2024 Table A8 (p. 62, transcatheter tricuspid ViV/ViR, one study) and Table A9 (p. 63): 8 surgical tricuspid prostheses with PHT, mean gradient, E velocity, VTI, VTI ratio, EOA and indexed EOA by size; new parameter prosthetic-tricuspid-vti; all four positions now have models; E2E | `CH-86: add tricuspid prostheses from ASE 2024 Tables A8–A9` |
