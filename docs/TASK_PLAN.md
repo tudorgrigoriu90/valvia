@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-83 Catalogue data: transcatheter aortic valves (Tables A1–A3) |
+| Last completed | CH-89 Catalogue: entries without a manufacturer are grouped as "Other or not |
 | Next up | CH-84: transcatheter mitral and pulmonary prostheses (Tables A6–A7) |
 
 ## Next up: R0 sequence
@@ -379,6 +379,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
 | CH-87 | Fix: "Report a problemon GitHub" (flex link collapsed the space) | 0 | done | Found in the CH-80 screenshots |
 | CH-88 | Catalogue tables keep the source's column order when early sizes skip a column | 0 | done | Found while generating Table A4 (homograft rows) |
+| CH-89 | Catalogue: entries without a manufacturer are grouped as "Other or not specified" (also used for transcatheter entries) | 0 | done | Found with Table A8 |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | todo |  |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -586,3 +587,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-81 | Catalogue data from ASE 2024 Table A4 (pp. 53–58): 49 surgical aortic prostheses, peak/mean gradient and EOA by size as printed (new parameter aortic-peak-gradient); manufacturer as printed (Hancock, Biocor, Intact grouped by the maker printed in Tables A5/A9); E2E journey in four taps, caveat, axe, search | `CH-81: add surgical aortic prostheses from ASE 2024 Table A4` |
 | 2026-11-29 | CH-82 | Catalogue data from ASE 2024 Table A5 (pp. 58–62): 30 surgical mitral prostheses with peak/mean gradient, peak velocity, PHT and EOA by size as printed (new parameter mitral-peak-gradient); Hancock II and Medtronic Mosaic print identical values (caveat on both); E2E | `CH-82: add surgical mitral prostheses from ASE 2024 Table A5` |
 | 2026-11-29 | CH-83 | Catalogue data from ASE 2024 Tables A1–A3 (pp. 51–52): SAPIEN, SAPIEN XT, SAPIEN 3, CoreValve, Evolut R and Evolut with EOA, mean gradient and DVI by size in native AS, and valve-in-valve rows at 1 year (peak/mean gradient, EOA); setting shown per row; E2E | `CH-83: add transcatheter aortic valves from ASE 2024 Tables A1–A3` |
+| 2026-11-29 | CH-89 | Catalogue group for entries without a manufacturer renamed 'Other or not specified' (was 'Homografts and other'), so it also fits transcatheter studies without a named valve | `CH-89: rename the catalogue group for unnamed manufacturers` |

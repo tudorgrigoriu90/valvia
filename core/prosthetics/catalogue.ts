@@ -20,7 +20,7 @@ const GROUPS: readonly { id: CatalogueGroupId; label: string }[] = [
   { id: 'mechanical', label: 'Mechanical' },
   { id: 'transcatheter', label: 'Transcatheter' },
 ];
-const OTHER = { id: 'other', label: 'Homografts and other' };
+const OTHER = { id: 'other', label: 'Other or not specified' };
 
 export function catalogueGroup(type: ProstheticValve['type']): CatalogueGroupId {
   if (type === 'mechanical') return 'mechanical';

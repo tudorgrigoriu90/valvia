@@ -14,7 +14,7 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-83: Catalogue data: transcatheter aortic valves (Tables A1–A3) |
+| Last completed task | CH-89: Catalogue: entries without a manufacturer are grouped as "Other or not |
 | Next task | CH-84: transcatheter mitral and pulmonary prostheses (Tables A6–A7) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 

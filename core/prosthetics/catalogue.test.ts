@@ -104,7 +104,7 @@ describe('buildCatalogue', () => {
     expect(bio?.manufacturers.map((m) => [m.id, m.label])).toEqual([
       ['abbott', 'Abbott'],
       ['edwards', 'Edwards'],
-      ['other', 'Homografts and other'],
+      ['other', 'Other or not specified'],
     ]);
     expect(bio?.manufacturers[1]?.models.map((v) => v.id)).toEqual(['aortic-edwards-mosaic']);
     expect(catalogue[1]?.groups.map((g) => g.id)).toEqual(['transcatheter']);

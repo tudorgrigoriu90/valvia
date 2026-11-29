@@ -292,7 +292,7 @@ Unit/quantity consistency (e.g. `quantity: area` with `unit: cm²`) is enforced 
 
 One file per model **and position**: `content/prosthetics/<position>-<model>.yaml`. It feeds the prosthetic catalogue on node 4.1
 (CH-80, TS-04.7.4: position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size table; `homograft` and
-`valved-conduit` are listed under bioprosthetic, entries without `manufacturer` under "Homografts and other"). Values are stored as the source prints them; nothing is
+`valved-conduit` are listed under bioprosthetic, entries without `manufacturer` under "Other or not specified"). Values are stored as the source prints them; nothing is
 computed for a patient. Entering the ASE 2024 appendix tables waits for publisher permission
 ([copyright assessment](safety/copyright-assessment.md), CH-51).
 
