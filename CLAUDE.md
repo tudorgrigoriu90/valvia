@@ -94,7 +94,7 @@ For the **initial** content the product owner waived approval (2026-11-02, [`doc
 - **Draft corrections (decision PO-7):** while a topic is still `draft`, corrections requested by the product owner or the
   SME (comments on issues or PRs, erratum notices) are applied by Claude and pushed directly to `main`, one task per push,
   with a reply on the issue. A scheduled Claude task reads new comments by the SME (`ovidiu40k`) and applies them
-  (runbook added in CH-77).
+  ([runbook](docs/runbooks/sme-comments.md)).
 
 ### 3.4 Commit messages
 

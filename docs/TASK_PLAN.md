@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-76 BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed |
-| Next up | CH-77: SME comment handler |
+| Last completed | CH-77 SME comment handler: runbook, scheduled Claude task that applies the S |
+| Next up | CH-74: answer the erratum issues |
 
 ## Next up: R0 sequence
 
@@ -368,7 +368,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
 | CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | done |  |
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | done |  |
-| CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | todo |  |
+| CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | done |  |
 | CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | todo |  |
 | CH-79 | Prosthetic catalogue schema: manufacturer, model and catalogue group (bioprosthetic / mechanical / transcatheter) | 1 | todo | Extends TS-02.2.8 |
 | CH-80 | Prosthetic catalogue pages: position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
@@ -571,3 +571,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-73 | TnECHO correction applied (JASE 2024;37(7):722, read from the asecho.org PDF): PVR index normal RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (were '<4' and '<0.25', contradictory); caveat on both values, erratum DOI in the source notes; issue #6 | `CH-73: apply the TnECHO correction to the PVR index normals` |
 | 2026-11-29 | CH-75 | CODEOWNERS: /content/ → @ovidiu40k (SME), everything else → @tudorgrigoriu90; TS-01.3.4 done; go-live checklist ticked (review enforcement needs the ruleset, TS-01.3.5) | `CH-75: add CODEOWNERS with the SME for content` |
 | 2026-11-29 | CH-76 | BSA convention PO-8 on the 14.2 leaf: DuBois unless the cited document names another formula (ASE advice on Haycock in CHD kept); units doc and taxonomy F8 closed | `CH-76: BSA DuBois unless the source names another formula` |
+| 2026-11-29 | CH-77 | SME comment handler: runbook (authorised users, finding unhandled comments via handled markers, ask-don't-guess, draft fixes on main vs PRs for published topics, replies, limits) and a Claude scheduled task every 2 h 07–21 Stockholm time that follows it; SME guide says 'just comment' | `CH-77: SME comment handler runbook and schedule` |

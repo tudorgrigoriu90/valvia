@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-76: BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed |
-| Next task | CH-77: SME comment handler |
+| Last completed task | CH-77: SME comment handler: runbook, scheduled Claude task that applies the S |
+| Next task | CH-74: answer the erratum issues |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

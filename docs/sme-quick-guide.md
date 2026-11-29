@@ -46,6 +46,10 @@ After merging, the site updates within about 5 minutes: the topic's page, the fo
 
 ## 5. Good to know
 
+- **Just comment.** You don't need to edit anything: write what should change in a comment on the issue or PR (paste
+  the correction text or name the table and page if you have them). A scheduled Claude task checks every 2 hours
+  (07–21 Swedish time), applies the change, and replies with what it did ([handler runbook](runbooks/sme-comments.md)).
+
 - A PR left for 7 days gets a reminder, and after 14 days the engineer is alerted (label `review-overdue`). If you need
   more time, just comment.
 - Marking a topic as **reviewed** (so the "Not yet clinically reviewed" label disappears) is its own small PR, with
