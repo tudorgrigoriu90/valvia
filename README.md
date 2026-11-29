@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-85: Handler: never treat Claude's own comments (posted via the product own |
-| Next task | CH-74: answer the erratum issues |
+| Last completed task | CH-78: New minimal logo (the current mark reads as a peace sign) |
+| Next task | CH-74: erratum issues answered |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

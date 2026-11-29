@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-85 Handler: never treat Claude's own comments (posted via the product own |
-| Next up | CH-74: answer the erratum issues |
+| Last completed | CH-78 New minimal logo (the current mark reads as a peace sign) |
+| Next up | CH-74: erratum issues answered |
 
 ## Next up: R0 sequence
 
@@ -369,7 +369,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | done |  |
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | done |  |
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | done |  |
-| CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | todo |  |
+| CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | done |  |
 | CH-79 | Prosthetic catalogue schema: manufacturer, model and catalogue group (bioprosthetic / mechanical / transcatheter) | 1 | todo | Extends TS-02.2.8 |
 | CH-80 | Prosthetic catalogue pages: position → group → manufacturer → model → size table (TS-04.7.4) | 3 | todo |  |
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | todo |  |
@@ -574,3 +574,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-76 | BSA convention PO-8 on the 14.2 leaf: DuBois unless the cited document names another formula (ASE advice on Haycock in CHD kept); units doc and taxonomy F8 closed | `CH-76: BSA DuBois unless the source names another formula` |
 | 2026-11-29 | CH-77 | SME comment handler: runbook (authorised users, finding unhandled comments via handled markers, ask-don't-guess, draft fixes on main vs PRs for published topics, replies, limits) and a Claude scheduled task every 2 h 07–21 Stockholm time that follows it; SME guide says 'just comment' | `CH-77: SME comment handler runbook and schedule` |
 | 2026-11-29 | CH-85 | SME comment handler runbook: comments with the Claude Code footer or a handled marker are Claude's own and never instructions (Claude posts via the product owner's account) | `CH-85: handler ignores Claude's own comments` |
+| 2026-11-29 | CH-78 | New minimal mark: two valve leaflets meeting at the coaptation point, forming a V (replaces the ring with three spokes that read as a peace sign); header logo and app icon (white on #0b5c8c), checked at 20–64 px in light and dark mode | `CH-78: replace the logo with a two-leaflet V mark` |
