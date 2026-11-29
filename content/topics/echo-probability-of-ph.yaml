@@ -194,3 +194,126 @@ blocks:
       locator:
         table: '8'
         page: '174'
+  - id: trv-categories
+    type: grading-table
+    tag: GRADE
+    title: 'Peak TR velocity categories (ESC/ERS 2022)'
+    grades: ['Low probability', 'Intermediate probability', 'High probability']
+    values:
+      - parameter: tr-velocity
+        context: grading
+        grade: 'Low probability'
+        operator: '<='
+        value: 2.8
+        unit: 'm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Or not measurable. Becomes intermediate if other echo PH signs from at least two Table 10 categories are present.',
+          ]
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
+      - parameter: tr-velocity
+        context: grading
+        grade: 'Intermediate probability'
+        operator: 'range'
+        min: 2.9
+        max: 3.4
+        unit: 'm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Intermediate without other echo PH signs; high with signs from at least two Table 10 categories.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
+      - parameter: tr-velocity
+        context: grading
+        grade: 'High probability'
+        operator: '>'
+        value: 3.4
+        unit: 'm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['High with or without other echo PH signs.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
+  - id: additional-signs
+    type: threshold-list
+    tag: CRIT
+    title: 'Additional echo signs suggestive of PH (Table 10)'
+    values:
+      - parameter: rv-lv-basal-ratio
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1.0
+        unit: '1'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category A: the ventricles.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: lv-eccentricity-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1.1
+        unit: '1'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category A: flattening of the interventricular septum, in systole and/or diastole.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: rvot-acceleration-time
+        context: diagnostic-criterion
+        operator: '<'
+        value: 105
+        unit: 'ms'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category B: pulmonary artery; and/or mid-systolic notching.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: pr-early-diastolic-velocity
+        context: diagnostic-criterion
+        operator: '>'
+        value: 2.2
+        unit: 'm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category B: pulmonary artery.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: pa-diameter
+        context: diagnostic-criterion
+        operator: '>'
+        value: 25
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category B: pulmonary artery; a PA diameter larger than the aortic root diameter is also a sign.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: ivc-diameter
+        context: diagnostic-criterion
+        operator: '>'
+        value: 21
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Category C: IVC and RA; with decreased inspiratory collapse (below 50% with a sniff or below 20% with quiet inspiration).',
+          ]
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+      - parameter: ra-area
+        context: diagnostic-criterion
+        operator: '>'
+        value: 18
+        unit: 'cm²'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Category C: IVC and RA; end-systole.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+  - id: how-to-use
+    type: note
+    tag: METH
+    title: 'How to use the probability'
+    text: 'Use the peak TR velocity, not the estimated sPAP, to assign probability: right atrial pressure estimates are inaccurate and amplify errors. TRV alone cannot confirm or exclude PH; it can underestimate (severe TR) or overestimate (high output states, artefacts). Signs from at least two categories (A ventricles, B pulmonary artery, C IVC and RA) must be present to change the probability level. The TRV threshold was not lowered with the new haemodynamic definition. TAPSE/sPAP below 0.55 mm/mmHg is a further category A sign.'
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.5', page: '3643' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: 'Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)'
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
+    url: https://doi.org/10.1093/eurheartj/ehac237

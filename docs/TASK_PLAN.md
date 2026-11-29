@@ -127,7 +127,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | FT-03.6 | 3.6 VHD: infective endocarditis (W1) | 3 | in progress | 4/4 leaves seeded as draft, SME review pending (incl. 3.7 rheumatic) |
 | FT-03.7 | 4.2–4.6 Prosthetic valves & valve interventions (grading, PPM, post-repair, BVD) (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME review pending; 4.2.4, 4.5.3, 4.6 need ESC/EACVI documents |
 | FT-03.8 | 4.1 Prosthetic valve reference values by model and size (W2) | 8 | blocked | 0/5 leaves; catalogue schema done (TS-02.2.8); data waits for publisher permission (CH-51) |
-| FT-03.9 | 5 Pulmonary hypertension & right heart (W1) | 6 | in progress | 4/7 leaves seeded as draft, SME review pending; 5.5–5.7 need ESC/ERS documents |
+| FT-03.9 | 5 Pulmonary hypertension & right heart (W1) | 6 | in progress | Right heart (ASE 2025) done; PH definitions, echo probability, RV–PA coupling and exercise notes (ESC/ERS 2022) done; acute PE (ESC 2019 PDF not supplied) and paediatric PH pending |
 | FT-03.10 | 6 Cardiomyopathies & heart failure (W1) | 8 | in progress | 10/13 leaves seeded as draft, SME review pending; 6.3, 6.6, 6.9 need ESC documents |
 | FT-03.11 | 7 Pericardial disease (W1) | 3 | in progress | 3/4 leaves seeded as draft, SME review pending; 7.4 needs ESC 2025 |
 | FT-03.12 | 8 Congenital heart disease, paediatric & adult (W2) | 10 | in progress | 5/15 leaves seeded as draft, SME review pending; ten leaves need ESC/ASE CHD documents not yet obtained |
@@ -361,6 +361,7 @@ cannot drift; the other leaves are short notes, and formulas only from documents
 | CH-59 | Search-engine indexing: `noindex` only on draft topics and pages that list them; published topics indexable; sitemap | 1 | todo | Today every page is `noindex` (PO-3); do once the first topics are published |
 | CH-68 | Keep locally supplied source PDFs (`docs/resources/`) out of Git | 0 | done | 56 PDFs supplied 2026-11-09 for the content seed; copyrighted |
 | CH-69 | Windows local setup: `.gitattributes` with `eol=lf` (CRLF checkouts fail Prettier), npm scripts without `>/dev/null` (cmd.exe), E2E web-server notes | 1 | todo | Found 2026-11-09; worked around locally (autocrlf false, bash as npm script shell) |
+| CH-70 | Unit `mm/mmHg` (and a coupling-ratio quantity) for TAPSE/sPAP, plus an invasive modality decision for haemodynamic thresholds (mPAP, PAWP, PVR) | 1 | todo | Found 2026-11-10 while seeding ESC/ERS 2022 PH and ESC VHD TR; values kept in notes until then |
 
 ## Push log
 
@@ -537,3 +538,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-10 | FT-03.4 | Mitral regurgitation (3.2.1) from ESC/EACTS 2025: severe MR criteria (Figure 10) added to primary MR grading, primary MR intervention thresholds and three-criteria rule (Recommendation Table 6), ventricular SMR lower thresholds, atrial SMR defining criteria by sex, Table 7 TEER outcome criteria, tenting area limit; Figures 11–13 linked; 5 new parameters | `FT-03.4: mitral regurgitation criteria and thresholds (ESC/EACTS 2025)` |
 | 2026-11-10 | FT-03.4 | Mitral stenosis and MAC (3.2.2, 3.2.3) from ESC/EACTS 2025: clinically severe and low-gradient severe rheumatic MS, PMC triggers and Table 8 contraindications, unfavourable characteristics, anticoagulation and follow-up notes, Figure 14 linked; degenerative MS and MAC notes; new parameter mitral-valve-area | `FT-03.4: mitral stenosis and MAC (ESC/EACTS 2025)` |
 | 2026-11-10 | FT-03.5 | Tricuspid regurgitation (3.3) from ESC/EACTS 2025: severe TR criteria (Figure 15) added to TR grading, mechanism notes, annulus thresholds at left-sided surgery (Rec. Table 9), RV dilatation limits and RV dysfunction / severe dysfunction grading (Figure 15), recommendations, Figure 17 linked, transcatheter notes; 3 new parameters | `FT-03.5: tricuspid regurgitation thresholds (ESC/EACTS 2025)` |
+| 2026-11-10 | FT-03.9 | Pulmonary hypertension (5.1–5.3, 5.5) from ESC/ERS 2022 (supplied PDF; Table 10, Figures 4–5 read from rendered pages): haemodynamic definitions note (Table 5), TRV probability categories and Table 10 additional signs, how-to-use note, Figure 5 linked, RV–PA coupling note and Figure 4 RV thresholds, exercise echo note; 3 new parameters | `FT-03.9: PH definitions and echo probability (ESC/ERS 2022)` |

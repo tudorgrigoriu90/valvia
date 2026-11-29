@@ -58,3 +58,40 @@ blocks:
           locator:
             table: '8'
             page: '173'
+  - id: coupling
+    type: note
+    tag: CRIT
+    title: 'TAPSE/sPAP as non-invasive RV–PA coupling'
+    text: 'The TAPSE/sPAP ratio is a non-invasive measure of RV–pulmonary artery coupling that may aid the diagnosis of PH; a ratio below 0.55 mm/mmHg is listed among the additional echo signs of PH (Table 10, category A). Other echo measures of RV function: TAPSE, RV fractional area change, RV free-wall strain, tricuspid annular S′ and echo-derived RVEF.'
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+  - id: rv-function-illustrated
+    type: threshold-list
+    tag: CRIT
+    title: 'RV function parameters illustrated for PH assessment (Figure 4)'
+    values:
+      - parameter: tapse
+        context: diagnostic-criterion
+        operator: '<'
+        value: 18
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['M-mode.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '4', page: '3644' } }
+      - parameter: tricuspid-annular-s-prime
+        context: diagnostic-criterion
+        operator: '<'
+        value: 9.5
+        unit: 'cm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Tissue Doppler.']
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '4', page: '3644' } }
+      - parameter: rv-fractional-area-change
+        context: diagnostic-criterion
+        operator: '<'
+        value: 35
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '4', page: '3644' } }

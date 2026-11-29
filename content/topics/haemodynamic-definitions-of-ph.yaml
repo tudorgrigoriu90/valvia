@@ -18,3 +18,9 @@ blocks:
       locator:
         table: '7'
         page: '170'
+  - id: definitions
+    type: note
+    tag: CRIT
+    title: 'Haemodynamic definitions (right heart catheterisation)'
+    text: 'PH: mPAP above 20 mmHg at rest. Pre-capillary PH: mPAP above 20 mmHg, PAWP 15 mmHg or less, PVR above 2 WU. Isolated post-capillary PH: mPAP above 20 mmHg, PAWP above 15 mmHg, PVR 2 WU or less. Combined post- and pre-capillary PH: mPAP above 20 mmHg, PAWP above 15 mmHg, PVR above 2 WU. Exercise PH: mPAP/cardiac output slope above 3 mmHg/L/min between rest and exercise. Elevated mPAP with PVR 2 WU or less and PAWP 15 mmHg or less is called unclassified PH. These are invasive measurements; echo estimates probability only.'
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '5', page: '3637' } }

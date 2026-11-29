@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.5: tricuspid regurgitation thresholds (ESC/EACTS 2025) |
-| Next task | FT-03.5: multiple and mixed valve disease (ESC/EACTS 2025) |
+| Last completed task | FT-03.9: PH definitions and echo probability (ESC/ERS 2022) |
+| Next task | FT-03.10: cardiomyopathies (ESC 2023) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

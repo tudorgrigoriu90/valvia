@@ -7,3 +7,10 @@ order: 4
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: exercise-echo
+    type: note
+    tag: CRIT
+    title: 'Exercise Doppler echocardiography'
+    text: 'The clinical value of exercise Doppler echo for identifying exercise PH remains uncertain: there are no validated criteria or prospective confirmatory data, and most rises in sPAP during exercise are caused by LV diastolic dysfunction. Exercise PH is defined invasively (mPAP/cardiac output slope above 3 mmHg/L/min).'
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.5', page: '3643' } }

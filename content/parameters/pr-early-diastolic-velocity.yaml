@@ -1,0 +1,7 @@
+id: pr-early-diastolic-velocity
+name: Early diastolic pulmonary regurgitation velocity
+abbreviation: PR early diastolic velocity
+quantity: velocity-blood
+unit: m/s
+modalities: [Echo]
+synonyms: [PR peak velocity, early diastolic PR velocity, PR end-diastolic gradient]

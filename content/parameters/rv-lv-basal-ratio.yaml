@@ -1,0 +1,8 @@
+id: rv-lv-basal-ratio
+name: RV/LV basal diameter or area ratio
+abbreviation: RV/LV ratio
+quantity: ratio
+unit: '1'
+modalities: [Echo]
+synonyms: [RV/LV ratio, RV to LV basal diameter ratio, RV:LV ratio]
+method: Basal RV diameter (or area) divided by basal LV diameter (or area), apical four-chamber view.
