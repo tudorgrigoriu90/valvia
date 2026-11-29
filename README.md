@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.9: PH definitions and echo probability (ESC/ERS 2022) |
-| Next task | FT-03.10: cardiomyopathies (ESC 2023) |
+| Last completed task | FT-03.10: cardiomyopathy definitions and HCM thresholds (ESC 2023) |
+| Next task | FT-03.11: pericarditis and myopericarditis (ESC 2025) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

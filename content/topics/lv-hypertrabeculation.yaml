@@ -7,3 +7,10 @@ order: 5
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: trait
+    type: note
+    tag: CRIT
+    title: 'Hypertrabeculation is a trait, not a cardiomyopathy (ESC 2023)'
+    text: 'Prominent trabeculae with deep recesses may be familial or acquired and transient (athletes, pregnancy). The Task Force treats it as a phenotypic trait occurring alone or with other abnormalities, and recommends the term hypertrabeculation rather than non-compaction. No numeric criteria are given.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '3.3.1', page: '3517' } }

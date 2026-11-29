@@ -42,3 +42,9 @@ blocks:
           source: ase-2022-hcm
           locator:
             page: '535'
+  - id: esc-criteria
+    type: note
+    tag: CRIT
+    title: 'Diagnostic criteria (ESC 2023)'
+    text: 'Adults: LV wall thickness of 15 mm or more in any segment, not explained solely by loading conditions; 13–14 mm needs evaluation of family history, genetic findings and ECG. Adult first-degree relatives of patients with unequivocal HCM: 13 mm or more. Children: wall thickness z-score above 2; in child relatives with z-scores below 2, other morphological or ECG abnormalities raise suspicion but are not diagnostic alone. These thresholds match the ASE values above.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.1.1', page: '3549' } }

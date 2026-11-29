@@ -18,3 +18,9 @@ blocks:
       locator:
         figure: '12–13'
         page: '1004–1005'
+  - id: definition
+    type: note
+    tag: CRIT
+    title: 'ARVC definition (ESC 2023)'
+    text: 'ARVC is predominantly RV dilatation and/or dysfunction with histological involvement and/or ECG abnormalities, according to published consensus criteria (RV global or regional dysfunction, fibro-fatty replacement, ECG features, RV-origin arrhythmia, family history or pathogenic variants). LV involvement is common and may exceed RV involvement. The guideline does not use arrhythmogenic cardiomyopathy as a separate subtype and gives no numeric imaging criteria in the main text.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '3.2.4', page: '3516' } }

@@ -73,3 +73,44 @@ blocks:
           source: ase-2022-hcm
           locator:
             page: '555'
+  - id: esc-markers
+    type: threshold-list
+    tag: PROG
+    title: 'Imaging markers of SCD risk (ESC 2023)'
+    values:
+      - parameter: max-lv-wall-thickness
+        context: prognostic-marker
+        operator: '>='
+        value: 30
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Greatest SCD risk; few data for extreme hypertrophy (35 mm or more).']
+        citation: { source: esc-2023-cardiomyopathies, locator: { table: '19', page: '3558' } }
+      - parameter: lge-extent
+        context: prognostic-marker
+        operator: '>='
+        value: 15
+        unit: '%'
+        modality: CMR
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Extensive LGE (% of LV mass): may be considered in shared ICD decisions in low-risk patients (below 4% 5-year risk) (Class IIb).',
+          ]
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5', page: '3562' } }
+      - parameter: lvef
+        context: prognostic-marker
+        operator: '<'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['May be considered in shared ICD decisions in low-risk patients (Class IIb).']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5', page: '3562' } }
+  - id: esc-other-markers
+    type: note
+    tag: CRIT
+    title: 'Other markers (ESC 2023)'
+    text: 'LA diameter is positively associated with SCD (no data for LA area or volume). LV apical aneurysm (thin-walled akinetic or dyskinetic distal segment) should not by itself decide a primary-prevention ICD; use HCM Risk-SCD or HCM Risk-Kids. An abnormal blood pressure response to exercise is a further clinical marker.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.1', page: '3559' } }

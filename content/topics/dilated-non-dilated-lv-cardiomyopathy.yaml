@@ -7,3 +7,70 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: dcm-definition
+    type: threshold-list
+    tag: CRIT
+    title: 'DCM: LV dilatation and systolic dysfunction (ESC 2023)'
+    values:
+      - parameter: lvedd
+        context: diagnostic-criterion
+        operator: '>'
+        value: 58
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        caveats: ['Equivalent to more than 2 z-scores above the population mean.']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.1', page: '3562' } }
+      - parameter: lvedd
+        context: diagnostic-criterion
+        operator: '>'
+        value: 52
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        caveats: ['Equivalent to more than 2 z-scores above the population mean.']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.1', page: '3562' } }
+      - parameter: lv-edv-index
+        context: diagnostic-criterion
+        operator: '>='
+        value: 75
+        unit: 'mL/m²'
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.1', page: '3562' } }
+      - parameter: lv-edv-index
+        context: diagnostic-criterion
+        operator: '>='
+        value: 62
+        unit: 'mL/m²'
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.1', page: '3562' } }
+      - parameter: lvef
+        context: diagnostic-criterion
+        operator: '<'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['LV global systolic dysfunction.']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.1', page: '3562' } }
+  - id: dcm-notes
+    type: note
+    tag: CRIT
+    title: 'Definition and relatives'
+    text: 'DCM is LV dilatation with global or regional systolic dysfunction not explained solely by loading conditions or CAD. LV dilatation with normal EF is called isolated LV dilatation. In relatives, isolated LV dilatation with preserved function, or a familial causative variant, suffices for a diagnosis of DCM. Predominant RV involvement should prompt consideration of ARVC.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1', page: '3562' } }
+  - id: ndlvc
+    type: note
+    tag: CRIT
+    title: 'Non-dilated LV cardiomyopathy (NDLVC)'
+    text: 'Non-ischaemic LV scarring or fatty replacement without LV dilatation, with or without wall motion abnormalities, or isolated global LV hypokinesia without scar (LGE on CMR), not explained by loading conditions or CAD. Global systolic dysfunction is an LVEF below 50%.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.3.1.1', page: '3566' } }
+  - id: imaging
+    type: note
+    tag: METH
+    title: 'Imaging'
+    text: 'Comprehensive TTE in all patients; tissue Doppler and speckle tracking can detect subclinical dysfunction (e.g. genetic carriers, cardiotoxic chemotherapy). Contrast may help delineate the endocardium, hypertrabeculation or thrombus. CMR gives more detailed morphological and prognostic information.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1.4', page: '3562' } }

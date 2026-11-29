@@ -37,3 +37,9 @@ blocks:
       locator:
         figure: '6'
         page: '996'
+  - id: rcm-definition
+    type: note
+    tag: CRIT
+    title: 'Restrictive cardiomyopathy (ESC 2023)'
+    text: 'Restrictive LV and/or RV physiology with normal or reduced diastolic and systolic volumes and normal wall thickness; biatrial enlargement is common. Restrictive physiology may be transient and evolve to a hypokinetic-dilated phase. In end-stage HCM or DCM, use HCM or DCM with restrictive physiology.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '3.2.5', page: '3517' } }

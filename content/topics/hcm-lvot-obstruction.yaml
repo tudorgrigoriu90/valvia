@@ -50,3 +50,38 @@ blocks:
       source: ase-2022-hcm
       locator:
         page: '549'
+  - id: esc-lvoto
+    type: threshold-list
+    tag: CRIT
+    title: 'LVOT obstruction (ESC 2023)'
+    values:
+      - parameter: lvot-peak-gradient
+        context: diagnostic-criterion
+        operator: '>='
+        value: 30
+        unit: 'mmHg'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Peak instantaneous Doppler gradient, by convention.']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.4.1', page: '3553' } }
+      - parameter: lvot-peak-gradient
+        context: intervention-threshold
+        operator: '>='
+        value: 50
+        unit: 'mmHg'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Usual threshold for invasive treatment (haemodynamically important).']
+        citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.4.1', page: '3553' } }
+  - id: esc-provocation
+    type: note
+    tag: METH
+    title: 'Provocation (ESC 2023)'
+    text: 'In all patients, perform 2D and Doppler echo at rest and during Valsalva sitting and semi-supine, then standing if no gradient is provoked. Exercise stress echo is recommended in symptomatic patients if bedside manoeuvres fail to induce LVOTO of 50 mmHg or more. Dobutamine provocation is not advised.'
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.1.3', page: '3549' } }
+  - id: esc-lvoto-protocol
+    type: algorithm-reference
+    tag: ALG
+    title: 'Protocol for the assessment and treatment of LVOTO (ESC 2023, Figure 12)'
+    citation: { source: esc-2023-cardiomyopathies, locator: { figure: '12', page: '3551' } }
+    url: https://doi.org/10.1093/eurheartj/ehad194
