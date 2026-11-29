@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-78: New minimal logo (the current mark reads as a peace sign) |
-| Next task | CH-74: erratum issues answered |
+| Last completed task | CH-74: Answer the erratum issues: correction texts are behind the publisher's |
+| Next task | CH-79: prosthetic catalogue schema |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

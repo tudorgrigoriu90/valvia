@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-78 New minimal logo (the current mark reads as a peace sign) |
-| Next up | CH-74: erratum issues answered |
+| Last completed | CH-74 Answer the erratum issues: correction texts are behind the publisher's |
+| Next up | CH-79: prosthetic catalogue schema |
 
 ## Next up: R0 sequence
 
@@ -365,7 +365,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 |---|---|---|---|---|
 | CH-72 | Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 | 0 | done |  |
 | CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | done |  |
-| CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
+| CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | done | Fixes then follow through CH-77 |
 | CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | done |  |
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | done |  |
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | done |  |
@@ -575,3 +575,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-77 | SME comment handler: runbook (authorised users, finding unhandled comments via handled markers, ask-don't-guess, draft fixes on main vs PRs for published topics, replies, limits) and a Claude scheduled task every 2 h 07–21 Stockholm time that follows it; SME guide says 'just comment' | `CH-77: SME comment handler runbook and schedule` |
 | 2026-11-29 | CH-85 | SME comment handler runbook: comments with the Claude Code footer or a handled marker are Claude's own and never instructions (Claude posts via the product owner's account) | `CH-85: handler ignores Claude's own comments` |
 | 2026-11-29 | CH-78 | New minimal mark: two valve leaflets meeting at the coaptation point, forming a V (replaces the ring with three spokes that read as a peace sign); header logo and app icon (white on #0b5c8c), checked at 20–64 px in light and dark mode | `CH-78: replace the logo with a two-leaflet V mark` |
+| 2026-11-29 | CH-74 | Erratum issues: #6 applied (CH-73) and closed; #2 closed (ESC 2025 VHD added); #3, #4, #5, #7–#12 answered: correction texts are behind the publisher's bot protection and the asecho.org PDFs predate them, so the SME is asked to paste the text, which the comment handler then applies | `CH-74: answer the erratum issues and close the resolved ones` |
