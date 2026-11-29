@@ -1,0 +1,8 @@
+id: vegetation-length
+name: Vegetation length
+abbreviation: Vegetation size
+quantity: length
+unit: mm
+modalities: [Echo]
+synonyms: [vegetation size, vegetation diameter, maximal vegetation length]
+method: Maximal length of the vegetation, usually on TOE.

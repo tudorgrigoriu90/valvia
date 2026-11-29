@@ -64,3 +64,44 @@ blocks:
           locator:
             table: '6'
             page: '18–19'
+  - id: esc-vegetation-size
+    type: threshold-list
+    tag: INTV
+    title: 'Vegetation size and surgery (ESC 2023)'
+    values:
+      - parameter: vegetation-length
+        context: intervention-threshold
+        operator: '>='
+        value: 10
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Aortic or mitral NVE or PVE: urgent surgery recommended for persistent vegetation after one or more embolic episodes despite antibiotics, or with other indications for surgery (Class I); may be considered without severe valve dysfunction or embolism if surgical risk is low (Class IIb).',
+          ]
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
+      - parameter: vegetation-length
+        context: intervention-threshold
+        operator: '>'
+        value: 20
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Right-sided IE: large residual tricuspid vegetation after recurrent septic pulmonary emboli; surgery recommended.',
+          ]
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+  - id: other-indications
+    type: note
+    tag: CRIT
+    title: 'Other imaging-related indications (ESC 2023)'
+    text: 'Emergency surgery (within 24 h): severe acute regurgitation, obstruction or fistula causing refractory pulmonary oedema or cardiogenic shock. Urgent surgery (3–5 days): severe acute regurgitation or obstruction with HF symptoms or echo signs of poor haemodynamic tolerance (raised LV end-diastolic or LA pressure, moderate or severe pulmonary hypertension); locally uncontrolled infection (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence, new AV block). Confirm perivalvular extension by TOE; cardiac CT is an accurate alternative.'
+    citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
+  - id: timing
+    type: algorithm-reference
+    tag: ALG
+    title: 'Proposed surgical timing for infective endocarditis (ESC 2023, Figure 10)'
+    citation: { source: esc-2023-endocarditis, locator: { figure: '10', page: '3988' } }
+    url: https://doi.org/10.1093/eurheartj/ehad193

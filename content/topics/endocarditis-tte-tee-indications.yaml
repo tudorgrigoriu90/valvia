@@ -31,3 +31,9 @@ blocks:
           locator:
             page: '19'
         category: unsuitable
+  - id: echo-recommendations
+    type: note
+    tag: CRIT
+    title: 'Role of echocardiography (ESC 2023)'
+    text: 'Diagnosis: TTE first-line (Class I); TOE when TTE is negative or non-diagnostic, with a prosthetic valve or intracardiac device, and in suspected IE even with a positive TTE, except isolated right-sided native valve IE with good-quality TTE and unequivocal findings (Class I); repeat TTE and/or TOE within 5–7 days if initially negative and suspicion remains high (Class I); consider echo in S. aureus, E. faecalis and some streptococcal bacteraemia (Class IIa). Follow-up: repeat imaging when a new complication is suspected and TOE before switching to oral antibiotics (Class I); consider repeat imaging in uncomplicated IE (Class IIa). Intra-operative echo in all surgical cases, and TTE and/or TOE at completion of therapy in non-operated patients (Class I).'
+    citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 5', page: '3969' } }

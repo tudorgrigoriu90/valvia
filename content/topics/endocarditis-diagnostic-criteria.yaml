@@ -47,3 +47,27 @@ blocks:
       locator:
         table: '4'
         page: '17'
+  - id: imaging-major
+    type: note
+    tag: CRIT
+    title: 'Imaging as a major criterion (ESC 2023 modified criteria, Table 10)'
+    text: 'Imaging positive for IE is a major criterion: valvular, perivalvular or periprosthetic and foreign-material anatomical or metabolic lesions characteristic of IE on echocardiography (TTE and TOE), cardiac CT, [18F]FDG-PET/CT(A) or WBC SPECT/CT. Embolic lesions detected only by imaging count as a minor criterion. Definite IE: 2 major; 1 major and at least 3 minor; or 5 minor criteria. Possible IE: 1 major and 1–2 minor, or 3–4 minor criteria.'
+    citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
+  - id: modality-strengths
+    type: note
+    tag: METH
+    title: 'Strengths of each modality'
+    text: 'Echo remains superior for valvular lesions, particularly small vegetations (below 10 mm), leaflet perforation and fistula. Cardiac CT is more accurate than TOE for perivalvular and periprosthetic complications (abscess, pseudoaneurysm, fistula) and is recommended when TOE is inconclusive or not feasible. Echo can be normal or inconclusive in up to 30% of cases with prosthetic material.'
+    citation: { source: esc-2023-endocarditis, locator: { section: '5.4.2', page: '3969' } }
+  - id: nve-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: 'ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)'
+    citation: { source: esc-2023-endocarditis, locator: { figure: '5', page: '3972' } }
+    url: https://doi.org/10.1093/eurheartj/ehad193
+  - id: pve-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: 'ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)'
+    citation: { source: esc-2023-endocarditis, locator: { figure: '6', page: '3973' } }
+    url: https://doi.org/10.1093/eurheartj/ehad193

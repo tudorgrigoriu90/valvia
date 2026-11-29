@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.11: pericarditis criteria and effusion size (ESC 2025) |
-| Next task | FT-03.6: infective endocarditis (ESC 2023) |
+| Last completed task | FT-03.6: infective endocarditis imaging criteria and thresholds (ESC 2023) |
+| Next task | FT-03.17: cardiac masses and embolic sources (EACVI 2021) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start
