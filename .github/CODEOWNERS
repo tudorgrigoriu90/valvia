@@ -1,0 +1,4 @@
+# Code owners (TS-01.3.4, CH-75). Clinical content needs the SME's review (CLAUDE.md §3.2);
+# everything else is reviewed by the engineer after it lands on main.
+*           @tudorgrigoriu90
+/content/   @ovidiu40k

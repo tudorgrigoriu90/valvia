@@ -37,7 +37,7 @@
 
 - [ ] Secret scanning and push protection enabled (TS-08.1) (engineer).
 - [ ] Branch ruleset on `main`: no force pushes, required CI check, admin bypass only for emergency reverts; CI path guard rejects direct `/content/**` changes once the seed is complete (TS-01.3.5) (engineer).
-- [ ] CODEOWNERS: `/content/**` → SME (TS-01.3.4; needs the SME's GitHub username) (engineer).
+- [x] CODEOWNERS: `/content/**` → SME `ovidiu40k` (TS-01.3.4, [`.github/CODEOWNERS`](../../.github/CODEOWNERS)) — 2026-11-29. Takes effect with "Require review from Code Owners" in the `main` ruleset (TS-01.3.5).
 - [ ] 2FA on every GitHub account with write access, the registrar account and the analytics account ([secret rotation](secret-rotation.md)) (all).
 - [x] Meta CSP without inline scripts; no third-party script except the optional analytics beacon (TS-07.5.1) — built site, 2026-11-13.
 

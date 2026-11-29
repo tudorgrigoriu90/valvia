@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-73: Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and |
-| Next task | CH-75: CODEOWNERS |
+| Last completed task | CH-75: CODEOWNERS: /content/** → ovidiu40k (TS-01.3.4) |
+| Next task | CH-76: BSA DuBois unless specified |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

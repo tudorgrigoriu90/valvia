@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-73 Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and |
-| Next up | CH-75: CODEOWNERS |
+| Last completed | CH-75 CODEOWNERS: /content/** → ovidiu40k (TS-01.3.4) |
+| Next up | CH-76: BSA DuBois unless specified |
 
 ## Next up: R0 sequence
 
@@ -88,7 +88,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | TS-01.3.1 | CI: build, schema validation, unit tests, Lighthouse CI, axe, broken-link check | 3 | done | Schema validation, axe, Lighthouse and link checks join CI with their own tasks (EP-02, CH-2, TS-07.4.2, TS-05.2.1) |
 | TS-01.3.2 | Deploy to GitHub Pages via Actions on merge to `main` | 1 | done | Actions Pages deploy since CH-5 ([ADR 0005](adr/0005-pages-actions-deploy-no-previews.md)) |
 | TS-01.3.3 | PR previews with `pr-preview-action` (deploy, comment link, clean up on close); exclude previews from search engines | 2 | dropped | PO decision 2026-11-02: no `gh-pages` branch; content PRs reviewed in the PR (ADR 0005) |
-| TS-01.3.4 | CODEOWNERS: `/content/**` → SME only; everything else → engineer | 1 | in progress | CODEOWNERS now only matters for `/content/**` PRs |
+| TS-01.3.4 | CODEOWNERS: `/content/**` → SME only; everything else → engineer | 1 | done | CODEOWNERS now only matters for `/content/**` PRs |
 | TS-01.3.5 | Branch ruleset on `main`: PR required, required checks, CODEOWNER review, auto-merge allowed, delete branch on merge; admin bypass reserved for emergency reverts | 1 | manual | Adapt: allow direct pushes for code; block direct changes to `/content/**` (CI path guard) |
 
 ### EP-02: Content model & source registry (MVP)
@@ -366,7 +366,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-72 | Plan update and decisions PO-7 to PO-9; CLAUDE.md §3.3 and §12 | 0 | done |  |
 | CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | done |  |
 | CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
-| CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | todo |  |
+| CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | done |  |
 | CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | todo |  |
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | todo |  |
 | CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | todo |  |
@@ -569,3 +569,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-10 | FT-03.17 | Cardiac masses and embolic sources (12) from EACVI 2021 (supplied PDF): LV thrombus imaging note, LAA velocity <20 cm/s and SEC grades, vegetation size embolic risk (>10/>15/>30 mm), myxoma/fibroelastoma/thrombus features, aortic atheroma grades I–IV added next to ASE/EACVI 2015 (shared parameter aortic-plaque-thickness); new parameter laa-emptying-velocity | `FT-03.17: cardiac masses and embolic sources (EACVI 2021)` |
 | 2026-11-29 | CH-72 | Change request 2026-11-29 planned (CH-72 to CH-84); decisions PO-7 (draft corrections pushed directly, SME comment handler), PO-8 (DuBois unless specified, answers F8), PO-9 (prosthetic catalogue from the ASE 2024 appendix now); CLAUDE.md §3.3 and §12 updated | `CH-72: plan change request 2026-11-29 and record PO-7 to PO-9` |
 | 2026-11-29 | CH-73 | TnECHO correction applied (JASE 2024;37(7):722, read from the asecho.org PDF): PVR index normal RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (were '<4' and '<0.25', contradictory); caveat on both values, erratum DOI in the source notes; issue #6 | `CH-73: apply the TnECHO correction to the PVR index normals` |
+| 2026-11-29 | CH-75 | CODEOWNERS: /content/ → @ovidiu40k (SME), everything else → @tudorgrigoriu90; TS-01.3.4 done; go-live checklist ticked (review enforcement needs the ruleset, TS-01.3.5) | `CH-75: add CODEOWNERS with the SME for content` |
