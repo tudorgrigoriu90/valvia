@@ -54,7 +54,8 @@ flowchart LR
 
 - A parameter's `unit` must belong to its quantity and equal the common unit when one exists (`checkParameterUnit`).
 - A value's published unit must belong to its parameter's quantity (enforced by the value rules, TS-02.2.4).
-- BSA indexation uses the **DuBois** formula (explanation only; no patient calculation in v1).
+- BSA indexation uses the **DuBois** formula unless the cited document names another one, e.g. Haycock in congenital heart
+  disease (decision PO-8; explanation only, no patient calculation in v1).
 
 ## Changing units
 

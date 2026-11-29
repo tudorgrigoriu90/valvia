@@ -22,7 +22,7 @@ blocks:
     type: note
     tag: METH
     title: Body surface area
-    text: 'Valvia does not calculate body surface area or index measurements: it shows reference values only. For patients with congenital heart disease, ASE advises against the DuBois and DuBois formula because it does not cover the ranges of ages and body sizes encountered, and suggests an appropriate formula such as Haycock.'
+    text: 'Valvia does not calculate body surface area or index measurements: it shows reference values only. Indexed values assume the DuBois formula unless the cited document names another one (decision PO-8). For patients with congenital heart disease, ASE advises against the DuBois and DuBois formula because it does not cover the ranges of ages and body sizes encountered, and suggests an appropriate formula such as Haycock.'
     citation:
       source: ase-2014-repaired-tetralogy
       locator:

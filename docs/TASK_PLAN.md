@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-75 CODEOWNERS: /content/** → ovidiu40k (TS-01.3.4) |
-| Next up | CH-76: BSA DuBois unless specified |
+| Last completed | CH-76 BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed |
+| Next up | CH-77: SME comment handler |
 
 ## Next up: R0 sequence
 
@@ -367,7 +367,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-73 | Apply the TnECHO correction (JASE 2024;37(7):722): RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (issue #6) | 1 | done |  |
 | CH-74 | Answer the erratum issues: correction texts are behind the publisher's bot protection; ask for the text in each issue | 0 | todo | Fixes then follow through CH-77 |
 | CH-75 | CODEOWNERS: `/content/**` → ovidiu40k (TS-01.3.4) | 1 | done |  |
-| CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | todo |  |
+| CH-76 | BSA: DuBois unless specified (PO-8) on the 14.2 leaf; F8 closed | 1 | done |  |
 | CH-77 | SME comment handler: runbook, scheduled Claude task that applies the SME's comments and replies | 2 | todo |  |
 | CH-78 | New minimal logo (the current mark reads as a peace sign) | 1 | todo |  |
 | CH-79 | Prosthetic catalogue schema: manufacturer, model and catalogue group (bioprosthetic / mechanical / transcatheter) | 1 | todo | Extends TS-02.2.8 |
@@ -570,3 +570,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-72 | Change request 2026-11-29 planned (CH-72 to CH-84); decisions PO-7 (draft corrections pushed directly, SME comment handler), PO-8 (DuBois unless specified, answers F8), PO-9 (prosthetic catalogue from the ASE 2024 appendix now); CLAUDE.md §3.3 and §12 updated | `CH-72: plan change request 2026-11-29 and record PO-7 to PO-9` |
 | 2026-11-29 | CH-73 | TnECHO correction applied (JASE 2024;37(7):722, read from the asecho.org PDF): PVR index normal RVET/PAAT ≤ 4.0 and PAAT/RVET ≥ 0.25 (were '<4' and '<0.25', contradictory); caveat on both values, erratum DOI in the source notes; issue #6 | `CH-73: apply the TnECHO correction to the PVR index normals` |
 | 2026-11-29 | CH-75 | CODEOWNERS: /content/ → @ovidiu40k (SME), everything else → @tudorgrigoriu90; TS-01.3.4 done; go-live checklist ticked (review enforcement needs the ruleset, TS-01.3.5) | `CH-75: add CODEOWNERS with the SME for content` |
+| 2026-11-29 | CH-76 | BSA convention PO-8 on the 14.2 leaf: DuBois unless the cited document names another formula (ASE advice on Haycock in CHD kept); units doc and taxonomy F8 closed | `CH-76: BSA DuBois unless the source names another formula` |
