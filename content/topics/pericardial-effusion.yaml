@@ -76,3 +76,46 @@ blocks:
       source: ase-2013-pericardial-disease
       locator:
         page: '981'
+  - id: esc-size
+    type: grading-table
+    tag: GRADE
+    title: 'Effusion size (ESC 2025)'
+    grades: ['Mild', 'Moderate', 'Large']
+    values:
+      - parameter: pericardial-effusion-size
+        context: grading
+        grade: 'Mild'
+        operator: '<'
+        value: 10
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Maximal end-diastolic echo-free space.']
+        citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '10', page: '3982' } }
+      - parameter: pericardial-effusion-size
+        context: grading
+        grade: 'Moderate'
+        operator: 'range'
+        min: 10
+        max: 20
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Maximal end-diastolic echo-free space.']
+        citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '10', page: '3982' } }
+      - parameter: pericardial-effusion-size
+        context: grading
+        grade: 'Large'
+        operator: '>'
+        value: 20
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Maximal end-diastolic echo-free space.']
+        citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '10', page: '3982' } }
+  - id: esc-classification
+    type: note
+    tag: CRIT
+    title: 'Onset, distribution and composition (ESC 2025)'
+    text: 'Onset: acute (4 weeks or less), subacute (more than 4 weeks to 3 months), chronic (more than 3 months). Distribution: circumferential or loculated. Composition: transudate or exudate.'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '10', page: '3982' } }

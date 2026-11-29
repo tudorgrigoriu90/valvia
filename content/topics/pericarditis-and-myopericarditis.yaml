@@ -7,3 +7,28 @@ order: 3
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: criteria
+    type: note
+    tag: CRIT
+    title: 'Diagnosis of pericarditis (ESC 2025, Table 4)'
+    text: 'Within the inflammatory myopericardial syndrome, pericarditis is definite with a clinical presentation plus more than one additional criterion, possible with one, and unlikely with none. Additional criteria: pericardial rub; PR depression or widespread ST elevation; raised C-reactive protein; new or worsening pericardial effusion, or pericardial oedema and/or LGE on CMR. Myocarditis is definite when CMR- or biopsy-proven; on CMR, proven means both updated Lake Louise criteria (T2- and T1-based) are met.'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '4', page: '3964' } }
+  - id: echo
+    type: note
+    tag: METH
+    title: 'Role of echocardiography'
+    text: 'TTE is the first imaging test: it detects effusion and its haemodynamic importance, constrictive physiology and concomitant valve disease. In myocarditis, global or regional dysfunction and diastolic dysfunction may occur; reduced GLS, circumferential strain, RV and LA strain may be found even with preserved EF and carry prognostic information. CMR shows myocardial and pericardial inflammation and fibrosis; CT shows pericardial calcification.'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { section: '5.5', page: '3982' } }
+  - id: pericarditis-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: 'Diagnostic algorithm and triage for pericarditis (ESC 2025, Figure 7)'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '7', page: '3970' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf192
+  - id: lake-louise
+    type: algorithm-reference
+    tag: ALG
+    title: 'CMR diagnostic criteria: updated Lake Louise criteria (ESC 2025, Figure 4)'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '4', page: '3965' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf192

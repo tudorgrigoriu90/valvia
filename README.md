@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | FT-03.10: cardiomyopathy definitions and HCM thresholds (ESC 2023) |
-| Next task | FT-03.11: pericarditis and myopericarditis (ESC 2025) |
+| Last completed task | FT-03.11: pericarditis criteria and effusion size (ESC 2025) |
+| Next task | FT-03.6: infective endocarditis (ESC 2023) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

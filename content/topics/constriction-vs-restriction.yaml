@@ -94,3 +94,9 @@ blocks:
       source: ase-2013-pericardial-disease
       locator:
         page: '994'
+  - id: esc-constriction
+    type: algorithm-reference
+    tag: ALG
+    title: 'Management of constriction (ESC 2025, Figure 13)'
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '13', page: '3978' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf192
