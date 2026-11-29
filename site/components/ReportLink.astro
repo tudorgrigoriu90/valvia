@@ -15,8 +15,10 @@ const email = contactEmail(process.env);
 
 <p class="report-link" data-pagefind-ignore>
   <a href={reportIssueUrl(context)} rel="noopener" target="_blank">
-    Report a problem<span class="visually-hidden">{` with ${section}`}</span> on GitHub
-    <span class="visually-hidden">{' (opens in a new tab)'}</span>
+    <span>
+      Report a problem<span class="visually-hidden">{` with ${section}`}</span> on GitHub
+      <span class="visually-hidden">{' (opens in a new tab)'}</span>
+    </span>
   </a>
   {email !== undefined && (
     <>

@@ -139,3 +139,29 @@ test('each section links to a prefilled issue form to report a problem (TS-06.5.
   expect(url.searchParams.get('page')).toMatch(new RegExp(`${LEAF}#${String(sectionId)}$`));
   expect(url.searchParams.get('title')).toMatch(/^Value problem: Primary MR/);
 });
+
+test('the report link reads "Report a problem on GitHub" with a visible space (CH-87)', async ({ page }) => {
+  await page.goto(LEAF);
+  const link = page
+    .locator('section.block')
+    .first()
+    .getByRole('link', { name: /^Report a problem/ });
+  const gap = await link.evaluate((anchor) => {
+    const walker = document.createTreeWalker(anchor, NodeFilter.SHOW_TEXT);
+    const rects: DOMRect[] = [];
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      const text = node.textContent ?? '';
+      if (text.trim() === 'Report a problem' || text.trim() === 'on GitHub') {
+        const range = document.createRange();
+        const start = text.length - text.trimStart().length;
+        range.setStart(node, start);
+        range.setEnd(node, start + text.trim().length);
+        const box = [...range.getClientRects()].find((r) => r.width > 0);
+        if (box !== undefined) rects.push(box);
+      }
+    }
+    const [first, second] = rects;
+    return first === undefined || second === undefined ? -1 : second.left - first.right;
+  });
+  expect(gap).toBeGreaterThan(2);
+});

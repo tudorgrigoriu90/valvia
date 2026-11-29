@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-80 Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue ( |
+| Last completed | CH-87 Fix: "Report a problemon GitHub" (flex link collapsed the space) |
 | Next up | CH-81: catalogue data, surgical aortic (Table A4) |
 
 ## Next up: R0 sequence
@@ -377,6 +377,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
 | CH-86 | Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) and surgical (Table A9) | 1 | todo | Found while reading the appendix |
 | CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
+| CH-87 | Fix: "Report a problemon GitHub" (flex link collapsed the space) | 0 | done | Found in the CH-80 screenshots |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | todo |  |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -579,3 +580,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-74 | Erratum issues: #6 applied (CH-73) and closed; #2 closed (ESC 2025 VHD added); #3, #4, #5, #7–#12 answered: correction texts are behind the publisher's bot protection and the asecho.org PDFs predate them, so the SME is asked to paste the text, which the comment handler then applies | `CH-74: answer the erratum issues and close the resolved ones` |
 | 2026-11-29 | CH-79 | Prosthetic schema gains optional manufacturer and model (as printed in the source) for the catalogue grouping; generated types; content model doc; plan rows refined (CH-80 page design, CH-86 tricuspid tables A8–A9) | `CH-79: add manufacturer and model to the prosthetic schema` |
 | 2026-11-29 | CH-80 | Prosthetic catalogue: core logic (group from type, position → group → manufacturer → model tree, model slugs, values formatted as published, size table with footnotes, page list), prosthetic-catalogue block, generated catalogue pages through the topic route (topic markup moved to TopicPage), node 4.1 retitled and its five empty leaves removed; TS-04.7.4 done | `CH-80: prosthetic valve catalogue pages on node 4.1` |
+| 2026-11-29 | CH-87 | Report link label wrapped in one span so the inline-flex link keeps the space: 'Report a problem on GitHub' | `CH-87: fix the missing space in the report link` |
