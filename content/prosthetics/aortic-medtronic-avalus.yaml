@@ -1,0 +1,147 @@
+id: aortic-medtronic-avalus
+name: 'Medtronic Avalus'
+manufacturer: 'Medtronic'
+model: 'Avalus'
+position: aortic
+type: bioprosthetic-stented
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 17.1
+        sd: 5.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.11
+        sd: 0.25
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 14.5
+        sd: 4.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.25
+        sd: 0.25
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.1
+        sd: 3.8
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.47
+        sd: 0.32
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.7
+        sd: 4.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.57
+        sd: 0.31
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '27'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 10.3
+        sd: 4.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.77
+        sd: 0.41
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'

@@ -1,0 +1,147 @@
+id: aortic-abbott-epic
+name: 'Abbott Epic'
+manufacturer: 'Abbott'
+model: 'Epic'
+position: aortic
+type: bioprosthetic-stented
+sizes:
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 19.1
+        sd: 8.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.0
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 13.9
+        sd: 6.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.4
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.1
+        sd: 5.1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '27'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.4
+        sd: 4.1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.6
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '29'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.5
+        sd: 3.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.4
+        sd: 1.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'

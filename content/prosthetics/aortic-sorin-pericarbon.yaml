@@ -1,0 +1,131 @@
+id: aortic-sorin-pericarbon
+name: 'Sorin Pericarbon'
+manufacturer: 'Sorin'
+model: 'Pericarbon'
+position: aortic
+type: bioprosthetic-stentless
+typeLabel: 'Stentless'
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 36.5
+        sd: 9.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 28.9
+        sd: 7.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.2
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+  - size: '21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 28.0
+        sd: 13.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 23.8
+        sd: 11.1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.6
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 27.5
+        sd: 11.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 23.2
+        sd: 7.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'

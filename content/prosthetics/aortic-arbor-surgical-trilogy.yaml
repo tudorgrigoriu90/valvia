@@ -1,0 +1,89 @@
+id: aortic-arbor-surgical-trilogy
+name: 'Arbor Surgical Trilogy'
+manufacturer: 'Arbor Surgical'
+model: 'Trilogy'
+position: aortic
+type: bioprosthetic-stented
+sizes:
+  - size: '21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 21
+        sd: 8
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11
+        sd: 6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.2
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 15
+        sd: 7
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8
+        sd: 4
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'

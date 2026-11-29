@@ -1,0 +1,172 @@
+id: aortic-labcor-santiago
+name: 'Labcor Santiago'
+manufacturer: 'Labcor'
+model: 'Santiago'
+position: aortic
+type: bioprosthetic-stented
+typeLabel: 'Stented bovine pericardial'
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 18.6
+        sd: 5.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.8
+        sd: 3.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.2
+        sd: 0.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 17.5
+        sd: 6.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8.2
+        sd: 4.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 14.8
+        sd: 5.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.8
+        sd: 2.9
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.2
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+  - size: '25'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 12.3
+        sd: 3.4
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 6.8
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.1
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '56'

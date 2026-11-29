@@ -1,0 +1,68 @@
+id: aortic-edwards-duromedics
+name: 'Edwards Duromedics'
+manufacturer: 'Edwards'
+model: 'Duromedics'
+position: aortic
+type: mechanical
+typeLabel: 'Bileaflet'
+sizes:
+  - size: '21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 39.0
+        sd: 13
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '54'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 32.0
+        sd: 8.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '54'
+  - size: '25'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 26.0
+        sd: 10.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '54'
+  - size: '27'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 24.0
+        sd: 10.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '54'

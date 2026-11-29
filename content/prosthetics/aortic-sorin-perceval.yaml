@@ -1,0 +1,120 @@
+id: aortic-sorin-perceval
+name: 'Sorin Perceval'
+manufacturer: 'Sorin'
+model: 'Perceval'
+position: aortic
+type: bioprosthetic-stented
+typeLabel: 'Sutureless'
+sizes:
+  - size: 'S (21)'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 10.1
+        sd: 4.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+  - size: 'M (23)'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.4
+        sd: 5.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+  - size: 'L (25)'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8.5
+        sd: 4.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+  - size: 'XL (27)'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.7
+        sd: 4.7
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.6
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '57'

@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-88: Catalogue tables keep the source's column order when early sizes skip  |
-| Next task | CH-81: catalogue data, surgical aortic (Table A4) |
+| Last completed task | CH-81: Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) |
+| Next task | CH-82: surgical mitral prostheses (Table A5) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

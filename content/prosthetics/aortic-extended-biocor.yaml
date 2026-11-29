@@ -1,0 +1,131 @@
+id: aortic-extended-biocor
+name: 'Extended Biocor'
+manufacturer: 'St. Jude Medical'
+model: 'Extended Biocor'
+position: aortic
+type: bioprosthetic-stentless
+typeLabel: 'Stentless'
+sizes:
+  - size: '19-21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 17.5
+        sd: 6.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.6
+        sd: 3.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.4
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 14.7
+        sd: 7.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.7
+        sd: 3.8
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+  - size: '25'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 14.0
+        sd: 4.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 7.4
+        sd: 2.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '53'

@@ -1,0 +1,92 @@
+id: aortic-hancock
+name: 'Hancock'
+manufacturer: 'Medtronic'
+model: 'Hancock'
+position: aortic
+type: bioprosthetic-stented
+typeLabel: 'Stented porcine'
+sizes:
+  - size: '21'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 18.0
+        sd: 6.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.0
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'
+  - size: '23'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 16.0
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.0
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'
+  - size: '25'
+    values:
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 15.0
+        sd: 3.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 10.0
+        sd: 3.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A4
+            page: '55'

@@ -20,3 +20,31 @@ test('the catalogue topic has no detectable accessibility violations', async ({ 
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
 });
+
+// CH-81: surgical aortic prostheses from ASE 2024 Table A4.
+test('browses position → group → manufacturer → model in four taps and shows values by size', async ({ page }) => {
+  await page.goto(CATALOGUE);
+  await page.getByRole('link', { name: /^Aortic/ }).click();
+  await page.getByRole('link', { name: /^Mechanical/ }).click();
+  await page.getByRole('link', { name: /^St\. Jude Medical/ }).click();
+  await page.getByRole('link', { name: /St\. Jude Medical Regent/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('St. Jude Medical Regent');
+  const table = page.getByRole('table', { name: /St\. Jude Medical Regent: normal values by size/ });
+  await expect(table.getByRole('columnheader')).toHaveText([/Size/, /PG/, /MG/, /EOA/]);
+  const row = table.getByRole('row', { name: /^19 mm/ });
+  await expect(row.getByRole('cell')).toHaveText(['20.6 ± 12', '11.0 ± 4.9', '1.6 ± 0.4']);
+  await expect(page.locator('.source-chip summary')).toContainText('Table A4, p. 57');
+});
+
+test('model pages show caveats and have no detectable accessibility violations', async ({ page }) => {
+  await page.goto(`${CATALOGUE}aortic/bioprosthetic/other/homograft/`);
+  await expect(page.getByRole('list', { name: 'Notes' })).toContainText('As printed in the peak-gradient column');
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('search finds a valve model by name', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('searchbox').fill('Trifecta');
+  await expect(page.getByRole('link', { name: /Abbott Trifecta/ }).first()).toBeVisible();
+});

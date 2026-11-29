@@ -1,0 +1,7 @@
+id: aortic-peak-gradient
+name: Aortic valve peak gradient
+abbreviation: PG
+quantity: pressure
+unit: mmHg
+modalities: [Echo]
+synonyms: [peak gradient, peak instantaneous gradient, aortic peak gradient, prosthetic aortic peak gradient]
