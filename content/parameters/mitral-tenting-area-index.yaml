@@ -1,0 +1,8 @@
+id: mitral-tenting-area-index
+name: Mitral leaflet tenting area index
+abbreviation: Tenting area index
+quantity: indexed-area
+unit: cm²/m²
+modalities: [Echo]
+synonyms: [tenting area, indexed tenting area]
+method: Area between the mitral annular plane and the closed leaflets in mid-systole, divided by body surface area.

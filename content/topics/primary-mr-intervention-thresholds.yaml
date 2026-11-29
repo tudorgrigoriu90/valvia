@@ -7,3 +7,89 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: lv-dysfunction
+    type: threshold-list
+    tag: INTV
+    title: 'Asymptomatic severe primary MR with LV dysfunction: surgery recommended (Class I)'
+    values:
+      - parameter: lvesd
+        context: intervention-threshold
+        operator: '>='
+        value: 40
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4674' } }
+      - parameter: lvesd-index
+        context: intervention-threshold
+        operator: '>='
+        value: 20
+        unit: mm/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4674' } }
+      - parameter: lvef
+        context: intervention-threshold
+        operator: '<='
+        value: 60
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4674' } }
+  - id: risk-markers
+    type: threshold-list
+    tag: INTV
+    title: 'Asymptomatic severe primary MR without LV dysfunction: risk markers prompting intervention'
+    values:
+      - parameter: spap
+        context: intervention-threshold
+        operator: '>'
+        value: 50
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'At rest. Alone (or AF secondary to MR): MV surgery should be considered (Class IIa). Counts towards the three-criteria rule for surgical repair (Class I).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
+      - parameter: la-volume-index
+        context: intervention-threshold
+        operator: '>='
+        value: 60
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'Significant LA dilatation (or LA diameter ≥55 mm): surgical repair should be considered in low-risk patients at a Heart Valve Centre when durable repair is likely (Class IIa).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
+      - parameter: la-diameter
+        context: intervention-threshold
+        operator: '>='
+        value: 55
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Alternative to LAVI ≥60 mL/m² for significant LA dilatation.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
+  - id: three-criteria-rule
+    type: note
+    tag: CRIT
+    title: Three-criteria rule for surgical repair (Class I)
+    text: 'In low-risk asymptomatic patients with severe primary MR without LV dysfunction (LVESD below 40 mm, LVESDi below 20 mm/m² and LVEF above 60%), surgical MV repair is recommended when a durable result is likely and at least three of these are present: atrial fibrillation; SPAP at rest above 50 mmHg; LA dilatation (LAVI 60 mL/m² or more, or LA diameter 55 mm or more); concomitant secondary TR at least moderate.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
+  - id: other
+    type: note
+    tag: CRIT
+    title: Symptomatic patients and follow-up
+    text: 'MV surgery (preferably repair) is recommended in symptomatic operable patients (Class I); TEER should be considered in symptomatic, anatomically suitable patients at high surgical risk (Class IIa). Asymptomatic severe MR without intervention criteria: clinical and echo follow-up twice a year. Moderate MR with preserved LV function: yearly review with echo every 1–2 years.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.1.5', page: '4675' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '11', page: '4673' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

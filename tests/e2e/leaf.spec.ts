@@ -93,14 +93,16 @@ test('each block shows its sources; tapping a chip reveals the full citation and
 test('leaf pages with several sections have an "On this page" menu that jumps to each section', async ({ page }) => {
   await page.goto(LEAF);
   const menu = page.getByRole('navigation', { name: 'On this page' });
-  await expect(menu.getByRole('link')).toHaveText([
+  // Leading sections only: later sections come and go with content.
+  await expect(menu.getByRole('link').first()).toHaveText('Quantitative grading of chronic MR');
+  const links = await menu.getByRole('link').allTextContents();
+  expect(links.slice(0, 4)).toEqual([
     'Quantitative grading of chronic MR',
     'Semiquantitative signs',
     'Specific criteria for severe MR',
     'Specific criteria for mild MR',
-    'Note',
-    'Algorithm for integrating multiple parameters of MR severity',
   ]);
+  expect(links).toHaveLength(await page.locator('section.block[id]').count());
   await menu.getByRole('link', { name: 'Specific criteria for mild MR' }).click();
   await expect(page).toHaveURL(/#specific-criteria-mild$/);
 });

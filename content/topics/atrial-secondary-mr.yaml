@@ -7,3 +7,88 @@ order: 5
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: key-criteria
+    type: threshold-list
+    tag: CRIT
+    title: Key criteria for atrial secondary MR (all required)
+    values:
+      - parameter: lvef
+        context: diagnostic-criterion
+        operator: '>='
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Without regional wall motion abnormalities or leaflet tethering.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: lvedd
+        context: diagnostic-criterion
+        operator: '<'
+        value: 56
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        caveats: ['No or mild LV dilatation.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: lvedd
+        context: diagnostic-criterion
+        operator: '<'
+        value: 63
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        caveats: ['No or mild LV dilatation.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: lv-edv-index
+        context: diagnostic-criterion
+        operator: '<'
+        value: 71
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        caveats: ['Alternative to LV end-diastolic dimension.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: lv-edv-index
+        context: diagnostic-criterion
+        operator: '<'
+        value: 79
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        caveats: ['Alternative to LV end-diastolic dimension.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: mitral-annulus-ap-diameter
+        context: diagnostic-criterion
+        operator: '>'
+        value: 35
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+      - parameter: la-volume-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 34
+        unit: mL/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+  - id: supportive-features
+    type: note
+    tag: CRIT
+    title: Supportive features and pitfalls
+    text: 'Typical echo findings are normal leaflet morphology and motion, planar coaptation and a central jet. A history of atrial fibrillation or HFpEF supports the diagnosis. In advanced stages, late LV damage from volume overload can make atrial and ventricular SMR criteria overlap.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+  - id: management
+    type: note
+    tag: CRIT
+    title: Intervention
+    text: 'In symptomatic severe atrial SMR under optimal medical therapy, MV surgery with surgical AF ablation (if indicated) and LAA occlusion should be considered (Class IIa); TEER may be considered when not eligible for surgery (Class IIb), bearing in mind the risk of a raised gradient with planar coaptation, large jets and a limited valve area. Follow up asymptomatic severe atrial SMR at least yearly.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Criteria for the diagnosis of atrial secondary MR (ESC/EACTS 2025, Figure 12)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

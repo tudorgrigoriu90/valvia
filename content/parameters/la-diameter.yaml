@@ -1,0 +1,8 @@
+id: la-diameter
+name: LA anteroposterior diameter
+abbreviation: LA diameter
+quantity: length
+unit: mm
+modalities: [Echo]
+synonyms: [LA AP diameter, left atrial diameter, LA dimension]
+method: Parasternal long-axis or M-mode, end-systole.

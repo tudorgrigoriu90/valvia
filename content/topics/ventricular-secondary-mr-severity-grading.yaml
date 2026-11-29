@@ -50,3 +50,33 @@ blocks:
       source: ase-2017-native-regurgitation
       locator:
         page: '334'
+  - id: esc-severe-smr
+    type: threshold-list
+    tag: CRIT
+    title: 'Lower quantitative thresholds for severe secondary MR (ESC/EACTS 2025)'
+    values:
+      - parameter: eroa
+        context: diagnostic-criterion
+        operator: '>='
+        value: 30
+        unit: mm²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          ['If the regurgitant orifice is elliptical. Associated with outcome, and prognosis improves after treatment.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: regurgitant-volume
+        context: diagnostic-criterion
+        operator: '>='
+        value: 45
+        unit: mL
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['In low-flow conditions.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+  - id: assessment
+    type: note
+    tag: METH
+    title: How to assess secondary MR
+    text: 'Grade secondary MR after optimising medical therapy, in a euvolaemic and normotensive state. Lower EROA and RVol thresholds may apply because of an elliptical orifice or low flow. CMR confirms severity and measures chamber size and function; myocardial fibrosis on CMR carries a poor prognosis. Exercise echo can help when resting values are inconclusive. The other ESC criteria for severe MR are under primary MR grading.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.2', page: '4675' } }

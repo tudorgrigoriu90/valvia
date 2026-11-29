@@ -7,3 +7,85 @@ order: 6
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: teer-outcome-criteria
+    type: threshold-list
+    tag: CRIT
+    title: 'Ventricular SMR: echo criteria predicting benefit from M-TEER (Table 7)'
+    values:
+      - parameter: lvef
+        context: feasibility
+        grade: Favourable
+        operator: range
+        min: 20
+        max: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - parameter: lvesd
+        context: feasibility
+        grade: Favourable
+        operator: '<='
+        value: 70
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - parameter: spap
+        context: feasibility
+        grade: Favourable
+        operator: '<='
+        value: 70
+        unit: mmHg
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+  - id: other-table-7-criteria
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Other Table 7 criteria (all should be met)'
+    criteria:
+      - text: 'Anatomy deemed suitable for M-TEER'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'NYHA class II or higher despite optimised GDMT and CRT if indicated'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'At least one HF hospitalisation in the past year, or BNP ≥300 pg/mL or NT-proBNP ≥1000 pg/mL'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No severe RV dysfunction'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No stage D or advanced HF'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No CAD requiring revascularisation'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No severe aortic or tricuspid valve disease'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No hypertrophic, restrictive or infiltrative cardiomyopathy'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+  - id: surgical-repair-limit
+    type: threshold-list
+    tag: CRIT
+    title: Limit of isolated undersized annuloplasty
+    values:
+      - parameter: mitral-tenting-area-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1.35
+        unit: cm²/m²
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          ['Above this, reverse remodelling after annuloplasty is limited and MV replacement is usually required.']
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.2', page: '4678' } }
+  - id: recommendations
+    type: note
+    tag: CRIT
+    title: Recommendations for ventricular SMR
+    text: 'TEER is recommended (Class I) in haemodynamically stable symptomatic patients with LVEF below 50% and persistent severe ventricular SMR despite optimised GDMT and CRT, who meet the Table 7 criteria; it may be considered (Class IIb) for symptom relief in selected patients not meeting them, after evaluation for LVAD or transplant. MV surgery is recommended with CABG for severe ventricular SMR (Class I), and may be considered for moderate SMR at CABG or when TEER is unsuitable (Class IIb). Follow up every 3–6 months after intervention.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '13', page: '4677' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

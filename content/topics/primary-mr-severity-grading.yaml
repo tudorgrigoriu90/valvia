@@ -396,3 +396,64 @@ blocks:
         figure: '18'
         page: '333'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+  - id: esc-severe-criteria
+    type: threshold-list
+    tag: CRIT
+    title: 'Echocardiographic criteria for severe MR (ESC/EACTS 2025)'
+    values:
+      - parameter: vena-contracta-width
+        context: diagnostic-criterion
+        operator: '>='
+        value: 7
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['≥8 mm for biplane measurement.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: mitral-e-velocity
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1.2
+        unit: m/s
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['E-wave dominant inflow (semi-quantitative criterion).']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: mitral-lvot-vti-ratio
+        context: diagnostic-criterion
+        operator: '>'
+        value: 1.4
+        unit: '1'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: eroa
+        context: diagnostic-criterion
+        operator: '>='
+        value: 40
+        unit: mm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: regurgitant-volume
+        context: diagnostic-criterion
+        operator: '>='
+        value: 60
+        unit: mL
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - parameter: regurgitant-fraction
+        context: diagnostic-criterion
+        operator: '>='
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+  - id: esc-qualitative
+    type: note
+    tag: CRIT
+    title: 'Qualitative and other signs of severe MR (ESC/EACTS 2025)'
+    text: 'Qualitative: flail leaflet, large coaptation defect or severe tenting; large central jet; large holosystolic flow convergence zone. Semi-quantitative: systolic flow reversal in the pulmonary veins. CMR is an alternative to quantify regurgitant volume and fraction when echo measurements are inconclusive or discordant.'
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }

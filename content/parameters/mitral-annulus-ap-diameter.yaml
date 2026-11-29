@@ -1,0 +1,7 @@
+id: mitral-annulus-ap-diameter
+name: Mitral annulus anteroposterior diameter
+abbreviation: MA AP diameter
+quantity: length
+unit: mm
+modalities: [Echo]
+synonyms: [mitral annular diameter, MA dimension]
