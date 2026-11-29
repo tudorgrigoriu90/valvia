@@ -14,7 +14,7 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-92: README section "Waiting on the product owner" (the status pointed to a |
+| Last completed task | CH-93: Logo: open heart (chosen by the product owner from four heart-based op |
 | Next task | Remaining work needs the product owner (README, Waiting on the product owner) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
