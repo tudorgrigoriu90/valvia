@@ -1,0 +1,8 @@
+id: tricuspid-annulus-index
+name: Tricuspid annulus diameter index
+abbreviation: TA index
+quantity: indexed-length
+unit: mm/m²
+modalities: [Echo]
+synonyms: [indexed tricuspid annulus, TA diameter indexed]
+method: Tricuspid annulus diameter divided by body surface area.

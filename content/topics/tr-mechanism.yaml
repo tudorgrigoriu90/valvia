@@ -31,3 +31,15 @@ blocks:
           locator:
             table: '12'
             page: '346'
+  - id: phenotypes
+    type: note
+    tag: CRIT
+    title: 'Primary, secondary and CIED-related TR'
+    text: 'Primary TR (8%–10%) has an abnormal valve apparatus: endocarditis, rheumatic disease, carcinoid, congenital disease (e.g. Ebstein), radiation, myxomatous disease, trauma or iatrogenic damage. Secondary TR has normal leaflets: atrial secondary TR (mainly AF) shows marked RA and annular dilatation without significant tethering and with preserved RV size and function, pulmonary pressure and LV function; ventricular secondary TR shows annular dilatation with tethering from left heart disease, pre-capillary PH or RV disease. CIED-related TR (lead causes TR) is distinguished from CIED-associated TR (incidental lead). Advanced stages may no longer be separable.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '11.1', page: '4682' } }
+  - id: imaging
+    type: note
+    tag: METH
+    title: 'Imaging the mechanism'
+    text: 'TTE suffices in most patients; TOE when the valve apparatus is poorly seen. In intervention candidates add 3D echo and strain. CMR measures RV size and function when accurate values drive decisions. ECG-gated CT with right-heart protocols defines RA, RV, caval and right coronary anatomy for transcatheter planning.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '11.2', page: '4683' } }

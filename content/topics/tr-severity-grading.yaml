@@ -331,3 +331,65 @@ blocks:
         figure: '31'
         page: '352'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+  - id: esc-severe-criteria
+    type: threshold-list
+    tag: CRIT
+    title: 'Echocardiographic criteria for severe TR (ESC/EACTS 2025)'
+    values:
+      - parameter: pisa-radius
+        context: diagnostic-criterion
+        operator: '>='
+        value: 9
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['At a Nyquist limit of 20–30 cm/s.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: vena-contracta-width
+        context: diagnostic-criterion
+        operator: '>='
+        value: 7
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: eroa
+        context: diagnostic-criterion
+        operator: '>='
+        value: 40
+        unit: 'mm²'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: regurgitant-volume
+        context: diagnostic-criterion
+        operator: '>='
+        value: 45
+        unit: 'mL'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Printed as mL/beat.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: regurgitant-fraction
+        context: diagnostic-criterion
+        operator: '>='
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: vena-contracta-area
+        context: diagnostic-criterion
+        operator: '>='
+        value: 75
+        unit: 'mm²'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['3D vena contracta area.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+  - id: esc-qualitative
+    type: note
+    tag: CRIT
+    title: 'Qualitative and other signs of severe TR (ESC/EACTS 2025)'
+    text: 'Qualitative: flail leaflet, large coaptation defect or severe tenting; large central jet; large holosystolic flow convergence zone; dense, triangular CW Doppler signal with early peaking. Semi-quantitative: systolic flow reversal in the hepatic veins. Grade TR in a euvolaemic state with optimised pressures; an intervention should be considered as soon as TR is severe, without waiting for massive or torrential grades.'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '11.2', page: '4683' } }

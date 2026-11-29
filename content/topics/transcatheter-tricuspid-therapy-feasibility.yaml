@@ -7,3 +7,16 @@ order: 3
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: indication
+    type: note
+    tag: CRIT
+    title: 'Who should be considered'
+    text: 'Transcatheter TV treatment should be considered (Class IIa) to improve quality of life and RV remodelling in high-risk patients with symptomatic severe TR despite optimal medical therapy, without severe RV dysfunction or pre-capillary PH. Transcatheter replacement had higher rates of major bleeding (15%) and new pacemakers (about one quarter of pacemaker-naive patients) than repair.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 9', page: '4687' } }
+  - id: anatomy
+    type: note
+    tag: CRIT
+    title: 'Anatomical eligibility'
+    text: 'A Heart Team with tricuspid expertise assesses jet location, coaptation gap, leaflet tethering and possible interference with a pacing lead; ECG-gated CT is crucial for suitability and device sizing. Lead repositioning or extraction may be considered before intervention to improve TR or avoid lead jailing. The guideline gives no numeric anatomical cut-offs in the main text.'
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '17', page: '4686' } }

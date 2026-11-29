@@ -7,3 +7,215 @@ order: 2
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: annulus-dilatation
+    type: threshold-list
+    tag: INTV
+    title: 'Tricuspid annulus dilatation at left-sided valve surgery'
+    values:
+      - parameter: tricuspid-annulus-diameter
+        context: intervention-threshold
+        operator: '>='
+        value: 40
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats:
+          [
+            'With mild secondary TR: concomitant TV repair may be considered (Class IIb). Moderate TR: repair should be considered (IIa); severe TR: TV surgery recommended (I).',
+          ]
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 9', page: '4687' } }
+      - parameter: tricuspid-annulus-index
+        context: intervention-threshold
+        operator: '>'
+        value: 21
+        unit: 'mm/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Alternative to an annulus diameter of 40 mm or more.']
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 9', page: '4687' } }
+  - id: rv-dilatation
+    type: threshold-list
+    tag: CRIT
+    title: 'RV dilatation in severe TR (upper limits of normal)'
+    values:
+      - parameter: rv-basal-diameter-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 24
+        unit: 'mm/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['RV-focused apical view.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-mid-diameter-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 21
+        unit: 'mm/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['RV-focused apical view.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: tricuspid-annulus-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 21
+        unit: 'mm/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-edv-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 95
+        unit: 'mL/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-esv-index
+        context: diagnostic-criterion
+        operator: '>'
+        value: 37
+        unit: 'mL/m²'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+  - id: rv-dysfunction
+    type: grading-table
+    tag: GRADE
+    title: 'RV dysfunction in severe TR (conservative thresholds)'
+    grades: ['RV dysfunction', 'Severe RV dysfunction']
+    values:
+      - parameter: tapse
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<'
+        value: 17
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: tapse
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<'
+        value: 10
+        unit: 'mm'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: tricuspid-annular-s-prime
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<'
+        value: 10
+        unit: 'cm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Tissue Doppler.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: tricuspid-annular-s-prime
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<'
+        value: 6
+        unit: 'cm/s'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Tissue Doppler.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-free-wall-strain
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<'
+        value: 23
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Absolute value (magnitude) as published; strain is negative.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-free-wall-strain
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<'
+        value: 11
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Absolute value (magnitude) as published; strain is negative.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-global-longitudinal-strain
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<'
+        value: 21
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Absolute value (magnitude) as published; strain is negative.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-global-longitudinal-strain
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<'
+        value: 9
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Absolute value (magnitude) as published; strain is negative.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-3d-ef
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-3d-ef
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<'
+        value: 35
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-fractional-area-change
+        context: grading
+        grade: 'RV dysfunction'
+        operator: '<='
+        value: 35
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+      - parameter: rv-fractional-area-change
+        context: grading
+        grade: 'Severe RV dysfunction'
+        operator: '<='
+        value: 22
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
+  - id: rv-thresholds-use
+    type: note
+    tag: METH
+    title: 'Why these RV thresholds'
+    text: 'RV function is often overestimated in severe TR, so conservative thresholds are used to detect early dysfunction; severe dysfunction thresholds flag high-risk or possibly futile interventions. Use CMR when accurate RV size and function drive the decision. Echo often underestimates pulmonary pressure in severe TR: right heart catheterisation is recommended in all intervention candidates (severe PH: PVR above 5 WU or mPAP above 35 mmHg).'
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '11.2', page: '4683' } }
+  - id: recommendations
+    type: note
+    tag: CRIT
+    title: 'Indications for intervention'
+    text: 'Without left-sided surgery: TV surgery (repair whenever possible) is recommended in symptomatic severe primary TR without severe RV dysfunction or severe PH (Class I); it should be considered in asymptomatic severe primary TR with RV dilatation or deteriorating RV function, and in severe secondary TR that is symptomatic or with RV dilatation or deterioration, without severe LV/RV dysfunction or PH (Class IIa). With left-sided valve surgery: TV surgery for severe TR (Class I), repair for moderate TR (Class IIa). Follow moderate or severe TR at least every 6 months.'
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 9', page: '4687' } }
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: 'Management of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 17)'
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '17', page: '4686' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194

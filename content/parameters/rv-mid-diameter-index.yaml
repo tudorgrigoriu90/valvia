@@ -1,0 +1,8 @@
+id: rv-mid-diameter-index
+name: RV mid-cavity diameter index
+abbreviation: RVD2 index
+quantity: indexed-length
+unit: mm/m²
+modalities: [Echo]
+synonyms: [RV mid diameter indexed, RVD2i]
+method: RV mid-cavity diameter (RV-focused apical view) divided by body surface area.
