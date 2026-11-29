@@ -14,7 +14,7 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-90: Plan sync after the catalogue: FT-03.8 status, SME questions in issue  |
+| Last completed task | CH-91: Fix: catalogue count in the plan is 103 entries, not 129 (written with |
 | Next task | Remaining work needs the product owner (see README) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
