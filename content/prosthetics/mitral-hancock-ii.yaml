@@ -1,0 +1,318 @@
+id: mitral-hancock-ii
+name: 'Hancock II'
+manufacturer: 'Medtronic'
+model: 'Hancock II'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 8.3
+        sd: 1.71
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 2.1
+        sd: 0.28
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 76
+        sd: 19.8
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.42
+        sd: 0.29
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.1
+        sd: 1.33
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 2
+        sd: 0.28
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 81
+        sd: 18.9
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.62
+        sd: 0.47
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.7
+        sd: 2.20
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.31
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 77
+        sd: 15.1
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.83
+        sd: 0.68
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.0
+        sd: 1.58
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.32
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 76
+        sd: 12.1
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.70
+        sd: 0.41
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.5
+        sd: 1.64
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.50
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 65
+        sd: 8.7
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.71
+        sd: 0.77
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - 'Table A5 prints the same values for Hancock II and Medtronic Mosaic.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'

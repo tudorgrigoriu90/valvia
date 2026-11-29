@@ -1,0 +1,7 @@
+id: mitral-peak-gradient
+name: Mitral valve peak gradient
+abbreviation: PG
+quantity: pressure
+unit: mmHg
+modalities: [Echo]
+synonyms: [mitral peak gradient, peak transmitral gradient, prosthetic mitral peak gradient]

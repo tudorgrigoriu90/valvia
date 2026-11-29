@@ -1,0 +1,120 @@
+id: mitral-medtronic-intact-porcine
+name: 'Medtronic Intact Porcine'
+manufacturer: 'Medtronic'
+model: 'Intact Porcine'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.5
+        sd: 0.51
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.6
+        sd: 0.22
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.2
+        sd: 1.44
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.6
+        sd: 0.26
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4
+        sd: 1.3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.4
+        sd: 0.24
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '35'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.2
+        sd: 1.77
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.5
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'

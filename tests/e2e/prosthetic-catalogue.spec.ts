@@ -48,3 +48,17 @@ test('search finds a valve model by name', async ({ page }) => {
   await page.getByRole('searchbox').fill('Trifecta');
   await expect(page.getByRole('link', { name: /Abbott Trifecta/ }).first()).toBeVisible();
 });
+
+// CH-82: surgical mitral prostheses from ASE 2024 Table A5.
+test('shows surgical mitral prostheses with gradients, velocity, PHT and EOA', async ({ page }) => {
+  await page.goto(`${CATALOGUE}mitral/mechanical/st-jude-medical/st-jude-medical/`);
+  const table = page.getByRole('table', { name: /St\. Jude Medical: normal values by size/ });
+  await expect(table.getByRole('columnheader')).toHaveText([/Size/, /PG/, /MG/, /velocity|Vmax|Peak/i, /PHT/, /EOA/]);
+  await expect(table.getByRole('row', { name: /^23 mm/ }).getByRole('cell')).toHaveText([
+    '–',
+    '4.0',
+    '1.5',
+    '160',
+    '1.0',
+  ]);
+});

@@ -1,0 +1,90 @@
+id: mitral-medtronic-hall
+name: 'Medtronic-Hall'
+manufacturer: 'Medtronic'
+model: 'Medtronic-Hall'
+position: mitral
+type: mechanical
+typeLabel: 'Tilting disk'
+sizes:
+  - size: '27'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 1.4
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean
+        mean: 78
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '29'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.57
+        sd: 0.1
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 69
+        sd: 15
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '31'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.45
+        sd: 0.12
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 77
+        sd: 17
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'

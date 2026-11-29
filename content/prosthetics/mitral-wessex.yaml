@@ -1,0 +1,90 @@
+id: mitral-wessex
+name: 'Wessex'
+manufacturer: 'Wessex'
+model: 'Wessex'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.69
+        sd: 0.61
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.66
+        sd: 0.17
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 83
+        sd: 19
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.31
+        sd: 0.83
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.41
+        sd: 0.25
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 80
+        sd: 21
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'

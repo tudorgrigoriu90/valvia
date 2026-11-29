@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-81: Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) |
-| Next task | CH-82: surgical mitral prostheses (Table A5) |
+| Last completed task | CH-82: Catalogue data: surgical mitral prostheses (Table A5) |
+| Next task | CH-83: transcatheter aortic valves (Tables A1–A3) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Quick start

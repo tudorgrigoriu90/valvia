@@ -1,0 +1,147 @@
+id: mitral-edwards-mitris
+name: 'Edwards Mitris'
+manufacturer: 'Edwards'
+model: 'Mitris'
+position: mitral
+type: bioprosthetic-stented
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.9
+        sd: 1.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.1
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.1
+        sd: 1.4
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.2
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.1
+        sd: 1.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.6
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.9
+        sd: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.4
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.3
+        sd: 1.4
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.7
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'

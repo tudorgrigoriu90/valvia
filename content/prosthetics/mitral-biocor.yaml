@@ -1,0 +1,68 @@
+id: mitral-biocor
+name: 'Biocor'
+manufacturer: 'St. Jude Medical'
+model: 'Biocor'
+position: mitral
+type: bioprosthetic-stentless
+typeLabel: 'Stentless bioprosthesis'
+sizes:
+  - size: '27'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 13
+        sd: 1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '29'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 14
+        sd: 2.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '31'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 11.5
+        sd: 0.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '33'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 12
+        sd: 0.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'

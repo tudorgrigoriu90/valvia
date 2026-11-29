@@ -1,0 +1,159 @@
+id: mitral-carpentier-edwards
+name: 'Carpentier-Edwards'
+manufacturer: 'Carpentier-Edwards'
+model: 'Carpentier-Edwards'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6
+        sd: 2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.3
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 98
+        sd: 28
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.7
+        sd: 2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.76
+        sd: 0.27
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 92
+        sd: 14
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.4
+        sd: 2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.54
+        sd: 0.15
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 92
+        sd: 19
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6
+        sd: 3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 93
+        sd: 12
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '59'

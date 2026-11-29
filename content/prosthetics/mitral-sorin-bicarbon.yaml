@@ -1,0 +1,224 @@
+id: mitral-sorin-bicarbon
+name: 'Sorin Bicarbon'
+manufacturer: 'Sorin'
+model: 'Bicarbon'
+position: mitral
+type: mechanical
+typeLabel: 'Bileaflet'
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 15
+        sd: 0.25
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4
+        sd: 0.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.95
+        sd: 0.02
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 70
+        sd: 1
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '27'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 11
+        sd: 2.75
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4
+        sd: 0.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.65
+        sd: 0.21
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 82
+        sd: 20
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '29'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 12
+        sd: 3
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4
+        sd: 1.25
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.73
+        sd: 0.22
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 80
+        sd: 14
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '31'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 10
+        sd: 1.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4
+        sd: 1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.66
+        sd: 0.11
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 83
+        sd: 14
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'

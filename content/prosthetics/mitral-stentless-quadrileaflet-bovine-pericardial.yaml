@@ -1,0 +1,114 @@
+id: mitral-stentless-quadrileaflet-bovine-pericardial
+name: 'Stentless quadrileaflet bovine pericardial'
+position: mitral
+type: bioprosthetic-stentless
+typeLabel: 'Stentless bioprosthesis'
+sizes:
+  - size: '26'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 2.2
+        sd: 1.7
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 1.6
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 103
+        sd: 31
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.7
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '28'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.58
+        sd: 0.25
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.6
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+  - size: '30'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.42
+        sd: 0.32
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.3
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '61'

@@ -1,0 +1,168 @@
+id: mitral-mitroflow
+name: 'Mitroflow'
+manufacturer: 'Mitroflow'
+model: 'Mitroflow'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean
+        mean: 6.9
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 2.0
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean
+        mean: 90
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.07
+        sd: 0.91
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 1.5
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 90
+        sd: 20
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.5
+        sd: 1.65
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.43
+        sd: 0.29
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 102
+        sd: 21
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.85
+        sd: 0.81
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.32
+        sd: 0.26
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 91
+        sd: 22
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'

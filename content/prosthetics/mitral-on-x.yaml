@@ -1,0 +1,131 @@
+id: mitral-on-x
+name: 'On-X'
+manufacturer: 'MCRI'
+model: 'On-X'
+position: mitral
+type: mechanical
+typeLabel: 'Bileaflet'
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 11.5
+        sd: 3.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.3
+        sd: 2.1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.9
+        sd: 1.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '27-29'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 10.3
+        sd: 4.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.5
+        sd: 1.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.2
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '31-33'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 9.8
+        sd: 3.8
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.8
+        sd: 2.4
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.5
+        sd: 1.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'

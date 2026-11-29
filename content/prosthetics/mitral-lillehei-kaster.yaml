@@ -1,0 +1,116 @@
+id: mitral-lillehei-kaster
+name: 'Lillehei-Kaster'
+manufacturer: 'Lillehei-Kaster'
+model: 'Lillehei-Kaster'
+position: mitral
+type: mechanical
+typeLabel: 'Tilting disk'
+sizes:
+  - size: '18'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 1.7
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean
+        mean: 140
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '20'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean
+        mean: 1.7
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean
+        mean: 67
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '22'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.56
+        sd: 0.09
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 94
+        sd: 22
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+  - size: '25'
+    values:
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.38
+        sd: 0.27
+        unit: 'm/s'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 124
+        sd: 46
+        unit: 'ms'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '60'

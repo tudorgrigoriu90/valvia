@@ -1,0 +1,169 @@
+id: mitral-bioflo-pericardial
+name: 'Bioflo pericardial'
+manufacturer: 'Bioflo'
+model: 'Bioflo pericardial'
+position: mitral
+type: bioprosthetic-stented
+typeLabel: 'Stented bioprosthesis'
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 10
+        sd: 2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.3
+        sd: 1.5
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2
+        sd: 0.1
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '27'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 9.5
+        sd: 2.6
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.4
+        sd: 1.2
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2
+        sd: 0.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '29'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean-sd
+        mean: 5
+        sd: 2.8
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.6
+        sd: 1
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.4
+        sd: 0.2
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+  - size: '31'
+    values:
+      - parameter: mitral-peak-gradient
+        statistic: mean
+        mean: 4.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: mitral-mean-gradient
+        statistic: mean
+        mean: 2.0
+        unit: 'mmHg'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 2.3
+        unit: 'cm²'
+        modality: Echo
+        population:
+          ageGroup: adult
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            table: A5
+            page: '58'

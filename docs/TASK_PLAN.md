@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-81 Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) |
-| Next up | CH-82: surgical mitral prostheses (Table A5) |
+| Last completed | CH-82 Catalogue data: surgical mitral prostheses (Table A5) |
+| Next up | CH-83: transcatheter aortic valves (Tables A1–A3) |
 
 ## Next up: R0 sequence
 
@@ -373,7 +373,7 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-79 | Prosthetic catalogue schema: manufacturer and model fields | 1 | done | Extends TS-02.2.8; the group (bioprosthetic / mechanical / transcatheter) follows from `type` |
 | CH-80 | Prosthetic catalogue logic and pages: node 4.1 becomes the catalogue (its five empty leaves removed); position → group → manufacturer → model → size table (TS-04.7.4) | 3 | done |  |
 | CH-81 | Catalogue data: surgical aortic prostheses (ASE 2024 Table A4) | 3 | done | SME to confirm: group for models without a printed type (Epic, Trifecta, Trilogy, 3F Enable, Inspiris Resilia, Intuity, Edwards Mosaic, Avalus, Perceval → bioprosthetic); homograft peak gradients 1.7 / 1.4 mmHg as printed |
-| CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | todo |  |
+| CH-82 | Catalogue data: surgical mitral prostheses (Table A5) | 2 | done | SME to confirm: Hancock II and Medtronic Mosaic rows identical as printed (caveat on both); group for Epic, Mitris, Mosaic (type not printed) |
 | CH-83 | Catalogue data: transcatheter aortic valves (Tables A1–A3) | 2 | todo |  |
 | CH-86 | Catalogue data: tricuspid prostheses, transcatheter ViV/ViR (Table A8) and surgical (Table A9) | 1 | todo | Found while reading the appendix |
 | CH-85 | Handler: never treat Claude's own comments (posted via the product owner's account) as instructions | 0 | done | Found before the first handler run |
@@ -584,3 +584,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-87 | Report link label wrapped in one span so the inline-flex link keeps the space: 'Report a problem on GitHub' | `CH-87: fix the missing space in the report link` |
 | 2026-11-29 | CH-88 | Model tables order their columns as in the source (topological merge of each size's left-to-right order, ties by first appearance), so a column first used in a later size keeps its place | `CH-88: keep the source column order in catalogue tables` |
 | 2026-11-29 | CH-81 | Catalogue data from ASE 2024 Table A4 (pp. 53–58): 49 surgical aortic prostheses, peak/mean gradient and EOA by size as printed (new parameter aortic-peak-gradient); manufacturer as printed (Hancock, Biocor, Intact grouped by the maker printed in Tables A5/A9); E2E journey in four taps, caveat, axe, search | `CH-81: add surgical aortic prostheses from ASE 2024 Table A4` |
+| 2026-11-29 | CH-82 | Catalogue data from ASE 2024 Table A5 (pp. 58–62): 30 surgical mitral prostheses with peak/mean gradient, peak velocity, PHT and EOA by size as printed (new parameter mitral-peak-gradient); Hancock II and Medtronic Mosaic print identical values (caveat on both); E2E | `CH-82: add surgical mitral prostheses from ASE 2024 Table A5` |
