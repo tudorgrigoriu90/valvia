@@ -12,7 +12,10 @@ const upcoming = navigation.roots().filter((root) => !navigation.isVisible(root.
 const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation.categories(root.id).includes(id)));
 ---
 
-<Base title="Valvia">
+<Base
+  title="Valvia"
+  description="Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. Not yet clinically reviewed: verify every value against the original guideline."
+>
   <h1>Echo reference values</h1>
   <p class="lead">
     Cut-off and reference values from ESC (incl. EACVI) and ASE documents, each with its source. Where societies

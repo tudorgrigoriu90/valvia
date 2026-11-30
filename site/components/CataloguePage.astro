@@ -3,6 +3,7 @@
 import type { CataloguePage } from '../../core/prosthetics/catalogue';
 import { modelTable } from '../../core/prosthetics/catalogue';
 import { withBase } from '../../core/site/base-path';
+import { catalogueDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
 import { describeLocator } from '../../core/values/criteria';
 import Base from '../layouts/Base.astro';
@@ -66,9 +67,35 @@ const citations =
       }));
 const review = reviewStatus(catalogue.topic);
 const context = crumbs.map((c) => c.label).join(' › ');
+const listed =
+  page.kind === 'position'
+    ? position.groups.map((g) => g.label)
+    : page.kind === 'group'
+      ? (group?.manufacturers.map((m) => m.label) ?? [])
+      : page.kind === 'manufacturer'
+        ? (manufacturer?.models.map((m) => m.name) ?? [])
+        : [...new Set(table?.rows.map((row) => row.size) ?? [])];
+// Every model on this page or below it, for the cited sources in the description.
+const groupsBelow = group !== undefined ? [group] : position.groups;
+const manufacturersBelow = manufacturer !== undefined ? [manufacturer] : groupsBelow.flatMap((g) => g.manufacturers);
+const valves = valve !== undefined ? [valve] : manufacturersBelow.flatMap((m) => m.models);
+const description = catalogueDescription({
+  title,
+  context:
+    page.kind === 'model' ? [position.label, group?.label, manufacturer?.label].filter((l) => l !== undefined) : [],
+  items: listed,
+  model: page.kind === 'model',
+  sources: [...new Set(valves.flatMap((v) => v.sizes.flatMap((s) => s.values.map((x) => x.citation.source))))].flatMap(
+    (id) => {
+      const found = bundle.sources.get(id);
+      return found === undefined ? [] : [found];
+    },
+  ),
+  reviewed: review.reviewed,
+});
 ---
 
-<Base title={title}>
+<Base title={title} description={description}>
   <nav aria-label="Breadcrumb" class="breadcrumbs">
     <ol>
       <li>

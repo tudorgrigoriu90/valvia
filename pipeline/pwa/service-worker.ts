@@ -5,7 +5,8 @@
  */
 import { createHash } from 'node:crypto';
 
-const EXCLUDED = /(^|\/)sw\.js$|\.map$/;
+/** Not needed offline: the worker itself, source maps, and files only crawlers and link previews read (CH-96). */
+const EXCLUDED = /(^|\/)sw\.js$|\.map$|^og-image\.png$|^sitemap\.xml$/;
 
 export function precacheUrls(files: readonly string[], base: string): string[] {
   return files

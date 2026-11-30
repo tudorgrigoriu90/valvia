@@ -25,6 +25,10 @@ const builtOn = new Date().toISOString().slice(0, 10);
 const analytics = analyticsConfig(process.env);
 const csp = contentSecurityPolicy(analytics);
 const pageTitle = title === 'Valvia' ? title : `${title} · Valvia`;
+// CH-96: canonical URL and link previews; Astro.site comes from VALVIA_SITE (astro.config.mjs).
+const site = Astro.site ?? new URL('https://tudorgrigoriu90.github.io');
+const canonical = noindex ? undefined : new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(withBase(base, 'og-image.png'), site).href;
 ---
 
 <!doctype html>
@@ -35,6 +39,18 @@ const pageTitle = title === 'Valvia' ? title : `${title} · Valvia`;
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
+    {canonical !== undefined && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Valvia" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical !== undefined && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Valvia: echocardiography reference values from ESC/EACVI and ASE" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />

@@ -19,7 +19,9 @@ import Base from '../layouts/Base.astro';
 import { parameterAnchorBlocks } from '../../core/navigation/anchors';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { searchTerms } from '../../core/navigation/search-terms';
+import { topicDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
+import { blockCitations } from '../../core/values/citations';
 import { differingValues, leafView } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
@@ -46,9 +48,21 @@ const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
 const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
 const missingCategories =
   pageCategories.length === 0 ? [] : CATEGORIES.filter(({ id }) => !pageCategories.includes(id));
+const description = topicDescription({
+  title: topic.title,
+  context: navigation.ancestors(topic.id).map((node) => node.title),
+  sources: blocks
+    .flatMap((block) => blockCitations(block))
+    .flatMap(({ source }) => {
+      const found = bundle.sources.get(source);
+      return found === undefined ? [] : [found];
+    }),
+  children: children.map((child) => child.title),
+  reviewed: review.reviewed,
+});
 ---
 
-<Base title={topic.title}>
+<Base title={topic.title} description={description}>
   <Breadcrumbs topic={topic} />
   <article
     data-pagefind-body={indexed ? '' : undefined}

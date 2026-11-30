@@ -7,11 +7,11 @@ All domain logic (loading, validation, units, discrepancies, history) is importe
 |---|---|
 | `pages/` | Routes: `index.astro` (home), `[...path].astro` (one page per visible topic, URL = slugs from the root), `404.astro` |
 | `lib/content.ts` | Loads content once with the shared loader; the build fails on content errors |
-| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only) |
+| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only), canonical URL and Open Graph tags (CH-96; descriptions from `core/site/seo.ts`) |
 | `components/` | `Logo`, `ReviewBanner` (decision PO-3: "Not yet clinically reviewed"), `Breadcrumbs`, `TopicList` |
 | `styles/global.css` | Design tokens (colours, spacing, radius, fonts) and base styles; light/dark via `prefers-color-scheme` |
 | `lib/csp.ts` | Content Security Policy (ADR 0002/0004), emitted only in production builds |
-| `public/` | Static files copied as-is (icon); `robots.txt` and `sitemap.xml` are written after the build by `pipeline/seo` |
+| `public/` | Static files copied as-is (icon, social preview `og-image.png` from [`docs/assets`](../docs/assets/README.md)); `robots.txt` and `sitemap.xml` are written after the build by `pipeline/seo` |
 
 Configuration: [`astro.config.mjs`](../astro.config.mjs). Base path and origin come from `VALVIA_BASE` and `VALVIA_SITE` (ADR 0002).
 

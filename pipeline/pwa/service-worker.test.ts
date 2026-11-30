@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { precacheUrls, renderServiceWorker, versionOf } from './service-worker';
 
 describe('precacheUrls (TS-05.3.2)', () => {
-  it('maps built files to URLs under the base path, directory pages to their folder URL', () => {
+  it('maps built files to URLs under the base path, directory pages to their folder URL; crawler-only files stay out', () => {
     expect(
       precacheUrls(
         [
@@ -15,6 +15,8 @@ describe('precacheUrls (TS-05.3.2)', () => {
           'sw.js',
           'robots.txt',
           'x.map',
+          'og-image.png',
+          'sitemap.xml',
         ],
         '/valvia/',
       ),

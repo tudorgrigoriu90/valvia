@@ -395,7 +395,7 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 |---|---|---|---|---|
 | CH-94 | Plan update and decision PO-10 (index all pages while draft); hazard H10 and go-live checklist | 0 | done |  |
 | CH-95 | Indexable site: drop the site-wide `noindex` (404 stays `noindex`), `robots.txt` (all crawlers, AI crawlers included) and `sitemap.xml` with absolute URLs | 1 | done | Replaces CH-59 |
-| CH-96 | Per-page metadata: canonical URL, descriptions from content (draft status and "verify against the guideline" in the text), Open Graph and Twitter tags | 1 | todo |  |
+| CH-96 | Per-page metadata: canonical URL, descriptions from content (draft status and "verify against the guideline" in the text), Open Graph and Twitter tags | 1 | done |  |
 | CH-97 | Structured data (JSON-LD): WebSite, MedicalWebPage with cited sources, BreadcrumbList; data blocks only, CSP unchanged | 1 | todo |  |
 | CH-98 | `llms.txt`: site summary, rules of use and the topic list for AI assistants | 1 | todo |  |
 | CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | todo | Token and verification need the product owner |
@@ -614,3 +614,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-93 | Logo: open-top heart that also reads as a V, in the header and the app icon (white on #0b5c8c); chosen by the product owner from four heart-based options | `CH-93: replace the logo with the open heart mark` |
 | 2026-11-30 | CH-94 | Change request 2026-11-30 planned (CH-94 to CH-99): decision PO-10 (index every page while draft; labels stay), CH-59 superseded, hazard H10 control and go-live checklist updated | `CH-94: plan SEO and analytics, record PO-10` |
 | 2026-11-30 | CH-95 | Site indexable (PO-10): site-wide noindex removed, 404 keeps noindex (Base `noindex` prop); post-build pipeline/seo writes sitemap.xml (absolute URLs, pages without noindex, so redirects are left out) and robots.txt (all crawlers incl. AI, sitemap link); ADR 0002 amended; E2E for robots, sitemap and 404 | `CH-95: make the site indexable with robots.txt and a sitemap` |
+| 2026-11-30 | CH-96 | Per-page metadata: canonical URL (absolute, from VALVIA_SITE), descriptions from content (place, cited documents newest first, subtopics or catalogue sizes, 'Not yet clinically reviewed: verify every value against the original guideline'), Open Graph and Twitter tags with a 1200×630 social preview (source in docs/assets, not precached); 404 without canonical; unit tests and E2E | `CH-96: canonical URLs, content descriptions and Open Graph tags` |
