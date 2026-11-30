@@ -2,7 +2,7 @@
 
 > **Purpose:** the gate between the draft beta and a public launch of Valvia (TS-08.8). Every box must be ticked, or
 > explicitly waived by the product owner with a note in the [decision log](../decisions/README.md).
-> **Audience:** product owner, engineer, SME. **Last updated:** 2026-11-13
+> **Audience:** product owner, engineer, SME. **Last updated:** 2026-11-30
 > Boxes ticked below were verified on the date shown; everything else is open.
 
 ## 1. Regulatory and legal
@@ -20,7 +20,7 @@
 - [ ] Hazards H1 and H5 in the [hazard log](../safety/hazard-log.md) moved to L1 after the review (engineer).
 - [ ] Topics still in draft are either hidden or clearly labelled "Not yet clinically reviewed" (decision by PO).
 - [ ] Open SME questions in the [taxonomy](../product/valvia-taxonomy.md) (e.g. F7) answered or their topics left empty (SME).
-- [ ] Search-engine indexing enabled for published topics only (CH-59) (engineer).
+- [ ] Search-engine indexing on for every page (PO-10, CH-95); site registered in Google Search Console and Bing Webmaster Tools, sitemap submitted (CH-99) (PO).
 
 ## 3. Quality gates (automated, every push)
 

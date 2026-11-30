@@ -1,7 +1,7 @@
 # Hazard log
 
 > **Purpose:** list what could go wrong with a value Valvia shows, how each hazard is controlled, and how the control is verified (TS-07.3.1).
-> **Audience:** engineer, SME, Claude Code sessions, anyone assessing Valvia's safety. **Last updated:** 2026-11-13
+> **Audience:** engineer, SME, Claude Code sessions, anyone assessing Valvia's safety. **Last updated:** 2026-11-30
 > **Related:** [`CLAUDE.md`](../../CLAUDE.md) §6 (coverage targets) and §12 (content rules), [content guide](../content-guide.md), [units](../units.md).
 
 Valvia is a lookup aid, not a medical device (intended use on the About page): it shows published cut-off and reference values with
@@ -35,7 +35,7 @@ value** and acting on it. Every hazard below is about that path.
 | H7 | **Disagreement hidden** (one society's value shown as if it were the only one) | One value picked when sources differ | S3 | Discrepancies between current sources are detected at build time and shown side by side with a marker; never resolved by picking one | [`discrepancy.test.ts`](../../core/discrepancy/discrepancy.test.ts) (100 %), [`leaf.test.ts`](../../core/view/leaf.test.ts) | L1 |
 | H8 | **TEE or stress value read as a resting TTE value** | Technique not recorded | S3 | `technique` field (TTE default, TEE, stress); TEE and stress values form their own categories | [`validate-value.test.ts`](../../core/content/validate-value.test.ts), [`category.test.ts`](../../core/population/category.test.ts) | L1 |
 | H9 | **CT/CMR value read as an echo value** | Modality ignored | S2 | `modality` required; CT and CMR values carry a text badge | [`modality.spec.ts`](../../tests/e2e/modality.spec.ts) | L1 |
-| H10 | **Unreviewed content trusted as reviewed** | Draft status not visible | S3 | Site-wide banner and per-page "Not yet clinically reviewed" label for draft topics; no indexing by search engines while draft | [`version.test.ts`](../../core/site/version.test.ts), [`layout.spec.ts`](../../tests/e2e/layout.spec.ts) | L1 |
+| H10 | **Unreviewed content trusted as reviewed** | Draft status not visible | S3 | Site-wide banner and per-page "Not yet clinically reviewed" label for draft topics, also seen by visitors arriving from a search engine (pages are indexed, PO-10); search snippets say the content is not yet reviewed and to verify against the guideline | [`version.test.ts`](../../core/site/version.test.ts), [`layout.spec.ts`](../../tests/e2e/layout.spec.ts) | L1 |
 | H11 | **Stale content offline** after an update | Service worker keeps an old version | S2 | Pages network-first; "New content available" prompt; content version and build date in every footer | [`pwa.spec.ts`](../../tests/e2e/pwa.spec.ts), [`register-sw.ts`](../../site/scripts/register-sw.ts) | L1 |
 | H12 | **Value attributed to the wrong source or location** | Citation or locator wrong | S2 | Every value cites a registered source and a locator; source chips show the full citation and DOI | [`registry-rules.test.ts`](../../core/sources/registry-rules.test.ts), [`leaf.spec.ts`](../../tests/e2e/leaf.spec.ts) | L2 |
 | H13 | **Non-society source** used | A value from a paper or manufacturer chart | S2 | Allowlist of societies in the registry rules; CI rejects other issuers | [`registry-rules.test.ts`](../../core/sources/registry-rules.test.ts) | L1 |

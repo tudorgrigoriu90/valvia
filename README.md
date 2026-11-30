@@ -5,7 +5,7 @@ Quick lookup of echocardiography reference and cut-off values (adult and paediat
 are shown side by side, and superseded values stay visible as "Previous recommendations".
 Mobile first, works offline, static site on GitHub Pages.
 
-Live site: <https://tudorgrigoriu90.github.io/valvia/>
+Live site: <https://valvia-echo.se/>
 
 > **Disclaimer:** Valvia is a reference aid, not a medical device. Always verify values against the original guideline.
 
@@ -14,8 +14,8 @@ Live site: <https://tudorgrigoriu90.github.io/valvia/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-93: Logo: open heart (chosen by the product owner from four heart-based op |
-| Next task | Remaining work needs the product owner (README, Waiting on the product owner) |
+| Last completed task | CH-94: plan SEO and analytics; decision PO-10 (index every page while draft) |
+| Next task | CH-95: indexable site, robots.txt and sitemap.xml |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

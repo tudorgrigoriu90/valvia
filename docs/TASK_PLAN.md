@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-11-29
+> **Last updated:** 2026-11-30
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -386,11 +386,25 @@ add the SME as code owner and replace the logo. ESC content from the supplied PD
 | CH-93 | Logo: open heart (chosen by the product owner from four heart-based options; the leaf V looked bad) | 0 | done |  |
 | CH-84 | Catalogue data: transcatheter mitral (Table A6) and pulmonary prostheses (Table A7) | 1 | done | Not entered: Contegra and Medtronic conduits, Alterra and Harmony (sizes or 'No data' only); Melody → Medtronic and SAPIEN → Edwards not printed (SME to confirm) |
 
+## Change request 2026-11-30 (SEO and analytics, decision PO-10)
+
+The product owner asked (2026-11-30) for view counts and for search engines and AI assistants to find the site. Chosen:
+index every page now (PO-10) and Cloudflare Web Analytics (already supported by TS-07.5.1; needs the token).
+
+| Key | Summary | SP | Status | Notes |
+|---|---|---|---|---|
+| CH-94 | Plan update and decision PO-10 (index all pages while draft); hazard H10 and go-live checklist | 0 | done |  |
+| CH-95 | Indexable site: drop the site-wide `noindex` (404 stays `noindex`), `robots.txt` (all crawlers, AI crawlers included) and `sitemap.xml` with absolute URLs | 1 | todo | Replaces CH-59 |
+| CH-96 | Per-page metadata: canonical URL, descriptions from content (draft status and "verify against the guideline" in the text), Open Graph and Twitter tags | 1 | todo |  |
+| CH-97 | Structured data (JSON-LD): WebSite, MedicalWebPage with cited sources, BreadcrumbList; data blocks only, CSP unchanged | 1 | todo |  |
+| CH-98 | `llms.txt`: site summary, rules of use and the topic list for AI assistants | 1 | todo |  |
+| CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | todo | Token and verification need the product owner |
+
 ## Go-live follow-ups (found in TS-08.8)
 
 | Key | Summary | SP | Status | Notes |
 |---|---|---|---|---|
-| CH-59 | Search-engine indexing: `noindex` only on draft topics and pages that list them; published topics indexable; sitemap | 1 | todo | Today every page is `noindex` (PO-3); do once the first topics are published |
+| CH-59 | Search-engine indexing: `noindex` only on draft topics and pages that list them; published topics indexable; sitemap | 1 | done | Superseded by PO-10: every page indexable now (CH-95) |
 | CH-68 | Keep locally supplied source PDFs (`docs/resources/`) out of Git | 0 | done | 56 PDFs supplied 2026-11-09 for the content seed; copyrighted |
 | CH-69 | Windows local setup: `.gitattributes` with `eol=lf` (CRLF checkouts fail Prettier), npm scripts without `>/dev/null` (cmd.exe), E2E web-server notes | 1 | todo | Found 2026-11-09; worked around locally (autocrlf false, bash as npm script shell) |
 | CH-70 | Invasive-modality decision for haemodynamic thresholds (mPAP, PAWP, PVR) | 1 | todo | Found 2026-11-10 while seeding ESC/ERS 2022 PH; the mm/mmHg coupling unit is done in CH-58; TAPSE/sPAP <0.55 (ESC/ERS 2022) can now be entered via a content PR |
@@ -598,3 +612,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-91 | Plan corrected: the prosthetic catalogue has 103 entries (A4 49, A5 30, A1–A3 6, A6 1, A7 8, A8 1, A9 8), not 129 | `CH-91: correct the catalogue count in the plan` |
 | 2026-11-29 | CH-92 | README gains 'Waiting on the product owner': scheduled comment handler off (usage credits), erratum texts, SME issue #13, source PDFs for 26 empty leaves, repository settings, pre-go-live reviews | `CH-92: list what waits on the product owner in the README` |
 | 2026-11-29 | CH-93 | Logo: open-top heart that also reads as a V, in the header and the app icon (white on #0b5c8c); chosen by the product owner from four heart-based options | `CH-93: replace the logo with the open heart mark` |
+| 2026-11-30 | CH-94 | Change request 2026-11-30 planned (CH-94 to CH-99): decision PO-10 (index every page while draft; labels stay), CH-59 superseded, hazard H10 control and go-live checklist updated | `CH-94: plan SEO and analytics, record PO-10` |

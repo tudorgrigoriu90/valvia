@@ -1,7 +1,7 @@
 # Decision log
 
 > **Purpose:** product-owner and SME decisions that change how Valvia is built or governed.
-> **Audience:** everyone. **Last updated:** 2026-11-29
+> **Audience:** everyone. **Last updated:** 2026-11-30
 > Architecture decisions live in [`../adr/`](../adr/README.md). The SME's clinical decisions are summarised below; their full wording
 > and effect on the topic tree are in the [taxonomy](../product/valvia-taxonomy.md#sme-decisions-2-nov-2026).
 
@@ -16,6 +16,7 @@
 | PO-7 | 2026-11-29 | Product owner | **Draft corrections without a PR:** while a topic is `draft` (not yet SME-reviewed), corrections requested by the product owner or the SME (issue or PR comments, erratum notices) are made by Claude and pushed directly to `main`. A scheduled Claude task reads the SME's comments and applies them | The SME instructs by comment instead of editing; every fix is recorded in the task plan and answered on the issue; `published` topics keep the PR flow (`CLAUDE.md` §3.3); CH-72, CH-77 |
 | PO-8 | 2026-11-29 | Product owner | **BSA:** use the DuBois formula **when the source does not specify** another formula (answers F8) | 14.2 note updated; documents that name another formula (e.g. Haycock in CHD) are followed; Valvia still computes no BSA; CH-76 |
 | PO-9 | 2026-11-29 | Product owner | **Prosthetic catalogue now:** list the normal Doppler values of every prosthesis in the ASE 2024 appendix (Tables A1–A7), grouped by position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size | Supersedes the wait for publisher permission (CH-51); the product owner accepts the copyright risk; the permission request in the copyright assessment stays recommended; CH-79 to CH-84 |
+| PO-10 | 2026-11-30 | Product owner | **Index everything now:** every page may be indexed by search engines and AI crawlers, draft topics included | Reverses the no-indexing part of PO-3 and supersedes CH-59; draft pages keep the "Not yet clinically reviewed" label and banner, and page descriptions say to verify values against the guideline; hazard H10 updated; CH-94 to CH-98 |
 
 ## SME decisions (2 Nov 2026, TS-00.2)
 
