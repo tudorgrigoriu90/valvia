@@ -394,7 +394,7 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | Key | Summary | SP | Status | Notes |
 |---|---|---|---|---|
 | CH-94 | Plan update and decision PO-10 (index all pages while draft); hazard H10 and go-live checklist | 0 | done |  |
-| CH-95 | Indexable site: drop the site-wide `noindex` (404 stays `noindex`), `robots.txt` (all crawlers, AI crawlers included) and `sitemap.xml` with absolute URLs | 1 | todo | Replaces CH-59 |
+| CH-95 | Indexable site: drop the site-wide `noindex` (404 stays `noindex`), `robots.txt` (all crawlers, AI crawlers included) and `sitemap.xml` with absolute URLs | 1 | done | Replaces CH-59 |
 | CH-96 | Per-page metadata: canonical URL, descriptions from content (draft status and "verify against the guideline" in the text), Open Graph and Twitter tags | 1 | todo |  |
 | CH-97 | Structured data (JSON-LD): WebSite, MedicalWebPage with cited sources, BreadcrumbList; data blocks only, CSP unchanged | 1 | todo |  |
 | CH-98 | `llms.txt`: site summary, rules of use and the topic list for AI assistants | 1 | todo |  |
@@ -613,3 +613,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-29 | CH-92 | README gains 'Waiting on the product owner': scheduled comment handler off (usage credits), erratum texts, SME issue #13, source PDFs for 26 empty leaves, repository settings, pre-go-live reviews | `CH-92: list what waits on the product owner in the README` |
 | 2026-11-29 | CH-93 | Logo: open-top heart that also reads as a V, in the header and the app icon (white on #0b5c8c); chosen by the product owner from four heart-based options | `CH-93: replace the logo with the open heart mark` |
 | 2026-11-30 | CH-94 | Change request 2026-11-30 planned (CH-94 to CH-99): decision PO-10 (index every page while draft; labels stay), CH-59 superseded, hazard H10 control and go-live checklist updated | `CH-94: plan SEO and analytics, record PO-10` |
+| 2026-11-30 | CH-95 | Site indexable (PO-10): site-wide noindex removed, 404 keeps noindex (Base `noindex` prop); post-build pipeline/seo writes sitemap.xml (absolute URLs, pages without noindex, so redirects are left out) and robots.txt (all crawlers incl. AI, sitemap link); ADR 0002 amended; E2E for robots, sitemap and 404 | `CH-95: make the site indexable with robots.txt and a sitemap` |

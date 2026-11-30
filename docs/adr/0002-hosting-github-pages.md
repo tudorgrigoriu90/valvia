@@ -32,8 +32,10 @@ slug is renamed (FT-02.1). GitHub Pages serves static files only: no custom head
 - **Base path:** the site never hard-codes its origin or path. `VALVIA_SITE` (origin) and `VALVIA_BASE`
   (path, e.g. `/valvia/`, `/valvia/pr-preview/pr-12/`, or `/` on a custom domain) are read at build time.
   All internal links go through one helper that prefixes the base. A test checks built pages have no root-relative links that ignore the base.
-- **No indexing of previews:** preview builds (`VALVIA_PREVIEW=1`) add `<meta name="robots" content="noindex, nofollow">`;
-  production `robots.txt` disallows `/pr-preview/`.
+- **Indexing:** ~~no indexing of previews~~ (there are no previews, ADR 0005). Amendment (CH-95, decision PO-10,
+  2026-11-30): every production page is indexable except the 404 page and slug redirect pages (`noindex`). A post-build
+  step (`pipeline/seo`) writes `sitemap.xml` (absolute URLs from `VALVIA_SITE` + `VALVIA_BASE`, pages without `noindex`)
+  and `robots.txt` (all crawlers, AI crawlers included, plus the sitemap URL).
 - **CSP via `<meta http-equiv="Content-Security-Policy">`** in the base layout:
   `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' <analytics origin>; style-src 'self'; img-src 'self' data:; connect-src 'self' <analytics origin>; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`.
   Astro is configured not to inline scripts or stylesheets, and a build test fails if any page has inline

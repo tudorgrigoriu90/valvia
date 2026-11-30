@@ -1,7 +1,7 @@
 # CI/CD
 
 > **Purpose:** what runs in GitHub Actions, when, and what to do when it fails.
-> **Audience:** engineer, Claude Code sessions. **Last updated:** 2026-11-02
+> **Audience:** engineer, Claude Code sessions. **Last updated:** 2026-11-30
 
 ## Workflows
 
@@ -44,6 +44,10 @@ flowchart LR
   repository variable: `VALVIA_GOATCOUNTER` (GoatCounter site code, e.g. `valvia`) or `VALVIA_CF_BEACON_TOKEN` (Cloudflare Web Analytics token).
   The build adds the beacon script and its origins to the CSP (`core/site/analytics.ts`), and the privacy page names the provider.
   A malformed value or both variables at once fail the build.
+- **Search engines (CH-95, PO-10):** `npm run build` ends with post-build steps: slug redirects (`pipeline/redirects`),
+  CSP style hashes (`pipeline/csp`), `sitemap.xml` and `robots.txt` (`pipeline/seo`), the Pagefind index and the service
+  worker (`pipeline/pwa`). The sitemap uses `VALVIA_SITE` + `VALVIA_BASE`, so both repository variables must name the
+  live address (`https://valvia-echo.se`, `/`); pages with a `noindex` robots meta (404, redirects) are left out.
 - **Report-a-problem e-mail fallback (TS-06.5.1):** optional repository variable `VALVIA_CONTACT_EMAIL` (a plain address the
   maintainers read). When set, every section's "Report a problem" link is followed by "or by e-mail" (`mailto:` with the
   page link prefilled); a malformed address fails the build. The GitHub issue form

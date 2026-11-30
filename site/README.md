@@ -7,11 +7,11 @@ All domain logic (loading, validation, units, discrepancies, history) is importe
 |---|---|
 | `pages/` | Routes: `index.astro` (home), `[...path].astro` (one page per visible topic, URL = slugs from the root), `404.astro` |
 | `lib/content.ts` | Loads content once with the shared loader; the build fails on content errors |
-| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP and robots meta |
+| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only) |
 | `components/` | `Logo`, `ReviewBanner` (decision PO-3: "Not yet clinically reviewed"), `Breadcrumbs`, `TopicList` |
 | `styles/global.css` | Design tokens (colours, spacing, radius, fonts) and base styles; light/dark via `prefers-color-scheme` |
 | `lib/csp.ts` | Content Security Policy (ADR 0002/0004), emitted only in production builds |
-| `public/` | Static files copied as-is (icons, `robots.txt`, manifest) |
+| `public/` | Static files copied as-is (icon); `robots.txt` and `sitemap.xml` are written after the build by `pipeline/seo` |
 
 Configuration: [`astro.config.mjs`](../astro.config.mjs). Base path and origin come from `VALVIA_BASE` and `VALVIA_SITE` (ADR 0002).
 
@@ -19,7 +19,7 @@ Configuration: [`astro.config.mjs`](../astro.config.mjs). Base path and origin c
 
 Colours are CSS custom properties on `:root`, redefined for dark mode; every text/background pair meets WCAG 2.2 AA
 (checked by axe in `tests/e2e/layout.spec.ts`). Touch targets use `--touch-target` (44 px, NFR-01). System font stack only.
-While content is unreviewed, every page carries `noindex, nofollow` and the review banner.
+While content is unreviewed, every page carries the review banner. Pages are indexed by search engines (decision PO-10).
 
 ## Search index (ADR 0004)
 

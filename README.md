@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-94: plan SEO and analytics; decision PO-10 (index every page while draft) |
-| Next task | CH-95: indexable site, robots.txt and sitemap.xml |
+| Last completed task | CH-95: site indexable, robots.txt and sitemap.xml (PO-10) |
+| Next task | CH-96: canonical URL, descriptions, Open Graph tags |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

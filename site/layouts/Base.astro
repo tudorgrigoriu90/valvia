@@ -10,10 +10,15 @@ import { analyticsConfig, contentSecurityPolicy } from '../../core/site/analytic
 interface Props {
   title: string;
   description?: string;
+  /** Keep this page out of search engines (404 only; every other page is indexable, decision PO-10). */
+  noindex?: boolean;
 }
 
-const { title, description = 'Echocardiography reference and cut-off values from ESC/EACVI and ASE documents.' } =
-  Astro.props;
+const {
+  title,
+  description = 'Echocardiography reference and cut-off values from ESC/EACVI and ASE documents.',
+  noindex = false,
+} = Astro.props;
 const base = import.meta.env.BASE_URL;
 const version = contentVersion(process.env);
 const builtOn = new Date().toISOString().slice(0, 10);
@@ -28,8 +33,7 @@ const pageTitle = title === 'Valvia' ? title : `${title} · Valvia`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
-    <!-- Decision PO-3: draft content is not indexed until clinically reviewed. -->
-    <meta name="robots" content="noindex, nofollow" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />

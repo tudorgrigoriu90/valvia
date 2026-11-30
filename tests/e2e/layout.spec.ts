@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// TS-04.1.2: design tokens, light/dark theme, base layout, draft banner (PO-3), CSP (ADR 0002).
+// TS-04.1.2: design tokens, light/dark theme, base layout, draft banner (PO-3), CSP (ADR 0002); indexing (PO-10).
 
 test('every page has the Valvia header, a main landmark and the disclaimer', async ({ page }) => {
   await page.goto('./');
@@ -31,9 +31,28 @@ test('pages declare a strict Content Security Policy and contain no inline scrip
   for (const hash of hashes) expect(csp).toContain(`'sha256-${hash}'`);
 });
 
-test('unreviewed content is not indexed by search engines', async ({ page }) => {
+test('pages may be indexed by search engines (PO-10); the 404 page may not', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await page.goto('./404.html');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+});
+
+test('robots.txt admits every crawler and points to a sitemap of absolute page URLs', async ({ request, baseURL }) => {
+  const robots = await (await request.get('robots.txt')).text();
+  expect(robots).toMatch(/^User-agent: \*\nAllow: \/$/m);
+  const sitemapUrl = /^Sitemap: (\S+)$/m.exec(robots)?.[1];
+  expect(sitemapUrl).toMatch(/^https:\/\/.+\/sitemap\.xml$/);
+  const sitemap = await (await request.get('sitemap.xml')).text();
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
+  expect(locs.length).toBeGreaterThan(50);
+  const root = sitemapUrl?.replace(/sitemap\.xml$/, '') ?? '';
+  expect(locs).toContain(root);
+  expect(locs.every((loc) => loc.startsWith(root))).toBe(true);
+  expect(locs.some((loc) => loc.includes('404'))).toBe(false);
+  // Every listed page is served (checked on a sample against the local server).
+  const local = (loc: string): string => loc.slice(root.length);
+  for (const loc of locs.slice(0, 5)) expect((await request.get(`${baseURL ?? ''}${local(loc)}`)).status()).toBe(200);
 });
 
 test('the site banner states that content is not yet clinically reviewed', async ({ page }) => {
