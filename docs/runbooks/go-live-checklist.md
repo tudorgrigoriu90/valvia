@@ -20,7 +20,7 @@
 - [ ] Hazards H1 and H5 in the [hazard log](../safety/hazard-log.md) moved to L1 after the review (engineer).
 - [ ] Topics still in draft are either hidden or clearly labelled "Not yet clinically reviewed" (decision by PO).
 - [ ] Open SME questions in the [taxonomy](../product/valvia-taxonomy.md) (e.g. F7) answered or their topics left empty (SME).
-- [ ] Search-engine indexing on for every page (PO-10, CH-95); site registered in Google Search Console and Bing Webmaster Tools, sitemap submitted (CH-99) (PO).
+- [ ] Search-engine indexing on for every page (PO-10, CH-95); site registered in Google Search Console and Bing Webmaster Tools, sitemap submitted ([analytics and search](analytics-and-search.md), CH-99) (PO).
 
 ## 3. Quality gates (automated, every push)
 
@@ -46,7 +46,7 @@
 - [x] Custom domain `valvia-echo.se` serves the site (checked 2026-11-10).
 - [ ] *Enforce HTTPS* ticked in *Settings → Pages*; `http://` and `www.` redirect to `https://valvia-echo.se/` (engineer).
 - [ ] Uptime monitor on `https://valvia-echo.se/` with alerts to the engineer (TS-08.5) (engineer).
-- [ ] Analytics enabled (or explicitly not) via repository variable (TS-08.5) (PO).
+- [ ] Analytics enabled (or explicitly not) via repository variable (TS-08.5); steps in [analytics and search](analytics-and-search.md) (PO).
 - [x] Runbooks for content update, emergency rollback and secret rotation ([runbooks](README.md)) — 2026-11-13.
 - [ ] Rollback rehearsed once: revert a test commit and see it deployed, footer version updated (engineer).
 - [ ] "Report an issue" link reaches someone who triages it (TS-06.5.1) (engineer).

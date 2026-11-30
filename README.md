@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-98: llms.txt for AI assistants |
-| Next task | CH-99: runbook for Cloudflare Web Analytics and search-engine registration |
+| Last completed task | CH-99: runbook for analytics and search-engine registration |
+| Next task | Remaining work needs the product owner (README, Waiting on the product owner) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
@@ -29,6 +29,9 @@ Everything Claude can do without you is done; these need a person (details in [`
 - **Source PDFs** for the 26 empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).
+- **Analytics and search engines:** create the Cloudflare Web Analytics site and set the repository variable
+  `VALVIA_CF_BEACON_TOKEN`; verify the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap
+  ([runbook](docs/runbooks/analytics-and-search.md)).
 - **Reviews before go-live:** MDR memo and copyright assessment (now also the catalogue, PO-9), screen-reader and
   real-device checks ([go-live checklist](docs/runbooks/go-live-checklist.md)).
 
@@ -96,7 +99,7 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [SME quick guide](docs/sme-quick-guide.md): reviewing a content PR on a phone
 - [Content audit log](CHANGELOG.md): approver, merger and time of every merged content PR
 - [Source watchers](docs/source-watchers.md): weekly detection of new and corrected documents (EP-06)
-- [Runbooks](docs/runbooks/README.md): content update, emergency rollback, secret rotation, [go-live checklist](docs/runbooks/go-live-checklist.md)
+- [Runbooks](docs/runbooks/README.md): content update, emergency rollback, secret rotation, [analytics and search](docs/runbooks/analytics-and-search.md), [go-live checklist](docs/runbooks/go-live-checklist.md)
 - [Decision log](docs/decisions/README.md)
 - [Product backlog](docs/product/valvia-backlog.md)
 - [Content taxonomy](docs/product/valvia-taxonomy.md)

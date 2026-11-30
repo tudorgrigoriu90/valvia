@@ -41,7 +41,8 @@ flowchart LR
 - Production URL: `VALVIA_SITE` + `VALVIA_BASE` (defaults `https://tudorgrigoriu90.github.io` + `/valvia/`; `https://valvia-echo.se` + `/` once the custom domain below is set up).
   Override with repository **variables** of the same names (Settings → Secrets and variables → Actions → Variables), e.g. `VALVIA_BASE=/` after a custom domain is configured.
 - **Analytics (TS-07.5.1):** off by default. To turn on cookieless counting after creating the account (TS-08.5, `manual`), set **one**
-  repository variable: `VALVIA_GOATCOUNTER` (GoatCounter site code, e.g. `valvia`) or `VALVIA_CF_BEACON_TOKEN` (Cloudflare Web Analytics token).
+  repository variable: `VALVIA_GOATCOUNTER` (GoatCounter site code, e.g. `valvia`) or `VALVIA_CF_BEACON_TOKEN` (Cloudflare Web Analytics token;
+  chosen by the product owner 2026-11-30, steps in the [runbook](runbooks/analytics-and-search.md)).
   The build adds the beacon script and its origins to the CSP (`core/site/analytics.ts`), and the privacy page names the provider.
   A malformed value or both variables at once fail the build.
 - **Search engines (CH-95, PO-10):** `npm run build` ends with post-build steps: slug redirects (`pipeline/redirects`),

@@ -398,7 +398,7 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | CH-96 | Per-page metadata: canonical URL, descriptions from content (draft status and "verify against the guideline" in the text), Open Graph and Twitter tags | 1 | done |  |
 | CH-97 | Structured data (JSON-LD): WebSite, MedicalWebPage with cited sources, BreadcrumbList; data blocks only, CSP unchanged | 1 | done |  |
 | CH-98 | `llms.txt`: site summary, rules of use and the topic list for AI assistants | 1 | done |  |
-| CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | todo | Token and verification need the product owner |
+| CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | done | Doing the steps needs the product owner (token, DNS verification) |
 
 ## Go-live follow-ups (found in TS-08.8)
 
@@ -617,3 +617,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-11-30 | CH-96 | Per-page metadata: canonical URL (absolute, from VALVIA_SITE), descriptions from content (place, cited documents newest first, subtopics or catalogue sizes, 'Not yet clinically reviewed: verify every value against the original guideline'), Open Graph and Twitter tags with a 1200×630 social preview (source in docs/assets, not precached); 404 without canonical; unit tests and E2E | `CH-96: canonical URLs, content descriptions and Open Graph tags` |
 | 2026-11-30 | CH-97 | Structured data: home page WebSite; topic and catalogue pages MedicalWebPage (audience Clinician, cited documents as ScholarlyArticle with DOI, lastReviewed only once reviewed) plus BreadcrumbList; escaped JSON-LD data blocks (CSP unchanged, ADR 0002 amended, CLAUDE.md §10); E2E allows no other inline script | `CH-97: add schema.org structured data to every page` |
 | 2026-11-30 | CH-98 | llms.txt (llmstxt.org format): summary, rules for AI assistants (quote the source with society/document/year/table, draft status and verify, units as published, report both values when societies disagree, no patient calculation), every topic page with values by main topic, catalogue positions, site pages; not precached; E2E | `CH-98: add llms.txt for AI assistants` |
+| 2026-11-30 | CH-99 | Runbook analytics-and-search: Cloudflare Web Analytics (add site, copy token, repository variable VALVIA_CF_BEACON_TOKEN, run CI, checks), Google Search Console (DNS TXT at Loopia, submit sitemap) and Bing Webmaster Tools (import); linked from runbooks index, go-live checklist, CI/CD and README | `CH-99: runbook for analytics and search-engine registration` |
