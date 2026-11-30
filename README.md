@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-97: schema.org structured data (JSON-LD) on every page |
-| Next task | CH-98: llms.txt for AI assistants |
+| Last completed task | CH-98: llms.txt for AI assistants |
+| Next task | CH-99: runbook for Cloudflare Web Analytics and search-engine registration |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

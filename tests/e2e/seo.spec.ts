@@ -86,3 +86,22 @@ test('a catalogue model page cites ASE 2024 in its structured data', async ({ pa
   const [webPage] = (data as { '@graph': { citation: { datePublished: string }[] }[] })['@graph'];
   expect(webPage?.citation.map((c) => c.datePublished)).toContain('2024');
 });
+
+test('llms.txt summarises the site for AI assistants with absolute links to served pages (CH-98)', async ({
+  request,
+  baseURL,
+}) => {
+  const response = await request.get('llms.txt');
+  expect(response.headers()['content-type']).toContain('text/plain');
+  const text = await response.text();
+  expect(text).toMatch(/^# Valvia\n\n> /);
+  expect(text).toContain('verify every value against the original guideline');
+  const links = [...text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1] ?? '');
+  expect(links.length).toBeGreaterThan(50);
+  const root = /^Sitemap: (\S+)sitemap\.xml$/m.exec(await (await request.get('robots.txt')).text())?.[1] ?? '';
+  expect(links.every((link) => link.startsWith(root))).toBe(true);
+  expect(links.some((link) => link.includes('/primary-mr-severity-grading/'))).toBe(true);
+  for (const link of links.slice(0, 5)) {
+    expect((await request.get(`${baseURL ?? ''}${link.slice(root.length)}`)).status()).toBe(200);
+  }
+});

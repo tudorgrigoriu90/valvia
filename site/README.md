@@ -6,6 +6,7 @@ All domain logic (loading, validation, units, discrepancies, history) is importe
 | Path | Contents |
 |---|---|
 | `pages/` | Routes: `index.astro` (home), `[...path].astro` (one page per visible topic, URL = slugs from the root), `404.astro` |
+| `pages/llms.txt.ts` | `llms.txt` for AI assistants: summary, rules of use, every topic page with values (CH-98, `core/site/llms.ts`) |
 | `lib/content.ts` | Loads content once with the shared loader; the build fails on content errors |
 | `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only), canonical URL and Open Graph tags (CH-96; descriptions from `core/site/seo.ts`), JSON-LD via the `website` / `reference` props (CH-97, `core/site/structured-data.ts`) |
 | `components/` | `Logo`, `ReviewBanner` (decision PO-3: "Not yet clinically reviewed"), `Breadcrumbs`, `TopicList` |

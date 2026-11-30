@@ -17,6 +17,7 @@ describe('precacheUrls (TS-05.3.2)', () => {
           'x.map',
           'og-image.png',
           'sitemap.xml',
+          'llms.txt',
         ],
         '/valvia/',
       ),

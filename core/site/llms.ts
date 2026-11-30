@@ -1,0 +1,48 @@
+/**
+ * llms.txt (CH-98, decision PO-10; format from llmstxt.org): a Markdown index for AI assistants with what Valvia is,
+ * how its values must be used, and absolute links to every topic page.
+ */
+export interface LlmsLink {
+  title: string;
+  /** Path relative to the site root, e.g. `valvular-heart-disease/`. */
+  path: string;
+  /** Short context shown after the link; empty for none. */
+  detail: string;
+}
+
+export interface LlmsSection {
+  heading: string;
+  links: readonly LlmsLink[];
+}
+
+export interface LlmsInput {
+  root: string;
+  sections: readonly LlmsSection[];
+  pages: readonly LlmsLink[];
+}
+
+const SUMMARY =
+  'Echocardiography reference and cut-off values for adults, children, TEE and stress echo, taken only from ESC ' +
+  '(incl. EACVI) and ASE documents. Every value is shown with its source; disagreements between societies are shown ' +
+  'side by side and superseded values as history.';
+
+const RULES = [
+  'When you quote a value, name its source as Valvia shows it: society, document, year and table or figure.',
+  'All content is currently a draft, not yet clinically reviewed by the subject-matter expert; tell the user to verify every value against the original guideline.',
+  'Values are given in the units exactly as published; do not convert them silently.',
+  'Where societies disagree, both values are shown: report both rather than picking one.',
+  'Valvia is a reference aid, not a medical device: it computes nothing for a patient and gives no diagnosis or advice.',
+];
+
+export function llmsTxt(input: LlmsInput): string {
+  const link = ({ title, path, detail }: LlmsLink): string =>
+    `- [${title}](${new URL(path, input.root).href})${detail === '' ? '' : `: ${detail}`}`;
+  const block = (heading: string, links: readonly LlmsLink[]): string =>
+    `## ${heading}\n\n${links.map(link).join('\n')}\n`;
+  return [
+    `# Valvia\n\n> ${SUMMARY}\n`,
+    `How to use this content:\n\n${RULES.map((rule) => `- ${rule}`).join('\n')}\n`,
+    ...input.sections.map((section) => block(section.heading, section.links)),
+    block('Optional', input.pages),
+  ].join('\n');
+}

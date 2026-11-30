@@ -35,7 +35,8 @@ slug is renamed (FT-02.1). GitHub Pages serves static files only: no custom head
 - **Indexing:** ~~no indexing of previews~~ (there are no previews, ADR 0005). Amendment (CH-95, decision PO-10,
   2026-11-30): every production page is indexable except the 404 page and slug redirect pages (`noindex`). A post-build
   step (`pipeline/seo`) writes `sitemap.xml` (absolute URLs from `VALVIA_SITE` + `VALVIA_BASE`, pages without `noindex`)
-  and `robots.txt` (all crawlers, AI crawlers included, plus the sitemap URL).
+  and `robots.txt` (all crawlers, AI crawlers included, plus the sitemap URL). `llms.txt` (CH-98, llmstxt.org format) gives
+  AI assistants a summary, the rules for quoting values (cite the source, draft status, units as published) and every topic link.
 - **CSP via `<meta http-equiv="Content-Security-Policy">`** in the base layout:
   `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' <analytics origin>; style-src 'self'; img-src 'self' data:; connect-src 'self' <analytics origin>; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`.
   Astro is configured not to inline scripts or stylesheets, and a build test fails if any page has inline
