@@ -15,7 +15,7 @@ export function indexablePaths(files: readonly (readonly [string, string])[]): s
   return files
     .filter(([file, html]) => file.endsWith('.html') && !GENERATED.test(file) && !NOINDEX.test(html))
     .map(([file]) => file.replace(/(?:^|(?<=\/))index\.html$/, ''))
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 }
 
 /** Absolute site root from the build environment, with the same defaults as `astro.config.mjs`. */

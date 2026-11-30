@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-99: runbook for analytics and search-engine registration |
-| Next task | Remaining work needs the product owner (README, Waiting on the product owner) |
+| Last completed task | CH-100: fix SonarCloud findings in the SEO code |
+| Next task | CH-101: SonarCloud quality gate (older findings) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
