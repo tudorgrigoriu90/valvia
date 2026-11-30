@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-// CH-96: canonical URL, content-derived descriptions and link-preview tags (decision PO-10).
+// CH-96: canonical URL, content-derived descriptions and link-preview tags; CH-97: JSON-LD (decision PO-10).
 
 const LEAF = 'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/';
 const MODEL =
@@ -44,4 +44,45 @@ test('the social preview image is served', async ({ request }) => {
 test('the 404 page has no canonical URL', async ({ page }) => {
   await page.goto('./404.html');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+const structuredData = async (page: Page): Promise<unknown[]> =>
+  (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+    (text) => JSON.parse(text) as unknown,
+  );
+
+test('the home page describes the site as a WebSite', async ({ page }) => {
+  await page.goto('./');
+  const [data] = await structuredData(page);
+  expect(data).toMatchObject({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Valvia' });
+});
+
+test('a topic page is a MedicalWebPage for clinicians that cites its documents, with a breadcrumb trail', async ({
+  page,
+}) => {
+  await page.goto(LEAF);
+  const blocks = await structuredData(page);
+  expect(blocks).toHaveLength(1);
+  const graph = (blocks[0] as { '@graph': Record<string, unknown>[] })['@graph'];
+  const [webPage, trail] = graph;
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+  expect(webPage).toMatchObject({
+    '@type': 'MedicalWebPage',
+    url: canonical,
+    audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
+  });
+  expect(webPage).not.toHaveProperty('lastReviewed');
+  const citations = webPage?.citation as { url?: string }[];
+  expect(citations.length).toBeGreaterThan(0);
+  expect(citations.some((c) => c.url?.startsWith('https://doi.org/'))).toBe(true);
+  const items = (trail as { itemListElement: { name: string; item: string }[] }).itemListElement;
+  expect(items[0]?.name).toBe('Home');
+  expect(items.at(-1)?.item).toBe(canonical);
+});
+
+test('a catalogue model page cites ASE 2024 in its structured data', async ({ page }) => {
+  await page.goto(MODEL);
+  const [data] = await structuredData(page);
+  const [webPage] = (data as { '@graph': { citation: { datePublished: string }[] }[] })['@graph'];
+  expect(webPage?.citation.map((c) => c.datePublished)).toContain('2024');
 });

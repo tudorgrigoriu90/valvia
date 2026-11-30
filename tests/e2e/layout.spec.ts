@@ -16,7 +16,8 @@ test('pages declare a strict Content Security Policy and contain no inline scrip
   expect(csp).toContain("default-src 'self'");
   expect(csp).toContain("object-src 'none'");
   expect(csp).not.toContain("'unsafe-inline'");
-  const inlineScripts = await page.locator('script:not([src])').count();
+  // JSON-LD data blocks (CH-97) are never executed; every other script must come from a file.
+  const inlineScripts = await page.locator('script:not([src]):not([type="application/ld+json"])').count();
   expect(inlineScripts).toBe(0);
   // Inline styles are allowed only when their SHA-256 hash is listed in style-src (CH-15).
   const styles = await page.locator('style').allTextContents();

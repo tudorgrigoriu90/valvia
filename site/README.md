@@ -7,7 +7,7 @@ All domain logic (loading, validation, units, discrepancies, history) is importe
 |---|---|
 | `pages/` | Routes: `index.astro` (home), `[...path].astro` (one page per visible topic, URL = slugs from the root), `404.astro` |
 | `lib/content.ts` | Loads content once with the shared loader; the build fails on content errors |
-| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only), canonical URL and Open Graph tags (CH-96; descriptions from `core/site/seo.ts`) |
+| `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only), canonical URL and Open Graph tags (CH-96; descriptions from `core/site/seo.ts`), JSON-LD via the `website` / `reference` props (CH-97, `core/site/structured-data.ts`) |
 | `components/` | `Logo`, `ReviewBanner` (decision PO-3: "Not yet clinically reviewed"), `Breadcrumbs`, `TopicList` |
 | `styles/global.css` | Design tokens (colours, spacing, radius, fonts) and base styles; light/dark via `prefers-color-scheme` |
 | `lib/csp.ts` | Content Security Policy (ADR 0002/0004), emitted only in production builds |

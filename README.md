@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-96: canonical URLs, content descriptions and Open Graph tags |
-| Next task | CH-97: structured data (JSON-LD) |
+| Last completed task | CH-97: schema.org structured data (JSON-LD) on every page |
+| Next task | CH-98: llms.txt for AI assistants |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

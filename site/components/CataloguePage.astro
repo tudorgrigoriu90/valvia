@@ -79,23 +79,29 @@ const listed =
 const groupsBelow = group !== undefined ? [group] : position.groups;
 const manufacturersBelow = manufacturer !== undefined ? [manufacturer] : groupsBelow.flatMap((g) => g.manufacturers);
 const valves = valve !== undefined ? [valve] : manufacturersBelow.flatMap((m) => m.models);
+const sources = [
+  ...new Set(valves.flatMap((v) => v.sizes.flatMap((s) => s.values.map((x) => x.citation.source)))),
+].flatMap((id) => {
+  const found = bundle.sources.get(id);
+  return found === undefined ? [] : [found];
+});
 const description = catalogueDescription({
   title,
   context:
     page.kind === 'model' ? [position.label, group?.label, manufacturer?.label].filter((l) => l !== undefined) : [],
   items: listed,
   model: page.kind === 'model',
-  sources: [...new Set(valves.flatMap((v) => v.sizes.flatMap((s) => s.values.map((x) => x.citation.source))))].flatMap(
-    (id) => {
-      const found = bundle.sources.get(id);
-      return found === undefined ? [] : [found];
-    },
-  ),
+  sources,
   reviewed: review.reviewed,
 });
+const reference = {
+  breadcrumbs: [{ name: 'Home', path: withBase(base, '/') }, ...crumbs.map((c) => ({ name: c.label, path: c.href }))],
+  sources,
+  lastReviewed: review.reviewed ? catalogue.topic.lastReviewed : undefined,
+};
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} reference={reference}>
   <nav aria-label="Breadcrumb" class="breadcrumbs">
     <ol>
       <li>

@@ -6,18 +6,25 @@ import ReviewBanner from '../components/ReviewBanner.astro';
 import { contentVersion } from '../../core/site/version';
 import { CATEGORIES } from '../../core/population/category';
 import { analyticsConfig, contentSecurityPolicy } from '../../core/site/analytics';
+import { jsonLd, medicalWebPage, website, type MedicalWebPageInput } from '../../core/site/structured-data';
 
 interface Props {
   title: string;
   description?: string;
   /** Keep this page out of search engines (404 only; every other page is indexable, decision PO-10). */
   noindex?: boolean;
+  /** CH-97: the home page describes the whole site (schema.org WebSite). */
+  website?: boolean;
+  /** CH-97: reference pages (topics, catalogue) describe themselves as a MedicalWebPage. */
+  reference?: Pick<MedicalWebPageInput, 'breadcrumbs' | 'sources' | 'lastReviewed'>;
 }
 
 const {
   title,
   description = 'Echocardiography reference and cut-off values from ESC/EACVI and ASE documents.',
   noindex = false,
+  website: isHome = false,
+  reference,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const version = contentVersion(process.env);
@@ -29,6 +36,18 @@ const pageTitle = title === 'Valvia' ? title : `${title} · Valvia`;
 const site = Astro.site ?? new URL('https://tudorgrigoriu90.github.io');
 const canonical = noindex ? undefined : new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(withBase(base, 'og-image.png'), site).href;
+const structuredData = isHome
+  ? website(new URL(withBase(base, '/'), site).href, description)
+  : reference === undefined
+    ? undefined
+    : medicalWebPage({
+        ...reference,
+        origin: site.origin,
+        home: withBase(base, '/'),
+        path: Astro.url.pathname,
+        title,
+        description,
+      });
 ---
 
 <!doctype html>
@@ -51,6 +70,7 @@ const ogImage = new URL(withBase(base, 'og-image.png'), site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Valvia: echocardiography reference values from ESC/EACVI and ASE" />
     <meta name="twitter:card" content="summary_large_image" />
+    {structuredData !== undefined && <script is:inline type="application/ld+json" set:html={jsonLd(structuredData)} />}
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />

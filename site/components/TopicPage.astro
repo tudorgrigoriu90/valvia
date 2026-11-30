@@ -16,6 +16,7 @@ import SourceChips from './SourceChips.astro';
 import ThresholdList from './ThresholdList.astro';
 import TopicList from './TopicList.astro';
 import Base from '../layouts/Base.astro';
+import { withBase } from '../../core/site/base-path';
 import { parameterAnchorBlocks } from '../../core/navigation/anchors';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { searchTerms } from '../../core/navigation/search-terms';
@@ -31,6 +32,7 @@ interface Props {
 }
 const { topic } = Astro.props;
 const { bundle, navigation } = getContent();
+const base = import.meta.env.BASE_URL;
 const indexed = navigation.hasContent(topic.id);
 const terms = indexed ? searchTerms(topic, bundle.parameters) : [];
 const context = navigation
@@ -48,21 +50,31 @@ const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
 const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
 const missingCategories =
   pageCategories.length === 0 ? [] : CATEGORIES.filter(({ id }) => !pageCategories.includes(id));
+const sources = blocks
+  .flatMap((block) => blockCitations(block))
+  .flatMap(({ source }) => {
+    const found = bundle.sources.get(source);
+    return found === undefined ? [] : [found];
+  });
+const ancestors = navigation.ancestors(topic.id);
 const description = topicDescription({
   title: topic.title,
-  context: navigation.ancestors(topic.id).map((node) => node.title),
-  sources: blocks
-    .flatMap((block) => blockCitations(block))
-    .flatMap(({ source }) => {
-      const found = bundle.sources.get(source);
-      return found === undefined ? [] : [found];
-    }),
+  context: ancestors.map((node) => node.title),
+  sources,
   children: children.map((child) => child.title),
   reviewed: review.reviewed,
 });
+const reference = {
+  breadcrumbs: [
+    { name: 'Home', path: withBase(base, '/') },
+    ...ancestors.map((node) => ({ name: node.title, path: withBase(base, navigation.urlPath(node.id)) })),
+  ],
+  sources,
+  lastReviewed: review.reviewed ? topic.lastReviewed : undefined,
+};
 ---
 
-<Base title={topic.title} description={description}>
+<Base title={topic.title} description={description} reference={reference}>
   <Breadcrumbs topic={topic} />
   <article
     data-pagefind-body={indexed ? '' : undefined}
