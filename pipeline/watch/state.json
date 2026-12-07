@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": "2026-11-30",
+  "lastRun": "2026-12-07",
   "seen": {
     "doi:10.1016/j.echo.2009.03.030": "2026-11-16",
     "doi:10.1016/j.echo.2016.01.015": "2026-11-16",
@@ -12,10 +12,13 @@
     "doi:10.1016/j.echo.2024.04.006": "2026-11-16",
     "doi:10.1016/j.echo.2025.05.001": "2026-11-16",
     "doi:10.1016/j.echo.2026.07.012": "2026-11-16",
+    "doi:10.1016/j.echo.2026.09.003": "2026-12-07",
+    "pmid:43132478": "2026-12-07",
     "url:https://www.asecho.org/guideline/clinical-applications-of-strain-echocardiography/": "2026-11-16",
     "url:https://www.asecho.org/guideline/guidelines-for-the-standardization-of-adult-echocardiography-reporting/": "2026-11-16",
     "url:https://www.asecho.org/guideline/identification-and-mitigation-of-cardiac-ultrasound-artifacts/": "2026-11-16",
     "url:https://www.asecho.org/guideline/intraprocedural-imaging-for-mitral-valve-transcatheter-edge-to-edge-repair/": "2026-11-16",
+    "url:https://www.asecho.org/guideline/multimodality-cardiovascular-imaging-of-adult-patients-with-genetic-cardiomyopathies/": "2026-12-07",
     "url:https://www.asecho.org/guideline/prevention-of-work-related-musculoskeletal-disorders-for-cardiac-sonographers/": "2026-11-16",
     "url:https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/": "2026-11-16",
     "url:https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-pulmonary-embolism/": "2026-11-16",
@@ -50,7 +53,7 @@
     "url:https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/ventricular-arrhythmias-and-the-prevention-of-sudden-cardiac-death/": "2026-11-16"
   },
   "pages": {
-    "https://www.asecho.org/guidelines-search/": "d86b356ae788b8a2643b0ce7027557c11a1c4e6dd39e5852c38e4962bf5592db",
+    "https://www.asecho.org/guidelines-search/": "b7bc2223d453766f8312d21f8a86369483b90c9bab11cafcc79b9e88eb33d56b",
     "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/": "5fcc687ed8e6b9985b89ae24e72f1d95d4614a531578eecceea8f8a67b0ff9b8"
   }
 }
