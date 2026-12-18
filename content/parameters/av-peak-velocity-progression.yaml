@@ -1,0 +1,8 @@
+id: av-peak-velocity-progression
+name: Aortic valve peak velocity progression
+abbreviation: ΔVmax/year
+quantity: velocity-progression
+unit: m/s/year
+modalities: [Echo]
+synonyms: [Vmax progression, rapid progression of AS, yearly increase in peak aortic velocity]
+method: Change in continuous-wave Doppler aortic Vmax between serial echocardiograms, expressed per year.

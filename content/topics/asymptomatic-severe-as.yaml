@@ -92,30 +92,19 @@ blocks:
         caveats:
           ['Very severe AS with LVEF ≥50% and low procedural risk: intervention should be considered (Class IIa).']
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
-      - parameter: aortic-valve-calcium-score
+      - parameter: av-peak-velocity-progression
         context: intervention-threshold
-        operator: '>'
-        value: 2000
-        unit: AU
-        modality: CT
-        population: { ageGroup: adult, sex: male }
+        operator: '>='
+        value: 0.3
+        unit: m/s/year
+        modality: Echo
+        population: { ageGroup: adult }
         caveats:
           [
-            'Severe valve calcification combined with Vmax progression of 0.3 m/s per year or more, low procedural risk (Class IIa).',
+            'Together with a heavily calcified valve (severe valve calcification, ideally assessed by cardiac CT), LVEF ≥50% and low procedural risk: intervention should be considered (Class IIa).',
+            'Severe calcification: aortic valve calcium score (Agatston) >2000 AU in men, >1200 AU in women (CT; Figure 7, footnote c, p. 4666).',
           ]
-        citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
-      - parameter: aortic-valve-calcium-score
-        context: intervention-threshold
-        operator: '>'
-        value: 1200
-        unit: AU
-        modality: CT
-        population: { ageGroup: adult, sex: female }
-        caveats:
-          [
-            'Severe valve calcification combined with Vmax progression of 0.3 m/s per year or more, low procedural risk (Class IIa).',
-          ]
-        citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
   - id: other-triggers
     type: note
     tag: CRIT
@@ -126,7 +115,7 @@ blocks:
     type: note
     tag: METH
     title: Global longitudinal strain
-    text: 'GLS helps risk stratification; a threshold of −15% may help identify asymptomatic severe AS at increased risk of clinical deterioration or premature death.'
+    text: 'GLS helps risk stratification; a threshold of −15% may help identify asymptomatic severe AS at increased risk of clinical deterioration or premature death. This is narrative guidance: the guideline gives GLS no class of recommendation.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.2', page: '4663' } }
   - id: surveillance
     type: note

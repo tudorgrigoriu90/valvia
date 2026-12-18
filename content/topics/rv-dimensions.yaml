@@ -111,6 +111,40 @@ blocks:
           locator:
             table: '8'
             page: '20'
+      - parameter: rv-eda
+        context: normal-range
+        operator: range
+        min: 10
+        max: 24
+        unit: cm²
+        modality: Echo
+        population:
+          ageGroup: adult
+          sex: male
+        caveats:
+          - 'Table 8 prints this row as "RVOT EDA"; the 2016 correction (doi:10.1016/j.echo.2016.01.015) replaces it with "RV EDA".'
+        citation:
+          source: ase-eacvi-2015-chamber-quantification
+          locator:
+            table: '8'
+            page: '20'
+      - parameter: rv-eda
+        context: normal-range
+        operator: range
+        min: 8
+        max: 20
+        unit: cm²
+        modality: Echo
+        population:
+          ageGroup: adult
+          sex: female
+        caveats:
+          - 'Table 8 prints this row as "RVOT EDA"; the 2016 correction (doi:10.1016/j.echo.2016.01.015) replaces it with "RV EDA".'
+        citation:
+          source: ase-eacvi-2015-chamber-quantification
+          locator:
+            table: '8'
+            page: '20'
       - parameter: rv-eda-index
         context: normal-range
         operator: range
