@@ -80,7 +80,9 @@ blocks:
   page. Model each box as a `step` (leads to `next`), a `decision` (two or more labelled `branches`) or an `outcome`
   (an end). Put criteria lists in `items`, footnotes that belong to a box in `detail`, abbreviations and general
   caveats in `notes`, and the class of recommendation in `recommendationClass` (on a box or a branch). When two paths
-  meet again, point both at the same node id; the site links back to it ("Continue at 3"). Never copy or trace the
+  meet again, point both at the same node id; the site links back to it ("Continue at 3"). When a box continues
+  differently depending on the path that reached it, model it as two nodes. When the same figure belongs on several
+  topics, copy the flowchart unchanged: the content check rejects copies that differ. Never copy or trace the
   figure itself.
 
   ```yaml

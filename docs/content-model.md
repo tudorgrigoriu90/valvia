@@ -38,7 +38,7 @@ Errors fail the run; warnings (e.g. ESC association sources pending SME F3) are 
 | `block-id` | block ids are unique within a topic |
 | `value-reference` | values name existing parameters; `zScoreReference` points to a z-score dataset |
 | `citation-reference` | every citation (values, criteria, notes, algorithm references) names a registered source |
-| `flowchart` | a flowchart's node ids are unique, `start`, `next` and branch targets exist, there are no loops and every node is reachable from `start` |
+| `flowchart` | a flowchart's node ids are unique, `start`, `next` and branch targets exist, there are no loops and every node is reachable from `start`; the same source figure redrawn on several topics has identical flowcharts |
 
 References to a file that exists but failed its own validation are not reported twice.
 The loader also keeps the exact published text of every number (`published: { value: '0.40' }`) for display.
@@ -179,7 +179,7 @@ Leaf topics hold `blocks:` in display order. The `type` selects the block shape 
 | `threshold-list` | INTV · PROG · CRIT | `values` | List of thresholds |
 | `criteria-checklist` | FEAS · CRIT | `criteria[]`: `text`, optional `category` (favourable · challenging · unsuitable), optional `values`, `citation` | Checklist |
 | `note` | METH · CRIT | `text`, optional `citation` | Paragraph |
-| `algorithm-reference` | ALG | `title`, `citation`, optional https `url`, optional `flowchart` | The source algorithm, cited and linked; `flowchart` redraws its decision logic in Valvia's own format (PO-11): `start` plus `step` (`next`), `decision` (`branches` with `label` and `to`) and `outcome` nodes, each with `text` and optional `detail`, `items` and `recommendationClass`; optional `notes` |
+| `algorithm-reference` | ALG | `title`, `citation`, optional https `url`, optional `flowchart` | The source algorithm, cited and linked; `flowchart` redraws its decision logic in Valvia's own format (PO-11): `start` plus `step` (`next`), `decision` (`branches` with `label` and `to`) and `outcome` nodes, each with `text` (one line) and optional `detail` (long text), `items` and `recommendationClass`; optional `notes` (long text) |
 | `prosthetic-catalogue` | NORM | optional `title`; no values | Entry to the prosthetic valve catalogue (CH-80): the four positions, each opening generated pages position → group → manufacturer → model (size table) built from `content/prosthetics/` |
 | `parameter-glossary` | METH | optional `title`; no values | Generated list of every registered parameter (abbreviation, name, synonyms, comparison unit, modalities) from `content/parameters` (CH-61); used by the 14.1 glossary leaf |
 

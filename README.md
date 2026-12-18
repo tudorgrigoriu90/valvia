@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-102: redraw guideline algorithms as Valvia flowcharts |
+| Last completed task | CH-107: long flowchart notes and identical-copy check |
 | Next task | CH-103 to CH-106: flowcharts for the remaining guideline algorithms |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 

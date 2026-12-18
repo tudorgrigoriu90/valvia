@@ -736,7 +736,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/longText"
           }
         }
       }
@@ -760,7 +760,7 @@
         },
         "detail": {
           "description": "Smaller explanatory text under the main text (criteria, footnote).",
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/longText"
         },
         "items": {
           "description": "Bulleted list inside the box (criteria, findings), in source order.",
@@ -799,7 +799,7 @@
         },
         "detail": {
           "description": "Smaller explanatory text under the main text (criteria, footnote).",
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/longText"
         },
         "items": {
           "description": "Bulleted list inside the box (criteria, findings), in source order.",
@@ -857,7 +857,7 @@
         },
         "detail": {
           "description": "Smaller explanatory text under the main text (criteria, footnote).",
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/longText"
         },
         "items": {
           "description": "Bulleted list inside the box (criteria, findings), in source order.",

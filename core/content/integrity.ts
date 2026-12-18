@@ -217,5 +217,27 @@ export function checkIntegrity(
       }
     });
   }
+
+  // One source figure redrawn on several topics: every copy must stay identical (PO-11).
+  const firstChart = new Map<string, { topicId: string; json: string }>();
+  for (const topic of topics) {
+    (topic.blocks ?? []).forEach((block, blockIndex) => {
+      if (block.type !== 'algorithm-reference' || block.flowchart === undefined) return;
+      const { source, locator } = block.citation;
+      const key = `${source}#${locator.figure ?? JSON.stringify(locator)}`;
+      const json = JSON.stringify(block.flowchart);
+      const first = firstChart.get(key);
+      if (first === undefined) firstChart.set(key, { topicId: topic.id, json });
+      else if (first.json !== json) {
+        findings.push({
+          topicId: topic.id,
+          path: ['blocks', blockIndex, 'flowchart'],
+          atKey: true,
+          rule: 'flowchart',
+          message: `differs from the flowchart of the same figure on topic '${first.topicId}'; copies must be identical`,
+        });
+      }
+    });
+  }
   return findings;
 }

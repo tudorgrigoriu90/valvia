@@ -1070,7 +1070,7 @@ export interface Flowchart {
    *
    * @minItems 1
    *
-   * Items: Non-empty single-line text.
+   * Items: Non-empty text that may span lines (notes, caveats).
    */
   notes?: [string, ...string[]];
 }
@@ -1088,7 +1088,7 @@ export interface FlowchartStep {
    */
   text: string;
   /**
-   * Non-empty single-line text.
+   * Non-empty text that may span lines (notes, caveats).
    */
   detail?: string;
   /**
@@ -1122,7 +1122,7 @@ export interface FlowchartDecision {
    */
   text: string;
   /**
-   * Non-empty single-line text.
+   * Non-empty text that may span lines (notes, caveats).
    */
   detail?: string;
   /**
@@ -1199,7 +1199,7 @@ export interface FlowchartOutcome {
    */
   text: string;
   /**
-   * Non-empty single-line text.
+   * Non-empty text that may span lines (notes, caveats).
    */
   detail?: string;
   /**

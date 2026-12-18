@@ -225,6 +225,33 @@ describe('loadContent: integrity', () => {
     ]);
   });
 
+  it('requires copies of one figure redrawn on several topics to be identical (PO-11)', () => {
+    writeValidTree();
+    const chart = (outcome: string, figure = '6'): string => `  - id: alg
+    type: algorithm-reference
+    tag: ALG
+    title: Work-up
+    citation: { source: esc-2025-vhd, locator: { figure: '${figure}' } }
+    flowchart:
+      start: q
+      nodes:
+        - { id: q, kind: decision, text: Severe?, branches: [{ label: 'Yes', to: a }, { label: 'No', to: b }] }
+        - { id: a, kind: outcome, text: ${outcome} }
+        - { id: b, kind: outcome, text: Follow-up }
+`;
+    const second = (extra: string): string =>
+      leaf(extra).replace('id: primary-mr-grading', 'id: second').replace('slug: primary-mr-grading', 'slug: second');
+    write('topics/primary-mr-grading.yaml', leaf(chart('Intervention')));
+    write('topics/second.yaml', second(chart('Intervention')));
+    expect(problems()).toEqual([]);
+    write('topics/second.yaml', second(chart('Surgery')));
+    expect(problems().map((p) => p.replace(/^.*error /, ''))).toEqual([
+      "flowchart differs from the flowchart of the same figure on topic 'primary-mr-grading'; copies must be identical",
+    ]);
+    write('topics/second.yaml', second(chart('Surgery', '7')));
+    expect(problems()).toEqual([]);
+  });
+
   it('checks citations of criteria, notes and algorithm references', () => {
     writeValidTree();
     write(
