@@ -219,3 +219,90 @@ blocks:
     title: 'Management of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 17)'
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '17', page: '4686' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: patient
+      nodes:
+        - { id: patient, kind: step, text: Patient with tricuspid regurgitation, next: left-sided }
+        - id: left-sided
+          kind: decision
+          text: Need for left-sided valve surgery?
+          branches:
+            - { label: 'Yes', to: concomitant-severity }
+            - { label: 'No', to: isolated-severity }
+        - id: concomitant-severity
+          kind: decision
+          text: Severity and aetiology of TR?
+          branches:
+            - { label: Moderate or severe primary or secondary TR, to: tv-surgery }
+            - { label: Mild secondary TR, to: annulus }
+        - id: annulus
+          kind: decision
+          text: TA dilatation (≥40 mm or >21 mm/m²)?
+          branches:
+            - { label: 'Yes', to: tv-surgery }
+            - { label: 'No', to: no-tv-surgery }
+        - { id: no-tv-surgery, kind: outcome, text: No concomitant TV surgery }
+        - id: isolated-severity
+          kind: step
+          text: 'Severity and aetiology of TR: severe primary or secondary TR'
+          next: dysfunction
+        - id: dysfunction
+          kind: decision
+          text: Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension?
+          branches:
+            - { label: 'Yes', to: medical-therapy }
+            - { label: 'No', to: symptomatic }
+        - id: symptomatic
+          kind: decision
+          text: Symptomatic?
+          branches:
+            - { label: 'Yes', to: surgery-candidate }
+            - { label: 'No', to: rv-deterioration }
+        - id: rv-deterioration
+          kind: decision
+          text: RV dilatation or RV function deterioration?
+          branches:
+            - { label: 'Yes', to: surgery-candidate }
+            - { label: 'No', to: medical-therapy }
+        - id: surgery-candidate
+          kind: decision
+          text: Appropriate for surgery according to the Heart Team?
+          branches:
+            - { label: 'Yes', to: tv-surgery }
+            - { label: 'No', to: transcatheter }
+        - id: transcatheter
+          kind: outcome
+          text: Transcatheter therapy
+          detail: >-
+            The Heart Team with expertise in TV disease evaluates anatomical eligibility for transcatheter therapy, including
+            jet location, coaptation gap, leaflet tethering and potential interference with a pacing lead.
+        - id: tv-surgery
+          kind: outcome
+          text: TV surgery
+          detail: Repair whenever possible, particularly in moderate TR or mild TR with significant TA dilatation.
+        - { id: medical-therapy, kind: outcome, text: Medical therapy }
+      notes:
+        - 'LV, left ventricular; RV, right ventricular; TA, tricuspid annulus; TR, tricuspid regurgitation; TV, tricuspid valve.'
+  - id: tr-stepwise-evaluation
+    type: algorithm-reference
+    tag: ALG
+    title: Stepwise evaluation of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 16)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '16', page: '4685' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: history
+      nodes:
+        - { id: history, kind: step, text: Patient history and symptoms, next: severity }
+        - { id: severity, kind: step, text: Confirmation of disease severity, next: mechanism }
+        - { id: mechanism, kind: step, text: Evaluation of disease aetiology and mechanism, next: rv-function }
+        - { id: rv-function, kind: step, text: Assessment of RV function, next: catheterisation }
+        - { id: catheterisation, kind: step, text: Right heart catheterisation, next: anatomy }
+        - { id: anatomy, kind: step, text: Anatomical suitability, next: risk }
+        - id: risk
+          kind: step
+          text: TRI-SCORE, comorbidities and risk assessment
+          detail: TRI-SCORE is described in Supplementary Table S4 of the guideline.
+          next: heart-team
+        - { id: heart-team, kind: outcome, text: Heart Team treatment recommendation, recommendationClass: I }
+      notes:
+        - RV, right ventricular.

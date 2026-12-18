@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-104: mitral-valve algorithms as flowcharts |
-| Next task | CH-105 and CH-106: remaining guideline algorithms as flowcharts |
+| Last completed task | CH-105: tricuspid and PH algorithms as flowcharts |
+| Next task | CH-106: remaining guideline algorithms as flowcharts |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

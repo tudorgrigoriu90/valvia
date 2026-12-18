@@ -317,3 +317,62 @@ blocks:
     title: 'Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)'
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
     url: https://doi.org/10.1093/eurheartj/ehac237
+    flowchart:
+      start: trv
+      nodes:
+        - id: trv
+          kind: decision
+          text: Peak tricuspid regurgitation velocity (m/s)?
+          branches:
+            - { label: ≤2.8 or not measurable, to: signs-low-trv }
+            - { label: 2.9–3.4, to: signs-mid-trv }
+            - { label: '>3.4', to: high }
+        - id: signs-low-trv
+          kind: decision
+          text: Other echo signs of PH present (Table 10)?
+          detail: Signs from at least two categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level.
+          branches:
+            - { label: 'Yes', to: intermediate }
+            - { label: 'No', to: low }
+        - id: signs-mid-trv
+          kind: decision
+          text: Other echo signs of PH present (Table 10)?
+          detail: Signs from at least two categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level.
+          branches:
+            - { label: 'Yes', to: high }
+            - { label: 'No', to: intermediate }
+        - { id: low, kind: step, text: 'PH probability: low', next: risk-factors-low }
+        - { id: intermediate, kind: step, text: 'PH probability: intermediate', next: risk-factors-intermediate }
+        - id: high
+          kind: step
+          text: 'PH probability: high'
+          detail: With or without risk factors or associated conditions for PAH or CTEPH.
+          next: further-assessment
+        - id: risk-factors-low
+          kind: decision
+          text: Risk factors or associated conditions for PAH or CTEPH?
+          branches:
+            - { label: 'Yes', to: echo-follow-up }
+            - { label: 'No', to: alternative-diagnosis }
+        - id: risk-factors-intermediate
+          kind: decision
+          text: Risk factors or associated conditions for PAH or CTEPH?
+          branches:
+            - { label: 'Yes', to: further-assessment }
+            - { label: 'No', to: echo-follow-up }
+        - { id: alternative-diagnosis, kind: outcome, text: Alternative diagnosis, recommendationClass: IIa }
+        - { id: echo-follow-up, kind: outcome, text: Echo follow-up, recommendationClass: IIa }
+        - id: further-assessment
+          kind: outcome
+          text: Further intervention / RHC (if indicated)
+          recommendationClass: I
+          detail: >-
+            Further testing may be necessary (e.g. imaging, CPET). RHC should be performed if useful information or a
+            therapeutic consequence is anticipated (e.g. suspected PAH or CTEPH); it may not be indicated in patients without
+            risk factors or associated conditions for PAH or CTEPH (e.g. mild PH with predominant left heart or lung disease).
+      notes:
+        - The TRV threshold of 2.8 m/s was not changed with the updated haemodynamic definition of PH.
+        - >-
+          CPET, cardiopulmonary exercise testing; CTEPH, chronic thrombo-embolic pulmonary hypertension; IVC, inferior vena
+          cava; PAH, pulmonary arterial hypertension; PH, pulmonary hypertension; RA, right atrium; RHC, right heart
+          catheterisation; TRV, tricuspid regurgitation velocity.
