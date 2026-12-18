@@ -14,6 +14,7 @@ import PreviousRecommendations from './PreviousRecommendations.astro';
 import ReportLink from './ReportLink.astro';
 import SourceChips from './SourceChips.astro';
 import ThresholdList from './ThresholdList.astro';
+import CategoryIcon from './CategoryIcon.astro';
 import TopicList from './TopicList.astro';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../../core/site/base-path';
@@ -57,6 +58,7 @@ const sources = blocks
     return found === undefined ? [] : [found];
   });
 const ancestors = navigation.ancestors(topic.id);
+const rootId = ancestors[0]?.id ?? topic.id;
 const description = topicDescription({
   title: topic.title,
   context: ancestors.map((node) => node.title),
@@ -82,7 +84,12 @@ const reference = {
     data-recent-path={blocks.length > 0 ? navigation.urlPath(topic.id) : undefined}
     data-recent-title={blocks.length > 0 ? topic.title : undefined}
   >
-    <h1 data-pagefind-meta="title">{topic.title}</h1>
+    <div class:list={['page-head', { 'page-head--leaf': blocks.length > 0 }]}>
+      <span class="page-head__icon">
+        <CategoryIcon id={rootId} />
+      </span>
+      <h1 data-pagefind-meta="title">{topic.title}</h1>
+    </div>
     {blocks.length > 0 && (
       <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
         {review.label}
@@ -98,7 +105,7 @@ const reference = {
       <section class="pointer" aria-labelledby="pointer-heading">
         <h2 id="pointer-heading">Covered under</h2>
         <p>This topic has no values of its own; they are shown on:</p>
-        <TopicList topics={pointers} />
+        <TopicList topics={pointers} idPrefix="pointer" />
       </section>
     )}
     {missingCategories.map(({ id, label }) => (
@@ -142,7 +149,7 @@ const reference = {
     {related.length > 0 && pointers.length === 0 && (
       <nav class="see-also" aria-labelledby="see-also-heading">
         <h2 id="see-also-heading">See also</h2>
-        <TopicList topics={related} />
+        <TopicList topics={related} idPrefix="related" />
       </nav>
     )}
   </article>

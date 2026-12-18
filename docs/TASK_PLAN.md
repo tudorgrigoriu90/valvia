@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-18
+> **Last updated:** 2026-12-19
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -408,6 +408,7 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | CH-107 | Flowchart follow-ups from the first content batch: long text for `detail` and `notes` (abbreviation lists and footnotes exceed one line), content check that copies of one figure on several topics are identical | 0 | done | Found while transcribing CH-103 |
 | CH-108 | Unit for yearly velocity progression (`velocity-progression`, m/s/year), needed for "Vmax progression ≥ 0.3 m/s per year" in asymptomatic severe AS (issue 14) | 0 | done | Found while applying SME issue 14 |
 | CH-109 | SME answers on GitHub issues 3–14 (PO-7): errata recorded on their sources, RV EDA rows from the 2015 chamber quantification correction, prosthetic catalogue fixes (homograft columns, mitral Hancock II, Edwards Mosaic), Vmax progression row in asymptomatic severe AS, GLS note says it has no class (issue 15) | 0 | done | Issue 7: the corrected ASE 2025 right heart Table 1 (typographic errors not listed in the notice) is still needed to check its RV and RA values |
+| CH-110 | Friendlier interface: pictogram per top-level category, home lead section with search, category cards with subtopic previews, phone tiles, pictogram page headers | 0 | done | Requested by the product owner 2026-12-18 |
 | CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | done | Doing the steps needs the product owner (token, DNS verification) |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -637,3 +638,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-18 | CH-106 | Remaining flowcharts (draft): ESC 2025 pericarditis, tamponade and constriction (Figures 7, 12, 13); ESC 2023 IE diagnosis NVE/PVE and surgical timing (Figures 5, 6, 10); ESC 2023 LVOTO protocol (Figure 12); ASE 2024 elevated prosthetic aortic velocity (Figure 13) and new AR/MR-after-replacement integration blocks (Figures 16, 21) | `CH-106: pericardial, IE, LVOTO and prosthetic algorithms as flowcharts` |
 | 2026-12-18 | CH-108 | Unit `m/s/year` for yearly velocity progression (quantity `velocity-progression`), unit test first | `CH-108: add m/s/year unit for velocity progression` |
 | 2026-12-18 | CH-109 | SME answers (draft, PO-7): errata 3, 4, 5, 8, 11, 12 recorded (no values affected); RV EDA rows from the 2015 chamber quantification correction (9, 10); homograft values moved to their real columns, mitral Hancock II and Edwards Mosaic removed (13); Vmax progression row replaces the calcium-score rows (14); GLS has no class (15); ASE 2025 right-heart correction recorded, Table 1 still to check (7) | `CH-109: apply SME answers on GitHub issues 3–15` |
+| 2026-12-19 | CH-110 | Own pictograms for the 16 top-level categories, home lead section, category and subtopic cards with previews, two-column phone tiles, pictogram beside page titles | `CH-110: friendlier layout with category pictograms` |

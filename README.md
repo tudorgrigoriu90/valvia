@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-109: apply SME answers on GitHub issues 3–15 |
-| Next task | CH-110: friendlier interface with category pictograms |
+| Last completed task | CH-110: friendlier layout with category pictograms |
+| Next task | CH-101: SonarCloud quality gate (older findings) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

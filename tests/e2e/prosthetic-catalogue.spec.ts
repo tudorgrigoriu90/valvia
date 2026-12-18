@@ -38,7 +38,9 @@ test('browses position → group → manufacturer → model in four taps and sho
 
 test('model pages show caveats and have no detectable accessibility violations', async ({ page }) => {
   await page.goto(`${CATALOGUE}aortic/bioprosthetic/other/homograft/`);
-  await expect(page.getByRole('list', { name: 'Notes' })).toContainText('Table A4 prints this value one column to the right');
+  await expect(page.getByRole('list', { name: 'Notes' })).toContainText(
+    'Table A4 prints this value one column to the right',
+  );
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
 });

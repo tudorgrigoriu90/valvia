@@ -1,14 +1,17 @@
 ---
 import { withBase } from '../../core/site/base-path';
 import { CATEGORIES } from '../../core/population/category';
+import CategoryIcon from '../components/CategoryIcon.astro';
 import Search from '../components/Search.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
+import { previewTitles } from '../lib/preview';
 
 const { navigation } = getContent();
 const base = import.meta.env.BASE_URL;
 const visible = navigation.visibleRoots();
 const upcoming = navigation.roots().filter((root) => !navigation.isVisible(root.id));
+const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
 const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation.categories(root.id).includes(id)));
 ---
 
@@ -17,13 +20,14 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
   website
   description="Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. Not yet clinically reviewed: verify every value against the original guideline."
 >
-  <h1>Echo reference values</h1>
-  <p class="lead">
-    Cut-off and reference values from ESC (incl. EACVI) and ASE documents, each with its source. Where societies
-    disagree, both values are shown.
-  </p>
-
-  <Search />
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Echo reference values</h1>
+    <p class="lead">
+      Cut-off and reference values from ESC (incl. EACVI) and ASE documents, each with its source. Where societies
+      disagree, both values are shown.
+    </p>
+    <Search />
+  </section>
 
   <section class="recent" data-recent hidden aria-labelledby="recent-heading">
     <div class="recent__header">
@@ -37,25 +41,42 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
   </section>
 
   <section aria-labelledby="categories-heading">
-    <h2 id="categories-heading" class="visually-hidden">
-      Categories
+    <h2 id="categories-heading" class="section-heading">
+      Browse by category
     </h2>
     <ul class="category-grid">
       {visible.map((root) => {
         return (
           <li data-categories={navigation.categories(root.id).join(' ')}>
-            <a class="category-card" href={withBase(base, navigation.urlPath(root.id))}>
-              <span class="category-card__title">{root.title}</span>
-              {CATEGORIES.map(({ id }) => {
-                const inCategory = navigation.leafCountIn(root.id, id);
-                return (
-                  inCategory > 0 && (
-                    <span class="category-card__meta" data-count-for={id}>
-                      {inCategory} {inCategory === 1 ? 'topic' : 'topics'}
-                    </span>
-                  )
-                );
-              })}
+            <a
+              class="category-card"
+              href={withBase(base, navigation.urlPath(root.id))}
+              aria-labelledby={`card-${root.id}`}
+              aria-describedby={preview(root.id) === '' ? undefined : `card-${root.id}-preview`}
+            >
+              <span class="category-card__icon">
+                <CategoryIcon id={root.id} />
+              </span>
+              <span class="category-card__body">
+                <span class="category-card__title" id={`card-${root.id}`}>
+                  {root.title}
+                </span>
+                {preview(root.id) !== '' && (
+                  <span class="category-card__preview" id={`card-${root.id}-preview`}>
+                    {preview(root.id)}
+                  </span>
+                )}
+                {CATEGORIES.map(({ id }) => {
+                  const inCategory = navigation.leafCountIn(root.id, id);
+                  return (
+                    inCategory > 0 && (
+                      <span class="category-card__meta" data-count-for={id}>
+                        {inCategory} {inCategory === 1 ? 'topic' : 'topics'}
+                      </span>
+                    )
+                  );
+                })}
+              </span>
             </a>
           </li>
         );

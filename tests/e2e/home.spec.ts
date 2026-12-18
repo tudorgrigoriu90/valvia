@@ -5,10 +5,13 @@ import { expect, test } from '@playwright/test';
 
 test('shows root categories with content as cards that open the category', async ({ page }) => {
   await page.goto('./');
-  const categories = page.getByRole('region', { name: 'Categories' });
+  const categories = page.getByRole('region', { name: 'Browse by category' });
   const card = categories.getByRole('link', { name: /Valvular heart disease/ });
   await expect(card).toBeVisible();
   await expect(card).toContainText(/\d+ topics?/);
+  // CH-110: a pictogram and a preview of the first subtopics, without them becoming part of the link name.
+  await expect(card.locator('svg.category-icon')).toHaveAttribute('aria-hidden', 'true');
+  await expect(card).toHaveAccessibleDescription(/Aortic valve disease · Mitral valve disease/);
   await card.click();
   await expect(page.getByRole('heading', { level: 1, name: 'Valvular heart disease' })).toBeVisible();
 });
@@ -16,7 +19,7 @@ test('shows root categories with content as cards that open the category', async
 test('shows a category whose only page is a cross-link pointer as a card (CH-67)', async ({ page }) => {
   await page.goto('./');
   // Special populations has no values of its own; its Athletes leaf points to 6.8, so the category has a page.
-  const categories = page.getByRole('region', { name: 'Categories' });
+  const categories = page.getByRole('region', { name: 'Browse by category' });
   await expect(categories.getByRole('link', { name: /Special populations/ })).toBeVisible();
   // Every root has at least one page since 2026-11-13, so nothing is listed as in preparation.
   await expect(page.getByRole('region', { name: 'In preparation' })).toHaveCount(0);

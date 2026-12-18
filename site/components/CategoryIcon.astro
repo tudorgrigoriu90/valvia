@@ -1,0 +1,24 @@
+---
+/** Decorative category pictogram (CH-110); the category title always accompanies it. */
+import { categoryIcon } from '../lib/category-icons';
+
+interface Props {
+  /** Top-level topic id. */
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['category-icon', className]}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={categoryIcon(id)}
+/>
