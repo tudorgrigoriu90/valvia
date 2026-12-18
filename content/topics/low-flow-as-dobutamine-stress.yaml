@@ -132,3 +132,43 @@ blocks:
         figure: '17'
         page: '121'
     url: 'https://doi.org/10.1016/j.echo.2016.10.016'
+    flowchart:
+      start: lflg
+      nodes:
+        - id: lflg
+          kind: step
+          text: Classical low-flow, low-gradient AS
+          items: [LVEF <50%, AVA ≤1.0 cm², MPG <40 mmHg]
+          next: dse
+        - { id: dse, kind: step, text: Low-dose dobutamine stress echo, next: flow-reserve }
+        - id: flow-reserve
+          kind: decision
+          text: Increase in stroke volume (ΔSV)?
+          branches:
+            - { label: '≥20%: LV flow reserve', to: reserve-result }
+            - { label: '<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)', to: projected-ava }
+        - id: reserve-result
+          kind: decision
+          text: Peak-stress MPG and AVA?
+          branches:
+            - { label: 'MPG ≥40 mmHg (± AVA ≤1.0 cm²)', to: true-severe }
+            - { label: 'MPG <40 mmHg and AVA >1.0 cm²', to: pseudo-severe }
+            - { label: 'MPG <40 mmHg and AVA ≤1.0 cm²', to: projected-ava }
+        - id: projected-ava
+          kind: decision
+          text: Projected AVA (calculate if the flow rate increases by ≥20%)
+          detail: The projected AVA may not be reliable when the flow rate increases by <20%.
+          branches:
+            - { label: '>1.0 cm²', to: pseudo-severe }
+            - { label: '≤1.0 cm²', to: true-severe }
+            - { label: Not measurable, to: indeterminate }
+        - { id: true-severe, kind: outcome, text: True-severe AS }
+        - { id: pseudo-severe, kind: outcome, text: Pseudo-severe AS }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate AS
+          detail: Consider aortic valve calcium scoring by MDCT.
+      notes:
+        - >-
+          AS, aortic stenosis; AVA, aortic valve area; LVEF, left ventricular ejection fraction; MDCT, multidetector
+          computed tomography; MPG, mean pressure gradient; SV, stroke volume.

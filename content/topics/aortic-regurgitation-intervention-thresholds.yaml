@@ -120,3 +120,86 @@ blocks:
     title: Management of patients with aortic regurgitation (ESC/EACTS 2025, Figure 5)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '5', page: '4661' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: patient
+      nodes:
+        - { id: patient, kind: step, text: Patient with AR, next: root }
+        - id: root
+          kind: decision
+          text: Significant aortic root enlargement?
+          detail: Indications for surgery on the root or ascending aorta are in the 2024 ESC Guidelines on peripheral arterial and aortic diseases.
+          branches:
+            - { label: 'Yes', to: significant-ar }
+            - { label: 'No', to: severe-ar }
+        - id: significant-ar
+          kind: decision
+          text: Significant AR?
+          branches:
+            - { label: 'Yes', to: root-repair-candidate }
+            - { label: 'No', to: vsarr }
+        - { id: vsarr, kind: outcome, text: Valve-sparing aortic root replacement (VSARR) }
+        - id: root-repair-candidate
+          kind: decision
+          text: Good tissue quality, team expertise and young patient?
+          branches:
+            - { label: 'Yes', to: vsarr-av-repair }
+            - { label: 'No', to: bentall }
+        - { id: vsarr-av-repair, kind: outcome, text: VSARR and AV repair }
+        - { id: bentall, kind: outcome, text: Bentall }
+        - id: severe-ar
+          kind: decision
+          text: Severe AR?
+          branches:
+            - { label: 'Yes', to: symptoms }
+            - { label: 'No', to: follow-up }
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: 'Yes', to: eligible }
+            - { label: 'No', to: lv-severe }
+        - id: eligible
+          kind: decision
+          text: Eligible for surgery?
+          detail: >-
+            Concomitant replacement of the aortic root or ascending aorta should be considered if the maximal diameter is
+            ≥45 mm and the predicted surgical risk is low.
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No', to: tavi }
+        - { id: tavi, kind: outcome, text: TAVI, recommendationClass: IIb }
+        - id: lv-severe
+          kind: decision
+          text: LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²?
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No', to: lv-early }
+        - id: lv-early
+          kind: decision
+          text: LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²?
+          branches:
+            - { label: 'Yes', to: surgery-class-iib }
+            - { label: 'No', to: follow-up }
+        - { id: surgery-class-i, kind: step, text: AV surgery, recommendationClass: I, next: valve-repair-candidate }
+        - {
+            id: surgery-class-iib,
+            kind: step,
+            text: AV surgery,
+            recommendationClass: IIb,
+            next: valve-repair-candidate,
+          }
+        - id: valve-repair-candidate
+          kind: decision
+          text: Good tissue quality, team expertise and young patient?
+          branches:
+            - { label: 'Yes', to: av-repair }
+            - { label: 'No', to: savr }
+        - { id: av-repair, kind: outcome, text: AV repair, recommendationClass: IIa }
+        - { id: savr, kind: outcome, text: SAVR }
+        - { id: follow-up, kind: outcome, text: Follow-up }
+      notes:
+        - >-
+          AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular
+          end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume
+          indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve
+          implantation; VSARR, valve-sparing aortic root replacement.

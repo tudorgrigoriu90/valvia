@@ -327,3 +327,102 @@ blocks:
     title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: suspected
+      nodes:
+        - { id: suspected, kind: step, text: Patient with suspected AS, next: high-gradient }
+        - id: high-gradient
+          kind: decision
+          text: Vmax ≥4 m/s and mean PG ≥40 mmHg?
+          branches:
+            - { label: 'Yes', to: ava-high-gradient }
+            - { label: 'No', to: ava-low-gradient }
+        - id: ava-high-gradient
+          kind: decision
+          text: AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: errors-high-gradient }
+        - id: errors-high-gradient
+          kind: step
+          text: Exclude measurement errors
+          detail: In particular, verify the LVOT diameter and multiwindow Doppler interrogation.
+          next: high-flow
+        - id: high-flow
+          kind: decision
+          text: Reversible high flow?
+          detail: >-
+            High flow may be reversible (anaemia, hyperthyroidism, arteriovenous fistulae). Upper limit of normal flow by
+            pulsed Doppler: cardiac index 4.3 L/min/m², SVi 58 mL/m².
+          branches:
+            - { label: 'Yes', to: reassess }
+            - { label: 'No', to: severe }
+        - { id: reassess, kind: outcome, text: Reassess under normal flow }
+        - id: ava-low-gradient
+          kind: decision
+          text: AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)?
+          branches:
+            - { label: 'Yes', to: errors-low-gradient }
+            - { label: 'No', to: non-severe }
+        - { id: non-severe, kind: outcome, text: Non-severe AS }
+        - id: errors-low-gradient
+          kind: step
+          text: Exclude measurement errors
+          detail: In particular, verify the LVOT diameter and multiwindow Doppler interrogation.
+          next: low-flow
+        - id: low-flow
+          kind: decision
+          text: SVi ≤35 mL/m²?
+          branches:
+            - { label: 'Yes', to: lvef }
+            - { label: 'No', to: normal-flow-low-gradient }
+        - id: normal-flow-low-gradient
+          kind: outcome
+          text: Normal-flow, low-gradient AS (severe AS less likely)
+          detail: >-
+            Available evidence refers to patients with preserved LVEF. Check for bradycardia or uncontrolled hypertension,
+            which may prolong ejection time and reduce flow rate. Depending on symptoms, integrated assessment complemented
+            by CCT aortic valve calcium scoring may be pursued.
+        - id: lvef
+          kind: decision
+          text: LVEF ≥50%?
+          branches:
+            - { label: 'Yes', to: calcium }
+            - { label: 'No', to: dse-severe }
+        - id: calcium
+          kind: decision
+          text: AVCS >1200 AU (female) or >2000 AU (male)?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: integrated }
+        - id: dse-severe
+          kind: decision
+          text: DSE with flow reserve and AVA ≤1 cm², and/or AVCS >1200 AU (female) or >2000 AU (male)?
+          detail: >-
+            Flow reserve: ≥20% increase in stroke volume with low-dose dobutamine; if stroke volume changes by 10–20%,
+            calculate the projected AVA. If one test is not conclusive, complement diagnostics with the other test.
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: dse-pseudo }
+        - id: dse-pseudo
+          kind: decision
+          text: DSE with flow reserve and AVA >1 cm²?
+          branches:
+            - { label: 'Yes', to: pseudo-severe }
+            - { label: 'No', to: integrated }
+        - { id: pseudo-severe, kind: outcome, text: Pseudo-severe AS }
+        - id: integrated
+          kind: outcome
+          text: Integrated assessment
+          detail: >-
+            Based on clinical judgement (typical symptoms without other explanation), morphological valve changes, LV
+            hypertrophy (without coexistent hypertension) and consistent findings by different modes of assessment (TTE
+            and TOE, invasive assessment, AV planimetry by CT or MRI with a cut-off of 1.2 cm²).
+        - { id: severe, kind: outcome, text: Severe AS }
+      notes:
+        - >-
+          AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body
+          surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress
+          echocardiography; LVEF, left ventricular ejection fraction; LVOT, left ventricular outflow tract; PG, pressure
+          gradient; SVi, stroke volume indexed to body surface area; TOE, transoesophageal echocardiography; TTE,
+          transthoracic echocardiography; Vmax, peak transvalvular velocity.
