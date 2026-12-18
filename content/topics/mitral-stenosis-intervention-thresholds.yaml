@@ -85,3 +85,75 @@ blocks:
     title: Management of clinically severe rheumatic MS (ESC/EACTS 2025, Figure 14)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '14', page: '4681' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: patient
+      nodes:
+        - { id: patient, kind: step, text: Patient with rheumatic MS and mitral valve area ≤1.5 cm², next: symptoms }
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: 'Yes', to: pmc-contraindication }
+            - { label: 'No', to: high-risk }
+        - id: high-risk
+          kind: decision
+          text: High risk of embolism or haemodynamic decompensation?
+          detail: >-
+            High thromboembolic risk: history of systemic embolism, dense spontaneous contrast in the LA, new-onset AF. High
+            risk of haemodynamic decompensation: SPAP >50 mmHg at rest, need for major non-cardiac surgery, desire for
+            pregnancy or pregnant.
+          branches:
+            - { label: 'Yes', to: pmc-unsuitable }
+            - { label: 'No', to: exercise }
+        - { id: exercise, kind: step, text: Exercise testing, next: exercise-symptoms }
+        - id: exercise-symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: 'Yes', to: pmc-unsuitable }
+            - { label: 'No', to: follow-up }
+        - id: pmc-unsuitable
+          kind: decision
+          text: Contraindication to, or unfavourable characteristics for, PMC?
+          branches:
+            - { label: 'Yes', to: surgery-low-risk }
+            - { label: 'No', to: pmc }
+        - id: pmc-contraindication
+          kind: decision
+          text: Contraindication to PMC?
+          detail: Contraindications are listed in Table 8 of the guideline.
+          branches:
+            - { label: 'Yes', to: surgery }
+            - { label: 'No', to: anatomy }
+        - id: anatomy
+          kind: decision
+          text: Favourable anatomical characteristics?
+          detail: >-
+            Unfavourable: echocardiographic score >8, Cormier score 3 (calcification of the MV of any extent on fluoroscopy),
+            severe TR.
+          branches:
+            - { label: 'Yes', to: pmc }
+            - { label: 'No', to: clinical }
+        - id: clinical
+          kind: decision
+          text: Favourable clinical characteristics?
+          detail: 'Unfavourable: old age, history of commissurotomy, NYHA class IV, permanent AF, severe PH.'
+          branches:
+            - { label: 'Yes', to: pmc }
+            - { label: 'No', to: surgical-risk }
+        - id: surgical-risk
+          kind: decision
+          text: Contraindication or high risk for surgery?
+          branches:
+            - { label: 'Yes', to: pmc }
+            - { label: 'No', to: surgery }
+        - { id: pmc, kind: outcome, text: PMC }
+        - { id: surgery, kind: outcome, text: Surgery }
+        - { id: surgery-low-risk, kind: outcome, text: Surgery, detail: If operative risk is low. }
+        - { id: follow-up, kind: outcome, text: Follow-up }
+      notes:
+        - Favourable means the absence of the unfavourable characteristics listed (score definitions in Supplementary Table S3).
+        - >-
+          AF, atrial fibrillation; LA, left atrium; MS, mitral stenosis; MV, mitral valve; NYHA, New York Heart Association;
+          PH, pulmonary hypertension; PMC, percutaneous mitral commissurotomy; SPAP, systolic pulmonary artery pressure; TR,
+          tricuspid regurgitation.

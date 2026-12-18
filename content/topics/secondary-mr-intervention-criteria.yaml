@@ -89,3 +89,70 @@ blocks:
     title: Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '13', page: '4677' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: patient
+      nodes:
+        - id: patient
+          kind: step
+          text: Patient with severe symptomatic secondary MR without concomitant CAD
+          next: smr-type
+        - id: smr-type
+          kind: decision
+          text: Type of secondary MR?
+          branches:
+            - { label: Ventricular SMR, to: gdmt }
+            - { label: Atrial SMR, to: medical-optimisation }
+        - { id: gdmt, kind: step, text: 'GDMT optimisation, including CRT if indicated', next: persistence-ventricular }
+        - id: persistence-ventricular
+          kind: decision
+          text: Persistence of symptoms and SMR?
+          branches:
+            - { label: 'Yes', to: teer-criteria }
+            - { label: 'No', to: medical-follow-up }
+        - id: teer-criteria
+          kind: decision
+          text: Clinical and echocardiographic criteria fulfilled according to the Heart Team?
+          detail: Criteria are listed in Table 7 of the guideline.
+          branches:
+            - { label: 'Yes', to: teer-class-i }
+            - { label: 'No', to: advanced-hf }
+        - id: advanced-hf
+          kind: decision
+          text: Advanced HF?
+          branches:
+            - { label: 'Yes', to: lvad-htx }
+            - { label: 'No', to: teer-class-iib }
+        - id: lvad-htx
+          kind: outcome
+          text: LVAD or HTx
+          detail: TEER (Class IIb) in patients with contraindication(s) to, or waiting for, LVAD or HTx.
+        - id: teer-class-iib
+          kind: outcome
+          text: TEER
+          recommendationClass: IIb
+          detail: MV surgery (Class IIb) in patients not suitable for TEER (Supplementary Table S2).
+        - { id: teer-class-i, kind: outcome, text: TEER, recommendationClass: I }
+        - id: medical-optimisation
+          kind: step
+          text: Optimisation of medical treatment, including rate or rhythm control
+          next: persistence-atrial
+        - id: persistence-atrial
+          kind: decision
+          text: Persistence of symptoms and SMR?
+          branches:
+            - { label: 'Yes', to: surgical-risk }
+            - { label: 'No', to: medical-follow-up }
+        - id: surgical-risk
+          kind: decision
+          text: High surgical risk according to the Heart Team?
+          branches:
+            - { label: 'Yes', to: teer-atrial }
+            - { label: 'No', to: mv-surgery }
+        - { id: teer-atrial, kind: outcome, text: TEER, recommendationClass: IIb }
+        - { id: mv-surgery, kind: outcome, text: MV surgery, recommendationClass: IIa }
+        - { id: medical-follow-up, kind: outcome, text: Medical therapy and follow-up }
+      notes:
+        - >-
+          CAD, coronary artery disease; CRT, cardiac resynchronisation therapy; GDMT, guideline-directed medical therapy;
+          HF, heart failure; HTx, heart transplantation; LVAD, left ventricular assist device; MV, mitral valve; SMR,
+          secondary mitral regurgitation; TEER, transcatheter edge-to-edge repair.

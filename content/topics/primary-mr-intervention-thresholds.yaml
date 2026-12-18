@@ -93,3 +93,70 @@ blocks:
     title: Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '11', page: '4673' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: patient
+      nodes:
+        - { id: patient, kind: step, text: Patient with severe primary mitral regurgitation, next: symptoms }
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: 'Yes', to: surgical-risk }
+            - { label: 'No', to: lv }
+        - id: lv
+          kind: decision
+          text: LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)?
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No', to: three-of }
+        - id: three-of
+          kind: decision
+          text: At least 3 of the following?
+          items:
+            - AF
+            - SPAP at rest >50 mmHg
+            - LAVI ≥60 mL/m² or LA diameter ≥55 mm
+            - Concomitant secondary TR ≥ moderate
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No', to: af-spap }
+        - id: af-spap
+          kind: decision
+          text: AF or SPAP at rest >50 mmHg?
+          branches:
+            - { label: 'Yes', to: surgery-class-iia }
+            - { label: 'No', to: la-dilatation }
+        - id: la-dilatation
+          kind: decision
+          text: Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair?
+          branches:
+            - { label: 'Yes', to: surgical-repair }
+            - { label: 'No', to: watchful-waiting }
+        - id: surgical-risk
+          kind: decision
+          text: High surgical risk according to the Heart Team?
+          branches:
+            - { label: 'Yes', to: teer-anatomy }
+            - { label: 'No', to: surgery-class-i }
+        - id: teer-anatomy
+          kind: decision
+          text: Anatomically suitable for TEER?
+          detail: Anatomical suitability criteria are in Supplementary Table S2 of the guideline.
+          branches:
+            - { label: 'Yes', to: teer }
+            - { label: 'No', to: alternatives }
+        - { id: surgery-class-i, kind: outcome, text: MV surgery (preferably repair), recommendationClass: I }
+        - { id: surgery-class-iia, kind: outcome, text: MV surgery (preferably repair), recommendationClass: IIa }
+        - { id: surgical-repair, kind: outcome, text: Surgical MV repair, recommendationClass: IIa }
+        - { id: teer, kind: outcome, text: TEER, recommendationClass: IIa }
+        - id: alternatives
+          kind: outcome
+          text: Other options
+          items: [TMVI if feasible, High-risk surgery in selected patients, Medical treatment]
+        - { id: watchful-waiting, kind: outcome, text: Watchful waiting }
+      notes:
+        - >-
+          AF, atrial fibrillation; LA, left atrial; LAVI, left atrial volume index; LV, left ventricular; LVEF, left
+          ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface
+          area; MV, mitral valve; SPAP, systolic pulmonary artery pressure; TEER, transcatheter edge-to-edge repair; TMVI,
+          transcatheter mitral valve implantation; TR, tricuspid regurgitation.
