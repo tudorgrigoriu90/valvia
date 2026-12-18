@@ -339,3 +339,76 @@ blocks:
           locator:
             table: '8'
             page: '23'
+  - id: integration-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Integrating multiple parameters of AR severity after aortic valve replacement (ASE 2024, Figure 16)
+    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '16', page: '24' } }
+    url: 'https://doi.org/10.1016/j.echo.2023.10.004'
+    flowchart:
+      start: specific-criteria
+      nodes:
+        - id: specific-criteria
+          kind: decision
+          text: Does AR meet specific criteria of mild or severe AR?
+          branches:
+            - { label: 'Yes, mild', to: mild-criteria }
+            - { label: 'Intermediate values: AR probably moderate', to: quantitative }
+            - { label: 'Yes, severe', to: severe-criteria }
+        - id: mild-criteria
+          kind: decision
+          text: How many specific criteria for mild AR?
+          items:
+            - 'VC width <0.3 cm'
+            - 'VCA <0.10 cm²'
+            - 'Central jet: jet width/LVOT ≤25%'
+            - 'Circumferential extent <10%'
+            - 'Small or no flow convergence'
+            - 'PHT >500 ms'
+            - 'No or brief diastolic flow reversal in the descending aorta'
+          branches:
+            - { label: '≥4 criteria: definitely mild', to: mild }
+            - { label: 2–3 criteria, to: quantitative }
+        - id: severe-criteria
+          kind: decision
+          text: How many specific criteria for severe AR?
+          items:
+            - 'VC width >0.6 cm'
+            - 'VCA ≥0.30 cm²'
+            - 'Central jet: jet width/LVOT ≥65%'
+            - 'Circumferential VC extent ≥30%'
+            - 'Large flow convergence'
+            - 'PHT <200 ms'
+            - 'Prominent holodiastolic flow reversal in the descending aorta'
+          branches:
+            - { label: '≥4 criteria: definitely severe', to: severe }
+            - { label: 2–3 criteria, to: quantitative }
+        - id: quantitative
+          kind: decision
+          text: Quantitative methods, whenever possible
+          branches:
+            - { label: 'RVol <30 mL, RF <30%, EROA <0.1 cm²', to: mild }
+            - { label: 'RVol 30–59 mL, RF 30–49%, EROA 0.10–0.29 cm²', to: intermediate-quantitative }
+            - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm²', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
+                to: indeterminate,
+              }
+        - id: intermediate-quantitative
+          kind: decision
+          text: 3 specific criteria for severe AR?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: moderate }
+        - { id: mild, kind: outcome, text: Mild AR }
+        - { id: moderate, kind: outcome, text: Moderate AR }
+        - { id: severe, kind: outcome, text: Severe AR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate AR
+          detail: 'Consider further testing: TEE or CMR.'
+      notes:
+        - 'Beware of eccentric AR jets when grading by colour Doppler: jet width is not used and the VC may be difficult to ascertain.'
+        - 'Regurgitant volume for severe AR may be lower in low-flow conditions.'
+        - 'Good-quality imaging and complete data acquisition are assumed. If imaging is technically difficult, consider TEE or CMR.'
+        - 'AR, aortic regurgitation; EROA, effective regurgitant orifice area; LVOT, left ventricular outflow tract; PHT, pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta; VCA, VC area.'

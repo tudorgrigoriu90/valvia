@@ -74,3 +74,26 @@ blocks:
     title: 'Management of cardiac tamponade (ESC 2025, Figure 12)'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '12', page: '3977' } }
     url: https://doi.org/10.1093/eurheartj/ehaf192
+    flowchart:
+      start: patient
+      nodes:
+        - { id: patient, kind: step, text: Patient with definite diagnosis of cardiac tamponade, next: high-risk }
+        - id: high-risk
+          kind: decision
+          text: High-risk features (cumulative triage score ≥6)?
+          detail: >-
+            The triage score adds points for aetiology, clinical presentation and imaging (criteria listed with the source
+            figure). Immediate pericardiocentesis should be considered if there are >6 points from at least two categories.
+          branches:
+            - { label: 'Yes', to: drainage }
+            - { label: 'No', to: postpone }
+        - { id: postpone, kind: outcome, text: Postpone pericardiocentesis; empiric anti-inflammatory therapy }
+        - { id: drainage, kind: step, text: Pericardiocentesis with drainage, next: improvement }
+        - id: improvement
+          kind: decision
+          text: Improvement?
+          branches:
+            - { label: 'Yes', to: follow-up }
+            - { label: 'No', to: window }
+        - { id: follow-up, kind: outcome, text: Outpatient follow-up }
+        - { id: window, kind: outcome, text: Pericardial window }

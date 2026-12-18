@@ -26,6 +26,54 @@ blocks:
     title: 'Diagnostic algorithm and triage for pericarditis (ESC 2025, Figure 7)'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '7', page: '3970' } }
     url: https://doi.org/10.1093/eurheartj/ehaf192
+    flowchart:
+      start: patient
+      nodes:
+        - id: patient
+          kind: step
+          text: Patient with symptoms and signs of pericarditis
+          detail: See Table 6 of the guideline.
+          next: first-line
+        - id: first-line
+          kind: step
+          text: First-line assessment
+          items:
+            - History and physical examination
+            - ECG and transthoracic echocardiography
+            - X-ray
+            - Routine blood tests including CRP and troponin
+          recommendationClass: I
+          next: high-risk-features
+        - id: high-risk-features
+          kind: decision
+          text: High-risk features?
+          detail: >-
+            A patient with one or more prognostic predictors (Table 7) is high risk and must be admitted to hospital with an
+            aetiology search. Patients without high-risk features can be managed as outpatients, without aetiology search
+            or admission, if they respond well to empirical anti-inflammatory therapy.
+          branches:
+            - { label: 'Yes', to: high-risk }
+            - { label: 'No', to: outpatient-follow-up }
+        - { id: outpatient-follow-up, kind: step, text: Outpatient follow-up, next: response }
+        - id: response
+          kind: decision
+          text: Response to therapy after 1–2 weeks?
+          branches:
+            - { label: 'Yes', to: low-risk }
+            - { label: 'No', to: risk-evaluation }
+        - { id: low-risk, kind: step, text: Low risk, next: outpatient-treatment }
+        - { id: outpatient-treatment, kind: outcome, text: Outpatient treatment }
+        - id: risk-evaluation
+          kind: decision
+          text: Risk evaluation (Table 7)
+          branches:
+            - { label: Intermediate risk, to: close-follow-up }
+            - { label: High risk, to: high-risk }
+        - { id: close-follow-up, kind: outcome, text: Admission or close follow-up and aetiology search }
+        - { id: high-risk, kind: step, text: High risk, next: admission }
+        - { id: admission, kind: outcome, text: 'Admission, aetiology search and anti-inflammatory therapy' }
+      notes:
+        - CRP, C-reactive protein; ECG, electrocardiogram.
   - id: lake-louise
     type: algorithm-reference
     tag: ALG

@@ -279,3 +279,54 @@ blocks:
         figure: '13'
         page: '19'
     url: 'https://doi.org/10.1016/j.echo.2023.10.004'
+    flowchart:
+      start: velocity
+      nodes:
+        - { id: velocity, kind: step, text: Prosthetic aortic jet velocity >3 m/s, next: contour }
+        - id: contour
+          kind: decision
+          text: Jet contour?
+          branches:
+            - { label: 'Early peak: AT <100 ms, AT/ET <0.37', to: dvi-early }
+            - { label: 'Late peak: AT >100 ms, AT/ET >0.37', to: dvi-late }
+        - id: dvi-early
+          kind: decision
+          text: DVI?
+          branches:
+            - { label: ≥0.30, to: normal }
+            - { label: 0.29–0.25, to: possible-stenosis }
+        - id: dvi-late
+          kind: decision
+          text: DVI?
+          branches:
+            - { label: 0.29–0.25, to: possible-stenosis }
+            - { label: <0.25, to: stenosis }
+        - id: normal
+          kind: outcome
+          text: Normal AVR
+          items: ['Indexed EOA >0.85 cm²/m²: high-flow state', 'Indexed EOA <0.85 cm²/m²: patient–prosthesis mismatch']
+        - id: possible-stenosis
+          kind: outcome
+          text: Possible stenosis
+          detail: 'Consider:'
+          items:
+            [
+              Valve stenosis with a small LVOT,
+              Improper position of the LVOT PW Doppler sample,
+              Underestimation of the jet Doppler velocity,
+            ]
+        - id: stenosis
+          kind: outcome
+          text: Stenosis
+          detail: 'Consider:'
+          items: [Valvular stenosis, including thrombosis, Subvalvular stenosis]
+      notes:
+        - Stenosis is further substantiated by comparing the EOA with reference values for the same valve type and size.
+        - 'Mechanical valve motion: fluoroscopy and CT before TEE. Aetiology of valve stenosis: CT angiography and TEE before CMR.'
+        - >-
+          An improperly placed PW Doppler sample volume affects both DVI and EOA: too close to the valve increases them, too
+          far (apical) decreases them.
+        - >-
+          AT, acceleration time; AVR, aortic valve replacement; CMR, cardiac magnetic resonance; CT, computed tomography; DVI,
+          Doppler velocity index; EOA, effective orifice area; ET, ejection time; LVOT, left ventricular outflow tract; PW,
+          pulsed-wave; TEE, transoesophageal echocardiography.

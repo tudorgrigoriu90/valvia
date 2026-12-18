@@ -100,3 +100,76 @@ blocks:
     title: 'Management of constriction (ESC 2025, Figure 13)'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '13', page: '3978' } }
     url: https://doi.org/10.1093/eurheartj/ehaf192
+    flowchart:
+      start: patient
+      nodes:
+        - id: patient
+          kind: step
+          text: Patient with symptoms and signs of constriction
+          detail: See Table 6 of the guideline.
+          next: first-line
+        - id: first-line
+          kind: step
+          text: First-line assessment
+          items:
+            - History and physical examination
+            - ECG and transthoracic echocardiography
+            - Laboratory assessment
+            - CT (calcifications) and CMR (inflammation)
+          recommendationClass: I
+          next: definite
+        - id: definite
+          kind: decision
+          text: Definite diagnosis of constriction?
+          branches:
+            - { label: 'Yes', to: pericarditis }
+            - { label: 'No', to: catheterisation }
+        - { id: catheterisation, kind: outcome, text: Admission and cardiac catheterisation }
+        - id: pericarditis
+          kind: decision
+          text: Concomitant pericarditis?
+          detail: >-
+            Empirical anti-inflammatory therapy is warranted only with evidence of pericarditis (clinical criteria,
+            biomarkers and/or imaging).
+          branches:
+            - { label: 'Yes', to: anti-inflammatory }
+            - { label: 'No', to: pericardiectomy }
+        - id: anti-inflammatory
+          kind: step
+          text: Empiric anti-inflammatory therapy for at least 3–6 months
+          recommendationClass: IIa
+          next: persistence
+        - id: persistence
+          kind: decision
+          text: Persistence of constriction?
+          branches:
+            - { label: 'Yes', to: high-risk }
+            - { label: 'No', to: outpatient-follow-up }
+        - { id: outpatient-follow-up, kind: step, text: Outpatient follow-up, next: risk }
+        - id: risk
+          kind: decision
+          text: Risk (Table 7)?
+          branches:
+            - { label: 'Low risk: clinical remission, normalised imaging findings', to: outpatient-treatment }
+            - {
+                label: 'Intermediate risk: improved symptoms without complete remission, partial regression',
+                to: close-follow-up,
+              }
+        - { id: outpatient-treatment, kind: step, text: Outpatient treatment, next: follow-up-end }
+        - { id: close-follow-up, kind: step, text: Close follow-up within 1 month, next: improvement }
+        - id: improvement
+          kind: decision
+          text: Improvement?
+          branches:
+            - { label: 'Yes', to: follow-up-end }
+            - { label: 'No', to: admission }
+        - id: high-risk
+          kind: step
+          text: High risk
+          detail: Persistent symptoms or persistent imaging signs of constriction.
+          next: admission
+        - { id: admission, kind: step, text: Admission, recommendationClass: I, next: pericardiectomy }
+        - { id: pericardiectomy, kind: outcome, text: Pericardiectomy, recommendationClass: I }
+        - { id: follow-up-end, kind: outcome, text: Outpatient follow-up }
+      notes:
+        - CMR, cardiovascular magnetic resonance; CT, computed tomography; ECG, electrocardiogram.

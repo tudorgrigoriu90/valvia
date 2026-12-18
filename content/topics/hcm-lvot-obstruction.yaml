@@ -85,3 +85,48 @@ blocks:
     title: 'Protocol for the assessment and treatment of LVOTO (ESC 2023, Figure 12)'
     citation: { source: esc-2023-cardiomyopathies, locator: { figure: '12', page: '3551' } }
     url: https://doi.org/10.1093/eurheartj/ehad194
+    flowchart:
+      start: echo
+      nodes:
+        - {
+            id: echo,
+            kind: step,
+            text: '2D and Doppler echocardiography at rest, during Valsalva manoeuvre and standing',
+            next: provoked-rest,
+          }
+        - id: provoked-rest
+          kind: decision
+          text: Maximum provoked peak LVOTO ≥50 mmHg?
+          branches:
+            - { label: 'Yes', to: lvoto-management }
+            - { label: 'No', to: symptoms }
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: Symptomatic, to: exercise }
+            - { label: Asymptomatic, to: repeat }
+        - {
+            id: exercise,
+            kind: step,
+            text: Exercise stress echocardiogram,
+            recommendationClass: I,
+            next: provoked-exercise,
+          }
+        - id: provoked-exercise
+          kind: decision
+          text: Maximum provoked peak LVOTO ≥50 mmHg?
+          branches:
+            - { label: 'Yes', to: lvoto-management }
+            - { label: 'No', to: medical-therapy }
+        - { id: lvoto-management, kind: outcome, text: See LVOTO management }
+        - { id: medical-therapy, kind: outcome, text: Medical therapy }
+        - id: repeat
+          kind: outcome
+          text: Repeat echocardiogram at 1 year
+          detail: >-
+            Exercise echocardiography may be considered in individual patients when the presence of an LVOT gradient is
+            relevant to lifestyle advice and decisions on medical treatment.
+      notes:
+        - The repeat echocardiogram starts the protocol again.
+        - 2D, two-dimensional; LVOTO, left ventricular outflow tract obstruction.

@@ -105,3 +105,88 @@ blocks:
     title: 'Proposed surgical timing for infective endocarditis (ESC 2023, Figure 10)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '10', page: '3988' } }
     url: https://doi.org/10.1093/eurheartj/ehad193
+    flowchart:
+      start: indication
+      nodes:
+        - id: indication
+          kind: decision
+          text: Surgical timing for a patient with left-sided IE
+          branches:
+            - { label: Heart failure, to: shock }
+            - { label: Uncontrolled infection, to: local-complications }
+            - { label: High risk of embolism or established embolism, to: emboli-despite-therapy }
+        - id: shock
+          kind: decision
+          text: Cardiogenic shock or pulmonary oedema?
+          branches:
+            - { label: 'Yes', to: emergency-surgery }
+            - { label: 'No', to: haemodynamic-tolerance }
+        - id: haemodynamic-tolerance
+          kind: decision
+          text: Poor haemodynamic tolerance?
+          branches:
+            - { label: 'Yes', to: urgent-class-i }
+            - { label: 'No', to: non-urgent-class-i }
+        - id: local-complications
+          kind: decision
+          text: Local complications (abscess, false aneurysm, fistula, enlarging vegetation)?
+          branches:
+            - { label: 'Yes', to: urgent-class-i }
+            - { label: 'No', to: persistent-cultures }
+        - id: persistent-cultures
+          kind: decision
+          text: Persistent positive blood cultures?
+          detail: Despite appropriate antibiotic therapy for >1 week and control of septic embolic foci.
+          branches:
+            - { label: 'Yes', to: urgent-class-iia }
+            - { label: 'No', to: resistant }
+        - id: resistant
+          kind: decision
+          text: Resistant bacteria or fungi?
+          detail: >-
+            S. aureus (methicillin-resistant and non-methicillin-resistant), vancomycin-resistant enterococci, non-HACEK
+            Gram-negative bacteria and fungi.
+          branches:
+            - { label: 'Yes', to: urgent-or-non-urgent }
+            - { label: 'No', to: pve-organism }
+        - id: urgent-or-non-urgent
+          kind: outcome
+          text: Urgent or non-urgent surgery
+          detail: Urgent for S. aureus, non-urgent for the others.
+          recommendationClass: I
+        - id: pve-organism
+          kind: decision
+          text: PVE caused by S. aureus or non-HACEK Gram-negative bacilli?
+          branches:
+            - { label: 'Yes', to: urgent-class-iia }
+            - { label: 'No', to: non-urgent-class-i }
+        - id: emboli-despite-therapy
+          kind: decision
+          text: Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy?
+          branches:
+            - { label: 'Yes', to: urgent-class-i }
+            - { label: 'No', to: other-reason }
+        - id: other-reason
+          kind: decision
+          text: Vegetation ≥10 mm and another reason for surgery?
+          detail: E.g. significant valvular dysfunction, whether or not it is a direct result of the endocarditis process.
+          branches:
+            - { label: 'Yes', to: urgent-class-i }
+            - { label: 'No', to: no-embolus }
+        - id: no-embolus
+          kind: decision
+          text: Vegetation ≥10 mm and no evidence of embolus?
+          branches:
+            - { label: 'Yes', to: urgent-class-iib }
+            - { label: 'No', to: antibiotics }
+        - { id: emergency-surgery, kind: outcome, text: Emergency surgery, recommendationClass: I }
+        - { id: urgent-class-i, kind: outcome, text: Urgent surgery, recommendationClass: I }
+        - { id: urgent-class-iia, kind: outcome, text: Urgent surgery, recommendationClass: IIa }
+        - { id: urgent-class-iib, kind: outcome, text: Urgent surgery, recommendationClass: IIb }
+        - { id: non-urgent-class-i, kind: outcome, text: Non-urgent surgery, recommendationClass: I }
+        - { id: antibiotics, kind: outcome, text: Antibiotic therapy and continued observation }
+      notes:
+        - 'Surgery timing: emergency, within 24 h; urgent, within 3–5 days; non-urgent, within the same hospital admission.'
+        - >-
+          HACEK, Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella and Kingella; IE, infective endocarditis; PVE,
+          prosthetic valve endocarditis.

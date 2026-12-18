@@ -65,9 +65,120 @@ blocks:
     title: 'ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '5', page: '3972' } }
     url: https://doi.org/10.1093/eurheartj/ehad193
+    flowchart:
+      start: suspected
+      nodes:
+        - { id: suspected, kind: step, text: Suspected native valve IE, next: baseline }
+        - id: baseline
+          kind: step
+          text: 'Baseline assessment and initial classification: clinical presentation, blood cultures, TTE and TOE'
+          detail: TOE for diagnosis and to detect perivalvular complications in all cases, unless right-sided NVE when TTE is of good quality and conclusive.
+          recommendationClass: I
+          next: criteria
+        - id: criteria
+          kind: decision
+          text: ESC 2023 diagnostic criteria for IE
+          branches:
+            - { label: Definite, to: definite }
+            - { label: Possible, to: work-up }
+            - { label: Rejected, to: rejected }
+        - id: work-up
+          kind: step
+          text: Further work-up
+          items:
+            - Repeat blood cultures if negative or doubtful (Class I)
+            - Repeat TTE/TOE within 5–7 days (Class I)
+            - Cardiac CTA to diagnose valvular lesions (Class I)
+            - 'Add minor criteria: brain or whole-body imaging (MRI, CT, PET/CT, WBC SPECT) to detect distant lesions (Class IIa)'
+          next: reclassify
+        - id: reclassify
+          kind: decision
+          text: Reclassify with the ESC 2023 criteria
+          branches:
+            - { label: Definite, to: definite }
+            - { label: Rejected, to: rejected }
+        - { id: rejected, kind: outcome, text: IE rejected }
+        - id: definite
+          kind: decision
+          text: 'Definite IE: further imaging according to the clinical situation'
+          branches:
+            - { label: Suspected paravalvular complications and TOE inconclusive, to: cardiac-cta }
+            - { label: Symptoms suggesting extracardiac complications, to: imaging-symptoms }
+            - { label: No symptoms suggesting extracardiac complications, to: imaging-no-symptoms }
+        - { id: cardiac-cta, kind: outcome, text: Cardiac CTA, recommendationClass: I }
+        - id: imaging-symptoms
+          kind: outcome
+          text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'
+          recommendationClass: I
+        - id: imaging-no-symptoms
+          kind: outcome
+          text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'
+          recommendationClass: IIb
+      notes:
+        - >-
+          [18F]FDG, 18F-fluorodeoxyglucose; CT, computed tomography; CTA, computed tomography angiography; IE, infective
+          endocarditis; MRI, magnetic resonance imaging; NVE, native valve endocarditis; PET, positron emission tomography;
+          TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; WBC SPECT, white blood cell single
+          photon emission tomography.
   - id: pve-algorithm
     type: algorithm-reference
     tag: ALG
     title: 'ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '6', page: '3973' } }
     url: https://doi.org/10.1093/eurheartj/ehad193
+    flowchart:
+      start: suspected
+      nodes:
+        - { id: suspected, kind: step, text: Suspected prosthetic valve IE, next: baseline }
+        - id: baseline
+          kind: step
+          text: 'Baseline assessment and initial classification: clinical presentation, blood cultures, TTE and TOE'
+          detail: TOE for diagnosis and to detect perivalvular complications in all cases, unless right-sided NVE when TTE is of good quality and conclusive.
+          recommendationClass: I
+          next: criteria
+        - id: criteria
+          kind: decision
+          text: ESC 2023 diagnostic criteria for IE
+          branches:
+            - { label: Definite, to: definite }
+            - { label: Possible, to: work-up }
+            - { label: Rejected, to: rejected }
+        - id: work-up
+          kind: step
+          text: Further work-up
+          items:
+            - Repeat blood cultures if negative or doubtful (Class I)
+            - Repeat TTE/TOE within 5–7 days (Class I)
+            - Cardiac CTA or [18F]FDG-PET/CT(A) to diagnose valvular lesions (Class I)
+            - WBC SPECT (Class IIa)
+            - 'Add minor criteria: brain or whole-body imaging (MRI, CT, PET/CT, WBC SPECT) to detect distant lesions (Class IIa)'
+          next: reclassify
+        - id: reclassify
+          kind: decision
+          text: Reclassify with the ESC 2023 criteria
+          branches:
+            - { label: Definite, to: definite }
+            - { label: Rejected, to: rejected }
+        - { id: rejected, kind: outcome, text: IE rejected }
+        - id: definite
+          kind: decision
+          text: 'Definite IE: further imaging according to the clinical situation'
+          branches:
+            - { label: Suspected paravalvular complications and TOE inconclusive, to: cardiac-cta }
+            - { label: Symptoms suggesting extracardiac complications, to: imaging-symptoms }
+            - { label: No symptoms suggesting extracardiac complications, to: imaging-no-symptoms }
+        - { id: cardiac-cta, kind: outcome, text: Cardiac CTA, recommendationClass: I }
+        - id: imaging-symptoms
+          kind: outcome
+          text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'
+          recommendationClass: I
+        - id: imaging-no-symptoms
+          kind: outcome
+          text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'
+          recommendationClass: IIb
+      notes:
+        - >-
+          [18F]FDG, 18F-fluorodeoxyglucose; CT, computed tomography; CTA, computed tomography angiography; IE, infective
+          endocarditis; MRI, magnetic resonance imaging; NVE, native valve endocarditis; PET, positron emission tomography;
+          TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; WBC SPECT, white blood cell single
+          photon emission tomography.

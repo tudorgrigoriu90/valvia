@@ -281,3 +281,75 @@ blocks:
           locator:
             table: '13'
             page: '30'
+  - id: integration-algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Integrating multiple parameters of MR severity after mitral valve replacement (ASE 2024, Figure 21)
+    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '21', page: '31' } }
+    url: 'https://doi.org/10.1016/j.echo.2023.10.004'
+    flowchart:
+      start: specific-criteria
+      nodes:
+        - id: specific-criteria
+          kind: decision
+          text: Does MR meet specific criteria of mild or severe MR?
+          branches:
+            - { label: 'Yes, mild', to: mild-criteria }
+            - { label: 'Intermediate values: MR probably moderate', to: quantitative }
+            - { label: 'Yes, severe', to: severe-criteria }
+        - id: mild-criteria
+          kind: decision
+          text: How many specific criteria for mild MR?
+          items:
+            - 'Small, narrow central jet'
+            - 'VCW ≤0.3 cm'
+            - 'VCA <0.2 cm²'
+            - 'PISA radius absent or ≤0.3 cm at a Nyquist limit of 30–40 cm/s'
+            - 'Mitral A-wave-dominant inflow'
+            - 'Soft or incomplete jet by CW Doppler'
+          branches:
+            - { label: '≥4 criteria: definitely mild', to: mild }
+            - { label: 2–3 criteria, to: quantitative }
+        - id: severe-criteria
+          kind: decision
+          text: How many specific criteria for severe MR?
+          items:
+            - 'Valve dehiscence, incomplete occluder closure, bioprosthetic flail leaflet'
+            - 'VCW ≥0.7 cm or ≥2 moderate jets'
+            - 'VCA (1 or 2 jets) ≥0.4 cm²'
+            - 'PISA radius ≥1.0 cm at a Nyquist limit of 30–40 cm/s'
+            - 'Central large jet >50% of LA area'
+            - 'Pulmonary vein systolic flow reversal'
+          branches:
+            - { label: '≥4 criteria: definitely severe', to: severe }
+            - { label: 2–3 criteria, to: quantitative }
+        - id: quantitative
+          kind: decision
+          text: Quantitative methods, whenever possible
+          branches:
+            - { label: 'RVol <30 mL, RF <30%, EROA <0.2 cm²', to: mild }
+            - { label: 'RVol 30–59 mL, RF 30–49%, EROA 0.2–0.39 cm²', to: intermediate-quantitative }
+            - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.4 cm²', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
+                to: indeterminate,
+              }
+        - id: intermediate-quantitative
+          kind: decision
+          text: 3 specific criteria for severe MR?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: moderate }
+        - { id: mild, kind: outcome, text: Mild MR }
+        - { id: moderate, kind: outcome, text: Moderate MR }
+        - { id: severe, kind: outcome, text: Severe MR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate MR
+          detail: 'Consider further testing: TEE or CMR.'
+      notes:
+        - 'Beware of underestimating MR by colour Doppler on TTE because of flow masking, particularly with mechanical valves, and of underestimation in eccentric, wall-impinging jets.'
+        - 'EROA and PISA may overestimate severity if the PISA is ovoid or constrained by the LV wall.'
+        - 'Regurgitant volume cut-offs for severe MR may be lower in low-flow conditions.'
+        - 'Good-quality imaging and complete data acquisition are assumed. If imaging is technically difficult, consider TEE or CMR.'
+        - 'CW, continuous-wave; EROA, effective regurgitant orifice area; LA, left atrial; MR, mitral regurgitation; PISA, proximal isovelocity surface area; RF, regurgitant fraction; RVol, regurgitant volume; VCA, vena contracta area; VCW, vena contracta width.'
