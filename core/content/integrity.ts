@@ -3,6 +3,7 @@ import type { Parameter } from '../../schema/generated/parameter';
 import type { SourceDocument } from '../../schema/generated/source';
 import type { TopicNode } from '../../schema/generated/topic';
 import { valuesOf, type Block } from '../values/topic-rules';
+import { checkFlowchart } from './flowchart';
 import type { PathSegment } from './yaml';
 
 export interface IntegrityFinding {
@@ -17,7 +18,8 @@ export interface IntegrityFinding {
     | 'topic-blocks'
     | 'block-id'
     | 'value-reference'
-    | 'citation-reference';
+    | 'citation-reference'
+    | 'flowchart';
   message: string;
 }
 
@@ -189,6 +191,17 @@ export function checkIntegrity(
               message,
             });
           }
+        }
+      }
+
+      if (block.type === 'algorithm-reference' && block.flowchart !== undefined) {
+        for (const problem of checkFlowchart(block.flowchart)) {
+          findings.push({
+            topicId: topic.id,
+            path: ['blocks', blockIndex, 'flowchart', ...problem.path],
+            rule: 'flowchart',
+            message: problem.message,
+          });
         }
       }
 

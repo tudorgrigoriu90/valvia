@@ -1,7 +1,7 @@
 # Content guide
 
 > **Purpose:** how to draft, cite and review clinical content so that any session can add a leaf from this guide alone.
-> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-11-13
+> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-12-18
 > **Reference:** field-by-field schema in [`content-model.md`](content-model.md); rules in [`CLAUDE.md`](../CLAUDE.md) §12 and the [content policy](safety/content-policy.md).
 
 ## 1. Workflow
@@ -75,7 +75,33 @@ blocks:
 - **Locators** are strings (`"8"`, `"6.2.1"`, `"e45"`), so `1.10` is never read as `1.1`.
 - **Population:** always `ageGroup`; add `sex`, `ageBand` (with the printed `label`), `bsaBand`, `rhythm` when the source does.
 - **Notes** are written in your own words, short, and cite where the advice is; never copy paragraphs.
-- **Algorithms** are linked (`algorithm-reference`), never redrawn.
+- **Algorithms** (decision PO-11) are `algorithm-reference` blocks with a `flowchart`: the decision logic of the cited
+  figure redrawn in Valvia's own format. Read the figure's text layer (vector figures) and check it against the rendered
+  page. Model each box as a `step` (leads to `next`), a `decision` (two or more labelled `branches`) or an `outcome`
+  (an end). Put criteria lists in `items`, footnotes that belong to a box in `detail`, abbreviations and general
+  caveats in `notes`, and the class of recommendation in `recommendationClass` (on a box or a branch). When two paths
+  meet again, point both at the same node id; the site links back to it ("Continue at 3"). Never copy or trace the
+  figure itself.
+
+  ```yaml
+  - id: algorithm
+    type: algorithm-reference
+    tag: ALG
+    title: Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: symptoms
+      nodes:
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          branches:
+            - { label: 'Yes', to: heart-team }
+            - { label: 'No', to: lvef }
+        - { id: heart-team, kind: outcome, text: Heart Team evaluation, recommendationClass: I }
+        # …
+  ```
 - **Scores** (e.g. Wilkins) are shown as their definition; Valvia never computes a patient's score.
 
 ## 5. Checks before pushing

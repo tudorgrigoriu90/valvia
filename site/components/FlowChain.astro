@@ -1,0 +1,62 @@
+---
+import type { FlowItem } from '../../core/content/flowchart';
+
+interface Props {
+  items: FlowItem[];
+  /** Block id: node anchors are `<block id>--<node id>` (ids are kebab-case, so `--` cannot clash). */
+  prefix: string;
+}
+const { items, prefix } = Astro.props;
+const KIND_LABEL = { step: 'Step', decision: 'Decision', outcome: 'Outcome' } as const;
+const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
+---
+
+<ol class="fc-chain">
+  {items.map((item) => (
+    <li class="fc-item">
+      {item.kind === 'ref' ? (
+        <a class="fc-box fc-ref" href={`#${anchor(item.node.id)}`}>
+          Continue at {item.number}: {item.node.text}
+        </a>
+      ) : (
+        <>
+          <div class={`fc-box fc-${item.node.kind}`} id={item.number === undefined ? undefined : anchor(item.node.id)}>
+            <span class="visually-hidden">{KIND_LABEL[item.node.kind]}: </span>
+            {item.number !== undefined && (
+              <span class="fc-number" aria-hidden="true">
+                {item.number}
+              </span>
+            )}
+            <span class="fc-text">{item.node.text}</span>
+            {item.node.recommendationClass !== undefined && (
+              <span class="fc-class">Class {item.node.recommendationClass}</span>
+            )}
+            {item.node.items !== undefined && (
+              <ul class="fc-list">
+                {item.node.items.map((entry) => (
+                  <li>{entry}</li>
+                ))}
+              </ul>
+            )}
+            {item.node.detail !== undefined && <span class="fc-detail">{item.node.detail}</span>}
+          </div>
+          {item.branches.length > 0 && (
+            <ul class="fc-branches">
+              {item.branches.map((branch) => (
+                <li class="fc-branch">
+                  <span class="fc-label">
+                    {branch.label}
+                    {branch.recommendationClass !== undefined && (
+                      <span class="fc-class">Class {branch.recommendationClass}</span>
+                    )}
+                  </span>
+                  <Astro.self items={branch.chain} prefix={prefix} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </li>
+  ))}
+</ol>

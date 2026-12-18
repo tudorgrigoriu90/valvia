@@ -204,6 +204,27 @@ describe('loadContent: integrity', () => {
     ]);
   });
 
+  it('checks the graph of a redrawn flowchart (PO-11)', () => {
+    writeValidTree();
+    write(
+      'topics/primary-mr-grading.yaml',
+      leaf(`  - id: alg
+    type: algorithm-reference
+    tag: ALG
+    title: Work-up
+    citation: { source: esc-2025-vhd, locator: { figure: "1" } }
+    flowchart:
+      start: q
+      nodes:
+        - { id: q, kind: decision, text: Symptoms?, branches: [{ label: 'Yes', to: act }, { label: 'No', to: lost }] }
+        - { id: act, kind: outcome, text: Intervention }
+`),
+    );
+    expect(problems().map((p) => p.replace(/^.*error /, ''))).toEqual([
+      "flowchart branch 'No' refers to unknown node 'lost'",
+    ]);
+  });
+
   it('checks citations of criteria, notes and algorithm references', () => {
     writeValidTree();
     write(

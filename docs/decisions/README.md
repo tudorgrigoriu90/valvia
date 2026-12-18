@@ -1,7 +1,7 @@
 # Decision log
 
 > **Purpose:** product-owner and SME decisions that change how Valvia is built or governed.
-> **Audience:** everyone. **Last updated:** 2026-11-30
+> **Audience:** everyone. **Last updated:** 2026-12-18
 > Architecture decisions live in [`../adr/`](../adr/README.md). The SME's clinical decisions are summarised below; their full wording
 > and effect on the topic tree are in the [taxonomy](../product/valvia-taxonomy.md#sme-decisions-2-nov-2026).
 
@@ -16,6 +16,7 @@
 | PO-7 | 2026-11-29 | Product owner | **Draft corrections without a PR:** while a topic is `draft` (not yet SME-reviewed), corrections requested by the product owner or the SME (issue or PR comments, erratum notices) are made by Claude and pushed directly to `main`. A scheduled Claude task reads the SME's comments and applies them | The SME instructs by comment instead of editing; every fix is recorded in the task plan and answered on the issue; `published` topics keep the PR flow (`CLAUDE.md` §3.3); CH-72, CH-77 |
 | PO-8 | 2026-11-29 | Product owner | **BSA:** use the DuBois formula **when the source does not specify** another formula (answers F8) | 14.2 note updated; documents that name another formula (e.g. Haycock in CHD) are followed; Valvia still computes no BSA; CH-76 |
 | PO-9 | 2026-11-29 | Product owner | **Prosthetic catalogue now:** list the normal Doppler values of every prosthesis in the ASE 2024 appendix (Tables A1–A7), grouped by position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size | Supersedes the wait for publisher permission (CH-51); the product owner accepts the copyright risk; the permission request in the copyright assessment stays recommended; CH-79 to CH-84 |
+| PO-11 | 2026-12-18 | Product owner | **Algorithms on the page:** guideline algorithms (severity work-ups, management and decision flowcharts) are shown in Valvia, redrawn in Valvia's own format as flowcharts, instead of only linking to the figure | Supersedes SME decision 5 ("link to the source") and content-policy rule 4 for algorithms; the source figure is never copied or traced; the decision logic, thresholds and recommendation classes are transcribed from the figure's own text with its locator, every flowchart says it is redrawn and links to the original; screenshots were rejected because the ESC, EACVI and ASE documents are "All rights reserved"; hazard H15; CH-102 to CH-106 |
 | PO-10 | 2026-11-30 | Product owner | **Index everything now:** every page may be indexed by search engines and AI crawlers, draft topics included | Reverses the no-indexing part of PO-3 and supersedes CH-59; draft pages keep the "Not yet clinically reviewed" label and banner, and page descriptions say to verify values against the guideline; hazard H10 updated; CH-94 to CH-98 |
 
 ## SME decisions (2 Nov 2026, TS-00.2)
@@ -26,7 +27,7 @@
 | SME-2 | Sources | ESC (incl. EACVI) and ASE only; paediatric z-score datasets cited by them allowed (F1) | Source allowlist in the registry rules; `citedBy` on datasets |
 | SME-3 | Superseded values | Keep as history | "Previous recommendations" (TS-02.4.2) |
 | SME-4 | CT / CMR cut-offs | Include, badged | `modality` on every value; CT/CMR badges (TS-04.7.3) |
-| SME-5 | Algorithms | Link to the source, never redraw | `algorithm-reference` blocks |
+| SME-5 | Algorithms | Link to the source, never redraw (**superseded by PO-11**: redrawn as Valvia flowcharts) | `algorithm-reference` blocks |
 | SME-6 | Prosthetic model/size values | Include | Catalogue schema (TS-02.2.8); data waits for publisher permission (CH-51) |
 | SME-7 | Language | English only | |
 | SME-8 | Units / BSA | mm, cm², m/s, tissue Doppler cm/s; DuBois BSA | Units superseded by **PO-4** (as published); BSA wording open as **F8** |

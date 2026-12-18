@@ -140,3 +140,70 @@ blocks:
     title: Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: severe-as
+      nodes:
+        - id: severe-as
+          kind: step
+          text: Patient with severe AS
+          detail: Severity established by integrative imaging assessment (Figure 6).
+          next: symptoms
+        - id: symptoms
+          kind: decision
+          text: Symptoms?
+          detail: Absence of symptoms confirmed by a normal exercise test, if feasible.
+          branches:
+            - { label: 'Yes', to: heart-team }
+            - { label: 'No', to: lvef }
+        - id: lvef
+          kind: decision
+          text: LVEF <50% without another cause?
+          branches:
+            - { label: 'Yes', to: heart-team }
+            - { label: 'No', to: risk-markers }
+        - id: risk-markers
+          kind: decision
+          text: One or more of the following?
+          items:
+            - High-gradient AS
+            - Severe valve calcification (AVCS >2000 in men, >1200 in women) and Vmax progression ≥0.3 m/s/year
+            - BNP or NT-proBNP more than three times the age- and sex-corrected normal range, attributable to AS
+            - LVEF <55% attributable to AS
+            - Exercise test with a sustained fall in BP >20 mmHg
+          branches:
+            - { label: 'Yes', to: procedural-risk }
+            - { label: 'No', to: surveillance }
+        - id: procedural-risk
+          kind: decision
+          text: Low procedural risk?
+          branches:
+            - { label: 'Yes', to: intervention }
+            - { label: 'No', to: surveillance }
+        - id: intervention
+          kind: step
+          text: Intervention
+          recommendationClass: IIa
+          next: heart-team
+        - id: heart-team
+          kind: decision
+          text: Heart Team evaluation
+          detail: Based on individual patient factors (Figure 9; Recommendation Table 4).
+          recommendationClass: I
+          branches:
+            - { label: Age <70 years and low surgical risk, to: savr }
+            - { label: All remaining candidates for a bioprosthesis, to: savr-or-tavi }
+            - { label: 'Age ≥70 years, tricuspid aortic valve, suitable anatomy', to: tavi }
+            - { label: Asymptomatic patients only, to: surveillance }
+        - { id: savr, kind: outcome, text: SAVR, recommendationClass: I }
+        - { id: savr-or-tavi, kind: outcome, text: SAVR or TAVI, recommendationClass: I }
+        - { id: tavi, kind: outcome, text: TAVI, recommendationClass: I }
+        - id: surveillance
+          kind: outcome
+          text: Close active surveillance
+          detail: Educate the patient and reassess at least every 6 months, or promptly if symptoms occur.
+      notes:
+        - The branch from Heart Team evaluation back to surveillance (dashed in the source) applies only to asymptomatic patients.
+        - >-
+          AS, aortic stenosis; AVCS, aortic valve calcium score; BNP, brain natriuretic peptide; BP, blood pressure;
+          LVEF, left ventricular ejection fraction; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic
+          valve implantation; Vmax, peak transvalvular velocity.

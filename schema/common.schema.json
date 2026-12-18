@@ -584,7 +584,7 @@
       }
     },
     "algorithmReferenceBlock": {
-      "description": "Link to an algorithm in the source document; never redrawn (SME decision 5).",
+      "description": "Algorithm from the source document: always cited and linked; optionally redrawn as a flowchart in Valvia's own format (decision PO-11). The source figure is never copied.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "type", "tag", "title", "citation"],
@@ -613,6 +613,9 @@
           "format": "uri",
           "pattern": "^https://",
           "x-format-name": "an https URL"
+        },
+        "flowchart": {
+          "$ref": "#/$defs/flowchart"
         }
       }
     },
@@ -708,6 +711,189 @@
         },
         {
           "$ref": "#/$defs/prostheticCatalogueBlock"
+        }
+      ]
+    },
+    "flowchart": {
+      "description": "Decision logic of a source algorithm as a directed acyclic graph: starts at `start`, every node reachable, no cycles (decision PO-11).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "nodes"],
+      "properties": {
+        "start": {
+          "description": "Id of the first node.",
+          "$ref": "#/$defs/id"
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/flowchartNode"
+          }
+        },
+        "notes": {
+          "description": "Footnotes shown under the flowchart (abbreviations, caveats).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "flowchartStep": {
+      "description": "A box that leads to one next box (an assessment or an action).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text"],
+      "properties": {
+        "id": {
+          "description": "Node id, unique within the flowchart (anchor and branch target).",
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "step"
+        },
+        "text": {
+          "description": "Main text of the box, in Valvia's words.",
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "description": "Smaller explanatory text under the main text (criteria, footnote).",
+          "$ref": "#/$defs/text"
+        },
+        "items": {
+          "description": "Bulleted list inside the box (criteria, findings), in source order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "next": {
+          "description": "Id of the following node; omit only when the step ends the path.",
+          "$ref": "#/$defs/id"
+        },
+        "recommendationClass": {
+          "description": "Class of recommendation printed for this box or path in the source, if any.",
+          "enum": ["I", "IIa", "IIb", "III"]
+        }
+      }
+    },
+    "flowchartDecision": {
+      "description": "A question with two or more labelled branches.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text", "branches"],
+      "properties": {
+        "id": {
+          "description": "Node id, unique within the flowchart (anchor and branch target).",
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "decision"
+        },
+        "text": {
+          "description": "Main text of the box, in Valvia's words.",
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "description": "Smaller explanatory text under the main text (criteria, footnote).",
+          "$ref": "#/$defs/text"
+        },
+        "items": {
+          "description": "Bulleted list inside the box (criteria, findings), in source order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "to"],
+            "properties": {
+              "label": {
+                "description": "Branch label (answer or condition).",
+                "$ref": "#/$defs/text"
+              },
+              "to": {
+                "description": "Id of the node this branch leads to.",
+                "$ref": "#/$defs/id"
+              },
+              "recommendationClass": {
+                "description": "Class of recommendation printed for this box or path in the source, if any.",
+                "enum": ["I", "IIa", "IIb", "III"]
+              }
+            }
+          }
+        },
+        "recommendationClass": {
+          "description": "Class of recommendation printed for this box or path in the source, if any.",
+          "enum": ["I", "IIa", "IIb", "III"]
+        }
+      }
+    },
+    "flowchartOutcome": {
+      "description": "An end of the algorithm (recommendation, diagnosis or grade).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "text"],
+      "properties": {
+        "id": {
+          "description": "Node id, unique within the flowchart (anchor and branch target).",
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "outcome"
+        },
+        "text": {
+          "description": "Main text of the box, in Valvia's words.",
+          "$ref": "#/$defs/text"
+        },
+        "detail": {
+          "description": "Smaller explanatory text under the main text (criteria, footnote).",
+          "$ref": "#/$defs/text"
+        },
+        "items": {
+          "description": "Bulleted list inside the box (criteria, findings), in source order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "recommendationClass": {
+          "description": "Class of recommendation printed for this box or path in the source, if any.",
+          "enum": ["I", "IIa", "IIb", "III"]
+        }
+      }
+    },
+    "flowchartNode": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "Node kind.",
+          "enum": ["step", "decision", "outcome"]
+        }
+      },
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/flowchartStep"
+        },
+        {
+          "$ref": "#/$defs/flowchartDecision"
+        },
+        {
+          "$ref": "#/$defs/flowchartOutcome"
         }
       ]
     }

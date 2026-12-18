@@ -74,6 +74,34 @@ url: https://academic.oup.com/eurheartj
     expect(messages(algorithm)).toEqual([]);
   });
 
+  it('accepts an algorithm redrawn as a flowchart and rejects a decision with one branch', () => {
+    const flowchart = `id: as-management
+type: algorithm-reference
+tag: ALG
+title: Management of severe aortic stenosis
+citation: { source: esc-eacts-2025-vhd, locator: { figure: "7" } }
+flowchart:
+  start: symptoms
+  nodes:
+    - id: symptoms
+      kind: decision
+      text: Symptoms?
+      branches:
+        - { label: 'Yes', to: intervention, recommendationClass: I }
+        - { label: 'No', to: follow-up }
+    - { id: intervention, kind: outcome, text: Intervention, recommendationClass: I }
+    - { id: follow-up, kind: outcome, text: Follow-up }
+  notes: [AS = aortic stenosis.]
+`;
+    expect(messages(flowchart)).toEqual([]);
+    expect(messages(flowchart.replace("        - { label: 'No', to: follow-up }\n", ''))).toEqual([
+      '13: flowchart.nodes[0].branches must NOT have fewer than 2 items',
+    ]);
+    expect(messages(flowchart.replace('kind: outcome, text: Follow-up', 'kind: maybe, text: Follow-up'))).toEqual([
+      "16: flowchart.nodes[2].kind must be one of: step, decision, outcome (got 'maybe')",
+    ]);
+  });
+
   it('names the allowed types for an unknown block type', () => {
     expect(messages('id: x\ntype: chart\ntag: NORM\n')).toEqual([
       "2: type must be one of: grading-table, normal-range-table, threshold-list, criteria-checklist, note, algorithm-reference, parameter-glossary, prosthetic-catalogue (got 'chart')",
@@ -123,7 +151,7 @@ url: https://academic.oup.com/eurheartj
     ]);
   });
 
-  it('rejects algorithm references without a citation (always link to the source, never redraw)', () => {
+  it('rejects algorithm references without a citation (always cite and link the source figure)', () => {
     expect(messages('id: a\ntype: algorithm-reference\ntag: ALG\ntitle: x\n')).toEqual([
       "1: missing required property 'citation'",
     ]);

@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-100: fix SonarCloud findings in the SEO code |
-| Next task | CH-101: SonarCloud quality gate (older findings) |
+| Last completed task | CH-102: redraw guideline algorithms as Valvia flowcharts |
+| Next task | CH-103 to CH-106: flowcharts for the remaining guideline algorithms |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

@@ -45,7 +45,7 @@
 3. **Nothing reaches production without approval of the content PR.** Automation detects and drafts; the Claude reviewer persona checks; the SME approves; automation merges and publishes.
 4. **Static first.** No servers or databases in v1. Content lives as versioned files in a public Git repo.
 5. **Lookup, not calculation (v1).** Displaying published values (including z-score references) keeps the product out of medical-device territory; calculators, including patient z-score computation, are out of scope (see EP-07).
-6. **Only ESC (incl. EACVI) and ASE sources.** Other bodies and manufacturer data are excluded, except paediatric z-score datasets that an ESC or ASE document cites. Algorithms are linked, not redrawn.
+6. **Only ESC (incl. EACVI) and ASE sources.** Other bodies and manufacturer data are excluded, except paediatric z-score datasets that an ESC or ASE document cites. Algorithms are redrawn in Valvia's own format and linked to the source figure (PO-11).
 
 **Success metrics (MVP)**
 

@@ -1,7 +1,7 @@
 # Copyright assessment
 
 > **Purpose:** assess what Valvia may take from ESC/EACVI and ASE documents without permission, and where permission is needed (TS-07.2.1).
-> **Audience:** product owner, engineer, SME. **Last updated:** 2026-11-13
+> **Audience:** product owner, engineer, SME. **Last updated:** 2026-12-18
 > **Status:** engineering assessment, **not legal advice**. Have it reviewed by someone qualified before go-live (TS-08.8).
 
 ## What Valvia takes from the documents
@@ -10,7 +10,8 @@
 |---|---|---|
 | Individual cut-off values, ranges and grade boundaries | Stored value by value, rendered in Valvia's own tables with a citation | Low risk: numbers and facts are generally not protected as such; selection is limited and always attributed |
 | Table layout, wording, footnotes, colour coding | Not copied (content policy rule 3) | Avoids reproducing the expressive arrangement of a table |
-| Figures, algorithms, images | Not copied or redrawn; linked by DOI and figure number (rule 4) | Avoids the clearest form of reproduction |
+| Figures and images | Not copied; linked by DOI and figure number (rule 4) | Avoids the clearest form of reproduction. The ESC/EACVI documents state "All rights reserved" and the ASE documents are Elsevier copyright, so screenshots would need the publisher's permission (checked 2026-12-18; only a few supplied documents carry a CC licence) |
+| **Algorithms** (decision PO-11) | Decision logic redrawn as Valvia flowcharts: own layout, styling and wording, thresholds and classes as published, cited and linked to the original figure | Medium-low risk: the decision logic and thresholds are facts and clinical methods, but a close redraw of a figure's structure may be seen as an adaptation. The product owner accepts this risk; include algorithms in the permission request below and remove a flowchart (keep the link) if a publisher objects |
 | Notes and caveats | Short paraphrases in Valvia's words, pointing to the page (rule 5) | Low risk |
 | **Near-complete reference tables** (e.g. prosthetic valve values by model and size in the ASE 2024 appendix, Tables A1–A9) | **Not entered yet** | Reproducing a whole table's data set may be seen as taking a substantial part of the compilation (database right in the EU, copyright in the selection and arrangement). **Ask for permission first.** |
 | Paediatric z-score datasets cited by a society document | Planned as published equations or tables | Same as above when reproduced in full: check the dataset's licence or ask the publisher |

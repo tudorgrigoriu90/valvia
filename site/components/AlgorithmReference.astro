@@ -1,7 +1,9 @@
 ---
+import { flowchartLayout } from '../../core/content/flowchart';
 import type { LoadedBlock } from '../../core/content/types';
 import { describeLocator } from '../../core/values/criteria';
 import { getContent } from '../lib/content';
+import FlowChain from './FlowChain.astro';
 
 interface Props {
   block: Extract<LoadedBlock, { type: 'algorithm-reference' }>;
@@ -10,13 +12,39 @@ const { block } = Astro.props;
 const { bundle } = getContent();
 const source = bundle.sources.get(block.citation.source);
 const href = block.url ?? source?.url;
+const where = `${source?.shortTitle ?? source?.title ?? block.citation.source}, ${describeLocator(block.citation.locator)}`;
+const linkText = block.flowchart === undefined ? 'Open the algorithm in the source' : 'Open the original';
 ---
 
-<p class="algorithm">
-  {source?.shortTitle ?? source?.title}, {describeLocator(block.citation.locator)}.
-  {href !== undefined && (
-    <a href={href} rel="noopener" target="_blank">
-      Open the algorithm in the source<span class="visually-hidden"> (opens in a new tab)</span>
-    </a>
-  )}
-</p>
+{block.flowchart === undefined ? (
+  <p class="algorithm">
+    {where}.{' '}
+    {href !== undefined && (
+      <a href={href} rel="noopener" target="_blank">
+        {linkText}
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    )}
+  </p>
+) : (
+  <figure class="flowchart" aria-label={block.title}>
+    <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} />
+    {block.flowchart.notes !== undefined && (
+      <ul class="fc-notes">
+        {block.flowchart.notes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    )}
+    <figcaption class="fc-caption">
+      Redrawn by Valvia from {where}; the decision logic follows the source, the layout is ours. Check against the
+      original before clinical use.{' '}
+      {href !== undefined && (
+        <a href={href} rel="noopener" target="_blank">
+          {linkText}
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      )}
+    </figcaption>
+  </figure>
+)}

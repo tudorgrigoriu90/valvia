@@ -277,7 +277,9 @@ Applies to every content PR and every piece of code that handles content.
   with year and superseding document. Never delete a superseded value.
 - **Discrepancies:** same parameter + population + grade + context, different numbers from different
   current sources → flagged at build time and shown side by side. Never resolve a disagreement by picking one.
-- **Algorithms:** `ALG` blocks link to the source; never redraw a flowchart.
+- **Algorithms (decision PO-11):** `ALG` blocks always cite and link the source figure, and carry a `flowchart` that redraws
+  the decision logic in Valvia's own format (step / decision / outcome nodes, `core/content/flowchart.ts`). Transcribe the
+  boxes, thresholds and recommendation classes from the figure's own text; never copy, screenshot or trace the figure.
 - **No calculation:** no calculators, no patient z-scores, no risk scores computed for a patient.
 - **Copyright:** own-format tables, no copied figures, always cite and link ([content policy](docs/safety/content-policy.md)).
 - **Stable IDs:** node and parameter IDs never change; slug renames generate a static redirect page. Deep links

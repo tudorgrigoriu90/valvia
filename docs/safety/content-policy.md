@@ -1,7 +1,7 @@
 # Content policy
 
 > **Purpose:** what Valvia may publish from society documents and how (TS-07.2.2).
-> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-11-13
+> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-12-18
 > **Related:** [`CLAUDE.md`](../../CLAUDE.md) §12, [content guide](../content-guide.md), [copyright assessment](copyright-assessment.md), [hazard log](hazard-log.md).
 
 ## Rules
@@ -13,8 +13,12 @@
    units, populations and conditions. It does not reproduce a document's text, tables or figures as such.
 3. **Own-format tables.** Values are stored one by one in YAML and rendered by Valvia's own table, list and checklist
    components. Never copy a table's layout, colour coding, captions or footnote wording.
-4. **No figures.** Never copy, redraw or trace a figure, algorithm, diagram or image. Algorithms are linked
-   (`algorithm-reference` blocks) to the source DOI with the figure number.
+4. **No copied figures.** Never copy, screenshot or trace a figure, diagram or image. **Algorithms** are the exception
+   to "link only" (decision PO-11): their decision logic is redrawn as a Valvia flowchart (`algorithm-reference` block
+   with a `flowchart`), in Valvia's own layout and styling, with the box texts written from the figure (exact where
+   clinical meaning requires it: thresholds, criteria, recommendation classes). Every flowchart cites the figure, says
+   it is redrawn and links to the original. Other figures (images, illustrations, diagrams that are not decision logic)
+   stay linked only.
 5. **Notes in our own words.** Notes and caveats are short paraphrases (a sentence or two) that point to the page; never
    paragraphs copied from the source. Short labels that must stay exact for clinical meaning (e.g. a grade name or
    "Not recommended after edge-to-edge repair") may be quoted.

@@ -11,7 +11,7 @@
 | 2 | Sources beyond ESC / EACVI / ASE | **Exclude**, except paediatric z-score datasets cited by an ESC or ASE document (F1) | Rheumatic heart disease (WHF criteria) removed; manufacturer charts excluded; only ESC (incl. its associations, to confirm), EACVI and ASE documents, plus cited z-score datasets |
 | 3 | Superseded values | **Keep as history** | Shown in a collapsed "Previous recommendations" section |
 | 4 | Multimodality (CT, CMR) cut-offs | **Include** | Labelled with a modality badge (Echo / CT / CMR) |
-| 5 | Algorithms / flowcharts | **Link to the source** | `ALG` blocks link out; nothing redrawn |
+| 5 | Algorithms / flowcharts | ~~Link to the source~~ **Redrawn in Valvia's own format** (superseded by product-owner decision PO-11, 2026-12-18) | `ALG` blocks cite and link the figure and show its decision logic as a Valvia flowchart; the figure itself is never copied |
 | 6 | Prosthetic valve model/size values | **Include** | Node 4.1 expanded into model/size reference tables |
 | 7 | Language | **English only** | |
 | 8 | Units / BSA | **mm, cm², m/s; tissue Doppler in cm/s (F4); DuBois BSA** | See 14.2 |
@@ -32,7 +32,7 @@
 | `CRIT` | Diagnostic criteria or definitions |
 | `PROG` | Prognostic markers |
 | `METH` | Measurement method notes (how / where measured, pitfalls) |
-| `ALG` | Algorithm reference: link to the source document |
+| `ALG` | Algorithm: redrawn flowchart (PO-11) with a citation and link to the source figure |
 
 **Other conventions**
 - **All nodes are P1.** `W1` / `W2` is delivery order only.

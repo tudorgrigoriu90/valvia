@@ -684,6 +684,22 @@ export type Value = {
   caveats?: string[];
   citation: Citation;
 };
+export type FlowchartNode = {
+  /**
+   * Node kind.
+   */
+  kind: 'step' | 'decision' | 'outcome';
+} & (FlowchartStep | FlowchartDecision | FlowchartOutcome) & {
+    /**
+     * Node kind.
+     */
+    kind: 'step' | 'decision' | 'outcome';
+  } & (FlowchartStep | FlowchartDecision | FlowchartOutcome) & {
+    /**
+     * Node kind.
+     */
+    kind: 'step' | 'decision' | 'outcome';
+  } & (FlowchartStep | FlowchartDecision | FlowchartOutcome);
 
 /**
  * A node of the content taxonomy (category, subcategory or leaf). One file per node: content/topics/<id>.yaml (TS-02.1.1).
@@ -1014,7 +1030,7 @@ export interface NoteBlock {
   citation?: Citation;
 }
 /**
- * Link to an algorithm in the source document; never redrawn (SME decision 5).
+ * Algorithm from the source document: always cited and linked; optionally redrawn as a flowchart in Valvia's own format (decision PO-11). The source figure is never copied.
  */
 export interface AlgorithmReferenceBlock {
   /**
@@ -1035,6 +1051,169 @@ export interface AlgorithmReferenceBlock {
    * Direct https link to the algorithm, when available.
    */
   url?: string;
+  flowchart?: Flowchart;
+}
+/**
+ * Decision logic of a source algorithm as a directed acyclic graph: starts at `start`, every node reachable, no cycles (decision PO-11).
+ */
+export interface Flowchart {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  start: string;
+  /**
+   * @minItems 2
+   */
+  nodes: [FlowchartNode, FlowchartNode, ...FlowchartNode[]];
+  /**
+   * Footnotes shown under the flowchart (abbreviations, caveats).
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty single-line text.
+   */
+  notes?: [string, ...string[]];
+}
+/**
+ * A box that leads to one next box (an assessment or an action).
+ */
+export interface FlowchartStep {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  kind: 'step';
+  /**
+   * Non-empty single-line text.
+   */
+  text: string;
+  /**
+   * Non-empty single-line text.
+   */
+  detail?: string;
+  /**
+   * Bulleted list inside the box (criteria, findings), in source order.
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty single-line text.
+   */
+  items?: [string, ...string[]];
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  next?: string;
+  /**
+   * Class of recommendation printed for this box or path in the source, if any.
+   */
+  recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+}
+/**
+ * A question with two or more labelled branches.
+ */
+export interface FlowchartDecision {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  kind: 'decision';
+  /**
+   * Non-empty single-line text.
+   */
+  text: string;
+  /**
+   * Non-empty single-line text.
+   */
+  detail?: string;
+  /**
+   * Bulleted list inside the box (criteria, findings), in source order.
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty single-line text.
+   */
+  items?: [string, ...string[]];
+  /**
+   * @minItems 2
+   */
+  branches: [
+    {
+      /**
+       * Non-empty single-line text.
+       */
+      label: string;
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      to: string;
+      /**
+       * Class of recommendation printed for this box or path in the source, if any.
+       */
+      recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+    },
+    {
+      /**
+       * Non-empty single-line text.
+       */
+      label: string;
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      to: string;
+      /**
+       * Class of recommendation printed for this box or path in the source, if any.
+       */
+      recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+    },
+    ...{
+      /**
+       * Non-empty single-line text.
+       */
+      label: string;
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      to: string;
+      /**
+       * Class of recommendation printed for this box or path in the source, if any.
+       */
+      recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+    }[],
+  ];
+  /**
+   * Class of recommendation printed for this box or path in the source, if any.
+   */
+  recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+}
+/**
+ * An end of the algorithm (recommendation, diagnosis or grade).
+ */
+export interface FlowchartOutcome {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  kind: 'outcome';
+  /**
+   * Non-empty single-line text.
+   */
+  text: string;
+  /**
+   * Non-empty single-line text.
+   */
+  detail?: string;
+  /**
+   * Bulleted list inside the box (criteria, findings), in source order.
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty single-line text.
+   */
+  items?: [string, ...string[]];
+  /**
+   * Class of recommendation printed for this box or path in the source, if any.
+   */
+  recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
 }
 /**
  * Generated list of every registered parameter (abbreviation, name, synonyms, unit, modalities) for the glossary leaf (CH-61). Holds no values: the list comes from content/parameters, so it cannot drift.
