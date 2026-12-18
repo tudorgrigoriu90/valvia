@@ -61,7 +61,8 @@ export type ExpectedValue = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Imaging modality (SME decision 4: CT and CMR values are included and badged).
    */
@@ -133,7 +134,8 @@ export type ExpectedValue = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Imaging modality (SME decision 4: CT and CMR values are included and badged).
    */

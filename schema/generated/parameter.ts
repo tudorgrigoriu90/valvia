@@ -47,6 +47,7 @@ export interface Parameter {
     | 'age'
     | 'coupling-ratio'
     | 'vascular-resistance'
+    | 'velocity-progression'
     | 'mass-per-height'
     | 'indexed-flow-rate';
   /**
@@ -82,7 +83,8 @@ export interface Parameter {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modalities in which the parameter is measured; each value names one of them.
    *

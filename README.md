@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-106: pericardial, IE, LVOTO and prosthetic algorithms as flowcharts |
-| Next task | CH-101: SonarCloud quality gate (older findings) |
+| Last completed task | CH-108: add m/s/year unit for velocity progression |
+| Next task | CH-109: apply SME answers on GitHub issues 3–14 |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

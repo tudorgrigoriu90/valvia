@@ -108,7 +108,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -201,7 +202,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -294,7 +296,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -387,7 +390,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -480,7 +484,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -573,7 +578,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */
@@ -666,7 +672,8 @@ export type Value = {
     | '°'
     | 'years'
     | 'mm/mmHg'
-    | 'WU';
+    | 'WU'
+    | 'm/s/year';
   /**
    * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
    */

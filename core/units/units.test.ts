@@ -66,7 +66,8 @@ describe('quantity units (NFR-15, taxonomy 14.2)', () => {
     ['vascular-resistance', 'WU'],
     ['mass-per-height', 'g/m'],
     ['indexed-flow-rate', 'mL/min/kg'],
-  ] as const)('supports %s in %s, as published (CH-58)', (quantity, unit) => {
+    ['velocity-progression', 'm/s/year'],
+  ] as const)('supports %s in %s, as published (CH-58, CH-109)', (quantity, unit) => {
     expect(allowedUnits(quantity)).toEqual([unit]);
     expect(commonUnit(quantity, unit)).toBe(unit);
   });

@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-11-30
+> **Last updated:** 2026-12-18
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -406,6 +406,8 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | CH-105 | Flowcharts: right heart and tricuspid (ESC/EACTS 2025 Figures 16, 17; ESC/ERS 2022 PH Figure 5) | 0 | done | ASE 2017 TR and PR integration algorithms wait for the ASE 2017 PDF |
 | CH-106 | Flowcharts: pericardium, endocarditis, cardiomyopathy, prosthetic valves (ESC 2025 Figures 7, 12, 13; ESC 2023 IE Figures 5, 6, 10; ESC 2023 CMP Figure 12; ASE 2024 prosthetic Figures 13, 16, 21) | 0 | done | ESC 2025 Figure 4 (Lake Louise) and ESC/EACTS Figure 9 are not decision flowcharts: links. ASE 2025 LAP and HFpEF algorithms wait for the ASE 2025 diastolic PDF |
 | CH-107 | Flowchart follow-ups from the first content batch: long text for `detail` and `notes` (abbreviation lists and footnotes exceed one line), content check that copies of one figure on several topics are identical | 0 | done | Found while transcribing CH-103 |
+| CH-108 | Unit for yearly velocity progression (`velocity-progression`, m/s/year), needed for "Vmax progression ≥ 0.3 m/s per year" in asymptomatic severe AS (issue 14) | 0 | done | Found while applying SME issue 14 |
+| CH-109 | SME answers on GitHub issues 3–14 (PO-7): errata recorded on their sources, RV EDA rows from the 2015 chamber quantification correction, prosthetic catalogue fixes (homograft columns, mitral Hancock II, Edwards Mosaic), Vmax progression row in asymptomatic severe AS | 0 | in progress | Issue 7: the corrected ASE 2025 right heart Table 1 (typographic errors not listed in the notice) is still needed to check its RV and RA values |
 | CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | done | Doing the steps needs the product owner (token, DNS verification) |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -633,3 +635,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-18 | CH-104 | Mitral flowcharts (draft): ESC/EACTS 2025 Figure 11 (severe primary MR), Figure 13 (secondary MR without CAD), Figure 14 (rheumatic MS) | `CH-104: mitral-valve algorithms as flowcharts` |
 | 2026-12-18 | CH-105 | Right-heart flowcharts (draft): ESC/EACTS 2025 Figure 17 (TR management) and new Figure 16 block (stepwise TR evaluation), ESC/ERS 2022 Figure 5 (echo probability of PH) | `CH-105: tricuspid and PH algorithms as flowcharts` |
 | 2026-12-18 | CH-106 | Remaining flowcharts (draft): ESC 2025 pericarditis, tamponade and constriction (Figures 7, 12, 13); ESC 2023 IE diagnosis NVE/PVE and surgical timing (Figures 5, 6, 10); ESC 2023 LVOTO protocol (Figure 12); ASE 2024 elevated prosthetic aortic velocity (Figure 13) and new AR/MR-after-replacement integration blocks (Figures 16, 21) | `CH-106: pericardial, IE, LVOTO and prosthetic algorithms as flowcharts` |
+| 2026-12-18 | CH-108 | Unit `m/s/year` for yearly velocity progression (quantity `velocity-progression`), unit test first | `CH-108: add m/s/year unit for velocity progression` |

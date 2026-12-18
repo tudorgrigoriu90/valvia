@@ -42,6 +42,7 @@ export const QUANTITY_UNITS: Readonly<Record<Quantity, QuantityUnits>> = {
   age: { units: ['years'], common: 'years' },
   'coupling-ratio': { units: ['mm/mmHg'], common: 'mm/mmHg' },
   'vascular-resistance': { units: ['WU'], common: 'WU' },
+  'velocity-progression': { units: ['m/s/year'], common: 'm/s/year' },
   'mass-per-height': { units: ['g/m'], common: 'g/m' },
   'indexed-flow-rate': { units: ['mL/min/kg'], common: 'mL/min/kg' },
 };

@@ -125,7 +125,8 @@
         "°",
         "years",
         "mm/mmHg",
-        "WU"
+        "WU",
+        "m/s/year"
       ]
     },
     "quantity": {
@@ -155,6 +156,7 @@
         "age",
         "coupling-ratio",
         "vascular-resistance",
+        "velocity-progression",
         "mass-per-height",
         "indexed-flow-rate"
       ]
