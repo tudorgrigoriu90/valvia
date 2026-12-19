@@ -442,3 +442,85 @@ blocks:
         figure: '25'
         page: '344'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+    flowchart:
+      start: specific
+      appliesTo:
+        - Chronic AR assessed by Doppler echocardiography, with good-quality imaging and complete data acquisition.
+      nodes:
+        - id: specific
+          kind: decision
+          text: Does AR meet specific criteria of mild or severe AR?
+          branches:
+            - { label: 'Yes, mild', to: mild-count }
+            - { label: 'Neither: intermediate values (AR probably moderate)', to: quantitate }
+            - { label: 'Yes, severe', to: severe-count }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - id: mild-count
+          kind: decision
+          text: How many specific criteria for mild AR are present?
+          items:
+            - VC width <0.3 cm
+            - Central jet, width <25% of LVOT
+            - Small or no flow convergence
+            - Soft or incomplete jet by CW
+            - PHT >500 ms
+            - Normal LV size
+          detail: >-
+            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration
+            of other parameters is advised.
+          branches:
+            - { label: '≥4 criteria (definitely mild, quantitation not needed)', to: mild }
+            - { label: 2–3 criteria, to: quantitate }
+        - id: severe-count
+          kind: decision
+          text: How many specific criteria for severe AR are present?
+          items:
+            - Flail valve
+            - VC width >0.6 cm
+            - Central jet, width ≥65% of LVOT
+            - Large flow convergence
+            - PHT <200 ms
+            - Prominent holodiastolic flow reversal in the descending aorta
+            - Enlarged LV with normal function
+          detail: >-
+            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration
+            of other parameters is advised.
+          branches:
+            - { label: '≥4 criteria (definitely severe, may still quantitate)', to: severe }
+            - { label: 2–3 criteria, to: quantitate }
+        - id: quantitate
+          kind: decision
+          text: Perform quantitative methods whenever possible to refine assessment. Result?
+          branches:
+            - { label: 'RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)', to: mild }
+            - { label: 'RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)', to: moderate }
+            - { label: 'RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)', to: grade-3 }
+            - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - id: grade-3
+          kind: decision
+          text: 3 specific criteria for severe AR?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: moderate }
+        - { id: mild, kind: outcome, text: Mild AR }
+        - { id: moderate, kind: outcome, text: Moderate AR }
+        - { id: severe, kind: outcome, text: Severe AR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate AR
+          detail: 'Consider further testing: TEE or CMR for quantitation.'
+      notes:
+        - >-
+          CW, continuous wave; EROA, effective regurgitant orifice area; LV, left ventricle; LVOT, LV outflow tract; PHT,
+          pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta.
+        - >-
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters;
+          discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers
+          it as an answer to the first question and to the quantitation step.

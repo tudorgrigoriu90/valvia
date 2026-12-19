@@ -396,6 +396,90 @@ blocks:
         figure: '18'
         page: '333'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+    flowchart:
+      start: specific
+      appliesTo:
+        - Chronic MR assessed by Doppler echocardiography, with good-quality imaging and complete data acquisition.
+      nodes:
+        - id: specific
+          kind: decision
+          text: Does MR meet specific criteria for mild or severe MR?
+          branches:
+            - { label: 'Yes, mild', to: mild-count }
+            - { label: 'Neither: intermediate values (MR probably moderate)', to: quantitate }
+            - { label: 'Yes, severe', to: severe-count }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - id: mild-count
+          kind: decision
+          text: How many specific criteria for mild MR are present?
+          items:
+            - Small, narrow central jet
+            - VCW ≤0.3 cm
+            - PISA radius absent or ≤0.3 cm at Nyquist 30–40 cm/s
+            - Mitral A-wave dominant inflow
+            - Soft or incomplete jet by CW Doppler
+            - Normal LV and LA size
+          detail: Beware of underestimation of MR severity in eccentric, wall-impinging jets; quantitation is advised.
+          branches:
+            - { label: '≥4 criteria (definitely mild)', to: mild }
+            - { label: 2–3 criteria, to: quantitate }
+        - id: severe-count
+          kind: decision
+          text: How many specific criteria for severe MR are present?
+          items:
+            - Flail leaflet
+            - VCW ≥0.7 cm
+            - PISA radius ≥1.0 cm at Nyquist 30–40 cm/s
+            - Central large jet >50% of LA area
+            - Pulmonary vein systolic flow reversal
+            - Enlarged LV with normal function
+          detail: >-
+            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate
+            non-holosystolic MR.
+          branches:
+            - { label: '≥4 criteria (definitely severe)', to: severe }
+            - { label: 2–3 criteria, to: quantitate }
+        - id: quantitate
+          kind: decision
+          text: Perform quantitative methods whenever possible. Result?
+          detail: >-
+            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate
+            non-holosystolic MR.
+          branches:
+            - { label: 'EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)', to: mild }
+            - { label: 'EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)', to: moderate }
+            - { label: 'EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)', to: grade-3 }
+            - { label: 'EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - id: grade-3
+          kind: decision
+          text: 3 specific criteria for severe MR or elliptical orifice?
+          branches:
+            - { label: 'Yes', to: severe }
+            - { label: 'No', to: moderate }
+        - { id: mild, kind: outcome, text: Mild MR }
+        - { id: moderate, kind: outcome, text: Moderate MR }
+        - { id: severe, kind: outcome, text: Severe MR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate MR
+          detail: 'Consider further testing: TEE or CMR for quantitation.'
+      notes:
+        - >-
+          CW, continuous wave; EROA, effective regurgitant orifice area; LA, left atrium; LV, left ventricle; PISA,
+          proximal isovelocity surface area; RF, regurgitant fraction; RVol, regurgitant volume; VCW, vena contracta
+          width.
+        - Regurgitant volume for severe MR may be lower in low-flow conditions.
+        - >-
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters;
+          discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers
+          it as an answer to the first question and to the quantitation step.
   - id: esc-severe-criteria
     type: threshold-list
     tag: CRIT

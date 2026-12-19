@@ -90,14 +90,14 @@ All are `draft` (not yet clinically reviewed). Every pathway is listed in [`algo
 | EACVI/ASE 2017 stress echo (non-ischaemic) | 17 | Low-flow AS dobutamine stress | Migrated |
 | ASE 2024 prosthetic valves | 13, 16, 21 | Prosthetic aortic obstruction, prosthetic AR and MR integration | Migrated |
 | ASE 2025 diastolic function and HFpEF | 3, 9 | Diastolic dysfunction grading (mean LAP), HFpEF diagnosis | New (CH-114), was link-only |
+| ASE 2017 native valvular regurgitation | 18, 25, 31, 35 | MR, AR, TR and PR severity integration | New (CH-115), was link-only |
 
 ### Link-only references
 
 | Block | Source | Status |
 |---|---|---|
-| `primary-mr-severity-grading#algorithm`, `aortic-regurgitation-severity-grading#algorithm`, `tr-severity-grading#algorithm`, `pulmonary-regurgitation-grading#algorithm` | ASE 2017 native regurgitation, Figures 18, 25, 31, 35 | To implement (CH-115); PDF obtained 2026-12-19 |
 | `atrial-secondary-mr#algorithm` | ESC/EACTS 2025, Figure 12 | Stays a link: criteria for atrial SMR side by side, no decision sequence |
-| `pericarditis-and-myopericarditis#lake-louise` | ESC 2025, Figure 4 | Stays a link: CMR criteria (Lake Louise), no decision sequence |
+| `pericarditis-and-myopericarditis#lake-louise` | ESC 2025, Figure 4 | Stays a link: CMR criteria table (methods, example images, reporting parameters); its one rule (2 of 2 main criteria = CMR-proven myocarditis, 1 of 2 = CMR-uncertain) could become a small tree if the SME wants it |
 | `tavi-imaging#factors-figure` | ESC/EACTS 2025, Figure 9 | Stays a link: factors to weigh, no decision sequence |
 
 ## Open points for clinical review
@@ -111,6 +111,11 @@ All are `draft` (not yet clinically reviewed). Every pathway is listed in [`algo
   "MAC, MR, MS"; the legend's wording (severe primary MR, any MS, moderate or severe MAC) is used. (3) "Use the
   supplemental methods" lists them without a combining rule, so that route ends without a conclusion. (4) The
   figure's TR velocity / PASP criterion depends on whether RAP can be estimated (text p554), stated on the first card.
+- **ASE 2017 integration algorithms (Figures 18, 25, 31, 35):** (1) the "Indeterminate" box stands beside the flow in
+  each figure; Valvia offers it as an answer to the first question and to the quantitation step. (2) Figure 31 (TR):
+  severe VC width renders as ≥0.7 cm while the figure's text layer reads >0.7 cm (moderate ends at 0.69 cm); severe
+  EROA is printed >0.4 cm² while the moderate range ends at 0.4 cm² and the text cites ≥0.4 cm². (3) Figure 18 (MR):
+  mild criteria print VCW ≤0.3 cm and PISA radius ≤0.3 cm; the text describes VCW <0.3 cm. All kept as printed.
 - **Thresholds at equality:** each question keeps the source's operator; the reviewer should check every ≥/> and ≤/<
   in [`algorithm-paths.md`](algorithm-paths.md) against the figure.
 - **Licensing:** the redrawn logic is Valvia's own presentation of the published decision criteria with attribution and

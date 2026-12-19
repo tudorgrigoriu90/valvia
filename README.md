@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-114: ASE 2025 LAP and HFpEF algorithms as decision trees |
-| Next task | CH-115: ASE 2017 regurgitation integration algorithms as decision trees |
+| Last completed task | CH-115: ASE 2017 regurgitation algorithms as decision trees |
+| Next task | CH-101: SonarCloud quality gate (older findings) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

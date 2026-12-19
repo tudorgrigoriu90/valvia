@@ -23,6 +23,32 @@ Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 20
 11. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **No** ⇒ **Follow-up**
 12. Significant aortic root enlargement? **No** → Severe AR? **No** ⇒ **Follow-up**
 
+### Algorithm for integrating multiple parameters of AR severity
+
+Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitation 2017, Figure 25, p. 344 · 21 pathways
+
+1. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **≥4 criteria (definitely mild, quantitation not needed)** ⇒ **Mild AR**
+2. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+3. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+4. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+5. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+6. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+7. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+8. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+9. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+10. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+11. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+12. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+13. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+14. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **≥4 criteria (definitely severe, may still quantitate)** ⇒ **Severe AR**
+15. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+16. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+17. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+18. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+19. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+20. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+21. Does AR meet specific criteria of mild or severe AR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
 Topic `aortic-stenosis-discordant-grading` (draft) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
@@ -261,6 +287,32 @@ Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure
 7. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** ⇒ **Surgical MV repair** (Class IIa)
 8. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
 
+### Algorithm for integrating multiple parameters of MR severity
+
+Topic `primary-mr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 18, p. 333 · 21 pathways
+
+1. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **≥4 criteria (definitely mild)** ⇒ **Mild MR**
+2. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+3. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+4. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+5. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+6. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+7. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+8. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+9. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+10. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+11. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+12. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+13. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+14. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **≥4 criteria (definitely severe)** ⇒ **Severe MR**
+15. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+16. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+17. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+18. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+19. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+20. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+21. Does MR meet specific criteria for mild or severe MR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+
 ### Algorithm for evaluating an elevated prosthetic aortic jet velocity
 
 Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic valves 2024, Figure 13, p. 19 · 4 pathways
@@ -314,6 +366,18 @@ Topic `prosthetic-mitral-valve-regurgitation-grading` (draft) · ASE prosthetic 
 16. Does MR meet specific criteria of mild or severe MR? **Yes, severe** → How many specific criteria for severe MR? **2–3 criteria** → Quantitative methods, whenever possible **RVol ≥60 mL, RF ≥50%, EROA ≥0.4 cm²** ⇒ **Severe MR**
 17. Does MR meet specific criteria of mild or severe MR? **Yes, severe** → How many specific criteria for severe MR? **2–3 criteria** → Quantitative methods, whenever possible **Poor TTE quality, low confidence in Doppler measurements, or discordant quantitative, qualitative and/or clinical data** ⇒ **Indeterminate MR**
 
+### Algorithm for integrating multiple parameters of PR severity
+
+Topic `pulmonary-regurgitation-grading` (draft) · ASE native regurgitation 2017, Figure 35, p. 359 · 7 pathways
+
+1. Does PR meet most specific criteria for mild or severe PR? **Yes, mild** ⇒ **Mild PR**
+2. Does PR meet most specific criteria for mild or severe PR? **No: minority of criteria or intermediate values (PR probably moderate)** → May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result? **RF <20%** ⇒ **Mild PR**
+3. Does PR meet most specific criteria for mild or severe PR? **No: minority of criteria or intermediate values (PR probably moderate)** → May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result? **RF 20–40%** ⇒ **Moderate PR**
+4. Does PR meet most specific criteria for mild or severe PR? **No: minority of criteria or intermediate values (PR probably moderate)** → May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result? **RF >40%** ⇒ **Severe PR**
+5. Does PR meet most specific criteria for mild or severe PR? **No: minority of criteria or intermediate values (PR probably moderate)** → May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result? **Poor TTE quality or parameters discordant with clinical data** ⇒ **Indeterminate PR**
+6. Does PR meet most specific criteria for mild or severe PR? **Yes, severe** ⇒ **Severe PR**
+7. Does PR meet most specific criteria for mild or severe PR? **Poor TTE quality or parameters discordant with clinical data** ⇒ **Indeterminate PR**
+
 ### Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
 
 Topic `secondary-mr-intervention-criteria` (draft) · ESC/EACTS VHD 2025, Figure 13, p. 4677 · 7 pathways
@@ -346,14 +410,22 @@ Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 16, p. 
 
 1. ⇒ **Heart Team treatment recommendation** (Class I)
 
+### Algorithm for integrating multiple parameters of TR severity
+
+Topic `tr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 31, p. 352 · 7 pathways
+
+1. Does TR meet most specific criteria for mild or severe TR? **Yes, mild** ⇒ **Mild TR**
+2. Does TR meet most specific criteria for mild or severe TR? **No: minority of criteria or intermediate values (TR probably moderate)** → Perform VC measurement, and quantitative PISA method whenever possible. Result? **VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL** ⇒ **Mild TR**
+3. Does TR meet most specific criteria for mild or severe TR? **No: minority of criteria or intermediate values (TR probably moderate)** → Perform VC measurement, and quantitative PISA method whenever possible. Result? **VC width 0.3–0.69 cm, EROA 0.2–0.4 cm², RVol 30–44 mL** ⇒ **Moderate TR**
+4. Does TR meet most specific criteria for mild or severe TR? **No: minority of criteria or intermediate values (TR probably moderate)** → Perform VC measurement, and quantitative PISA method whenever possible. Result? **VC width ≥0.7 cm, EROA >0.4 cm², RVol ≥45 mL** ⇒ **Severe TR**
+5. Does TR meet most specific criteria for mild or severe TR? **No: minority of criteria or intermediate values (TR probably moderate)** → Perform VC measurement, and quantitative PISA method whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate TR**
+6. Does TR meet most specific criteria for mild or severe TR? **Yes, severe** ⇒ **Severe TR**
+7. Does TR meet most specific criteria for mild or severe TR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate TR**
+
 ## Link only
 
 | Block | Title | Source |
 |---|---|---|
-| `aortic-regurgitation-severity-grading#algorithm` | Algorithm for integrating multiple parameters of AR severity | ASE native regurgitation 2017, Figure 25, p. 344 |
 | `atrial-secondary-mr#algorithm` | Criteria for the diagnosis of atrial secondary MR (ESC/EACTS 2025, Figure 12) | ESC/EACTS VHD 2025, Figure 12, p. 4676 |
 | `pericarditis-and-myopericarditis#lake-louise` | CMR diagnostic criteria: updated Lake Louise criteria (ESC 2025, Figure 4) | ESC myocarditis & pericarditis 2025, Figure 4, p. 3965 |
-| `primary-mr-severity-grading#algorithm` | Algorithm for integrating multiple parameters of MR severity | ASE native regurgitation 2017, Figure 18, p. 333 |
-| `pulmonary-regurgitation-grading#algorithm` | Algorithm for integrating multiple parameters of PR severity | ASE native regurgitation 2017, Figure 35, p. 359 |
 | `tavi-imaging#factors-figure` | Factors to consider when selecting the mode of intervention for AS (ESC/EACTS 2025, Figure 9) | ESC/EACTS VHD 2025, Figure 9, p. 4669 |
-| `tr-severity-grading#algorithm` | Algorithm for integrating multiple parameters of TR severity | ASE native regurgitation 2017, Figure 31, p. 352 |

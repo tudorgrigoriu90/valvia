@@ -163,3 +163,42 @@ blocks:
         figure: '35'
         page: '359'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+    flowchart:
+      start: specific
+      appliesTo:
+        - Chronic PR assessed by colour Doppler, with good-quality imaging and complete data acquisition.
+      nodes:
+        - id: specific
+          kind: decision
+          text: Does PR meet most specific criteria for mild or severe PR?
+          items:
+            - 'Mild: small jet, with narrow width; soft or faint CW jet; slow deceleration time; normal RV size'
+            - 'Severe: jet width/annulus ≥70%; dense jet, PHT <100 ms; early termination of PR flow; diastolic flow reversal in PA branches; dilated RV with normal function'
+          branches:
+            - { label: 'Yes, mild', to: mild }
+            - { label: 'No: minority of criteria or intermediate values (PR probably moderate)', to: quantitate }
+            - { label: 'Yes, severe', to: severe }
+            - { label: 'Poor TTE quality or parameters discordant with clinical data', to: indeterminate }
+        - id: quantitate
+          kind: decision
+          text: May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result?
+          detail: Clinical experience in quantitation of PR is sparse.
+          branches:
+            - { label: RF <20%, to: mild }
+            - { label: RF 20–40%, to: moderate }
+            - { label: RF >40%, to: severe }
+            - { label: 'Poor TTE quality or parameters discordant with clinical data', to: indeterminate }
+        - { id: mild, kind: outcome, text: Mild PR }
+        - { id: moderate, kind: outcome, text: Moderate PR }
+        - { id: severe, kind: outcome, text: Severe PR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate PR
+          detail: Consider CMR for quantitation, particularly when significant PR may be suspected.
+      notes:
+        - >-
+          CW, continuous wave; PA, pulmonary artery; PHT, pressure half-time; PR, pulmonary regurgitation; RF,
+          regurgitant fraction; RV, right ventricle.
+        - >-
+          In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question
+          and to the quantitation step.

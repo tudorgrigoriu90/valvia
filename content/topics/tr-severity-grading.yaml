@@ -331,6 +331,55 @@ blocks:
         figure: '31'
         page: '352'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
+    flowchart:
+      start: specific
+      appliesTo:
+        - Chronic TR assessed by Doppler echocardiography, with good-quality imaging and complete data acquisition.
+      nodes:
+        - id: specific
+          kind: decision
+          text: Does TR meet most specific criteria for mild or severe TR?
+          items:
+            - 'Mild: thin, small central colour jet; VC width <0.3 cm; PISA radius <0.4 cm at Nyquist 30–40 cm/s; incomplete or faint CW jet; systolic dominant hepatic vein flow; tricuspid A-wave dominant inflow; normal RV/RA'
+            - 'Severe: dilated annulus with no valve coaptation or flail leaflet; large central jet >50% of RA; VC width ≥0.7 cm; PISA radius >0.9 cm at Nyquist 30–40 cm/s; dense, triangular CW jet or sine wave pattern; systolic reversal of hepatic vein flow; dilated RV with preserved function'
+          branches:
+            - { label: 'Yes, mild', to: mild }
+            - { label: 'No: minority of criteria or intermediate values (TR probably moderate)', to: quantitate }
+            - { label: 'Yes, severe', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - id: quantitate
+          kind: decision
+          text: Perform VC measurement, and quantitative PISA method whenever possible. Result?
+          detail: Clinical experience in quantitation of TR is much less than that with mitral and aortic regurgitation.
+          branches:
+            - { label: 'VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL', to: mild }
+            - { label: 'VC width 0.3–0.69 cm, EROA 0.2–0.4 cm², RVol 30–44 mL', to: moderate }
+            - { label: 'VC width ≥0.7 cm, EROA >0.4 cm², RVol ≥45 mL', to: severe }
+            - {
+                label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
+                to: indeterminate,
+              }
+        - { id: mild, kind: outcome, text: Mild TR }
+        - { id: moderate, kind: outcome, text: Moderate TR }
+        - { id: severe, kind: outcome, text: Severe TR }
+        - id: indeterminate
+          kind: outcome
+          text: Indeterminate TR
+          detail: 'Consider further testing: TEE or CMR for quantitation.'
+      notes:
+        - >-
+          CW, continuous wave; EROA, effective regurgitant orifice area; PISA, proximal isovelocity surface area; RA,
+          right atrium; RV, right ventricle; RVol, regurgitant volume; VC, vena contracta.
+        - >-
+          VC width for severe TR is printed as ≥0.7 cm in the figure (its text layer reads >0.7 cm); the moderate range
+          ends at 0.69 cm. Severe EROA is printed as >0.4 cm² while the moderate range ends at 0.4 cm²; flagged for
+          clinical review against Table 12.
+        - >-
+          In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question
+          and to the quantitation step.
   - id: esc-severe-criteria
     type: threshold-list
     tag: CRIT

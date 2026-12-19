@@ -266,3 +266,78 @@ describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p56
     ]);
   });
 });
+
+describe('ASE 2017 native regurgitation integration algorithms, checked against the guideline', () => {
+  const INDETERMINATE = 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data';
+
+  it.each([
+    ['MR, Figure 18 (p333)', 'primary-mr-severity-grading', 'MR', 'EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)'],
+    [
+      'AR, Figure 25 (p344)',
+      'aortic-regurgitation-severity-grading',
+      'AR',
+      'RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)',
+    ],
+  ])(
+    '%s: specific criteria, quantitation with grade III resolved by severe criteria, indeterminate',
+    (_, topic, valve, gradeOne) => {
+      const figure = figureOf(topic, 'algorithm');
+      expect(checkFlowchart(figure)).toEqual([]);
+      const table = pathwayTable(figure);
+      // Three routes reach quantitation (mild 2–3 criteria, intermediate, severe 2–3 criteria), each with six endings,
+      // plus definitely mild, definitely severe and indeterminate at the first question.
+      expect(table).toHaveLength(21);
+      expect(table.filter(([path]) => path.includes('/ ≥4 criteria')).map(([, end]) => end)).toEqual([
+        'mild',
+        'severe',
+      ]);
+      expect(table.filter(([path]) => path.endsWith(gradeOne)).map(([, end]) => end)).toEqual(['mild', 'mild', 'mild']);
+      expect(table.filter(([path]) => path.endsWith('/ Yes')).every(([, end]) => end === 'severe')).toBe(true);
+      expect(table.filter(([path]) => path.endsWith('/ No')).every(([, end]) => end === 'moderate')).toBe(true);
+      expect(table.filter(([path]) => path.endsWith(INDETERMINATE)).every(([, end]) => end === 'indeterminate')).toBe(
+        true,
+      );
+      expect(new Set(table.map(([, end]) => end))).toEqual(new Set(['mild', 'moderate', 'severe', 'indeterminate']));
+      expect(figure.nodes.find((node) => node.id === 'indeterminate')?.text).toBe(`Indeterminate ${valve}`);
+    },
+  );
+
+  it('TR, Figure 31 (p352): direct mild or severe, otherwise VC and PISA quantitation', () => {
+    const figure = figureOf('tr-severity-grading', 'algorithm');
+    expect(checkFlowchart(figure)).toEqual([]);
+    expect(pathwayTable(figure)).toEqual([
+      ['Yes, mild', 'mild'],
+      [
+        'No: minority of criteria or intermediate values (TR probably moderate) / VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL',
+        'mild',
+      ],
+      [
+        'No: minority of criteria or intermediate values (TR probably moderate) / VC width 0.3–0.69 cm, EROA 0.2–0.4 cm², RVol 30–44 mL',
+        'moderate',
+      ],
+      [
+        'No: minority of criteria or intermediate values (TR probably moderate) / VC width ≥0.7 cm, EROA >0.4 cm², RVol ≥45 mL',
+        'severe',
+      ],
+      [`No: minority of criteria or intermediate values (TR probably moderate) / ${INDETERMINATE}`, 'indeterminate'],
+      ['Yes, severe', 'severe'],
+      [INDETERMINATE, 'indeterminate'],
+    ]);
+  });
+
+  it('PR, Figure 35 (p359): direct mild or severe, otherwise RF', () => {
+    const figure = figureOf('pulmonary-regurgitation-grading', 'algorithm');
+    const other = 'No: minority of criteria or intermediate values (PR probably moderate)';
+    const poor = 'Poor TTE quality or parameters discordant with clinical data';
+    expect(checkFlowchart(figure)).toEqual([]);
+    expect(pathwayTable(figure)).toEqual([
+      ['Yes, mild', 'mild'],
+      [`${other} / RF <20%`, 'mild'],
+      [`${other} / RF 20–40%`, 'moderate'],
+      [`${other} / RF >40%`, 'severe'],
+      [`${other} / ${poor}`, 'indeterminate'],
+      ['Yes, severe', 'severe'],
+      [poor, 'indeterminate'],
+    ]);
+  });
+});
