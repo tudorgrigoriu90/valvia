@@ -273,6 +273,7 @@ main {
 }
 
 .topic-list__title {
+  overflow-wrap: anywhere;
   font-weight: 600;
 }
 
@@ -405,6 +406,8 @@ main {
 }
 
 .category-card__title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-weight: 700;
   font-size: 1.0625rem;
   line-height: 1.3;
@@ -433,7 +436,7 @@ main {
 /* Phones: compact two-column tiles, pictogram above the title (CH-110). */
 @media (max-width: 29.99rem) {
   .category-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
   }
 

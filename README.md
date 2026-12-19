@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-110: friendlier layout with category pictograms |
+| Last completed task | CH-111: stop phone category tiles overflowing 360 px |
 | Next task | CH-101: SonarCloud quality gate (older findings) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
