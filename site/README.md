@@ -35,6 +35,19 @@ While content is unreviewed, every page carries the review banner. Pages are ind
 - New top-level categories need a pictogram in `lib/category-icons.ts`: draw it in the same style (2 px round strokes,
   `ci-soft` tint), schematic and original, never traced from a guideline figure.
 
+## Interactive algorithms (CH-112)
+
+- `DecisionTree.astro` renders every node of a redrawn flowchart once, as a card in a hidden pool. The script
+  (`scripts/decision-tree.ts`) keeps one piece of state, the list of answers, and re-derives the visible path from it
+  with `core/content/decision-path` (`walkPath`, `choose`): only the starting point, answered questions (chosen
+  answer pressed), the open question or the outcome are shown. Changing an earlier answer drops every later one;
+  **Start again** clears the answers. New cards fade in (not with reduced motion) and take focus.
+- The graph is read back from the cards' `data-dt-*` attributes, so no inline data or script is needed (CSP).
+- Without JavaScript the tree stays `hidden` and the whole static flowchart (`FlowChain`) is shown; with JavaScript
+  it is kept in a collapsed "Whole algorithm, all branches" section, so every pathway stays reachable.
+- Which algorithms are interactive: `lib/interactive-algorithms.ts` (`<topic id>#<block id>`). Migrating one needs
+  no rendering change, only its key and an E2E test of its pathways.
+
 ## Search index (ADR 0004)
 
 `npm run build` runs `pagefind --site dist` after Astro. Only leaf topics are indexed (`data-pagefind-body` on the

@@ -1,0 +1,91 @@
+/**
+ * Wires the interactive decision trees rendered by DecisionTree.astro (CH-112). The only state is the list of
+ * answers; the visible path is re-derived from it on every change (core/content/decision-path).
+ */
+import { choose, walkPath, type DecisionGraph, type DecisionNode } from '../../core/content/decision-path';
+
+function kindOf(value: string | undefined): DecisionNode['kind'] {
+  return value === 'decision' || value === 'outcome' ? value : 'step';
+}
+
+/** Rebuilds the graph from the server-rendered cards, so the page carries no inline data. */
+function readGraph(root: HTMLElement, cards: HTMLElement[]): DecisionGraph {
+  const nodes = cards.map((card): DecisionNode => {
+    const node: DecisionNode = { id: card.dataset.dtNode ?? '', kind: kindOf(card.dataset.dtKind) };
+    if (card.dataset.dtNext !== undefined) node.next = card.dataset.dtNext;
+    if (node.kind === 'decision') {
+      node.branches = [...card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]')].map((button) => ({
+        to: button.dataset.dtTo ?? '',
+      }));
+    }
+    return node;
+  });
+  return { start: root.dataset.dtStart ?? '', nodes };
+}
+
+function init(root: HTMLElement): void {
+  const pathList = root.querySelector<HTMLOListElement>('[data-dt-path]');
+  const pool = root.querySelector<HTMLOListElement>('[data-dt-pool]');
+  const reset = root.querySelector<HTMLButtonElement>('[data-dt-reset]');
+  if (pathList === null || pool === null || reset === null) return;
+  const cards = [...pool.querySelectorAll<HTMLElement>(':scope > [data-dt-node]')];
+  const byId = new Map(cards.map((card) => [card.dataset.dtNode ?? '', card]));
+  const graph = readGraph(root, cards);
+  let answers: number[] = [];
+
+  const render = (): HTMLElement | undefined => {
+    const path = walkPath(graph, answers);
+    answers = path.answers;
+    const wanted = path.steps.flatMap((step) => {
+      const card = byId.get(step.node.id);
+      return card === undefined ? [] : [{ card, step }];
+    });
+    // Keep the unchanged head of the path in place (no replayed transition); return the rest to the pool.
+    const shown = [...pathList.children];
+    let keep = 0;
+    while (keep < wanted.length && shown[keep] === wanted[keep]?.card) keep += 1;
+    for (const card of shown.slice(keep)) pool.append(card);
+    wanted.forEach(({ card, step }, index) => {
+      const state =
+        step.node.kind !== 'decision'
+          ? path.complete && index === wanted.length - 1
+            ? 'end'
+            : 'info'
+          : step.choice === undefined
+            ? 'active'
+            : 'done';
+      card.dataset.dtState = state;
+      for (const button of card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]')) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.dtChoice) === step.choice));
+      }
+      if (index >= keep) pathList.append(card);
+    });
+    reset.disabled = answers.length === 0;
+    return wanted.at(-1)?.card;
+  };
+
+  root.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-dt-choice]');
+    if (button === null) return;
+    const card = button.closest<HTMLElement>('[data-dt-node]');
+    if (card?.parentElement !== pathList) return;
+    const before = answers.join();
+    answers = choose(graph, answers, card.dataset.dtNode ?? '', Number(button.dataset.dtChoice));
+    if (answers.join() === before) return;
+    render()?.focus();
+  });
+  reset.addEventListener('click', () => {
+    answers = [];
+    render();
+    pathList.querySelector<HTMLElement>('[data-dt-state="active"]')?.focus();
+  });
+
+  render();
+  root.hidden = false;
+  // The whole static flowchart stays available, collapsed, under the tree.
+  const whole = root.closest('figure')?.querySelector<HTMLDetailsElement>('[data-dt-whole]');
+  if (whole !== undefined && whole !== null) whole.open = false;
+}
+
+for (const root of document.querySelectorAll<HTMLElement>('[data-decision-tree]')) init(root);

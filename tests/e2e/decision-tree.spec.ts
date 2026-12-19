@@ -1,0 +1,217 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+// CH-112: ESC/EACTS 2025 Figure 11 as an interactive decision tree (progressive disclosure, backtracking, reset).
+
+const LEAF = 'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/';
+const TITLE = 'Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)';
+
+/** Questions in the order the figure asks them on each side. */
+const Q = {
+  symptoms: 'Symptoms?',
+  lv: /^LVEF ≤60% or LV dilatation/,
+  threeOf: 'At least 3 of the following?',
+  afSpap: 'AF or SPAP at rest >50 mmHg?',
+  la: /^Significant LA dilatation/,
+  risk: 'High surgical risk according to the Heart Team?',
+  teer: 'Anatomically suitable for TEER?',
+};
+
+const tree = (page: Page) => page.getByRole('list', { name: `${TITLE}: your path` });
+const cards = (page: Page) => tree(page).locator('.dt-card');
+const answer = async (page: Page, question: string | RegExp, label: 'Yes' | 'No') => {
+  await tree(page).getByRole('group', { name: question }).getByRole('button', { name: label, exact: true }).click();
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(LEAF);
+});
+
+test('shows only the starting point and the first question at first', async ({ page }) => {
+  await expect(cards(page)).toHaveCount(2);
+  await expect(cards(page).nth(0)).toContainText('Patient with severe primary mitral regurgitation');
+  await expect(cards(page).nth(1)).toContainText('Symptoms?');
+  await expect(tree(page)).not.toContainText('MV surgery');
+  await expect(page.getByRole('button', { name: 'Start again' })).toBeDisabled();
+});
+
+test('reveals one question at a time and keeps answered questions with the chosen answer marked', async ({ page }) => {
+  await answer(page, Q.symptoms, 'No');
+  await expect(cards(page)).toHaveCount(3);
+  await expect(cards(page).nth(2)).toContainText('LVEF ≤60% or LV dilatation');
+  await expect(cards(page).nth(2)).toBeFocused();
+  const symptoms = tree(page).getByRole('group', { name: Q.symptoms });
+  await expect(symptoms.getByRole('button', { name: 'No', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(symptoms.getByRole('button', { name: 'Yes', exact: true })).toHaveAttribute('aria-pressed', 'false');
+
+  await answer(page, Q.lv, 'No');
+  await answer(page, Q.threeOf, 'No');
+  await answer(page, Q.afSpap, 'No');
+  await answer(page, Q.la, 'No');
+  await expect(cards(page)).toHaveCount(7);
+  await expect(cards(page).last()).toContainText('Watchful waiting');
+  await expect(cards(page).last()).toHaveAttribute('data-dt-state', 'end');
+});
+
+test('changing an earlier answer removes every later answer and shows the new branch', async ({ page }) => {
+  await answer(page, Q.symptoms, 'No');
+  await answer(page, Q.lv, 'No');
+  await answer(page, Q.threeOf, 'No');
+  await expect(cards(page)).toHaveCount(5);
+
+  await answer(page, Q.symptoms, 'Yes');
+  await expect(cards(page)).toHaveCount(3);
+  await expect(cards(page).last()).toContainText(Q.risk);
+  await expect(tree(page)).not.toContainText('LVEF ≤60%');
+
+  await answer(page, Q.symptoms, 'No');
+  await expect(cards(page)).toHaveCount(3);
+  await expect(tree(page).getByRole('group', { name: Q.lv }).getByRole('button', { pressed: true })).toHaveCount(0);
+});
+
+test('Start again restores the first question without reloading the page', async ({ page }) => {
+  await answer(page, Q.symptoms, 'Yes');
+  await answer(page, Q.risk, 'No');
+  await expect(cards(page).last()).toContainText('MV surgery (preferably repair)');
+  await page.evaluate(() => {
+    (window as unknown as { marker: boolean }).marker = true;
+  });
+
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(cards(page)).toHaveCount(2);
+  await expect(cards(page).last()).toContainText('Symptoms?');
+  await expect(tree(page).getByRole('button', { pressed: true })).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { marker?: boolean }).marker)).toBe(true);
+});
+
+/** Every pathway of Figure 11 (checked against the guideline, p4673) and the box it ends in. */
+const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][] = [
+  [
+    [
+      [Q.symptoms, 'Yes'],
+      [Q.risk, 'Yes'],
+      [Q.teer, 'Yes'],
+    ],
+    'TEER',
+    'Class IIa',
+  ],
+  [
+    [
+      [Q.symptoms, 'Yes'],
+      [Q.risk, 'Yes'],
+      [Q.teer, 'No'],
+    ],
+    'Other options',
+    undefined,
+  ],
+  [
+    [
+      [Q.symptoms, 'Yes'],
+      [Q.risk, 'No'],
+    ],
+    'MV surgery (preferably repair)',
+    'Class I',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'Yes'],
+    ],
+    'MV surgery (preferably repair)',
+    'Class I',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'Yes'],
+    ],
+    'MV surgery (preferably repair)',
+    'Class I',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'No'],
+      [Q.afSpap, 'Yes'],
+    ],
+    'MV surgery (preferably repair)',
+    'Class IIa',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'No'],
+      [Q.afSpap, 'No'],
+      [Q.la, 'Yes'],
+    ],
+    'Surgical MV repair',
+    'Class IIa',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'No'],
+      [Q.afSpap, 'No'],
+      [Q.la, 'No'],
+    ],
+    'Watchful waiting',
+    undefined,
+  ],
+];
+
+test('every pathway of the figure reaches its outcome with the class printed in the source', async ({ page }) => {
+  for (const [steps, outcome, recommendationClass] of PATHWAYS) {
+    await page.getByRole('button', { name: 'Start again' }).click({ force: true });
+    for (const [question, label] of steps) await answer(page, question, label);
+    const end = cards(page).last();
+    await expect(end).toHaveAttribute('data-dt-state', 'end');
+    await expect(end.locator('.dt-text')).toHaveText(outcome);
+    if (recommendationClass === undefined) await expect(end.locator('.dt-badge')).toHaveCount(0);
+    else await expect(end.locator('.dt-badge')).toHaveText(recommendationClass);
+    await expect(cards(page)).toHaveCount(steps.length + 2);
+  }
+});
+
+test('the whole algorithm stays available, collapsed, with the source link and caption', async ({ page }) => {
+  const chart = page.getByRole('figure', { name: TITLE });
+  const whole = chart.locator('details.fc-whole');
+  await expect(whole).not.toHaveAttribute('open');
+  await whole.getByText('Whole algorithm, all branches').click();
+  await expect(whole.locator('.fc-outcome', { hasText: 'Watchful waiting' })).toBeVisible();
+  await expect(chart.getByRole('link', { name: 'Open the original (opens in a new tab)' })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.1093/eurheartj/ehaf194',
+  );
+  await expect(chart).toContainText('Redrawn by Valvia from');
+});
+
+test('fits a 360 px screen and passes axe at an outcome', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await answer(page, Q.symptoms, 'Yes');
+  await answer(page, Q.risk, 'Yes');
+  await answer(page, Q.teer, 'Yes');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  const box = await tree(page).getByRole('button', { name: 'Yes', exact: true }).first().boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  const results = await new AxeBuilder({ page })
+    .include('.flowchart')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows the whole static flowchart instead of the tree', async ({ page }) => {
+    const chart = page.getByRole('figure', { name: TITLE });
+    await expect(chart.locator('[data-decision-tree]')).toBeHidden();
+    await expect(chart.locator('.fc-outcome', { hasText: 'Watchful waiting' })).toBeVisible();
+    await expect(chart.locator('.fc-outcome', { hasText: 'TEER' })).toBeVisible();
+  });
+});

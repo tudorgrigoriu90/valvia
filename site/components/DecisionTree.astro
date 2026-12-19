@@ -1,0 +1,105 @@
+---
+import type { Flowchart, FlowchartNode } from '../../schema/generated/topic';
+
+/**
+ * Interactive decision tree (CH-112): every node of the redrawn algorithm is rendered once, server-side, into a
+ * hidden pool; the script derives the active path from the answers (core/content/decision-path) and moves only
+ * those cards into view. Without JavaScript the tree stays hidden and the whole static flowchart is shown.
+ */
+interface Props {
+  flowchart: Flowchart;
+  /** Algorithm title, used for accessible names. */
+  label: string;
+  /** Block id: card ids are `<block id>--dt-<node id>`. */
+  prefix: string;
+}
+const { flowchart, label, prefix } = Astro.props;
+
+const kindLabel = (node: FlowchartNode): string => {
+  if (node.kind === 'decision') return 'Question';
+  if (node.kind === 'outcome') return node.recommendationClass === undefined ? 'Outcome' : 'Recommendation';
+  return node.id === flowchart.start ? 'Starting point' : 'Step';
+};
+const textId = (node: FlowchartNode): string => `${prefix}--dt-${node.id}`;
+---
+
+<div class="dt" data-decision-tree data-dt-start={flowchart.start} data-pagefind-ignore hidden>
+  <div class="dt-bar">
+    <p class="dt-hint">
+      Answer each question to follow the algorithm. Choose another answer at any time to change the path.
+    </p>
+    <button type="button" class="dt-reset" data-dt-reset>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+      Start again
+    </button>
+  </div>
+  <ol class="dt-path" data-dt-path aria-label={`${label}: your path`}></ol>
+  <ol class="dt-pool" data-dt-pool hidden>
+    {flowchart.nodes.map((node) => (
+      <li
+        class={`dt-card dt-card--${node.kind}`}
+        data-dt-node={node.id}
+        data-dt-kind={node.kind}
+        data-dt-next={node.kind === 'step' ? node.next : undefined}
+        tabindex="-1"
+      >
+        <p class="dt-kind">{kindLabel(node)}</p>
+        <p class="dt-text" id={textId(node)}>
+          {node.text}
+        </p>
+        {node.items !== undefined && (
+          <ul class="dt-list">
+            {node.items.map((entry) => (
+              <li>{entry}</li>
+            ))}
+          </ul>
+        )}
+        {node.detail !== undefined && <p class="dt-detail">{node.detail}</p>}
+        {(node.recommendationClass !== undefined || node.levelOfEvidence !== undefined) && (
+          <p class="dt-rec">
+            {node.recommendationClass !== undefined && (
+              <span class={`dt-badge dt-badge--class-${node.recommendationClass.toLowerCase()}`}>
+                Class {node.recommendationClass}
+              </span>
+            )}
+            {node.levelOfEvidence !== undefined && <span class="dt-badge">Level {node.levelOfEvidence}</span>}
+          </p>
+        )}
+        {node.kind === 'decision' && (
+          <div class="dt-options" role="group" aria-labelledby={textId(node)}>
+            {node.branches.map((branch, index) => (
+              <button
+                type="button"
+                class="dt-option"
+                data-dt-choice={index}
+                data-dt-to={branch.to}
+                aria-pressed="false"
+              >
+                <span class="dt-option__label">{branch.label}</span>
+                {branch.recommendationClass !== undefined && (
+                  <span class="dt-option__class">Class {branch.recommendationClass}</span>
+                )}
+                {branch.levelOfEvidence !== undefined && (
+                  <span class="dt-option__class">Level {branch.levelOfEvidence}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import '../scripts/decision-tree';
+</script>

@@ -3,12 +3,16 @@ import { flowchartLayout } from '../../core/content/flowchart';
 import type { LoadedBlock } from '../../core/content/types';
 import { describeLocator } from '../../core/values/criteria';
 import { getContent } from '../lib/content';
+import { isInteractiveAlgorithm } from '../lib/interactive-algorithms';
+import DecisionTree from './DecisionTree.astro';
 import FlowChain from './FlowChain.astro';
 
 interface Props {
   block: Extract<LoadedBlock, { type: 'algorithm-reference' }>;
+  topicId: string;
 }
-const { block } = Astro.props;
+const { block, topicId } = Astro.props;
+const interactive = isInteractiveAlgorithm(topicId, block.id);
 const { bundle } = getContent();
 const source = bundle.sources.get(block.citation.source);
 const href = block.url ?? source?.url;
@@ -28,7 +32,17 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
   </p>
 ) : (
   <figure class="flowchart" aria-label={block.title}>
-    <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} />
+    {interactive ? (
+      <>
+        <DecisionTree flowchart={block.flowchart} label={block.title} prefix={block.id} />
+        <details class="fc-whole" open data-dt-whole>
+          <summary>Whole algorithm, all branches</summary>
+          <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} />
+        </details>
+      </>
+    ) : (
+      <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} />
+    )}
     {block.flowchart.notes !== undefined && (
       <ul class="fc-notes">
         {block.flowchart.notes.map((note) => (

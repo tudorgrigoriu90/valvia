@@ -1,7 +1,7 @@
 # Content guide
 
 > **Purpose:** how to draft, cite and review clinical content so that any session can add a leaf from this guide alone.
-> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-12-18
+> **Audience:** Claude Code sessions, engineer, SME. **Last updated:** 2026-12-19
 > **Reference:** field-by-field schema in [`content-model.md`](content-model.md); rules in [`CLAUDE.md`](../CLAUDE.md) §12 and the [content policy](safety/content-policy.md).
 
 ## 1. Workflow
@@ -79,7 +79,8 @@ blocks:
   figure redrawn in Valvia's own format. Read the figure's text layer (vector figures) and check it against the rendered
   page. Model each box as a `step` (leads to `next`), a `decision` (two or more labelled `branches`) or an `outcome`
   (an end). Put criteria lists in `items`, footnotes that belong to a box in `detail`, abbreviations and general
-  caveats in `notes`, and the class of recommendation in `recommendationClass` (on a box or a branch). When two paths
+  caveats in `notes`, and the class of recommendation in `recommendationClass` (on a box or a branch), with `levelOfEvidence` (A, B, C) only
+  when the source states it for that box or path (a figure that prints only the class gets only the class). When two paths
   meet again, point both at the same node id; the site links back to it ("Continue at 3"). When a box continues
   differently depending on the path that reached it, model it as two nodes. When the same figure belongs on several
   topics, copy the flowchart unchanged: the content check rejects copies that differ. Never copy or trace the

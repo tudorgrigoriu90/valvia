@@ -2,7 +2,7 @@
 
 > **Purpose:** field-by-field reference of the content schemas and how content is validated.
 > **Audience:** engineer, Claude Code sessions drafting content, SME (for review context).
-> **Last updated:** 2026-12-18 | **Source of truth:** [`/schema`](../schema/README.md) (this page explains it)
+> **Last updated:** 2026-12-19 | **Source of truth:** [`/schema`](../schema/README.md) (this page explains it)
 
 ## Validation pipeline
 
@@ -179,7 +179,7 @@ Leaf topics hold `blocks:` in display order. The `type` selects the block shape 
 | `threshold-list` | INTV · PROG · CRIT | `values` | List of thresholds |
 | `criteria-checklist` | FEAS · CRIT | `criteria[]`: `text`, optional `category` (favourable · challenging · unsuitable), optional `values`, `citation` | Checklist |
 | `note` | METH · CRIT | `text`, optional `citation` | Paragraph |
-| `algorithm-reference` | ALG | `title`, `citation`, optional https `url`, optional `flowchart` | The source algorithm, cited and linked; `flowchart` redraws its decision logic in Valvia's own format (PO-11): `start` plus `step` (`next`), `decision` (`branches` with `label` and `to`) and `outcome` nodes, each with `text` (one line) and optional `detail` (long text), `items` and `recommendationClass`; optional `notes` (long text) |
+| `algorithm-reference` | ALG | `title`, `citation`, optional https `url`, optional `flowchart` | The source algorithm, cited and linked; `flowchart` redraws its decision logic in Valvia's own format (PO-11): `start` plus `step` (`next`), `decision` (`branches` with `label` and `to`) and `outcome` nodes, each with `text` (one line) and optional `detail` (long text), `items`, `recommendationClass` and `levelOfEvidence` (A, B, C); optional `notes` (long text). Algorithms listed in `site/lib/interactive-algorithms.ts` are shown as an interactive decision tree (CH-112) built from the same graph |
 | `prosthetic-catalogue` | NORM | optional `title`; no values | Entry to the prosthetic valve catalogue (CH-80): the four positions, each opening generated pages position → group → manufacturer → model (size table) built from `content/prosthetics/` |
 | `parameter-glossary` | METH | optional `title`; no values | Generated list of every registered parameter (abbreviation, name, synonyms, comparison unit, modalities) from `content/parameters` (CH-61); used by the 14.1 glossary leaf |
 

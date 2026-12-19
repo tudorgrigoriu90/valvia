@@ -788,6 +788,225 @@ main {
   font-size: 0.875rem;
 }
 
+/* Interactive decision tree (CH-112): one column of cards, only the active path is shown. */
+.dt {
+  margin-bottom: var(--space-4);
+}
+
+.dt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.dt-hint {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.dt-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dt-reset svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.dt-reset:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.dt-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dt-card {
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.dt-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.dt-card[data-dt-state='active'] {
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.dt-card[data-dt-state='end'] {
+  background: var(--color-accent-soft);
+  border: 2px solid var(--color-accent);
+  border-left-width: 6px;
+}
+
+.dt-kind {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dt-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.dt-card[data-dt-state='done'] .dt-text,
+.dt-card[data-dt-state='info'] .dt-text {
+  font-weight: 500;
+}
+
+.dt-card[data-dt-state='end'] .dt-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.dt-list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+.dt-detail {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.dt-rec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.dt-badge {
+  padding: 0.125rem var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dt-badge--class-i {
+  color: var(--color-ok-text);
+  background: color-mix(in srgb, var(--color-ok-text) 12%, transparent);
+}
+
+.dt-badge--class-iia,
+.dt-badge--class-iib {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+
+.dt-badge--class-iii {
+  color: var(--color-danger-text);
+  background: color-mix(in srgb, var(--color-danger-text) 12%, transparent);
+}
+
+.dt-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.dt-option {
+  display: inline-flex;
+  flex: 1 1 7rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dt-option:hover {
+  background: var(--color-accent-soft);
+}
+
+.dt-option[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.dt-option[aria-pressed='true']::before {
+  content: '✓' / '';
+}
+
+.dt-card[data-dt-state='done'] .dt-option[aria-pressed='false'] {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.dt-option__class {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dt-path > .dt-card {
+    animation: dt-in 200ms ease-out;
+  }
+}
+
+@keyframes dt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}
+
+.fc-whole > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .source-chips {
   display: flex;
   flex-wrap: wrap;

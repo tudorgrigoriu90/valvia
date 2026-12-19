@@ -779,6 +779,10 @@
         "recommendationClass": {
           "description": "Class of recommendation printed for this box or path in the source, if any.",
           "enum": ["I", "IIa", "IIb", "III"]
+        },
+        "levelOfEvidence": {
+          "description": "Level of evidence the source gives for this box or path, if any (shown next to the class).",
+          "enum": ["A", "B", "C"]
         }
       }
     },
@@ -830,6 +834,10 @@
               "recommendationClass": {
                 "description": "Class of recommendation printed for this box or path in the source, if any.",
                 "enum": ["I", "IIa", "IIb", "III"]
+              },
+              "levelOfEvidence": {
+                "description": "Level of evidence the source gives for this box or path, if any (shown next to the class).",
+                "enum": ["A", "B", "C"]
               }
             }
           }
@@ -837,6 +845,10 @@
         "recommendationClass": {
           "description": "Class of recommendation printed for this box or path in the source, if any.",
           "enum": ["I", "IIa", "IIb", "III"]
+        },
+        "levelOfEvidence": {
+          "description": "Level of evidence the source gives for this box or path, if any (shown next to the class).",
+          "enum": ["A", "B", "C"]
         }
       }
     },
@@ -872,6 +884,10 @@
         "recommendationClass": {
           "description": "Class of recommendation printed for this box or path in the source, if any.",
           "enum": ["I", "IIa", "IIb", "III"]
+        },
+        "levelOfEvidence": {
+          "description": "Level of evidence the source gives for this box or path, if any (shown next to the class).",
+          "enum": ["A", "B", "C"]
         }
       }
     },

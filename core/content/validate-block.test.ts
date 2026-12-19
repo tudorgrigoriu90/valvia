@@ -102,6 +102,35 @@ flowchart:
     ]);
   });
 
+  it('accepts a level of evidence A, B or C next to the class and rejects any other', () => {
+    const flowchart = `id: mr-management
+type: algorithm-reference
+tag: ALG
+title: Management of severe primary MR
+citation: { source: esc-eacts-2025-vhd, locator: { figure: "11" } }
+flowchart:
+  start: symptoms
+  nodes:
+    - id: symptoms
+      kind: decision
+      text: Symptoms?
+      branches:
+        - { label: 'Yes', to: surgery, recommendationClass: I, levelOfEvidence: B }
+        - { label: 'No', to: follow-up }
+    - { id: surgery, kind: outcome, text: MV surgery, recommendationClass: I, levelOfEvidence: B }
+    - { id: follow-up, kind: outcome, text: Follow-up }
+`;
+    expect(messages(flowchart)).toEqual([]);
+    expect(
+      messages(
+        flowchart.replace(
+          'text: MV surgery, recommendationClass: I, levelOfEvidence: B',
+          'text: MV surgery, levelOfEvidence: D',
+        ),
+      ),
+    ).toEqual(["15: flowchart.nodes[1].levelOfEvidence must be one of: A, B, C (got 'D')"]);
+  });
+
   it('names the allowed types for an unknown block type', () => {
     expect(messages('id: x\ntype: chart\ntag: NORM\n')).toEqual([
       "2: type must be one of: grading-table, normal-range-table, threshold-list, criteria-checklist, note, algorithm-reference, parameter-glossary, prosthetic-catalogue (got 'chart')",

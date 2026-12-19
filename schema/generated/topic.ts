@@ -1114,6 +1114,10 @@ export interface FlowchartStep {
    * Class of recommendation printed for this box or path in the source, if any.
    */
   recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+  /**
+   * Level of evidence the source gives for this box or path, if any (shown next to the class).
+   */
+  levelOfEvidence?: 'A' | 'B' | 'C';
 }
 /**
  * A question with two or more labelled branches.
@@ -1157,6 +1161,10 @@ export interface FlowchartDecision {
        * Class of recommendation printed for this box or path in the source, if any.
        */
       recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+      /**
+       * Level of evidence the source gives for this box or path, if any (shown next to the class).
+       */
+      levelOfEvidence?: 'A' | 'B' | 'C';
     },
     {
       /**
@@ -1171,6 +1179,10 @@ export interface FlowchartDecision {
        * Class of recommendation printed for this box or path in the source, if any.
        */
       recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+      /**
+       * Level of evidence the source gives for this box or path, if any (shown next to the class).
+       */
+      levelOfEvidence?: 'A' | 'B' | 'C';
     },
     ...{
       /**
@@ -1185,12 +1197,20 @@ export interface FlowchartDecision {
        * Class of recommendation printed for this box or path in the source, if any.
        */
       recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+      /**
+       * Level of evidence the source gives for this box or path, if any (shown next to the class).
+       */
+      levelOfEvidence?: 'A' | 'B' | 'C';
     }[],
   ];
   /**
    * Class of recommendation printed for this box or path in the source, if any.
    */
   recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+  /**
+   * Level of evidence the source gives for this box or path, if any (shown next to the class).
+   */
+  levelOfEvidence?: 'A' | 'B' | 'C';
 }
 /**
  * An end of the algorithm (recommendation, diagnosis or grade).
@@ -1221,6 +1241,10 @@ export interface FlowchartOutcome {
    * Class of recommendation printed for this box or path in the source, if any.
    */
   recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
+  /**
+   * Level of evidence the source gives for this box or path, if any (shown next to the class).
+   */
+  levelOfEvidence?: 'A' | 'B' | 'C';
 }
 /**
  * Generated list of every registered parameter (abbreviation, name, synonyms, unit, modalities) for the glossary leaf (CH-61). Holds no values: the list comes from content/parameters, so it cannot drift.
