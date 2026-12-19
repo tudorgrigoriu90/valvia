@@ -45,8 +45,8 @@ While content is unreviewed, every page carries the review banner. Pages are ind
 - The graph is read back from the cards' `data-dt-*` attributes, so no inline data or script is needed (CSP).
 - Without JavaScript the tree stays `hidden` and the whole static flowchart (`FlowChain`) is shown; with JavaScript
   it is kept in a collapsed "Whole algorithm, all branches" section, so every pathway stays reachable.
-- Which algorithms are interactive: `lib/interactive-algorithms.ts` (`<topic id>#<block id>`). Migrating one needs
-  no rendering change, only its key and an E2E test of its pathways.
+- Every `flowchart` is interactive (CH-113); adding an algorithm is a content change only. Removed cards leave a brief
+  inert, `aria-hidden` copy that fades out (not with reduced motion). Guide: [`docs/algorithms.md`](../docs/algorithms.md).
 
 ## Search index (ADR 0004)
 

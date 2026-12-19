@@ -21,27 +21,31 @@ const kindLabel = (node: FlowchartNode): string => {
   return node.id === flowchart.start ? 'Starting point' : 'Step';
 };
 const textId = (node: FlowchartNode): string => `${prefix}--dt-${node.id}`;
+/** A sequence of steps without questions has nothing to answer or reset. */
+const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
 ---
 
 <div class="dt" data-decision-tree data-dt-start={flowchart.start} data-pagefind-ignore hidden>
-  <div class="dt-bar">
-    <p class="dt-hint">
-      Answer each question to follow the algorithm. Choose another answer at any time to change the path.
-    </p>
-    <button type="button" class="dt-reset" data-dt-reset>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path
-          d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-      Start again
-    </button>
-  </div>
+  {hasQuestions && (
+    <div class="dt-bar">
+      <p class="dt-hint">
+        Answer each question to follow the algorithm. Choose another answer at any time to change the path.
+      </p>
+      <button type="button" class="dt-reset" data-dt-reset>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        Start again
+      </button>
+    </div>
+  )}
   <ol class="dt-path" data-dt-path aria-label={`${label}: your path`}></ol>
   <ol class="dt-pool" data-dt-pool hidden>
     {flowchart.nodes.map((node) => (

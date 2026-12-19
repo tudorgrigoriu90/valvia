@@ -733,6 +733,22 @@
             "$ref": "#/$defs/flowchartNode"
           }
         },
+        "appliesTo": {
+          "description": "Patients or situations the algorithm is meant for, as stated by the source (shown before the first question).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/longText"
+          }
+        },
+        "exclusions": {
+          "description": "Patients or situations the source excludes from the algorithm (shown before the first question).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/longText"
+          }
+        },
         "notes": {
           "description": "Footnotes shown under the flowchart (abbreviations, caveats).",
           "type": "array",

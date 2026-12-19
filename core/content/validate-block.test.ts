@@ -102,6 +102,26 @@ flowchart:
     ]);
   });
 
+  it('accepts who an algorithm applies to and its exclusions, as non-empty lists', () => {
+    const flowchart = `id: lap
+type: algorithm-reference
+tag: ALG
+title: Estimation of mean LAP
+citation: { source: ase-2025-diastolic-function, locator: { figure: "3" } }
+flowchart:
+  start: first
+  appliesTo: [Sinus rhythm]
+  exclusions: [Severe MAC]
+  nodes:
+    - { id: first, kind: step, text: Start, next: end }
+    - { id: end, kind: outcome, text: End }
+`;
+    expect(messages(flowchart)).toEqual([]);
+    expect(messages(flowchart.replace('exclusions: [Severe MAC]', 'exclusions: []'))).toEqual([
+      '9: flowchart.exclusions must NOT have fewer than 1 items',
+    ]);
+  });
+
   it('accepts a level of evidence A, B or C next to the class and rejects any other', () => {
     const flowchart = `id: mr-management
 type: algorithm-reference

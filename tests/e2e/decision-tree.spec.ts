@@ -205,6 +205,32 @@ test('fits a 360 px screen and passes axe at an outcome', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('can be answered with the keyboard alone', async ({ page }) => {
+  const yes = tree(page).getByRole('group', { name: Q.symptoms }).getByRole('button', { name: 'Yes', exact: true });
+  await yes.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(cards(page).last()).toContainText('LVEF ≤60% or LV dilatation');
+  await expect(cards(page).last()).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await expect(cards(page).last()).toContainText('MV surgery (preferably repair)');
+});
+
+test('two algorithms on one page keep their own answers', async ({ page }) => {
+  await page.goto('valvular-heart-disease/infective-endocarditis/endocarditis-diagnostic-criteria/');
+  const nve = page.locator('section#nve-algorithm [data-dt-path] > .dt-card');
+  const pve = page.locator('section#pve-algorithm [data-dt-path] > .dt-card');
+  const nveStart = await nve.count();
+  const pveStart = await pve.count();
+  await nve.last().locator('[data-dt-choice="0"]').click();
+  await expect(nve).not.toHaveCount(nveStart);
+  await expect(pve).toHaveCount(pveStart);
+  await expect(page.locator('section#pve-algorithm [aria-pressed="true"]')).toHaveCount(0);
+  await page.locator('section#nve-algorithm').getByRole('button', { name: 'Start again' }).click();
+  await expect(nve).toHaveCount(nveStart);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

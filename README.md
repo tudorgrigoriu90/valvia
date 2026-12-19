@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-112: interactive decision tree for severe primary MR algorithm |
-| Next task | CH-101: SonarCloud quality gate (older findings) |
+| Last completed task | CH-113: interactive decision trees for every redrawn algorithm |
+| Next task | CH-114: ASE 2025 mean LAP algorithm (Figure 3) as a decision tree |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
@@ -89,6 +89,7 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Architecture Decision Records](docs/adr/README.md)
 - [Content guide](docs/content-guide.md)
 - [Content model reference](docs/content-model.md)
+- [Clinical algorithms (decision trees)](docs/algorithms.md) and [pathway inventory](docs/algorithm-paths.md)
 - [Units and conversions](docs/units.md)
 - [Testing guide](docs/testing.md)
 - [Hazard log](docs/safety/hazard-log.md)

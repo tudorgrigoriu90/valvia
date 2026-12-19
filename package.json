@@ -22,6 +22,7 @@
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run validate:content && npm run build && npm run check:links -- --site && npm run test:e2e",
     "check:links": "tsx pipeline/links/cli.ts",
     "gen:types": "tsx pipeline/schema/cli.ts",
+    "gen:algorithm-paths": "tsx pipeline/algorithms/cli.ts",
     "validate:content": "tsx pipeline/content/cli.ts",
     "lighthouse": "lhci autorun --config=lighthouserc.cjs"
   },

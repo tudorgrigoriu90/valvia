@@ -1073,6 +1073,22 @@ export interface Flowchart {
    */
   nodes: [FlowchartNode, FlowchartNode, ...FlowchartNode[]];
   /**
+   * Patients or situations the algorithm is meant for, as stated by the source (shown before the first question).
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty text that may span lines (notes, caveats).
+   */
+  appliesTo?: [string, ...string[]];
+  /**
+   * Patients or situations the source excludes from the algorithm (shown before the first question).
+   *
+   * @minItems 1
+   *
+   * Items: Non-empty text that may span lines (notes, caveats).
+   */
+  exclusions?: [string, ...string[]];
+  /**
    * Footnotes shown under the flowchart (abbreviations, caveats).
    *
    * @minItems 1

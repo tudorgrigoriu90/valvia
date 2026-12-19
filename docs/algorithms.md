@@ -1,0 +1,114 @@
+# Clinical algorithms: interactive decision trees
+
+> **Purpose:** how Valvia shows guideline algorithms, how to add, change and version one, and where every algorithm
+> stands. **Audience:** engineers, Claude Code sessions, SME. **Last updated:** 2026-12-19
+
+Every guideline algorithm that Valvia redraws (decision PO-11) is shown as an **interactive decision tree**
+(CH-112, CH-113): the reader answers one question at a time and sees only the path that applies, with the whole
+flowchart one tap away for checking. Algorithms that are criteria figures rather than decision logic stay a cited
+link. The source figure is never copied; the original stays linked under every algorithm.
+
+## How it works
+
+```mermaid
+flowchart LR
+  yaml["content/topics/*.yaml<br/>algorithm-reference.flowchart"] -->|JSON Schema + checkFlowchart| loader[core/content loader]
+  loader --> page[AlgorithmReference.astro]
+  page --> tree["DecisionTree.astro<br/>every node rendered once (hidden pool)"]
+  page --> whole["FlowChain.astro<br/>whole flowchart, collapsed"]
+  tree --> script["scripts/decision-tree.ts<br/>state = list of answers"]
+  script -->|walkPath / choose| engine[core/content/decision-path.ts]
+  loader --> inventory["npm run gen:algorithm-paths<br/>docs/algorithm-paths.md"]
+```
+
+| Layer | Where | Does |
+|---|---|---|
+| Decision graph | `flowchart` on an `algorithm-reference` block (YAML) | Declarative, serialisable, typed by `schema/common.schema.json` (`schema/generated/topic.ts`) |
+| Graph checks | `core/content/flowchart.ts` (`checkFlowchart`) | Unique ids, known targets, no loops, every node reachable; runs in `npm run validate:content` |
+| Engine (state → path) | `core/content/decision-path.ts` | `walkPath(graph, answers)` derives the visible path; `choose` records an answer and drops every later one; `everyPath` lists every pathway. Pure, framework-free |
+| Presentation | `site/components/DecisionTree.astro`, `site/scripts/decision-tree.ts` | Cards and answer buttons; the script keeps only the answers and re-derives the path. One state per tree, so several trees on a page are independent |
+| Whole flowchart | `site/components/FlowChain.astro` | All branches, collapsed under the tree; shown in full when JavaScript is off |
+| Review inventory | `pipeline/algorithms/paths.ts` → [`algorithm-paths.md`](algorithm-paths.md) | Every pathway of every algorithm in words, for the SME; a unit test fails when it is stale |
+
+Interaction: the starting point and the first question are shown first (with "Applies to" / "Not for" above them
+when the source states them). Choosing an answer reveals only the next question or the outcome and moves focus to it;
+answered questions stay, with the chosen answer pressed and ticked. Choosing another answer on an earlier question
+removes everything after it. **Start again** clears every answer without reloading. Outcomes are highlighted and carry
+the class of recommendation and level of evidence when the source prints them.
+
+**No calculation (medical-device boundary).** The reader chooses the answers; Valvia never takes a measurement and
+compares it with a threshold. Thresholds, operators (>, ≥, <, ≤), units and AND/OR wording therefore live in the
+question text exactly as printed, and their correctness is part of the clinical review, not of a numeric test.
+
+## The algorithm schema
+
+An algorithm is an `algorithm-reference` block (`tag: ALG`) with `title`, `citation` (source id + figure/page
+locator; the source registry holds publication, year and DOI), optional `url`, and a `flowchart`:
+
+| Field | Meaning |
+|---|---|
+| `start` | Id of the root node |
+| `appliesTo`, `exclusions` | Who the algorithm is for and who it excludes, as stated by the source (shown before the first question) |
+| `nodes[]` | `step` (informational box, `next`), `decision` (two or more `branches`: `label` + `to`), `outcome` (terminal) |
+| `text`, `items`, `detail` | Box text in Valvia's words with thresholds as printed; criteria lists (compound criteria); box footnote |
+| `recommendationClass`, `levelOfEvidence` | On a box or a branch, only when the source prints them |
+| `notes` | Abbreviations and figure footnotes |
+
+Converging paths point at the same node id; a shared outcome is one node. Multiple-choice questions have more than
+two branches. An unavailable measurement or an indeterminate result is modelled only when the source has a branch or
+box for it; a missing measurement is never treated as a negative answer. Review status and content version come from
+the topic (`status: draft` shows "Not yet clinically reviewed") and the build.
+
+## Adding or changing an algorithm
+
+1. Read the figure in the source PDF: its text layer for the wording, the rendered page for the arrows. Never trace or
+   copy the figure.
+2. Write the `flowchart` in the topic YAML (see the [content guide](content-guide.md)). Thresholds, operators and units
+   exactly as printed; one node per box; `appliesTo` / `exclusions` from the figure title or legend.
+3. `npm run validate:content` (graph checks), then `npm run gen:algorithm-paths` and read the new pathways in
+   [`algorithm-paths.md`](algorithm-paths.md) against the figure, one by one.
+4. No code change is needed: every `flowchart` is rendered as a tree, and `tests/e2e/algorithms.spec.ts` walks it.
+   For a high-risk algorithm add a unit test that pins each pathway to its outcome (see the Figure 11 test in
+   `core/content/decision-path.test.ts`).
+5. Versioning: the algorithm is versioned with its topic in Git. A new edition of the guideline is a new source; the
+   old algorithm stays under "Previous recommendations" through the usual supersession rules. Draft topics are
+   corrected directly (PO-3/PO-7); published ones change only through a content PR approved by the SME.
+
+## Inventory (2026-12-19)
+
+### Interactive (redrawn) algorithms
+
+All are `draft` (not yet clinically reviewed). Every pathway is listed in [`algorithm-paths.md`](algorithm-paths.md).
+
+| Source | Figures | Topics | Status |
+|---|---|---|---|
+| ESC/EACTS 2025 VHD | 5, 6 (×4 topics), 7, 11, 13, 14, 16, 17 | AR, AS grading/discordant/low-flow, asymptomatic AS, primary and secondary MR, MS, TR | Migrated from static (CH-112/113) |
+| ESC 2025 myocarditis and pericarditis | 7, 12, 13 | Pericarditis, tamponade, constriction | Migrated |
+| ESC/ERS 2022 PH | 5 | Echo probability of PH | Migrated |
+| ESC 2023 endocarditis | 5, 6, 10 | IE diagnosis (NVE, PVE), surgical timing | Migrated |
+| ESC 2023 cardiomyopathies | 12 | LVOTO protocol | Migrated |
+| EACVI/ASE 2017 stress echo (non-ischaemic) | 17 | Low-flow AS dobutamine stress | Migrated |
+| ASE 2024 prosthetic valves | 13, 16, 21 | Prosthetic aortic obstruction, prosthetic AR and MR integration | Migrated |
+
+### Link-only references
+
+| Block | Source | Status |
+|---|---|---|
+| `diastolic-dysfunction-grading#lap-algorithm` | ASE 2025 diastolic, Figure 3 | To implement (CH-114); PDF obtained 2026-12-19 |
+| `hfpef-diagnosis#hfpef-algorithm` | ASE 2025 diastolic, Figure 9 | To implement (CH-115) |
+| `primary-mr-severity-grading#algorithm`, `aortic-regurgitation-severity-grading#algorithm`, `tr-severity-grading#algorithm`, `pulmonary-regurgitation-grading#algorithm` | ASE 2017 native regurgitation, Figures 18, 25, 31, 35 | To implement (CH-116); PDF obtained 2026-12-19 |
+| `atrial-secondary-mr#algorithm` | ESC/EACTS 2025, Figure 12 | Stays a link: criteria for atrial SMR side by side, no decision sequence |
+| `pericarditis-and-myopericarditis#lake-louise` | ESC 2025, Figure 4 | Stays a link: CMR criteria (Lake Louise), no decision sequence |
+| `tavi-imaging#factors-figure` | ESC/EACTS 2025, Figure 9 | Stays a link: factors to weigh, no decision sequence |
+
+## Open points for clinical review
+
+- **Levels of evidence:** the ESC figures print classes only. Mapping an outcome to a row of the recommendation tables
+  (and so to its level of evidence) is a clinical judgement; it is left to the SME (Figure 11 first).
+- **Criteria figures:** whether ESC/EACTS Figure 12, ESC 2025 Figure 4 and ESC/EACTS Figure 9 should become criteria
+  checklists instead of links is a product decision.
+- **Thresholds at equality:** each question keeps the source's operator; the reviewer should check every ≥/> and ≤/<
+  in [`algorithm-paths.md`](algorithm-paths.md) against the figure.
+- **Licensing:** the redrawn logic is Valvia's own presentation of the published decision criteria with attribution and
+  a link ([copyright assessment](safety/copyright-assessment.md)); no figure, screenshot or trace is reproduced, and
+  Valvia does not imply endorsement by ESC, EACVI or ASE. Source PDFs stay outside Git.

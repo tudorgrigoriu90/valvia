@@ -280,6 +280,8 @@ Applies to every content PR and every piece of code that handles content.
 - **Algorithms (decision PO-11):** `ALG` blocks always cite and link the source figure, and carry a `flowchart` that redraws
   the decision logic in Valvia's own format (step / decision / outcome nodes, `core/content/flowchart.ts`). Transcribe the
   boxes, thresholds and recommendation classes from the figure's own text; never copy, screenshot or trace the figure.
+  Every flowchart is shown as an interactive decision tree (the reader chooses answers; Valvia never computes them);
+  after any change run `npm run gen:algorithm-paths` and check the pathways ([`docs/algorithms.md`](docs/algorithms.md)).
 - **No calculation:** no calculators, no patient z-scores, no risk scores computed for a patient.
 - **Copyright:** own-format tables, no copied figures, always cite and link ([content policy](docs/safety/content-policy.md)).
 - **Stable IDs:** node and parameter IDs never change; slug renames generate a static redirect page. Deep links

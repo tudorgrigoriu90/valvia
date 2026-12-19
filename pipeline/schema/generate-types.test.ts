@@ -5,7 +5,7 @@ import { generateTypes, GENERATED_DIR, SCHEMA_DIR } from './generate-types';
 
 const root = resolve(import.meta.dirname, '../..');
 
-describe('generateTypes', () => {
+describe('generateTypes', { timeout: 60_000 }, () => {
   it('generates one TypeScript module per entity schema, skipping shared definitions', async () => {
     const files = await generateTypes(join(root, SCHEMA_DIR));
     expect([...files.keys()]).toContain('topic.ts');

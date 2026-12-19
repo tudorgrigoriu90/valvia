@@ -23,11 +23,38 @@ function readGraph(root: HTMLElement, cards: HTMLElement[]): DecisionGraph {
   return { start: root.dataset.dtStart ?? '', nodes };
 }
 
+const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Removed cards go back to the pool at once (state stays simple); a brief inert copy fades out after the path so
+ * the removal is visible. Skipped with reduced motion.
+ */
+function fadeOut(cards: Element[], pathList: HTMLElement): void {
+  if (reducedMotion() || typeof Element.prototype.animate !== 'function') return;
+  const ghost = document.createElement('div');
+  ghost.className = 'dt-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.inert = true;
+  for (const card of cards) {
+    const copy = card.cloneNode(true);
+    if (copy instanceof Element) {
+      copy.removeAttribute('tabindex');
+      for (const element of [copy, ...copy.querySelectorAll('[id]')]) element.removeAttribute('id');
+      ghost.append(copy);
+    }
+  }
+  pathList.after(ghost);
+  const fade = ghost.animate([{ opacity: 0.6 }, { opacity: 0 }], { duration: 180, easing: 'ease-in' });
+  void fade.finished.finally(() => {
+    ghost.remove();
+  });
+}
+
 function init(root: HTMLElement): void {
   const pathList = root.querySelector<HTMLOListElement>('[data-dt-path]');
   const pool = root.querySelector<HTMLOListElement>('[data-dt-pool]');
   const reset = root.querySelector<HTMLButtonElement>('[data-dt-reset]');
-  if (pathList === null || pool === null || reset === null) return;
+  if (pathList === null || pool === null) return;
   const cards = [...pool.querySelectorAll<HTMLElement>(':scope > [data-dt-node]')];
   const byId = new Map(cards.map((card) => [card.dataset.dtNode ?? '', card]));
   const graph = readGraph(root, cards);
@@ -44,7 +71,9 @@ function init(root: HTMLElement): void {
     const shown = [...pathList.children];
     let keep = 0;
     while (keep < wanted.length && shown[keep] === wanted[keep]?.card) keep += 1;
-    for (const card of shown.slice(keep)) pool.append(card);
+    const leaving = shown.slice(keep);
+    if (leaving.length > 0) fadeOut(leaving, pathList);
+    for (const card of leaving) pool.append(card);
     wanted.forEach(({ card, step }, index) => {
       const state =
         step.node.kind !== 'decision'
@@ -60,7 +89,7 @@ function init(root: HTMLElement): void {
       }
       if (index >= keep) pathList.append(card);
     });
-    reset.disabled = answers.length === 0;
+    if (reset !== null) reset.disabled = answers.length === 0;
     return wanted.at(-1)?.card;
   };
 
@@ -75,7 +104,7 @@ function init(root: HTMLElement): void {
     if (answers.join() === before) return;
     render()?.focus();
   });
-  reset.addEventListener('click', () => {
+  reset?.addEventListener('click', () => {
     answers = [];
     render();
     pathList.querySelector<HTMLElement>('[data-dt-state="active"]')?.focus();

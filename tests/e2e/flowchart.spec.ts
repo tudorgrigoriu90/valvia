@@ -1,20 +1,25 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// PO-11: algorithms redrawn in Valvia's own format, readable on a phone without opening the source.
+// PO-11: algorithms redrawn in Valvia's own format. Since CH-113 the interactive tree comes first and the whole
+// flowchart (all branches) is one tap away, collapsed.
 
 const LEAF = 'valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/';
+const TITLE = 'Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)';
 
-test('shows the severe AS algorithm as a flowchart with numbered decisions, branches and outcomes', async ({
+test('keeps the whole flowchart with numbered decisions, branches and outcomes behind "Whole algorithm"', async ({
   page,
 }) => {
   await page.goto(LEAF);
-  const chart = page.getByRole('figure', { name: 'Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)' });
-  await expect(chart.locator('.fc-decision').first()).toContainText('Symptoms?');
-  await expect(chart.locator('.fc-label').first()).toHaveText('Yes');
-  await expect(chart.locator('.fc-outcome', { hasText: 'TAVI' }).first()).toContainText('Class I');
+  const chart = page.getByRole('figure', { name: TITLE });
+  const whole = chart.locator('details.fc-whole');
+  await expect(whole.locator('.fc-decision').first()).toBeHidden();
+  await whole.getByText('Whole algorithm, all branches').click();
+  await expect(whole.locator('.fc-decision').first()).toContainText('Symptoms?');
+  await expect(whole.locator('.fc-label').first()).toHaveText('Yes');
+  await expect(whole.locator('.fc-outcome', { hasText: 'TAVI' }).first()).toContainText('Class I');
   await expect(
-    chart.locator('.fc-decision', { hasText: 'One or more of the following?' }).getByRole('listitem'),
+    whole.locator('.fc-decision', { hasText: 'One or more of the following?' }).getByRole('listitem'),
   ).toHaveCount(5);
   await expect(chart.getByRole('link', { name: 'Open the original (opens in a new tab)' })).toHaveAttribute(
     'href',
@@ -23,18 +28,21 @@ test('shows the severe AS algorithm as a flowchart with numbered decisions, bran
   await expect(chart).toContainText('Redrawn by Valvia from');
 });
 
-test('a path that rejoins an earlier step links to it instead of repeating it', async ({ page }) => {
+test('in the whole flowchart, a path that rejoins an earlier step links to it instead of repeating it', async ({
+  page,
+}) => {
   await page.goto(LEAF);
+  await page.getByRole('figure', { name: TITLE }).getByText('Whole algorithm, all branches').click();
   const link = page.getByRole('link', { name: /^Continue at \d+: Heart Team evaluation$/ }).first();
-  const target = await link.getAttribute('href');
-  expect(target).toBe('#algorithm--heart-team');
+  expect(await link.getAttribute('href')).toBe('#algorithm--heart-team');
   await link.click();
   await expect(page.locator('#algorithm--heart-team')).toBeInViewport();
 });
 
-test('the flowchart fits a 360 px screen without horizontal scrolling and passes axe', async ({ page }) => {
+test('the whole flowchart fits a 360 px screen without horizontal scrolling and passes axe', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto(LEAF);
+  await page.getByRole('figure', { name: TITLE }).getByText('Whole algorithm, all branches').click();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const results = await new AxeBuilder({ page })
