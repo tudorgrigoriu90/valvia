@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-113: interactive decision trees for every redrawn algorithm |
-| Next task | CH-114: ASE 2025 mean LAP algorithm (Figure 3) as a decision tree |
+| Last completed task | CH-114: ASE 2025 LAP and HFpEF algorithms as decision trees |
+| Next task | CH-115: ASE 2017 regurgitation integration algorithms as decision trees |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

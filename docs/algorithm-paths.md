@@ -106,6 +106,23 @@ Topic `constriction-vs-restriction` (draft) · ESC myocarditis & pericarditis 20
 5. Definite diagnosis of constriction? **Yes** → Concomitant pericarditis? **No** ⇒ **Pericardiectomy** (Class I)
 6. Definite diagnosis of constriction? **No** ⇒ **Admission and cardiac catheterisation**
 
+### Algorithm for estimating mean LA pressure in sinus rhythm
+
+Topic `diastolic-dysfunction-grading` (draft) · ASE diastolic function & HFpEF 2025, Figure 3, p. 554 · 12 pathways
+
+1. Which of the three variables are abnormal? **All normal** ⇒ **Normal LAP, normal diastolic function**
+2. Which of the three variables are abnormal? **Reduced e′ only** → E/A ratio? **≤0.8** ⇒ **Normal LAP, grade 1 diastolic dysfunction**
+3. Which of the three variables are abnormal? **Reduced e′ only** → E/A ratio? **>0.8** → Additional variables consistent with increased LAP? **≥1 present** → E/A ratio? **<2** ⇒ **Grade 2 diastolic dysfunction (mild to moderate increase in LAP)**
+4. Which of the three variables are abnormal? **Reduced e′ only** → E/A ratio? **>0.8** → Additional variables consistent with increased LAP? **≥1 present** → E/A ratio? **≥2** ⇒ **Grade 3 diastolic dysfunction (marked increase in LAP)**
+5. Which of the three variables are abnormal? **Reduced e′ only** → E/A ratio? **>0.8** → Additional variables consistent with increased LAP? **None present** ⇒ **Normal LAP**
+6. Which of the three variables are abnormal? **Reduced e′ only** → E/A ratio? **>0.8** → Additional variables consistent with increased LAP? **None available or reliable** ⇒ **Use the supplemental methods**
+7. Which of the three variables are abnormal? **Increased TR/PASP only, increased E/e′ only, or any 2 abnormal** → Additional variables consistent with increased LAP? **≥1 present** → E/A ratio? **<2** ⇒ **Grade 2 diastolic dysfunction (mild to moderate increase in LAP)**
+8. Which of the three variables are abnormal? **Increased TR/PASP only, increased E/e′ only, or any 2 abnormal** → Additional variables consistent with increased LAP? **≥1 present** → E/A ratio? **≥2** ⇒ **Grade 3 diastolic dysfunction (marked increase in LAP)**
+9. Which of the three variables are abnormal? **Increased TR/PASP only, increased E/e′ only, or any 2 abnormal** → Additional variables consistent with increased LAP? **None present** ⇒ **Normal LAP**
+10. Which of the three variables are abnormal? **Increased TR/PASP only, increased E/e′ only, or any 2 abnormal** → Additional variables consistent with increased LAP? **None available or reliable** ⇒ **Use the supplemental methods**
+11. Which of the three variables are abnormal? **All 3 abnormal** → E/A ratio? **<2** ⇒ **Grade 2 diastolic dysfunction (mild to moderate increase in LAP)**
+12. Which of the three variables are abnormal? **All 3 abnormal** → E/A ratio? **≥2** ⇒ **Grade 3 diastolic dysfunction (marked increase in LAP)**
+
 ### Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)
 
 Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 8 pathways
@@ -170,6 +187,14 @@ Topic `hcm-lvot-obstruction` (draft) · ESC cardiomyopathies 2023, Figure 12, p.
 2. Maximum provoked peak LVOTO ≥50 mmHg? **No** → Symptoms? **Symptomatic** → Maximum provoked peak LVOTO ≥50 mmHg? **Yes** ⇒ **See LVOTO management**
 3. Maximum provoked peak LVOTO ≥50 mmHg? **No** → Symptoms? **Symptomatic** → Maximum provoked peak LVOTO ≥50 mmHg? **No** ⇒ **Medical therapy**
 4. Maximum provoked peak LVOTO ≥50 mmHg? **No** → Symptoms? **Asymptomatic** ⇒ **Repeat echocardiogram at 1 year**
+
+### Algorithm for HFpEF diagnosis
+
+Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9, p. 564 · 3 pathways
+
+1. LAP by the algorithm for LAP estimation (Figure 3)? **LAP elevated** ⇒ **HFpEF confirmed**
+2. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Positive test** ⇒ **HFpEF confirmed**
+3. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Negative test** ⇒ **Non-cardiac dyspnoea**
 
 ### Interpretation of dobutamine stress echo in low-flow, low-gradient AS with reduced LVEF
 
@@ -327,8 +352,6 @@ Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 16, p. 
 |---|---|---|
 | `aortic-regurgitation-severity-grading#algorithm` | Algorithm for integrating multiple parameters of AR severity | ASE native regurgitation 2017, Figure 25, p. 344 |
 | `atrial-secondary-mr#algorithm` | Criteria for the diagnosis of atrial secondary MR (ESC/EACTS 2025, Figure 12) | ESC/EACTS VHD 2025, Figure 12, p. 4676 |
-| `diastolic-dysfunction-grading#lap-algorithm` | Algorithm for estimating mean LA pressure in sinus rhythm | ASE diastolic function & HFpEF 2025, Figure 3, p. 554 |
-| `hfpef-diagnosis#hfpef-algorithm` | Algorithm for HFpEF diagnosis | ASE diastolic function & HFpEF 2025, Figure 9, p. 564 |
 | `pericarditis-and-myopericarditis#lake-louise` | CMR diagnostic criteria: updated Lake Louise criteria (ESC 2025, Figure 4) | ESC myocarditis & pericarditis 2025, Figure 4, p. 3965 |
 | `primary-mr-severity-grading#algorithm` | Algorithm for integrating multiple parameters of MR severity | ASE native regurgitation 2017, Figure 18, p. 333 |
 | `pulmonary-regurgitation-grading#algorithm` | Algorithm for integrating multiple parameters of PR severity | ASE native regurgitation 2017, Figure 35, p. 359 |

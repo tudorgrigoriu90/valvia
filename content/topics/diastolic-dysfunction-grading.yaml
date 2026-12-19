@@ -167,3 +167,104 @@ blocks:
         figure: '3'
         page: '554'
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
+    flowchart:
+      start: assess
+      appliesTo:
+        - Patients in sinus rhythm.
+      exclusions:
+        - Severe primary MR, any degree of mitral stenosis, or moderate or severe mitral annular calcification (MAC).
+        - Atrial fibrillation.
+        - Heart transplant recipients.
+        - Non-cardiac pulmonary hypertension.
+        - Pericardial constriction.
+        - LV assist device.
+        - Mitral valve repair, mitral valve replacement or mitral transcatheter edge-to-edge repair.
+      nodes:
+        - id: assess
+          kind: step
+          text: Assess the three main variables
+          items:
+            - 'Reduced e′ velocity: septal ≤6 or lateral ≤7 or average ≤6.5 cm/s'
+            - 'Increased E/e′: septal ≥15 or lateral ≥13 or average ≥14'
+            - Increased TR velocity ≥2.8 m/s or PASP ≥35 mmHg
+          detail: >-
+            For e′, the age-adjusted lower limits of normal in Table 6 can be used instead of these values. Use PASP
+            ≥35 mmHg when RAP can be estimated; otherwise rely on peak TR velocity ≥2.8 m/s (in the absence of
+            pulmonary parenchymal or vascular disease).
+          next: main
+        - id: main
+          kind: decision
+          text: Which of the three variables are abnormal?
+          branches:
+            - { label: All normal, to: normal-df }
+            - { label: Reduced e′ only, to: e-only-ea }
+            - { label: 'Increased TR/PASP only, increased E/e′ only, or any 2 abnormal', to: additional }
+            - { label: All 3 abnormal, to: increased-lap }
+        - id: e-only-ea
+          kind: decision
+          text: E/A ratio?
+          branches:
+            - { label: '≤0.8', to: grade-1 }
+            - { label: '>0.8', to: additional }
+        - id: additional
+          kind: decision
+          text: Additional variables consistent with increased LAP?
+          items:
+            - Pulmonary vein S/D ≤0.67
+            - LARS ≤18%
+            - LAVi >34 mL/m²
+            - Alternatively IVRT ≤70 ms
+          branches:
+            - { label: '≥1 present', to: increased-lap }
+            - { label: None present, to: normal-lap }
+            - { label: None available or reliable, to: supplemental }
+        - id: increased-lap
+          kind: step
+          text: Increased LAP
+          next: grade-ea
+        - id: grade-ea
+          kind: decision
+          text: E/A ratio?
+          branches:
+            - { label: '<2', to: grade-2 }
+            - { label: '≥2', to: grade-3 }
+        - id: normal-df
+          kind: outcome
+          text: Normal LAP, normal diastolic function
+        - id: grade-1
+          kind: outcome
+          text: Normal LAP, grade 1 diastolic dysfunction
+          detail: If symptomatic, diastolic exercise echocardiography.
+        - id: normal-lap
+          kind: outcome
+          text: Normal LAP
+          detail: >-
+            The figure does not assign a diastolic function grade on this route. In symptomatic patients with normal
+            LAP at rest, diastolic exercise echocardiography is recommended when there are indicators of abnormal LA/LV
+            morphology and/or function (text, p554).
+        - id: supplemental
+          kind: step
+          text: Use the supplemental methods
+          items:
+            - PR end-diastolic velocity ≥2 m/s
+            - PA diastolic pressure ≥16 mmHg
+            - Mitral inflow L-wave velocity ≥50 cm/s
+            - Ar–A duration >30 ms
+            - Decrease in mitral E/A ratio of ≥50% with Valsalva manoeuvre
+          detail: The figure lists these supplemental methods without a decision rule for combining them.
+        - id: grade-2
+          kind: outcome
+          text: Grade 2 diastolic dysfunction (mild to moderate increase in LAP)
+        - id: grade-3
+          kind: outcome
+          text: Grade 3 diastolic dysfunction (marked increase in LAP)
+      notes:
+        - >-
+          DF, diastolic function; E/A, mitral early-to-late diastolic velocity ratio; e′, mitral annular early diastolic
+          velocity; IVRT, isovolumic relaxation time; LAP, left atrial pressure; LARS, LA reservoir strain; LAVi, LA
+          volume index; PA, pulmonary artery; PASP, pulmonary artery systolic pressure; PR, pulmonary regurgitation;
+          RAP, right atrial pressure; S/D, pulmonary vein systolic-to-diastolic velocity ratio; TR, tricuspid
+          regurgitation.
+        - >-
+          The exclusions box in the figure reads "MAC, MR, MS"; the figure legend specifies severe primary MR, any
+          degree of MS and moderate or severe MAC, which is used here.

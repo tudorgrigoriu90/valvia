@@ -196,3 +196,73 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     expect(last?.recommendationClass).toBe(printed[end]);
   });
 });
+
+/** Reads one redrawn algorithm from the content tree. */
+function figureOf(topicId: string, blockId: string): Flowchart {
+  const topic = parse(readFileSync(join(import.meta.dirname, `../../content/topics/${topicId}.yaml`), 'utf8')) as {
+    blocks: { id: string; flowchart?: Flowchart }[];
+  };
+  const flowchart = topic.blocks.find((block) => block.id === blockId)?.flowchart;
+  if (flowchart === undefined) throw new Error(`${topicId}#${blockId} has no flowchart`);
+  return flowchart;
+}
+
+/** Pathways as answer labels joined by ' / ', mapped to the node they end at. */
+function pathwayTable(flowchart: Flowchart): [string, string][] {
+  return everyPath(flowchart).map(({ answers, end }) => {
+    const labels = walkPath(flowchart, answers).steps.flatMap((step) =>
+      step.node.kind === 'decision' && step.choice !== undefined ? [step.node.branches[step.choice]?.label ?? '?'] : [],
+    );
+    return [labels.join(' / '), end];
+  });
+}
+
+describe('ASE 2025 Figure 3 (mean LAP in sinus rhythm), checked against the guideline p554', () => {
+  const figure = figureOf('diastolic-dysfunction-grading', 'lap-algorithm');
+  const OTHER = 'Increased TR/PASP only, increased E/e′ only, or any 2 abnormal';
+
+  it('is a valid graph that keeps the source exclusions', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+    expect(figure.appliesTo).toEqual(['Patients in sinus rhythm.']);
+    expect(figure.exclusions).toHaveLength(7);
+  });
+
+  it('reaches exactly the pathways of the source figure', () => {
+    expect(pathwayTable(figure)).toEqual([
+      ['All normal', 'normal-df'],
+      ['Reduced e′ only / ≤0.8', 'grade-1'],
+      ['Reduced e′ only / >0.8 / ≥1 present / <2', 'grade-2'],
+      ['Reduced e′ only / >0.8 / ≥1 present / ≥2', 'grade-3'],
+      ['Reduced e′ only / >0.8 / None present', 'normal-lap'],
+      ['Reduced e′ only / >0.8 / None available or reliable', 'supplemental'],
+      [`${OTHER} / ≥1 present / <2`, 'grade-2'],
+      [`${OTHER} / ≥1 present / ≥2`, 'grade-3'],
+      [`${OTHER} / None present`, 'normal-lap'],
+      [`${OTHER} / None available or reliable`, 'supplemental'],
+      ['All 3 abnormal / <2', 'grade-2'],
+      ['All 3 abnormal / ≥2', 'grade-3'],
+    ]);
+  });
+
+  it('keeps the printed thresholds and operators of the three main variables', () => {
+    const assess = figure.nodes.find((node) => node.id === 'assess');
+    expect(assess?.items).toEqual([
+      'Reduced e′ velocity: septal ≤6 or lateral ≤7 or average ≤6.5 cm/s',
+      'Increased E/e′: septal ≥15 or lateral ≥13 or average ≥14',
+      'Increased TR velocity ≥2.8 m/s or PASP ≥35 mmHg',
+    ]);
+  });
+});
+
+describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p564', () => {
+  const figure = figureOf('hfpef-diagnosis', 'hfpef-algorithm');
+
+  it('reaches exactly the pathways of the source figure', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+    expect(pathwayTable(figure)).toEqual([
+      ['LAP elevated', 'hfpef'],
+      ['Dyspnoea with LAP normal by rest echo / Positive test', 'hfpef'],
+      ['Dyspnoea with LAP normal by rest echo / Negative test', 'non-cardiac'],
+    ]);
+  });
+});

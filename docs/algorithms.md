@@ -89,14 +89,13 @@ All are `draft` (not yet clinically reviewed). Every pathway is listed in [`algo
 | ESC 2023 cardiomyopathies | 12 | LVOTO protocol | Migrated |
 | EACVI/ASE 2017 stress echo (non-ischaemic) | 17 | Low-flow AS dobutamine stress | Migrated |
 | ASE 2024 prosthetic valves | 13, 16, 21 | Prosthetic aortic obstruction, prosthetic AR and MR integration | Migrated |
+| ASE 2025 diastolic function and HFpEF | 3, 9 | Diastolic dysfunction grading (mean LAP), HFpEF diagnosis | New (CH-114), was link-only |
 
 ### Link-only references
 
 | Block | Source | Status |
 |---|---|---|
-| `diastolic-dysfunction-grading#lap-algorithm` | ASE 2025 diastolic, Figure 3 | To implement (CH-114); PDF obtained 2026-12-19 |
-| `hfpef-diagnosis#hfpef-algorithm` | ASE 2025 diastolic, Figure 9 | To implement (CH-115) |
-| `primary-mr-severity-grading#algorithm`, `aortic-regurgitation-severity-grading#algorithm`, `tr-severity-grading#algorithm`, `pulmonary-regurgitation-grading#algorithm` | ASE 2017 native regurgitation, Figures 18, 25, 31, 35 | To implement (CH-116); PDF obtained 2026-12-19 |
+| `primary-mr-severity-grading#algorithm`, `aortic-regurgitation-severity-grading#algorithm`, `tr-severity-grading#algorithm`, `pulmonary-regurgitation-grading#algorithm` | ASE 2017 native regurgitation, Figures 18, 25, 31, 35 | To implement (CH-115); PDF obtained 2026-12-19 |
 | `atrial-secondary-mr#algorithm` | ESC/EACTS 2025, Figure 12 | Stays a link: criteria for atrial SMR side by side, no decision sequence |
 | `pericarditis-and-myopericarditis#lake-louise` | ESC 2025, Figure 4 | Stays a link: CMR criteria (Lake Louise), no decision sequence |
 | `tavi-imaging#factors-figure` | ESC/EACTS 2025, Figure 9 | Stays a link: factors to weigh, no decision sequence |
@@ -107,6 +106,11 @@ All are `draft` (not yet clinically reviewed). Every pathway is listed in [`algo
   (and so to its level of evidence) is a clinical judgement; it is left to the SME (Figure 11 first).
 - **Criteria figures:** whether ESC/EACTS Figure 12, ESC 2025 Figure 4 and ESC/EACTS Figure 9 should become criteria
   checklists instead of links is a product decision.
+- **ASE 2025 Figure 3 (LAP):** (1) when no additional variable is abnormal the figure ends at "Normal LAP" without a
+  grade (normal diastolic function or grade 1); Valvia shows "Normal LAP" and says so. (2) The exclusions box reads
+  "MAC, MR, MS"; the legend's wording (severe primary MR, any MS, moderate or severe MAC) is used. (3) "Use the
+  supplemental methods" lists them without a combining rule, so that route ends without a conclusion. (4) The
+  figure's TR velocity / PASP criterion depends on whether RAP can be estimated (text p554), stated on the first card.
 - **Thresholds at equality:** each question keeps the source's operator; the reviewer should check every ≥/> and ≤/<
   in [`algorithm-paths.md`](algorithm-paths.md) against the figure.
 - **Licensing:** the redrawn logic is Valvia's own presentation of the published decision criteria with attribution and

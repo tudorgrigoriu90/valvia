@@ -186,3 +186,47 @@ blocks:
         figure: '9'
         page: '564'
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
+    flowchart:
+      start: history
+      nodes:
+        - id: history
+          kind: step
+          text: History and physical examination, chest X-ray, labs, natriuretic peptides
+          detail: Exclude non-cardiac causes of dyspnoea.
+          next: echo
+        - id: echo
+          kind: step
+          text: Comprehensive echocardiogram
+          next: exclude
+        - id: exclude
+          kind: step
+          text: Exclude alternative diagnoses
+          items:
+            - Significant MS, primary MR, AS, AR, primary TR
+            - Significant CAD, non-cardiac PH
+            - Cardiac amyloidosis, HCM
+            - Pericardial constriction
+          detail: >-
+            Multimodality imaging and cardiac catheterization should be used as needed to establish the presence of
+            alternative diagnoses to HFpEF (CAD, non-cardiac PH, cardiac amyloidosis, HCM, pericardial constriction).
+          next: lap
+        - id: lap
+          kind: decision
+          text: LAP by the algorithm for LAP estimation (Figure 3)?
+          branches:
+            - { label: LAP elevated, to: hfpef }
+            - { label: Dyspnoea with LAP normal by rest echo, to: exercise }
+        - id: exercise
+          kind: decision
+          text: Diastolic exercise echo or RHC with or without exercise
+          branches:
+            - { label: Positive test, to: hfpef }
+            - { label: Negative test, to: non-cardiac }
+        - { id: hfpef, kind: outcome, text: HFpEF confirmed }
+        - { id: non-cardiac, kind: outcome, text: Non-cardiac dyspnoea }
+      notes:
+        - >-
+          AR, aortic regurgitation; AS, aortic stenosis; CAD, coronary artery disease; HCM, hypertrophic cardiomyopathy;
+          HFpEF, heart failure with preserved ejection fraction; LAP, left atrial pressure; MR, mitral regurgitation;
+          MS, mitral stenosis; PH, pulmonary hypertension; RHC, right heart catheterization; TR, tricuspid
+          regurgitation.
