@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-132: stress table keeps lesion and protocol beside each value (audit 19) |
-| Next task | CH-133: pre-launch audit 20, size-aware model search (then CH-134, audit 21 release manifest, needs a product-owner decision; [disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-133: model search opens the requested size (audit 20) |
+| Next task | CH-134: pre-launch audit 21, release manifest and review-status gating (needs a product-owner decision; [disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

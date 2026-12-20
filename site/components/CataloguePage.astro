@@ -1,7 +1,7 @@
 ---
 /** A prosthetic valve catalogue page (CH-80): position, group, manufacturer or model (size table). */
 import type { CataloguePage } from '../../core/prosthetics/catalogue';
-import { modelTable } from '../../core/prosthetics/catalogue';
+import { modelTable, sizeIndex, tableSections } from '../../core/prosthetics/catalogue';
 import { withBase } from '../../core/site/base-path';
 import { catalogueDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
@@ -65,6 +65,10 @@ const citations =
           ),
         ],
       }));
+const cohorts = table === undefined ? undefined : tableSections(table.rows);
+const sectioned = cohorts !== undefined;
+const sections = cohorts ?? [{ setting: undefined, rows: table?.rows ?? [] }];
+const sentence = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const review = reviewStatus(catalogue.topic);
 const context = crumbs.map((c) => c.label).join(' › ');
 const listed =
@@ -164,6 +168,9 @@ const reference = {
         <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
           {review.label}
         </p>
+        <p data-pagefind-meta="sizes" hidden data-pagefind-ignore>
+          {sizeIndex(table.rows)}
+        </p>
         <p class="catalogue__meta">
           {[position.label, group?.label, valve.typeLabel].filter((part) => part !== undefined).join(' · ')}
           {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
@@ -181,34 +188,43 @@ const reference = {
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {table.rows.map((row) => (
-                <tr>
-                  <th scope="row">
-                    {row.size}
-                    {row.setting !== undefined && <span class="population">{row.setting}</span>}
-                  </th>
-                  {row.cells.map((cell) =>
-                    cell === undefined ? (
-                      <td>
-                        <span aria-label="Not reported">–</span>
-                      </td>
-                    ) : (
-                      <td>
-                        {cell.text}
-                        {cell.footnotes.map((n) => (
-                          <sup>
-                            <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>
-                              {n}
-                            </a>
-                          </sup>
-                        ))}
-                      </td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
+            {sections.map((section) => (
+              <tbody>
+                {sectioned && (
+                  <tr class="catalogue-section">
+                    <th scope="colgroup" colspan={table.columns.length + 1}>
+                      {section.setting === undefined ? 'Setting not specified' : sentence(section.setting)}
+                    </th>
+                  </tr>
+                )}
+                {section.rows.map((row) => (
+                  <tr id={row.id}>
+                    <th scope="row">
+                      {row.size}
+                      {!sectioned && row.setting !== undefined && <span class="population">{row.setting}</span>}
+                    </th>
+                    {row.cells.map((cell) =>
+                      cell === undefined ? (
+                        <td>
+                          <span aria-label="Not reported">–</span>
+                        </td>
+                      ) : (
+                        <td>
+                          {cell.text}
+                          {cell.footnotes.map((n) => (
+                            <sup>
+                              <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>
+                                {n}
+                              </a>
+                            </sup>
+                          ))}
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
         {table.footnotes.length > 0 && (

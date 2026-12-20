@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resultCountLabel, toResultItems } from './search-model';
+import { requestedSize, resultCountLabel, toResultItems, withoutSize } from './search-model';
 
 describe('toResultItems (TS-04.4.2)', () => {
   it('maps Pagefind data to title, context and url, with a fallback title', () => {
@@ -21,8 +21,9 @@ describe('toResultItems (TS-04.4.2)', () => {
         context: 'Valvular heart disease › Mitral valve disease',
         sources: 'ASE native regurgitation 2017 · ESC/EACTS VHD 2025',
         url: '/valvia/a/',
+        size: '',
       },
-      { title: '/valvia/b/', context: '', sources: '', url: '/valvia/b/' },
+      { title: '/valvia/b/', context: '', sources: '', url: '/valvia/b/', size: '' },
     ]);
   });
 });
@@ -34,5 +35,70 @@ describe('resultCountLabel', () => {
     [7, '7 results'],
   ])('labels %i as %j', (count, label) => {
     expect(resultCountLabel(count)).toBe(label);
+  });
+});
+
+describe('requestedSize (audit 20)', () => {
+  it('reads a size only after every other word names the model', () => {
+    expect(requestedSize('SAPIEN 3 26', 'SAPIEN 3')).toBe('26');
+    expect(requestedSize('sapien 3 26 mm', 'SAPIEN 3')).toBe('26');
+    expect(requestedSize('SAPIEN 3 26mm', 'SAPIEN 3')).toBe('26');
+    expect(requestedSize('Perimount 21', 'Carpentier-Edwards Perimount')).toBe('21');
+  });
+
+  it('never reads a model generation or a lone number as a size', () => {
+    expect(requestedSize('SAPIEN 3', 'SAPIEN 3')).toBeUndefined();
+    expect(requestedSize('SAPIEN 3', 'SAPIEN XT')).toBeUndefined();
+    expect(requestedSize('26', 'SAPIEN 3')).toBeUndefined();
+    expect(requestedSize('Evolut 26 mitral', 'Evolut')).toBeUndefined();
+    expect(requestedSize('SAPIEN 23 26', 'SAPIEN 3')).toBeUndefined();
+  });
+});
+
+describe('toResultItems with a requested size (audit 20)', () => {
+  const sapien = {
+    url: '/valvia/p/aortic/transcatheter/edwards/sapien-3/',
+    meta: { title: 'SAPIEN 3', context: 'Aortic › Transcatheter › Edwards', sizes: '20=size-20;23=size-23;26=size-26' },
+  };
+
+  it('links straight to the matching row and names it', () => {
+    expect(toResultItems([sapien], 'SAPIEN 3 26')).toEqual([
+      expect.objectContaining({ url: `${sapien.url}#size-26`, size: '26 mm row' }),
+    ]);
+  });
+
+  it('says when the size is not in the table and links to the whole table, never a pooled row', () => {
+    expect(toResultItems([sapien], 'SAPIEN 3 21 mm')).toEqual([
+      expect.objectContaining({ url: sapien.url, size: 'No 21 mm row in this table: all sizes shown' }),
+    ]);
+  });
+
+  it('leaves results without sizes, or without a requested size, unchanged', () => {
+    expect(toResultItems([sapien], 'SAPIEN 3')).toEqual([expect.objectContaining({ url: sapien.url, size: '' })]);
+    const topic = { url: '/valvia/t/', meta: { title: 'Aortic stenosis 26' } };
+    expect(toResultItems([topic], 'aortic stenosis 26')).toEqual([
+      expect.objectContaining({ url: '/valvia/t/', size: '' }),
+    ]);
+  });
+
+  it('does not jump when the size appears in more than one row', () => {
+    const twice = { ...sapien, meta: { ...sapien.meta, sizes: '23=size-23;23=size-m-23' } };
+    expect(toResultItems([twice], 'SAPIEN 3 23')).toEqual([
+      expect.objectContaining({ url: sapien.url, size: '23 mm: 2 rows' }),
+    ]);
+  });
+});
+
+describe('withoutSize (audit 20)', () => {
+  it('drops a trailing size so the model is still found when the size is not in its table', () => {
+    expect(withoutSize('SAPIEN 3 21')).toBe('SAPIEN 3');
+    expect(withoutSize('SAPIEN 3 21 mm')).toBe('SAPIEN 3');
+    expect(withoutSize('Mitris 29mm')).toBe('Mitris');
+  });
+
+  it('keeps queries without a trailing size, a generation or a lone number', () => {
+    expect(withoutSize('SAPIEN 3')).toBeUndefined();
+    expect(withoutSize('26')).toBeUndefined();
+    expect(withoutSize('EROA')).toBeUndefined();
   });
 });

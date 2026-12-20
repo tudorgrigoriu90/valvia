@@ -72,13 +72,15 @@ test('lists transcatheter aortic valves with native and valve-in-valve rows', as
   await expect(page.getByRole('link', { name: /Medtronic/ })).toBeVisible();
   await page.goto(`${CATALOGUE}aortic/transcatheter/edwards/sapien-3/`);
   const table = page.getByRole('table', { name: /SAPIEN 3: normal values by size/ });
-  await expect(table.getByRole('row', { name: /^20 mm native aortic stenosis/ }).getByRole('cell')).toHaveText([
+  await expect(table.getByRole('rowgroup').nth(1)).toContainText('Native aortic stenosis');
+  await expect(table.getByRole('row', { name: /^20 mm/ }).getByRole('cell')).toHaveText([
     '–',
     '16.23 ± 5.01',
     '1.22 ± 0.22',
     '0.42 ± 0.07',
   ]);
-  await expect(table.getByRole('row', { name: /valve-in-valve, 1 year/ })).toContainText('33.93 ± 10.11');
+  await expect(table.getByRole('rowgroup').nth(2)).toContainText('Valve-in-valve, 1 year after the procedure');
+  await expect(table.getByRole('rowgroup').nth(2)).toContainText('33.93 ± 10.11');
 });
 
 // CH-84: SAPIEN in the mitral position (Table A6) and pulmonary prostheses (Table A7).

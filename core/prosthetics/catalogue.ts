@@ -116,6 +116,10 @@ export interface ModelCell {
   footnotes: number[];
 }
 export interface ModelRow {
+  /** Stable row anchor, e.g. 'size-26' (audit 20); a size printed in several rows adds the setting. */
+  id: string;
+  /** Size as printed in the source, e.g. '26', 'M (23)', 'All'. */
+  rawSize: string;
   size: string;
   setting: string | undefined;
   cells: (ModelCell | undefined)[];
@@ -182,10 +186,56 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
         });
         return { text: `${formatExpected(value)}${unit}`, footnotes: notes };
       });
-      rows.push({ size: sizeLabel(size.size), setting, cells });
+      rows.push({ id: '', rawSize: size.size, size: sizeLabel(size.size), setting, cells });
     }
   }
-  return { columns, rows, footnotes };
+  return { columns, rows: withAnchors(rows), footnotes };
+}
+
+function withAnchors(rows: ModelRow[]): ModelRow[] {
+  const used = new Set<string>();
+  return rows.map((row) => {
+    const repeated = rows.filter((other) => other.rawSize === row.rawSize).length > 1;
+    const base = `size-${slugify(repeated ? `${row.rawSize} ${row.setting ?? 'not specified'}` : row.rawSize)}`;
+    let id = base;
+    for (let n = 2; used.has(id); n += 1) id = `${base}-${String(n)}`;
+    used.add(id);
+    return { ...row, id };
+  });
+}
+
+/** The number of a size printed as one number ('26') or a letter with one number ('M (23)'); never a range. */
+const singleSize = (raw: string): string | undefined =>
+  /^(\d+)$|^[A-Z]{1,3} \((\d+)\)$/.exec(raw)?.slice(1).find(Boolean);
+
+/** Search index of single-number sizes and their row anchors (audit 20), e.g. '23=size-23;26=size-26'. */
+export function sizeIndex(rows: readonly ModelRow[]): string {
+  return rows
+    .flatMap((row) => {
+      const number = singleSize(row.rawSize);
+      return number === undefined ? [] : [`${number}=${row.id}`];
+    })
+    .join(';');
+}
+
+export interface TableSection {
+  setting: string | undefined;
+  rows: ModelRow[];
+}
+
+/**
+ * Cohort sections for a model table (native vs valve-in-valve, audit 20): consecutive rows with the same setting.
+ * Undefined when the table has one setting, or when settings interleave (each row then keeps its own label).
+ */
+export function tableSections(rows: readonly ModelRow[]): TableSection[] | undefined {
+  const sections: TableSection[] = [];
+  for (const row of rows) {
+    const last = sections.at(-1);
+    if (last !== undefined && last.setting === row.setting) last.rows.push(row);
+    else sections.push({ setting: row.setting, rows: [row] });
+  }
+  const settings = new Set(sections.map((section) => section.setting)).size;
+  return settings > 1 && settings === sections.length ? sections : undefined;
 }
 
 export interface CataloguePage {

@@ -8,7 +8,9 @@ import {
   formatExpected,
   modelSlug,
   modelTable,
+  sizeIndex,
   sizeLabel,
+  tableSections,
 } from './catalogue';
 
 const value = (overrides: Partial<LoadedExpectedValue> = {}): LoadedExpectedValue => ({
@@ -293,5 +295,46 @@ describe('cataloguePages', () => {
     expect(model?.valve?.id).toBe('aortic-abbott-epic');
     expect(model?.manufacturer?.label).toBe('Abbott');
     expect(pages.find((p) => p.segments.join('/') === 'aortic/mechanical')?.kind).toBe('group');
+  });
+});
+
+describe('size row anchors (audit 20)', () => {
+  const table = modelTable(
+    valve({
+      sizes: [
+        { size: '23', values: [value({ setting: 'native aortic stenosis' })] },
+        { size: '26', values: [value({ setting: 'native aortic stenosis' })] },
+        { size: 'M (23)', values: [value()] },
+        { size: '19-21', values: [value()] },
+        { size: 'All', values: [value({ setting: 'native aortic stenosis' })] },
+        { size: 'All', values: [value({ setting: 'valve-in-valve, 1 year after the procedure' })] },
+      ],
+    }),
+    PARAMETERS,
+  );
+
+  it('gives every row a stable, unique anchor; repeated sizes add their setting', () => {
+    expect(table.rows.map((r) => r.id)).toEqual([
+      'size-23',
+      'size-26',
+      'size-m-23',
+      'size-19-21',
+      'size-all-native-aortic-stenosis',
+      'size-all-valve-in-valve-1-year-after-the-procedure',
+    ]);
+  });
+
+  it('indexes only sizes printed as one number, never ranges or pooled rows', () => {
+    expect(sizeIndex(table.rows)).toBe('23=size-23;26=size-26;23=size-m-23');
+  });
+
+  it('sections a table only when it mixes cohorts that each form one block, in source order', () => {
+    expect(tableSections(table.rows)).toBeUndefined();
+    const blocks = table.rows.filter((r) => r.setting !== undefined).slice(1);
+    expect(tableSections(blocks)?.map((s) => [s.setting, s.rows.map((r) => r.id)])).toEqual([
+      ['native aortic stenosis', ['size-26', 'size-all-native-aortic-stenosis']],
+      ['valve-in-valve, 1 year after the procedure', ['size-all-valve-in-valve-1-year-after-the-procedure']],
+    ]);
+    expect(tableSections(blocks.slice(0, 2))).toBeUndefined();
   });
 });

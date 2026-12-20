@@ -26,6 +26,11 @@ Use **Pagefind**, run as a post-build step over `dist/`.
 - Pages mark searchable regions with `data-pagefind-body`; navigation, footers and disclaimers are excluded.
 - Result metadata: `title`, `context` (breadcrumb) and `sources` (society and year of the cited documents, CH-127, so
   pages from different documents are told apart).
+- Prosthetic model pages add `sizes` (`26=size-26;29=size-29`: sizes printed as one number and their row anchors,
+  CH-133, audit 20). A query such as "SAPIEN 3 26" is read as model + size only when every other word names the model
+  and the size has at least two digits (catalogue sizes run 18–35 mm, so "SAPIEN 3" is never a 3 mm size); the result
+  then links to the row (`#size-26`, highlighted) or says "No 21 mm row in this table". The query without its trailing
+  size is searched too, so a missing size still finds the model. Ranges and pooled rows are never matched.
 - Synonyms, abbreviations and valve model names from the content model are rendered into a visually hidden
   but indexed element (`data-pagefind-weight` raised for titles and abbreviations) so queries such as "TAPSE" hit the right leaf.
 - Filters (`data-pagefind-filter`) for root category and population (adult / paediatric) enable scoped search later.
