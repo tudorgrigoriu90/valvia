@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { societiesOf, societyBadge } from './society';
+import { societiesOf, societiesOfAll, societyBadge } from './society';
 
 describe('societiesOf (TS-04.3.5)', () => {
   it.each([
@@ -38,5 +38,13 @@ describe('societyBadge (TS-04.1.3)', () => {
 
   it('keeps the issuers in the published order', () => {
     expect(societyBadge(['EACVI', 'ASE']).label).toBe('EACVI/ASE');
+  });
+});
+
+describe('societiesOfAll (audit 16)', () => {
+  it('unites the society groups of several documents, without duplicates', () => {
+    expect(societiesOfAll([['ASE'], ['EACVI', 'ASE'], ['ESC']])).toEqual(['ase', 'esc']);
+    expect(societiesOfAll([['ESC']])).toEqual(['esc']);
+    expect(societiesOfAll([['AHA'], []])).toEqual([]);
   });
 });

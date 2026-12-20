@@ -11,7 +11,7 @@ const storage = (() => {
 
 function apply(value: SocietyFilter): void {
   document.documentElement.dataset.society = value;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-society-choice]')) {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.society-filter [data-society-choice]')) {
     button.setAttribute('aria-pressed', String(button.dataset.societyChoice === value));
   }
 }

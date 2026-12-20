@@ -4,15 +4,17 @@ import { blockHeading } from '../../core/navigation/block-heading';
 
 interface Props {
   blocks: LoadedBlock[];
+  /** Society groups of each block (audit 16), so the society filter also hides its jump link. */
+  societies?: (blockId: string) => string | undefined;
 }
-const { blocks } = Astro.props;
+const { blocks, societies = () => undefined } = Astro.props;
 ---
 
 {blocks.length > 1 && (
   <nav class="jump-menu" aria-label="On this page">
     <ul>
       {blocks.map((block) => (
-        <li>
+        <li data-societies={societies(block.id)}>
           <a href={`#${block.id}`}>{blockHeading(block)}</a>
         </li>
       ))}

@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-128: endocarditis imaging indications can both apply (audit 14) |
-| Next task | CH-129: pre-launch audit 16, society filter hides whole source blocks ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-129: society filter governs whole sections (audit 16) |
+| Next task | CH-130: pre-launch audit 17, "Covered under" pages always lead somewhere ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

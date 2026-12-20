@@ -2,7 +2,7 @@
 
 > **Purpose:** how Valvia is built, deployed and updated, for maintenance and onboarding.
 > **Audience:** software engineer, Claude Code sessions, new contributors.
-> **Last updated:** 2026-11-13 | **Status:** target architecture; decisions recorded in [`adr/`](adr/README.md).
+> **Last updated:** 2026-12-20 | **Status:** target architecture; decisions recorded in [`adr/`](adr/README.md).
 > **Source:** backlog §2 ([`product/valvia-backlog.md`](product/valvia-backlog.md)).
 
 ## 1. Principles
@@ -15,6 +15,9 @@
 - **Device-local state only:** preferences and history live in `localStorage`, every access wrapped in `try/catch`,
   and the site works without them. Keys: `valvia.category` (category switch, PO-5), `valvia.society` (society filter,
   TS-04.3.5), `valvia.recent` (last 10 viewed topics, TS-04.6.1; read back only as safe site paths and plain text).
+- **Society filter scope (audit 16):** the filter hides whole sections (and their jump links) whose citations are all
+  from the other society, filters single values inside sections citing both, shows section counts per choice and, when
+  nothing is left, an explanation with a one-click "Show all". Sections without citations always stay.
 
 ## 2. System context
 

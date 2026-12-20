@@ -1,5 +1,13 @@
 ---
-/** Society filter (TS-04.3.5): show values from all societies, the ESC family or ASE. */
+/**
+ * Society filter (TS-04.3.5): show content from all societies, the ESC family or ASE. Since audit 16 it hides whole
+ * sections that cite only the other society (values, notes, algorithms, jump links); a section citing both stays and
+ * shows only the chosen society's values. Counts are sections shown under each choice.
+ */
+interface Props {
+  counts: { all: number; esc: number; ase: number };
+}
+const { counts } = Astro.props;
 ---
 
 <div class="society-filter" role="group" aria-label="Show values from">
@@ -7,14 +15,17 @@
     Show:
   </span>
   <button type="button" data-society-choice="all" aria-pressed="true">
-    All
+    All <span class="society-filter__count">({counts.all})</span>
   </button>
   <button type="button" data-society-choice="esc" aria-pressed="false">
-    ESC/EACVI
+    ESC/EACVI <span class="society-filter__count">({counts.esc})</span>
   </button>
   <button type="button" data-society-choice="ase" aria-pressed="false">
-    ASE
+    ASE <span class="society-filter__count">({counts.ase})</span>
   </button>
+  <p class="society-filter__scope">
+    Applies to whole sections; numbers in sections citing both societies are filtered.
+  </p>
 </div>
 <script>
   import '../scripts/society-filter';

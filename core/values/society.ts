@@ -20,6 +20,12 @@ export function societiesOf(issuers: readonly string[]): SocietyGroup[] {
   return groups;
 }
 
+/** Society groups of a section citing several documents (audit 16), ASE before ESC. */
+export function societiesOfAll(issuerLists: readonly (readonly string[])[]): SocietyGroup[] {
+  const groups = new Set(issuerLists.flatMap((issuers) => societiesOf(issuers)));
+  return (['ase', 'esc'] as const).filter((group) => groups.has(group));
+}
+
 /** Badge tone (TS-04.1.3): ESC family, ASE, joint ESC-family + ASE document, or another issuer (cited datasets). */
 export type SocietyTone = 'esc' | 'ase' | 'joint' | 'other';
 

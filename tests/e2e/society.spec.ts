@@ -39,3 +39,28 @@ test('marks joint ESC-family and ASE documents as joint', async ({ page }) => {
   await expect(badge).toHaveAttribute('data-tone', 'joint');
   await expect(badge).toHaveAccessibleName('Joint document issued by ASE and EACVI');
 });
+
+// Audit 16: the filter governs whole sections (notes, algorithms, jump links), not only the numbers.
+test('filters whole sections by society and explains an empty page with a Show all action', async ({ page }) => {
+  await page.goto('diastolic-function-and-filling-pressures/hfpef-diagnosis/');
+  const filter = page.getByRole('group', { name: 'Show values from' });
+  await expect(page.locator('section#hfpef-algorithm')).toBeVisible();
+  await filter.getByRole('button', { name: /ESC\/EACVI/ }).click();
+  await expect(page.locator('section#hfpef-algorithm')).toBeHidden();
+  await expect(page.locator('.jump-menu a[href="#hfpef-algorithm"]')).toBeHidden();
+  const empty = page.locator('[data-society-empty="esc"]');
+  await expect(empty).toBeVisible();
+  await expect(empty).toContainText('No ESC/EACVI content on this page');
+  await empty.getByRole('button', { name: 'Show all' }).click();
+  await expect(page.locator('section#hfpef-algorithm')).toBeVisible();
+  await expect(filter.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a section citing both societies stays, showing only the chosen society’s values', async ({ page }) => {
+  await page.goto(LEAF);
+  const filter = page.getByRole('group', { name: 'Show values from' });
+  await filter.getByRole('button', { name: /ASE/ }).last().click();
+  await expect(page.getByRole('table', { name: 'Quantitative grading of chronic MR' })).toBeVisible();
+  await expect(page.locator('[data-society-empty="ase"]')).toBeHidden();
+  await filter.getByRole('button', { name: /^All/ }).click();
+});

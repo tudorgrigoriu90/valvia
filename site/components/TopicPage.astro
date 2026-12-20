@@ -24,6 +24,7 @@ import { searchTerms } from '../../core/navigation/search-terms';
 import { topicDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
 import { blockCitations } from '../../core/values/citations';
+import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
 import { differingValues, leafView } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
@@ -66,6 +67,26 @@ const description = topicDescription({
   children: children.map((child) => child.title),
   reviewed: review.reviewed,
 });
+/** Society groups per block (audit 16): the filter hides whole sections; uncited blocks always stay. */
+const blockSocieties = new Map(
+  blocks.map((block) => [
+    block.id,
+    societiesOfAll(blockCitations(block).map(({ source }) => bundle.sources.get(source)?.issuers ?? [])),
+  ]),
+);
+const societiesAttr = (id: string): string | undefined => {
+  const groups = blockSocieties.get(id) ?? [];
+  return groups.length === 0 ? undefined : groups.join(' ');
+};
+const SOCIETY_LABELS: Record<SocietyGroup, string> = { esc: 'ESC/EACVI', ase: 'ASE' };
+const shownUnder = (group: SocietyGroup): number =>
+  blocks.filter((block) => {
+    const groups = blockSocieties.get(block.id) ?? [];
+    return groups.length === 0 || groups.includes(group);
+  }).length;
+const emptyUnder = (['esc', 'ase'] as const).filter(
+  (group) => blocks.length > 0 && blocks.every((block) => !(blockSocieties.get(block.id) ?? []).includes(group)),
+);
 /** Society and year of each cited document, for search results (audit 12). */
 const sourceLabels = [
   ...new Set(sources.map((source) => source.shortTitle ?? `${source.issuers.join('/')} ${String(source.year)}`)),
@@ -122,8 +143,19 @@ const reference = {
         No {label} values on this page yet. Values here are for: {presentLabels.join(', ')}.
       </p>
     ))}
-    {blocks.length > 0 && <SocietyFilter />}
-    <JumpMenu blocks={blocks} />
+    {blocks.length > 0 && (
+      <SocietyFilter counts={{ all: blocks.length, esc: shownUnder('esc'), ase: shownUnder('ase') }} />
+    )}
+    {emptyUnder.map((group) => (
+      <p class="society-empty" data-society-empty={group}>
+        No {SOCIETY_LABELS[group]} content on this page: its sections cite {group === 'esc' ? 'ASE' : 'ESC/EACVI'}{' '}
+        documents only.{' '}
+        <button type="button" data-society-choice="all">
+          Show all
+        </button>
+      </p>
+    ))}
+    <JumpMenu blocks={blocks} societies={societiesAttr} />
     {sections.map((section) => {
       const { block, history, noCurrentValue, categories, comparisons } = section;
       const differing = differingValues(section);
@@ -134,6 +166,7 @@ const reference = {
           id={block.id}
           aria-labelledby={`${block.id}-heading`}
           data-categories={categories.length > 0 ? categories.join(' ') : undefined}
+          data-societies={societiesAttr(block.id)}
         >
           <h2 id={`${block.id}-heading`}>{heading}</h2>
           <SourceChips block={block} />
