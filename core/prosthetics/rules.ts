@@ -1,7 +1,7 @@
 /**
  * Cross-file and plausibility rules for the prosthetic valve catalogue (TS-02.2.8): parameters and sources exist,
  * units fit the parameter quantity, modality fits the parameter, no negative sizes or pressures, interquartile
- * ranges ordered, each labelled size listed once.
+ * ranges ordered, each labelled size listed once, a mean gradient above the peak gradient flagged (audit 10).
  */
 import type { Parameter } from '../../schema/generated/parameter';
 import type { ProstheticValve } from '../../schema/generated/prosthetic';
@@ -20,6 +20,7 @@ export interface ProstheticFinding {
     | 'value-modality'
     | 'value-sign'
     | 'value-range'
+    | 'gradient-order'
     | 'duplicate-size';
   message: string;
 }
@@ -89,6 +90,39 @@ export function checkProsthetic(
       if (median !== undefined && q3 !== undefined && q3 < median) {
         add(['q3'], 'value-range', `q3 (${String(q3)}) must not be below median (${String(median)})`);
       }
+    });
+    findings.push(...checkGradientOrder(size.values, sizeIndex));
+  });
+  return findings;
+}
+
+type CatalogueValue = ProstheticValve['sizes'][number]['values'][number];
+
+const central = (value: CatalogueValue): number | undefined => value.mean ?? value.median ?? value.value;
+
+/**
+ * Within one size, a mean gradient cannot exceed the peak gradient of the same trace. When the printed central values
+ * of the same statistic are inverted (e.g. Hancock I mitral 31 mm: PG 4, MG 4.86 mmHg), the row must carry a caveat
+ * saying it is under verification; the published numbers are never swapped.
+ */
+function checkGradientOrder(values: readonly CatalogueValue[], sizeIndex: number): ProstheticFinding[] {
+  const findings: ProstheticFinding[] = [];
+  values.forEach((mean, index) => {
+    if (!mean.parameter.endsWith('-mean-gradient')) return;
+    const peak = values.find(
+      (other) =>
+        other.parameter === mean.parameter.replace(/-mean-gradient$/, '-peak-gradient') &&
+        other.statistic === mean.statistic,
+    );
+    const mg = central(mean);
+    const pg = peak === undefined ? undefined : central(peak);
+    if (mg === undefined || pg === undefined || mg <= pg) return;
+    if ([...(mean.caveats ?? []), ...(peak?.caveats ?? [])].some((caveat) => /under verification/i.test(caveat)))
+      return;
+    findings.push({
+      path: ['sizes', sizeIndex, 'values', index, 'caveats'],
+      rule: 'gradient-order',
+      message: `mean gradient (${String(mg)}) above the peak gradient (${String(pg)}) as printed: add a caveat saying the row is under verification`,
     });
   });
   return findings;

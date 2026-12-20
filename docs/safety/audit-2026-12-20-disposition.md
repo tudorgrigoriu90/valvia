@@ -32,7 +32,7 @@ listed below for the clinical editor.
 | 07 | H₂FPEF score 2 in two bands | CH-124 | **awaiting clinical review** (flagged): a note right after the score says a total of 2 falls in both printed bands and Valvia gives no single reading for 2; cited wording unchanged |
 | 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | **fixed, awaiting clinical review**: the contour question and both DVI questions offer a route for discordant, boundary (AT 100 ms, AT/ET 0.37), between-band (e.g. DVI 0.295) or unmeasurable values that ends in a safe stop with the measurement checks and the Table 5 integration rule; both DVI questions explain DVI = the VR rows of the table. Unit test |
 | 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-125 | **fixed (qualified), awaiting clinical review**: the Normal AVR box keeps the figure's wording and adds Table 7 (p. 20) PPM criteria by BMI with their prerequisites, read from the ASE 2024 PDF in this session; high flow needs corroboration |
-| 10 | Hancock I mitral 31 and 33 mm: mean gradient above peak | CH-126 | todo |
+| 10 | Hancock I mitral 31 and 33 mm: mean gradient above peak | CH-126 | **fixed (flagged), awaiting source verification**: values checked against Table A5 (p. 59) in the ASE 2024 PDF (PG 4 ± 0.86 / MG 4.86 ± 1.69; PG 3 ± 2 / MG 3.87 ± 2); both rows carry an "under verification" caution, values kept as published; validation rule `gradient-order` rejects any other inverted pair of the same statistic without such a caution (no other found). Unit and E2E tests (marker on both rows, not on 27/29 mm) |
 | 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | **awaiting clinical review** (flagged where the reader acts): caveat on the Table 14 severe EROA row and in the quantitation question (do not grade from EROA alone at exactly 0.40 cm²); the note now cites Table 14, the table on the page |
 | 12 | Two diastolic stress pages look like duplicates in search | CH-127 | todo |
 | 13 | Diastolic Figure 2 vs Figure 3 boundaries | CH-124 | **partly fixed, awaiting clinical review**: every heading names its figure and question (Figure 2 diagnosis steps, Figure 3 "a separate question" for LAP). The operators could not be checked against the drawn figures (image, not text) |
@@ -83,3 +83,5 @@ listed below for the clinical editor.
 10. **Prosthetic AVR, Figure 13 (ASE 2024):** confirm the safe stop for discordant or boundary AT / AT/ET and DVI values
     (e.g. AT exactly 100 ms, AT/ET 0.37, DVI 0.295, an early peak with DVI <0.25), and whether the Normal AVR box
     should keep the figure's ">0.85 / <0.85 cm²/m²" lines next to the Table 7 criteria by BMI.
+11. **Hancock I mitral 31 / 33 mm (ASE 2024 Table A5):** the printed mean gradient exceeds the peak gradient. Check the
+    primary cohorts or a correction; until then the rows stay as published with a caution.

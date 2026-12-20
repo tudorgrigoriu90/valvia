@@ -10,6 +10,14 @@ const PARAMETERS = new Map<string, Parameter>([
     'mean-gradient',
     { id: 'mean-gradient', name: 'Mean gradient', quantity: 'pressure', unit: 'mmHg', modalities: ['Echo'] },
   ],
+  [
+    'mitral-mean-gradient',
+    { id: 'mitral-mean-gradient', name: 'MG', quantity: 'pressure', unit: 'mmHg', modalities: ['Echo'] },
+  ],
+  [
+    'mitral-peak-gradient',
+    { id: 'mitral-peak-gradient', name: 'PG', quantity: 'pressure', unit: 'mmHg', modalities: ['Echo'] },
+  ],
   ['strain', { id: 'strain', name: 'Strain', quantity: 'percent', unit: '%', modalities: ['Echo'] }],
 ]);
 const SOURCES = new Map<string, SourceDocument>([
@@ -111,6 +119,36 @@ describe('checkProsthetic (TS-02.2.8)', () => {
     expect(check(iqr(7, 6, 5))).toEqual([
       { path: ['sizes', 0, 'values', 0, 'q3'], rule: 'value-range', message: 'q3 (5) must not be below median (7)' },
     ]);
+  });
+
+  describe('mean gradient above the peak gradient (audit 10)', () => {
+    const pg = (overrides: Partial<ExpectedValue> = {}): ExpectedValue =>
+      value({ parameter: 'mitral-peak-gradient', mean: 4, sd: 0.86, unit: 'mmHg', ...overrides });
+    const mg = (overrides: Partial<ExpectedValue> = {}): ExpectedValue =>
+      value({ parameter: 'mitral-mean-gradient', mean: 4.86, sd: 1.69, unit: 'mmHg', ...overrides });
+
+    it('rejects an inverted pair of the same statistic unless it carries a caution', () => {
+      expect(check(pg(), mg())).toEqual([
+        {
+          path: ['sizes', 0, 'values', 1, 'caveats'],
+          rule: 'gradient-order',
+          message:
+            'mean gradient (4.86) above the peak gradient (4) as printed: add a caveat saying the row is under verification',
+        },
+      ]);
+      expect(
+        check(pg(), mg({ caveats: ['Mean gradient above the peak as printed in the source: under verification.'] })),
+      ).toEqual([]);
+    });
+
+    it('accepts an ordered pair, a missing peak gradient and pairs of different statistics', () => {
+      expect(check(pg({ mean: 5 }), mg())).toEqual([]);
+      expect(check(mg())).toEqual([]);
+      const medianPeak = pg({ statistic: 'median-iqr', median: 3 });
+      Reflect.deleteProperty(medianPeak, 'mean');
+      Reflect.deleteProperty(medianPeak, 'sd');
+      expect(check(medianPeak, mg())).toEqual([]);
+    });
   });
 
   it('reports a size label printed twice', () => {

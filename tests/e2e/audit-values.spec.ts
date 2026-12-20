@@ -18,3 +18,17 @@ test('VA ECMO weaning LVEF keeps its direction', async ({ page }) => {
   await page.goto('cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/');
   await expect(page.locator('#ecmo-weaning').getByText('≥ 20–25 %', { exact: false }).first()).toBeVisible();
 });
+
+test('Hancock I mitral 31 and 33 mm carry the inverted-gradient caution; 27 and 29 mm do not', async ({ page }) => {
+  await page.goto(
+    'prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/mitral/bioprosthetic/medtronic/hancock-i-or-not-specified/',
+  );
+  const note = page.locator('ol.footnotes li', { hasText: 'this row is under verification' });
+  await expect(note).toHaveCount(1);
+  const id = await note.getAttribute('id');
+  const marked = page.locator(`tr:has(a[href="#${String(id)}"])`);
+  await expect(marked).toHaveCount(2);
+  await expect(marked.nth(0)).toContainText('4.86');
+  await expect(marked.nth(1)).toContainText('3.87');
+  await expect(marked.nth(0).locator(`a[href="#${String(id)}"]`)).toBeVisible();
+});

@@ -322,7 +322,8 @@ Each expected value has `parameter`, `statistic`, `unit`, `modality`, `populatio
 
 Rules (`core/prosthetics/rules.ts`, run by the loader): parameter and source exist; unit fits the parameter quantity;
 modality fits the parameter; no negative numbers for quantities that cannot be negative; `q1 ≤ median ≤ q3`; each size
-label once. The loader keeps the published text of every number (`1.40` stays `1.40`).
+label once; within a size, a mean gradient above the peak gradient of the same statistic (rule `gradient-order`, audit 10)
+is rejected unless a caveat says the row is "under verification" (the published numbers are never swapped). The loader keeps the published text of every number (`1.40` stays `1.40`).
 
 ```yaml
 id: aortic-example-valve

@@ -124,6 +124,8 @@ sizes:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 'Mean gradient above the peak gradient as printed in the source table (Table A5); a paired trace cannot have a mean above its peak, so this row is under verification. Values kept as published.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -178,6 +180,8 @@ sizes:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 'Mean gradient above the peak gradient as printed in the source table (Table A5); a paired trace cannot have a mean above its peak, so this row is under verification. Values kept as published.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
