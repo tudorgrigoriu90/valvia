@@ -1,7 +1,7 @@
 # Clinical algorithms: interactive decision trees
 
 > **Purpose:** how Valvia shows guideline algorithms, how to add, change and version one, and where every algorithm
-> stands. **Audience:** engineers, Claude Code sessions, SME. **Last updated:** 2026-12-19
+> stands. **Audience:** engineers, Claude Code sessions, SME. **Last updated:** 2026-12-20
 
 Every guideline algorithm that Valvia redraws (decision PO-11) is shown as an **interactive decision tree**
 (CH-112, CH-113): the reader answers one question at a time and sees only the path that applies, with the whole
@@ -52,11 +52,18 @@ locator; the source registry holds publication, year and DOI), optional `url`, a
 | `nodes[]` | `step` (informational box, `next`), `decision` (two or more `branches`: `label` + `to`), `outcome` (terminal) |
 | `text`, `items`, `detail` | Box text in Valvia's words with thresholds as printed; criteria lists (compound criteria); box footnote |
 | `recommendationClass`, `levelOfEvidence` | On a box or a branch, only when the source prints them |
+| `onlyIf` (branch) | List of `{ node, answer }`: the branch is offered only when each named earlier question was answered with that label (e.g. "asymptomatic patients only" after converging paths). The overview prints "Only when … was answered …" |
+| `stop: true` (outcome) | Safe stop: Valvia draws no conclusion on this path (source silent, discordant or unavailable values, unresolved clinical reading). Shown as "No conclusion from Valvia" in warning colours; the text says what to consult |
 | `notes` | Abbreviations and figure footnotes |
 
-Converging paths point at the same node id; a shared outcome is one node. Multiple-choice questions have more than
+Converging paths point at the same node id; a shared outcome is one node. When converging paths must remember an
+earlier answer (a branch the source restricts to some patients), restrict that branch with `onlyIf` instead of
+duplicating nodes; graph checks (`checkFlowchart`) reject conditions that name an unknown question or answer, a
+question left with no offered answer, and a conditional branch that no answer path offers. Multiple-choice questions have more than
 two branches. An unavailable measurement or an indeterminate result is modelled only when the source has a branch or
-box for it; a missing measurement is never treated as a negative answer. Review status and content version come from
+box for it; a missing measurement is never treated as a negative answer. Where the source has no box but a real
+patient can fall between the printed options (unknown status, boundary values, discordant measurements), the
+pre-launch audit (2026-12-20) asks for a **safe stop** (`stop: true`) rather than forcing an answer. Review status and content version come from
 the topic (`status: draft` shows "Not yet clinically reviewed") and the build.
 
 ## Adding or changing an algorithm

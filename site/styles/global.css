@@ -1737,3 +1737,36 @@ html[data-society='ase'] .value:not([data-societies~='ase']) {
 .catalogue-table td {
   white-space: nowrap;
 }
+
+/* Safe stop (CH-117): the path ends without a conclusion; never styled as a recommendation. */
+.dt-card--stop[data-dt-state='end'],
+.fc-stop {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+
+.fc-stop-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dt-card--stop .dt-kind {
+  color: inherit;
+}
+
+.fc-only-if {
+  display: block;
+  margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.dt-option[hidden] {
+  display: none;
+}

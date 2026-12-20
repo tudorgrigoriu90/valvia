@@ -31,7 +31,8 @@ function describePath(flowchart: Flowchart, answers: number[]): string {
     }
   }
   const end = path.current;
-  parts.push(`⇒ **${oneLine(end.text)}**${recommendation(end)}`);
+  const stop = end.kind === 'outcome' && end.stop === true ? '⛔ no conclusion: ' : '';
+  parts.push(`⇒ ${stop}**${oneLine(end.text)}**${recommendation(end)}`);
   return parts.join(' → ').replace(' → ⇒', ' ⇒');
 }
 

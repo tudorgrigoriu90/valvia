@@ -116,7 +116,128 @@ describe('checkFlowchart', () => {
   });
 });
 
+/** Audit 01 shape: after Heart Team, the surveillance branch is for asymptomatic patients only. */
+const CONDITIONAL: Flowchart = {
+  start: 'symptoms',
+  nodes: [
+    {
+      id: 'symptoms',
+      kind: 'decision',
+      text: 'Symptoms?',
+      branches: [
+        { label: 'Yes', to: 'heart-team' },
+        { label: 'No', to: 'heart-team' },
+      ],
+    },
+    {
+      id: 'heart-team',
+      kind: 'decision',
+      text: 'Heart Team',
+      branches: [
+        { label: 'Intervention', to: 'intervention' },
+        { label: 'Asymptomatic only', to: 'surveillance', onlyIf: [{ node: 'symptoms', answer: 'No' }] },
+      ],
+    },
+    { id: 'intervention', kind: 'outcome', text: 'Intervention' },
+    { id: 'surveillance', kind: 'outcome', text: 'Surveillance' },
+  ],
+};
+
+describe('checkFlowchart with onlyIf conditions', () => {
+  const withBranch = (branch: object): Flowchart => {
+    const copy = structuredClone(CONDITIONAL);
+    const node = copy.nodes.find((entry) => entry.id === 'heart-team');
+    const restricted = node?.kind === 'decision' ? node.branches.at(1) : undefined;
+    if (restricted !== undefined) Object.assign(restricted, branch);
+    return copy;
+  };
+
+  it('accepts a conditional branch that some answer path offers', () => {
+    expect(checkFlowchart(CONDITIONAL)).toEqual([]);
+  });
+
+  it('reports a condition that names an unknown node, a non-question or the branch’s own question', () => {
+    for (const node of ['nowhere', 'intervention', 'heart-team']) {
+      expect(checkFlowchart(withBranch({ onlyIf: [{ node, answer: 'No' }] }))).toEqual([
+        {
+          path: ['nodes', 1, 'branches', 1, 'onlyIf', 0, 'node'],
+          message: `onlyIf must name an earlier question, not '${node}'`,
+        },
+      ]);
+    }
+  });
+
+  it('reports a condition whose answer the question does not offer', () => {
+    expect(checkFlowchart(withBranch({ onlyIf: [{ node: 'symptoms', answer: 'Maybe' }] }))).toEqual([
+      {
+        path: ['nodes', 1, 'branches', 1, 'onlyIf', 0, 'answer'],
+        message: "question 'symptoms' has no answer 'Maybe'",
+      },
+    ]);
+  });
+
+  it('reports a branch that is never offered and the node only it leads to', () => {
+    const chart: Flowchart = {
+      start: 'symptoms',
+      nodes: [
+        {
+          id: 'symptoms',
+          kind: 'decision',
+          text: 'Symptoms?',
+          branches: [
+            { label: 'Yes', to: 'intervention' },
+            { label: 'No', to: 'surveillance', onlyIf: [{ node: 'other', answer: 'No' }] },
+          ],
+        },
+        {
+          id: 'other',
+          kind: 'decision',
+          text: 'Unreached on any answer path',
+          branches: [
+            { label: 'Yes', to: 'intervention' },
+            { label: 'No', to: 'intervention' },
+          ],
+        },
+        { id: 'intervention', kind: 'outcome', text: 'Intervention' },
+        { id: 'surveillance', kind: 'outcome', text: 'Surveillance' },
+      ],
+    };
+    expect(checkFlowchart(chart).map((problem) => problem.message)).toEqual([
+      "node 'other' cannot be reached from the start",
+    ]);
+    const symptoms = chart.nodes.find((node) => node.id === 'symptoms');
+    if (symptoms?.kind === 'decision') {
+      symptoms.branches.push({ label: 'Unsure', to: 'other', onlyIf: [{ node: 'other', answer: 'Yes' }] });
+    }
+    expect(checkFlowchart(chart).map((problem) => problem.message)).toEqual([
+      "branch 'No' is never offered: its onlyIf conditions never hold",
+      "branch 'Unsure' is never offered: its onlyIf conditions never hold",
+      "node 'other' is not reached by any answer path",
+      "node 'surveillance' is not reached by any answer path",
+    ]);
+  });
+
+  it('reports a question that offers no answer on some path', () => {
+    const chart = structuredClone(CONDITIONAL);
+    const node = chart.nodes.find((entry) => entry.id === 'heart-team');
+    if (node?.kind === 'decision')
+      node.branches[0] = { label: 'Intervention', to: 'intervention', onlyIf: [{ node: 'symptoms', answer: 'Yes' }] };
+    const symptoms = chart.nodes.find((node) => node.id === 'symptoms');
+    if (symptoms?.kind === 'decision') symptoms.branches.push({ label: 'Unknown', to: 'heart-team' });
+    expect(checkFlowchart(chart)).toEqual([
+      { path: ['nodes', 1, 'branches'], message: "question 'heart-team' offers no answer after the answers [2]" },
+    ]);
+  });
+});
+
 describe('flowchartLayout', () => {
+  it('carries onlyIf conditions with the question text into the overview', () => {
+    const [symptoms] = flowchartLayout(CONDITIONAL);
+    const heartTeam = symptoms?.kind === 'node' ? symptoms.branches[0]?.chain[0] : undefined;
+    const branches = heartTeam?.kind === 'node' ? heartTeam.branches : [];
+    expect(branches.map((branch) => branch.onlyIf)).toEqual([undefined, [{ question: 'Symptoms?', answer: 'No' }]]);
+  });
+
   it('lays the graph out as nested chains, numbering steps and decisions in reading order', () => {
     expect(shape(flowchartLayout(CHART))).toEqual([
       {

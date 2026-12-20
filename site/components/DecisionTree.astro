@@ -17,7 +17,10 @@ const { flowchart, label, prefix } = Astro.props;
 
 const kindLabel = (node: FlowchartNode): string => {
   if (node.kind === 'decision') return 'Question';
-  if (node.kind === 'outcome') return node.recommendationClass === undefined ? 'Outcome' : 'Recommendation';
+  if (node.kind === 'outcome') {
+    if (node.stop === true) return 'No conclusion from Valvia';
+    return node.recommendationClass === undefined ? 'Outcome' : 'Recommendation';
+  }
   return node.id === flowchart.start ? 'Starting point' : 'Step';
 };
 const textId = (node: FlowchartNode): string => `${prefix}--dt-${node.id}`;
@@ -50,7 +53,7 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
   <ol class="dt-pool" data-dt-pool hidden>
     {flowchart.nodes.map((node) => (
       <li
-        class={`dt-card dt-card--${node.kind}`}
+        class={`dt-card dt-card--${node.kind}${node.kind === 'outcome' && node.stop === true ? ' dt-card--stop' : ''}`}
         data-dt-node={node.id}
         data-dt-kind={node.kind}
         data-dt-next={node.kind === 'step' ? node.next : undefined}
@@ -86,6 +89,8 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
                 class="dt-option"
                 data-dt-choice={index}
                 data-dt-to={branch.to}
+                data-dt-label={branch.label}
+                data-dt-only-if={branch.onlyIf === undefined ? undefined : JSON.stringify(branch.onlyIf)}
                 aria-pressed="false"
               >
                 <span class="dt-option__label">{branch.label}</span>

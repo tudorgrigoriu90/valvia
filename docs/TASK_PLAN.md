@@ -417,6 +417,31 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | CH-116 | Brand (PO-12): new mark (trileaflet aortic valve en face whose commissures form a V; navy ring, turquoise leaflets) in the header, app icon and social preview; brand tokens deep navy #0A2745 and muted turquoise #4FB7AE (accent, focus, soft backgrounds, navy-based dark theme, manifest and theme colours); E2E for logo colours, dark-mode ring, icon and manifest | 0 | done | Product-owner request 2026-12-20 with the brand sheet; turquoise is never text on light backgrounds (2.4:1) |
 | CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | done | Doing the steps needs the product owner (token, DNS verification) |
 
+## Pre-launch audit 2026-12-20 (build 4359f82)
+
+The product owner supplied an external pre-launch audit ([verbatim](safety/audit-2026-12-20.md),
+[disposition](safety/audit-2026-12-20-disposition.md)). Restore point before the fixes: commit `4359f82`, tag
+`audit-baseline-2026-12-20` (to be pushed from a local clone; the cloud session may not push tags).
+
+| Key | Summary | SP | Status | Notes |
+|---|---|---|---|---|
+| CH-117 | Flowchart branch conditions and safe stops: optional `onlyIf` on a branch (offered only when an earlier question was answered with a given label), `stop: true` outcome ("No conclusion from Valvia", warning styling); walk, backtracking and pathway enumeration honour conditions; graph checks for conditions, dead ends and branches never offered; overview labels the restriction; inventory marks safe stops | 0 | done | Shared cause of audit 01–05 |
+| CH-118 | Audit 01: severe AS (ESC/EACTS 2025 Figure 7), surveillance after Heart Team only for asymptomatic patients | 0 | todo | Uses CH-117 |
+| CH-119 | Audit 02: tamponade (ESC 2025 Figure 12), stability gate before the delay route; the 6-point boundary withheld | 0 | todo | Clinical editor question on ≥6 vs >6 |
+| CH-120 | Audit 03: primary MR (ESC/EACTS 2025 Figure 11), three-marker route needs low risk and likely durable repair | 0 | todo | |
+| CH-121 | Audit 04: AR (ESC/EACTS 2025 Figure 5), low-risk check before Class IIb on the second LV route | 0 | todo | |
+| CH-122 | Audit 05: HFpEF (ASE 2025 Figure 9), inconclusive exercise study | 0 | todo | |
+| CH-123 | Audit 06: directional thresholds keep their operator in the main display; scan of "printed as" notes | 0 | todo | |
+| CH-124 | Audit 07, 09, 11, 13, 15: boundary and scope caveats where the reader acts | 0 | todo | Clinical editor questions |
+| CH-125 | Audit 08: prosthetic AVR tree, safe stops for discordant, boundary or unavailable values; one ratio label | 0 | todo | |
+| CH-126 | Audit 10: caution on inverted PG/MG catalogue rows and a build warning | 0 | todo | |
+| CH-127 | Audit 12: society and year in search results | 0 | todo | |
+| CH-128 | Audit 14: endocarditis imaging indications as independent questions | 0 | todo | |
+| CH-129 | Audit 16: society filter hides whole source blocks (notes, algorithms) | 0 | todo | |
+| CH-130 | Audit 17: "Covered under" pages always show a destination or a coverage statement | 0 | todo | |
+| CH-131 | Audit 18: deep link into another category offers "Show … values" | 0 | todo | |
+| CH-132 | Audit 19, 20, 21: stress table layout, size-aware model search, release manifest | 0 | todo | Larger design work; 21 needs a product-owner decision |
+
 ## Go-live follow-ups (found in TS-08.8)
 
 | Key | Summary | SP | Status | Notes |
@@ -651,3 +676,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-19 | CH-114 | ASE 2025 Figure 3 (mean LAP, sinus rhythm) and Figure 9 (HFpEF) redrawn as interactive algorithms from the guideline PDF; pathway tests; inventory regenerated | `CH-114: ASE 2025 LAP and HFpEF algorithms as decision trees` |
 | 2026-12-19 | CH-115 | ASE 2017 MR, AR, TR and PR integration algorithms (Figures 18, 25, 31, 35) redrawn as interactive algorithms from the guideline PDF; pathway tests; inventory and algorithm guide updated | `CH-115: ASE 2017 regurgitation algorithms as decision trees` |
 | 2026-12-20 | CH-116 | New logo and brand colours from the product owner's brand sheet (PO-12): SVG mark redrawn from the sheet (header, app icon with white ring, 1200×630 social preview on white with a turquoise bar); tokens navy #0A2745 / turquoise #4FB7AE, navy accent and wordmark, teal focus, turquoise accent on a navy dark theme; theme colours and manifest; E2E brand checks, axe in both themes | `CH-116: new logo and brand colours (navy and turquoise)` |
+| 2026-12-20 | CH-117 | Pre-launch audit received (kept verbatim with a disposition table; restore point 4359f82). Flowchart branch conditions (`onlyIf`) and safe-stop outcomes (`stop`) in schema, path logic, graph checks, decision tree, overview and pathway inventory; unit tests | `CH-117: flowchart branch conditions and safe stops` |

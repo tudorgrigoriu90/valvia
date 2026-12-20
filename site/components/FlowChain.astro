@@ -20,8 +20,14 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
         </a>
       ) : (
         <>
-          <div class={`fc-box fc-${item.node.kind}`} id={item.number === undefined ? undefined : anchor(item.node.id)}>
+          <div
+            class={`fc-box fc-${item.node.kind}${item.node.kind === 'outcome' && item.node.stop === true ? ' fc-stop' : ''}`}
+            id={item.number === undefined ? undefined : anchor(item.node.id)}
+          >
             <span class="visually-hidden">{KIND_LABEL[item.node.kind]}: </span>
+            {item.node.kind === 'outcome' && item.node.stop === true && (
+              <span class="fc-stop-label">No conclusion from Valvia</span>
+            )}
             {item.number !== undefined && (
               <span class="fc-number" aria-hidden="true">
                 {item.number}
@@ -50,6 +56,16 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
                       <span class="fc-class">Class {branch.recommendationClass}</span>
                     )}
                   </span>
+                  {branch.onlyIf !== undefined && (
+                    <span class="fc-only-if">
+                      Only when{' '}
+                      {branch.onlyIf.map((condition, index) => (
+                        <>
+                          {index > 0 && ' and '}“{condition.question}” was answered “{condition.answer}”
+                        </>
+                      ))}
+                    </span>
+                  )}
                   <Astro.self items={branch.chain} prefix={prefix} />
                 </li>
               ))}

@@ -1,0 +1,54 @@
+# Pre-launch audit 2026-12-20: disposition
+
+> **Purpose:** what was done about each finding of the [pre-launch audit](audit-2026-12-20.md) (build `4359f82`),
+> which outputs stay gated and what the clinical editor must decide. **Audience:** product owner, SME (clinical
+> editor), engineers, Claude Code sessions. **Last updated:** 2026-12-20
+
+**Restore point.** The audited state is commit `4359f82` (`CH-116`). The tag `audit-baseline-2026-12-20` marks it; it
+was created in the session but GitHub refused the tag push from the cloud environment, so push it once from a
+local clone:
+
+```bash
+git fetch origin && git tag -a audit-baseline-2026-12-20 4359f82 -m "Valvia as audited on 2026-12-20, before the audit fixes" && git push origin audit-baseline-2026-12-20
+```
+
+Going back to it: `git checkout audit-baseline-2026-12-20` (read-only look) or a revert of the audit commits on `main`.
+
+**Rules followed** (audit "Start here" and CLAUDE.md): one task per push, a failing test per confirmed defect, no
+invented medical rules, no silent change of a source value, nothing marked clinically reviewed. Where the clinical
+reading is unresolved the path ends in a **safe stop** ("No conclusion from Valvia", CH-117) and the question is
+listed below for the clinical editor.
+
+## Disposition per finding
+
+| ID | Finding | Task | Disposition |
+|---|---|---|---|
+| 01 | Symptomatic severe AS can reach the asymptomatic surveillance outcome | CH-117, CH-118 | in progress |
+| 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | todo |
+| 03 | Primary MR three-marker route loses low-risk and durable-repair conditions | CH-120 | todo |
+| 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | todo |
+| 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | todo |
+| 06 | Threshold operators lost in the main display | CH-123 | todo |
+| 07 | H₂FPEF score 2 in two bands | CH-124 | todo |
+| 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | todo |
+| 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-124 | todo |
+| 10 | Hancock I mitral 31 and 33 mm: mean gradient above peak | CH-126 | todo |
+| 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | todo |
+| 12 | Two diastolic stress pages look like duplicates in search | CH-127 | todo |
+| 13 | Diastolic Figure 2 vs Figure 3 boundaries | CH-124 | todo |
+| 14 | Endocarditis imaging indications modelled as alternatives | CH-128 | todo |
+| 15 | Cardio-oncology titles and scope; relative vs absolute change | CH-124 | todo |
+| 16 | Society filter leaves orphan notes and algorithms | CH-129 | todo |
+| 17 | Three "Covered under" pages lead nowhere in some modes | CH-130 | todo |
+| 18 | Deep link in another category shows an empty reference area | CH-131 | todo |
+| 19 | Stress table: context beside each value | CH-132 | todo |
+| 20 | Model search ignores the size | CH-132 | todo |
+| 21 | Review status should control release scope (release manifest) | CH-132 | todo |
+
+## Outputs still gated
+
+Updated as the tasks land.
+
+## Questions for the clinical editor
+
+Updated as the tasks land.

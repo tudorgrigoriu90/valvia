@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-116: new logo and brand colours (navy and turquoise) |
-| Next task | CH-101: SonarCloud quality gate (older findings) |
+| Last completed task | CH-117: flowchart branch conditions and safe stops (pre-launch audit) |
+| Next task | CH-118: pre-launch audit 01, severe AS surveillance only when asymptomatic ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
@@ -93,6 +93,7 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Units and conversions](docs/units.md)
 - [Testing guide](docs/testing.md)
 - [Hazard log](docs/safety/hazard-log.md)
+- [Pre-launch audit 2026-12-20](docs/safety/audit-2026-12-20.md) and its [disposition](docs/safety/audit-2026-12-20-disposition.md) (restore point: commit `4359f82`)
 - [Copyright assessment](docs/safety/copyright-assessment.md)
 - [Content policy](docs/safety/content-policy.md)
 - [EU MDR qualification memo](docs/safety/mdr-qualification.md)

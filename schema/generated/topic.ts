@@ -1174,6 +1174,33 @@ export interface FlowchartDecision {
        */
       to: string;
       /**
+       * Offer this branch only when every condition holds on the path so far: the named question was answered with the branch of that label (CH-117). Use it when the source restricts a branch to some patients (e.g. asymptomatic only).
+       *
+       * @minItems 1
+       */
+      onlyIf?: [
+        {
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        },
+        ...{
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        }[],
+      ];
+      /**
        * Class of recommendation printed for this box or path in the source, if any.
        */
       recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
@@ -1192,6 +1219,33 @@ export interface FlowchartDecision {
        */
       to: string;
       /**
+       * Offer this branch only when every condition holds on the path so far: the named question was answered with the branch of that label (CH-117). Use it when the source restricts a branch to some patients (e.g. asymptomatic only).
+       *
+       * @minItems 1
+       */
+      onlyIf?: [
+        {
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        },
+        ...{
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        }[],
+      ];
+      /**
        * Class of recommendation printed for this box or path in the source, if any.
        */
       recommendationClass?: 'I' | 'IIa' | 'IIb' | 'III';
@@ -1209,6 +1263,33 @@ export interface FlowchartDecision {
        * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
        */
       to: string;
+      /**
+       * Offer this branch only when every condition holds on the path so far: the named question was answered with the branch of that label (CH-117). Use it when the source restricts a branch to some patients (e.g. asymptomatic only).
+       *
+       * @minItems 1
+       */
+      onlyIf?: [
+        {
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        },
+        ...{
+          /**
+           * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+           */
+          node: string;
+          /**
+           * Non-empty single-line text.
+           */
+          answer: string;
+        }[],
+      ];
       /**
        * Class of recommendation printed for this box or path in the source, if any.
        */
@@ -1237,6 +1318,10 @@ export interface FlowchartOutcome {
    */
   id: string;
   kind: 'outcome';
+  /**
+   * Safe stop (CH-117): Valvia draws no conclusion on this path (the source leaves it open, or the clinical reading is unresolved). The text says why and what to consult.
+   */
+  stop?: true;
   /**
    * Non-empty single-line text.
    */

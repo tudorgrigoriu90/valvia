@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import type { Flowchart } from '../../schema/generated/topic';
-import { choose, everyPath, walkPath } from './decision-path';
+import { choose, everyPath, explorePaths, walkPath } from './decision-path';
 import { checkFlowchart } from './flowchart';
 
 /** Converging branches, a shared step and a shared outcome, plus a three-way question. */
@@ -142,6 +142,75 @@ describe('everyPath', () => {
       { answers: [1, 1], end: 'follow-up' },
       { answers: [1, 2], end: 'follow-up' },
     ]);
+  });
+});
+
+/** Audit 01: after Heart Team, the surveillance branch is offered to asymptomatic patients only. */
+const RESTRICTED: Flowchart = {
+  start: 'symptoms',
+  nodes: [
+    {
+      id: 'symptoms',
+      kind: 'decision',
+      text: 'Symptoms?',
+      branches: [
+        { label: 'Yes', to: 'heart-team' },
+        { label: 'No', to: 'heart-team' },
+      ],
+    },
+    {
+      id: 'heart-team',
+      kind: 'decision',
+      text: 'Heart Team',
+      branches: [
+        { label: 'SAVR', to: 'savr' },
+        { label: 'Asymptomatic patients only', to: 'surveillance', onlyIf: [{ node: 'symptoms', answer: 'No' }] },
+      ],
+    },
+    { id: 'savr', kind: 'outcome', text: 'SAVR' },
+    { id: 'surveillance', kind: 'outcome', text: 'Surveillance' },
+  ],
+};
+
+describe('branches restricted with onlyIf', () => {
+  it('offers the branch only when the named question was answered with that label', () => {
+    expect(walkPath(RESTRICTED, [0]).steps.at(-1)?.offered).toEqual([0]);
+    expect(walkPath(RESTRICTED, [1]).steps.at(-1)?.offered).toEqual([0, 1]);
+  });
+
+  it('treats an answer naming a branch that is not offered as unanswered', () => {
+    const path = walkPath(RESTRICTED, [0, 1]);
+    expect(path.answers).toEqual([0]);
+    expect(path.complete).toBe(false);
+    expect(choose(RESTRICTED, [0], 'heart-team', 1)).toEqual([0]);
+  });
+
+  it('never reaches the surveillance outcome after Symptoms = Yes', () => {
+    expect(everyPath(RESTRICTED)).toEqual([
+      { answers: [0, 0], end: 'savr' },
+      { answers: [1, 0], end: 'savr' },
+      { answers: [1, 1], end: 'surveillance' },
+    ]);
+  });
+
+  it('changing the earlier answer drops the restricted outcome downstream', () => {
+    const answers = choose(RESTRICTED, [1, 1], 'symptoms', 0);
+    expect(answers).toEqual([0]);
+    expect(walkPath(RESTRICTED, answers).steps.at(-1)?.offered).toEqual([0]);
+  });
+
+  it('reports a question left without any offered answer as a dead end', () => {
+    const chart = structuredClone(RESTRICTED);
+    const heartTeam = chart.nodes.find((node) => node.id === 'heart-team');
+    if (heartTeam?.kind === 'decision')
+      heartTeam.branches[0] = { label: 'SAVR', to: 'savr', onlyIf: [{ node: 'symptoms', answer: 'No' }] };
+    expect(explorePaths(chart)).toEqual({
+      paths: [
+        { answers: [1, 0], end: 'savr' },
+        { answers: [1, 1], end: 'surveillance' },
+      ],
+      deadEnds: [{ answers: [0], node: 'heart-team' }],
+    });
   });
 });
 

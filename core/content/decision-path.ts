@@ -9,7 +9,23 @@ export interface DecisionNode {
   id: string;
   kind: 'step' | 'decision' | 'outcome';
   next?: string;
-  branches?: readonly { to: string }[];
+  branches?: readonly DecisionBranch[];
+}
+
+/**
+ * A branch is offered only when every `onlyIf` condition holds on the path walked so far: the named question
+ * was answered with the branch carrying that label (CH-117, audit 01). Branch indices never shift, so a
+ * hidden branch keeps its index and answers stay valid.
+ */
+export interface DecisionBranch {
+  to: string;
+  label?: string;
+  onlyIf?: readonly BranchCondition[];
+}
+
+export interface BranchCondition {
+  node: string;
+  answer: string;
 }
 
 export interface DecisionGraph<N extends DecisionNode = DecisionNode> {
@@ -21,6 +37,8 @@ export interface PathStep<N extends DecisionNode> {
   node: N;
   /** Branch index chosen at an answered question; absent for steps, outcomes and the open question. */
   choice?: number;
+  /** For a question: the indices of the branches offered on this path, in source order. */
+  offered?: number[];
 }
 
 export interface DecisionPath<N extends DecisionNode> {
@@ -50,6 +68,12 @@ export function walkPath<N extends DecisionNode>(graph: DecisionGraph<N>, answer
     seen.add(id);
     return node;
   };
+  /** Label of the answer given at each question passed so far. */
+  const given = new Map<string, string | undefined>();
+  const offered = (question: N): number[] =>
+    (question.branches ?? []).flatMap((branch, index) =>
+      (branch.onlyIf ?? []).every((condition) => given.get(condition.node) === condition.answer) ? [index] : [],
+    );
   let node = find(graph.start);
   for (;;) {
     if (node.kind !== 'decision') {
@@ -60,12 +84,14 @@ export function walkPath<N extends DecisionNode>(graph: DecisionGraph<N>, answer
       continue;
     }
     const choice = answers[used.length];
-    const branch = choice === undefined ? undefined : node.branches?.[choice];
+    const open = offered(node);
+    const branch = choice === undefined || !open.includes(choice) ? undefined : node.branches?.[choice];
     if (choice === undefined || branch === undefined) {
-      steps.push({ node });
+      steps.push({ node, offered: open });
       return { steps, answers: used, current: node, complete: false };
     }
-    steps.push({ node, choice });
+    steps.push({ node, choice, offered: open });
+    given.set(node.id, branch.label);
     used.push(choice);
     node = find(branch.to);
   }
@@ -81,7 +107,7 @@ export function choose(graph: DecisionGraph, answers: readonly number[], nodeId:
   for (const step of path.steps) {
     if (step.node.kind !== 'decision') continue;
     if (step.node.id === nodeId) {
-      if (step.node.branches?.[branch] === undefined) return path.answers;
+      if (step.offered?.includes(branch) !== true) return path.answers;
       if (step.choice === branch) return path.answers;
       return [...path.answers.slice(0, question), branch];
     }
@@ -90,19 +116,28 @@ export function choose(graph: DecisionGraph, answers: readonly number[], nodeId:
   return path.answers;
 }
 
-/** Every complete answer sequence with the id of the node it ends at, branches in source order. */
-export function everyPath(graph: DecisionGraph): { answers: number[]; end: string }[] {
-  const found: { answers: number[]; end: string }[] = [];
+/** Every complete answer sequence and every dead end (a question that offers no branch on that path). */
+export function explorePaths(graph: DecisionGraph): {
+  paths: { answers: number[]; end: string }[];
+  deadEnds: { answers: number[]; node: string }[];
+} {
+  const paths: { answers: number[]; end: string }[] = [];
+  const deadEnds: { answers: number[]; node: string }[] = [];
   const explore = (answers: number[]): void => {
     const path = walkPath(graph, answers);
     if (path.complete) {
-      found.push({ answers: path.answers, end: path.current.id });
+      paths.push({ answers: path.answers, end: path.current.id });
       return;
     }
-    (path.current.branches ?? []).forEach((_, branch) => {
-      explore([...path.answers, branch]);
-    });
+    const open = path.steps.at(-1)?.offered ?? [];
+    if (open.length === 0) deadEnds.push({ answers: path.answers, node: path.current.id });
+    for (const branch of open) explore([...path.answers, branch]);
   };
   explore([]);
-  return found;
+  return { paths, deadEnds };
+}
+
+/** Every complete answer sequence with the id of the node it ends at, offered branches in source order. */
+export function everyPath(graph: DecisionGraph): { answers: number[]; end: string }[] {
+  return explorePaths(graph).paths;
 }

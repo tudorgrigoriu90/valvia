@@ -3,6 +3,7 @@
  * pipeline and the nested layout the site renders. Pure functions.
  */
 import type { Flowchart, FlowchartNode } from '../../schema/generated/topic';
+import { explorePaths, walkPath } from './decision-path';
 import type { PathSegment } from './yaml';
 
 export interface FlowchartProblem {
@@ -24,6 +25,73 @@ function edges(node: FlowchartNode, index: number): { to: string; path: PathSegm
   }
   if (node.kind === 'step' && node.next !== undefined) return [{ to: node.next, path: ['nodes', index, 'next'] }];
   return [];
+}
+
+/** `onlyIf` conditions name an existing question and one of its answers, and not the branch's own question. */
+function checkConditions(
+  flowchart: Flowchart,
+  indexById: Map<string, { node: FlowchartNode; index: number }>,
+): FlowchartProblem[] {
+  const problems: FlowchartProblem[] = [];
+  flowchart.nodes.forEach((node, index) => {
+    if (node.kind !== 'decision') return;
+    node.branches.forEach((branch, b) => {
+      (branch.onlyIf ?? []).forEach((condition, c) => {
+        const path: PathSegment[] = ['nodes', index, 'branches', b, 'onlyIf', c];
+        const target = indexById.get(condition.node)?.node;
+        if (target?.kind !== 'decision' || condition.node === node.id) {
+          problems.push({
+            path: [...path, 'node'],
+            message: `onlyIf must name an earlier question, not '${condition.node}'`,
+          });
+        } else if (!target.branches.some((other) => other.label === condition.answer)) {
+          problems.push({
+            path: [...path, 'answer'],
+            message: `question '${condition.node}' has no answer '${condition.answer}'`,
+          });
+        }
+      });
+    });
+  });
+  return problems;
+}
+
+/**
+ * With `onlyIf` conditions: no question may offer no answer, every node must be reachable on some answer path
+ * and every conditional branch must be offered somewhere.
+ */
+function checkAnswerPaths(flowchart: Flowchart): FlowchartProblem[] {
+  const problems: FlowchartProblem[] = [];
+  const { paths, deadEnds } = explorePaths(flowchart);
+  for (const dead of deadEnds) {
+    problems.push({
+      path: ['nodes', flowchart.nodes.findIndex((node) => node.id === dead.node), 'branches'],
+      message: `question '${dead.node}' offers no answer after the answers [${dead.answers.join(', ')}]`,
+    });
+  }
+  const reached = new Set<string>();
+  const taken = new Set<string>();
+  for (const { answers } of paths) {
+    for (const step of walkPath(flowchart, answers).steps) {
+      reached.add(step.node.id);
+      if (step.choice !== undefined) taken.add(`${step.node.id}#${String(step.choice)}`);
+    }
+  }
+  flowchart.nodes.forEach((node, index) => {
+    if (!reached.has(node.id)) {
+      problems.push({ path: ['nodes', index, 'id'], message: `node '${node.id}' is not reached by any answer path` });
+    }
+    if (node.kind !== 'decision' || !reached.has(node.id)) return;
+    node.branches.forEach((branch, b) => {
+      if (branch.onlyIf !== undefined && !taken.has(`${node.id}#${String(b)}`)) {
+        problems.push({
+          path: ['nodes', index, 'branches', b, 'onlyIf'],
+          message: `branch '${branch.label}' is never offered: its onlyIf conditions never hold`,
+        });
+      }
+    });
+  });
+  return problems;
 }
 
 /** Unique ids, known references, no loops, every node reachable from `start`. */
@@ -70,12 +138,16 @@ export function checkFlowchart(flowchart: Flowchart): FlowchartProblem[] {
       problems.push({ path: ['nodes', index, 'id'], message: `node '${node.id}' cannot be reached from the start` });
     }
   });
-  return problems;
+  problems.push(...checkConditions(flowchart, indexById));
+  if (problems.length > 0) return problems;
+  return checkAnswerPaths(flowchart);
 }
 
 export interface FlowBranch {
   label: string;
   recommendationClass?: RecommendationClass;
+  /** The branch's `onlyIf` conditions with the question text, for the static overview. */
+  onlyIf?: { question: string; answer: string }[];
   chain: FlowItem[];
 }
 
@@ -117,6 +189,14 @@ export function flowchartLayout(flowchart: Flowchart): FlowItem[] {
           item.branches.push({
             label: branch.label,
             ...(branch.recommendationClass === undefined ? {} : { recommendationClass: branch.recommendationClass }),
+            ...(branch.onlyIf === undefined
+              ? {}
+              : {
+                  onlyIf: branch.onlyIf.map((condition) => ({
+                    question: byId.get(condition.node)?.text ?? condition.node,
+                    answer: condition.answer,
+                  })),
+                }),
             chain: chain(branch.to),
           });
         }

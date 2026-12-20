@@ -847,6 +847,26 @@
                 "description": "Id of the node this branch leads to.",
                 "$ref": "#/$defs/id"
               },
+              "onlyIf": {
+                "description": "Offer this branch only when every condition holds on the path so far: the named question was answered with the branch of that label (CH-117). Use it when the source restricts a branch to some patients (e.g. asymptomatic only).",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["node", "answer"],
+                  "properties": {
+                    "node": {
+                      "description": "Id of an earlier decision node.",
+                      "$ref": "#/$defs/id"
+                    },
+                    "answer": {
+                      "description": "Label of the branch that must have been chosen at that node.",
+                      "$ref": "#/$defs/text"
+                    }
+                  }
+                }
+              },
               "recommendationClass": {
                 "description": "Class of recommendation printed for this box or path in the source, if any.",
                 "enum": ["I", "IIa", "IIb", "III"]
@@ -880,6 +900,10 @@
         },
         "kind": {
           "const": "outcome"
+        },
+        "stop": {
+          "description": "Safe stop (CH-117): Valvia draws no conclusion on this path (the source leaves it open, or the clinical reading is unresolved). The text says why and what to consult.",
+          "const": true
         },
         "text": {
           "description": "Main text of the box, in Valvia's words.",

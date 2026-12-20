@@ -30,8 +30,10 @@ const topic = {
             branches: [
               { label: 'Yes', to: 'surgery' },
               { label: 'No', to: 'wait' },
+              { label: 'Unknown', to: 'stop' },
             ],
           },
+          { id: 'stop', kind: 'outcome', text: 'Check the source figure', stop: true },
           { id: 'surgery', kind: 'outcome', text: 'MV surgery', recommendationClass: 'I', levelOfEvidence: 'B' },
           { id: 'wait', kind: 'outcome', text: 'Watchful waiting' },
         ],
@@ -58,9 +60,13 @@ describe('algorithmPathsReport', () => {
 
   it('lists every pathway of each interactive algorithm with its outcome, class and level of evidence', () => {
     expect(report).toContain('### Management of MR');
-    expect(report).toContain('Topic `mr` (draft) · ESC 2025 VHD, Figure 11, p. 4673 · 2 pathways');
+    expect(report).toContain('Topic `mr` (draft) · ESC 2025 VHD, Figure 11, p. 4673 · 3 pathways');
     expect(report).toContain('1. Symptoms? **Yes** ⇒ **MV surgery** (Class I, Level B)');
     expect(report).toContain('2. Symptoms? **No** ⇒ **Watchful waiting**');
+  });
+
+  it('marks a safe stop as giving no conclusion', () => {
+    expect(report).toContain('3. Symptoms? **Unknown** ⇒ ⛔ no conclusion: **Check the source figure**');
   });
 
   it('lists algorithms that are still only a link to the source', () => {

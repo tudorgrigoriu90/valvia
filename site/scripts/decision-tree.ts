@@ -2,7 +2,34 @@
  * Wires the interactive decision trees rendered by DecisionTree.astro (CH-112). The only state is the list of
  * answers; the visible path is re-derived from it on every change (core/content/decision-path).
  */
-import { choose, walkPath, type DecisionGraph, type DecisionNode } from '../../core/content/decision-path';
+import {
+  choose,
+  walkPath,
+  type BranchCondition,
+  type DecisionBranch,
+  type DecisionGraph,
+  type DecisionNode,
+} from '../../core/content/decision-path';
+
+/** Reads a button's `onlyIf` conditions (rendered as JSON by DecisionTree.astro); anything malformed is ignored. */
+function conditionsOf(value: string | undefined): BranchCondition[] | undefined {
+  if (value === undefined) return undefined;
+  const parsed: unknown = JSON.parse(value);
+  if (!Array.isArray(parsed)) return undefined;
+  return parsed.flatMap((entry: unknown) => {
+    if (typeof entry !== 'object' || entry === null || !('node' in entry) || !('answer' in entry)) return [];
+    const { node, answer } = entry;
+    return typeof node === 'string' && typeof answer === 'string' ? [{ node, answer }] : [];
+  });
+}
+
+function branchOf(button: HTMLButtonElement): DecisionBranch {
+  const branch: DecisionBranch = { to: button.dataset.dtTo ?? '' };
+  if (button.dataset.dtLabel !== undefined) branch.label = button.dataset.dtLabel;
+  const onlyIf = conditionsOf(button.dataset.dtOnlyIf);
+  if (onlyIf !== undefined) branch.onlyIf = onlyIf;
+  return branch;
+}
 
 function kindOf(value: string | undefined): DecisionNode['kind'] {
   return value === 'decision' || value === 'outcome' ? value : 'step';
@@ -14,9 +41,7 @@ function readGraph(root: HTMLElement, cards: HTMLElement[]): DecisionGraph {
     const node: DecisionNode = { id: card.dataset.dtNode ?? '', kind: kindOf(card.dataset.dtKind) };
     if (card.dataset.dtNext !== undefined) node.next = card.dataset.dtNext;
     if (node.kind === 'decision') {
-      node.branches = [...card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]')].map((button) => ({
-        to: button.dataset.dtTo ?? '',
-      }));
+      node.branches = [...card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]')].map(branchOf);
     }
     return node;
   });
@@ -85,7 +110,10 @@ function init(root: HTMLElement): void {
             : 'done';
       card.dataset.dtState = state;
       for (const button of card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]')) {
-        button.setAttribute('aria-pressed', String(Number(button.dataset.dtChoice) === step.choice));
+        const index = Number(button.dataset.dtChoice);
+        button.setAttribute('aria-pressed', String(index === step.choice));
+        // A branch restricted by onlyIf is removed from the question when its conditions do not hold.
+        button.hidden = step.offered?.includes(index) === false;
       }
       if (index >= keep) pathList.append(card);
     });
