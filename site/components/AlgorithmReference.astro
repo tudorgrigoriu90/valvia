@@ -8,8 +8,10 @@ import FlowChain from './FlowChain.astro';
 
 interface Props {
   block: Extract<LoadedBlock, { type: 'algorithm-reference' }>;
+  /** False while the topic is a draft: recommendation classes are labelled as not yet reviewed (audit 21). */
+  reviewed: boolean;
 }
-const { block } = Astro.props;
+const { block, reviewed } = Astro.props;
 const { bundle } = getContent();
 const source = bundle.sources.get(block.citation.source);
 const href = block.url ?? source?.url;
@@ -53,10 +55,10 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
         )}
       </div>
     )}
-    <DecisionTree flowchart={block.flowchart} label={block.title} prefix={block.id} />
+    <DecisionTree flowchart={block.flowchart} label={block.title} prefix={block.id} draft={!reviewed} />
     <details class="fc-whole" open data-dt-whole>
       <summary>Whole algorithm, all branches</summary>
-      <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} />
+      <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} draft={!reviewed} />
     </details>
     {block.flowchart.notes !== undefined && (
       <ul class="fc-notes">

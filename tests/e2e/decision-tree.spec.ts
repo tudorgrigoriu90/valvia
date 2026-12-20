@@ -197,8 +197,8 @@ test('every pathway of the figure reaches its outcome with the class printed in 
     const end = cards(page).last();
     await expect(end).toHaveAttribute('data-dt-state', 'end');
     await expect(end.locator('.dt-text')).toHaveText(outcome);
-    if (recommendationClass === undefined) await expect(end.locator('.dt-badge')).toHaveCount(0);
-    else await expect(end.locator('.dt-badge')).toHaveText(recommendationClass);
+    if (recommendationClass === undefined) await expect(end.locator('.dt-badge:not(.dt-badge--draft)')).toHaveCount(0);
+    else await expect(end.locator('.dt-badge:not(.dt-badge--draft)')).toHaveText(recommendationClass);
     await expect(cards(page)).toHaveCount(steps.length + 2);
   }
 });

@@ -5,8 +5,10 @@ interface Props {
   items: FlowItem[];
   /** Block id: node anchors are `<block id>--<node id>` (ids are kebab-case, so `--` cannot clash). */
   prefix: string;
+  /** The topic is not yet clinically reviewed: every recommendation class says so (audit 21). */
+  draft?: boolean;
 }
-const { items, prefix } = Astro.props;
+const { items, prefix, draft = false } = Astro.props;
 const KIND_LABEL = { step: 'Step', decision: 'Decision', outcome: 'Outcome' } as const;
 const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
 ---
@@ -37,6 +39,9 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
             {item.node.recommendationClass !== undefined && (
               <span class="fc-class">Class {item.node.recommendationClass}</span>
             )}
+            {draft && item.node.recommendationClass !== undefined && (
+              <span class="fc-draft">Not yet clinically reviewed</span>
+            )}
             {item.node.items !== undefined && (
               <ul class="fc-list">
                 {item.node.items.map((entry) => (
@@ -55,6 +60,9 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
                     {branch.recommendationClass !== undefined && (
                       <span class="fc-class">Class {branch.recommendationClass}</span>
                     )}
+                    {draft && branch.recommendationClass !== undefined && (
+                      <span class="fc-draft">Not yet clinically reviewed</span>
+                    )}
                   </span>
                   {branch.onlyIf !== undefined && (
                     <span class="fc-only-if">
@@ -66,7 +74,7 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
                       ))}
                     </span>
                   )}
-                  <Astro.self items={branch.chain} prefix={prefix} />
+                  <Astro.self items={branch.chain} prefix={prefix} draft={draft} />
                 </li>
               ))}
             </ul>

@@ -88,7 +88,7 @@ test.describe('audit 03: primary MR three-marker route needs low risk and a like
     await expect(last).toHaveAttribute('data-dt-node', 'three-of-eligible');
     await answer(algorithm, 'Yes');
     await expect(last).toHaveAttribute('data-dt-node', 'repair-class-i');
-    await expect(last.locator('.dt-badge')).toHaveText('Class I');
+    await expect(last.locator('.dt-badge:not(.dt-badge--draft)')).toHaveText('Class I');
 
     await algorithm.locator('[data-dt-node="three-of-eligible"]').getByRole('button', { name: 'No' }).click();
     await expect(last).toHaveAttribute('data-dt-node', 'af-spap');
@@ -130,5 +130,27 @@ test.describe('audit 05: HFpEF inconclusive exercise study', () => {
     await expect(last).toHaveAttribute('data-dt-node', 'no-result');
     await expect(last).toHaveClass(/dt-card--stop/);
     await expect(algorithm.locator('[data-dt-path] > [data-dt-node="non-cardiac"]')).toHaveCount(0);
+  });
+});
+
+test.describe('audit 21: a draft algorithm never shows a recommendation class as if it were approved', () => {
+  const url = 'valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/';
+
+  test('a recommendation card on a draft page says it is not yet clinically reviewed', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Age <70 years and low surgical risk');
+    const outcome = algorithm.locator('[data-dt-path] > .dt-card').last();
+    await expect(outcome.locator('.dt-badge', { hasText: /^Class / })).toBeVisible();
+    await expect(outcome.locator('.dt-badge--draft')).toHaveText('Not yet clinically reviewed');
+  });
+
+  test('every class in the whole algorithm carries the same label', async ({ page }) => {
+    await page.goto(url);
+    const whole = page.locator('section#algorithm .fc-whole');
+    const classes = whole.locator('.fc-class');
+    await expect(classes).not.toHaveCount(0);
+    await expect(whole.locator('.fc-draft')).toHaveCount(await classes.count());
   });
 });

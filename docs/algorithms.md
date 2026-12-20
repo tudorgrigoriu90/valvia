@@ -64,7 +64,8 @@ two branches. An unavailable measurement or an indeterminate result is modelled 
 box for it; a missing measurement is never treated as a negative answer. Where the source has no box but a real
 patient can fall between the printed options (unknown status, boundary values, discordant measurements), the
 pre-launch audit (2026-12-20) asks for a **safe stop** (`stop: true`) rather than forcing an answer. Review status and content version come from
-the topic (`status: draft` shows "Not yet clinically reviewed") and the build.
+the topic (`status: draft` shows "Not yet clinically reviewed") and the build. On a draft topic every recommendation
+class also carries "Not yet clinically reviewed" beside it, in the decision tree and the whole algorithm (CH-134, audit 21).
 
 ## Adding or changing an algorithm
 

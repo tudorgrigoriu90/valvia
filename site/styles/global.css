@@ -978,6 +978,23 @@ main {
   font-size: 0.875rem;
 }
 
+/* Audit 21: a class on a draft topic is never shown as approved. */
+.dt-badge--draft,
+.fc-draft {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border: 1px dashed currentcolor;
+}
+
+.fc-draft {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
 .dt-rec {
   display: flex;
   flex-wrap: wrap;

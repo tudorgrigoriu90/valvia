@@ -197,7 +197,7 @@ const reference = {
           )}
           {block.type === 'criteria-checklist' && <CriteriaChecklist block={block} />}
           {block.type === 'note' && <p class="note">{block.text}</p>}
-          {block.type === 'algorithm-reference' && <AlgorithmReference block={block} />}
+          {block.type === 'algorithm-reference' && <AlgorithmReference block={block} reviewed={review.reviewed} />}
           {block.type === 'parameter-glossary' && <ParameterGlossary />}
           {block.type === 'prosthetic-catalogue' && <ProstheticCatalogue />}
           <Comparisons comparisons={comparisons} />

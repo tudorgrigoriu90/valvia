@@ -43,7 +43,21 @@ listed below for the clinical editor.
 | 18 | Deep link in another category shows an empty reference area | CH-131 | **fixed**: the category notice carries "Show Stress echo values" (one action per category the page has), which switches category and keeps the anchor; inactive society filter and jump menu are hidden. Population is never changed silently. Marking cross-category recent items and search results is not done (see 19–21). E2E |
 | 19 | Stress table: context beside each value | CH-132 | **fixed**: values re-read from EACVI/ASE 2017 Table 2 (p. 109); each row shows Context (lesion · protocol, e.g. "Mitral stenosis · dobutamine (DSE)"), Measurement, Criterion and Interpretation; stacked labelled cards at 360 px; grouped by lesion; title now "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses)"; sPAP and the post-repair row say "not specified" where the table gives no lesion or protocol. No number changed. Unit + E2E |
 | 20 | Model search ignores the size | CH-133 | **fixed**: "SAPIEN 3 26" / "SAPIEN 3 26 mm" link to the highlighted 26 mm row (`#size-26`) and say "26 mm row"; "SAPIEN 3" asks for no size (generation never read as a size); "SAPIEN 3 21" says "No 21 mm row in this table: all sizes shown" and opens the whole table (pooled rows never substituted); "Mitris 29" names Mitral and opens its row; SAPIEN 3 native and valve-in-valve cohorts have section headers. Source-specific timing for native cohorts not added (not verified). Unit + E2E |
-| 21 | Review status should control release scope (release manifest) | CH-134 | todo |
+| 21 | Review status should control release scope (release manifest) | CH-134 | **awaiting product-owner decision** (gating) and **partly fixed** (containment): every recommendation class on a draft topic now carries "Not yet clinically reviewed" beside it, in the interactive tree and in the whole algorithm (printable, no-JS). The status page already counts coverage and review separately (108 draft, 0 in review, 0 reviewed). The release manifest needs decision PO-12 below; nothing is hidden until it is taken. E2E |
+
+## Proposal for decision PO-12 (audit 21, product owner)
+
+Every populated topic is `draft` today, so "enable only approved units" would empty the clinical site. Options:
+
+| Option | What readers see | Cost |
+|---|---|---|
+| **A. Two channels (recommended)** | `valvia-echo.se` serves only topics in a signed release manifest (topic id, content commit, reviewer, review date, source versions); a labelled preview (`/preview/` or a second Pages site) serves all drafts with "Not yet clinically reviewed" | Manifest schema + build filter + second build; the SME signs the first manifest entry per topic in a PR |
+| B. One channel, drafts gated by kind | Values and tables stay visible as drafts (as now); algorithm outcomes with a class are hidden on draft topics until reviewed (the safe stop text plus the source link is shown instead) | Small: a build flag per block type |
+| C. Keep current behaviour | Drafts visible everywhere with the draft label beside every class (done in CH-134) | None |
+
+Common to A and B: a manifest entry is invalidated when its topic file, a shared parameter or a cited source record changes
+after the review date (checked in CI); the footer shows the deployment id separately from the latest clinical change;
+reviewer metadata is only ever written by the SME in a PR, never generated.
 
 ## Outputs still gated
 

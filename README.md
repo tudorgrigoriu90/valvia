@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-133: model search opens the requested size (audit 20) |
-| Next task | CH-134: pre-launch audit 21, release manifest and review-status gating (needs a product-owner decision; [disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-134: draft label on every recommendation class; release-manifest proposal (audit 21) |
+| Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

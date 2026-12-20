@@ -12,8 +12,10 @@ interface Props {
   label: string;
   /** Block id: card ids are `<block id>--dt-<node id>`. */
   prefix: string;
+  /** The topic is not yet clinically reviewed: recommendation cards say so beside the class (audit 21). */
+  draft?: boolean;
 }
-const { flowchart, label, prefix } = Astro.props;
+const { flowchart, label, prefix, draft = false } = Astro.props;
 
 const kindLabel = (node: FlowchartNode): string => {
   if (node.kind === 'decision') return 'Question';
@@ -79,6 +81,9 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
               </span>
             )}
             {node.levelOfEvidence !== undefined && <span class="dt-badge">Level {node.levelOfEvidence}</span>}
+            {draft && node.recommendationClass !== undefined && (
+              <span class="dt-badge dt-badge--draft">Not yet clinically reviewed</span>
+            )}
           </p>
         )}
         {node.kind === 'decision' && (
