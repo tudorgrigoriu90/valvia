@@ -24,7 +24,7 @@ listed below for the clinical editor.
 | ID | Finding | Task | Disposition |
 |---|---|---|---|
 | 01 | Symptomatic severe AS can reach the asymptomatic surveillance outcome | CH-117, CH-118 | **fixed**: the Heart Team branch "Asymptomatic patients only" is offered only after Symptoms? No; changing that answer drops the result; the overview prints the restriction. Unit test: no path starting with symptoms present ends in surveillance; E2E `audit-algorithms.spec.ts` |
-| 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | todo |
+| 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | **fixed (gated), awaiting clinical review**: a stability question comes first (unstable or unknown → safe stop); the score question separates >6 from ≥2 categories, the 6-point boundary (and >6 from one category), <6 and "not established"; the boundary and a missing score end in safe stops. Only stable + <6 reaches the deferred route. Unit and E2E tests |
 | 03 | Primary MR three-marker route loses low-risk and durable-repair conditions | CH-120 | todo |
 | 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | todo |
 | 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | todo |
@@ -47,8 +47,15 @@ listed below for the clinical editor.
 
 ## Outputs still gated
 
-Updated as the tasks land.
+| Algorithm | Gated output | Until |
+|---|---|---|
+| Cardiac tamponade (ESC 2025 Figure 12) | Any conclusion for unstable or unknown stability, a score of exactly 6 or >6 from one category, and a missing score | Clinical editor answers Q1–Q2 |
 
 ## Questions for the clinical editor
 
-Updated as the tasks land.
+1. **Tamponade, Figure 12 (ESC 2025, p. 3977):** the box prints a cumulative triage score **≥6**; the legend considers
+   immediate pericardiocentesis at **>6 points from at least two categories**. Which rule governs a score of exactly 6,
+   and a score >6 from a single category? (Valvia shows no conclusion for both until answered.)
+2. **Tamponade:** confirm the wording for an unstable patient (or unknown stability): which sentence of the treatment
+   text should the safe stop quote, and should the tree then point to drainage? Valvia added the stability question
+   as its own safety check; it is not a box of the figure.

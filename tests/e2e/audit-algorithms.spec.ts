@@ -52,3 +52,27 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
     await expect(page.locator('section#algorithm .fc-only-if')).toHaveText('Only when “Symptoms?” was answered “No”');
   });
 });
+
+test.describe('audit 02: tamponade never defers drainage without stability or at the score boundary', () => {
+  const url = 'pericardial-disease/cardiac-tamponade/';
+
+  test('asks about haemodynamic stability before the triage score', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'esc-management');
+    const open = algorithm.locator('[data-dt-path] > .dt-card').last();
+    await expect(open).toHaveAttribute('data-dt-node', 'stability');
+    await answer(algorithm, 'No, or not known');
+    await expect(open).toHaveAttribute('data-dt-state', 'end');
+    await expect(algorithm.locator('[data-dt-path] > .dt-card--stop')).toHaveCount(1);
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="postpone"]')).toHaveCount(0);
+  });
+
+  test('a score of exactly 6, or above 6 from one category, gets no conclusion', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'esc-management');
+    await answer(algorithm, 'Yes, stable');
+    await answer(algorithm, 'Exactly 6 points');
+    await expect(algorithm.locator('[data-dt-path] > .dt-card').last()).toHaveAttribute('data-dt-node', 'boundary');
+    await expect(algorithm.locator('[data-dt-path] > .dt-card--stop')).toHaveCount(1);
+  });
+});

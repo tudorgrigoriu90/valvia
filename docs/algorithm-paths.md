@@ -99,11 +99,14 @@ Topic `asymptomatic-severe-as` (draft) · ESC/EACTS VHD 2025, Figure 7, p. 4666 
 
 ### Management of cardiac tamponade (ESC 2025, Figure 12)
 
-Topic `cardiac-tamponade` (draft) · ESC myocarditis & pericarditis 2025, Figure 12, p. 3977 · 3 pathways
+Topic `cardiac-tamponade` (draft) · ESC myocarditis & pericarditis 2025, Figure 12, p. 3977 · 6 pathways
 
-1. High-risk features (cumulative triage score ≥6)? **Yes** → Improvement? **Yes** ⇒ **Outpatient follow-up**
-2. High-risk features (cumulative triage score ≥6)? **Yes** → Improvement? **No** ⇒ **Pericardial window**
-3. High-risk features (cumulative triage score ≥6)? **No** ⇒ **Postpone pericardiocentesis; empiric anti-inflammatory therapy**
+1. Haemodynamically stable? **Yes, stable** → High-risk features (cumulative triage score)? **More than 6 points from at least two categories** → Improvement? **Yes** ⇒ **Outpatient follow-up**
+2. Haemodynamically stable? **Yes, stable** → High-risk features (cumulative triage score)? **More than 6 points from at least two categories** → Improvement? **No** ⇒ **Pericardial window**
+3. Haemodynamically stable? **Yes, stable** → High-risk features (cumulative triage score)? **Exactly 6 points, or more than 6 points from one category only** ⇒ ⛔ no conclusion: **Score at the boundary where the figure and its legend differ**
+4. Haemodynamically stable? **Yes, stable** → High-risk features (cumulative triage score)? **Less than 6 points** ⇒ **Postpone pericardiocentesis; empiric anti-inflammatory therapy**
+5. Haemodynamically stable? **Yes, stable** → High-risk features (cumulative triage score)? **Score not established** ⇒ ⛔ no conclusion: **No conclusion without an established triage score**
+6. Haemodynamically stable? **No, or not known** ⇒ ⛔ no conclusion: **No deferred route for an unstable patient or unknown stability**
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 

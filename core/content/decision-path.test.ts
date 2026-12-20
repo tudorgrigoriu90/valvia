@@ -237,6 +237,38 @@ describe('ESC/EACTS 2025 Figure 7 (severe AS), audit 01', () => {
   });
 });
 
+describe('ESC 2025 Figure 12 (cardiac tamponade), audit 02', () => {
+  const topic = parse(
+    readFileSync(join(import.meta.dirname, '../../content/topics/cardiac-tamponade.yaml'), 'utf8'),
+  ) as {
+    blocks: { id: string; flowchart?: Flowchart }[];
+  };
+  const figure = topic.blocks.find((block) => block.id === 'esc-management')?.flowchart;
+  if (figure === undefined) throw new Error('Figure 12 flowchart missing');
+  const labels = (answers: number[]): string[] =>
+    walkPath(figure, answers).steps.flatMap((step) =>
+      step.node.kind === 'decision' && step.choice !== undefined ? [step.node.branches[step.choice]?.label ?? ''] : [],
+    );
+
+  it('is a valid graph', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+  });
+
+  it('defers drainage only for a stable patient with fewer than 6 points', () => {
+    const deferred = everyPath(figure).filter(({ end }) => end === 'postpone');
+    expect(deferred.map(({ answers }) => labels(answers))).toEqual([['Yes, stable', 'Less than 6 points']]);
+  });
+
+  it('ends unstable or unknown status, the 6-point boundary and a missing score in a safe stop', () => {
+    const stops = everyPath(figure).filter(({ end }) => ['unstable', 'boundary', 'no-score'].includes(end));
+    expect(stops.map(({ answers }) => labels(answers))).toEqual([
+      ['Yes, stable', 'Exactly 6 points, or more than 6 points from one category only'],
+      ['Yes, stable', 'Score not established'],
+      ['No, or not known'],
+    ]);
+  });
+});
+
 describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guideline p4673', () => {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics/primary-mr-intervention-thresholds.yaml'), 'utf8'),

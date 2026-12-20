@@ -77,16 +77,47 @@ blocks:
     flowchart:
       start: patient
       nodes:
-        - { id: patient, kind: step, text: Patient with definite diagnosis of cardiac tamponade, next: high-risk }
+        - { id: patient, kind: step, text: Patient with definite diagnosis of cardiac tamponade, next: stability }
+        - id: stability
+          kind: decision
+          text: Haemodynamically stable?
+          detail: >-
+            Valvia safety check (pre-launch audit 2026-12-20), not a box of the source figure: the deferred route is
+            offered only once stability is established.
+          branches:
+            - { label: 'Yes, stable', to: high-risk }
+            - { label: 'No, or not known', to: unstable }
+        - id: unstable
+          kind: outcome
+          stop: true
+          text: No deferred route for an unstable patient or unknown stability
+          detail: >-
+            Valvia does not offer the triage-score route here. Read the treatment of cardiac tamponade in the ESC 2025
+            guideline and the legend of Figure 12.
         - id: high-risk
           kind: decision
-          text: High-risk features (cumulative triage score ≥6)?
+          text: High-risk features (cumulative triage score)?
           detail: >-
             The triage score adds points for aetiology, clinical presentation and imaging (criteria listed with the source
-            figure). Immediate pericardiocentesis should be considered if there are >6 points from at least two categories.
+            figure; Valvia does not compute it). The figure box prints a cumulative score ≥6; its legend considers
+            immediate pericardiocentesis if there are >6 points from at least two categories.
           branches:
-            - { label: 'Yes', to: drainage }
-            - { label: 'No', to: postpone }
+            - { label: More than 6 points from at least two categories, to: drainage }
+            - { label: 'Exactly 6 points, or more than 6 points from one category only', to: boundary }
+            - { label: Less than 6 points, to: postpone }
+            - { label: Score not established, to: no-score }
+        - id: boundary
+          kind: outcome
+          stop: true
+          text: Score at the boundary where the figure and its legend differ
+          detail: >-
+            The figure box (≥6) and the legend (>6 from at least two categories) give different answers for this score.
+            Awaiting clinical review; read the source figure and its legend.
+        - id: no-score
+          kind: outcome
+          stop: true
+          text: No conclusion without an established triage score
+          detail: The score items are listed with the source figure; a missing item is not counted as zero.
         - { id: postpone, kind: outcome, text: Postpone pericardiocentesis; empiric anti-inflammatory therapy }
         - { id: drainage, kind: step, text: Pericardiocentesis with drainage, next: improvement }
         - id: improvement
