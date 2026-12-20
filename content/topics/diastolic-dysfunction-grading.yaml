@@ -11,7 +11,7 @@ blocks:
   - id: reduced-relaxation
     type: threshold-list
     tag: CRIT
-    title: 'Step 1: reduced e′ velocity'
+    title: 'Figure 2, diagnosing diastolic dysfunction. Step 1: reduced e′ velocity'
     values:
       - parameter: e-prime-septal
         context: diagnostic-criterion
@@ -61,7 +61,7 @@ blocks:
   - id: lap-markers
     type: threshold-list
     tag: CRIT
-    title: 'Step 2: markers of remodelling and elevated LA pressure'
+    title: 'Figure 2, step 2: markers of remodelling and elevated LA pressure'
     values:
       - parameter: e-over-e-prime-average
         context: diagnostic-criterion
@@ -143,7 +143,7 @@ blocks:
   - id: diagnosis
     type: criteria-checklist
     tag: CRIT
-    title: Diastolic dysfunction is present if
+    title: 'Figure 2: diastolic dysfunction is present if'
     criteria:
       - text: e′ is reduced and one or more step-2 markers are present
         citation:
@@ -160,7 +160,7 @@ blocks:
   - id: lap-algorithm
     type: algorithm-reference
     tag: ALG
-    title: Algorithm for estimating mean LA pressure in sinus rhythm
+    title: 'Figure 3, a separate question: estimating mean LA pressure in sinus rhythm'
     citation:
       source: ase-2025-diastolic-function
       locator:

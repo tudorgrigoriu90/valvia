@@ -29,15 +29,15 @@ listed below for the clinical editor.
 | 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | **fixed, awaiting clinical review**: after the second LV threshold group a "Low surgical risk?" question (Recommendation Table 3); only Yes shows "AV surgery may be considered" (Class IIb) and the repair-technique question; No or not known → safe stop. Class I routes unchanged. Unit and E2E tests |
 | 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | **fixed, awaiting clinical review**: answers by modality (exercise echo positive / negative / inconclusive, RHC instead, not performed); inconclusive → RHC with the PCWP criteria (text p. 566, Key Point 5); RHC not performed, inadequate or unresolved → safe stop; an indeterminate resting LAP is offered and leads to exercise testing (p. 556, Key Point 1). Unit and E2E tests. Checked against the ASE PDF fetched from asecho.org in this session |
 | 06 | Threshold operators lost in the main display | CH-123 | **fixed**: new `rangeOperator` on range values, shown before the range (`≥ 10–13 mm²`, `< 4–5 %`, `> 18–20 mmHg`, `≥ 20–25 %`) in the table, its accessible text and copied text; compared as different from a bare interval. Validation rule `value-direction` blocks any range whose "Printed as" caveat shows a direction; the scan found a fifth case (classical low-flow low-gradient AS, mean gradient `> 30–40 mmHg`). Unit and E2E tests |
-| 07 | H₂FPEF score 2 in two bands | CH-124 | todo |
+| 07 | H₂FPEF score 2 in two bands | CH-124 | **awaiting clinical review** (flagged): a note right after the score says a total of 2 falls in both printed bands and Valvia gives no single reading for 2; cited wording unchanged |
 | 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | todo |
-| 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-124 | todo |
+| 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-125 | todo |
 | 10 | Hancock I mitral 31 and 33 mm: mean gradient above peak | CH-126 | todo |
-| 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | todo |
+| 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | **awaiting clinical review** (flagged where the reader acts): caveat on the Table 14 severe EROA row and in the quantitation question (do not grade from EROA alone at exactly 0.40 cm²); the note now cites Table 14, the table on the page |
 | 12 | Two diastolic stress pages look like duplicates in search | CH-127 | todo |
-| 13 | Diastolic Figure 2 vs Figure 3 boundaries | CH-124 | todo |
+| 13 | Diastolic Figure 2 vs Figure 3 boundaries | CH-124 | **partly fixed, awaiting clinical review**: every heading names its figure and question (Figure 2 diagnosis steps, Figure 3 "a separate question" for LAP). The operators could not be checked against the drawn figures (image, not text) |
 | 14 | Endocarditis imaging indications modelled as alternatives | CH-128 | todo |
-| 15 | Cardio-oncology titles and scope; relative vs absolute change | CH-124 | todo |
+| 15 | Cardio-oncology titles and scope; relative vs absolute change | CH-124 | **fixed (scope), Table 3 deferred**: the strain block is titled as a treatment signal, not a CTRCD diagnosis, with "relative change, not percentage points"; a note says the ESC 2022 Table 3 classification is not entered; the children's page is titled by its actual scope (LA volume). Entering Table 3 needs the ESC 2022 PDF |
 | 16 | Society filter leaves orphan notes and algorithms | CH-129 | todo |
 | 17 | Three "Covered under" pages lead nowhere in some modes | CH-130 | todo |
 | 18 | Deep link in another category shows an empty reference area | CH-131 | todo |
@@ -71,3 +71,11 @@ listed below for the clinical editor.
 5. **HFpEF, Figure 9 (ASE 2025):** confirm the two additions taken from the text rather than the figure: inconclusive
    exercise echo → RHC (p. 566) and indeterminate resting LAP → diastolic exercise testing (p. 556); and whether a
    negative RHC should read "non-cardiac dyspnoea" as the figure's negative test does.
+6. **H₂FPEF (ASE 2025 p. 565):** which band does a total of 2 belong to (low 0–2 or intermediate 2–5)? Check against the
+   original score publication.
+7. **TR EROA (ASE 2017):** Table 14 (p. 350) grades ≥0.40 cm² as severe; Figure 31 (p. 352) prints >0.4 cm² severe and
+   0.2–0.4 cm² moderate. Which governs exactly 0.40 cm²? Is the VC ≥0.7 vs >0.7 difference in Figure 31 real?
+8. **Diastolic Figures 2 and 3 (ASE 2025 pp. 553–554):** check the operators of septal/lateral/average e′ and E/e′ in
+   both figures against the drawn originals (Valvia transcribed them as printed; the audit noted that 6 / 7 / 6.5 cm/s
+   and E/e′ 14 change category between the figures).
+9. **Cardio-oncology:** should Valvia add the ESC 2022 Table 3 classification (needs the ESC PDF supplied by a person)?

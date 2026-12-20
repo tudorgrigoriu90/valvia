@@ -11,7 +11,7 @@ blocks:
   - id: strain-surveillance
     type: threshold-list
     tag: INTV
-    title: Strain-guided surveillance during cancer therapy
+    title: 'Strain-guided surveillance during cancer therapy (a treatment signal, not a CTRCD diagnosis)'
     values:
       - parameter: gls-relative-decline
         context: intervention-threshold
@@ -22,11 +22,18 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - "Relative decline from the patient's baseline; it is reasonable to consider cardioprotective therapy whatever the change in LVEF."
+          - "Relative decline from the patient's baseline (per cent of the baseline value, not percentage points); it is reasonable to consider cardioprotective therapy whatever the change in LVEF."
         citation:
           source: ase-2025-strain
           locator:
             page: '1000'
+  - id: coverage
+    type: note
+    tag: METH
+    title: Not covered yet
+    text: >-
+      The ESC 2022 cardio-oncology classification of CTRCD (Table 3: symptomatic and asymptomatic, by severity) is not
+      entered in Valvia yet. This page holds the ASE 2025 strain surveillance signal and the 2014 ASE/EACVI definition.
   - id: surveillance-note
     type: note
     tag: METH

@@ -54,6 +54,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 'The integration algorithm (Figure 31, p. 352) prints severe EROA as >0.4 cm² and moderate as 0.2–0.4 cm²: at exactly 0.40 cm² (40 mm²) the two differ. Do not grade from EROA alone at this boundary; awaiting clinical review.'
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -353,7 +355,10 @@ blocks:
         - id: quantitate
           kind: decision
           text: Perform VC measurement, and quantitative PISA method whenever possible. Result?
-          detail: Clinical experience in quantitation of TR is much less than that with mitral and aortic regurgitation.
+          detail: >-
+            Clinical experience in quantitation of TR is much less than that with mitral and aortic regurgitation.
+            Boundary: Table 14 (p. 350) grades EROA ≥0.40 cm² as severe, this figure >0.4 cm²; at exactly 0.40 cm² the
+            two differ, so do not grade from EROA alone (awaiting clinical review).
           branches:
             - { label: 'VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL', to: mild }
             - { label: 'VC width 0.3–0.69 cm, EROA 0.2–0.4 cm², RVol 30–44 mL', to: moderate }
@@ -376,7 +381,7 @@ blocks:
         - >-
           VC width for severe TR is printed as ≥0.7 cm in the figure (its text layer reads >0.7 cm); the moderate range
           ends at 0.69 cm. Severe EROA is printed as >0.4 cm² while the moderate range ends at 0.4 cm²; flagged for
-          clinical review against Table 12.
+          clinical review against Table 14 (p. 350), the grading table on this page.
         - >-
           In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question
           and to the quantitation step.

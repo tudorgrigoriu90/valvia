@@ -432,8 +432,8 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-121 | Audit 04: AR (ESC/EACTS 2025 Figure 5), low-risk check before Class IIb on the second LV route | 0 | done | Clinical editor question Q4 |
 | CH-122 | Audit 05: HFpEF (ASE 2025 Figure 9), inconclusive exercise study | 0 | done | From the text p. 566 and p. 556 (PDF read in the session); clinical editor question Q5 |
 | CH-123 | Audit 06: directional thresholds keep their operator in the main display; scan of "printed as" notes | 0 | done | Five values; operators taken from the caveats already transcribed from the sources |
-| CH-124 | Audit 07, 09, 11, 13, 15: boundary and scope caveats where the reader acts | 0 | todo | Clinical editor questions |
-| CH-125 | Audit 08: prosthetic AVR tree, safe stops for discordant, boundary or unavailable values; one ratio label | 0 | todo | |
+| CH-124 | Audit 07, 11, 13, 15: boundary and scope caveats where the reader acts | 0 | done | Clinical editor questions Q6–Q9; audit 09 moved to CH-125 (same flowchart as 08) |
+| CH-125 | Audit 08 and 09: prosthetic AVR tree, safe stops for discordant, boundary or unavailable values; one ratio label; indexed EOA note defers to Table 7 (BMI) | 0 | todo | |
 | CH-126 | Audit 10: caution on inverted PG/MG catalogue rows and a build warning | 0 | todo | |
 | CH-127 | Audit 12: society and year in search results | 0 | todo | |
 | CH-128 | Audit 14: endocarditis imaging indications as independent questions | 0 | todo | |
@@ -683,3 +683,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-121 | Audit 04: AR Figure 5, "Low surgical risk?" (Recommendation Table 3) before "AV surgery may be considered" (Class IIb) and the repair question; No or not known → safe stop; unit and E2E tests | `CH-121: AR low-risk check before Class IIb surgery` |
 | 2026-12-20 | CH-122 | Audit 05: HFpEF Figure 9 answers by modality; inconclusive exercise echo → RHC with PCWP criteria (p. 566); indeterminate resting LAP → exercise testing (p. 556); no interpretable study → safe stop; unit and E2E tests | `CH-122: HFpEF inconclusive exercise study goes to RHC` |
 | 2026-12-20 | CH-123 | Audit 06: `rangeOperator` for directional thresholds printed as a range (schema, display, discrepancy signature), validation rule `value-direction`; applied to stress echo ΔEROA, ΔLVEF, ΔMPG, VA ECMO LVEF and LFLG AS mean gradient; unit and E2E tests | `CH-123: keep the direction of thresholds printed as ranges` |
+| 2026-12-20 | CH-124 | Audit 07, 11, 13, 15: H2FPEF boundary note at a total of 2; TR EROA 0.40 caveat on the Table 14 row and in the quantitation question, note cites Table 14; diastolic headings name Figure 2 / Figure 3; cardio-oncology strain signal titled as surveillance (relative change), coverage note for ESC 2022 Table 3, children's page titled by scope; content test | `CH-124: boundary and scope flags where the reader acts` |

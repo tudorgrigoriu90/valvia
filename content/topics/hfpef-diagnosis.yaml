@@ -176,6 +176,18 @@ blocks:
           source: ase-2025-diastolic-function
           locator:
             page: '565'
+  - id: h2fpef-boundary
+    type: note
+    tag: METH
+    title: 'H2FPEF score: boundary at a total of 2'
+    text: >-
+      As printed (p. 565), a total of 2 falls in both the low (0–2) and the intermediate (2–5) band. Valvia gives no
+      single reading for a total of 2 until clinical review; check the original H2FPEF publication cited by the
+      guideline.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        page: '565'
   - id: hfpef-algorithm
     type: algorithm-reference
     tag: ALG

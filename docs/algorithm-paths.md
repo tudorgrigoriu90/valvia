@@ -135,7 +135,7 @@ Topic `constriction-vs-restriction` (draft) · ESC myocarditis & pericarditis 20
 5. Definite diagnosis of constriction? **Yes** → Concomitant pericarditis? **No** ⇒ **Pericardiectomy** (Class I)
 6. Definite diagnosis of constriction? **No** ⇒ **Admission and cardiac catheterisation**
 
-### Algorithm for estimating mean LA pressure in sinus rhythm
+### Figure 3, a separate question: estimating mean LA pressure in sinus rhythm
 
 Topic `diastolic-dysfunction-grading` (draft) · ASE diastolic function & HFpEF 2025, Figure 3, p. 554 · 12 pathways
 
