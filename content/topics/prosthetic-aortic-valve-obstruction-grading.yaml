@@ -289,22 +289,49 @@ blocks:
           branches:
             - { label: 'Early peak: AT <100 ms, AT/ET <0.37', to: dvi-early }
             - { label: 'Late peak: AT >100 ms, AT/ET >0.37', to: dvi-late }
+            - {
+                label: 'AT and AT/ET discordant, at a boundary (AT 100 ms or AT/ET 0.37) or not measurable',
+                to: unclassified,
+              }
         - id: dvi-early
           kind: decision
           text: DVI?
+          detail: Doppler velocity index (LVOT VTI / prosthetic jet VTI), the velocity ratio (VR) rows of the table above.
           branches:
             - { label: ≥0.30, to: normal }
             - { label: 0.29–0.25, to: possible-stenosis }
+            - {
+                label: '<0.25 (discordant with an early peak), between the printed bands (e.g. 0.295) or not measurable',
+                to: unclassified,
+              }
         - id: dvi-late
           kind: decision
           text: DVI?
+          detail: Doppler velocity index (LVOT VTI / prosthetic jet VTI), the velocity ratio (VR) rows of the table above.
           branches:
             - { label: 0.29–0.25, to: possible-stenosis }
             - { label: <0.25, to: stenosis }
+            - {
+                label: '≥0.30 (discordant with a late peak), between the printed bands (e.g. 0.295) or not measurable',
+                to: unclassified,
+              }
+        - id: unclassified
+          kind: outcome
+          stop: true
+          text: No classification from Valvia for these measurements
+          detail: >-
+            The figure has no box for this combination; values are not rounded into a band. Check the measurements (an
+            improperly placed PW Doppler sample volume changes both DVI and EOA) and integrate at least one flow-dependent
+            (velocity or mean gradient) and one flow-independent (EOA or DVI) parameter, as in Table 5.
         - id: normal
           kind: outcome
           text: Normal AVR
           items: ['Indexed EOA >0.85 cm²/m²: high-flow state', 'Indexed EOA <0.85 cm²/m²: patient–prosthesis mismatch']
+          detail: >-
+            The figure's 0.85 cm²/m² split ignores body size and equality. Patient–prosthesis mismatch criteria (Table 7,
+            p. 20): normal >0.85, moderate 0.85–0.66, severe ≤0.65 cm²/m² if BMI <30 kg/m²; >0.70, 0.70–0.56, ≤0.55 cm²/m²
+            if BMI ≥30 kg/m²; only when valve structure and motion are normal and the measured EOA is within 1 SD of the
+            reference EOA. A high-flow state needs corroboration.
         - id: possible-stenosis
           kind: outcome
           text: Possible stenosis

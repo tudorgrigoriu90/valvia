@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-124: boundary and scope flags where the reader acts (audit 07, 11, 13, 15) |
-| Next task | CH-125: pre-launch audit 08 and 09, prosthetic AVR tree ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-125: prosthetic AVR safe stops and BMI-specific EOA criteria (audit 08, 09) |
+| Next task | CH-126: pre-launch audit 10, inverted PG/MG catalogue rows ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

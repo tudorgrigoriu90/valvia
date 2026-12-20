@@ -302,6 +302,31 @@ describe('ESC/EACTS 2025 Figure 5 (aortic regurgitation), audit 04', () => {
   });
 });
 
+describe('ASE 2024 Figure 13 (elevated prosthetic aortic jet velocity), audit 08', () => {
+  const figure = figureOf('prosthetic-aortic-valve-obstruction-grading', 'algorithm');
+  const labelsOf = (id: string): string[] => {
+    const node = figure.nodes.find((entry) => entry.id === id);
+    return node?.kind === 'decision' ? node.branches.map((branch) => branch.label) : [];
+  };
+
+  it('every question offers a route for boundary, discordant or unavailable values that ends in a safe stop', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+    for (const id of ['contour', 'dvi-early', 'dvi-late']) {
+      const node = figure.nodes.find((entry) => entry.id === id);
+      const stops =
+        node?.kind === 'decision' ? node.branches.map((branch) => figure.nodes.find((n) => n.id === branch.to)) : [];
+      expect(stops.some((target) => target?.kind === 'outcome' && target.stop === true)).toBe(true);
+    }
+  });
+
+  it('covers both DVI extremes on each contour and the AT/ET boundary values', () => {
+    expect(labelsOf('contour').at(-1)).toMatch(/AT 100 ms or AT\/ET 0\.37/);
+    expect(labelsOf('dvi-early').at(-1)).toMatch(/<0\.25/);
+    expect(labelsOf('dvi-late').at(-1)).toMatch(/≥0\.30/);
+    for (const id of ['dvi-early', 'dvi-late']) expect(labelsOf(id).at(-1)).toMatch(/0\.295/);
+  });
+});
+
 describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guideline p4673', () => {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics/primary-mr-intervention-thresholds.yaml'), 'utf8'),

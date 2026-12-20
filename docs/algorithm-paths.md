@@ -339,12 +339,15 @@ Topic `primary-mr-severity-grading` (draft) · ASE native regurgitation 2017, Fi
 
 ### Algorithm for evaluating an elevated prosthetic aortic jet velocity
 
-Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic valves 2024, Figure 13, p. 19 · 4 pathways
+Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic valves 2024, Figure 13, p. 19 · 7 pathways
 
 1. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **≥0.30** ⇒ **Normal AVR**
 2. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
-3. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
-4. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **<0.25** ⇒ **Stenosis**
+3. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **<0.25 (discordant with an early peak), between the printed bands (e.g. 0.295) or not measurable** ⇒ ⛔ no conclusion: **No classification from Valvia for these measurements**
+4. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
+5. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **<0.25** ⇒ **Stenosis**
+6. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **≥0.30 (discordant with a late peak), between the printed bands (e.g. 0.295) or not measurable** ⇒ ⛔ no conclusion: **No classification from Valvia for these measurements**
+7. Jet contour? **AT and AT/ET discordant, at a boundary (AT 100 ms or AT/ET 0.37) or not measurable** ⇒ ⛔ no conclusion: **No classification from Valvia for these measurements**
 
 ### Integrating multiple parameters of AR severity after aortic valve replacement (ASE 2024, Figure 16)
 

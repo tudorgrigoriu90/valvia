@@ -30,8 +30,8 @@ listed below for the clinical editor.
 | 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | **fixed, awaiting clinical review**: answers by modality (exercise echo positive / negative / inconclusive, RHC instead, not performed); inconclusive → RHC with the PCWP criteria (text p. 566, Key Point 5); RHC not performed, inadequate or unresolved → safe stop; an indeterminate resting LAP is offered and leads to exercise testing (p. 556, Key Point 1). Unit and E2E tests. Checked against the ASE PDF fetched from asecho.org in this session |
 | 06 | Threshold operators lost in the main display | CH-123 | **fixed**: new `rangeOperator` on range values, shown before the range (`≥ 10–13 mm²`, `< 4–5 %`, `> 18–20 mmHg`, `≥ 20–25 %`) in the table, its accessible text and copied text; compared as different from a bare interval. Validation rule `value-direction` blocks any range whose "Printed as" caveat shows a direction; the scan found a fifth case (classical low-flow low-gradient AS, mean gradient `> 30–40 mmHg`). Unit and E2E tests |
 | 07 | H₂FPEF score 2 in two bands | CH-124 | **awaiting clinical review** (flagged): a note right after the score says a total of 2 falls in both printed bands and Valvia gives no single reading for 2; cited wording unchanged |
-| 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | todo |
-| 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-125 | todo |
+| 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | **fixed, awaiting clinical review**: the contour question and both DVI questions offer a route for discordant, boundary (AT 100 ms, AT/ET 0.37), between-band (e.g. DVI 0.295) or unmeasurable values that ends in a safe stop with the measurement checks and the Table 5 integration rule; both DVI questions explain DVI = the VR rows of the table. Unit test |
+| 09 | Indexed EOA split ignores BMI (Table 7) and equality | CH-125 | **fixed (qualified), awaiting clinical review**: the Normal AVR box keeps the figure's wording and adds Table 7 (p. 20) PPM criteria by BMI with their prerequisites, read from the ASE 2024 PDF in this session; high flow needs corroboration |
 | 10 | Hancock I mitral 31 and 33 mm: mean gradient above peak | CH-126 | todo |
 | 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | **awaiting clinical review** (flagged where the reader acts): caveat on the Table 14 severe EROA row and in the quantitation question (do not grade from EROA alone at exactly 0.40 cm²); the note now cites Table 14, the table on the page |
 | 12 | Two diastolic stress pages look like duplicates in search | CH-127 | todo |
@@ -50,6 +50,7 @@ listed below for the clinical editor.
 | Algorithm | Gated output | Until |
 |---|---|---|
 | Primary MR (ESC/EACTS 2025 Figure 11) | Class IIa repair for LA dilatation when risk or centre is not established | Clinical editor answers Q3 |
+| Prosthetic AVR (ASE 2024 Figure 13) | Any class for discordant, boundary, between-band or unmeasurable AT, AT/ET or DVI | Clinical editor answers Q10 |
 | AR (ESC/EACTS 2025 Figure 5) | Class IIb surgery on the second LV route when surgical risk is not low or not known | Clinical editor answers Q4 |
 | Cardiac tamponade (ESC 2025 Figure 12) | Any conclusion for unstable or unknown stability, a score of exactly 6 or >6 from one category, and a missing score | Clinical editor answers Q1–Q2 |
 
@@ -79,3 +80,6 @@ listed below for the clinical editor.
    both figures against the drawn originals (Valvia transcribed them as printed; the audit noted that 6 / 7 / 6.5 cm/s
    and E/e′ 14 change category between the figures).
 9. **Cardio-oncology:** should Valvia add the ESC 2022 Table 3 classification (needs the ESC PDF supplied by a person)?
+10. **Prosthetic AVR, Figure 13 (ASE 2024):** confirm the safe stop for discordant or boundary AT / AT/ET and DVI values
+    (e.g. AT exactly 100 ms, AT/ET 0.37, DVI 0.295, an early peak with DVI <0.25), and whether the Normal AVR box
+    should keep the figure's ">0.85 / <0.85 cm²/m²" lines next to the Table 7 criteria by BMI.
