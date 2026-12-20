@@ -178,16 +178,29 @@ blocks:
           kind: decision
           text: LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²?
           branches:
-            - { label: 'Yes', to: surgery-class-iib }
+            - { label: 'Yes', to: low-risk }
             - { label: 'No', to: follow-up }
+        - id: low-risk
+          kind: decision
+          text: Low surgical risk?
+          detail: >-
+            Recommendation Table 3 limits this Class IIb recommendation to asymptomatic patients at low surgical risk; the
+            figure does not show this condition.
+          branches:
+            - { label: 'Yes', to: surgery-class-iib }
+            - { label: 'No, or not known', to: not-low-risk }
+        - id: not-low-risk
+          kind: outcome
+          stop: true
+          text: No recommendation from Valvia for these thresholds without low surgical risk
+          detail: The Class IIb recommendation applies only at low surgical risk (Recommendation Table 3); Heart Team review.
         - { id: surgery-class-i, kind: step, text: AV surgery, recommendationClass: I, next: valve-repair-candidate }
-        - {
-            id: surgery-class-iib,
-            kind: step,
-            text: AV surgery,
-            recommendationClass: IIb,
-            next: valve-repair-candidate,
-          }
+        - id: surgery-class-iib
+          kind: step
+          text: AV surgery may be considered
+          detail: Asymptomatic patient at low surgical risk (Recommendation Table 3).
+          recommendationClass: IIb
+          next: valve-repair-candidate
         - id: valve-repair-candidate
           kind: decision
           text: Good tissue quality, team expertise and young patient?

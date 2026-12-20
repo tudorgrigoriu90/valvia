@@ -26,7 +26,7 @@ listed below for the clinical editor.
 | 01 | Symptomatic severe AS can reach the asymptomatic surveillance outcome | CH-117, CH-118 | **fixed**: the Heart Team branch "Asymptomatic patients only" is offered only after Symptoms? No; changing that answer drops the result; the overview prints the restriction. Unit test: no path starting with symptoms present ends in surveillance; E2E `audit-algorithms.spec.ts` |
 | 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | **fixed (gated), awaiting clinical review**: a stability question comes first (unstable or unknown → safe stop); the score question separates >6 from ≥2 categories, the 6-point boundary (and >6 from one category), <6 and "not established"; the boundary and a missing score end in safe stops. Only stable + <6 reaches the deferred route. Unit and E2E tests |
 | 03 | Primary MR three-marker route loses low-risk and durable-repair conditions | CH-120 | **fixed, awaiting clinical review**: after "at least 3 markers" a question asks for low surgical risk and a likely durable repair (Recommendation Table 6); only Yes gives "Surgical MV repair" Class I with the qualifiers repeated; No or not known continues with the figure's other indications. The LA-dilatation route also asks for low risk at a Heart Valve Centre (else safe stop). Symptomatic and LV routes unchanged. Unit and E2E tests |
-| 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | todo |
+| 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | **fixed, awaiting clinical review**: after the second LV threshold group a "Low surgical risk?" question (Recommendation Table 3); only Yes shows "AV surgery may be considered" (Class IIb) and the repair-technique question; No or not known → safe stop. Class I routes unchanged. Unit and E2E tests |
 | 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | todo |
 | 06 | Threshold operators lost in the main display | CH-123 | todo |
 | 07 | H₂FPEF score 2 in two bands | CH-124 | todo |
@@ -50,6 +50,7 @@ listed below for the clinical editor.
 | Algorithm | Gated output | Until |
 |---|---|---|
 | Primary MR (ESC/EACTS 2025 Figure 11) | Class IIa repair for LA dilatation when risk or centre is not established | Clinical editor answers Q3 |
+| AR (ESC/EACTS 2025 Figure 5) | Class IIb surgery on the second LV route when surgical risk is not low or not known | Clinical editor answers Q4 |
 | Cardiac tamponade (ESC 2025 Figure 12) | Any conclusion for unstable or unknown stability, a score of exactly 6 or >6 from one category, and a missing score | Clinical editor answers Q1–Q2 |
 
 ## Questions for the clinical editor
@@ -64,3 +65,6 @@ listed below for the clinical editor.
    added (three markers: low surgical risk and durable repair likely; LA dilatation: low risk and Heart Valve Centre),
    and what a high-risk or unknown-risk patient with three markers should be shown (Valvia continues with the AF/SPAP
    and LA questions of the figure).
+4. **AR, Figure 5 / Recommendation Table 3 (ESC/EACTS 2025):** confirm the low-surgical-risk question before the Class
+   IIb route, and what a patient above the thresholds at higher or unknown risk should be shown (Valvia: safe stop,
+   Heart Team review).

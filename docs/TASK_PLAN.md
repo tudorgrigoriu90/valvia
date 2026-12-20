@@ -429,7 +429,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-118 | Audit 01: severe AS (ESC/EACTS 2025 Figure 7), surveillance after Heart Team only for asymptomatic patients | 0 | done | Restriction already in the source (dashed branch) and the topic note; now enforced with `onlyIf` |
 | CH-119 | Audit 02: tamponade (ESC 2025 Figure 12), stability gate before the delay route; the 6-point boundary withheld | 0 | done | Clinical editor questions Q1–Q2 in the disposition |
 | CH-120 | Audit 03: primary MR (ESC/EACTS 2025 Figure 11), three-marker route needs low risk and likely durable repair | 0 | done | Clinical editor question Q3; conditions from Recommendation Table 6 already transcribed on the page |
-| CH-121 | Audit 04: AR (ESC/EACTS 2025 Figure 5), low-risk check before Class IIb on the second LV route | 0 | todo | |
+| CH-121 | Audit 04: AR (ESC/EACTS 2025 Figure 5), low-risk check before Class IIb on the second LV route | 0 | done | Clinical editor question Q4 |
 | CH-122 | Audit 05: HFpEF (ASE 2025 Figure 9), inconclusive exercise study | 0 | todo | |
 | CH-123 | Audit 06: directional thresholds keep their operator in the main display; scan of "printed as" notes | 0 | todo | |
 | CH-124 | Audit 07, 09, 11, 13, 15: boundary and scope caveats where the reader acts | 0 | todo | Clinical editor questions |
@@ -680,3 +680,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-118 | Audit 01: severe AS Figure 7, the Heart Team → surveillance branch is offered only to asymptomatic patients (`onlyIf`); unit test over every symptomatic pathway, E2E for the restriction, answer revision and overview label | `CH-118: severe AS surveillance only for asymptomatic patients` |
 | 2026-12-20 | CH-119 | Audit 02: tamponade Figure 12 asks about haemodynamic stability first (unstable or unknown → safe stop); score answers split at the ≥6 / >6-from-two-categories conflict, with safe stops for the boundary and a missing score; only stable + <6 defers drainage | `CH-119: tamponade stability gate and score boundary safe stop` |
 | 2026-12-20 | CH-120 | Audit 03: primary MR Figure 11, eligibility questions from Recommendation Table 6 before the three-marker Class I repair (low risk, durable repair) and the LA-dilatation Class IIa repair (low risk, Heart Valve Centre; else safe stop); pathway test updated, E2E | `CH-120: primary MR eligibility before the three-marker repair` |
+| 2026-12-20 | CH-121 | Audit 04: AR Figure 5, "Low surgical risk?" (Recommendation Table 3) before "AV surgery may be considered" (Class IIb) and the repair question; No or not known → safe stop; unit and E2E tests | `CH-121: AR low-risk check before Class IIb surgery` |

@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-120: primary MR eligibility before the three-marker repair (audit 03) |
-| Next task | CH-121: pre-launch audit 04, AR low-risk check before Class IIb ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-121: AR low-risk check before Class IIb surgery (audit 04) |
+| Next task | CH-122: pre-launch audit 05, HFpEF inconclusive exercise study ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

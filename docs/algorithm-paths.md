@@ -8,7 +8,7 @@
 
 ### Management of patients with aortic regurgitation (ESC/EACTS 2025, Figure 5)
 
-Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 5, p. 4661 · 12 pathways
+Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 5, p. 4661 · 13 pathways
 
 1. Significant aortic root enlargement? **Yes** → Significant AR? **Yes** → Good tissue quality, team expertise and young patient? **Yes** ⇒ **VSARR and AV repair**
 2. Significant aortic root enlargement? **Yes** → Significant AR? **Yes** → Good tissue quality, team expertise and young patient? **No** ⇒ **Bentall**
@@ -18,10 +18,11 @@ Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 20
 6. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **Yes** → Eligible for surgery? **No** ⇒ **TAVI** (Class IIb)
 7. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **Yes** → Good tissue quality, team expertise and young patient? **Yes** ⇒ **AV repair** (Class IIa)
 8. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **Yes** → Good tissue quality, team expertise and young patient? **No** ⇒ **SAVR**
-9. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **Yes** → Good tissue quality, team expertise and young patient? **Yes** ⇒ **AV repair** (Class IIa)
-10. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **Yes** → Good tissue quality, team expertise and young patient? **No** ⇒ **SAVR**
-11. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **No** ⇒ **Follow-up**
-12. Significant aortic root enlargement? **No** → Severe AR? **No** ⇒ **Follow-up**
+9. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **Yes** → Low surgical risk? **Yes** → Good tissue quality, team expertise and young patient? **Yes** ⇒ **AV repair** (Class IIa)
+10. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **Yes** → Low surgical risk? **Yes** → Good tissue quality, team expertise and young patient? **No** ⇒ **SAVR**
+11. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **Yes** → Low surgical risk? **No, or not known** ⇒ ⛔ no conclusion: **No recommendation from Valvia for these thresholds without low surgical risk**
+12. Significant aortic root enlargement? **No** → Severe AR? **Yes** → Symptoms? **No** → LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²? **No** → LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²? **No** ⇒ **Follow-up**
+13. Significant aortic root enlargement? **No** → Severe AR? **No** ⇒ **Follow-up**
 
 ### Algorithm for integrating multiple parameters of AR severity
 

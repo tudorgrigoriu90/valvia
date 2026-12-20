@@ -269,6 +269,39 @@ describe('ESC 2025 Figure 12 (cardiac tamponade), audit 02', () => {
   });
 });
 
+describe('ESC/EACTS 2025 Figure 5 (aortic regurgitation), audit 04', () => {
+  const topic = parse(
+    readFileSync(
+      join(import.meta.dirname, '../../content/topics/aortic-regurgitation-intervention-thresholds.yaml'),
+      'utf8',
+    ),
+  ) as { blocks: { id: string; flowchart?: Flowchart }[] };
+  const figure = topic.blocks.find((block) => block.id === 'algorithm')?.flowchart;
+  if (figure === undefined) throw new Error('Figure 5 flowchart missing');
+  const nodesOf = (answers: number[]): string[] => walkPath(figure, answers).steps.map((step) => step.node.id);
+
+  it('is a valid graph', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+  });
+
+  it('reaches the Class IIb surgery and the repair question only after low surgical risk', () => {
+    const iib = everyPath(figure).filter(({ answers }) => nodesOf(answers).includes('surgery-class-iib'));
+    expect(iib.length).toBeGreaterThan(0);
+    for (const { answers } of iib) {
+      const nodes = nodesOf(answers);
+      expect(nodes.slice(nodes.indexOf('lv-early'), nodes.indexOf('surgery-class-iib'))).toEqual([
+        'lv-early',
+        'low-risk',
+      ]);
+    }
+  });
+
+  it('stops without a recommendation when low surgical risk is not established', () => {
+    const stops = everyPath(figure).filter(({ end }) => end === 'not-low-risk');
+    expect(stops.map(({ answers }) => nodesOf(answers).slice(-3))).toEqual([['lv-early', 'low-risk', 'not-low-risk']]);
+  });
+});
+
 describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guideline p4673', () => {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics/primary-mr-intervention-thresholds.yaml'), 'utf8'),

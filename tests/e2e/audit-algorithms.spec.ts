@@ -95,3 +95,25 @@ test.describe('audit 03: primary MR three-marker route needs low risk and a like
     await expect(algorithm.locator('[data-dt-path] > [data-dt-node="repair-class-i"]')).toHaveCount(0);
   });
 });
+
+test.describe('audit 04: AR Class IIb surgery only at low surgical risk', () => {
+  const url =
+    'valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-intervention-thresholds/';
+
+  test('unknown surgical risk stops before the class and the repair technique', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'algorithm');
+    const last = algorithm.locator('[data-dt-path] > .dt-card').last();
+    for (const label of ['No', 'Yes', 'No', 'No', 'Yes']) await answer(algorithm, label);
+    await expect(last).toHaveAttribute('data-dt-node', 'low-risk');
+    await answer(algorithm, 'No, or not known');
+    await expect(last).toHaveAttribute('data-dt-node', 'not-low-risk');
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="valve-repair-candidate"]')).toHaveCount(0);
+
+    await algorithm.locator('[data-dt-node="low-risk"]').getByRole('button', { name: 'Yes' }).click();
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="surgery-class-iib"] .dt-text')).toHaveText(
+      'AV surgery may be considered',
+    );
+    await expect(last).toHaveAttribute('data-dt-node', 'valve-repair-candidate');
+  });
+});
