@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-115: ASE 2017 regurgitation algorithms as decision trees |
+| Last completed task | CH-116: new logo and brand colours (navy and turquoise) |
 | Next task | CH-101: SonarCloud quality gate (older findings) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 

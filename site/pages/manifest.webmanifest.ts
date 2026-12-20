@@ -13,7 +13,7 @@ export const GET: APIRoute = () => {
     scope: withBase(base, '/'),
     display: 'standalone',
     background_color: '#f6f7f9',
-    theme_color: '#0b5c8c',
+    theme_color: '#0A2745',
     icons: [
       { src: withBase(base, 'icon.svg'), type: 'image/svg+xml', sizes: 'any', purpose: 'any' },
       { src: withBase(base, 'icon.svg'), type: 'image/svg+xml', sizes: 'any', purpose: 'maskable' },

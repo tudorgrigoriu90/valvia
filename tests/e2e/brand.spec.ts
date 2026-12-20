@@ -1,0 +1,38 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// CH-116: logo (trileaflet valve + V) and brand colours chosen by the product owner: deep navy #0A2745, muted turquoise #4FB7AE.
+
+const NAVY = 'rgb(10, 39, 69)';
+const TURQUOISE = 'rgb(79, 183, 174)';
+
+const fill = async (page: Page, part: string): Promise<string> =>
+  page
+    .locator(`.wordmark svg .logo__${part}`)
+    .first()
+    .evaluate((el) => getComputedStyle(el).fill);
+
+test('the header mark uses the brand navy and turquoise, and the wordmark is navy', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('./');
+  expect(await fill(page, 'ring')).toBe(NAVY);
+  expect(await fill(page, 'disc')).toBe(NAVY);
+  expect(await fill(page, 'leaflets')).toBe(TURQUOISE);
+  expect(await fill(page, 'cusp')).toBe('rgb(255, 255, 255)');
+  const wordmark = await page.locator('.wordmark').evaluate((el) => getComputedStyle(el).color);
+  expect(wordmark).toBe(NAVY);
+});
+
+test('in dark mode the mark gets a white ring, as on the app icon', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('./');
+  expect(await fill(page, 'ring')).toBe('rgb(255, 255, 255)');
+  expect(await fill(page, 'disc')).toBe(NAVY);
+});
+
+test('the app icon and manifest use the brand colours', async ({ request }) => {
+  const icon = await (await request.get('icon.svg')).text();
+  expect(icon).toContain('#0A2745');
+  expect(icon).toContain('#4FB7AE');
+  const manifest = (await (await request.get('manifest.webmanifest')).json()) as { theme_color: string };
+  expect(manifest.theme_color).toBe('#0A2745');
+});

@@ -1,7 +1,7 @@
 # Decision log
 
 > **Purpose:** product-owner and SME decisions that change how Valvia is built or governed.
-> **Audience:** everyone. **Last updated:** 2026-12-18
+> **Audience:** everyone. **Last updated:** 2026-12-20
 > Architecture decisions live in [`../adr/`](../adr/README.md). The SME's clinical decisions are summarised below; their full wording
 > and effect on the topic tree are in the [taxonomy](../product/valvia-taxonomy.md#sme-decisions-2-nov-2026).
 
@@ -17,6 +17,7 @@
 | PO-8 | 2026-11-29 | Product owner | **BSA:** use the DuBois formula **when the source does not specify** another formula (answers F8) | 14.2 note updated; documents that name another formula (e.g. Haycock in CHD) are followed; Valvia still computes no BSA; CH-76 |
 | PO-9 | 2026-11-29 | Product owner | **Prosthetic catalogue now:** list the normal Doppler values of every prosthesis in the ASE 2024 appendix (Tables A1–A7), grouped by position → bioprosthetic / mechanical / transcatheter → manufacturer → model → size | Supersedes the wait for publisher permission (CH-51); the product owner accepts the copyright risk; the permission request in the copyright assessment stays recommended; CH-79 to CH-84 |
 | PO-11 | 2026-12-18 | Product owner | **Algorithms on the page:** guideline algorithms (severity work-ups, management and decision flowcharts) are shown in Valvia, redrawn in Valvia's own format as flowcharts, instead of only linking to the figure | Supersedes SME decision 5 ("link to the source") and content-policy rule 4 for algorithms; the source figure is never copied or traced; the decision logic, thresholds and recommendation classes are transcribed from the figure's own text with its locator, every flowchart says it is redrawn and links to the original; screenshots were rejected because the ESC, EACVI and ASE documents are "All rights reserved"; hazard H15; CH-102 to CH-106 |
+| PO-12 | 2026-12-20 | Product owner | **Brand:** the logo is a trileaflet aortic valve seen en face whose commissures form a V, with brand colours deep navy #0A2745 and muted turquoise #4FB7AE | Replaces the open-heart mark (CH-93); used in the header, app icon, social preview and site colours; turquoise only as fill or on dark backgrounds, never as text on light ones; CH-116 |
 | PO-10 | 2026-11-30 | Product owner | **Index everything now:** every page may be indexed by search engines and AI crawlers, draft topics included | Reverses the no-indexing part of PO-3 and supersedes CH-59; draft pages keep the "Not yet clinically reviewed" label and banner, and page descriptions say to verify values against the guideline; hazard H10 updated; CH-94 to CH-98 |
 
 ## SME decisions (2 Nov 2026, TS-00.2)

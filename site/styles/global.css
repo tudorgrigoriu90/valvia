@@ -23,9 +23,17 @@
   --color-border: #d5d9e0;
   --color-text: #1a1d23;
   --color-text-muted: #4a5160;
-  --color-accent: #0b5c8c;
+  /* Brand (CH-116): deep navy and muted turquoise. Turquoise is never used for text on light backgrounds (2.4:1). */
+  --color-brand-navy: #0a2745;
+  --color-brand-turquoise: #4fb7ae;
+  --color-wordmark: var(--color-brand-navy);
+  --logo-ring: var(--color-brand-navy);
+  --logo-disc: var(--color-brand-navy);
+  --logo-leaflets: var(--color-brand-turquoise);
+  --logo-light: #ffffff;
+  --color-accent: #0a2745;
   --color-accent-contrast: #ffffff;
-  --color-focus: #0b5c8c;
+  --color-focus: #1f7a73;
   --color-warning-bg: #fff4d6;
   --color-warning-text: #5c3d00;
   --color-warning-border: #e6c65c;
@@ -34,21 +42,23 @@
   --color-society-esc: #9b1c2e;
   --color-society-ase: #1f4e9c;
   --color-society-joint: #5b3b8c;
-  --color-accent-soft: #e3eff7;
+  --color-accent-soft: #e4f4f2;
   --shadow-card: 0 1px 2px rgb(16 24 40 / 6%);
   --shadow-card-hover: 0 4px 14px rgb(16 24 40 / 10%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #0f1217;
-    --color-surface: #171b22;
-    --color-border: #2c333f;
+    --color-bg: #0b1622;
+    --color-surface: #12233a;
+    --color-border: #26394f;
     --color-text: #e8ebf0;
     --color-text-muted: #aab2bf;
-    --color-accent: #7cc4f0;
-    --color-accent-contrast: #0f1217;
-    --color-focus: #7cc4f0;
+    --color-wordmark: var(--color-text);
+    --logo-ring: #ffffff;
+    --color-accent: #4fb7ae;
+    --color-accent-contrast: #0a2745;
+    --color-focus: #4fb7ae;
     --color-warning-bg: #3a2c00;
     --color-warning-text: #ffe7a3;
     --color-warning-border: #7a5d00;
@@ -57,7 +67,7 @@
     --color-society-esc: #ff9aa8;
     --color-society-ase: #9cc2ff;
     --color-society-joint: #cdb0ff;
-    --color-accent-soft: #16324a;
+    --color-accent-soft: #123c3a;
     --shadow-card: none;
     --shadow-card-hover: 0 0 0 1px var(--color-accent);
   }
@@ -163,14 +173,33 @@ h2 {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: var(--color-text);
+  color: var(--color-wordmark);
   text-decoration: none;
 }
 
 .wordmark svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--color-accent);
+  width: 2rem;
+  height: 2rem;
+}
+
+.logo__ring {
+  fill: var(--logo-ring);
+}
+
+.logo__disc {
+  fill: var(--logo-disc);
+}
+
+.logo__leaflets {
+  fill: var(--logo-leaflets);
+}
+
+.logo__cusp {
+  fill: var(--logo-light);
+}
+
+.logo__commissures {
+  stroke: var(--logo-light);
 }
 
 .review-banner {

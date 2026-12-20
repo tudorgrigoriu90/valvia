@@ -1,13 +1,15 @@
 # Documentation and design assets
 
 > **Purpose:** sources of binary assets committed elsewhere, and how to regenerate them.
-> **Audience:** engineer, Claude Code sessions. **Last updated:** 2026-11-30
+> **Audience:** engineer, Claude Code sessions. **Last updated:** 2026-12-20
 
 | Source | Output | Used for |
 |---|---|---|
 | [`og-image.html`](og-image.html) | [`site/public/og-image.png`](../../site/public/og-image.png) (1200 × 630) | Link previews (`og:image`, `twitter:card`), CH-96 |
 
-The social preview repeats the logo ([`site/components/Logo.astro`](../../site/components/Logo.astro)) and the tagline. After
+The logo (PO-12, CH-116) is drawn by hand in a 100 × 100 SVG from the product owner's brand sheet; the same paths are in
+[`site/components/Logo.astro`](../../site/components/Logo.astro), [`site/public/icon.svg`](../../site/public/icon.svg) (white ring
+on navy) and the social preview, which also repeats the tagline. After
 changing either, render it again with the pre-installed Playwright Chromium:
 
 ```bash

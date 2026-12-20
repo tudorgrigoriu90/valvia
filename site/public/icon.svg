@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0b5c8c"/>
-  <g transform="translate(80 72) scale(11)">
-    <path d="M12.2 8.2C9.6 5.4 4.8 6.2 4.6 11c-.2 5.3 5.4 10.1 11.4 16 6-5.9 11.6-10.7 11.4-16-.2-4.8-5-5.6-7.6-2.8" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Valvia app icon (CH-116): the mark with a white ring on deep navy #0A2745; leaflets muted turquoise #4FB7AE. -->
+  <rect width="512" height="512" rx="112" fill="#0A2745"/>
+  <defs><clipPath id="i"><circle cx="50" cy="50" r="41"/></clipPath></defs>
+  <g transform="translate(76 76) scale(3.6)">
+    <circle cx="50" cy="50" r="48" fill="#ffffff"/>
+    <circle cx="50" cy="50" r="44" fill="#0A2745"/>
+    <g clip-path="url(#i)">
+      <path d="M21 21C24 13 76 13 79 21C81 27 77 33 68 39C61 44 56 46.5 50 46.5C44 46.5 39 44 32 39C23 33 19 27 21 21Z" fill="#ffffff"/>
+      <path d="M0 40H9C30 39 46 55 49.5 76V100H0Z M100 40H91C70 39 54 55 50.5 76V100H100Z" fill="#4FB7AE"/>
+      <path d="M6 40C30 39 46 55 49.5 76V100 M94 40C70 39 54 55 50.5 76V100" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+    </g>
   </g>
 </svg>

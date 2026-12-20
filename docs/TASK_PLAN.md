@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-19
+> **Last updated:** 2026-12-20
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -414,6 +414,7 @@ index every page now (PO-10) and Cloudflare Web Analytics (already supported by 
 | CH-113 | Site-wide interactive algorithms: every redrawn flowchart (24) is an interactive decision tree (pilot allow-list removed); schema `appliesTo` / `exclusions` shown before the first question; removed cards fade out, short connectors; generated pathway inventory `docs/algorithm-paths.md` (`npm run gen:algorithm-paths`, staleness test); algorithm audit and developer guide `docs/algorithms.md`; E2E walks every algorithm, keyboard use, two trees on one page | 0 | done | Product-owner request 2026-12-19 (site-wide decision trees) |
 | CH-114 | New interactive algorithms (draft, PO-3/PO-11): ASE 2025 diastolic Figure 3 (mean LAP in sinus rhythm, with exclusions) and Figure 9 (HFpEF diagnosis), replacing link-only blocks; pathway unit tests | 0 | done | Flagged for SME: Figure 3 gives no grade on the "none present" route; exclusions box ("MAC, MR, MS") vs legend wording; supplemental methods have no combining rule |
 | CH-115 | New interactive algorithms (draft): ASE 2017 native regurgitation Figures 18, 25, 31, 35 (MR, AR, TR, PR integration), replacing link-only blocks; pathway unit tests | 0 | done | Flagged for SME: indeterminate box placement (offered at the first question and at quantitation); TR VC ≥0.7 vs text layer >0.7 and EROA >0.4 vs moderate 0.2–0.4; MR mild VCW ≤0.3 in the figure vs <0.3 in the text |
+| CH-116 | Brand (PO-12): new mark (trileaflet aortic valve en face whose commissures form a V; navy ring, turquoise leaflets) in the header, app icon and social preview; brand tokens deep navy #0A2745 and muted turquoise #4FB7AE (accent, focus, soft backgrounds, navy-based dark theme, manifest and theme colours); E2E for logo colours, dark-mode ring, icon and manifest | 0 | done | Product-owner request 2026-12-20 with the brand sheet; turquoise is never text on light backgrounds (2.4:1) |
 | CH-99 | Runbook: Cloudflare Web Analytics and search-engine registration (Google Search Console, Bing Webmaster Tools) | 0 | done | Doing the steps needs the product owner (token, DNS verification) |
 
 ## Go-live follow-ups (found in TS-08.8)
@@ -649,3 +650,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-19 | CH-113 | All 24 redrawn algorithms interactive; `appliesTo` / `exclusions`; fade-out and connectors; pathway inventory generator and `docs/algorithm-paths.md`; audit and guide `docs/algorithms.md`; E2E for every algorithm, keyboard and multi-instance | `CH-113: interactive decision trees for every redrawn algorithm` |
 | 2026-12-19 | CH-114 | ASE 2025 Figure 3 (mean LAP, sinus rhythm) and Figure 9 (HFpEF) redrawn as interactive algorithms from the guideline PDF; pathway tests; inventory regenerated | `CH-114: ASE 2025 LAP and HFpEF algorithms as decision trees` |
 | 2026-12-19 | CH-115 | ASE 2017 MR, AR, TR and PR integration algorithms (Figures 18, 25, 31, 35) redrawn as interactive algorithms from the guideline PDF; pathway tests; inventory and algorithm guide updated | `CH-115: ASE 2017 regurgitation algorithms as decision trees` |
+| 2026-12-20 | CH-116 | New logo and brand colours from the product owner's brand sheet (PO-12): SVG mark redrawn from the sheet (header, app icon with white ring, 1200×630 social preview on white with a turquoise bar); tokens navy #0A2745 / turquoise #4FB7AE, navy accent and wordmark, teal focus, turquoise accent on a navy dark theme; theme colours and manifest; E2E brand checks, axe in both themes | `CH-116: new logo and brand colours (navy and turquoise)` |

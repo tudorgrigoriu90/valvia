@@ -19,7 +19,7 @@ Configuration: [`astro.config.mjs`](../astro.config.mjs). Base path and origin c
 
 ## Design tokens
 
-Colours are CSS custom properties on `:root`, redefined for dark mode; every text/background pair meets WCAG 2.2 AA
+Colours are CSS custom properties on `:root`, redefined for dark mode; brand colours (PO-12) are `--color-brand-navy` #0A2745 and `--color-brand-turquoise` #4FB7AE, and the logo parts take theirs from `--logo-*` tokens; every text/background pair meets WCAG 2.2 AA
 (checked by axe in `tests/e2e/layout.spec.ts`). Touch targets use `--touch-target` (44 px, NFR-01). System font stack only.
 While content is unreviewed, every page carries the review banner. Pages are indexed by search engines (decision PO-10).
 

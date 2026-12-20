@@ -1,14 +1,30 @@
 ---
-/** Valvia mark (CH-93): a heart drawn with an open top, which also reads as a V. Decorative; the wordmark text carries the name. */
+/**
+ * Valvia mark (CH-116, chosen by the product owner): a trileaflet aortic valve seen en face whose commissures form a V.
+ * Colours come from the brand tokens in global.css (navy ring and disc, turquoise leaflets, white cusp and commissures).
+ * Decorative; the wordmark text carries the name. Source drawing: docs/assets/README.md.
+ */
 ---
 
-<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-  <path
-    d="M12.2 8.2C9.6 5.4 4.8 6.2 4.6 11c-.2 5.3 5.4 10.1 11.4 16 6-5.9 11.6-10.7 11.4-16-.2-4.8-5-5.6-7.6-2.8"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.8"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  ></path>
+<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="valvia-logo-inner">
+      <circle cx="50" cy="50" r="41"></circle>
+    </clipPath>
+  </defs>
+  <circle class="logo__ring" cx="50" cy="50" r="48"></circle>
+  <circle class="logo__disc" cx="50" cy="50" r="44"></circle>
+  <g clip-path="url(#valvia-logo-inner)">
+    <path
+      class="logo__cusp"
+      d="M21 21C24 13 76 13 79 21C81 27 77 33 68 39C61 44 56 46.5 50 46.5C44 46.5 39 44 32 39C23 33 19 27 21 21Z"
+    ></path>
+    <path class="logo__leaflets" d="M0 40H9C30 39 46 55 49.5 76V100H0Z M100 40H91C70 39 54 55 50.5 76V100H100Z"></path>
+    <path
+      class="logo__commissures"
+      d="M6 40C30 39 46 55 49.5 76V100 M94 40C70 39 54 55 50.5 76V100"
+      fill="none"
+      stroke-width="4.5"
+    ></path>
+  </g>
 </svg>
