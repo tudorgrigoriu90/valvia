@@ -27,7 +27,7 @@ listed below for the clinical editor.
 | 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | **fixed (gated), awaiting clinical review**: a stability question comes first (unstable or unknown → safe stop); the score question separates >6 from ≥2 categories, the 6-point boundary (and >6 from one category), <6 and "not established"; the boundary and a missing score end in safe stops. Only stable + <6 reaches the deferred route. Unit and E2E tests |
 | 03 | Primary MR three-marker route loses low-risk and durable-repair conditions | CH-120 | **fixed, awaiting clinical review**: after "at least 3 markers" a question asks for low surgical risk and a likely durable repair (Recommendation Table 6); only Yes gives "Surgical MV repair" Class I with the qualifiers repeated; No or not known continues with the figure's other indications. The LA-dilatation route also asks for low risk at a Heart Valve Centre (else safe stop). Symptomatic and LV routes unchanged. Unit and E2E tests |
 | 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | **fixed, awaiting clinical review**: after the second LV threshold group a "Low surgical risk?" question (Recommendation Table 3); only Yes shows "AV surgery may be considered" (Class IIb) and the repair-technique question; No or not known → safe stop. Class I routes unchanged. Unit and E2E tests |
-| 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | todo |
+| 05 | HFpEF: no answer for an inconclusive exercise study | CH-122 | **fixed, awaiting clinical review**: answers by modality (exercise echo positive / negative / inconclusive, RHC instead, not performed); inconclusive → RHC with the PCWP criteria (text p. 566, Key Point 5); RHC not performed, inadequate or unresolved → safe stop; an indeterminate resting LAP is offered and leads to exercise testing (p. 556, Key Point 1). Unit and E2E tests. Checked against the ASE PDF fetched from asecho.org in this session |
 | 06 | Threshold operators lost in the main display | CH-123 | todo |
 | 07 | H₂FPEF score 2 in two bands | CH-124 | todo |
 | 08 | Prosthetic AVR tree: no route for discordant, boundary or unavailable values; VR vs DVI | CH-125 | todo |
@@ -68,3 +68,6 @@ listed below for the clinical editor.
 4. **AR, Figure 5 / Recommendation Table 3 (ESC/EACTS 2025):** confirm the low-surgical-risk question before the Class
    IIb route, and what a patient above the thresholds at higher or unknown risk should be shown (Valvia: safe stop,
    Heart Team review).
+5. **HFpEF, Figure 9 (ASE 2025):** confirm the two additions taken from the text rather than the figure: inconclusive
+   exercise echo → RHC (p. 566) and indeterminate resting LAP → diastolic exercise testing (p. 556); and whether a
+   negative RHC should read "non-cardiac dyspnoea" as the figure's negative test does.

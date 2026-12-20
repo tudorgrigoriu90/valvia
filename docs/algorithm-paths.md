@@ -219,11 +219,27 @@ Topic `hcm-lvot-obstruction` (draft) · ESC cardiomyopathies 2023, Figure 12, p.
 
 ### Algorithm for HFpEF diagnosis
 
-Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9, p. 564 · 3 pathways
+Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9, p. 564 · 19 pathways
 
 1. LAP by the algorithm for LAP estimation (Figure 3)? **LAP elevated** ⇒ **HFpEF confirmed**
-2. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Positive test** ⇒ **HFpEF confirmed**
-3. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Negative test** ⇒ **Non-cardiac dyspnoea**
+2. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo positive** ⇒ **HFpEF confirmed**
+3. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo negative** ⇒ **Non-cardiac dyspnoea**
+4. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Consistent with HFpEF** ⇒ **HFpEF confirmed**
+5. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Not consistent with HFpEF** ⇒ **Non-cardiac dyspnoea**
+6. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Not performed, inadequate or unresolved** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
+7. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Consistent with HFpEF** ⇒ **HFpEF confirmed**
+8. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Not consistent with HFpEF** ⇒ **Non-cardiac dyspnoea**
+9. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Not performed, inadequate or unresolved** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
+10. LAP by the algorithm for LAP estimation (Figure 3)? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Not performed or result not available** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
+11. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo positive** ⇒ **HFpEF confirmed**
+12. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo negative** ⇒ **Non-cardiac dyspnoea**
+13. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Consistent with HFpEF** ⇒ **HFpEF confirmed**
+14. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Not consistent with HFpEF** ⇒ **Non-cardiac dyspnoea**
+15. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Exercise echo inconclusive** → Right heart catheterization, with or without exercise **Not performed, inadequate or unresolved** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
+16. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Consistent with HFpEF** ⇒ **HFpEF confirmed**
+17. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Not consistent with HFpEF** ⇒ **Non-cardiac dyspnoea**
+18. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **RHC instead of exercise echo** → Right heart catheterization, with or without exercise **Not performed, inadequate or unresolved** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
+19. LAP by the algorithm for LAP estimation (Figure 3)? **LAP indeterminate by rest echo** → Diastolic exercise echo or RHC with or without exercise **Not performed or result not available** ⇒ ⛔ no conclusion: **No conclusion without an interpretable exercise or invasive study**
 
 ### Interpretation of dobutamine stress echo in low-flow, low-gradient AS with reduced LVEF
 

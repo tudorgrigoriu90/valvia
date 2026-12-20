@@ -434,11 +434,22 @@ describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p56
 
   it('reaches exactly the pathways of the source figure', () => {
     expect(checkFlowchart(figure)).toEqual([]);
-    expect(pathwayTable(figure)).toEqual([
-      ['LAP elevated', 'hfpef'],
-      ['Dyspnoea with LAP normal by rest echo / Positive test', 'hfpef'],
-      ['Dyspnoea with LAP normal by rest echo / Negative test', 'non-cardiac'],
-    ]);
+    // Audit 05: answers by modality; an inconclusive exercise study goes to RHC (text p566, Key Point 5) and an
+    // indeterminate resting LAP to exercise testing (p556, Key Point 1); no result → safe stop, never negative.
+    const normal = 'Dyspnoea with LAP normal by rest echo';
+    const indeterminate = 'LAP indeterminate by rest echo';
+    const exercise = (from: string): [string, string][] => [
+      [`${from} / Exercise echo positive`, 'hfpef'],
+      [`${from} / Exercise echo negative`, 'non-cardiac'],
+      [`${from} / Exercise echo inconclusive / Consistent with HFpEF`, 'hfpef'],
+      [`${from} / Exercise echo inconclusive / Not consistent with HFpEF`, 'non-cardiac'],
+      [`${from} / Exercise echo inconclusive / Not performed, inadequate or unresolved`, 'no-result'],
+      [`${from} / RHC instead of exercise echo / Consistent with HFpEF`, 'hfpef'],
+      [`${from} / RHC instead of exercise echo / Not consistent with HFpEF`, 'non-cardiac'],
+      [`${from} / RHC instead of exercise echo / Not performed, inadequate or unresolved`, 'no-result'],
+      [`${from} / Not performed or result not available`, 'no-result'],
+    ];
+    expect(pathwayTable(figure)).toEqual([['LAP elevated', 'hfpef'], ...exercise(normal), ...exercise(indeterminate)]);
   });
 });
 

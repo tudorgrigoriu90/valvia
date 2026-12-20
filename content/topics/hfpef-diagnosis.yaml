@@ -216,17 +216,40 @@ blocks:
           branches:
             - { label: LAP elevated, to: hfpef }
             - { label: Dyspnoea with LAP normal by rest echo, to: exercise }
+            - { label: LAP indeterminate by rest echo, to: exercise }
         - id: exercise
           kind: decision
           text: Diastolic exercise echo or RHC with or without exercise
+          detail: >-
+            Answer by modality. The text names diastolic exercise echocardiography as the next step; if it is inconclusive,
+            the next step should be right heart catheterization (p. 566). Diastolic exercise testing is also indicated with
+            indeterminate LV filling pressure at rest (p. 556). An inconclusive study is never a negative test.
           branches:
-            - { label: Positive test, to: hfpef }
-            - { label: Negative test, to: non-cardiac }
+            - { label: Exercise echo positive, to: hfpef }
+            - { label: Exercise echo negative, to: non-cardiac }
+            - { label: Exercise echo inconclusive, to: rhc }
+            - { label: RHC instead of exercise echo, to: rhc }
+            - { label: Not performed or result not available, to: no-result }
+        - id: rhc
+          kind: decision
+          text: Right heart catheterization, with or without exercise
+          detail: >-
+            PCWP >15 mm Hg at rest, or ≥25 mm Hg with exercise, measured at end-expiration, is consistent with the
+            diagnosis of HFpEF (p. 566).
+          branches:
+            - { label: Consistent with HFpEF, to: hfpef }
+            - { label: Not consistent with HFpEF, to: non-cardiac }
+            - { label: 'Not performed, inadequate or unresolved', to: no-result }
+        - id: no-result
+          kind: outcome
+          stop: true
+          text: No conclusion without an interpretable exercise or invasive study
+          detail: Neither HFpEF nor a non-cardiac cause can be concluded; a missing or inadequate study is not a negative test.
         - { id: hfpef, kind: outcome, text: HFpEF confirmed }
         - { id: non-cardiac, kind: outcome, text: Non-cardiac dyspnoea }
       notes:
         - >-
           AR, aortic regurgitation; AS, aortic stenosis; CAD, coronary artery disease; HCM, hypertrophic cardiomyopathy;
           HFpEF, heart failure with preserved ejection fraction; LAP, left atrial pressure; MR, mitral regurgitation;
-          MS, mitral stenosis; PH, pulmonary hypertension; RHC, right heart catheterization; TR, tricuspid
+          MS, mitral stenosis; PCWP, pulmonary capillary wedge pressure; PH, pulmonary hypertension; RHC, right heart catheterization; TR, tricuspid
           regurgitation.

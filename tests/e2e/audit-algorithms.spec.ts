@@ -117,3 +117,18 @@ test.describe('audit 04: AR Class IIb surgery only at low surgical risk', () => 
     await expect(last).toHaveAttribute('data-dt-node', 'valve-repair-candidate');
   });
 });
+
+test.describe('audit 05: HFpEF inconclusive exercise study', () => {
+  test('an inconclusive exercise echo leads to RHC, and no result ends without a conclusion', async ({ page }) => {
+    await page.goto('diastolic-function-and-filling-pressures/hfpef-diagnosis/');
+    const algorithm = tree(page, 'hfpef-algorithm');
+    const last = algorithm.locator('[data-dt-path] > .dt-card').last();
+    await answer(algorithm, 'Dyspnoea with LAP normal by rest echo');
+    await answer(algorithm, 'Exercise echo inconclusive');
+    await expect(last).toHaveAttribute('data-dt-node', 'rhc');
+    await answer(algorithm, 'Not performed, inadequate or unresolved');
+    await expect(last).toHaveAttribute('data-dt-node', 'no-result');
+    await expect(last).toHaveClass(/dt-card--stop/);
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="non-cardiac"]')).toHaveCount(0);
+  });
+});

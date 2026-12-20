@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-121: AR low-risk check before Class IIb surgery (audit 04) |
-| Next task | CH-122: pre-launch audit 05, HFpEF inconclusive exercise study ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-122: HFpEF inconclusive exercise study goes to RHC (audit 05) |
+| Next task | CH-123: pre-launch audit 06, threshold operators in the main display ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
