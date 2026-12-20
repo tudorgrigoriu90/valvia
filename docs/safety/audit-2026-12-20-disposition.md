@@ -41,9 +41,9 @@ listed below for the clinical editor.
 | 16 | Society filter leaves orphan notes and algorithms | CH-129 | **fixed**: the filter hides whole sections (values, notes, algorithms, citations) and their jump links when every citation is from the other society; sections citing both stay and filter their values; buttons show section counts; an empty page explains itself with a one-click "Show all"; the scope is printed under the buttons. Unit and E2E tests |
 | 17 | Three "Covered under" pages lead nowhere in some modes | CH-130 | **fixed**: "Covered under" destinations are never hidden by the category switch and each names the categories its values are for ("Values for: Stress echo"); a category none of them covers gets "No Children values for this topic in Valvia … not substitutes". E2E for the three audited pages |
 | 18 | Deep link in another category shows an empty reference area | CH-131 | **fixed**: the category notice carries "Show Stress echo values" (one action per category the page has), which switches category and keeps the anchor; inactive society filter and jump menu are hidden. Population is never changed silently. Marking cross-category recent items and search results is not done (see 19–21). E2E |
-| 19 | Stress table: context beside each value | CH-132 | todo |
-| 20 | Model search ignores the size | CH-132 | todo |
-| 21 | Review status should control release scope (release manifest) | CH-132 | todo |
+| 19 | Stress table: context beside each value | CH-132 | **fixed**: values re-read from EACVI/ASE 2017 Table 2 (p. 109); each row shows Context (lesion · protocol, e.g. "Mitral stenosis · dobutamine (DSE)"), Measurement, Criterion and Interpretation; stacked labelled cards at 360 px; grouped by lesion; title now "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses)"; sPAP and the post-repair row say "not specified" where the table gives no lesion or protocol. No number changed. Unit + E2E |
+| 20 | Model search ignores the size | CH-133 | todo |
+| 21 | Review status should control release scope (release manifest) | CH-134 | todo |
 
 ## Outputs still gated
 

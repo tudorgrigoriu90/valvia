@@ -336,6 +336,14 @@
             "$ref": "#/$defs/longText"
           }
         },
+        "setting": {
+          "description": "Threshold lists only: the clinical setting and protocol the value applies to, from the same source row (e.g. 'Mitral stenosis · exercise (ESE)'); shown in a Context column beside the value (audit 19).",
+          "$ref": "#/$defs/text"
+        },
+        "interpretation": {
+          "description": "Threshold lists only: what reaching the value indicates, as printed in the source row (e.g. 'Limited valve compliance or fixed stenosis'); shown in an Interpretation column beside the value (audit 19).",
+          "$ref": "#/$defs/text"
+        },
         "citation": {
           "$ref": "#/$defs/citation"
         }

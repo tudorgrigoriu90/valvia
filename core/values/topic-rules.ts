@@ -21,6 +21,7 @@ export interface ValueFinding {
     | 'value-modality'
     | 'value-range'
     | 'value-direction'
+    | 'value-columns'
     | 'value-sign'
     | 'grade-unknown'
     | 'grade-monotonic';
@@ -99,6 +100,18 @@ function checkValue({ value, path }: LocatedValue, parameter: Parameter): ValueF
     }
   }
   return findings;
+}
+
+/** Setting and interpretation are rendered only by threshold lists; elsewhere they would vanish silently (audit 19). */
+function checkColumns({ value, path }: LocatedValue): ValueFinding[] {
+  return (['setting', 'interpretation'] as const)
+    .filter((field) => value[field] !== undefined)
+    .map((field) => ({
+      path: [...path, field],
+      severity: 'error',
+      rule: 'value-columns',
+      message: `${field} is shown only in threshold lists: move it to a caveat or the value to a threshold list`,
+    }));
 }
 
 /** JSON with sorted keys, so qualifiers written in a different order still group together. */
@@ -189,6 +202,7 @@ export function checkTopicValues(topic: TopicNode, parameters: ReadonlyMap<strin
     for (const located of valuesOf(block, blockIndex)) {
       const parameter = parameters.get(located.value.parameter);
       if (parameter !== undefined) findings.push(...checkValue(located, parameter));
+      if (block.type !== 'threshold-list') findings.push(...checkColumns(located));
     }
     if (block.type === 'grading-table') findings.push(...checkGradingTable(block, blockIndex, parameters));
   });

@@ -2,7 +2,8 @@
  * Table models for value blocks (TS-04.3.1): grading tables (parameter/population rows × grade columns),
  * normal-range tables (parameter rows × population columns) and threshold lists. Values and units exactly as
  * published (decision PO-4): a parameter published in two units gets one row per unit. Caveats are numbered as
- * footnotes (TS-04.3.6).
+ * footnotes (TS-04.3.6). Threshold lists whose values carry a setting or interpretation become a four-column table
+ * so the protocol and meaning stay beside each value (audit 19).
  */
 import type { Parameter } from '../../schema/generated/parameter';
 import type { LoadedBlock, LoadedValue } from '../content/types';
@@ -42,10 +43,16 @@ export interface ThresholdItem extends TableValue {
   label: string;
   name: string;
   population: string;
+  /** Clinical setting and protocol shown beside the value ('' when not given; audit 19). */
+  setting: string;
+  /** What reaching the value indicates, as printed ('' when not given). */
+  interpretation: string;
 }
 
 export interface ThresholdList {
   items: ThresholdItem[];
+  /** True when any value has a setting or interpretation: render Context | Measurement | Criterion | Interpretation. */
+  columns: boolean;
   footnotes: string[];
 }
 
@@ -161,7 +168,10 @@ export function buildThresholdList(
       label: prepared.parameter.abbreviation ?? prepared.parameter.name,
       name: prepared.parameter.name,
       population: populationLabel(value.population),
+      setting: value.setting ?? '',
+      interpretation: value.interpretation ?? '',
     });
   }
-  return { items, footnotes: footnotes.list };
+  const columns = items.some((item) => item.setting !== '' || item.interpretation !== '');
+  return { items, columns, footnotes: footnotes.list };
 }

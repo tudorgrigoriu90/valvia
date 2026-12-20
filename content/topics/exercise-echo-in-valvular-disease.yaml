@@ -1,7 +1,7 @@
 id: exercise-echo-in-valvular-disease
 ref: '9.3'
 slug: exercise-echo-in-valvular-disease
-title: 'Exercise echo in valvular disease (MR, MS, AS, AR)'
+title: 'Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses)'
 parent: stress-echocardiography
 order: 2
 population: adult
@@ -24,26 +24,10 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
+        setting: 'MR patients · exercise (ESE)'
+        interpretation: 'Dynamic mitral regurgitation'
         caveats:
-          - 'Printed as ΔEROA ≥ 10–13 mm²: dynamic mitral regurgitation.'
-          - MR patients; exercise stress echo.
-        citation:
-          source: eacvi-ase-2017-stress-echo-non-ischaemic
-          locator:
-            table: '2'
-            page: '109'
-      - parameter: spap
-        context: diagnostic-criterion
-        operator: '>='
-        value: 60
-        unit: mmHg
-        modality: Echo
-        technique: stress
-        population:
-          ageGroup: adult
-        caveats:
-          - Exercise-induced systolic pulmonary hypertension.
-          - Exercise stress echo.
+          - 'Printed as ΔEROA ≥ 10–13 mm².'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -60,9 +44,10 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
+        setting: 'Primary MR, AR · exercise (ESE)'
+        interpretation: 'Inadequate contractile reserve'
         caveats:
-          - 'Printed as ΔLVEF < 4–5%: inadequate contractile reserve in primary MR and AR.'
-          - Exercise stress echo.
+          - 'Printed as ΔLVEF < 4–5%.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -77,9 +62,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - Inadequate contractile reserve in primary MR.
-          - Exercise stress echo.
+        setting: 'Primary MR · exercise (ESE)'
+        interpretation: 'Inadequate contractile reserve'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -94,9 +78,24 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - RV dysfunction in primary MR.
-          - Exercise stress echo.
+        setting: 'Primary MR · exercise (ESE)'
+        interpretation: 'RV dysfunction'
+        citation:
+          source: eacvi-ase-2017-stress-echo-non-ischaemic
+          locator:
+            table: '2'
+            page: '109'
+      - parameter: spap
+        context: diagnostic-criterion
+        operator: '>='
+        value: 60
+        unit: mmHg
+        modality: Echo
+        technique: stress
+        population:
+          ageGroup: adult
+        setting: 'Lesion not specified in the table · exercise (ESE)'
+        interpretation: 'Systolic pulmonary hypertension'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -111,9 +110,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - 'Mitral stenosis: limited valve compliance or fixed stenosis.'
-          - Exercise stress echo.
+        setting: 'Mitral stenosis · exercise (ESE)'
+        interpretation: 'Limited valve compliance or fixed stenosis'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -128,9 +126,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - 'Mitral stenosis: limited valve compliance or fixed stenosis.'
-          - Dobutamine stress echo.
+        setting: 'Mitral stenosis · dobutamine (DSE)'
+        interpretation: 'Limited valve compliance or fixed stenosis'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -147,9 +144,10 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
+        setting: 'Aortic stenosis · exercise (ESE)'
+        interpretation: 'Limited valve compliance or fixed stenosis'
         caveats:
-          - 'Printed as ΔMPG > 18–20 mmHg: aortic stenosis, limited valve compliance or fixed stenosis.'
-          - Exercise stress echo.
+          - 'Printed as ΔMPG > 18–20 mmHg.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -164,9 +162,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - 'Mitral valve prosthesis: prosthesis dysfunction or patient–prosthesis mismatch.'
-          - Exercise or dobutamine stress echo.
+        setting: 'Mitral valve prosthesis · exercise or dobutamine (ESE or DSE)'
+        interpretation: 'Prosthesis dysfunction or patient–prosthesis mismatch'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -181,9 +178,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - 'Aortic valve prosthesis: prosthesis dysfunction or patient–prosthesis mismatch.'
-          - Exercise or dobutamine stress echo.
+        setting: 'Aortic valve prosthesis · exercise or dobutamine (ESE or DSE)'
+        interpretation: 'Prosthesis dysfunction or patient–prosthesis mismatch'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -198,8 +194,8 @@ blocks:
         technique: stress
         population:
           ageGroup: adult
-        caveats:
-          - Functional mitral stenosis after mitral valve repair.
+        setting: 'After mitral valve repair · protocol not specified'
+        interpretation: 'Functional mitral stenosis'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:

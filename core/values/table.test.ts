@@ -255,6 +255,43 @@ describe('buildNormalRangeTable', () => {
 });
 
 describe('buildThresholdList', () => {
+  it('carries context and interpretation beside each value and switches to columns when any value has them (audit 19)', () => {
+    const block = (values: LoadedValue[]) =>
+      ({ id: 't', type: 'threshold-list', tag: 'CRIT', values }) as unknown as Extract<
+        LoadedBlock,
+        { type: 'threshold-list' }
+      >;
+    const plain = value({
+      parameter: 'vcw',
+      context: 'diagnostic-criterion',
+      operator: '>',
+      unit: 'mm',
+      published: { value: '7' },
+      population: { ageGroup: 'adult' },
+    });
+    const withContext = value({
+      parameter: 'vcw',
+      context: 'diagnostic-criterion',
+      operator: '>',
+      unit: 'mm',
+      published: { value: '15' },
+      population: { ageGroup: 'adult' },
+      setting: 'Mitral stenosis · exercise (ESE)',
+      interpretation: 'Limited valve compliance or fixed stenosis',
+    });
+    expect(buildThresholdList(block([plain]), PARAMETERS).columns).toBe(false);
+    const list = buildThresholdList(block([withContext, plain]), PARAMETERS);
+    expect(list.columns).toBe(true);
+    expect(list.items).toEqual([
+      expect.objectContaining({
+        text: '> 15 mm',
+        setting: 'Mitral stenosis · exercise (ESE)',
+        interpretation: 'Limited valve compliance or fixed stenosis',
+      }),
+      expect.objectContaining({ text: '> 7 mm', setting: '', interpretation: '' }),
+    ]);
+  });
+
   it('lists each value with parameter, published text with unit, grade and population', () => {
     const list = buildThresholdList(
       {

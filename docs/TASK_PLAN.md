@@ -440,7 +440,9 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-129 | Audit 16: society filter hides whole source blocks (notes, algorithms) | 0 | done | |
 | CH-130 | Audit 17: "Covered under" pages always show a destination or a coverage statement | 0 | done | |
 | CH-131 | Audit 18: deep link into another category offers "Show … values" | 0 | done | Recent items and search results not yet marked with their category |
-| CH-132 | Audit 19, 20, 21: stress table layout, size-aware model search, release manifest | 0 | todo | Larger design work; 21 needs a product-owner decision |
+| CH-132 | Audit 19: stress threshold table with Context, Measurement, Criterion, Interpretation | 0 | done | |
+| CH-133 | Audit 20: size-aware model search with a row anchor | 0 | todo | |
+| CH-134 | Audit 21: release manifest and review-status gating (disposition) | 0 | todo | Needs a product-owner decision |
 
 ## Go-live follow-ups (found in TS-08.8)
 
@@ -691,3 +693,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-129 | Audit 16: society filter hides whole sections and jump links citing only the other society, section counts on the buttons, scope line, empty-page notice with Show all; unit and E2E tests | `CH-129: society filter governs whole sections` |
 | 2026-12-20 | CH-130 | Audit 17: "Covered under" destinations stay visible in every category with "Values for: …", and a category without coverage gets an explicit statement; E2E | `CH-130: Covered under pages always lead somewhere` |
 | 2026-12-20 | CH-131 | Audit 18: category notice with "Show … values" actions that keep the anchor; society filter and jump menu hidden on a page with nothing in the chosen category; E2E | `CH-131: one-click switch for pages opened in another category` |
+| 2026-12-20 | CH-132 | Audit 19: schema `setting` and `interpretation` (threshold lists only, rule `value-columns`); threshold lists with them render as a Context, Measurement, Criterion, Interpretation table that stacks into labelled cards at phone width; stress valvular cut-offs re-read from EACVI/ASE 2017 Table 2 p. 109, grouped by lesion, title names dobutamine and prostheses; no number changed | `CH-132: stress table keeps lesion and protocol beside each value` |

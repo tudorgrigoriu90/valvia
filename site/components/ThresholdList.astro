@@ -1,6 +1,8 @@
 ---
 import type { LoadedBlock, LoadedValue } from '../../core/content/types';
 import { rowAnchors } from '../../core/navigation/anchors';
+import { valueCategory } from '../../core/population/category';
+import { societiesOf } from '../../core/values/society';
 import { buildThresholdList } from '../../core/values/table';
 import { getContent } from '../lib/content';
 import Footnotes from './Footnotes.astro';
@@ -20,18 +22,56 @@ const itemIds = rowAnchors(
   block.id,
   anchors,
 );
+const rowSocieties = (value: LoadedValue): string =>
+  societiesOf(bundle.sources.get(value.citation.source)?.issuers ?? []).join(' ');
 ---
 
-<ul class="threshold-list">
-  {list.items.map((item, index) => (
-    <li id={itemIds[index]}>
-      <span class="threshold-list__parameter">
-        <abbr title={item.name}>{item.label}</abbr>
-        {item.population !== '' && <span class="population">{item.population}</span>}
-      </span>
-      <ValueText entry={item} blockId={block.id} differs={differing.has(item.value)} />
-      {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
-    </li>
-  ))}
-</ul>
+{list.columns ? (
+  <table class="threshold-table">
+    <caption class="visually-hidden">{label}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Context</th>
+        <th scope="col">Measurement</th>
+        <th scope="col">Criterion</th>
+        <th scope="col">Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {list.items.map((item, index) => (
+        <tr
+          id={itemIds[index]}
+          data-value-category={valueCategory(item.value)}
+          data-societies={rowSocieties(item.value)}
+        >
+          <td data-label="Context">
+            {item.setting === '' ? <span class="threshold-table__none">Not specified</span> : item.setting}
+            {item.population !== '' && <span class="population">{item.population}</span>}
+          </td>
+          <th scope="row" data-label="Measurement">
+            <abbr title={item.name}>{item.label}</abbr>
+            {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
+          </th>
+          <td data-label="Criterion">
+            <ValueText entry={item} blockId={block.id} differs={differing.has(item.value)} />
+          </td>
+          <td data-label="Interpretation">{item.interpretation}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+) : (
+  <ul class="threshold-list">
+    {list.items.map((item, index) => (
+      <li id={itemIds[index]}>
+        <span class="threshold-list__parameter">
+          <abbr title={item.name}>{item.label}</abbr>
+          {item.population !== '' && <span class="population">{item.population}</span>}
+        </span>
+        <ValueText entry={item} blockId={block.id} differs={differing.has(item.value)} />
+        {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
+      </li>
+    ))}
+  </ul>
+)}
 <Footnotes notes={list.footnotes} blockId={block.id} label={label} />

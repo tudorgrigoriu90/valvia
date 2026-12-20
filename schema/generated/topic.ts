@@ -129,6 +129,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -227,6 +235,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -325,6 +341,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -423,6 +447,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -521,6 +553,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -619,6 +659,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 } & {
   /**
@@ -717,6 +765,14 @@ export type Value = {
    * Items: Non-empty text that may span lines (notes, caveats).
    */
   caveats?: string[];
+  /**
+   * Non-empty single-line text.
+   */
+  setting?: string;
+  /**
+   * Non-empty single-line text.
+   */
+  interpretation?: string;
   citation: Citation;
 };
 export type FlowchartNode = {

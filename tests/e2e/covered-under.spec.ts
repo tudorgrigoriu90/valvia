@@ -40,7 +40,7 @@ test('a Stress echo page opened in Adults offers "Show Stress echo values" and k
     .getByRole('button', { name: 'Show Stress echo values' });
   await expect(action).toBeVisible();
   await action.click();
-  await expect(page.locator('#valvular-cut-offs .threshold-list')).toBeVisible();
+  await expect(page.locator('#valvular-cut-offs .threshold-table')).toBeVisible();
   await expect(
     page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Stress echo' }),
   ).toHaveAttribute('aria-pressed', 'true');

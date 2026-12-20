@@ -94,6 +94,8 @@ One published number or range. Values live inside content blocks of leaf topics 
 | `value` | unless `range` | the published number (not allowed with `range`) |
 | `min`, `max` | with `range` | the published range ends (not allowed otherwise) |
 | `rangeOperator` | no (range only) | `<`, `<=`, `>`, `>=` when the source prints a directional threshold as a range of proposed cut-offs (`≥ 10–13 mm²`); shown with the operator before the range and compared as different from the bare interval. Required when a caveat says "Printed as … ≥ 10–13 …" (rule `value-direction`, audit 06) |
+| `setting` | no (threshold lists only) | Clinical setting and protocol from the same source row (`Mitral stenosis · exercise (ESE)`); shown in a **Context** column beside the value. Use it when one parameter appears several times with different lesions or protocols (audit 19). Rule `value-columns` rejects it outside a threshold list, where it would not be shown |
+| `interpretation` | no (threshold lists only) | What reaching the value indicates, as printed in the source row (`Limited valve compliance or fixed stenosis`); shown in an **Interpretation** column. Same rule as `setting` |
 | `minExclusive`, `maxExclusive` | no (range only) | `true` when the source prints `> min` or `< max`; shown as `> 5.8 to ≤ 6.3`. Default: both bounds inclusive, shown as `5.4–5.8` |
 | `unit` | yes | unit as published |
 | `modality` | yes | `Echo` · `CT` · `CMR`; must be one of the parameter's `modalities` (TS-02.2.6, `core/values/modality.ts`) |

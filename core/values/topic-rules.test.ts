@@ -113,6 +113,20 @@ describe('checkTopicValues: per-value rules', () => {
     expect(checkTopicValues(topic([grading([kept, plain])]), PARAMETERS)).toEqual([]);
   });
 
+  it('rejects a context or interpretation outside a threshold list, where it would not be shown (audit 19)', () => {
+    const shown = value({ setting: 'Mitral stenosis · exercise (ESE)', interpretation: 'Fixed stenosis' });
+    expect(checkTopicValues(topic([grading([shown])]), PARAMETERS)).toEqual([
+      expect.objectContaining({
+        path: ['blocks', 0, 'values', 0, 'setting'],
+        rule: 'value-columns',
+        message: 'setting is shown only in threshold lists: move it to a caveat or the value to a threshold list',
+      }),
+      expect.objectContaining({ path: ['blocks', 0, 'values', 0, 'interpretation'], rule: 'value-columns' }),
+    ]);
+    const list: Block = { id: 'cut-offs', type: 'threshold-list', tag: 'CRIT', values: [shown] };
+    expect(checkTopicValues(topic([list]), PARAMETERS)).toEqual([]);
+  });
+
   it('rejects negative numbers for quantities that cannot be negative, but allows negative strain', () => {
     expect(checkTopicValues(topic([grading([value({ value: -0.1 })])]), PARAMETERS)).toEqual([
       expect.objectContaining({
