@@ -100,12 +100,20 @@ blocks:
         - { id: rejected, kind: outcome, text: IE rejected }
         - id: definite
           kind: decision
-          text: 'Definite IE: further imaging according to the clinical situation'
+          text: 'Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive?'
+          detail: >-
+            The cardiac and the extracardiac indication are independent: both can apply. Valvia asks them one after the
+            other; the figure draws them side by side.
           branches:
-            - { label: Suspected paravalvular complications and TOE inconclusive, to: cardiac-cta }
-            - { label: Symptoms suggesting extracardiac complications, to: imaging-symptoms }
-            - { label: No symptoms suggesting extracardiac complications, to: imaging-no-symptoms }
-        - { id: cardiac-cta, kind: outcome, text: Cardiac CTA, recommendationClass: I }
+            - { label: 'Yes', to: cardiac-cta }
+            - { label: 'No', to: extracardiac }
+        - { id: cardiac-cta, kind: step, text: Cardiac CTA, recommendationClass: I, next: extracardiac }
+        - id: extracardiac
+          kind: decision
+          text: Symptoms suggesting extracardiac complications?
+          branches:
+            - { label: 'Yes', to: imaging-symptoms }
+            - { label: 'No', to: imaging-no-symptoms }
         - id: imaging-symptoms
           kind: outcome
           text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'
@@ -162,12 +170,20 @@ blocks:
         - { id: rejected, kind: outcome, text: IE rejected }
         - id: definite
           kind: decision
-          text: 'Definite IE: further imaging according to the clinical situation'
+          text: 'Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive?'
+          detail: >-
+            The cardiac and the extracardiac indication are independent: both can apply. Valvia asks them one after the
+            other; the figure draws them side by side.
           branches:
-            - { label: Suspected paravalvular complications and TOE inconclusive, to: cardiac-cta }
-            - { label: Symptoms suggesting extracardiac complications, to: imaging-symptoms }
-            - { label: No symptoms suggesting extracardiac complications, to: imaging-no-symptoms }
-        - { id: cardiac-cta, kind: outcome, text: Cardiac CTA, recommendationClass: I }
+            - { label: 'Yes', to: cardiac-cta }
+            - { label: 'No', to: extracardiac }
+        - { id: cardiac-cta, kind: step, text: Cardiac CTA, recommendationClass: I, next: extracardiac }
+        - id: extracardiac
+          kind: decision
+          text: Symptoms suggesting extracardiac complications?
+          branches:
+            - { label: 'Yes', to: imaging-symptoms }
+            - { label: 'No', to: imaging-no-symptoms }
         - id: imaging-symptoms
           kind: outcome
           text: 'Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)'

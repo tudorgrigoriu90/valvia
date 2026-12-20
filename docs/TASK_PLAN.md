@@ -436,7 +436,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-125 | Audit 08 and 09: prosthetic AVR tree, safe stops for discordant, boundary or unavailable values; one ratio label; indexed EOA note defers to Table 7 (BMI) | 0 | done | ASE 2024 PDF read in the session (Table 7 p. 20, Figure 13 legend); clinical editor question Q10 |
 | CH-126 | Audit 10: caution on inverted PG/MG catalogue rows and a build warning | 0 | done | Rule blocks the build unless the row is flagged; clinical editor question Q11 |
 | CH-127 | Audit 12: society and year in search results | 0 | done | |
-| CH-128 | Audit 14: endocarditis imaging indications as independent questions | 0 | todo | |
+| CH-128 | Audit 14: endocarditis imaging indications as independent questions | 0 | done | Clinical editor question Q12 |
 | CH-129 | Audit 16: society filter hides whole source blocks (notes, algorithms) | 0 | todo | |
 | CH-130 | Audit 17: "Covered under" pages always show a destination or a coverage statement | 0 | todo | |
 | CH-131 | Audit 18: deep link into another category offers "Show … values" | 0 | todo | |
@@ -687,3 +687,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-125 | Audit 08, 09: prosthetic AVR Figure 13 safe stops for discordant, boundary, between-band or unmeasurable AT, AT/ET and DVI; DVI explained as the table's VR rows; Normal AVR box qualified with Table 7 PPM criteria by BMI; unit test | `CH-125: prosthetic AVR safe stops and BMI-specific EOA criteria` |
 | 2026-12-20 | CH-126 | Audit 10: catalogue rule `gradient-order` (mean gradient above the peak of the same statistic needs an "under verification" caveat); Hancock I mitral 31 and 33 mm flagged, values checked against Table A5 and kept; unit and E2E tests | `CH-126: flag catalogue rows whose mean gradient exceeds the peak` |
 | 2026-12-20 | CH-127 | Audit 12: search results show the society and year of the cited documents (Pagefind `sources` meta); the two diastolic stress pages are titled with their document and year; unit and E2E tests | `CH-127: society and year in search results` |
+| 2026-12-20 | CH-128 | Audit 14: ESC 2023 IE Figures 5 and 6, the cardiac (CTA) and extracardiac imaging indications after definite IE asked one after the other so both can apply; unit test | `CH-128: endocarditis imaging indications can both apply` |

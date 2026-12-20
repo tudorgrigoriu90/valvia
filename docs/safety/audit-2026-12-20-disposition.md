@@ -36,7 +36,7 @@ listed below for the clinical editor.
 | 11 | TR EROA 0.40: table vs outline; Table 12 vs 14 | CH-124 | **awaiting clinical review** (flagged where the reader acts): caveat on the Table 14 severe EROA row and in the quantitation question (do not grade from EROA alone at exactly 0.40 cm²); the note now cites Table 14, the table on the page |
 | 12 | Two diastolic stress pages look like duplicates in search | CH-127 | **fixed**: every search result shows the society and year of its cited documents (e.g. "ASE diastolic function & HFpEF 2025" vs "EACVI/ASE stress echo non-ischaemic 2017"); the two page titles name their document and year; they already link to each other (See also). Thresholds not merged. Unit and E2E tests |
 | 13 | Diastolic Figure 2 vs Figure 3 boundaries | CH-124 | **partly fixed, awaiting clinical review**: every heading names its figure and question (Figure 2 diagnosis steps, Figure 3 "a separate question" for LAP). The operators could not be checked against the drawn figures (image, not text) |
-| 14 | Endocarditis imaging indications modelled as alternatives | CH-128 | todo |
+| 14 | Endocarditis imaging indications modelled as alternatives | CH-128 | **fixed, awaiting clinical review**: after definite IE (Figures 5 and 6) the cardiac indication (paravalvular complications with inconclusive TOE → cardiac CTA, Class I) and the extracardiac question (symptoms → brain and whole-body imaging, Class I; none → Class IIb) are asked one after the other, so both can apply; each keeps its class. Unit test over all four combinations |
 | 15 | Cardio-oncology titles and scope; relative vs absolute change | CH-124 | **fixed (scope), Table 3 deferred**: the strain block is titled as a treatment signal, not a CTRCD diagnosis, with "relative change, not percentage points"; a note says the ESC 2022 Table 3 classification is not entered; the children's page is titled by its actual scope (LA volume). Entering Table 3 needs the ESC 2022 PDF |
 | 16 | Society filter leaves orphan notes and algorithms | CH-129 | todo |
 | 17 | Three "Covered under" pages lead nowhere in some modes | CH-130 | todo |
@@ -85,3 +85,5 @@ listed below for the clinical editor.
     should keep the figure's ">0.85 / <0.85 cm²/m²" lines next to the Table 7 criteria by BMI.
 11. **Hancock I mitral 31 / 33 mm (ASE 2024 Table A5):** the printed mean gradient exceeds the peak gradient. Check the
     primary cohorts or a correction; until then the rows stay as published with a caution.
+12. **Endocarditis, ESC 2023 Figures 5 and 6:** confirm that the paravalvular (cardiac CTA) and extracardiac imaging
+    indications after definite IE are independent and may both apply, as Valvia now shows.

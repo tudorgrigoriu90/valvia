@@ -167,29 +167,33 @@ Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 
 
 ### ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 5, p. 3972 · 8 pathways
+Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 5, p. 3972 · 10 pathways
 
-1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **Suspected paravalvular complications and TOE inconclusive** ⇒ **Cardiac CTA** (Class I)
-2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **Symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
-3. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **No symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
-4. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **Suspected paravalvular complications and TOE inconclusive** ⇒ **Cardiac CTA** (Class I)
-5. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **Symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
-6. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **No symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
-7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
-8. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
+1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+3. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+4. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+5. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+6. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+8. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+9. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
+10. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
 
 ### ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 6, p. 3973 · 8 pathways
+Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 6, p. 3973 · 10 pathways
 
-1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **Suspected paravalvular complications and TOE inconclusive** ⇒ **Cardiac CTA** (Class I)
-2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **Symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
-3. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation **No symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
-4. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **Suspected paravalvular complications and TOE inconclusive** ⇒ **Cardiac CTA** (Class I)
-5. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **Symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
-6. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation **No symptoms suggesting extracardiac complications** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
-7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
-8. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
+1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+3. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+4. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+5. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+6. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
+8. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
+9. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
+10. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
 
 ### Proposed surgical timing for infective endocarditis (ESC 2023, Figure 10)
 

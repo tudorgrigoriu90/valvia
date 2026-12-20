@@ -327,6 +327,26 @@ describe('ASE 2024 Figure 13 (elevated prosthetic aortic jet velocity), audit 08
   });
 });
 
+describe('ESC 2023 IE Figures 5 and 6: imaging after definite IE, audit 14', () => {
+  for (const block of ['nve-algorithm', 'pve-algorithm']) {
+    const figure = figureOf('endocarditis-diagnostic-criteria', block);
+    const nodesOf = (answers: number[]): string[] => walkPath(figure, answers).steps.map((step) => step.node.id);
+
+    it(`${block}: the cardiac and the extracardiac indication are asked separately and can both apply`, () => {
+      expect(checkFlowchart(figure)).toEqual([]);
+      const afterDefinite = everyPath(figure)
+        .filter(({ answers }) => answers[0] === 0)
+        .map(({ answers }) => nodesOf(answers).slice(nodesOf(answers).indexOf('definite')));
+      expect(afterDefinite).toEqual([
+        ['definite', 'cardiac-cta', 'extracardiac', 'imaging-symptoms'],
+        ['definite', 'cardiac-cta', 'extracardiac', 'imaging-no-symptoms'],
+        ['definite', 'extracardiac', 'imaging-symptoms'],
+        ['definite', 'extracardiac', 'imaging-no-symptoms'],
+      ]);
+    });
+  }
+});
+
 describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guideline p4673', () => {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics/primary-mr-intervention-thresholds.yaml'), 'utf8'),
