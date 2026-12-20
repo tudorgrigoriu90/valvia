@@ -1226,6 +1226,13 @@ main {
   color: var(--color-text-muted);
 }
 
+/* Society and year of the cited documents (audit 12). */
+.search-results__sources {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
 .grading-table .population {
   display: block;
   font-size: 0.8125rem;

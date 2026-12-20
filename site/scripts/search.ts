@@ -33,6 +33,12 @@ function render(list: HTMLElement, status: HTMLElement, items: ReturnType<typeof
         context.textContent = item.context;
         link.append(context);
       }
+      if (item.sources !== '') {
+        const sources = document.createElement('span');
+        sources.className = 'search-results__sources';
+        sources.textContent = item.sources;
+        link.append(sources);
+      }
       li.append(link);
       return li;
     }),

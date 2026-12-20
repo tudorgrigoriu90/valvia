@@ -24,6 +24,8 @@ work **offline** (NFR-03) and cost nothing to run (NFR-04). No server is availab
 Use **Pagefind**, run as a post-build step over `dist/`.
 
 - Pages mark searchable regions with `data-pagefind-body`; navigation, footers and disclaimers are excluded.
+- Result metadata: `title`, `context` (breadcrumb) and `sources` (society and year of the cited documents, CH-127, so
+  pages from different documents are told apart).
 - Synonyms, abbreviations and valve model names from the content model are rendered into a visually hidden
   but indexed element (`data-pagefind-weight` raised for titles and abbreviations) so queries such as "TAPSE" hit the right leaf.
 - Filters (`data-pagefind-filter`) for root category and population (adult / paediatric) enable scoped search later.

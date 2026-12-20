@@ -15,6 +15,20 @@ test('typing an abbreviation shows matching topics with their context; a result 
   await expect(page.getByRole('heading', { level: 1, name: /Primary MR: severity grading/ })).toBeVisible();
 });
 
+test('results name the society and year of their sources, so two protocols are told apart (audit 12)', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const search = page.getByRole('search', { name: 'Search topics and parameters' });
+  await search.getByRole('searchbox', { name: 'Search' }).fill('diastolic stress');
+  await expect(
+    search.locator('.search-results__sources', { hasText: 'ASE diastolic function & HFpEF 2025' }).first(),
+  ).toBeVisible();
+  await expect(
+    search.locator('.search-results__sources', { hasText: 'EACVI/ASE stress echo non-ischaemic 2017' }).first(),
+  ).toBeVisible();
+});
+
 test('says so when nothing matches and clears results when the box is emptied', async ({ page }) => {
   await page.goto('./');
   const box = page.getByRole('searchbox', { name: 'Search' });

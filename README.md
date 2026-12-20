@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-126: flag catalogue rows whose mean gradient exceeds the peak (audit 10) |
-| Next task | CH-127: pre-launch audit 12, society and year in search results ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-127: society and year in search results (audit 12) |
+| Next task | CH-128: pre-launch audit 14, endocarditis imaging indications ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

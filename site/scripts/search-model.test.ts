@@ -7,7 +7,11 @@ describe('toResultItems (TS-04.4.2)', () => {
       toResultItems([
         {
           url: '/valvia/a/',
-          meta: { title: 'Primary MR: severity grading', context: 'Valvular heart disease › Mitral valve disease' },
+          meta: {
+            title: 'Primary MR: severity grading',
+            context: 'Valvular heart disease › Mitral valve disease',
+            sources: 'ASE native regurgitation 2017 · ESC/EACTS VHD 2025',
+          },
         },
         { url: '/valvia/b/', meta: {} },
       ]),
@@ -15,9 +19,10 @@ describe('toResultItems (TS-04.4.2)', () => {
       {
         title: 'Primary MR: severity grading',
         context: 'Valvular heart disease › Mitral valve disease',
+        sources: 'ASE native regurgitation 2017 · ESC/EACTS VHD 2025',
         url: '/valvia/a/',
       },
-      { title: '/valvia/b/', context: '', url: '/valvia/b/' },
+      { title: '/valvia/b/', context: '', sources: '', url: '/valvia/b/' },
     ]);
   });
 });

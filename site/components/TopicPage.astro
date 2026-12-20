@@ -66,6 +66,10 @@ const description = topicDescription({
   children: children.map((child) => child.title),
   reviewed: review.reviewed,
 });
+/** Society and year of each cited document, for search results (audit 12). */
+const sourceLabels = [
+  ...new Set(sources.map((source) => source.shortTitle ?? `${source.issuers.join('/')} ${String(source.year)}`)),
+].join(' · ');
 const reference = {
   breadcrumbs: [
     { name: 'Home', path: withBase(base, '/') },
@@ -90,6 +94,11 @@ const reference = {
       </span>
       <h1 data-pagefind-meta="title">{topic.title}</h1>
     </div>
+    {indexed && sourceLabels !== '' && (
+      <p class="visually-hidden" aria-hidden="true" data-pagefind-meta="sources" data-pagefind-ignore>
+        {sourceLabels}
+      </p>
+    )}
     {blocks.length > 0 && (
       <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
         {review.label}

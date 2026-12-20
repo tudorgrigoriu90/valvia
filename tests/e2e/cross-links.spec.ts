@@ -17,7 +17,7 @@ test('topic pages list their cross-links under See also, without pointer pages',
   // Topic lists follow the category switch; the linked topic holds stress values.
   await page.getByRole('button', { name: 'Stress echo' }).click();
   const seeAlso = page.getByRole('navigation', { name: 'See also' });
-  await expect(seeAlso.getByRole('link', { name: 'Diastolic stress echocardiography' })).toBeVisible();
+  await expect(seeAlso.getByRole('link', { name: 'Diastolic stress echocardiography (ASE 2025)' })).toBeVisible();
   await page.goto('aortic-disease/normal-aortic-dimensions/');
   await expect(page.getByRole('navigation', { name: 'See also' })).toHaveCount(0);
 });

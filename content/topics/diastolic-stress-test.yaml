@@ -1,7 +1,7 @@
 id: diastolic-stress-test
 ref: '9.4'
 slug: diastolic-stress-test
-title: Diastolic stress test
+title: 'Diastolic stress test (EACVI/ASE 2017)'
 parent: stress-echocardiography
 order: 3
 population: adult
