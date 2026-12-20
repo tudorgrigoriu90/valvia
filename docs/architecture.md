@@ -18,6 +18,9 @@
 - **Society filter scope (audit 16):** the filter hides whole sections (and their jump links) whose citations are all
   from the other society, filters single values inside sections citing both, shows section counts per choice and, when
   nothing is left, an explanation with a one-click "Show all". Sections without citations always stay.
+- **"Covered under" pages (audit 17):** their destinations are never hidden by the category switch; each card names the
+  categories its values are for, and a category none of them covers gets an explicit "No … values for this topic"
+  statement (adult values are never offered as substitutes).
 
 ## 2. System context
 

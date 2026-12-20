@@ -3,16 +3,26 @@ import type { LoadedTopic } from '../../core/content/types';
 import { withBase } from '../../core/site/base-path';
 import { getContent } from '../lib/content';
 import { previewTitles } from '../lib/preview';
+import { CATEGORIES } from '../../core/population/category';
 
 interface Props {
   topics: LoadedTopic[];
   /** Prefix for element ids, unique per list on a page. */
   idPrefix?: string;
+  /**
+   * Cross-category destinations (audit 17, "Covered under"): never hidden by the category switch; each card names
+   * the categories its values are for instead.
+   */
+  crossCategory?: boolean;
 }
-const { topics, idPrefix = 'tl' } = Astro.props;
+const { topics, idPrefix = 'tl', crossCategory = false } = Astro.props;
 const { navigation } = getContent();
 const base = import.meta.env.BASE_URL;
 
+const categoryLabels = (id: string): string =>
+  CATEGORIES.filter(({ id: category }) => navigation.categories(id).includes(category))
+    .map(({ label }) => label)
+    .join(', ');
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
 ---
 
@@ -22,7 +32,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
     const isGroup = !navigation.hasContent(topic.id) && navigation.children(topic.id).length > 0;
     const summary = isGroup ? preview(topic.id) : '';
     return (
-      <li data-categories={navigation.categories(topic.id).join(' ')}>
+      <li data-categories={crossCategory ? undefined : navigation.categories(topic.id).join(' ')}>
         <a
           class:list={['topic-card', { 'topic-card--group': isGroup }]}
           href={withBase(base, navigation.urlPath(topic.id))}
@@ -37,6 +47,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
               {summary}
             </span>
           )}
+          {crossCategory && <span class="topic-list__meta">Values for: {categoryLabels(topic.id)}</span>}
           {isGroup && (
             <span class="topic-list__meta">
               {count} {count === 1 ? 'topic' : 'topics'}

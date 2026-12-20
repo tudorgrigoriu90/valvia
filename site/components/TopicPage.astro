@@ -44,6 +44,12 @@ const context = navigation
 const children = navigation.visibleChildren(topic.id);
 const pointers = navigation.pointerTargets(topic.id);
 const related = navigation.seeAlso(topic.id);
+/** Audit 17: categories none of the "Covered under" destinations has values for, stated in that mode. */
+const pointerCategories = new Set(pointers.flatMap((target) => navigation.categories(target.id)));
+const pointerMissing = pointers.length === 0 ? [] : CATEGORIES.filter(({ id }) => !pointerCategories.has(id));
+const pointerCovered = CATEGORIES.filter(({ id }) => pointerCategories.has(id))
+  .map(({ label }) => label)
+  .join(', ');
 const blocks = topic.blocks ?? [];
 const review = reviewStatus(topic);
 const sections = leafView(topic, bundle);
@@ -135,7 +141,13 @@ const reference = {
       <section class="pointer" aria-labelledby="pointer-heading">
         <h2 id="pointer-heading">Covered under</h2>
         <p>This topic has no values of its own; they are shown on:</p>
-        <TopicList topics={pointers} idPrefix="pointer" />
+        {pointerMissing.map(({ id, label }) => (
+          <p class="category-notice" data-category-notice={id}>
+            No {label} values for this topic in Valvia: the pages below hold values for {pointerCovered}. They are not
+            substitutes for {label} values.
+          </p>
+        ))}
+        <TopicList topics={pointers} idPrefix="pointer" crossCategory />
       </section>
     )}
     {missingCategories.map(({ id, label }) => (

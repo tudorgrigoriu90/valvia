@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-129: society filter governs whole sections (audit 16) |
-| Next task | CH-130: pre-launch audit 17, "Covered under" pages always lead somewhere ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-130: Covered under pages always lead somewhere (audit 17) |
+| Next task | CH-131: pre-launch audit 18, deep link into another category ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

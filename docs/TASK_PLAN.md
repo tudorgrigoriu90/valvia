@@ -438,7 +438,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-127 | Audit 12: society and year in search results | 0 | done | |
 | CH-128 | Audit 14: endocarditis imaging indications as independent questions | 0 | done | Clinical editor question Q12 |
 | CH-129 | Audit 16: society filter hides whole source blocks (notes, algorithms) | 0 | done | |
-| CH-130 | Audit 17: "Covered under" pages always show a destination or a coverage statement | 0 | todo | |
+| CH-130 | Audit 17: "Covered under" pages always show a destination or a coverage statement | 0 | done | |
 | CH-131 | Audit 18: deep link into another category offers "Show … values" | 0 | todo | |
 | CH-132 | Audit 19, 20, 21: stress table layout, size-aware model search, release manifest | 0 | todo | Larger design work; 21 needs a product-owner decision |
 
@@ -689,3 +689,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-127 | Audit 12: search results show the society and year of the cited documents (Pagefind `sources` meta); the two diastolic stress pages are titled with their document and year; unit and E2E tests | `CH-127: society and year in search results` |
 | 2026-12-20 | CH-128 | Audit 14: ESC 2023 IE Figures 5 and 6, the cardiac (CTA) and extracardiac imaging indications after definite IE asked one after the other so both can apply; unit test | `CH-128: endocarditis imaging indications can both apply` |
 | 2026-12-20 | CH-129 | Audit 16: society filter hides whole sections and jump links citing only the other society, section counts on the buttons, scope line, empty-page notice with Show all; unit and E2E tests | `CH-129: society filter governs whole sections` |
+| 2026-12-20 | CH-130 | Audit 17: "Covered under" destinations stay visible in every category with "Values for: …", and a category without coverage gets an explicit statement; E2E | `CH-130: Covered under pages always lead somewhere` |
