@@ -81,22 +81,21 @@ Topic `aortic-stenosis-severity-grading` (draft) · ESC/EACTS VHD 2025, Figure 6
 
 ### Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
 
-Topic `asymptomatic-severe-as` (draft) · ESC/EACTS VHD 2025, Figure 7, p. 4666 · 14 pathways
+Topic `asymptomatic-severe-as` (draft) · ESC/EACTS VHD 2025, Figure 7, p. 4666 · 13 pathways
 
 1. Symptoms? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
 2. Symptoms? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
 3. Symptoms? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
-4. Symptoms? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
-5. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
-6. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
-7. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
-8. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
-9. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
-10. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
-11. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
-12. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
-13. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **No** ⇒ **Close active surveillance**
-14. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **No** ⇒ **Close active surveillance**
+4. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
+5. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
+6. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
+7. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
+8. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
+9. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
+10. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
+11. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
+12. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **No** ⇒ **Close active surveillance**
+13. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **No** ⇒ **Close active surveillance**
 
 ### Management of cardiac tamponade (ESC 2025, Figure 12)
 

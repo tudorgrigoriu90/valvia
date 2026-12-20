@@ -23,7 +23,7 @@ listed below for the clinical editor.
 
 | ID | Finding | Task | Disposition |
 |---|---|---|---|
-| 01 | Symptomatic severe AS can reach the asymptomatic surveillance outcome | CH-117, CH-118 | in progress |
+| 01 | Symptomatic severe AS can reach the asymptomatic surveillance outcome | CH-117, CH-118 | **fixed**: the Heart Team branch "Asymptomatic patients only" is offered only after Symptoms? No; changing that answer drops the result; the overview prints the restriction. Unit test: no path starting with symptoms present ends in surveillance; E2E `audit-algorithms.spec.ts` |
 | 02 | Tamponade can yield delayed drainage without a stability check; ≥6 vs >6 | CH-119 | todo |
 | 03 | Primary MR three-marker route loses low-risk and durable-repair conditions | CH-120 | todo |
 | 04 | Asymptomatic AR second LV route omits the low-risk condition | CH-121 | todo |

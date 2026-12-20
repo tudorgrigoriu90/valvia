@@ -214,6 +214,29 @@ describe('branches restricted with onlyIf', () => {
   });
 });
 
+describe('ESC/EACTS 2025 Figure 7 (severe AS), audit 01', () => {
+  const topic = parse(
+    readFileSync(join(import.meta.dirname, '../../content/topics/asymptomatic-severe-as.yaml'), 'utf8'),
+  ) as { blocks: { id: string; flowchart?: Flowchart }[] };
+  const figure = topic.blocks.find((block) => block.id === 'algorithm')?.flowchart;
+  if (figure === undefined) throw new Error('Figure 7 flowchart missing');
+  const symptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 0);
+  const asymptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 1);
+
+  it('is a valid graph', () => {
+    expect(checkFlowchart(figure)).toEqual([]);
+  });
+
+  it('never ends a path that starts with symptoms present in asymptomatic surveillance', () => {
+    expect(symptomatic.map(({ end }) => end)).toEqual(['savr', 'savr-or-tavi', 'tavi']);
+  });
+
+  it('still offers surveillance to asymptomatic patients after Heart Team evaluation', () => {
+    // Symptoms No → LVEF <50% Yes → Heart Team → "Asymptomatic patients only".
+    expect(asymptomatic).toContainEqual({ answers: [1, 0, 3], end: 'surveillance' });
+  });
+});
+
 describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guideline p4673', () => {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics/primary-mr-intervention-thresholds.yaml'), 'utf8'),

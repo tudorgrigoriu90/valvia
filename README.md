@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-117: flowchart branch conditions and safe stops (pre-launch audit) |
-| Next task | CH-118: pre-launch audit 01, severe AS surveillance only when asymptomatic ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-118: severe AS surveillance only for asymptomatic patients (audit 01) |
+| Next task | CH-119: pre-launch audit 02, tamponade stability gate ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

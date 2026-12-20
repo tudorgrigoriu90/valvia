@@ -1,0 +1,54 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+// Pre-launch audit 2026-12-20 (docs/safety/audit-2026-12-20-disposition.md): regressions for the algorithm
+// findings, clicked through the real page as the auditor did.
+
+const tree = (page: Page, block: string): Locator => page.locator(`section#${block} [data-decision-tree]`);
+
+/** Answers the open question (the last card on the path) with the option of that label. */
+async function answer(algorithm: Locator, label: string): Promise<void> {
+  await algorithm
+    .locator('[data-dt-path] > .dt-card')
+    .last()
+    .getByRole('button', { name: label, exact: false })
+    .first()
+    .click();
+}
+
+const options = (card: Locator): Locator => card.locator('.dt-option:visible .dt-option__label');
+
+test.describe('audit 01: severe AS surveillance only for asymptomatic patients', () => {
+  const url = 'valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/';
+
+  test('symptomatic patients are not offered the asymptomatic surveillance branch', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'Yes');
+    const heartTeam = algorithm.locator('[data-dt-path] > [data-dt-node="heart-team"]');
+    await expect(options(heartTeam)).toHaveText([
+      'Age <70 years and low surgical risk',
+      'All remaining candidates for a bioprosthesis',
+      'Age ≥70 years, tricuspid aortic valve, suitable anatomy',
+    ]);
+  });
+
+  test('changing an asymptomatic answer to symptomatic removes the surveillance result', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'algorithm');
+    const cards = algorithm.locator('[data-dt-path] > .dt-card');
+    await answer(algorithm, 'No');
+    await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Asymptomatic patients only');
+    await expect(cards.last()).toHaveAttribute('data-dt-node', 'surveillance');
+
+    await algorithm.locator('[data-dt-node="symptoms"]').getByRole('button', { name: 'Yes' }).click();
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="surveillance"]')).toHaveCount(0);
+    await expect(cards.last()).toHaveAttribute('data-dt-node', 'heart-team');
+    await expect(cards.last().getByRole('button', { name: 'Asymptomatic patients only' })).toBeHidden();
+  });
+
+  test('the whole flowchart labels the restriction', async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator('section#algorithm .fc-only-if')).toHaveText('Only when “Symptoms?” was answered “No”');
+  });
+});
