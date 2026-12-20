@@ -27,3 +27,23 @@ for (const slug of ['eisenmenger-and-chd-associated-pah', 'pulmonary-valve-rvot-
     await choose(page, 'Adults');
   });
 }
+
+// Audit 18: a deep link opened in another category offers one visible action instead of an empty area.
+test('a Stress echo page opened in Adults offers "Show Stress echo values" and keeps the target anchor', async ({
+  page,
+}) => {
+  await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/#valvular-cut-offs');
+  await choose(page, 'Adults');
+  await expect(page.locator('.society-filter')).toBeHidden();
+  const action = page
+    .locator('[data-category-notice="adult"]')
+    .getByRole('button', { name: 'Show Stress echo values' });
+  await expect(action).toBeVisible();
+  await action.click();
+  await expect(page.locator('#valvular-cut-offs .threshold-list')).toBeVisible();
+  await expect(
+    page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Stress echo' }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#valvular-cut-offs$/);
+  await choose(page, 'Adults');
+});

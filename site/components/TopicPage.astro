@@ -110,6 +110,7 @@ const reference = {
 <Base title={topic.title} description={description} reference={reference}>
   <Breadcrumbs topic={topic} />
   <article
+    data-page-categories={pageCategories.length > 0 ? pageCategories.join(' ') : undefined}
     data-pagefind-body={indexed ? '' : undefined}
     data-pagefind-meta={indexed ? `context:${context}` : undefined}
     data-recent-path={blocks.length > 0 ? navigation.urlPath(topic.id) : undefined}
@@ -153,6 +154,11 @@ const reference = {
     {missingCategories.map(({ id, label }) => (
       <p class="category-notice" data-category-notice={id}>
         No {label} values on this page yet. Values here are for: {presentLabels.join(', ')}.
+        {CATEGORIES.filter((category) => pageCategories.includes(category.id)).map((category) => (
+          <button type="button" class="category-notice__action" data-category-switch={category.id}>
+            Show {category.label} values
+          </button>
+        ))}
       </p>
     ))}
     {blocks.length > 0 && (

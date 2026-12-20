@@ -1493,6 +1493,37 @@ html[data-category='stress'] [data-category-notice='stress'] {
   display: block;
 }
 
+/* Audit 18: the action that switches to a category the page has values for. */
+.category-notice__action {
+  display: block;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* No society filter or jump menu over a page that has no values in the chosen category (audit 18). */
+html[data-category='adult']
+  article[data-page-categories]:not([data-page-categories~='adult'])
+  :is(.society-filter, .jump-menu),
+html[data-category='paediatric']
+  article[data-page-categories]:not([data-page-categories~='paediatric'])
+  :is(.society-filter, .jump-menu),
+html[data-category='TEE']
+  article[data-page-categories]:not([data-page-categories~='TEE'])
+  :is(.society-filter, .jump-menu),
+html[data-category='stress']
+  article[data-page-categories]:not([data-page-categories~='stress'])
+  :is(.society-filter, .jump-menu) {
+  display: none;
+}
+
 [data-count-for] {
   display: none;
 }

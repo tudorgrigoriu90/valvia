@@ -21,6 +21,9 @@
 - **"Covered under" pages (audit 17):** their destinations are never hidden by the category switch; each card names the
   categories its values are for, and a category none of them covers gets an explicit "No … values for this topic"
   statement (adult values are never offered as substitutes).
+- **Pages opened in another category (audit 18):** the "No … values on this page yet" notice carries one action per
+  category the page has values for ("Show Stress echo values"), which switches the category and keeps the URL anchor;
+  the society filter and jump menu are hidden while the page has nothing in the chosen category.
 
 ## 2. System context
 

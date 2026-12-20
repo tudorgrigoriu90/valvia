@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-130: Covered under pages always lead somewhere (audit 17) |
-| Next task | CH-131: pre-launch audit 18, deep link into another category ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-131: one-click switch for pages opened in another category (audit 18) |
+| Next task | CH-132: pre-launch audit 19–21, stress table layout, size-aware model search, release manifest (needs product-owner decisions; [disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
