@@ -141,6 +141,10 @@ describe('detectDiscrepancies (TS-02.4.1)', () => {
     expect(
       detectDiscrepancies(bundle(topic('t', [range('esc', {}), range('ase', { maxExclusive: true })]))),
     ).toHaveLength(1);
+    // Audit 06: '≥ 42–58' (a directional threshold) is not the interval '42–58'.
+    expect(
+      detectDiscrepancies(bundle(topic('t', [range('esc', {}), range('ase', { rangeOperator: '>=' })]))),
+    ).toHaveLength(1);
   });
 
   it('ignores superseded sources (they belong to the history, not to the comparison)', () => {

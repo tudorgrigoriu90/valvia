@@ -96,6 +96,23 @@ describe('checkTopicValues: per-value rules', () => {
     ]);
   });
 
+  it('rejects an unsigned range whose caveat says it was printed with a direction (audit 06)', () => {
+    const range = (extra: Record<string, unknown>): Value =>
+      value({ operator: 'range', value: undefined, min: 10, max: 13, unit: 'mm²', ...extra });
+    for (const printed of ['Printed as ΔEROA ≥ 10–13 mm².', 'Printed as LVEF ≥ 20%–25%.', 'Printed as ΔLVEF < 4–5%.']) {
+      expect(checkTopicValues(topic([grading([range({ caveats: [printed] })])]), PARAMETERS)).toEqual([
+        expect.objectContaining({
+          path: ['blocks', 0, 'values', 0, 'rangeOperator'],
+          rule: 'value-direction',
+          message: `the range is printed with a direction ('${printed}'): set rangeOperator`,
+        }),
+      ]);
+    }
+    const kept = range({ rangeOperator: '>=', caveats: ['Printed as ΔEROA ≥ 10–13 mm².'] });
+    const plain = range({ caveats: ['Printed as 10–13 mm².', 'Mild ≥ grade 1.'] });
+    expect(checkTopicValues(topic([grading([kept, plain])]), PARAMETERS)).toEqual([]);
+  });
+
   it('rejects negative numbers for quantities that cannot be negative, but allows negative strain', () => {
     expect(checkTopicValues(topic([grading([value({ value: -0.1 })])]), PARAMETERS)).toEqual([
       expect.objectContaining({

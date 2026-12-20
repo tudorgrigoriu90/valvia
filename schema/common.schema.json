@@ -301,6 +301,10 @@
           "description": "Upper end of a published range.",
           "type": "number"
         },
+        "rangeOperator": {
+          "description": "Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.",
+          "enum": ["<", "<=", ">", ">="]
+        },
         "minExclusive": {
           "description": "Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.",
           "type": "boolean"
@@ -393,7 +397,8 @@
               "min": false,
               "max": false,
               "minExclusive": false,
-              "maxExclusive": false
+              "maxExclusive": false,
+              "rangeOperator": false
             },
             "required": ["value"]
           }

@@ -108,6 +108,7 @@ blocks:
       - parameter: aortic-mean-gradient
         context: diagnostic-criterion
         operator: range
+        rangeOperator: '>'
         min: 30
         max: 40
         unit: mmHg

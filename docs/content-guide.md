@@ -44,6 +44,7 @@ flowchart LR
 | Table is an image (only the caption is extracted) | Render the page (`pdftoppm -f N -l N -r 110 -png`) and read the image |
 | Minus signs or ≥ / ≤ lost in text extraction (`$` = ≥, `#` = ≤ in some PDFs) | Check the rendered page before entering signed values such as GLS (−18%) |
 | Contiguous grades with mixed bounds (`≥ 5.4 to ≤ 5.8`, `> 5.8 to ≤ 6.3`) | Use `minExclusive` / `maxExclusive` on ranges |
+| A directional threshold printed as a range of proposed cut-offs (`ΔEROA ≥ 10–13 mm²`) | `operator: range` with `rangeOperator: '>='`; never a bare interval (it reads as a target window) |
 | Values that only make sense with a qualifier not in the schema (e.g. BMI) | Make one block per stratum, named in the block title |
 | Same parameter, different methods (TDI vs PW MPI, 3- vs 6-segment strain) | Use separate parameters, or caveats when only one value per cell |
 | Strain published as magnitudes | Store as published and add a caveat "Absolute value (magnitude)" |

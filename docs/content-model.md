@@ -2,7 +2,7 @@
 
 > **Purpose:** field-by-field reference of the content schemas and how content is validated.
 > **Audience:** engineer, Claude Code sessions drafting content, SME (for review context).
-> **Last updated:** 2026-12-19 | **Source of truth:** [`/schema`](../schema/README.md) (this page explains it)
+> **Last updated:** 2026-12-20 | **Source of truth:** [`/schema`](../schema/README.md) (this page explains it)
 
 ## Validation pipeline
 
@@ -93,6 +93,7 @@ One published number or range. Values live inside content blocks of leaf topics 
 | `operator` | yes | `<` · `<=` · `>` · `>=` · `=` · `range` |
 | `value` | unless `range` | the published number (not allowed with `range`) |
 | `min`, `max` | with `range` | the published range ends (not allowed otherwise) |
+| `rangeOperator` | no (range only) | `<`, `<=`, `>`, `>=` when the source prints a directional threshold as a range of proposed cut-offs (`≥ 10–13 mm²`); shown with the operator before the range and compared as different from the bare interval. Required when a caveat says "Printed as … ≥ 10–13 …" (rule `value-direction`, audit 06) |
 | `minExclusive`, `maxExclusive` | no (range only) | `true` when the source prints `> min` or `< max`; shown as `> 5.8 to ≤ 6.3`. Default: both bounds inclusive, shown as `5.4–5.8` |
 | `unit` | yes | unit as published |
 | `modality` | yes | `Echo` · `CT` · `CMR`; must be one of the parameter's `modalities` (TS-02.2.6, `core/values/modality.ts`) |

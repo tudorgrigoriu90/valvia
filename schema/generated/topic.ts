@@ -68,99 +68,9 @@ export type Value = {
    */
   max?: number;
   /**
-   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
    */
-  minExclusive?: boolean;
-  /**
-   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
-   */
-  maxExclusive?: boolean;
-  /**
-   * Unit as published, also the unit displayed (decision PO-4).
-   */
-  unit:
-    | '1'
-    | '%'
-    | 'mm'
-    | 'cm'
-    | 'mm/m²'
-    | 'cm/m²'
-    | 'mm²'
-    | 'cm²'
-    | 'cm²/m²'
-    | 'mL'
-    | 'mL/m²'
-    | 'g'
-    | 'g/m²'
-    | 'g/m^2.7'
-    | 'g/m'
-    | 'm/s'
-    | 'cm/s'
-    | 'm/s²'
-    | 'cm/s²'
-    | 'mmHg'
-    | 'ms'
-    | 's'
-    | 'bpm'
-    | 'mL/s'
-    | 'mL/min/kg'
-    | 'AU'
-    | '°'
-    | 'years'
-    | 'mm/mmHg'
-    | 'WU'
-    | 'm/s/year';
-  /**
-   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
-   */
-  modality: 'Echo' | 'CT' | 'CMR';
-  /**
-   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
-   */
-  technique?: 'TTE' | 'TEE' | 'stress';
-  population: PopulationQualifiers;
-  /**
-   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
-   *
-   * Items: Non-empty text that may span lines (notes, caveats).
-   */
-  caveats?: string[];
-  citation: Citation;
-} & {
-  /**
-   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
-   */
-  parameter: string;
-  /**
-   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
-   */
-  context:
-    | 'grading'
-    | 'normal-range'
-    | 'intervention-threshold'
-    | 'feasibility'
-    | 'diagnostic-criterion'
-    | 'prognostic-marker';
-  /**
-   * Non-empty single-line text.
-   */
-  grade?: string;
-  /**
-   * Comparison as published. 'range' uses min and max; all others use value.
-   */
-  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
-  /**
-   * The published number (single bound).
-   */
-  value?: number;
-  /**
-   * Lower end of a published range.
-   */
-  min?: number;
-  /**
-   * Upper end of a published range.
-   */
-  max?: number;
+  rangeOperator?: '<' | '<=' | '>' | '>=';
   /**
    * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
    */
@@ -256,99 +166,9 @@ export type Value = {
    */
   max?: number;
   /**
-   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
    */
-  minExclusive?: boolean;
-  /**
-   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
-   */
-  maxExclusive?: boolean;
-  /**
-   * Unit as published, also the unit displayed (decision PO-4).
-   */
-  unit:
-    | '1'
-    | '%'
-    | 'mm'
-    | 'cm'
-    | 'mm/m²'
-    | 'cm/m²'
-    | 'mm²'
-    | 'cm²'
-    | 'cm²/m²'
-    | 'mL'
-    | 'mL/m²'
-    | 'g'
-    | 'g/m²'
-    | 'g/m^2.7'
-    | 'g/m'
-    | 'm/s'
-    | 'cm/s'
-    | 'm/s²'
-    | 'cm/s²'
-    | 'mmHg'
-    | 'ms'
-    | 's'
-    | 'bpm'
-    | 'mL/s'
-    | 'mL/min/kg'
-    | 'AU'
-    | '°'
-    | 'years'
-    | 'mm/mmHg'
-    | 'WU'
-    | 'm/s/year';
-  /**
-   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
-   */
-  modality: 'Echo' | 'CT' | 'CMR';
-  /**
-   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
-   */
-  technique?: 'TTE' | 'TEE' | 'stress';
-  population: PopulationQualifiers;
-  /**
-   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
-   *
-   * Items: Non-empty text that may span lines (notes, caveats).
-   */
-  caveats?: string[];
-  citation: Citation;
-} & {
-  /**
-   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
-   */
-  parameter: string;
-  /**
-   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
-   */
-  context:
-    | 'grading'
-    | 'normal-range'
-    | 'intervention-threshold'
-    | 'feasibility'
-    | 'diagnostic-criterion'
-    | 'prognostic-marker';
-  /**
-   * Non-empty single-line text.
-   */
-  grade?: string;
-  /**
-   * Comparison as published. 'range' uses min and max; all others use value.
-   */
-  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
-  /**
-   * The published number (single bound).
-   */
-  value?: number;
-  /**
-   * Lower end of a published range.
-   */
-  min?: number;
-  /**
-   * Upper end of a published range.
-   */
-  max?: number;
+  rangeOperator?: '<' | '<=' | '>' | '>=';
   /**
    * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
    */
@@ -444,99 +264,9 @@ export type Value = {
    */
   max?: number;
   /**
-   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
    */
-  minExclusive?: boolean;
-  /**
-   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
-   */
-  maxExclusive?: boolean;
-  /**
-   * Unit as published, also the unit displayed (decision PO-4).
-   */
-  unit:
-    | '1'
-    | '%'
-    | 'mm'
-    | 'cm'
-    | 'mm/m²'
-    | 'cm/m²'
-    | 'mm²'
-    | 'cm²'
-    | 'cm²/m²'
-    | 'mL'
-    | 'mL/m²'
-    | 'g'
-    | 'g/m²'
-    | 'g/m^2.7'
-    | 'g/m'
-    | 'm/s'
-    | 'cm/s'
-    | 'm/s²'
-    | 'cm/s²'
-    | 'mmHg'
-    | 'ms'
-    | 's'
-    | 'bpm'
-    | 'mL/s'
-    | 'mL/min/kg'
-    | 'AU'
-    | '°'
-    | 'years'
-    | 'mm/mmHg'
-    | 'WU'
-    | 'm/s/year';
-  /**
-   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
-   */
-  modality: 'Echo' | 'CT' | 'CMR';
-  /**
-   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
-   */
-  technique?: 'TTE' | 'TEE' | 'stress';
-  population: PopulationQualifiers;
-  /**
-   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
-   *
-   * Items: Non-empty text that may span lines (notes, caveats).
-   */
-  caveats?: string[];
-  citation: Citation;
-} & {
-  /**
-   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
-   */
-  parameter: string;
-  /**
-   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
-   */
-  context:
-    | 'grading'
-    | 'normal-range'
-    | 'intervention-threshold'
-    | 'feasibility'
-    | 'diagnostic-criterion'
-    | 'prognostic-marker';
-  /**
-   * Non-empty single-line text.
-   */
-  grade?: string;
-  /**
-   * Comparison as published. 'range' uses min and max; all others use value.
-   */
-  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
-  /**
-   * The published number (single bound).
-   */
-  value?: number;
-  /**
-   * Lower end of a published range.
-   */
-  min?: number;
-  /**
-   * Upper end of a published range.
-   */
-  max?: number;
+  rangeOperator?: '<' | '<=' | '>' | '>=';
   /**
    * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
    */
@@ -631,6 +361,304 @@ export type Value = {
    * Upper end of a published range.
    */
   max?: number;
+  /**
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
+   */
+  rangeOperator?: '<' | '<=' | '>' | '>=';
+  /**
+   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   */
+  minExclusive?: boolean;
+  /**
+   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
+   */
+  maxExclusive?: boolean;
+  /**
+   * Unit as published, also the unit displayed (decision PO-4).
+   */
+  unit:
+    | '1'
+    | '%'
+    | 'mm'
+    | 'cm'
+    | 'mm/m²'
+    | 'cm/m²'
+    | 'mm²'
+    | 'cm²'
+    | 'cm²/m²'
+    | 'mL'
+    | 'mL/m²'
+    | 'g'
+    | 'g/m²'
+    | 'g/m^2.7'
+    | 'g/m'
+    | 'm/s'
+    | 'cm/s'
+    | 'm/s²'
+    | 'cm/s²'
+    | 'mmHg'
+    | 'ms'
+    | 's'
+    | 'bpm'
+    | 'mL/s'
+    | 'mL/min/kg'
+    | 'AU'
+    | '°'
+    | 'years'
+    | 'mm/mmHg'
+    | 'WU'
+    | 'm/s/year';
+  /**
+   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
+   */
+  modality: 'Echo' | 'CT' | 'CMR';
+  /**
+   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
+   */
+  technique?: 'TTE' | 'TEE' | 'stress';
+  population: PopulationQualifiers;
+  /**
+   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
+   *
+   * Items: Non-empty text that may span lines (notes, caveats).
+   */
+  caveats?: string[];
+  citation: Citation;
+} & {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  parameter: string;
+  /**
+   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
+   */
+  context:
+    | 'grading'
+    | 'normal-range'
+    | 'intervention-threshold'
+    | 'feasibility'
+    | 'diagnostic-criterion'
+    | 'prognostic-marker';
+  /**
+   * Non-empty single-line text.
+   */
+  grade?: string;
+  /**
+   * Comparison as published. 'range' uses min and max; all others use value.
+   */
+  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
+  /**
+   * The published number (single bound).
+   */
+  value?: number;
+  /**
+   * Lower end of a published range.
+   */
+  min?: number;
+  /**
+   * Upper end of a published range.
+   */
+  max?: number;
+  /**
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
+   */
+  rangeOperator?: '<' | '<=' | '>' | '>=';
+  /**
+   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   */
+  minExclusive?: boolean;
+  /**
+   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
+   */
+  maxExclusive?: boolean;
+  /**
+   * Unit as published, also the unit displayed (decision PO-4).
+   */
+  unit:
+    | '1'
+    | '%'
+    | 'mm'
+    | 'cm'
+    | 'mm/m²'
+    | 'cm/m²'
+    | 'mm²'
+    | 'cm²'
+    | 'cm²/m²'
+    | 'mL'
+    | 'mL/m²'
+    | 'g'
+    | 'g/m²'
+    | 'g/m^2.7'
+    | 'g/m'
+    | 'm/s'
+    | 'cm/s'
+    | 'm/s²'
+    | 'cm/s²'
+    | 'mmHg'
+    | 'ms'
+    | 's'
+    | 'bpm'
+    | 'mL/s'
+    | 'mL/min/kg'
+    | 'AU'
+    | '°'
+    | 'years'
+    | 'mm/mmHg'
+    | 'WU'
+    | 'm/s/year';
+  /**
+   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
+   */
+  modality: 'Echo' | 'CT' | 'CMR';
+  /**
+   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
+   */
+  technique?: 'TTE' | 'TEE' | 'stress';
+  population: PopulationQualifiers;
+  /**
+   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
+   *
+   * Items: Non-empty text that may span lines (notes, caveats).
+   */
+  caveats?: string[];
+  citation: Citation;
+} & {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  parameter: string;
+  /**
+   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
+   */
+  context:
+    | 'grading'
+    | 'normal-range'
+    | 'intervention-threshold'
+    | 'feasibility'
+    | 'diagnostic-criterion'
+    | 'prognostic-marker';
+  /**
+   * Non-empty single-line text.
+   */
+  grade?: string;
+  /**
+   * Comparison as published. 'range' uses min and max; all others use value.
+   */
+  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
+  /**
+   * The published number (single bound).
+   */
+  value?: number;
+  /**
+   * Lower end of a published range.
+   */
+  min?: number;
+  /**
+   * Upper end of a published range.
+   */
+  max?: number;
+  /**
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
+   */
+  rangeOperator?: '<' | '<=' | '>' | '>=';
+  /**
+   * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
+   */
+  minExclusive?: boolean;
+  /**
+   * Range only: the upper bound is exclusive (published as '< max'). Default: inclusive.
+   */
+  maxExclusive?: boolean;
+  /**
+   * Unit as published, also the unit displayed (decision PO-4).
+   */
+  unit:
+    | '1'
+    | '%'
+    | 'mm'
+    | 'cm'
+    | 'mm/m²'
+    | 'cm/m²'
+    | 'mm²'
+    | 'cm²'
+    | 'cm²/m²'
+    | 'mL'
+    | 'mL/m²'
+    | 'g'
+    | 'g/m²'
+    | 'g/m^2.7'
+    | 'g/m'
+    | 'm/s'
+    | 'cm/s'
+    | 'm/s²'
+    | 'cm/s²'
+    | 'mmHg'
+    | 'ms'
+    | 's'
+    | 'bpm'
+    | 'mL/s'
+    | 'mL/min/kg'
+    | 'AU'
+    | '°'
+    | 'years'
+    | 'mm/mmHg'
+    | 'WU'
+    | 'm/s/year';
+  /**
+   * Modality the value was defined for (Echo, CT or CMR); CT/CMR values are badged (SME decision 4). Must be one of the parameter's modalities.
+   */
+  modality: 'Echo' | 'CT' | 'CMR';
+  /**
+   * TTE (default when absent), TEE or stress; TEE and stress values form their own categories on the site (decision PO-5). Only for modality Echo.
+   */
+  technique?: 'TTE' | 'TEE' | 'stress';
+  population: PopulationQualifiers;
+  /**
+   * Conditions and footnotes printed with the value, e.g. 'Not valid in atrial fibrillation.'
+   *
+   * Items: Non-empty text that may span lines (notes, caveats).
+   */
+  caveats?: string[];
+  citation: Citation;
+} & {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  parameter: string;
+  /**
+   * What the value is used for: grading (GRADE), normal-range (NORM), intervention-threshold (INTV), feasibility (FEAS), diagnostic-criterion (CRIT), prognostic-marker (PROG).
+   */
+  context:
+    | 'grading'
+    | 'normal-range'
+    | 'intervention-threshold'
+    | 'feasibility'
+    | 'diagnostic-criterion'
+    | 'prognostic-marker';
+  /**
+   * Non-empty single-line text.
+   */
+  grade?: string;
+  /**
+   * Comparison as published. 'range' uses min and max; all others use value.
+   */
+  operator: '<' | '<=' | '>' | '>=' | '=' | 'range';
+  /**
+   * The published number (single bound).
+   */
+  value?: number;
+  /**
+   * Lower end of a published range.
+   */
+  min?: number;
+  /**
+   * Upper end of a published range.
+   */
+  max?: number;
+  /**
+   * Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.
+   */
+  rangeOperator?: '<' | '<=' | '>' | '>=';
   /**
    * Range only: the lower bound is exclusive (published as '> min'). Default: inclusive.
    */

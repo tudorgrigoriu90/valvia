@@ -431,7 +431,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-120 | Audit 03: primary MR (ESC/EACTS 2025 Figure 11), three-marker route needs low risk and likely durable repair | 0 | done | Clinical editor question Q3; conditions from Recommendation Table 6 already transcribed on the page |
 | CH-121 | Audit 04: AR (ESC/EACTS 2025 Figure 5), low-risk check before Class IIb on the second LV route | 0 | done | Clinical editor question Q4 |
 | CH-122 | Audit 05: HFpEF (ASE 2025 Figure 9), inconclusive exercise study | 0 | done | From the text p. 566 and p. 556 (PDF read in the session); clinical editor question Q5 |
-| CH-123 | Audit 06: directional thresholds keep their operator in the main display; scan of "printed as" notes | 0 | todo | |
+| CH-123 | Audit 06: directional thresholds keep their operator in the main display; scan of "printed as" notes | 0 | done | Five values; operators taken from the caveats already transcribed from the sources |
 | CH-124 | Audit 07, 09, 11, 13, 15: boundary and scope caveats where the reader acts | 0 | todo | Clinical editor questions |
 | CH-125 | Audit 08: prosthetic AVR tree, safe stops for discordant, boundary or unavailable values; one ratio label | 0 | todo | |
 | CH-126 | Audit 10: caution on inverted PG/MG catalogue rows and a build warning | 0 | todo | |
@@ -682,3 +682,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-120 | Audit 03: primary MR Figure 11, eligibility questions from Recommendation Table 6 before the three-marker Class I repair (low risk, durable repair) and the LA-dilatation Class IIa repair (low risk, Heart Valve Centre; else safe stop); pathway test updated, E2E | `CH-120: primary MR eligibility before the three-marker repair` |
 | 2026-12-20 | CH-121 | Audit 04: AR Figure 5, "Low surgical risk?" (Recommendation Table 3) before "AV surgery may be considered" (Class IIb) and the repair question; No or not known → safe stop; unit and E2E tests | `CH-121: AR low-risk check before Class IIb surgery` |
 | 2026-12-20 | CH-122 | Audit 05: HFpEF Figure 9 answers by modality; inconclusive exercise echo → RHC with PCWP criteria (p. 566); indeterminate resting LAP → exercise testing (p. 556); no interpretable study → safe stop; unit and E2E tests | `CH-122: HFpEF inconclusive exercise study goes to RHC` |
+| 2026-12-20 | CH-123 | Audit 06: `rangeOperator` for directional thresholds printed as a range (schema, display, discrepancy signature), validation rule `value-direction`; applied to stress echo ΔEROA, ΔLVEF, ΔMPG, VA ECMO LVEF and LFLG AS mean gradient; unit and E2E tests | `CH-123: keep the direction of thresholds printed as ranges` |

@@ -30,12 +30,15 @@ export function comparableNumbers(value: LoadedValue, parameter: Parameter): Num
 }
 
 /**
- * Value text without unit: '≥ 0.40', '0.20–0.29', or with exclusive bounds as published '> 5.8 to ≤ 6.3'.
+ * Value text without unit: '≥ 0.40', '0.20–0.29', with exclusive bounds as published '> 5.8 to ≤ 6.3', or a
+ * directional threshold printed as a range of proposed cut-offs '≥ 10–13' (audit 06).
  * `numbers` are the (display or published) numbers: one for single bounds, [min, max] for ranges.
  */
 export function valueText(value: LoadedValue, numbers: readonly (string | undefined)[]): string {
   if (value.operator !== 'range') return `${OPERATOR_SYMBOLS[value.operator]} ${String(numbers[0])}`;
   const [min, max] = numbers;
+  if (value.rangeOperator !== undefined)
+    return `${OPERATOR_SYMBOLS[value.rangeOperator]} ${String(min)}–${String(max)}`;
   if (value.minExclusive !== true && value.maxExclusive !== true) return `${String(min)}–${String(max)}`;
   return `${value.minExclusive === true ? '>' : '≥'} ${String(min)} to ${value.maxExclusive === true ? '<' : '≤'} ${String(max)}`;
 }

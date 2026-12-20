@@ -16,7 +16,14 @@ export type Value = GradingTable['values'][number];
 export interface ValueFinding {
   path: PathSegment[];
   severity: 'error' | 'warning';
-  rule: 'value-unit' | 'value-modality' | 'value-range' | 'value-sign' | 'grade-unknown' | 'grade-monotonic';
+  rule:
+    | 'value-unit'
+    | 'value-modality'
+    | 'value-range'
+    | 'value-direction'
+    | 'value-sign'
+    | 'grade-unknown'
+    | 'grade-monotonic';
   message: string;
 }
 
@@ -53,6 +60,9 @@ export function valuesOf(block: Block, blockIndex: number): LocatedValue[] {
   }
 }
 
+/** A 'Printed as …' caveat with an operator before a range, e.g. 'Printed as ΔEROA ≥ 10–13 mm²' (audit 06). */
+const PRINTED_WITH_DIRECTION = /Printed as\b[^.]*?[≥>≤<]\s*-?\d+(?:\.\d+)?[^\s\d–-]{0,4}\s*[–-]\s*-?\d/;
+
 function checkValue({ value, path }: LocatedValue, parameter: Parameter): ValueFinding[] {
   const findings: ValueFinding[] = [];
   const add = (field: string, rule: ValueFinding['rule'], message: string): void => {
@@ -77,6 +87,16 @@ function checkValue({ value, path }: LocatedValue, parameter: Parameter): ValueF
   }
   if (value.min !== undefined && value.max !== undefined && value.max <= value.min) {
     add('max', 'value-range', `max (${String(value.max)}) must be greater than min (${String(value.min)})`);
+  }
+  if (value.operator === 'range' && value.rangeOperator === undefined) {
+    const printed = value.caveats?.find((caveat) => PRINTED_WITH_DIRECTION.test(caveat));
+    if (printed !== undefined) {
+      add(
+        'rangeOperator',
+        'value-direction',
+        `the range is printed with a direction ('${printed}'): set rangeOperator`,
+      );
+    }
   }
   return findings;
 }

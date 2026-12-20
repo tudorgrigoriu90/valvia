@@ -34,6 +34,15 @@ describe('formatValue', () => {
     ).toBe('≥ 0.30 to < 0.39 cm²');
   });
 
+  it('keeps the direction of a threshold printed as a range of proposed cut-offs (audit 06)', () => {
+    const directional = (rangeOperator: string, min: string, max: string): LoadedValue =>
+      value({ operator: 'range', rangeOperator, unit: 'mm²', published: { min, max } });
+    expect(formatValue(directional('>=', '10', '13'), area)).toBe('≥ 10–13 mm²');
+    expect(formatValue(directional('>', '18', '20'), area)).toBe('> 18–20 mm²');
+    expect(formatValue(directional('<', '4', '5'), area)).toBe('< 4–5 mm²');
+    expect(formatValue(directional('<=', '4', '5'), area)).toBe('≤ 4–5 mm²');
+  });
+
   it('omits the unit of dimensionless values', () => {
     expect(formatValue(value({ operator: '>', unit: '1', published: { value: '14' } }), ratio)).toBe('> 14');
   });

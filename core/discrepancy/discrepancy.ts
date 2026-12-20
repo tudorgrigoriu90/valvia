@@ -49,6 +49,7 @@ export function detectDiscrepancies(bundle: ContentBundle): Discrepancy[] {
         value.operator,
         value.minExclusive === true ? 'min-exclusive' : '',
         value.maxExclusive === true ? 'max-exclusive' : '',
+        value.rangeOperator ?? '',
         ...numbers.numbers.map((n) => String(Number(n))),
       ].join('|');
       const key = stableKey([

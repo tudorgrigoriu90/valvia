@@ -196,6 +196,7 @@ blocks:
       - parameter: lvef
         context: diagnostic-criterion
         operator: range
+        rangeOperator: '>='
         min: 20
         max: 25
         unit: '%'

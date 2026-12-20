@@ -16,6 +16,7 @@ blocks:
       - parameter: eroa-increase-with-exercise
         context: diagnostic-criterion
         operator: range
+        rangeOperator: '>='
         min: 10
         max: 13
         unit: mm²
@@ -51,6 +52,7 @@ blocks:
       - parameter: lvef-change-with-stress
         context: diagnostic-criterion
         operator: range
+        rangeOperator: '<'
         min: 4
         max: 5
         unit: '%'
@@ -137,6 +139,7 @@ blocks:
       - parameter: aortic-mean-gradient-increase
         context: diagnostic-criterion
         operator: range
+        rangeOperator: '>'
         min: 18
         max: 20
         unit: mmHg
