@@ -276,15 +276,24 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
   const figure = topic.blocks.find((block) => block.id === 'algorithm')?.flowchart;
   if (figure === undefined) throw new Error('Figure 11 flowchart missing');
 
-  /** Every pathway of the source figure: Y/N answers in order → the box it ends in. */
+  /**
+   * Every pathway: Y/N answers in order → the box it ends in. Audit 03: the three-marker Class I route and the LA
+   * dilatation route carry the eligibility conditions of Recommendation Table 6 that the figure leaves out (low
+   * risk, durable repair, Heart Valve Centre); without them the path continues with the other indications or stops.
+   */
   const PATHWAYS: [string, string][] = [
     ['Y Y Y', 'teer'],
     ['Y Y N', 'alternatives'],
     ['Y N', 'surgery-class-i'],
     ['N Y', 'surgery-class-i'],
-    ['N N Y', 'surgery-class-i'],
+    ['N N Y Y', 'repair-class-i'],
+    ['N N Y N Y', 'surgery-class-iia'],
+    ['N N Y N N Y Y', 'surgical-repair'],
+    ['N N Y N N Y N', 'la-not-eligible'],
+    ['N N Y N N N', 'watchful-waiting'],
     ['N N N Y', 'surgery-class-iia'],
-    ['N N N N Y', 'surgical-repair'],
+    ['N N N N Y Y', 'surgical-repair'],
+    ['N N N N Y N', 'la-not-eligible'],
     ['N N N N N', 'watchful-waiting'],
   ];
   const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => (a === 'Y' ? 0 : 1));
@@ -294,6 +303,13 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     for (const node of figure.nodes) {
       if (node.kind === 'decision') expect(node.branches.map((branch) => branch.label)).toEqual(['Yes', 'No']);
     }
+  });
+
+  it('gives the three-marker Class I repair only to low-risk patients with a likely durable repair', () => {
+    const classI = everyPath(figure).filter(({ end }) => end === 'repair-class-i');
+    expect(classI.map(({ answers }) => walkPath(figure, answers).steps.map((step) => step.node.id))).toEqual([
+      ['patient', 'symptoms', 'lv', 'three-of', 'three-of-eligible', 'repair-class-i'],
+    ]);
   });
 
   it('reaches exactly the pathways of the source figure, and every outcome box', () => {
@@ -313,8 +329,10 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
       teer: 'IIa',
       alternatives: undefined,
       'surgery-class-i': 'I',
+      'repair-class-i': 'I',
       'surgery-class-iia': 'IIa',
       'surgical-repair': 'IIa',
+      'la-not-eligible': undefined,
       'watchful-waiting': undefined,
     };
     expect(last?.recommendationClass).toBe(printed[end]);

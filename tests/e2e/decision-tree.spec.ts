@@ -15,6 +15,8 @@ const Q = {
   la: /^Significant LA dilatation/,
   risk: 'High surgical risk according to the Heart Team?',
   teer: 'Anatomically suitable for TEER?',
+  threeOfEligible: 'Low surgical risk and durable repair likely?',
+  laEligible: 'Low surgical risk, at a Heart Valve Centre?',
 };
 
 const tree = (page: Page) => page.getByRole('list', { name: `${TITLE}: your path` });
@@ -125,9 +127,21 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.symptoms, 'No'],
       [Q.lv, 'No'],
       [Q.threeOf, 'Yes'],
+      [Q.threeOfEligible, 'Yes'],
+    ],
+    'Surgical MV repair',
+    'Class I',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'Yes'],
+      [Q.threeOfEligible, 'No'],
+      [Q.afSpap, 'Yes'],
     ],
     'MV surgery (preferably repair)',
-    'Class I',
+    'Class IIa',
   ],
   [
     [
@@ -146,9 +160,22 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.threeOf, 'No'],
       [Q.afSpap, 'No'],
       [Q.la, 'Yes'],
+      [Q.laEligible, 'Yes'],
     ],
-    'Surgical MV repair',
+    'Surgical MV repair should be considered',
     'Class IIa',
+  ],
+  [
+    [
+      [Q.symptoms, 'No'],
+      [Q.lv, 'No'],
+      [Q.threeOf, 'No'],
+      [Q.afSpap, 'No'],
+      [Q.la, 'Yes'],
+      [Q.laEligible, 'No'],
+    ],
+    'No recommendation from Valvia for LA dilatation outside these conditions',
+    undefined,
   ],
   [
     [

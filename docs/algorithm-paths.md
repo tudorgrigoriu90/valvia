@@ -278,16 +278,21 @@ Topic `pericarditis-and-myopericarditis` (draft) · ESC myocarditis & pericardit
 
 ### Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
 
-Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 8 pathways
+Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 13 pathways
 
 1. Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **Yes** ⇒ **TEER** (Class IIa)
 2. Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **No** ⇒ **Other options**
 3. Symptoms? **Yes** → High surgical risk according to the Heart Team? **No** ⇒ **MV surgery (preferably repair)** (Class I)
 4. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **Yes** ⇒ **MV surgery (preferably repair)** (Class I)
-5. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** ⇒ **MV surgery (preferably repair)** (Class I)
-6. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
-7. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** ⇒ **Surgical MV repair** (Class IIa)
-8. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
+5. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **Yes** ⇒ **Surgical MV repair** (Class I)
+6. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
+7. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **Yes** ⇒ **Surgical MV repair should be considered** (Class IIa)
+8. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **No** ⇒ ⛔ no conclusion: **No recommendation from Valvia for LA dilatation outside these conditions**
+9. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
+10. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
+11. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **Yes** ⇒ **Surgical MV repair should be considered** (Class IIa)
+12. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **No** ⇒ ⛔ no conclusion: **No recommendation from Valvia for LA dilatation outside these conditions**
+13. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
 
 ### Algorithm for integrating multiple parameters of MR severity
 

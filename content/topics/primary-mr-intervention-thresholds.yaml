@@ -118,7 +118,16 @@ blocks:
             - LAVI ≥60 mL/m² or LA diameter ≥55 mm
             - Concomitant secondary TR ≥ moderate
           branches:
-            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'Yes', to: three-of-eligible }
+            - { label: 'No', to: af-spap }
+        - id: three-of-eligible
+          kind: decision
+          text: Low surgical risk and durable repair likely?
+          detail: >-
+            Recommendation Table 6 limits the Class I recommendation for these markers to low-risk asymptomatic patients
+            in whom a durable repair is likely; the figure does not show this condition. Answer No if either is not known.
+          branches:
+            - { label: 'Yes', to: repair-class-i }
             - { label: 'No', to: af-spap }
         - id: af-spap
           kind: decision
@@ -130,8 +139,17 @@ blocks:
           kind: decision
           text: Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair?
           branches:
-            - { label: 'Yes', to: surgical-repair }
+            - { label: 'Yes', to: la-eligible }
             - { label: 'No', to: watchful-waiting }
+        - id: la-eligible
+          kind: decision
+          text: Low surgical risk, at a Heart Valve Centre?
+          detail: >-
+            Recommendation Table 6 limits this Class IIa recommendation to low-risk patients at a Heart Valve Centre when
+            a durable repair is likely; the figure does not show the first two conditions. Answer No if either is not known.
+          branches:
+            - { label: 'Yes', to: surgical-repair }
+            - { label: 'No', to: la-not-eligible }
         - id: surgical-risk
           kind: decision
           text: High surgical risk according to the Heart Team?
@@ -147,7 +165,21 @@ blocks:
             - { label: 'No', to: alternatives }
         - { id: surgery-class-i, kind: outcome, text: MV surgery (preferably repair), recommendationClass: I }
         - { id: surgery-class-iia, kind: outcome, text: MV surgery (preferably repair), recommendationClass: IIa }
-        - { id: surgical-repair, kind: outcome, text: Surgical MV repair, recommendationClass: IIa }
+        - id: repair-class-i
+          kind: outcome
+          text: Surgical MV repair
+          detail: Low-risk asymptomatic patient, durable repair likely (Recommendation Table 6).
+          recommendationClass: I
+        - id: surgical-repair
+          kind: outcome
+          text: Surgical MV repair should be considered
+          detail: Low-risk patient at a Heart Valve Centre, durable repair likely (Recommendation Table 6).
+          recommendationClass: IIa
+        - id: la-not-eligible
+          kind: outcome
+          stop: true
+          text: No recommendation from Valvia for LA dilatation outside these conditions
+          detail: The figure and Recommendation Table 6 give no class here; Heart Team review.
         - { id: teer, kind: outcome, text: TEER, recommendationClass: IIa }
         - id: alternatives
           kind: outcome

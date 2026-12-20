@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-119: tamponade stability gate and score boundary safe stop (audit 02) |
-| Next task | CH-120: pre-launch audit 03, primary MR eligibility for the three-marker route ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
+| Last completed task | CH-120: primary MR eligibility before the three-marker repair (audit 03) |
+| Next task | CH-121: pre-launch audit 04, AR low-risk check before Class IIb ([disposition](docs/safety/audit-2026-12-20-disposition.md)) |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner

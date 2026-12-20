@@ -76,3 +76,22 @@ test.describe('audit 02: tamponade never defers drainage without stability or at
     await expect(algorithm.locator('[data-dt-path] > .dt-card--stop')).toHaveCount(1);
   });
 });
+
+test.describe('audit 03: primary MR three-marker route needs low risk and a likely durable repair', () => {
+  const url = 'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/';
+
+  test('asks for eligibility before the Class I repair and continues without it', async ({ page }) => {
+    await page.goto(url);
+    const algorithm = tree(page, 'algorithm');
+    const last = algorithm.locator('[data-dt-path] > .dt-card').last();
+    for (const label of ['No', 'No', 'Yes']) await answer(algorithm, label);
+    await expect(last).toHaveAttribute('data-dt-node', 'three-of-eligible');
+    await answer(algorithm, 'Yes');
+    await expect(last).toHaveAttribute('data-dt-node', 'repair-class-i');
+    await expect(last.locator('.dt-badge')).toHaveText('Class I');
+
+    await algorithm.locator('[data-dt-node="three-of-eligible"]').getByRole('button', { name: 'No' }).click();
+    await expect(last).toHaveAttribute('data-dt-node', 'af-spap');
+    await expect(algorithm.locator('[data-dt-path] > [data-dt-node="repair-class-i"]')).toHaveCount(0);
+  });
+});
