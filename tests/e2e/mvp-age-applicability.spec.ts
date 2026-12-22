@@ -11,10 +11,12 @@ test('C01 saved Children deep links hide adult algorithms, static paths, print a
   page,
 }) => {
   await page.goto('./');
+  await expect(page.locator('script[src$="population-init.js"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Children', exact: true }).click();
   for (const url of [MR, AR, AS]) {
     await page.goto(url + '#algorithm');
     const section = page.locator('#algorithm');
+    await expect(page.locator('script[src$="population-init.js"]')).toHaveCount(1);
     await expect(section.locator('[data-age-notice]')).toBeVisible();
     await expect(section.locator('figure')).toBeHidden();
     await expect(section.getByRole('button', { name: 'Switch to Adults' })).toBeVisible();

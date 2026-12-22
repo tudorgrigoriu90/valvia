@@ -710,3 +710,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-22 | CH-138 | Clinical re-audit B01–B19, concomitant surgery, urgency and cause checks, AS indication/mode distinction, reference caveats, unit and anchor safeguards | `CH-138: implement clinical re-audit safeguards` |
 
 | 2026-12-22 | CH-139 | Address MVP audit C01–C14: independent age gates and reset, concomitant surgery, early PVE, pericarditis risk, TR severity, constriction timing, discordant AR/MR grading, HCM eligibility, MCS surveillance, exercise haemodynamics, chamber acquisition and congenital follow-up; clinical sign-off pending | `CH-139: implement MVP clinical audit safeguards` |
+
+| 2026-12-22 | CH-139 follow-up | Keep the pre-render age bootstrap on clinical routes only; homepage performance budget unchanged and targeted browser regression pass | `CH-139: limit population bootstrap to clinical pages` |

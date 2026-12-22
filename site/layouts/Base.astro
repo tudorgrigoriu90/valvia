@@ -17,6 +17,8 @@ interface Props {
   website?: boolean;
   /** True only on a topic with explicit SME approval of its current clinical content. */
   clinicallyReviewedTopic?: boolean;
+  /** Only pages with age-scoped clinical content need the synchronous pre-render population bootstrap. */
+  populationBootstrap?: boolean;
   /** CH-97: reference pages (topics, catalogue) describe themselves as a MedicalWebPage. */
   reference?: Pick<MedicalWebPageInput, 'breadcrumbs' | 'sources' | 'lastReviewed'>;
 }
@@ -27,6 +29,7 @@ const {
   noindex = false,
   website: isHome = false,
   clinicallyReviewedTopic = false,
+  populationBootstrap = false,
   reference,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -74,7 +77,7 @@ const structuredData = isHome
     <meta property="og:image:alt" content="Valvia: echocardiography reference values from ESC/EACVI and ASE" />
     <meta name="twitter:card" content="summary_large_image" />
     {structuredData !== undefined && <script is:inline type="application/ld+json" set:html={jsonLd(structuredData)} />}
-    <script is:inline src={withBase(base, 'population-init.js')}></script>
+    {populationBootstrap && <script is:inline src={withBase(base, 'population-init.js')}></script>}
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
