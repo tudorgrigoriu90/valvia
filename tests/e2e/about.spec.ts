@@ -11,7 +11,7 @@ test('every footer links to the intended use and disclaimer page', async ({ page
     .click();
   await expect(page.getByRole('heading', { level: 1, name: 'About Valvia' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Intended use' })).toBeVisible();
-  await expect(page.locator('#intended-use + p + p')).toContainText('not a medical device');
+  await expect(page.locator('#intended-use + p + p')).toContainText('educational reference aid');
   await expect(page.getByRole('heading', { level: 2, name: 'Disclaimer' })).toBeVisible();
 });
 

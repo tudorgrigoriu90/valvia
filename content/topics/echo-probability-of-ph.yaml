@@ -368,6 +368,7 @@ blocks:
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.6' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)'
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }

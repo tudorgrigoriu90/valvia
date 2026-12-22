@@ -1,5 +1,5 @@
 id: lvad-outflow-sd-ratio
-name: LVAD outflow cannula peak systolic/diastolic velocity ratio
+name: LVAD outflow graft peak systolic/end-diastolic velocity ratio
 abbreviation: Outflow S/D ratio
 quantity: ratio
 unit: '1'

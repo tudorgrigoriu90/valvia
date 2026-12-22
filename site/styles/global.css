@@ -1984,3 +1984,45 @@ html[data-society='ase'] .society-empty[data-society-empty='ase'] {
 .dt-option[hidden] {
   display: none;
 }
+
+/* CH-139 C01: age group is independent of TEE/stress modality and society.
+ * CSS also covers print and direct anchors. No incompatible links, controls, or outcome cards enter the
+ * visible/accessibility tree; the section's own local switch remains reachable even from a deep link.
+ */
+[data-age-notice],
+.modality-population,
+[data-current-age] {
+  display: none;
+}
+html:is([data-category='TEE'], [data-category='stress']) .modality-population {
+  display: block;
+}
+html:is([data-age-group='adult'], :has(#age-no-js)) [data-current-age='adult'],
+html[data-age-group='paediatric'] [data-current-age='paediatric'],
+html[data-age-group='unknown']:not(:has(#age-no-js)) [data-current-age='unknown'] {
+  display: block;
+}
+html:is([data-age-group='adult'], :has(#age-no-js))
+  [data-age-scope]:not([data-age-scope='adult'], [data-age-scope='both'])
+  > :not([data-age-notice]),
+html[data-age-group='paediatric']
+  [data-age-scope]:not([data-age-scope='paediatric'], [data-age-scope='both'])
+  > :not([data-age-notice]),
+html[data-age-group='unknown']:not(:has(#age-no-js))
+  [data-age-scope]:not([data-age-scope='both'])
+  > :not([data-age-notice]),
+html:is([data-age-group='adult'], :has(#age-no-js))
+  [data-age-content]:not([data-age-content='adult'], [data-age-content='both']),
+html[data-age-group='paediatric'] [data-age-content]:not([data-age-content='paediatric'], [data-age-content='both']),
+html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-content]:not([data-age-content='both']) {
+  display: none !important;
+}
+html:is([data-age-group='adult'], :has(#age-no-js))
+  [data-age-scope]:not([data-age-scope='adult'], [data-age-scope='both'])
+  > [data-age-notice],
+html[data-age-group='paediatric']
+  [data-age-scope]:not([data-age-scope='paediatric'], [data-age-scope='both'])
+  > [data-age-notice],
+html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-age-scope='both']) > [data-age-notice] {
+  display: block;
+}

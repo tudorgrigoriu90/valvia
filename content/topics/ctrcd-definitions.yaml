@@ -30,6 +30,7 @@ blocks:
             page: '1000'
   - id: serial-strain-quality
     type: note
+    ageApplicability: both
     tag: METH
     title: Check LVGLS quality before using serial change as a treatment signal
     text: >-
@@ -47,6 +48,7 @@ blocks:
         page: '990'
   - id: coverage
     type: note
+    ageApplicability: both
     tag: METH
     title: Not covered yet
     text: >-
@@ -54,6 +56,7 @@ blocks:
       entered in Valvia yet. This page holds the ASE 2025 strain surveillance signal and the 2014 ASE/EACVI definition.
   - id: surveillance-note
     type: note
+    ageApplicability: adult
     tag: METH
     title: Surveillance
     text: 'Obtain baseline GLS before cardiotoxic therapy. Patients with baseline strain below normal limits should have echocardiography with strain at mid-treatment, and strain should be part of follow-up examinations.'
@@ -168,6 +171,7 @@ blocks:
             page: '1243'
   - id: paediatric-lv-precision
     type: note
+    ageApplicability: paediatric
     tag: METH
     title: Paediatric LV function bands leave decimal gaps
     text: >-
@@ -185,6 +189,7 @@ blocks:
         page: '1229–1230, 1241, 1243'
   - id: children-ef-not-fs
     type: note
+    ageApplicability: paediatric
     tag: METH
     title: 'Children: use EF, not FS'
     text: Fractional shortening (and M-mode EF) should not be used to follow children treated for cancer; each laboratory should use a single EF method for serial studies and state it in the report.

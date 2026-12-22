@@ -127,3 +127,33 @@ describe('IE pre-MVP safety regressions', () => {
     ).toBe(true);
   });
 });
+
+describe('C03 independent surgical PVE assessment', () => {
+  it('distinguishes Table 19 Class I C from Table 12 organism timing and gates surveillance', () => {
+    const independent = graph.parallelStart?.independentCheck;
+    expect(independent).toMatchObject({
+      target: 'early-pve-check',
+      gate: { outcome: 'surveillance', requires: 'early-pve-excluded' },
+    });
+    const check = (answer: number) => walkPath({ ...graph, start: 'early-pve-check' }, [answer]).current;
+    expect(check(0)).toMatchObject({
+      id: 'early-pve-class-i',
+      recommendationClass: 'I',
+      levelOfEvidence: 'C',
+    });
+    expect(check(0).text).toContain('timing not specified by Table 19');
+    expect(check(0).detail).toContain('Table 17 neurological timing');
+    for (const [index, outcome] of [
+      [1, 'early-pve-excluded'],
+      [2, 'early-pve-excluded'],
+      [3, 'early-pve-transcatheter'],
+      [4, 'early-pve-unknown'],
+    ] as const) {
+      expect(check(index).id).toBe(outcome);
+      expect(check(index).recommendationClass).toBeUndefined();
+    }
+    const order: readonly string[] = graph.parallelStart?.outcomeOrder ?? [];
+    expect(order.indexOf('early-pve-class-i')).toBeGreaterThan(order.indexOf('emergency-surgery'));
+    expect(order.indexOf('early-pve-class-i')).toBeLessThan(order.indexOf('pve-organism-class-iia'));
+  });
+});

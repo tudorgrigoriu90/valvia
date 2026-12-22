@@ -83,6 +83,11 @@ blocks:
   (an end). Put criteria lists in `items`, footnotes that belong to a box in `detail`, abbreviations and general
   caveats in `notes`, and the class of recommendation in `recommendationClass` (on a box or a branch), with `levelOfEvidence` (A, B, C) only
   when the source states it for that box or path (a figure that prints only the class gets only the class).
+  Declare `ageApplicability: adult` or `paediatric` explicitly on every algorithm block (use `both` only with
+  verified shared source eligibility). The age group is independent of TEE/stress modality and society.
+  In a mixed-age topic every prose/checklist block must also explicitly declare its supported age; numeric
+  blocks use their individual values' ageGroup. Unknown mixed-age applicability is hidden pending review.
+  Do not scale adult recommendations to children. Changing age resets all answers.
   Put who the algorithm is for, and whom the source excludes, in `appliesTo` and `exclusions`. Every flowchart is
   shown as an interactive decision tree; after editing, run `npm run gen:algorithm-paths` and check the pathways
   ([algorithms guide](algorithms.md)). When two paths
@@ -94,6 +99,7 @@ blocks:
   ```yaml
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }

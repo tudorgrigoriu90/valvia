@@ -12,12 +12,20 @@ const config = flowchart.parallelStart;
 const opening = flowchart.nodes.find((node) => node.id === flowchart.start);
 if (config === undefined || opening?.kind !== 'decision') throw new Error('Invalid parallel flowchart opening');
 // Each panel uses the same graph with its own start and unique card ids.
+const independent = opening.branches.find((branch) => branch.to === config.independentCheck?.target);
+const panelOrder =
+  independent === undefined
+    ? opening.branches
+    : [independent, ...opening.branches.filter((branch) => branch !== independent)];
 ---
 
 <div
   data-parallel-tree
   data-exclusive={config.exclusiveTarget}
   data-outcome-order={config.outcomeOrder.join(' ')}
+  data-independent-target={config.independentCheck?.target}
+  data-gate-outcome={config.independentCheck?.gate.outcome}
+  data-gate-requires={config.independentCheck?.gate.requires}
   data-pagefind-ignore
   hidden
 >
@@ -30,20 +38,22 @@ if (config === undefined || opening?.kind !== 'decision') throw new Error('Inval
   <fieldset class="dt-card dt-parallel-options" id={`${prefix}--opening`}>
     <legend>{opening.text}</legend>
     {opening.detail !== undefined && <p class="dt-detail">{opening.detail}</p>}
-    {opening.branches.map((branch) => (
-      <div>
-        <label class="dt-parallel-choice">
-          <input type="checkbox" data-parallel-choice={branch.to} />
-          <span>{branch.label}</span>
-        </label>
-        {config.branchDetails?.[branch.to] !== undefined && (
-          <details class="dt-parallel-explanation">
-            <summary>Explanation: {branch.label}</summary>
-            <p>{config.branchDetails[branch.to]}</p>
-          </details>
-        )}
-      </div>
-    ))}
+    {opening.branches
+      .filter((branch) => branch.to !== config.independentCheck?.target)
+      .map((branch) => (
+        <div>
+          <label class="dt-parallel-choice">
+            <input type="checkbox" data-parallel-choice={branch.to} />
+            <span>{branch.label}</span>
+          </label>
+          {config.branchDetails?.[branch.to] !== undefined && (
+            <details class="dt-parallel-explanation">
+              <summary>Explanation: {branch.label}</summary>
+              <p>{config.branchDetails[branch.to]}</p>
+            </details>
+          )}
+        </div>
+      ))}
     <div class="dt-options">
       <button type="button" class="dt-option" data-parallel-continue>
         Continue
@@ -79,15 +89,26 @@ if (config === undefined || opening?.kind !== 'decision') throw new Error('Inval
     </p>
     <ol data-parallel-results aria-live="polite"></ol>
   </section>
-  {opening.branches.map((branch) => (
+  {panelOrder.map((branch) => (
     <section
       class="dt-parallel-panel"
       data-parallel-panel={branch.to}
       data-parallel-label={branch.label}
       aria-label={branch.label}
-      hidden
+      hidden={branch.to !== config.independentCheck?.target}
     >
       <h3>{branch.label}</h3>
+      {config.independentCheck?.target === branch.to && (
+        <p class="dt-detail">
+          Complete this check independently of the opening choices. It remains applicable alongside other surgical
+          indications.
+        </p>
+      )}
+      {config.independentCheck?.gate !== undefined && branch.to === config.exclusiveTarget && (
+        <p class="dt-card dt-detail" data-parallel-gate-warning role="status" hidden>
+          {config.independentCheck.gate.detail}
+        </p>
+      )}
       <DecisionTree
         flowchart={{ ...flowchart, start: branch.to }}
         label={branch.label}

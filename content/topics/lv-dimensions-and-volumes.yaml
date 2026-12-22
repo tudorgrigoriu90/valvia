@@ -6,9 +6,24 @@ parent: left-ventricle
 order: 0
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-19'
+status: draft
+seeAlso: [contrast-echocardiography]
 blocks:
+  - id: lv-acquisition-context
+    type: note
+    tag: METH
+    title: Acquisition and serial comparison of LV size and EF
+    text: >-
+      Acquire parasternal long-axis linear LV diameters perpendicular to the long axis, distinct from volume assessment.
+      For biplane disk-summation volumes and EF use complete, non-foreshortened apical four- and two-chamber acquisitions
+      at end-diastole and end-systole. Foreshortening can underestimate volumes. The adult 2D reference datasets were
+      unenhanced. Ultrasound enhancement may increase measured LV volumes by improving endocardial definition; see
+      Contrast echocardiography for indications. Record view quality, volume method and contrast status with each study.
+      A change from foreshortened unenhanced LV images to enhanced, complete views can cause an apparent volume increase;
+      establish comparability before attributing a serial change to remodelling or deterioration.
+    citation:
+      source: ase-eacvi-2015-chamber-quantification
+      locator: { section: '1.2–1.3', table: '1', page: '3–6' }
   - id: normal-values-2d
     type: normal-range-table
     tag: NORM
@@ -25,6 +40,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -42,6 +58,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -59,6 +76,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -76,6 +94,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -93,6 +112,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -110,6 +130,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -127,6 +148,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -144,6 +166,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -161,6 +184,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -178,6 +202,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -195,6 +220,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -212,6 +238,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Normal range = mean ± 2 SD.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -236,6 +263,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -254,6 +282,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -272,6 +301,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -289,6 +319,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -307,6 +338,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -325,6 +357,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -343,6 +376,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -360,6 +394,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -520,6 +555,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -538,6 +574,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -556,6 +593,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -573,6 +611,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -591,6 +630,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -609,6 +649,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -627,6 +668,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -644,6 +686,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - Parasternal linear diameter; separate from biplane volume assessment.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -804,6 +847,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -822,6 +866,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -840,6 +885,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -857,6 +903,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -875,6 +922,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -893,6 +941,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -911,6 +960,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -928,6 +978,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -946,6 +997,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -964,6 +1016,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -982,6 +1035,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -999,6 +1053,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1017,6 +1072,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1035,6 +1091,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1053,6 +1110,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1070,6 +1128,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1088,6 +1147,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1106,6 +1166,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1124,6 +1185,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1141,6 +1203,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1159,6 +1222,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1177,6 +1241,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1195,6 +1260,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1212,6 +1278,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1230,6 +1297,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1248,6 +1316,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1266,6 +1335,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1283,6 +1353,7 @@ blocks:
           ageGroup: adult
           sex: male
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1301,6 +1372,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1319,6 +1391,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1337,6 +1410,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification
@@ -1354,6 +1428,7 @@ blocks:
           ageGroup: adult
           sex: female
         caveats:
+          - 2D biplane, non-foreshortened apical views; unenhanced reference datasets. Preserve method and contrast status for serial interpretation.
           - 'Suggested, experience-based partition values (guideline Appendix); interpret with caution.'
         citation:
           source: ase-eacvi-2015-chamber-quantification

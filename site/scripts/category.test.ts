@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORY_KEY, LEGACY_POPULATION_KEY, readCategory, writeCategory } from './category';
+import { AGE_KEY, CATEGORY_KEY, LEGACY_POPULATION_KEY, readAgeGroup, readCategory, writeCategory } from './category';
 
 const storage = (initial: Record<string, string> = {}): Storage => {
   const data = new Map(Object.entries(initial));
@@ -45,6 +45,19 @@ describe('category preference (PO-5, replaces the TS-04.7.1 population preferenc
     expect(() => {
       writeCategory(throwing, 'stress');
     }).not.toThrow();
+  });
+
+  it('retains the selected age group when the imaging modality changes', () => {
+    const s = storage();
+    writeCategory(s, 'paediatric');
+    writeCategory(s, 'TEE', readAgeGroup(s, 'paediatric'));
+    expect(s.getItem(AGE_KEY)).toBe('paediatric');
+    expect(readAgeGroup(s, readCategory(s))).toBe('paediatric');
+    writeCategory(s, 'stress', readAgeGroup(s, 'TEE'));
+    expect(readAgeGroup(s, 'stress')).toBe('paediatric');
+    writeCategory(s, 'adult');
+    expect(readAgeGroup(s, 'adult')).toBe('adult');
+    expect(readAgeGroup(storage({ [CATEGORY_KEY]: 'TEE' }), 'TEE')).toBe('unknown');
   });
 
   it('writes the choice', () => {

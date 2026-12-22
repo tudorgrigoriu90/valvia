@@ -81,8 +81,14 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
         <>
           <p>
             Multiple positive opening branches may apply independently. The exclusive alternative cannot be combined
-            with the others. {block.flowchart.parallelStart.adaptation}
+            with the other selectable branches. {block.flowchart.parallelStart.adaptation}
           </p>
+          {block.flowchart.parallelStart.independentCheck !== undefined && (
+            <p class="dt-detail">
+              The labelled independent check applies to all opening answers.{' '}
+              {block.flowchart.parallelStart.independentCheck.gate.detail}
+            </p>
+          )}
           {block.flowchart.parallelStart.qualifier !== undefined && (
             <div class="fc-scope">
               <p class="fc-scope__title">{block.flowchart.parallelStart.qualifier.title}</p>

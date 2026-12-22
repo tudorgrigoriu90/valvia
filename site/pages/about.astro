@@ -18,9 +18,12 @@ const base = import.meta.env.BASE_URL;
       with its source and location in the document.
     </p>
     <p>
-      Valvia is <strong>not a medical device</strong>. It does not calculate, interpret or classify measurements of
-      individual patients, does not compute z-scores or risk scores, and does not give diagnostic or treatment advice.
-      Clinical decisions remain the responsibility of the clinician.
+      Valvia is intended as an <strong>educational reference aid</strong>, not as a tool to diagnose or treat an
+      individual patient. Interactive redrawn guideline figures display branches, including diagnostic grades and
+      treatment recommendation classes, based on the reader's selected answers. These adaptations have not been
+      clinically validated to direct individual care. Valvia does not accept numeric patient measurements or calculate
+      z-scores or risk scores. Use synthetic cases for testing; do not use the decision outputs as patient-specific
+      advice. Clinical decisions remain the responsibility of the clinician.
     </p>
 
     <h2 id="disclaimer">Disclaimer</h2>
@@ -47,6 +50,11 @@ const base = import.meta.env.BASE_URL;
         value and unit, displayed value and unit, and conversion. For example, 30 mm² = 0.30 cm² (divide by 100).
       </li>
       <li>CT and CMR values carry a badge; all other values are echocardiographic.</li>
+      <li>
+        Adults and Children select the age population; TEE and Stress echo change modality without changing age. An
+        adult-only pathway is hidden in Children, and changing age clears previous answers. Shared content still has to
+        be checked for specific source eligibility.
+      </li>
       <li>When current documents disagree, both values are shown; Valvia never picks one.</li>
       <li>Values from superseded documents appear under "Previous recommendations".</li>
     </ul>

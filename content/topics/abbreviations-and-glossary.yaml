@@ -10,5 +10,6 @@ status: draft
 blocks:
   - id: parameters
     type: parameter-glossary
+    ageApplicability: both
     tag: METH
     title: Parameters and abbreviations

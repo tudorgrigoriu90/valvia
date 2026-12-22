@@ -165,6 +165,7 @@ blocks:
         page: 315–317
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for integrating multiple parameters of PR severity
     citation:

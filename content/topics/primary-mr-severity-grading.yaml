@@ -408,6 +408,7 @@ blocks:
         page: '323'
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for integrating multiple parameters of MR severity
     citation:
@@ -444,7 +445,7 @@ blocks:
             - Normal LV and LA size
           detail: Beware of underestimation of MR severity in eccentric, wall-impinging jets; quantitation is advised.
           branches:
-            - { label: '≥4 criteria (definitely mild)', to: mild }
+            - { label: '≥4 criteria (definitely mild)', to: confirm-mild }
             - { label: 2–3 criteria, to: quantitate }
         - id: severe-count
           kind: decision
@@ -459,7 +460,7 @@ blocks:
           detail: >-
             All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate non-holosystolic MR.
           branches:
-            - { label: '≥4 criteria (definitely severe)', to: severe }
+            - { label: '≥4 criteria (definitely severe)', to: confirm-severe }
             - { label: 2–3 criteria, to: quantitate }
         - id: quantitate
           kind: decision
@@ -467,10 +468,10 @@ blocks:
           detail: >-
             All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate non-holosystolic MR.
           branches:
-            - { label: 'EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)', to: mild }
-            - { label: 'EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)', to: moderate }
+            - { label: 'EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)', to: confirm-mild }
+            - { label: 'EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)', to: confirm-moderate }
             - { label: 'EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)', to: grade-3 }
-            - { label: 'EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)', to: severe }
+            - { label: 'EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)', to: confirm-severe }
             - {
                 label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
                 to: indeterminate,
@@ -479,15 +480,66 @@ blocks:
           kind: decision
           text: 3 specific criteria for severe MR or elliptical orifice?
           branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: moderate }
-        - { id: mild, kind: outcome, text: Mild MR }
-        - { id: moderate, kind: outcome, text: Moderate MR }
-        - { id: severe, kind: outcome, text: Severe MR }
+            - { label: 'Yes', to: confirm-severe }
+            - { label: 'No', to: confirm-moderate }
+        - id: confirm-mild
+          kind: decision
+          text: Are the reliable findings concordant with mild MR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and jet geometry. Eccentric wall-hugging jets can look small; single-frame PISA EROA and VCW may overstate non-holosystolic MR, while low flow can give a small regurgitant volume despite severe MR. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - label: Concordant evidence supports mild MR (specific criteria)
+              to: mild
+              onlyIf:
+                - { node: specific, answer: 'Yes, mild' }
+            - label: Concordant evidence supports mild MR (intermediate findings)
+              to: mild
+              onlyIf:
+                - { node: specific, answer: 'Neither: intermediate values (MR probably moderate)' }
+            - { label: 'Discordance explained; the remaining reliable evidence supports mild MR', to: mild }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: confirm-moderate
+          kind: decision
+          text: Are the reliable findings concordant with moderate MR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and jet geometry. Eccentric wall-hugging jets can look small; single-frame PISA EROA and VCW may overstate non-holosystolic MR, while low flow can give a small regurgitant volume despite severe MR. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - { label: 'Concordant evidence supports moderate MR', to: moderate }
+            - { label: 'Discordance explained; the remaining reliable evidence supports moderate MR', to: moderate }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: confirm-severe
+          kind: decision
+          text: Are the reliable findings concordant with severe MR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and jet geometry. Eccentric wall-hugging jets can look small; single-frame PISA EROA and VCW may overstate non-holosystolic MR, while low flow can give a small regurgitant volume despite severe MR. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - label: Concordant evidence supports severe MR (specific criteria)
+              to: severe
+              onlyIf:
+                - { node: specific, answer: 'Yes, severe' }
+            - label: Concordant evidence supports severe MR (intermediate findings)
+              to: severe
+              onlyIf:
+                - { node: specific, answer: 'Neither: intermediate values (MR probably moderate)' }
+            - { label: 'Discordance explained; the remaining reliable evidence supports severe MR', to: severe }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: mild
+          kind: outcome
+          text: Mild MR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
+        - id: moderate
+          kind: outcome
+          text: Moderate MR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
+        - id: severe
+          kind: outcome
+          text: Severe MR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
         - id: indeterminate
           kind: outcome
           text: Indeterminate MR
-          detail: 'Consider further testing: TEE or CMR for quantitation.'
+          detail: >-
+            Withhold a definitive grade. Review image quality, acquisition, haemodynamics and jet geometry. Eccentric wall-hugging jets can look small; single-frame PISA EROA and VCW may overstate non-holosystolic MR, while low flow can give a small regurgitant volume despite severe MR. Reacquire targeted views and Doppler measurements; consider further TEE for mechanism or CMR for quantitation as appropriate.
         - id: acute-scope
           kind: decision
           text: Is acute severe MR suspected?
@@ -507,7 +559,7 @@ blocks:
           CW, continuous wave; EROA, effective regurgitant orifice area; LA, left atrium; LV, left ventricle; PISA, proximal isovelocity surface area; RF, regurgitant fraction; RVol, regurgitant volume; VCW, vena contracta width.
         - Regurgitant volume for severe MR may be lower in low-flow conditions.
         - >-
-          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it at the initial assessment, at quantitation and before every final grade. If opposite specific criteria were selected, a concordant shortcut is unavailable; the discrepancy must be explained and the remaining reliable evidence must support the proposed grade.
   - id: esc-severe-criteria
     type: threshold-list
     tag: CRIT

@@ -15,7 +15,7 @@ function graph(id: string): Flowchart {
   return block.flowchart;
 }
 function route(figure: Flowchart, labels: string[]) {
-  let answers: number[] = [];
+  let answers: number[] = figure === as ? [0] : [];
   for (const label of labels) {
     const current = walkPath(figure, answers).current;
     if (current.kind !== 'decision') throw new Error('Not a decision: ' + current.id);
@@ -28,8 +28,8 @@ function route(figure: Flowchart, labels: string[]) {
 const ar = graph('aortic-regurgitation-intervention-thresholds');
 const as = graph('asymptomatic-severe-as');
 const noRoot = 'No — assessed, no independent indication';
-const cabg = 'CABG planned (ascending aortic surgery not confirmed)';
-const ascending = 'Ascending aortic surgery planned (CABG not confirmed)';
+const cabg = 'CABG planned (other surgery not confirmed)';
+const ascending = 'Ascending aortic surgery planned (other surgery not confirmed)';
 const noBp = 'No — no qualifying fall (including exactly 20 mmHg)';
 const bp21 = 'Yes — sustained drop >20 mmHg';
 const predicates = {
@@ -48,7 +48,7 @@ describe('B01: concomitant surgery for severe AR', () => {
   it.each([
     [cabg, 'concomitant-cabg'],
     [ascending, 'concomitant-ascending'],
-    ['Both planned', 'concomitant-both'],
+    ['CABG and ascending aortic surgery planned', 'concomitant-both'],
   ])('preserves %s independently of symptoms and ventricular triggers', (label, id) => {
     const result = route(ar, [noRoot, 'Yes', label, 'No — assessed']);
     const indication = result.steps.find(({ node }) => node.id === id)?.node;
@@ -63,15 +63,22 @@ describe('B01: concomitant surgery for severe AR', () => {
     });
   });
   it('only reaches follow-up when surgery plans are established absent; uncertainty stays unresolved', () => {
-    const negative = route(ar, [noRoot, 'Yes', 'Neither planned', 'No', 'No', 'No']);
+    const negative = route(ar, [
+      noRoot,
+      'Yes',
+      'None of the three operations planned (including catheter-only)',
+      'No',
+      'No',
+      'No',
+    ]);
     expect(negative.current.id).toBe('follow-up');
-    const unknown = route(ar, [noRoot, 'Yes', 'Neither confirmed and plans uncertain', 'No — assessed']);
+    const unknown = route(ar, [noRoot, 'Yes', 'No qualifying operation confirmed; plans uncertain', 'No — assessed']);
     expect(unknown.current).toMatchObject({ id: 'concomitant-review', stop: true });
     expect(nodeIds(unknown)).not.toContain('concomitant-cabg');
     const stillIndicated = route(ar, [
       noRoot,
       'Yes',
-      'Neither confirmed and plans uncertain',
+      'No qualifying operation confirmed; plans uncertain',
       'Yes — symptoms or qualifying LV measurement',
     ]);
     expect(nodeIds(stillIndicated)).toContain('concomitant-independent');
@@ -80,7 +87,7 @@ describe('B01: concomitant surgery for severe AR', () => {
     const moderate = route(ar, [noRoot, 'No', 'Yes']);
     expect(moderate.current.id).toBe('nonsevere-concomitant-review');
     expect(moderate.steps.every(({ node }) => node.levelOfEvidence !== 'C')).toBe(true);
-    const root = route(ar, ['Yes', 'Yes', 'Yes', 'Both planned', 'Yes']);
+    const root = route(ar, ['Yes', 'Yes', 'Yes', 'CABG and ascending aortic surgery planned', 'Yes']);
     expect(nodeIds(root)).toContain('root-both');
     expect(root.current.id).toBe('vsarr-av-repair');
   });

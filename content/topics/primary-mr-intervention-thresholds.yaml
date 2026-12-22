@@ -87,8 +87,16 @@ blocks:
     title: Symptomatic patients and follow-up
     text: 'MV surgery (preferably repair) is recommended in symptomatic operable patients (Class I); TEER should be considered in symptomatic, anatomically suitable patients at high surgical risk (Class IIa). Asymptomatic severe MR without intervention criteria: clinical and echo follow-up twice a year. Moderate MR with preserved LV function: yearly review with echo every 1–2 years.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '9.1.5', page: '4675' } }
+  - id: concomitant-mr
+    type: note
+    tag: CRIT
+    title: Severe MR during surgery on another valve
+    text: >-
+      Confirmed severe MR has an independent Class I C indication for MV surgery when another valve surgery is planned. Do not copy this class to moderate MR or to CABG alone in primary MR; see the distinct ventricular secondary MR CABG guidance. Confirm the full plan with the Heart Team.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 11', page: '4690' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '11', page: '4673' } }
@@ -96,7 +104,38 @@ blocks:
     flowchart:
       start: patient
       nodes:
-        - { id: patient, kind: step, text: Patient with severe primary mitral regurgitation, next: symptoms }
+        - { id: patient, kind: step, text: Patient with severe primary mitral regurgitation, next: operation-plan }
+        - id: operation-plan
+          kind: decision
+          text: Which independent cardiac operations are already planned?
+          detail: >-
+            This pathway requires confirmed severe primary MR. If it is non-severe or uncertain, select the last option. Record all independently confirmed planned surgical procedures; select the combination that matches the
+            known plans. Other plans may still need clarification. PCI, TAVI, TEER or another catheter-only treatment
+            do not count as surgery. Select the absence of surgery only if it has been assessed.
+          branches:
+            - { label: 'No independent cardiac surgery planned (including catheter-only treatment)', to: symptoms }
+            - { label: 'CABG planned', to: mr-plan-review }
+            - { label: 'Ascending aortic surgery planned', to: mr-plan-review }
+            - { label: 'CABG and ascending aortic surgery planned', to: mr-plan-review }
+            - { label: 'Another valve surgery planned', to: mr-other-valve }
+            - { label: 'CABG and another valve surgery planned', to: mr-other-valve }
+            - { label: 'Ascending aortic and another valve surgery planned', to: mr-other-valve }
+            - { label: 'CABG, ascending aortic and another valve surgery planned', to: mr-other-valve }
+            - { label: 'No qualifying operation confirmed; plans uncertain', to: mr-plan-review }
+            - { label: 'MR non-severe or severity / mechanism not confirmed', to: mr-plan-review }
+        - id: mr-other-valve
+          kind: outcome
+          text: 'Concomitant MV surgery recommended'
+          detail: >-
+            Confirmed severe primary MR with independently planned surgery on another valve meets Recommendation Table 11 irrespective of symptoms. Record any other operations and independent symptom or LV indications before Heart Team assessment of surgical risk and repair durability.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: mr-plan-review
+          kind: outcome
+          text: 'Combined operative plan requires review'
+          detail: >-
+            If MR is non-severe or severity/mechanism is unresolved, do not apply severe-MR recommendations. For CABG or ascending aortic surgery without another valve operation, or an uncertain plan, review independent primary MR intervention criteria and operative strategy with the Heart Team. Do not extrapolate the secondary MR CABG indication or assume routine surveillance.
+          stop: true
         - id: symptoms
           kind: decision
           text: Symptoms?

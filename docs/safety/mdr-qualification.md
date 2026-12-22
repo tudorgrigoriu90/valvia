@@ -1,5 +1,7 @@
 # EU MDR qualification memo
 
+> **CH-139 update (22 December 2026): historical assessment only.** This memo predates interactive pathways that display diagnostic grades and treatment recommendation classes based on selected answers. The earlier assessment does not establish regulatory qualification of the current site. Qualified regulatory review and product-owner release-scope decision are outstanding; do not rely on the historic conclusion or disclaimers as a regulatory determination.
+
 > **Purpose:** record why Valvia, as built, is not intended to qualify as medical device software (MDSW) under the EU MDR
 > (Regulation (EU) 2017/745), and which changes would reopen that question (TS-07.1.1).
 > **Audience:** product owner, engineer, SME, external reviewer. **Last updated:** 2026-11-13

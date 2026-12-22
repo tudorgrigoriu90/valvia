@@ -1,0 +1,7 @@
+id: lvad-outflow-diastolic-acceleration
+name: LVAD outflow graft diastolic acceleration
+abbreviation: Outflow diastolic acceleration
+quantity: acceleration
+unit: m/s²
+modalities: [Echo]
+synonyms: [LVAD aortic regurgitation, outflow graft Doppler, diastolic slope]

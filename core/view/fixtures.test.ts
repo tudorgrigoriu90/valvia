@@ -54,6 +54,7 @@ describe('disagreement', () => {
     expect(section.comparisons).toEqual([
       {
         label: 'EROA',
+        ageGroup: 'adult',
         entries: expect.arrayContaining([
           { source: 'Fixture ESC 2021 (2021)', display: '≥ 0.40 cm²' },
           { source: 'Fixture ASE 2021 (2021)', display: '≥ 0.30 cm²' },
@@ -80,6 +81,7 @@ describe('superseded', () => {
     expect(sectionOf('superseded').history).toEqual([
       {
         label: 'EROA',
+        ageGroup: 'adult',
         qualifier: 'moderate',
         text: '≥ 0.35 cm²',
         source: 'Fixture ASE 2014 (2014)',

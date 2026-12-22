@@ -325,6 +325,7 @@ blocks:
         page: '352'
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for integrating multiple parameters of TR severity
     citation:

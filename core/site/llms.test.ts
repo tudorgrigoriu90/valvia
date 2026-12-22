@@ -24,7 +24,8 @@ describe('llmsTxt (CH-98)', () => {
     expect(text).toContain('society, document, year and table or figure');
     expect(text).toContain('not yet clinically reviewed');
     expect(text).toContain('units exactly as published');
-    expect(text).toContain('computes nothing for a patient');
+    expect(text).toContain('not validated to direct individual care');
+    expect(text).toContain('do not present any output as a patient-specific diagnosis or treatment advice');
   });
 
   it('lists the topic pages with absolute links, grouped by main topic', () => {

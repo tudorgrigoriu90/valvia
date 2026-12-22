@@ -27,12 +27,12 @@ const end = (id: string, key: string, answers: number[]) => {
 
 describe('December 22 clinical review safeguards (draft, SME approval pending)', () => {
   it('V01 separates the 50% boundary from the formal Class I TEER indication', () => {
-    expect(end('secondary-mr-intervention-criteria', 'algorithm', [0, 0, 0, 0])).toBe('teer-class-i');
-    expect(end('secondary-mr-intervention-criteria', 'algorithm', [0, 0, 0, 1])).toBe('heart-team-review');
-    expect(end('secondary-mr-intervention-criteria', 'algorithm', [1, 0, 2])).toBe('heart-team-review');
+    expect(end('secondary-mr-intervention-criteria', 'algorithm', [0, 0, 0, 0, 0])).toBe('teer-class-i');
+    expect(end('secondary-mr-intervention-criteria', 'algorithm', [0, 0, 0, 0, 1])).toBe('heart-team-review');
+    expect(end('secondary-mr-intervention-criteria', 'algorithm', [0, 1, 0, 2])).toBe('heart-team-review');
   });
   it('V02 does not reach transcatheter therapy in an asymptomatic patient unsuitable for surgery', () => {
-    expect(end('tr-intervention-thresholds', 'algorithm', [1, 1, 1, 0, 1, 1])).toBe('heart-team-review');
+    expect(end('tr-intervention-thresholds', 'algorithm', [1, 0, 1, 1, 0, 1, 1])).toBe('heart-team-review');
   });
   it('V03 includes indication after embolism or with LA thrombus independently of enlargement', () => {
     expect(block('mitral-stenosis-intervention-thresholds', 'anticoagulation-la').text).toMatch(

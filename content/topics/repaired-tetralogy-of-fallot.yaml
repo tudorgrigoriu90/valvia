@@ -317,6 +317,7 @@ blocks:
             page: '115–116'
   - id: pr-pitfall
     type: note
+    ageApplicability: both
     tag: METH
     title: Wide-open pulmonary regurgitation
     text: "With 'free' PR the flow is laminar and low-velocity, so colour Doppler can miss the jet; a short deceleration time with a long period of no or antegrade late-diastolic flow usually indicates severe PR."
@@ -327,7 +328,7 @@ blocks:
   - id: cmr-surveillance
     type: threshold-list
     tag: INTV
-    title: CMR every 12 months instead of 36 months (from age 10)
+    title: CMR surveillance every 12 months instead of 36 months (from age 10)
     values:
       - parameter: rv-edv-index
         context: intervention-threshold
@@ -467,11 +468,38 @@ blocks:
             page: '135'
   - id: surveillance
     type: note
+    ageApplicability: both
     tag: METH
     title: Surveillance intervals
-    text: 'Echocardiography every 12 months up to age 9 and every 24 months from age 10; CMR every 36 months in stable patients from age 10 (not routinely before), every 12 months with the thresholds above.'
+    text: 'Echocardiography every 12 months up to age 9 and every 24 months from age 10; CMR every 36 months in stable patients from age 10 (not routinely before), every 12 months with the thresholds above. These intervals are surveillance guidance, not pulmonary valve replacement indications. Before age 10, consider CMR to resolve specific clinical questions not answered by echocardiography.'
     citation:
       source: ase-2014-repaired-tetralogy
       locator:
         table: '6'
         page: '135'
+  - id: differential-pulmonary-flow
+    type: note
+    ageApplicability: both
+    tag: METH
+    title: 'Branch PA narrowing: targeted differential lung perfusion assessment'
+    text: >-
+      Evaluate differential pulmonary blood flow if branch pulmonary artery obstruction is suspected.
+      ASE 2014 Table 6 lists lung perfusion assessment when the predicted RV systolic pressure reaches
+      60% of systemic pressure or the smallest branch PA diameter z score is below −2.5;
+      from age 10 consider CMR flow measurements. This is separate from the RV volume and function
+      triggers above. For example, a 12-year-old with RVEDVi 130 mL/m², preserved RVEF and a branch PA
+      z score of −3 warrants targeted perfusion assessment even without the annual RV-volume criteria.
+      These findings are surveillance triggers, not stand-alone indications for pulmonary valve replacement.
+    citation: { source: ase-2014-repaired-tetralogy, locator: { table: '6', page: '135' } }
+  - id: complementary-imaging
+    type: note
+    ageApplicability: both
+    tag: METH
+    title: 'Problem-solving CMR, CT and lung perfusion imaging'
+    text: >-
+      CMR can address specific questions before age 10 if echocardiography is inadequate.
+      CT is not a routine substitute; use it for anatomic problem-solving when indicated CMR cannot be performed.
+      For differential pulmonary blood flow and regional perfusion specifically, use lung perfusion scintigraphy
+      if CMR cannot provide this information.
+    citation:
+      { source: ase-2014-repaired-tetralogy, locator: { section: '8.e and 10', table: '6', page: '132, 135–136' } }

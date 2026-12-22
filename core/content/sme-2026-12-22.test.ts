@@ -27,10 +27,11 @@ describe('SME issues: chamber quantification and navigation', () => {
     );
     expect(() => topic('aortic-root-and-ascending-aorta')).toThrow();
   });
-  it('removes only redundant measurement sections and records explicit review of unchanged content', () => {
+  it('keeps redundant prior sections removed but resets review after the C11 acquisition updates', () => {
     for (const id of ['lv-dimensions-and-volumes', 'lv-global-systolic-function']) {
       expect(topic(id).blocks?.some((b) => b.id === 'method')).toBe(false);
-      expect(topic(id).status).toBe('published');
+      expect(topic(id).status).toBe('draft');
+      expect(topic(id).blocks?.some((b) => b.id === 'lv-acquisition-context')).toBe(true);
     }
   });
   it('distinguishes current AP reference range from historical grade partitions at male 5.2 cm', () => {
@@ -52,8 +53,9 @@ describe('SME issues: chamber quantification and navigation', () => {
       'inferior-vena-cava-and-ra-pressure-estimation',
       'diastolic-parameters',
       'myocardial-deformation',
+      'right-atrium',
     ])
       expect(topic(id).status).toBe('draft');
-    for (const id of ['right-atrium', 'rv-dimensions']) expect(topic(id).status).toBe('published');
+    expect(topic('rv-dimensions').status).toBe('published');
   });
 });

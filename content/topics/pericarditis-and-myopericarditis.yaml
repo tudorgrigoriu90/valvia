@@ -34,7 +34,7 @@ blocks:
     type: note
     tag: METH
     title: 'Acute pericarditis: red flags'
-    text: 'Major flags: fever >38°C, subacute onset, effusion >20 mm, tamponade, or no improvement on aspirin/NSAID after at least one week. Minor flags include associated myocarditis, immunodepression, trauma and anticoagulation. Initial TTE can be normal in roughly 40–50% of first episodes.'
+    text: 'Major flags: fever >38°C, subacute onset, effusion >20 mm, tamponade, or no improvement on aspirin/NSAID after at least one week. Minor flags include associated myocarditis, immunodepression, trauma and oral anticoagulant therapy. Screen both categories at presentation before choosing outpatient care; minor flags warrant explicit clinical risk and aetiological assessment. Initial TTE can be normal in roughly 40–50% of first episodes.'
     citation:
       source: esc-2025-myocarditis-pericarditis
       locator:
@@ -43,9 +43,14 @@ blocks:
         page: 3982–3983, 3999
   - id: pericarditis-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Diagnostic algorithm and triage for pericarditis (ESC 2025, Figure 7)'
-    citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '7', page: '3970' } }
+    citation:
+      {
+        source: esc-2025-myocarditis-pericarditis,
+        locator: { figure: '7', table: '7, 16', section: '7.2', page: '3967, 3970, 3998–3999' },
+      }
     url: https://doi.org/10.1093/eurheartj/ehaf192
     flowchart:
       start: patient
@@ -67,48 +72,77 @@ blocks:
           next: high-risk-features
         - id: high-risk-features
           kind: decision
-          text: High-risk features?
+          text: Initial risk assessment (Tables 7 and 16)
           detail: >-
-            Table 7: tamponade, fever >38°C, effusive–constrictive physiology, failed NSAID therapy, incessant disease, effusion >20 mm at end-diastole or extensive pericardial LGE. Intermediate risk includes right HF, 10–20 mm effusion or constrictive physiology. Absence of high-risk features requires a complete assessment, not a normal TTE alone.
+            Major acute red flags (Table 16): fever >38°C, subacute onset, effusion >20 mm, tamponade or no improvement on aspirin/NSAID after at least one week. Table 7 also identifies high risk with effusive–constrictive physiology, incessant disease or extensive pericardial LGE. If any major or Table 7 high-risk feature is present, select the high-risk branch. Minor acute red flags are associated myocarditis, immunodepression, trauma and oral anticoagulant therapy; intermediate Table 7 features include right HF, 10–20 mm effusion or constrictive physiology. A normal TTE alone cannot establish low risk.
           branches:
-            - label: Yes
+            - label: Major acute red flag or other Table 7 high-risk feature present
               to: high-risk
-            - label: No, assessment complete
+            - label: No red flags or intermediate/high-risk features, assessment complete
               to: outpatient-follow-up
             - label: Incomplete or uncertain
               to: risk-incomplete
-        - { id: outpatient-follow-up, kind: step, text: Outpatient follow-up, next: response }
+            - label: Minor acute red flag present, no major or other high-risk feature
+              to: minor-risk
+            - label: Intermediate Table 7 risk without acute red flags
+              to: close-follow-up
+        - id: minor-risk
+          kind: outcome
+          text: Explicit clinical risk review and aetiological assessment
+          detail: >-
+            A minor acute red flag is not an all-clear. Assess for complications and specific causes, including myocarditis risk if relevant, and determine whether admission is indicated. Do not select routine outpatient care until the clinician completes that assessment.
+          stop: true
+        - id: outpatient-follow-up
+          kind: step
+          text: Early outpatient follow-up within 1–2 weeks
+          detail: >-
+            This branch assumes a complete initial assessment without red flags or intermediate/high-risk findings. New or worsening symptoms or risk findings require reassessment rather than waiting for the scheduled visit.
+          next: response
         - id: response
           kind: decision
           text: Response to therapy after 1–2 weeks?
+          detail: >-
+            Recheck clinical risk. Failure to improve despite at least one week of aspirin/NSAID treatment is itself a major acute red flag. A favourable response does not erase a red flag.
           branches:
-            - { label: 'Yes', to: low-risk }
-            - { label: 'No', to: risk-evaluation }
-        - { id: low-risk, kind: step, text: Low risk, next: outpatient-treatment }
+            - { label: 'Yes, with reassessment confirming no new risk features', to: low-risk }
+            - { label: 'No improvement after at least one week of aspirin/NSAID', to: high-risk }
+            - { label: 'New risk finding or incomplete response', to: risk-evaluation }
+            - { label: 'Incomplete or uncertain', to: risk-incomplete }
+        - {
+            id: low-risk,
+            kind: step,
+            text: Low risk after complete initial and follow-up assessment,
+            next: outpatient-treatment,
+          }
         - { id: outpatient-treatment, kind: outcome, text: Outpatient treatment }
         - id: risk-evaluation
           kind: decision
-          text: Risk evaluation (Table 7)
+          text: Repeat risk evaluation (Tables 7 and 16)
           branches:
-            - label: Intermediate risk
+            - label: Intermediate Table 7 risk without acute red flags
               to: close-follow-up
-            - label: High risk
+            - label: Major acute red flag or other Table 7 high-risk feature present
               to: high-risk
             - label: Incomplete or uncertain
               to: risk-incomplete
-          detail: Reassess Table 7 features including right HF, effusion size and constriction. Consider acute red flags in Table 16.
+            - label: Minor acute red flag present, no major or other high-risk feature
+              to: minor-risk
+          detail: >-
+            Reassess the original Table 7 and Table 16 risk screen, including right HF, effusion size, constriction, subacute onset and oral anticoagulant therapy.
         - { id: close-follow-up, kind: outcome, text: Admission or close follow-up and aetiology search }
         - { id: high-risk, kind: step, text: High risk, next: admission }
         - { id: admission, kind: outcome, text: 'Admission, aetiology search and anti-inflammatory therapy' }
         - id: risk-incomplete
           kind: outcome
           text: Risk assessment incomplete
-          detail: Obtain clinical assessment and establish risk before outpatient reassurance.
+          detail: Obtain clinical assessment and establish risk before outpatient reassurance; suspected instability needs urgent evaluation.
           stop: true
       notes:
+        - 'Adaptation of ESC Figure 7 integrating initial acute red flags (Table 16), Table 7 risk stratification and section 7.2 disposition.'
         - CRP, C-reactive protein; ECG, electrocardiogram.
   - id: lake-louise
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'CMR diagnostic criteria: updated Lake Louise criteria (ESC 2025, Figure 4)'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '4', page: '3965' } }

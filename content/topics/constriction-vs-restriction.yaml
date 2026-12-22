@@ -104,11 +104,28 @@ blocks:
       source: ase-2013-pericardial-disease
       locator:
         page: '994'
+  - id: constriction-treatment-timing
+    type: note
+    tag: METH
+    title: Treatment timing and expert-centre assessment
+    text: >-
+      A monitored 3–6 month anti-inflammatory trial is appropriate for potentially reversible inflammatory constriction when clinically stable. Advanced disease or clinical deterioration warrants prompt specialist and surgical assessment without waiting for the trial to finish. For symptomatic chronic constriction without inflammation or refractory to treatment, pericardiectomy is standard therapy. An experienced centre should weigh operative risk, mixed pericardial/myocardial pathology, reduced EF, renal dysfunction and prior radiation exposure; in high-risk cases supportive treatment may be appropriate.
+    citation:
+      source: esc-2025-myocarditis-pericarditis
+      locator:
+        section: '11.9.4'
+        table: '18; Recommendation Table 24'
+        page: '4014–4015'
   - id: esc-constriction
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Management of constriction (ESC 2025, Figure 13)'
-    citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '13', page: '3978' } }
+    citation:
+      {
+        source: esc-2025-myocarditis-pericarditis,
+        locator: { figure: '13', section: '11.9.4', table: '18; Recommendation Table 24', page: '3978, 4014–4015' },
+      }
     url: https://doi.org/10.1093/eurheartj/ehaf192
     flowchart:
       start: patient
@@ -132,28 +149,71 @@ blocks:
           kind: decision
           text: Definite diagnosis of constriction?
           branches:
-            - { label: 'Yes', to: pericarditis }
+            - { label: 'Yes', to: clinical-stability }
             - { label: 'No', to: catheterisation }
         - { id: catheterisation, kind: outcome, text: Admission and cardiac catheterisation }
+        - id: clinical-stability
+          kind: decision
+          text: Advanced disease or clinical deterioration?
+          detail: >-
+            Assess clinical congestion, haemodynamics, symptoms and organ function. Even where inflammation may be reversible, do not postpone specialist and surgical assessment in advanced or deteriorating disease.
+          branches:
+            - { label: 'Yes, advanced or deteriorating disease', to: prompt-specialist }
+            - { label: 'No, clinically stable after assessment', to: pericarditis }
+            - { label: 'Incomplete or uncertain', to: stability-unresolved }
+        - id: prompt-specialist
+          kind: outcome
+          text: Prompt specialist and surgical assessment, without waiting for the trial to finish
+          detail: >-
+            Assess urgency, aetiology and operative risk in an expert centre; medical treatment may support congestion control. Surgery is not automatic: evaluate myocardial involvement, reduced EF, renal dysfunction and previous radiation.
+          stop: true
+        - id: stability-unresolved
+          kind: outcome
+          text: Clinical stability not established
+          detail: >-
+            Obtain clinical and specialist assessment before committing to a prolonged trial; if advanced disease or deterioration is suspected, assess urgently.
+          stop: true
         - id: pericarditis
           kind: decision
-          text: Concomitant pericarditis?
+          text: Potentially transient constriction with evidence of concomitant pericarditis?
           detail: >-
-            Empirical anti-inflammatory therapy is warranted only with evidence of pericarditis (clinical criteria, biomarkers and/or imaging).
+            Assess evidence of pericardial inflammation using clinical findings, biomarkers (e.g. CRP) and multimodality imaging including CMR. Consider cause-specific treatment. A trial is not appropriate merely because constrictive physiology is present.
           branches:
-            - { label: 'Yes', to: anti-inflammatory }
-            - { label: 'No', to: pericardiectomy }
+            - { label: 'Yes, potentially reversible inflammatory constriction', to: anti-inflammatory }
+            - { label: 'No inflammation, symptomatic chronic constriction', to: pericardiectomy }
+            - { label: 'Inflammatory status or chronicity uncertain', to: inflammation-unresolved }
+            - { label: 'Symptomatic constriction refractory to appropriate treatment', to: pericardiectomy }
+        - id: inflammation-unresolved
+          kind: outcome
+          text: Characterise inflammation, aetiology and chronicity with specialist input
+          detail: Complete the clinical, biomarker and imaging assessment before selecting a trial or surgical pathway.
+          stop: true
         - id: anti-inflammatory
           kind: step
-          text: Empiric anti-inflammatory therapy for at least 3–6 months
+          text: Monitored anti-inflammatory trial for 3–6 months in appropriate stable cases
+          detail: Reassess symptoms, congestion, inflammatory activity and imaging during treatment; the duration is not a mandatory waiting period.
           recommendationClass: IIa
-          next: persistence
+          next: monitoring
+        - id: monitoring
+          kind: decision
+          text: Advanced disease or deterioration during treatment?
+          branches:
+            - { label: 'Yes', to: prompt-specialist }
+            - { label: 'No, clinically stable', to: persistence }
+            - { label: 'Incomplete or uncertain', to: stability-unresolved }
         - id: persistence
           kind: decision
-          text: Persistence of constriction?
+          text: Clinical and imaging response on reassessment?
           branches:
-            - { label: 'Yes', to: high-risk }
-            - { label: 'No', to: outpatient-follow-up }
+            - { label: 'Persistent symptomatic or refractory constriction despite appropriate therapy', to: high-risk }
+            - { label: 'Resolved constriction', to: outpatient-follow-up }
+            - { label: 'Stable, improving but trial still ongoing', to: continued-monitoring }
+            - { label: 'Incomplete or uncertain', to: stability-unresolved }
+        - id: continued-monitoring
+          kind: outcome
+          text: Continue monitored treatment with reassessment
+          detail: Do not wait for the full trial if symptoms worsen or advanced disease develops; obtain prompt specialist and surgical assessment.
+
         - { id: outpatient-follow-up, kind: step, text: Outpatient follow-up, next: risk }
         - id: risk
           kind: decision
@@ -164,6 +224,8 @@ blocks:
                 label: 'Intermediate risk: improved symptoms without complete remission, partial regression',
                 to: close-follow-up,
               }
+            - { label: 'Advanced disease or clinical deterioration', to: prompt-specialist }
+            - { label: 'Incomplete or uncertain', to: stability-unresolved }
         - { id: outpatient-treatment, kind: step, text: Outpatient treatment, next: follow-up-end }
         - { id: close-follow-up, kind: step, text: Close follow-up within 1 month, next: improvement }
         - id: improvement
@@ -172,13 +234,22 @@ blocks:
           branches:
             - { label: 'Yes', to: follow-up-end }
             - { label: 'No', to: admission }
+            - { label: 'Advanced disease or clinical deterioration', to: prompt-specialist }
+            - { label: 'Incomplete or uncertain', to: stability-unresolved }
         - id: high-risk
           kind: step
           text: High risk
           detail: Persistent symptoms or persistent imaging signs of constriction.
           next: admission
         - { id: admission, kind: step, text: Admission, recommendationClass: I, next: pericardiectomy }
-        - { id: pericardiectomy, kind: outcome, text: Pericardiectomy, recommendationClass: I }
+        - id: pericardiectomy
+          kind: outcome
+          text: Expert-centre assessment for pericardiectomy
+          recommendationClass: I
+          detail: >-
+            Standard treatment for symptomatic chronic constriction without inflammation or unresponsive to therapy, if appropriate. Assess operative risk, myocardial involvement, reduced EF, renal dysfunction and prior radiation; supportive therapy may be needed for patients at high surgical risk.
+
         - { id: follow-up-end, kind: outcome, text: Outpatient follow-up }
       notes:
+        - 'Adaptation of ESC Figure 13 integrating section 11.9.4, Table 18 and Recommendation Table 24 to avoid delaying surgical assessment.'
         - CMR, cardiovascular magnetic resonance; CT, computed tomography; ECG, electrocardiogram.

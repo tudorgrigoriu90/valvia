@@ -1,16 +1,18 @@
 ---
+import type { AgeApplicability } from '../../core/population/applicability';
 import type { Comparison } from '../../core/view/leaf';
 
 interface Props {
   comparisons: Comparison[];
+  ageScope?: AgeApplicability;
   explanation?: string;
   preferEsc?: boolean;
 }
-const { comparisons, explanation, preferEsc = false } = Astro.props;
+const { comparisons, explanation, preferEsc = false, ageScope = 'both' } = Astro.props;
 ---
 
 {(comparisons.length > 0 || explanation !== undefined) && (
-  <div class="comparisons">
+  <div class="comparisons" data-age-content={ageScope}>
     <p class="comparisons__title">
       <span aria-hidden="true">≠</span> Differs between sources:{' '}
       {preferEsc
@@ -19,7 +21,7 @@ const { comparisons, explanation, preferEsc = false } = Astro.props;
     </p>
     {explanation !== undefined && <p>{explanation}</p>}
     {comparisons.map((comparison) => (
-      <dl class="comparison">
+      <dl class="comparison" data-age-content={comparison.ageGroup}>
         <dt>{comparison.label}</dt>
         {comparison.entries.map((entry) => (
           <dd>

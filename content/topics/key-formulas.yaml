@@ -10,11 +10,13 @@ status: draft
 blocks:
   - id: display-only
     type: note
+    ageApplicability: both
     tag: METH
     title: Shown, not calculated
     text: 'Formulas are shown as printed in the cited documents so that methods can be checked; Valvia has no calculator and computes nothing for a patient. Read the cited section for measurement conditions and pitfalls.'
   - id: aortic-stenosis
     type: note
+    ageApplicability: adult
     tag: METH
     title: Aortic stenosis
     text: 'Mean gradient: ΔP = Σ 4v² / N. Continuity equation: AVA = CSA(LVOT) × VTI(LVOT) / VTI(AV). Simplified continuity equation: AVA = CSA(LVOT) × V(LVOT) / V(AV). Velocity ratio: VR = V(LVOT) / V(AV). LV stroke work loss: %SWL = ΔP / (ΔP + SBP) × 100.'
@@ -25,6 +27,7 @@ blocks:
         page: '376'
   - id: proximal-velocity
     type: note
+    ageApplicability: adult
     tag: METH
     title: 'Peak Bernoulli gradient: elevated proximal velocity'
     text: When proximal velocity exceeds 1.5 m/s or jet velocity is below 3 m/s, the expanded peak estimate is 4 × (Vjet² − Vprox²), velocities in m/s. Do not subtract a peak term from an already traced mean gradient.
@@ -34,6 +37,7 @@ blocks:
         page: '378'
   - id: stroke-volume
     type: note
+    ageApplicability: both
     tag: METH
     title: Stroke volume at an annulus
     text: 'SV = CSA × VTI = (π d² / 4) × VTI = 0.785 × d² × VTI, with d the annulus diameter in cm, VTI by pulsed Doppler at the annulus in cm and SV in mL.'
@@ -43,6 +47,7 @@ blocks:
         page: '311'
   - id: volumetric
     type: note
+    ageApplicability: adult
     tag: METH
     title: Regurgitant volume and fraction (volumetric methods)
     text: 'Pulsed Doppler method: RVol = SV(regurgitant valve) − SV(competent valve); RF = RVol / SV(regurgitant valve); EROA = RVol / VTI(regurgitant jet), with the jet VTI by continuous-wave Doppler. Volumetric method: SV(LV) = end-diastolic LV volume − end-systolic LV volume; RVol = SV(LV) − SV(forward).'
@@ -52,6 +57,7 @@ blocks:
         page: 311–312
   - id: unequal-flows
     type: note
+    ageApplicability: adult
     tag: METH
     title: 'Volumetric method: check reference flow'
     text: The reference flow must represent the intended comparison. Combined MR and AR invalidate simple mitral versus aortic forward stroke-volume subtraction for isolated MR. Use independent quantification with explicit assumptions.
@@ -63,6 +69,7 @@ blocks:
         page: 4688–4689
   - id: pisa
     type: note
+    ageApplicability: adult
     tag: METH
     title: PISA (flow convergence) method
     text: 'RFlow = 2π r² × Va; EROA = (6.28 × r² × Va) / peak V(regurgitant jet); RVol = EROA × VTI(regurgitant jet). r is the PISA radius at the aliasing velocity Va; r and VTI in cm, velocities in cm/s, EROA in cm².'

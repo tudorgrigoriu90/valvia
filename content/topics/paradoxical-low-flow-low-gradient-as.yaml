@@ -292,6 +292,7 @@ blocks:
     citation: { source: esc-eacts-2025-vhd, locator: { section: '8.4.1', page: '4665' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', section: '8.2.1', page: '4663–64' } }

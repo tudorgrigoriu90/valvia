@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-20
+> **Last updated:** 2026-12-22
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-93 Logo: open heart (chosen by the product owner from four heart-based op |
+| Last completed | CH-139: MVP clinical audit engineering safeguards (C01–C14; clinical sign-off pending) |
 | Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
@@ -708,3 +708,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-22 | CH-137 | Correct pre-MVP audit A01–A22: safe AS/IE/MR/AR/HFpEF paths, uncertainty and provenance, source caveats, stale PWA cache replacement and review-status safeguards | `CH-137: implement pre-MVP clinical audit safeguards` |
 
 | 2026-12-22 | CH-138 | Clinical re-audit B01–B19, concomitant surgery, urgency and cause checks, AS indication/mode distinction, reference caveats, unit and anchor safeguards | `CH-138: implement clinical re-audit safeguards` |
+
+| 2026-12-22 | CH-139 | Address MVP audit C01–C14: independent age gates and reset, concomitant surgery, early PVE, pericarditis risk, TR severity, constriction timing, discordant AR/MR grading, HCM eligibility, MCS surveillance, exercise haemodynamics, chamber acquisition and congenital follow-up; clinical sign-off pending | `CH-139: implement MVP clinical audit safeguards` |

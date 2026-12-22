@@ -8,6 +8,13 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: concomitant-left-valves
+    type: note
+    tag: CRIT
+    title: Independent concomitant surgical indications
+    text: >-
+      List confirmed CABG, ascending aortic surgery and surgery on another valve separately before using an isolated-valve flowchart. Severe AS or AR during CABG or ascending aortic surgery has a Class I C surgical indication (Recommendation Tables 5 and 3). With another valve surgery, severe AS (SAVR), severe AR (AV surgery) and severe MR (MV surgery) each have a separate I C indication; moderate AS in normal flow supports considering SAVR (IIa C), also with CABG or ascending aortic surgery. The moderate AS rule does not extend to moderate AR or MR. Moderate AR at CABG or MV surgery requires individual review (§7.6); ventricular SMR at CABG has its own Recommendation Table 7 criteria. Confirm severity, procedural risk, anatomy and all independently established indications with the Heart Team. Catheter-only strategies do not qualify for these surgical rows.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 11', page: '4690' } }
   - id: mixed-as-ar
     type: note
     tag: METH

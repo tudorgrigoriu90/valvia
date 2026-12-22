@@ -10,8 +10,8 @@ async function answers(page: Page, ...choices: string[]) {
   for (const choice of choices) await path(page).last().getByRole('button', { name: choice, exact: true }).click();
 }
 const NO_ROOT = 'No — assessed, no independent indication';
-const CABG = 'CABG planned (ascending aortic surgery not confirmed)';
-const ASCENDING = 'Ascending aortic surgery planned (CABG not confirmed)';
+const CABG = 'CABG planned (other surgery not confirmed)';
+const ASCENDING = 'Ascending aortic surgery planned (other surgery not confirmed)';
 const NO_BP = 'No — no qualifying fall (including exactly 20 mmHg)';
 const BP = 'Yes — sustained drop >20 mmHg';
 const HIGH_GRADIENT = 'Severe concordant high-gradient AS (mean gradient ≥40 mmHg and Vmax ≥4 m/s)';
@@ -32,15 +32,19 @@ test('B01: planned CABG, ascending surgery and both independently preclude follo
   await expect(card(page, 'concomitant-independent')).toHaveCount(0);
   await answers(page, 'No — assessed');
   await expect(card(page, 'concomitant-ascending')).toContainText('Level C');
-  await card(page, 'concomitant-surgery').getByRole('button', { name: 'Both planned', exact: true }).click();
+  await card(page, 'concomitant-surgery')
+    .getByRole('button', { name: 'CABG and ascending aortic surgery planned', exact: true })
+    .click();
   await answers(page, 'No — assessed');
   await expect(card(page, 'concomitant-both')).toContainText('CABG and ascending aortic surgery');
   await expect(card(page, 'follow-up')).toHaveCount(0);
-  await card(page, 'concomitant-surgery').getByRole('button', { name: 'Neither planned', exact: true }).click();
+  await card(page, 'concomitant-surgery')
+    .getByRole('button', { name: 'None of the three operations planned (including catheter-only)', exact: true })
+    .click();
   await answers(page, 'No', 'No', 'No');
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'follow-up');
   await card(page, 'concomitant-surgery')
-    .getByRole('button', { name: 'Neither confirmed and plans uncertain', exact: true })
+    .getByRole('button', { name: 'No qualifying operation confirmed; plans uncertain', exact: true })
     .click();
   await answers(page, 'No — assessed');
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'concomitant-review');
@@ -55,6 +59,7 @@ test('B04: exercise-pressure IIa C is independent of low procedural risk; exact 
   page,
 }) => {
   await page.goto(AS);
+  await answers(page, 'No surgery planned (including catheter-only); severe AS confirmed');
   await answers(page, 'No', 'No', BP, 'Yes');
   await expect(card(page, 'exercise-bp-indication')).toContainText('Class IIa');
   await expect(card(page, 'exercise-bp-indication')).toContainText('Level C');
@@ -84,6 +89,7 @@ test('B05: symptomatic phenotype indication and subsequent mode are separate sta
   page,
 }) => {
   await page.goto(AS);
+  await answers(page, 'No surgery planned (including catheter-only); severe AS confirmed');
   await answers(page, 'Yes', PRESERVED, 'Yes', MODE);
   await expect(card(page, 'symptomatic-preserved-ef')).toContainText('Class IIa');
   await expect(card(page, 'symptomatic-preserved-ef')).toContainText('Level B');

@@ -1,16 +1,28 @@
 ---
+import { ageApplicabilityOf } from '../../core/population/applicability';
+import type { TableValue } from '../../core/values/table';
 interface Props {
+  entries: TableValue[];
   notes: string[];
   blockId: string;
   label: string;
 }
-const { notes, blockId, label } = Astro.props;
+const { notes, blockId, label, entries } = Astro.props;
 ---
 
 {notes.length > 0 && (
   <ol class="footnotes" aria-label={`Notes for ${label}`}>
     {notes.map((text, index) => (
-      <li id={`${blockId}-fn-${String(index + 1)}`}>{text}</li>
+      <li
+        id={`${blockId}-fn-${String(index + 1)}`}
+        data-age-content={ageApplicabilityOf(
+          entries
+            .filter((entry) => entry.footnotes.includes(index + 1))
+            .map((entry) => entry.value.population.ageGroup),
+        )}
+      >
+        {text}
+      </li>
     ))}
   </ol>
 )}

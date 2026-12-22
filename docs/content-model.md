@@ -187,7 +187,7 @@ Leaf topics hold `blocks:` in display order. The `type` selects the block shape 
 | `prosthetic-catalogue` | NORM | optional `title`; no values | Entry to the prosthetic valve catalogue (CH-80): the four positions, each opening generated pages position → group → manufacturer → model (size table) built from `content/prosthetics/` |
 | `parameter-glossary` | METH | optional `title`; no values | Generated list of every registered parameter (abbreviation, name, synonyms, comparison unit, modalities) from `content/parameters` (CH-61); used by the 14.1 glossary leaf |
 
-Every block has `id` (anchor, unique within the topic), `type`, `tag` and an optional `title`.
+Every block has `id` (anchor, unique within the topic), `type`, `tag` and an optional `title`. The `ageApplicability` field (adult, paediatric, both) is explicit on algorithm blocks and mixed-age prose/checklists. Single-age topics otherwise supply the scope; mixed numeric tables/lists use ageGroup from each value. Unknown mixed-age scope fails closed. Age is independent of technique and society; do not mark a shared scope without source verification.
 
 ```mermaid
 classDiagram

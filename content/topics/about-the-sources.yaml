@@ -10,21 +10,25 @@ status: draft
 blocks:
   - id: sources
     type: note
+    ageApplicability: both
     tag: METH
     title: Which documents are used
     text: 'Guideline content uses ESC/EACVI and ASE documents, plus cited paediatric reference datasets. The separately labelled draft prosthetic catalogue also contains independently checked primary studies and manufacturer instructions; these observations are not society-endorsed reference limits or cutoffs. Each value identifies its source, year, and available table, figure, section or page locator.'
   - id: disagreements
     type: note
+    ageApplicability: both
     tag: METH
     title: When societies disagree
     text: 'When current documents give different numbers for the same parameter, population, grade, technique and clinical setting, all of them are shown side by side and marked; Valvia never picks one.'
   - id: previous
     type: note
+    ageApplicability: both
     tag: METH
     title: Previous recommendations
     text: 'When a newer document replaces an older one, the older values are not deleted: they move to "Previous recommendations" under the current values, with the year and the document that replaced them.'
   - id: review-status
     type: note
+    ageApplicability: both
     tag: METH
     title: Review status and corrections
     text: 'Pages marked "Not yet clinically reviewed" were transcribed but not yet checked by the clinical reviewer. New documents and published corrections of the cited documents are checked for every week, and draft changes may be published before clinical review; clinically reviewed labels apply to the specific reviewed revision. Always verify against the original source before clinical use.'

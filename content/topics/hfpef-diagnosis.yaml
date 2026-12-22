@@ -175,6 +175,7 @@ blocks:
         page: '556'
   - id: hfpef-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for HFpEF diagnosis
     citation:

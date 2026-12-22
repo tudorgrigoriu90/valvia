@@ -10,16 +10,19 @@ status: draft
 blocks:
   - id: as-published
     type: note
+    ageApplicability: both
     tag: METH
     title: Values exactly as published
     text: 'Values normally retain the source number and unit (decision PO-4). An explicitly labelled equivalent-unit display may be used for comparison; in that case we retain the original value and unit, the displayed value and unit, and the conversion with its source. For example, 30 mm² in the ESC/EACTS 2025 guideline is 0.30 cm² (divide by 100). Units are also normalised internally to compare genuinely equivalent clinical settings.'
   - id: indexation
     type: note
+    ageApplicability: both
     tag: METH
     title: Indexed values
     text: 'Values indexed to body size (for example mL/m², g/m², g/m^2.7 or g/m) are shown with the indexation the document uses. Different indexations are never compared with each other, and absolute and indexed values are separate parameters.'
   - id: body-surface-area
     type: note
+    ageApplicability: both
     tag: METH
     title: Body surface area
     text: 'Valvia does not calculate body surface area or index measurements: it shows reference values only. Indexed values assume the DuBois formula unless the cited document names another one (decision PO-8). For patients with congenital heart disease, ASE advises against the DuBois and DuBois formula because it does not cover the ranges of ages and body sizes encountered, and suggests an appropriate formula such as Haycock.'

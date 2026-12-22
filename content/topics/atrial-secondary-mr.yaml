@@ -133,6 +133,7 @@ blocks:
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Criteria for the diagnosis of atrial secondary MR (ESC/EACTS 2025, Figure 12)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }

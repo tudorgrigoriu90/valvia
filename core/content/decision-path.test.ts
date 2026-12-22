@@ -248,8 +248,8 @@ describe('ESC/EACTS 2025 Figure 7 (severe AS), audit 01', () => {
   ) as { blocks: { id: string; flowchart?: Flowchart }[] };
   const figure = topic.blocks.find((block) => block.id === 'algorithm')?.flowchart;
   if (figure === undefined) throw new Error('Figure 7 flowchart missing');
-  const symptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 0);
-  const asymptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 1);
+  const symptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 0 && answers[1] === 0);
+  const asymptomatic = everyPath(figure).filter(({ answers }) => answers[0] === 0 && answers[1] === 1);
 
   it('is a valid graph', () => {
     expect(checkFlowchart(figure)).toEqual([]);
@@ -262,7 +262,7 @@ describe('ESC/EACTS 2025 Figure 7 (severe AS), audit 01', () => {
   });
 
   it('withholds the Heart Team surveillance branch for otherwise unexplained LVEF <50%', () => {
-    const lowEf = asymptomatic.filter(({ answers }) => answers[1] === 0);
+    const lowEf = asymptomatic.filter(({ answers }) => answers[2] === 0);
     expect(lowEf.length).toBeGreaterThan(0);
     expect(lowEf.some(({ end }) => end === 'surveillance')).toBe(false);
     expect(lowEf.some(({ end }) => end === 'surveillance-unresolved')).toBe(true);
@@ -424,7 +424,7 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     ['N N N V N', 'marker-review'],
     ['N N N V X', 'marker-review'],
   ];
-  const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => 'YNXUVW'.indexOf(a));
+  const toAnswers = (yn: string): number[] => [0, ...yn.split(' ').map((a) => 'YNXUVW'.indexOf(a))];
 
   it('is a valid graph and the isolated AF/SPAP route distinguishes unrelated or unknown AF', () => {
     expect(checkFlowchart(figure)).toEqual([]);
@@ -458,10 +458,10 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
       // Any AF counts toward the three-marker rule, but not every AF qualifies for the isolated Class IIa route.
       if (atLeastThree) {
         expect(afSpap).toBe(true);
-        expect(walkPath(figure, [1, 1, 0, 1, 2]).current.id).toBe('marker-conflict');
-        expect(walkPath(figure, [1, 1, 0, 1, 3]).current.id).toBe('marker-review');
+        expect(walkPath(figure, [0, 1, 1, 0, 1, 2]).current.id).toBe('marker-conflict');
+        expect(walkPath(figure, [0, 1, 1, 0, 1, 3]).current.id).toBe('marker-review');
       } else if (!afSpap) {
-        expect(walkPath(figure, [1, 1, 1, 1]).current.id).toBe('la-dilatation');
+        expect(walkPath(figure, [0, 1, 1, 1, 1]).current.id).toBe('la-dilatation');
       }
     }
   });
@@ -469,16 +469,24 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
   it('gives the three-marker Class I repair only to low-risk patients with a likely durable repair', () => {
     const classI = everyPath(figure).filter(({ end }) => end === 'repair-class-i');
     expect(classI.map(({ answers }) => walkPath(figure, answers).steps.map((step) => step.node.id))).toEqual([
-      ['patient', 'symptoms', 'lv', 'three-of', 'three-of-eligible', 'repair-class-i'],
+      ['patient', 'operation-plan', 'symptoms', 'lv', 'three-of', 'three-of-eligible', 'repair-class-i'],
     ]);
   });
 
   it('reaches exactly the adapted pathways, and every outcome box', () => {
-    expect(everyPath(figure).map(({ answers, end }) => [answers.map((a) => 'YNXUVW'[a]).join(' '), end])).toEqual(
-      PATHWAYS,
-    );
+    expect(
+      everyPath(figure)
+        .filter(({ answers }) => answers[0] === 0)
+        .map(({ answers, end }) => [
+          answers
+            .slice(1)
+            .map((a) => 'YNXUVW'[a])
+            .join(' '),
+          end,
+        ]),
+    ).toEqual(PATHWAYS);
     const outcomes = figure.nodes.filter((node) => node.kind === 'outcome').map((node) => node.id);
-    expect(new Set(PATHWAYS.map(([, end]) => end))).toEqual(new Set(outcomes));
+    expect(new Set(PATHWAYS.map(([, end]) => end))).toEqual(new Set(outcomes.filter((id) => !id.startsWith('mr-'))));
   });
 
   it.each(PATHWAYS)('answers %s end at %s with the class printed in the figure', (yn, end) => {
@@ -635,20 +643,58 @@ describe('ASE 2017 native regurgitation integration algorithms, checked against 
       const figure = figureOf(topic, 'algorithm');
       expect(checkFlowchart(figure)).toEqual([]);
       const table = pathwayTable(figure);
-      // Three routes reach quantitation (mild 2–3 criteria, intermediate, severe 2–3 criteria), each with six endings,
-      // plus definitely mild, definitely severe and indeterminate at the first question.
-      expect(table).toHaveLength(22);
+      // Every candidate grade now requires an explicit evidence check. An opposite specific-criteria
+      // answer cannot use the concordant shortcut; unresolved conflicts stop at indeterminate.
+      expect(table).toHaveLength(53);
       expect(table.find(([path]) => path === 'Yes or uncertain')?.[1]).toBe('acute-assessment');
-      expect(table.filter(([path]) => path.includes('/ ≥4 criteria')).map(([, end]) => end)).toEqual([
-        'mild',
-        'severe',
-      ]);
-      expect(table.filter(([path]) => path.endsWith(gradeOne)).map(([, end]) => end)).toEqual(['mild', 'mild', 'mild']);
-      expect(table.filter(([path]) => path.endsWith('/ Yes')).every(([, end]) => end === 'severe')).toBe(true);
-      expect(table.filter(([path]) => path.endsWith('/ No')).every(([, end]) => end === 'moderate')).toBe(true);
+      const unresolved = 'Conflict unresolved, data incomplete or reliability uncertain';
+      const reconciled = (grade: string) =>
+        `Discordance explained; the remaining reliable evidence supports ${grade} ${valve}`;
+      const confirmed = (grade: string) => `Concordant evidence supports ${grade} ${valve}`;
+      const candidate = (grade: string, prefix: string) =>
+        table.filter(
+          ([path]) =>
+            path.includes(prefix) &&
+            (path.endsWith(reconciled(grade)) || path.includes(confirmed(grade)) || path.endsWith(unresolved)),
+        );
+      const contradictoryGradeOne = candidate('mild', `Yes, severe / 2–3 criteria / ${gradeOne}`);
+      expect(contradictoryGradeOne.map(([, end]) => end)).toEqual(['mild', 'indeterminate']);
+      expect(contradictoryGradeOne.some(([path]) => path.includes(confirmed('mild')))).toBe(false);
+      const oppositeGradeFour = table.filter(
+        ([path]) => path.includes('Yes, mild / 2–3 criteria') && path.includes('grade IV)'),
+      );
+      expect(oppositeGradeFour.map(([, end]) => end)).toEqual(['severe', 'indeterminate']);
+      expect(oppositeGradeFour.some(([path]) => path.includes(confirmed('severe')))).toBe(false);
+      expect(table.filter(([path]) => path.endsWith(unresolved)).every(([, end]) => end === 'indeterminate')).toBe(
+        true,
+      );
       expect(table.filter(([path]) => path.endsWith(INDETERMINATE)).every(([, end]) => end === 'indeterminate')).toBe(
         true,
       );
+      for (const [path, end] of table) {
+        if (['mild', 'moderate', 'severe'].includes(end)) {
+          expect(path.includes(confirmed(end)) || path.endsWith(reconciled(end))).toBe(true);
+        }
+      }
+      expect(
+        table.some(([path, end]) => end === 'mild' && path.includes('≥4 criteria') && path.includes(confirmed('mild'))),
+      ).toBe(true);
+      expect(
+        table.some(
+          ([path, end]) => end === 'severe' && path.includes('≥4 criteria') && path.includes(confirmed('severe')),
+        ),
+      ).toBe(true);
+      expect(
+        table.some(
+          ([path, end]) =>
+            end === 'moderate' && path.includes('grade III) / No') && path.includes(confirmed('moderate')),
+        ),
+      ).toBe(true);
+      expect(
+        table.some(
+          ([path, end]) => end === 'severe' && path.includes('grade III) / Yes') && path.includes(confirmed('severe')),
+        ),
+      ).toBe(true);
       expect(new Set(table.map(([, end]) => end))).toEqual(
         new Set(['mild', 'moderate', 'severe', 'indeterminate', 'acute-assessment']),
       );

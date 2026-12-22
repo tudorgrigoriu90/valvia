@@ -154,8 +154,23 @@ blocks:
     title: Surveillance
     text: 'Asymptomatic severe AS: reassess at least every 6 months (promptly if symptoms occur), watching LVEF and other echo parameters. Moderate AS with significant calcification: at least yearly. Young patients with mild AS and little calcification: every 2–3 years.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '8.6', page: '4671' } }
+  - id: concomitant-as
+    type: note
+    tag: CRIT
+    title: AS with independent surgical plans
+    text: >-
+      Confirmed severe AS plus planned CABG or ascending aortic surgery is a SAVR indication (I C; Recommendation Table 5). In these settings, confirmed moderate AS warrants consideration of SAVR (IIa C), not automatic replacement. For moderate AS, use AVA 1.0–1.5 cm² or mean gradient 25–40 mmHg in normal flow with clinical assessment.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 5', page: '4671' } }
+  - id: concomitant-as-other-valve
+    type: note
+    tag: CRIT
+    title: AS with surgery on another valve
+    text: >-
+      Confirmed severe AS plus planned surgery for another valve supports SAVR (I C). Moderate AS in normal flow supports consideration of SAVR (IIa C), individualised by the Heart Team. Do not equate catheter-only treatment with surgery.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 11', page: '4690' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Management of severe aortic stenosis (ESC/EACTS 2025, Figure 7)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '7', page: '4666' } }
@@ -165,9 +180,105 @@ blocks:
       nodes:
         - id: severe-as
           kind: step
-          text: Patient with severe AS
-          detail: Severity established by integrative imaging assessment (Figure 6).
-          next: symptoms
+          text: Patient undergoing AS intervention assessment
+          detail: Isolated Figure 7 requires confirmed severe AS by integrated imaging (Figure 6). Moderate AS is considered only in the concomitant surgical setting below.
+          next: operation-plan
+        - id: operation-plan
+          kind: decision
+          text: Which independent cardiac operations are already planned?
+          detail: >-
+            For the no-operation branch confirm severe AS before continuing. Record all independently confirmed planned surgical procedures; select the combination that matches the
+            known plans. Other plans may still need clarification. PCI, TAVI, TEER or another catheter-only treatment
+            do not count as surgery. Select the absence of surgery only if it has been assessed.
+          branches:
+            - { label: 'No surgery planned (including catheter-only); severe AS confirmed', to: symptoms }
+            - { label: 'CABG planned', to: as-cabg-aorta }
+            - { label: 'Ascending aortic surgery planned', to: as-cabg-aorta }
+            - { label: 'CABG and ascending aortic surgery planned', to: as-cabg-aorta }
+            - { label: 'Another valve surgery planned', to: as-valve }
+            - { label: 'CABG and another valve surgery planned', to: as-both-groups }
+            - { label: 'Ascending aortic and another valve surgery planned', to: as-both-groups }
+            - { label: 'CABG, ascending aortic and another valve surgery planned', to: as-both-groups }
+            - { label: 'No qualifying operation confirmed; plans uncertain', to: as-plan-review }
+            - { label: 'No surgery planned; moderate AS confirmed', to: as-moderate-no-surgery }
+            - { label: 'No surgery planned; severity not established', to: as-plan-review }
+        - id: as-moderate-no-surgery
+          kind: outcome
+          text: 'No concomitant SAVR indication established'
+          detail: Moderate AS with no planned surgery does not meet the concomitant SAVR rows. Assess progression, symptoms and LV function individually; use the moderate-AS follow-up guidance (§8.6), not isolated severe-AS intervention recommendations.
+          stop: true
+        - id: as-cabg-aorta
+          kind: decision
+          text: What AS severity is established by integrated imaging?
+          detail: Confirm severity before applying Recommendation Table 5; moderate AS means normal-flow AVA 1.0–1.5 cm² or mean gradient 25–40 mmHg with individual clinical assessment.
+          branches:
+            - { label: Confirmed severe AS, to: as-cabg-aorta-severe }
+            - { label: Confirmed moderate AS in normal flow, to: as-cabg-aorta-moderate }
+            - { label: Mild or unresolved severity, to: as-plan-review }
+        - id: as-cabg-aorta-severe
+          kind: outcome
+          text: 'Concomitant SAVR recommended'
+          detail: >-
+            Confirmed severe AS with the recorded cardiac surgery plans qualifies for the independent indication in Recommendation Table 5. Retain any separate symptoms, LV or exercise indications; the Heart Team must assess operative risk, benefit and technique.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: as-cabg-aorta-moderate
+          kind: outcome
+          text: 'Concomitant SAVR should be considered'
+          detail: >-
+            Moderate AS with the recorded cardiac surgery plans qualifies for consideration in Recommendation Table 5. Clinical assessment in normal flow and operative risk are essential; not automatic valve replacement.
+          recommendationClass: IIa
+          levelOfEvidence: C
+        - id: as-valve
+          kind: decision
+          text: What AS severity is established by integrated imaging?
+          detail: Confirm severity before applying Recommendation Table 11; moderate AS means normal-flow AVA 1.0–1.5 cm² or mean gradient 25–40 mmHg with individual clinical assessment.
+          branches:
+            - { label: Confirmed severe AS, to: as-valve-severe }
+            - { label: Confirmed moderate AS in normal flow, to: as-valve-moderate }
+            - { label: Mild or unresolved severity, to: as-plan-review }
+        - id: as-valve-severe
+          kind: outcome
+          text: 'Concomitant SAVR recommended'
+          detail: >-
+            Confirmed severe AS with the recorded cardiac surgery plans qualifies for the independent indication in Recommendation Table 11. Retain any separate symptoms, LV or exercise indications; the Heart Team must assess operative risk, benefit and technique.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: as-valve-moderate
+          kind: outcome
+          text: 'Concomitant SAVR should be considered'
+          detail: >-
+            Moderate AS with the recorded cardiac surgery plans qualifies for consideration in Recommendation Table 11. Clinical assessment in normal flow and operative risk are essential; not automatic valve replacement.
+          recommendationClass: IIa
+          levelOfEvidence: C
+        - id: as-both-groups
+          kind: decision
+          text: What AS severity is established by integrated imaging?
+          detail: Confirm severity before applying Recommendation Tables 5 and 11; moderate AS means normal-flow AVA 1.0–1.5 cm² or mean gradient 25–40 mmHg with individual clinical assessment.
+          branches:
+            - { label: Confirmed severe AS, to: as-both-groups-severe }
+            - { label: Confirmed moderate AS in normal flow, to: as-both-groups-moderate }
+            - { label: Mild or unresolved severity, to: as-plan-review }
+        - id: as-both-groups-severe
+          kind: outcome
+          text: 'Concomitant SAVR recommended'
+          detail: >-
+            Confirmed severe AS with the recorded cardiac surgery plans qualifies for the independent indication in Recommendation Tables 5 and 11. Retain any separate symptoms, LV or exercise indications; the Heart Team must assess operative risk, benefit and technique.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: as-both-groups-moderate
+          kind: outcome
+          text: 'Concomitant SAVR should be considered'
+          detail: >-
+            Moderate AS with the recorded cardiac surgery plans qualifies for consideration in Recommendation Tables 5 and 11. Clinical assessment in normal flow and operative risk are essential; not automatic valve replacement.
+          recommendationClass: IIa
+          levelOfEvidence: C
+        - id: as-plan-review
+          kind: outcome
+          text: 'Clarify severity and operative plans'
+          detail: >-
+            Assess all planned operations and independent AS indications with the Heart Team. No isolated-surveillance or procedural conclusion while qualifying surgical plans or severity remain uncertain.
+          stop: true
         - id: symptoms
           kind: decision
           text: Symptoms?

@@ -137,6 +137,7 @@ blocks:
         page: '563'
   - id: af-lap-pathway
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'AF: ASE Figure 8 pathway for estimating mean LAP'
     citation:
@@ -453,6 +454,7 @@ blocks:
         page: '560'
   - id: ph-lap-pathway
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'PH: ASE Figure 6 pathway for estimating mean LAP'
     citation:
@@ -705,6 +707,7 @@ blocks:
         page: '558'
   - id: mac-lap-pathway
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'MAC: ASE Figure 4 pathway for estimating mean LAP'
     citation:

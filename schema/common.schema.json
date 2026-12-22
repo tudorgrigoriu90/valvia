@@ -419,6 +419,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "grades", "values"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -459,6 +463,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "values"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -490,6 +498,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "values"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -521,6 +533,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "criteria"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -574,6 +590,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "text"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -604,6 +624,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag", "title", "citation"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -640,6 +664,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -663,6 +691,10 @@
       "additionalProperties": false,
       "required": ["id", "type", "tag"],
       "properties": {
+        "ageApplicability": {
+          "description": "Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.",
+          "enum": ["adult", "paediatric", "both"]
+        },
         "id": {
           "description": "Anchor id of the block, unique within the topic (deep links, jump menu).",
           "$ref": "#/$defs/id"
@@ -748,6 +780,25 @@
             "exclusiveTarget": {
               "description": "Root branch target that is mutually exclusive with every other root branch.",
               "$ref": "#/$defs/id"
+            },
+            "independentCheck": {
+              "description": "A root branch always displayed, independent of the mutually exclusive opening choices. May require its negative outcome before a separate reassuring conclusion can be displayed.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target", "gate"],
+              "properties": {
+                "target": { "$ref": "#/$defs/id" },
+                "gate": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["outcome", "requires", "detail"],
+                  "properties": {
+                    "outcome": { "$ref": "#/$defs/id" },
+                    "requires": { "$ref": "#/$defs/id" },
+                    "detail": { "$ref": "#/$defs/longText" }
+                  }
+                }
+              }
             },
             "outcomeOrder": {
               "description": "Presentation order for independently reached outcomes, highest urgency first; no combined recommendation is implied.",

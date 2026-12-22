@@ -8,6 +8,7 @@ const TITLE = 'Management of severe primary mitral regurgitation (ESC/EACTS 2025
 
 /** Questions in the order the figure asks them on each side. */
 const Q = {
+  plan: 'Which independent cardiac operations are already planned?',
   symptoms: 'Symptoms?',
   lv: /^LVEF ≤60% or LV dilatation/,
   threeOf: 'At least 3 of the following?',
@@ -19,6 +20,7 @@ const Q = {
   laEligible: 'Low surgical risk, at a Heart Valve Centre?',
 };
 
+const NO_PLAN = 'No independent cardiac surgery planned (including catheter-only treatment)';
 const AF_SPAP_NO = 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg';
 
 const tree = (page: Page) => page.getByRole('list', { name: `${TITLE}: your path` });
@@ -34,16 +36,17 @@ test.beforeEach(async ({ page }) => {
 test('shows only the starting point and the first question at first', async ({ page }) => {
   await expect(cards(page)).toHaveCount(2);
   await expect(cards(page).nth(0)).toContainText('Patient with severe primary mitral regurgitation');
-  await expect(cards(page).nth(1)).toContainText('Symptoms?');
+  await expect(cards(page).nth(1)).toContainText(Q.plan);
   await expect(tree(page)).not.toContainText('MV surgery');
   await expect(page.getByRole('button', { name: 'Start again' })).toBeDisabled();
 });
 
 test('reveals one question at a time and keeps answered questions with the chosen answer marked', async ({ page }) => {
+  await answer(page, Q.plan, NO_PLAN);
   await answer(page, Q.symptoms, 'No');
-  await expect(cards(page)).toHaveCount(3);
-  await expect(cards(page).nth(2)).toContainText('LVEF ≤60% or LV dilatation');
-  await expect(cards(page).nth(2)).toBeFocused();
+  await expect(cards(page)).toHaveCount(4);
+  await expect(cards(page).nth(3)).toContainText('LVEF ≤60% or LV dilatation');
+  await expect(cards(page).nth(3)).toBeFocused();
   const symptoms = tree(page).getByRole('group', { name: Q.symptoms });
   await expect(symptoms.getByRole('button', { name: 'No', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(symptoms.getByRole('button', { name: 'Yes', exact: true })).toHaveAttribute('aria-pressed', 'false');
@@ -52,28 +55,30 @@ test('reveals one question at a time and keeps answered questions with the chose
   await answer(page, Q.threeOf, 'No');
   await answer(page, Q.afSpap, AF_SPAP_NO);
   await answer(page, Q.la, 'No');
-  await expect(cards(page)).toHaveCount(7);
+  await expect(cards(page)).toHaveCount(8);
   await expect(cards(page).last()).toContainText('Watchful waiting');
   await expect(cards(page).last()).toHaveAttribute('data-dt-state', 'end');
 });
 
 test('changing an earlier answer removes every later answer and shows the new branch', async ({ page }) => {
+  await answer(page, Q.plan, NO_PLAN);
   await answer(page, Q.symptoms, 'No');
   await answer(page, Q.lv, 'No');
   await answer(page, Q.threeOf, 'No');
-  await expect(cards(page)).toHaveCount(5);
+  await expect(cards(page)).toHaveCount(6);
 
   await answer(page, Q.symptoms, 'Yes');
-  await expect(cards(page)).toHaveCount(3);
+  await expect(cards(page)).toHaveCount(4);
   await expect(cards(page).last()).toContainText(Q.risk);
   await expect(tree(page)).not.toContainText('LVEF ≤60%');
 
   await answer(page, Q.symptoms, 'No');
-  await expect(cards(page)).toHaveCount(3);
+  await expect(cards(page)).toHaveCount(4);
   await expect(tree(page).getByRole('group', { name: Q.lv }).getByRole('button', { pressed: true })).toHaveCount(0);
 });
 
 test('Start again restores the first question without reloading the page', async ({ page }) => {
+  await answer(page, Q.plan, NO_PLAN);
   await answer(page, Q.symptoms, 'Yes');
   await answer(page, Q.risk, 'No');
   await expect(cards(page).last()).toContainText('MV surgery (preferably repair)');
@@ -83,7 +88,7 @@ test('Start again restores the first question without reloading the page', async
 
   await page.getByRole('button', { name: 'Start again' }).click();
   await expect(cards(page)).toHaveCount(2);
-  await expect(cards(page).last()).toContainText('Symptoms?');
+  await expect(cards(page).last()).toContainText(Q.plan);
   await expect(tree(page).getByRole('button', { pressed: true })).toHaveCount(0);
   expect(await page.evaluate(() => (window as unknown as { marker?: boolean }).marker)).toBe(true);
 });
@@ -195,13 +200,14 @@ const PATHWAYS: [[string | RegExp, string][], string, string | undefined][] = [
 test('every pathway of the figure reaches its outcome with the class printed in the source', async ({ page }) => {
   for (const [steps, outcome, recommendationClass] of PATHWAYS) {
     await page.getByRole('button', { name: 'Start again' }).click({ force: true });
+    await answer(page, Q.plan, NO_PLAN);
     for (const [question, label] of steps) await answer(page, question, label);
     const end = cards(page).last();
     await expect(end).toHaveAttribute('data-dt-state', 'end');
     await expect(end.locator('.dt-text')).toHaveText(outcome);
     if (recommendationClass === undefined) await expect(end.locator('.dt-badge:not(.dt-badge--draft)')).toHaveCount(0);
     else await expect(end.locator('.dt-badge:not(.dt-badge--draft)')).toHaveText(recommendationClass);
-    await expect(cards(page)).toHaveCount(steps.length + 2);
+    await expect(cards(page)).toHaveCount(steps.length + 3);
   }
 });
 
@@ -219,6 +225,7 @@ test('the whole algorithm stays available, collapsed, with the source link and c
 });
 
 test('fits a 360 px screen and passes axe at an outcome', async ({ page }) => {
+  await answer(page, Q.plan, NO_PLAN);
   await page.setViewportSize({ width: 360, height: 780 });
   await answer(page, Q.symptoms, 'Yes');
   await answer(page, Q.risk, 'Yes');
@@ -235,6 +242,7 @@ test('fits a 360 px screen and passes axe at an outcome', async ({ page }) => {
 });
 
 test('can be answered with the keyboard alone', async ({ page }) => {
+  await answer(page, Q.plan, NO_PLAN);
   const yes = tree(page).getByRole('group', { name: Q.symptoms }).getByRole('button', { name: 'Yes', exact: true });
   await yes.focus();
   await page.keyboard.press('Tab');

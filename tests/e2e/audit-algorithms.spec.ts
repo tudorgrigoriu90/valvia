@@ -23,6 +23,7 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
   test('symptomatic patients are not offered the asymptomatic surveillance branch', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'No surgery planned (including catheter-only); severe AS confirmed');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Severe concordant high-gradient AS');
     await answer(algorithm, 'Yes');
@@ -38,6 +39,7 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
   test('changing an asymptomatic answer to symptomatic removes the surveillance result', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'No surgery planned (including catheter-only); severe AS confirmed');
     const cards = algorithm.locator('[data-dt-path] > .dt-card');
     await answer(algorithm, 'No');
     await answer(algorithm, 'No');
@@ -98,6 +100,7 @@ test.describe('audit 03: primary MR three-marker route needs low risk and a like
   test('asks for eligibility before the Class I repair and continues without it', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'No independent cardiac surgery planned (including catheter-only treatment)');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
     for (const label of ['No', 'No', 'Yes']) await answer(algorithm, label);
     await expect(last).toHaveAttribute('data-dt-node', 'three-of-eligible');
@@ -119,7 +122,15 @@ test.describe('audit 04: AR Class IIb surgery only at low surgical risk', () => 
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
-    for (const label of ['No', 'Yes', 'Neither planned', 'No', 'No', 'Yes']) await answer(algorithm, label);
+    for (const label of [
+      'No',
+      'Yes',
+      'None of the three operations planned (including catheter-only)',
+      'No',
+      'No',
+      'Yes',
+    ])
+      await answer(algorithm, label);
     await expect(last).toHaveAttribute('data-dt-node', 'low-risk');
     await answer(algorithm, 'No, or not known');
     await expect(last).toHaveAttribute('data-dt-node', 'not-low-risk');
@@ -157,6 +168,7 @@ test.describe('audit 21: a draft algorithm never shows a recommendation class as
   test('a recommendation card on a draft page says it is not yet clinically reviewed', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'No surgery planned (including catheter-only); severe AS confirmed');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Severe concordant high-gradient AS');
     await answer(algorithm, 'Yes');
@@ -178,6 +190,7 @@ test.describe('audit 21: a draft algorithm never shows a recommendation class as
 test('follow-up F01: otherwise unexplained low LVEF withholds routine surveillance', async ({ page }) => {
   await page.goto('valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/');
   const algorithm = tree(page, 'algorithm');
+  await answer(algorithm, 'No surgery planned (including catheter-only); severe AS confirmed');
   await answer(algorithm, 'No');
   await answer(algorithm, 'Yes');
   await answer(algorithm, 'Yes');
@@ -193,6 +206,7 @@ test('follow-up F02: contradictory marker selections stop without a recommendati
     'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/',
   );
   const algorithm = tree(page, 'algorithm');
+  await answer(algorithm, 'No independent cardiac surgery planned (including catheter-only treatment)');
   for (const label of ['No', 'No', 'Yes', 'No', 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)'])
     await answer(algorithm, label);
   await expect(algorithm.locator('[data-dt-path] > [data-dt-node="marker-conflict"]')).toBeVisible();

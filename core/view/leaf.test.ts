@@ -51,7 +51,14 @@ describe('leafView (TS-04.7.2)', () => {
       '14',
     ]);
     expect(section?.history).toEqual([
-      { label: 'E/e′', text: '> 13', source: 'old (2016)', status: 'superseded', supersededBy: 'ASE 2025 (2025)' },
+      {
+        ageGroup: 'adult',
+        label: 'E/e′',
+        text: '> 13',
+        source: 'old (2016)',
+        status: 'superseded',
+        supersededBy: 'ASE 2025 (2025)',
+      },
     ]);
     expect(section?.noCurrentValue).toBe(false);
     expect(section?.categories).toEqual(['adult']);
@@ -84,7 +91,14 @@ describe('leafView (TS-04.7.2)', () => {
     const values = [value('gone', '12'), { ...value('old', '9'), parameter: 'missing' } as LoadedValue];
     const [section] = leafView(topic([list('a', values)]), { ...bundle, sources });
     expect(section?.history).toEqual([
-      { label: 'E/e′', text: '> 12', source: 'gone (2012)', status: 'withdrawn', supersededBy: undefined },
+      {
+        ageGroup: 'adult',
+        label: 'E/e′',
+        text: '> 12',
+        source: 'gone (2012)',
+        status: 'withdrawn',
+        supersededBy: undefined,
+      },
     ]);
   });
 
@@ -99,6 +113,7 @@ describe('leafView (TS-04.7.2)', () => {
     expect(section?.comparisons).toEqual([
       {
         label: 'E/e′',
+        ageGroup: 'adult',
         entries: [
           { source: 'ASE 2025 (2025)', display: '> 14' },
           { source: 'ESC 2025 (2025)', display: '> 15' },

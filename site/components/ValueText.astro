@@ -17,7 +17,12 @@ const source = getContent().bundle.sources.get(entry.value.citation.source);
 const societies = societiesOf(source?.issuers ?? []).join(' ');
 ---
 
-<span class="value" data-value-category={valueCategory(entry.value)} data-societies={societies}>
+<span
+  class="value"
+  data-age-content={entry.value.population.ageGroup}
+  data-value-category={valueCategory(entry.value)}
+  data-societies={societies}
+>
   {text}
   {differs && (
     <span class="differs-marker" title="Differs between sources">

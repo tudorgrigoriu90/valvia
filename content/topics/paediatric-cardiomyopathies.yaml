@@ -7,6 +7,7 @@ order: 4
 population: paediatric
 wave: W2
 status: draft
+seeAlso: [hcm-sudden-death-risk-markers]
 blocks:
   - id: hcm-children
     type: threshold-list
@@ -37,3 +38,17 @@ blocks:
       locator:
         table: '1'
         page: '535'
+  - id: scd-model-eligibility
+    type: note
+    tag: CRIT
+    title: 'Eligibility and limits of HCM SCD risk models (ESC 2023)'
+    text: >-
+      For primary-prevention risk estimation, ESC 2023 recommends HCM Risk-SCD from age 16 years,
+      and a validated paediatric model such as HCM Risk-Kids below age 16, only within the model's validated population.
+      For example, an otherwise eligible 15-year-old requires paediatric risk assessment; an otherwise eligible
+      16-year-old uses HCM Risk-SCD. Do not apply either model to elite athletes, metabolic or infiltrative
+      cardiomyopathy (e.g. Fabry disease), or syndromic HCM (e.g. Noonan syndrome). Neither model includes
+      exercise-induced LVOT gradients; do not enter a gradient obtained only during exercise.
+      These models lack validation in the setting of septal myectomy, both before and after the operation.
+      Use specialist assessment rather than extrapolating the model or treating its score alone as an ICD decision.
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.6', page: '3560' } }

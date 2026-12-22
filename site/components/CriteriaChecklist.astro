@@ -24,7 +24,11 @@ const { bundle } = getContent();
         <span>{criterion.text}</span>
         {(criterion.values ?? []).map((value) => {
           const parameter = bundle.parameters.get(value.parameter);
-          return parameter === undefined ? null : <span class="checklist__value">{formatValue(value, parameter)}</span>;
+          return parameter === undefined ? null : (
+            <span class="checklist__value" data-age-content={value.population.ageGroup}>
+              {formatValue(value, parameter)}
+            </span>
+          );
         })}
       </li>
     );

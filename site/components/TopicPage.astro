@@ -27,6 +27,7 @@ import { blockCitations } from '../../core/values/citations';
 import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
 import { differingValues, leafView, pageComparisons } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
+import { blockAgeApplicability } from '../../core/population/applicability';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
 
 interface Props {
@@ -182,13 +183,14 @@ const reference = {
     ))}
     {comparisonPresentation?.mode === 'overview' && (
       <Comparisons
+        ageScope={topic.population}
         comparisons={overviewComparisons}
         explanation={comparisonPresentation.explanation}
         preferEsc={comparisonPresentation.preferEsc === true}
       />
     )}
     {comparisonPresentation?.mode === 'contextual' && (
-      <p class="note" data-comparison-context>
+      <p class="note" data-comparison-context data-age-content={topic.population}>
         {comparisonPresentation.explanation}
       </p>
     )}
@@ -197,6 +199,7 @@ const reference = {
       const { block, history, noCurrentValue, categories, comparisons } = section;
       const differing = comparisonPresentation?.mode === 'contextual' ? new Set<never>() : differingValues(section);
       const heading = blockHeading(block);
+      const age = blockAgeApplicability(topic, block);
       return (
         <section
           class="block"
@@ -204,8 +207,30 @@ const reference = {
           aria-labelledby={`${block.id}-heading`}
           data-categories={categories.length > 0 ? categories.join(' ') : undefined}
           data-societies={societiesAttr(block.id)}
+          data-age-scope={age}
         >
-          <h2 id={`${block.id}-heading`}>{heading}</h2>
+          {age !== 'both' && (
+            <p class="category-notice age-notice" data-age-notice data-pagefind-ignore>
+              {age === 'unknown'
+                ? 'Population applicability has not been established for this section. No actionable content is displayed.'
+                : `This section is for ${age === 'adult' ? 'Adults' : 'Children'}. It is not available in the selected population.`}
+              {age !== 'unknown' && (
+                <button type="button" class="category-notice__action" data-category-switch={age}>
+                  Switch to {age === 'adult' ? 'Adults' : 'Children'}
+                </button>
+              )}
+            </p>
+          )}
+          <h2 tabindex="-1" id={`${block.id}-heading`}>
+            {heading}
+          </h2>
+          {block.type === 'algorithm-reference' && (
+            <p class="algorithm-population" data-pagefind-ignore>
+              Population:{' '}
+              {age === 'adult' ? 'Adults only' : age === 'paediatric' ? 'Children only' : 'Adults and children'}. Verify
+              the source's additional eligibility and exclusions before following this pathway.
+            </p>
+          )}
           <SourceChips block={block} />
           {noCurrentValue && <p class="gap">No current society-endorsed value.</p>}
           {!noCurrentValue && (block.type === 'grading-table' || block.type === 'normal-range-table') && (

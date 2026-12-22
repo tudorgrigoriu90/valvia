@@ -454,6 +454,7 @@ blocks:
         page: 336, 342, 345
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for integrating multiple parameters of AR severity
     citation:
@@ -491,7 +492,7 @@ blocks:
           detail: >-
             Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration of other parameters is advised.
           branches:
-            - { label: '≥4 criteria (definitely mild, quantitation not needed)', to: mild }
+            - { label: '≥4 criteria (definitely mild, quantitation not needed)', to: confirm-mild }
             - { label: 2–3 criteria, to: quantitate }
         - id: severe-count
           kind: decision
@@ -507,16 +508,16 @@ blocks:
           detail: >-
             Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration of other parameters is advised.
           branches:
-            - { label: '≥4 criteria (definitely severe, may still quantitate)', to: severe }
+            - { label: '≥4 criteria (definitely severe, may still quantitate)', to: confirm-severe }
             - { label: 2–3 criteria, to: quantitate }
         - id: quantitate
           kind: decision
           text: Perform quantitative methods whenever possible to refine assessment. Result?
           branches:
-            - { label: 'RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)', to: mild }
-            - { label: 'RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)', to: moderate }
+            - { label: 'RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)', to: confirm-mild }
+            - { label: 'RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)', to: confirm-moderate }
             - { label: 'RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)', to: grade-3 }
-            - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)', to: severe }
+            - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)', to: confirm-severe }
             - {
                 label: 'Poor TTE quality, low confidence in the Doppler parameters, or discordant data',
                 to: indeterminate,
@@ -525,15 +526,66 @@ blocks:
           kind: decision
           text: 3 specific criteria for severe AR?
           branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: moderate }
-        - { id: mild, kind: outcome, text: Mild AR }
-        - { id: moderate, kind: outcome, text: Moderate AR }
-        - { id: severe, kind: outcome, text: Severe AR }
+            - { label: 'Yes', to: confirm-severe }
+            - { label: 'No', to: confirm-moderate }
+        - id: confirm-mild
+          kind: decision
+          text: Are the reliable findings concordant with mild AR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and eccentric jet geometry; do not infer severity from central-jet ratios in an eccentric jet. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - label: Concordant evidence supports mild AR (specific criteria)
+              to: mild
+              onlyIf:
+                - { node: specific, answer: 'Yes, mild' }
+            - label: Concordant evidence supports mild AR (intermediate findings)
+              to: mild
+              onlyIf:
+                - { node: specific, answer: 'Neither: intermediate values (AR probably moderate)' }
+            - { label: 'Discordance explained; the remaining reliable evidence supports mild AR', to: mild }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: confirm-moderate
+          kind: decision
+          text: Are the reliable findings concordant with moderate AR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and eccentric jet geometry; do not infer severity from central-jet ratios in an eccentric jet. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - { label: 'Concordant evidence supports moderate AR', to: moderate }
+            - { label: 'Discordance explained; the remaining reliable evidence supports moderate AR', to: moderate }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: confirm-severe
+          kind: decision
+          text: Are the reliable findings concordant with severe AR, or has discordance been explained?
+          detail: >-
+            Review image quality, acquisition, haemodynamics and eccentric jet geometry; do not infer severity from central-jet ratios in an eccentric jet. Compare the earlier structural and Doppler signs, quantitative values, chamber changes and clinical findings. If they conflict, identify the reason and document which measures remain reliable and why. Do not select a grade solely from the numeric band or always select the higher grade. If the remaining reliable evidence supports a different grade, reassess and update the earlier answers.
+          branches:
+            - label: Concordant evidence supports severe AR (specific criteria)
+              to: severe
+              onlyIf:
+                - { node: specific, answer: 'Yes, severe' }
+            - label: Concordant evidence supports severe AR (intermediate findings)
+              to: severe
+              onlyIf:
+                - { node: specific, answer: 'Neither: intermediate values (AR probably moderate)' }
+            - { label: 'Discordance explained; the remaining reliable evidence supports severe AR', to: severe }
+            - { label: 'Conflict unresolved, data incomplete or reliability uncertain', to: indeterminate }
+        - id: mild
+          kind: outcome
+          text: Mild AR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
+        - id: moderate
+          kind: outcome
+          text: Moderate AR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
+        - id: severe
+          kind: outcome
+          text: Severe AR
+          detail: Integrated grade only when reliable findings support it and no unexplained discrepancy remains. If the clinical picture or repeat measurements are discordant, withhold a definitive grade.
         - id: indeterminate
           kind: outcome
           text: Indeterminate AR
-          detail: 'Consider further testing: TEE or CMR for quantitation.'
+          detail: >-
+            Withhold a definitive grade. Review image quality, acquisition, haemodynamics and eccentric jet geometry; do not infer severity from central-jet ratios in an eccentric jet. Reacquire targeted views and Doppler measurements; consider further TEE for mechanism or CMR for quantitation as appropriate.
         - id: acute-scope
           kind: decision
           text: Is acute severe AR suspected?
@@ -552,7 +604,7 @@ blocks:
         - >-
           CW, continuous wave; EROA, effective regurgitant orifice area; LV, left ventricle; LVOT, LV outflow tract; PHT, pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta.
         - >-
-          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it at the initial assessment, at quantitation and before every final grade. If opposite specific criteria were selected, a concordant shortcut is unavailable; the discrepancy must be explained and the remaining reliable evidence must support the proposed grade.
   - id: esc-severe-ar-qualitative
     type: criteria-checklist
     tag: CRIT
@@ -645,6 +697,7 @@ blocks:
         citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
   - id: esc-ar-imaging-overview
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'ESC/EACTS 2025 Figure 4 · Integrative imaging assessment of AR'
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }

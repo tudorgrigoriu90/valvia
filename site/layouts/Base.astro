@@ -54,7 +54,7 @@ const structuredData = isHome
 ---
 
 <!doctype html>
-<html lang="en" data-base={base} data-category="adult">
+<html lang="en" data-base={base} data-category="adult" data-age-group="unknown">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -74,6 +74,7 @@ const structuredData = isHome
     <meta property="og:image:alt" content="Valvia: echocardiography reference values from ESC/EACVI and ASE" />
     <meta name="twitter:card" content="summary_large_image" />
     {structuredData !== undefined && <script is:inline type="application/ld+json" set:html={jsonLd(structuredData)} />}
+    <script is:inline src={withBase(base, 'population-init.js')}></script>
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
@@ -102,6 +103,17 @@ const structuredData = isHome
         </div>
       </div>
     </header>
+    <noscript>
+      <p class="container note" id="age-no-js">
+        JavaScript is off. The static reference uses Adults; enable JavaScript to switch age groups. Adult criteria must
+        not be used for children.
+      </p>
+    </noscript>
+    <div class="container modality-population" data-pagefind-ignore>
+      <p data-current-age="adult">Population: Adults. TEE and Stress echo change modality, not age.</p>
+      <p data-current-age="paediatric">Population: Children. TEE and Stress echo do not enable adult criteria.</p>
+      <p data-current-age="unknown">Population not confirmed. Select Adults or Children first.</p>
+    </div>
     {!clinicallyReviewedTopic && <ReviewBanner />}
     <p class="offline-indicator" role="status" data-offline-indicator hidden>
       <span class="container">Offline: showing saved content.</span>
@@ -120,8 +132,8 @@ const structuredData = isHome
     <footer class="site-footer">
       <div class="container">
         <p>
-          Valvia is a reference aid, not a medical device. Verify values against the original guideline before clinical
-          use.
+          Valvia is an educational reference aid. Interactive pathways are not validated to direct individual care.
+          Verify values against the original guideline before clinical use.
         </p>
         <p>Sources: European Society of Cardiology (incl. EACVI) and American Society of Echocardiography documents.</p>
         <p>

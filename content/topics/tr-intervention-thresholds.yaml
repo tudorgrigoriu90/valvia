@@ -215,6 +215,7 @@ blocks:
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 9', page: '4687' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Management of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 17)'
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '17', page: '4686' } }
@@ -229,6 +230,7 @@ blocks:
           branches:
             - { label: 'Yes', to: concomitant-severity }
             - { label: 'No', to: isolated-severity }
+            - { label: Unknown, to: isolated-review }
         - id: concomitant-severity
           kind: decision
           text: Severity and aetiology of TR?
@@ -251,35 +253,51 @@ blocks:
               to: no-tv-surgery
         - { id: no-tv-surgery, kind: outcome, text: No concomitant TV surgery }
         - id: isolated-severity
-          kind: step
-          text: 'Severity and aetiology of TR: severe primary or secondary TR'
-          next: dysfunction
+          kind: decision
+          text: Is severe TR confirmed, and what is the mechanism?
+          detail: Confirm severity by integrated imaging and assess aetiology (Figures 16–17 and Recommendation Table 9). Moderate TR without left-sided surgery does not qualify for the severe isolated-TR intervention pathway.
+          branches:
+            - { label: Severe primary TR, to: dysfunction }
+            - { label: Severe secondary TR, to: dysfunction }
+            - { label: Mild or moderate TR, to: isolated-review }
+            - { label: Severity or mechanism uncertain, to: isolated-review }
+        - id: isolated-review
+          kind: outcome
+          stop: true
+          text: Reassess TR severity, mechanism, symptoms and surgical context
+          detail: No isolated severe-TR surgery or transcatheter recommendation established. Assess other causes of symptoms, optimise treatment of underlying disease and follow-up with the specialist team.
         - id: dysfunction
           kind: decision
           text: Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension?
           branches:
             - { label: 'Yes', to: medical-therapy }
             - { label: 'No', to: symptomatic }
+            - { label: Unknown, to: isolated-review }
         - id: symptomatic
           kind: decision
-          text: Symptomatic?
+          text: Symptomatic from TR?
           branches:
             - { label: 'Yes', to: surgery-candidate }
             - { label: 'No', to: rv-deterioration }
+            - { label: Attribution uncertain, to: isolated-review }
         - id: rv-deterioration
           kind: decision
           text: RV dilatation or RV function deterioration?
           branches:
             - { label: 'Yes', to: surgery-candidate }
             - { label: 'No', to: medical-therapy }
+            - { label: Unknown, to: isolated-review }
         - id: surgery-candidate
           kind: decision
           text: Appropriate for surgery according to the Heart Team?
+          detail: Confirm the absence of severe RV dysfunction and severe PH for symptomatic primary TR; for asymptomatic primary TR exclude severe LV/RV dysfunction and severe PH, and for secondary TR exclude severe LV/RV dysfunction and PH (Recommendation Table 9). If these conditions are not established, do not choose surgery.
           branches:
             - label: Yes
               to: tv-surgery
             - label: No
               to: transcatheter-criteria
+            - label: Eligibility uncertain
+              to: isolated-review
         - id: transcatheter
           kind: outcome
           text: Transcatheter therapy
@@ -290,7 +308,7 @@ blocks:
         - id: tv-surgery
           kind: outcome
           text: TV surgery
-          detail: Heart Team assessment of surgical indication and repair feasibility; recommendation strength depends on aetiology, symptoms and RV findings.
+          detail: Recommendation Table 9 supports surgery for operable symptomatic severe primary TR (I C); symptomatic severe secondary TR or severe secondary TR with RV dilatation/deterioration support consideration (IIa B), as does asymptomatic severe primary TR with RV dilatation/deterioration (IIa C). Confirm absence of severe ventricular dysfunction or prohibitive PH and operative eligibility; prefer repair when feasible.
         - { id: medical-therapy, kind: outcome, text: Medical therapy }
         - id: concomitant-severe
           kind: outcome
@@ -327,6 +345,7 @@ blocks:
         - 'LV, left ventricular; RV, right ventricular; TA, tricuspid annulus; TR, tricuspid regurgitation; TV, tricuspid valve.'
   - id: tr-stepwise-evaluation
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Stepwise evaluation of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 16)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '16', page: '4685' } }

@@ -81,6 +81,7 @@ blocks:
     citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.4', page: '4680' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Management of clinically severe rheumatic MS (ESC/EACTS 2025, Figure 14)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '14', page: '4681' } }

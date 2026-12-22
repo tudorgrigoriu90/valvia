@@ -14,3 +14,21 @@ blocks:
     title: 'Exercise Doppler echocardiography'
     text: 'The clinical value of exercise Doppler echo for identifying exercise PH remains uncertain: there are no validated criteria or prospective confirmatory data, and most rises in sPAP during exercise are caused by LV diastolic dysfunction. Exercise PH is defined invasively (mPAP/cardiac output slope above 3 mmHg/L/min).'
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.5', page: '3643' } }
+  - id: exercise-mechanism
+    type: note
+    tag: METH
+    title: 'Invasive exercise haemodynamics: response versus mechanism (ESC/ERS 2022)'
+    text: >-
+      An invasive mPAP/CO slope >3 mmHg·min/L between rest and exercise defines an abnormal exercise response, but cannot distinguish pulmonary vascular disease from increased left-sided filling pressure. Measure pressures and cardiac output at several exercise stages during right-heart catheterisation; interpret the slopes with age, posture, technique and resting haemodynamics. A slope above 3 may rarely occur in healthy individuals over age 60. A PAWP/CO slope >2 mmHg·min/L supports an abnormal increase in left-sided filling pressure. For example, with mPAP/CO 4 and PAWP/CO 1, early pulmonary vascular limitation is possible; with mPAP/CO 4 and PAWP/CO 3, a left-sided filling pressure contribution is supported. Neither pattern alone establishes pulmonary arterial hypertension (PAH). Do not apply invasive thresholds to a single exercise echo sPAP estimate.
+    citation:
+      source: esc-ers-2022-pulmonary-hypertension
+      locator: { section: '3.1; 5.1.12.3' }
+  - id: exercise-ase-phenotype
+    type: note
+    tag: METH
+    title: 'Exercise echocardiography: phenotypic clues (ASE 2025)'
+    text: >-
+      ASE describes an echo-derived upper normal mPAP/CO slope of 3.0–3.5 mmHg·min/L, accounting for demographic variability. Semirecumbent bicycle stress permits serial assessment rather than a single peak sPAP. A rise in estimated pulmonary pressure with stable LV diastolic and valve findings may suggest a pulmonary vascular phenotype; worsening LV diastolic indices, sometimes with increased MR or TR, suggests a left-sided filling pressure contribution. Assess RV contractile reserve and valve disease at each stage. These are non-invasive phenotypic clues, not invasive haemodynamic confirmation or a PAH diagnosis.
+    citation:
+      source: ase-2025-right-heart
+      locator: { page: '175' }

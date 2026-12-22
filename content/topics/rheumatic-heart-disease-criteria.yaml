@@ -76,6 +76,7 @@ blocks:
             page: '6'
   - id: children-trace
     type: note
+    ageApplicability: paediatric
     tag: METH
     title: Children
     text: 'Trace physiological regurgitation can be seen in all valves of healthy children. More than trace MR or AR in a child should be considered pathological and may indicate rheumatic carditis or RHD, once non-rheumatic causes are excluded.'
@@ -148,6 +149,7 @@ blocks:
             page: '11'
   - id: morphology
     type: note
+    ageApplicability: both
     tag: METH
     title: Morphology
     text: 'Rheumatic MR is pathological MR with at least two morphological features of a rheumatic mitral valve (e.g. leaflet thickening, commissural fusion, restricted leaflet motion, chordal thickening) in the absence of other causes. Measure leaflet thickness with tissue harmonics off, as harmonics increase apparent thickness. Grade MR severity as for native valvular regurgitation.'

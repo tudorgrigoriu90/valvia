@@ -32,7 +32,7 @@ const RULES = [
   'Some content is still a draft, not yet clinically reviewed by the subject-matter expert. Check each topic’s review status and tell the user to verify every value against the original guideline.',
   'Values normally use units exactly as published; for an explicitly labelled equivalent, preserve the original and displayed units, conversion, and source. Do not convert silently.',
   'Where societies disagree, both values are shown: report both rather than picking one.',
-  'Valvia is a reference aid, not a medical device: it computes nothing for a patient and gives no diagnosis or advice.',
+  'Valvia is an educational reference aid, not validated to direct individual care. Interactive pathways display source-based grades and recommendation classes; do not present any output as a patient-specific diagnosis or treatment advice.',
 ];
 
 export function llmsTxt(input: LlmsInput): string {

@@ -10,6 +10,7 @@ status: draft
 blocks:
   - id: anatomy-before-rims
     type: note
+    ageApplicability: both
     tag: METH
     title: Establish the defect and venous connections before secundum rim assessment
     text: >-
@@ -30,6 +31,7 @@ blocks:
         page: 915–917, 921–922, 926, 939
   - id: further-venous-imaging
     type: note
+    ageApplicability: both
     tag: METH
     title: Incomplete anatomy in adults
     text: >-
@@ -139,6 +141,7 @@ blocks:
             page: '942'
   - id: asd-operability
     type: note
+    ageApplicability: adult
     tag: METH
     title: 'Adult ASD: operability before closure'
     text: Eisenmenger physiology contraindicates defect closure. When PAH is suspected, expert CHD/PH assessment includes shunt direction, oxygen saturation (including exertion), Qp/Qs and invasive PVR. For Qp/Qs >1.5, ASD closure is recommended with PVR <3 WU, considered at 3–5 WU, and may be considered if PVR initially >5 WU falls below 5 WU on PAH treatment. Persistent PVR >5 WU despite treatment does not support closure. Numbers alone cannot establish operability; these adult strata do not apply automatically to children.
@@ -150,6 +153,7 @@ blocks:
         page: 3678–3680
   - id: tte-vs-tee
     type: note
+    ageApplicability: both
     tag: METH
     title: TTE or TEE
     text: 'TTE is usually adequate in small children, including for rim assessment; in larger children and adults TTE is often inadequate for rims and TEE is recommended, and it should be performed in all adults evaluated for transcatheter or surgical closure.'

@@ -24,3 +24,21 @@ blocks:
     title: 'Haemodynamic definitions (right heart catheterisation)'
     text: 'PH: mPAP above 20 mmHg at rest. Pre-capillary PH: mPAP above 20 mmHg, PAWP 15 mmHg or less, PVR above 2 WU. Isolated post-capillary PH: mPAP above 20 mmHg, PAWP above 15 mmHg, PVR 2 WU or less. Combined post- and pre-capillary PH: mPAP above 20 mmHg, PAWP above 15 mmHg, PVR above 2 WU. Exercise PH: mPAP/cardiac output slope above 3 mmHg/L/min between rest and exercise. Elevated mPAP with PVR 2 WU or less and PAWP 15 mmHg or less is called unclassified PH. These are invasive measurements; echo estimates probability only.'
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '5', page: '3637' } }
+  - id: exercise-mechanism
+    type: note
+    tag: METH
+    title: 'Interpreting exercise PH (ESC/ERS 2022)'
+    text: >-
+      An invasive mPAP/CO slope >3 mmHg·min/L defines an abnormal exercise response but does not identify its mechanism. Interpret alongside age, posture, measurement technique, resting haemodynamics and PAWP/CO slope measured across exercise stages. A slope above 3 may rarely occur in healthy individuals over age 60. A PAWP/CO slope >2 mmHg·min/L supports a post-capillary contribution. For example, mPAP/CO 4 with PAWP/CO 1 may suggest early pulmonary vascular limitation, whereas mPAP/CO 4 with PAWP/CO 3 supports a left-sided filling pressure contribution. Neither result alone diagnoses PAH. A single exercise echo sPAP is not an invasive pressure–flow slope.
+    citation:
+      source: esc-ers-2022-pulmonary-hypertension
+      locator: { section: '3.1; 5.1.12.3' }
+  - id: exercise-ase-context
+    type: note
+    tag: METH
+    title: 'ASE 2025 exercise echo context'
+    text: >-
+      ASE Table 7 gives its exercise PH threshold as mPAP/CO slope >3–3.5 mmHg·min/L. Its exercise haemodynamics discussion also describes an echo-derived upper normal range of 3.0–3.5 mmHg·min/L, with demographic variation. Distinguish the society-specific descriptions from the ESC/ERS invasive >3 definition. Echo-derived responses and changes in LV diastolic indices, valve findings and RV contractile reserve provide phenotypic clues, not proof of mechanism.
+    citation:
+      source: ase-2025-right-heart
+      locator: { table: '7', page: '170, 175' }

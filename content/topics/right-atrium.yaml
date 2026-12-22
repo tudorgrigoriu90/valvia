@@ -6,9 +6,22 @@ parent: chamber-size-and-function
 order: 3
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-19'
+status: draft
 blocks:
+  - id: ra-acquisition-context
+    type: note
+    tag: METH
+    title: Right atrial acquisition, method and cardiac phase
+    text: >-
+      Use a dedicated RA-focused apical four-chamber view at ventricular end-systole for 2D linear dimensions,
+      area and maximum volume. Avoid foreshortening; trace the atrial endocardium without including the caval openings
+      or appendage. Index RA volumes to BSA. Separate the single-plane method of disks from the area-length method;
+      2D and 3D methods are not interchangeable. Distinguish 3D end-systolic (maximum) and end-diastolic (minimum)
+      volumes. For example, a 2D RAVi of 31 mL/m² is mildly enlarged by the disk method but normal by the
+      area-length method. Always report the method and cardiac phase with the measurement and grade.
+    citation:
+      source: ase-2025-right-heart
+      locator: { table: '1–2', page: '145–147' }
   - id: ra-size-grading
     type: grading-table
     tag: GRADE
@@ -24,6 +37,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -39,6 +54,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -55,6 +72,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -69,6 +88,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -83,6 +104,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -98,6 +121,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -114,6 +139,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -128,6 +155,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -142,6 +171,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -157,6 +188,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -173,6 +206,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -187,6 +222,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Dedicated RA-focused apical four-chamber view at ventricular end-systole.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -201,6 +238,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane method of disks, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -216,6 +255,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane method of disks, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -232,6 +273,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane method of disks, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -246,6 +289,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane method of disks, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -260,6 +305,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane area-length method, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -275,6 +322,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane area-length method, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -291,6 +340,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane area-length method, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -305,6 +356,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 2D single-plane area-length method, ventricular end-systole (maximum RA volume).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -319,6 +372,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-systolic volume (maximum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -334,6 +389,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-systolic volume (maximum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -350,6 +407,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-systolic volume (maximum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -364,6 +423,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-systolic volume (maximum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -378,6 +439,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-diastolic volume (minimum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -393,6 +456,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-diastolic volume (minimum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -409,6 +474,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-diastolic volume (minimum).
         citation:
           source: ase-2025-right-heart
           locator:
@@ -423,6 +490,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - 3D RA end-diastolic volume (minimum).
         citation:
           source: ase-2025-right-heart
           locator:

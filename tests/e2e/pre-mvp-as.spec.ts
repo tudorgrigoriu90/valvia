@@ -89,6 +89,12 @@ test('A10 direct stress row and symptom card display exercise contraindication w
   );
   await expect(row.locator('[data-label="Interpretation"]')).toContainText('apparently asymptomatic');
   await page.goto(`${ROOT}asymptomatic-severe-as/#algorithm`);
+  await select(
+    page,
+    'algorithm',
+    'operation-plan',
+    'No surgery planned (including catheter-only); severe AS confirmed',
+  );
   const symptom = page.locator('#algorithm [data-dt-path] [data-dt-node="symptoms"]');
   await expect(symptom).toContainText('contraindicated in severe AS with definite or probable cardiac symptoms');
   await expect(symptom).toContainText('supervised');

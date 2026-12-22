@@ -7,14 +7,14 @@ Mobile first, works offline, static site on GitHub Pages. Supplemental prostheti
 
 Live site: <https://valvia-echo.se/>
 
-> **Disclaimer:** Valvia is a reference aid, not a medical device. Always verify values against the original guideline.
+> **Disclaimer:** Valvia is an educational reference aid. Interactive pathways are not validated to direct individual care. Always verify values against the original guideline.
 
 ## Current status
 
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-138: clinical re-audit safety corrections |
+| Last completed task | CH-139: MVP audit engineering safeguards |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -24,7 +24,7 @@ Outstanding human review and configuration decisions (details in [`docs/TASK_PLA
 
 - **SME comment handler:** the Claude scheduled task exists but is switched off because its model needs usage credits;
   turn it back on (or pick another model) under scheduled tasks in Claude ([runbook](docs/runbooks/sme-comments.md)).
-- **Clinical review:** amended clinical topics and the new Hancock II/homograft observations (issue #13) need fresh SME review. See the [December 22 issue disposition](docs/safety/sme-issues-2026-12-22.md).
+- **Clinical review:** amended clinical topics and the new Hancock II/homograft observations (issue #13) need fresh SME review. See the [December 22 issue disposition](docs/safety/sme-issues-2026-12-22.md) and [MVP audit engineering disposition C01–C14](docs/safety/mvp-clinical-audit-63625fc-disposition.md).
 - **Source PDFs** for remaining empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).

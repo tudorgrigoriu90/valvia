@@ -114,6 +114,43 @@ function checkParallelStart(flowchart: Flowchart): FlowchartProblem[] {
     if (!flowchart.nodes.some((node) => node.id === id && node.kind === 'outcome'))
       problems.push({ path: ['parallelStart', 'outcomeOrder', index], message: 'outcome order must name an outcome' });
   });
+  const independent = config.independentCheck;
+  if (independent !== undefined) {
+    if (!targets.has(independent.target) || independent.target === config.exclusiveTarget)
+      problems.push({
+        path: ['parallelStart', 'independentCheck', 'target'],
+        message: 'independent check must name a non-exclusive opening branch',
+      });
+    const reachableOutcomes = (start: string): string[] => {
+      const known = new Set<string>();
+      const outcomes: string[] = [];
+      const visit = (id: string): void => {
+        if (known.has(id)) return;
+        known.add(id);
+        const node = flowchart.nodes.find((entry) => entry.id === id);
+        if (node?.kind === 'outcome') outcomes.push(id);
+        else if (node?.kind === 'decision')
+          node.branches.forEach((branch) => {
+            visit(branch.to);
+          });
+        else if (node?.next !== undefined) visit(node.next);
+      };
+      visit(start);
+      return outcomes;
+    };
+    const checkOutcomes = reachableOutcomes(independent.target);
+    if (!checkOutcomes.includes(independent.gate.requires))
+      problems.push({
+        path: ['parallelStart', 'independentCheck', 'gate', 'requires'],
+        message: 'required outcome must be reachable from the independent check',
+      });
+    const exclusiveOutcomes = reachableOutcomes(config.exclusiveTarget);
+    if (!exclusiveOutcomes.includes(independent.gate.outcome) || checkOutcomes.includes(independent.gate.outcome))
+      problems.push({
+        path: ['parallelStart', 'independentCheck', 'gate', 'outcome'],
+        message: 'gated outcome must be reachable from the exclusive branch, not the independent check',
+      });
+  }
   Object.keys(config.branchDetails ?? {}).forEach((target) => {
     if (!targets.has(target))
       problems.push({

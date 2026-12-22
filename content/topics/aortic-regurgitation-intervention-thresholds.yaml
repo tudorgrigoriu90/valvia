@@ -114,13 +114,20 @@ blocks:
     title: Other indications
     text: >-
       Symptomatic severe AR is an independent indication for surgery irrespective of LV function (I B). Severe AR in a
-      patient undergoing CABG, ascending aortic surgery, or both is a concomitant AV surgery indication irrespective of
-      symptoms (I C); establish both plans independently of any aortic root indication. In moderate AR with planned
+      patient undergoing CABG, ascending aortic surgery, or surgery on another valve is a concomitant AV surgery indication irrespective of
+      symptoms (I C); establish all plans independently of any aortic root indication. In moderate AR with planned
       CABG or MV surgery, the Heart Team instead individualises any AV treatment (§7.6). When AV surgery is already
       indicated and surgical risk is low, consider root or ascending aorta replacement at a maximal diameter ≥45 mm
       (IIa C). Exercise testing may assess symptoms when no surgical criteria are present. Follow-up for asymptomatic
       severe AR without an intervention indication is yearly, or every 3–6 months if progressing or near thresholds.
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+  - id: other-valve-recommendation
+    type: note
+    tag: CRIT
+    title: Severe AR during surgery on another valve
+    text: >-
+      Confirmed severe AR has a Class I C indication for AV surgery if surgery on another valve is already planned, irrespective of symptoms. Preserve this alongside any CABG or ascending aortic surgery indication and independent symptom or LV indications. Catheter-only treatment does not qualify.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 11', page: '4690' } }
   - id: mixed-as-ar-context
     type: note
     tag: METH
@@ -133,6 +140,7 @@ blocks:
         page: '4690'
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Management of patients with aortic regurgitation (ESC/EACTS 2025, Figure 5)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '5', page: '4661' } }
@@ -159,7 +167,7 @@ blocks:
           kind: outcome
           stop: true
           text: Root surgery indication not established
-          detail: Review aortic measurements and risk with the specialist team before selecting any root operation. Independently assess AR severity, symptoms and ventricular indications for AV surgery, and whether CABG or ascending aortic surgery is planned. In confirmed severe AR either concomitant operation is an independent Class I C indication (Recommendation Table 3). Acute severe AR requires immediate specialist assessment.
+          detail: Review aortic measurements and risk with the specialist team before selecting any root operation. Independently assess AR severity, symptoms and ventricular indications for AV surgery, and whether CABG, ascending aortic surgery or surgery on another valve is planned. In confirmed severe AR each is an independent Class I C indication (Recommendation Tables 3 and 11). Acute severe AR requires immediate specialist assessment.
         - id: significant-ar
           kind: decision
           text: Significant AR?
@@ -170,21 +178,57 @@ blocks:
         - id: root-severe-ar
           kind: decision
           text: Is severe AR confirmed in addition to the root indication?
-          detail: If severe AR is confirmed, check whether CABG or ascending aortic surgery is planned too before selecting the root/valve technique.
+          detail: If severe AR is confirmed, check whether CABG, ascending aortic surgery or surgery on another valve is planned too before selecting the root/valve technique.
           branches:
             - { label: 'Yes', to: root-concomitant }
             - { label: 'No', to: root-repair-candidate }
             - { label: Unknown, to: root-technique-review }
         - id: root-concomitant
           kind: decision
-          text: Separate concomitant operation planned in addition to independently indicated root surgery?
-          detail: Severe AR undergoing CABG or ascending aortic surgery has an independent Class I C indication. Establish symptoms and LV function as other independent indications irrespective of the root indication.
+          text: Which separate concomitant operations are planned in addition to independently indicated root surgery?
+          detail: Severe AR with CABG or ascending aortic surgery (Table 3), or surgery on another valve (Table 11), has an independent Class I C indication. “None of the three operations planned (including catheter-only)” requires absence of all three surgical plans; clarify uncertainty and record every confirmed procedure. Catheter-only treatment is not surgery. Establish symptoms and LV function too.
           branches:
-            - { label: CABG planned (ascending aortic surgery not confirmed), to: root-cabg }
-            - { label: Ascending aortic surgery planned (CABG not confirmed), to: root-ascending }
-            - { label: Both planned, to: root-both }
-            - { label: Neither planned, to: root-repair-candidate }
-            - { label: Neither confirmed and plans uncertain, to: root-technique-review }
+            - { label: CABG planned (other surgery not confirmed), to: root-cabg }
+            - { label: Ascending aortic surgery planned (other surgery not confirmed), to: root-ascending }
+            - { label: CABG and ascending aortic surgery planned, to: root-both }
+            - { label: None of the three operations planned (including catheter-only), to: root-repair-candidate }
+            - { label: No qualifying operation confirmed; plans uncertain, to: root-technique-review }
+            - { label: 'Another valve surgery planned', to: root-valve }
+            - { label: 'CABG and another valve surgery planned', to: root-cabg-valve }
+            - { label: 'Ascending aortic and another valve surgery planned', to: root-ascending-valve }
+            - { label: 'CABG, ascending aortic and another valve surgery planned', to: root-all }
+        - id: root-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: root-repair-candidate
+        - id: root-cabg-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with cabg and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: root-repair-candidate
+        - id: root-ascending-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with ascending aortic and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: root-repair-candidate
+        - id: root-all
+          kind: step
+          text: 'Concomitant AV surgery indicated with cabg, ascending aortic and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: root-repair-candidate
         - {
             id: root-cabg,
             kind: step,
@@ -272,14 +316,50 @@ blocks:
           detail: Do not apply the Class I C rule for severe AR to moderate AR; discuss the planned operation, valve aetiology, life expectancy, operative risk and progression with the Heart Team.
         - id: concomitant-surgery
           kind: decision
-          text: Is CABG or ascending aortic surgery already planned?
-          detail: Recommendation Table 3 gives a separate Class I C indication for severe AR regardless of symptoms. Root surgery has its own preceding question. Record any confirmed qualifying procedure, even if the status of the other is uncertain.
+          text: 'Which are planned: CABG, ascending aortic surgery, or surgery on another valve?'
+          detail: Recommendation Table 3 gives a separate Class I C indication for severe AR regardless of symptoms. Root surgery has its own preceding question. Record all confirmed operations, including other valve surgery (Recommendation Table 11). The “None of the three operations planned (including catheter-only)” choice means none of the three operations are planned, including catheter-only treatment; do not choose it when any plan is uncertain.
           branches:
-            - { label: CABG planned (ascending aortic surgery not confirmed), to: concomitant-cabg }
-            - { label: Ascending aortic surgery planned (CABG not confirmed), to: concomitant-ascending }
-            - { label: Both planned, to: concomitant-both }
-            - { label: Neither planned, to: symptoms }
-            - { label: Neither confirmed and plans uncertain, to: concomitant-other-indications }
+            - { label: CABG planned (other surgery not confirmed), to: concomitant-cabg }
+            - { label: Ascending aortic surgery planned (other surgery not confirmed), to: concomitant-ascending }
+            - { label: CABG and ascending aortic surgery planned, to: concomitant-both }
+            - { label: None of the three operations planned (including catheter-only), to: symptoms }
+            - { label: No qualifying operation confirmed; plans uncertain, to: concomitant-other-indications }
+            - { label: 'Another valve surgery planned', to: concomitant-valve }
+            - { label: 'CABG and another valve surgery planned', to: concomitant-cabg-valve }
+            - { label: 'Ascending aortic and another valve surgery planned', to: concomitant-ascending-valve }
+            - { label: 'CABG, ascending aortic and another valve surgery planned', to: concomitant-all }
+        - id: concomitant-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-cabg-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with cabg and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-ascending-valve
+          kind: step
+          text: 'Concomitant AV surgery indicated with ascending aortic and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-all
+          kind: step
+          text: 'Concomitant AV surgery indicated with cabg, ascending aortic and another valve surgery'
+          detail: >-
+            Severe AR and surgery on another valve meet Recommendation Table 11 (I C). Any concomitant CABG or ascending aortic surgery also meets Recommendation Table 3. Record all confirmed indications and clarify any other uncertain operative plans before the Heart Team selects a combined technique.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
         - id: concomitant-cabg
           kind: step
           text: Concomitant AV surgery indicated with CABG
@@ -325,7 +405,7 @@ blocks:
           stop: true
           text: Combined surgical plan or indications require Heart Team review
           detail: >-
-            Retain each established indication. If CABG or ascending aortic surgery status is unknown, establish the
+            Retain each established indication. If any CABG, ascending aortic or another valve surgery plan is unknown, establish the
             operative plans before selecting treatment or surveillance. Discuss procedural risk, valve preservation,
             aortic anatomy and progression; no routine follow-up or isolated procedure is selected by this pathway.
         - id: symptoms

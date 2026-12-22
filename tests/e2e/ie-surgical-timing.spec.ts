@@ -26,6 +26,10 @@ test('requires explicit selection and sufficient assessment before surveillance'
   await expect(panel.locator('[data-dt-path]')).toContainText('Early PVE within six months');
   await expect(surveillance).toHaveCount(0);
   await panel.getByRole('button', { name: 'No', exact: true }).click();
+  await expect(surveillance).not.toBeVisible();
+  await expect(panel.locator('[data-parallel-gate-warning]')).toBeVisible();
+  await tree.getByRole('button', { name: 'Confirmed native valve endocarditis (no PVE)' }).click();
+  await expect(surveillance).toBeVisible();
   await expect(surveillance).toContainText('Medical management and close surveillance');
   await expect(surveillance).toContainText('Valvia adaptation');
   await expect(surveillance).not.toContainText('Class');
@@ -41,7 +45,8 @@ test('requires explicit selection and sufficient assessment before surveillance'
   await infection.getByRole('button', { name: 'Yes', exact: true }).click();
   await expect(infection.locator('[data-dt-path] [data-dt-node="urgent-class-i"]')).toBeVisible();
   await tree.getByRole('button', { name: 'Start again' }).click();
-  await expect(tree.locator('[data-parallel-panel]:visible')).toHaveCount(0);
+  await expect(tree.locator('[data-parallel-panel]:visible')).toHaveCount(1);
+  await expect(tree.locator('[data-parallel-panel="early-pve-check"]')).toBeVisible();
   await expect(tree.locator('input[type=checkbox]:checked')).toHaveCount(0);
   await expect(tree.getByRole('radio', { name: 'Unknown or assessment pending' })).toBeChecked();
   await expect(tree.getByRole('checkbox').first()).toBeFocused();
@@ -254,6 +259,9 @@ test.describe('static fallback without JavaScript', () => {
     await expect(whole).toContainText('No fixed deadline after intracranial haemorrhage');
     await expect(whole).toContainText('low operative risk');
     await expect(whole).toContainText('Unresolved infection indication');
+    await expect(whole).toContainText('The labelled independent check applies to all opening answers');
+    await expect(whole).toContainText('Early surgical PVE — surgery recommended (timing not specified by Table 19)');
+    await expect(whole).toContainText('Medical surveillance conclusion withheld');
     await expect(whole).toContainText('Not yet clinically reviewed');
     await page.emulateMedia({ media: 'print' });
     await expect(whole).toBeVisible();

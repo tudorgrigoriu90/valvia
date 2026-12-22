@@ -24,11 +24,10 @@ test('SME #25 separates current PLAX reference ranges from historical severity b
   await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
 });
 
-test('SME explicit prior approvals for unchanged clinical content are reflected without hiding draft changes', async ({
-  page,
-}) => {
+test('SME prior approvals are not retained after the C11 clinical acquisition updates', async ({ page }) => {
   await page.goto('chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/');
-  await expect(page.locator('.review-status')).toContainText('Last reviewed: 2026-12-19');
+  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('#lv-acquisition-context')).toBeVisible();
   await expect(page.locator('#method')).toHaveCount(0);
   await page.goto('chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/');
   await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');

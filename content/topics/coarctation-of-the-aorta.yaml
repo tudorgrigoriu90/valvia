@@ -10,6 +10,7 @@ status: draft
 blocks:
   - id: coarctation-points
     type: criteria-checklist
+    ageApplicability: adult
     tag: CRIT
     title: 'Coarctation of the aorta: key points'
     criteria:
@@ -43,3 +44,28 @@ blocks:
           locator:
             table: '25'
             page: '163'
+  - id: mild-unrepaired-surveillance
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: 'Mild unrepaired coarctation: 2015 adult source schedule'
+    text: >-
+      For adults with mild unoperated coarctation not requiring intervention, the 2015 ASE/EACVI document
+      recommends annual TTE and CT or MRI every 3–5 years to reassess the aorta. This schedule is specific
+      to the cited adult imaging guidance; do not extrapolate it to all children or patients after repair.
+      Individualise follow-up in the congenital heart team.
+    citation: { source: ase-eacvi-2015-thoracic-aorta, locator: { section: 'VI.A', page: '164' } }
+  - id: postoperative-coarctation-surveillance
+    type: note
+    ageApplicability: both
+    tag: METH
+    title: Post-repair surveillance and limits of TTE
+    text: >-
+      After coarctation repair, regular clinical and imaging follow-up is needed to detect recurrent narrowing,
+      ascending and descending thoracic aortic dilatation and aortic dissection. A poorly visualised descending
+      repair site cannot be considered reassuring solely on a modest Doppler gradient or normal proximal TTE.
+      CT or MRI is needed to evaluate a repair site that TTE cannot adequately see, and to assess the full patency
+      of an ascending-to-descending extra-anatomic bypass. Tailor the postoperative imaging interval to anatomy,
+      residual disease and congenital specialist assessment; the mild unrepaired schedule is not a universal
+      postoperative interval.
+    citation: { source: ase-eacvi-2015-thoracic-aorta, locator: { section: 'VI.B', page: '164' } }

@@ -92,6 +92,7 @@ blocks:
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { section: '11.5.2; 11.8.3' } }
   - id: esc-management
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Management of cardiac tamponade (ESC 2025, Figure 12)'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { figure: '12', page: '3977' } }

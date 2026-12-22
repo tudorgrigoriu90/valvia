@@ -22,7 +22,7 @@ function flowchartOf(topic: ReturnType<typeof readTopic>): Flowchart {
 }
 
 function route(flowchart: Flowchart, labels: string[]) {
-  let answers: number[] = [];
+  let answers: number[] = flowchart === MR_FLOW ? [0] : [];
   for (const label of labels) {
     const current = walkPath(flowchart, answers).current;
     if (current.kind !== 'decision') throw new Error(`No decision available for answer ${label}`);
@@ -93,18 +93,39 @@ describe('pre-MVP A06 – TAVI eligibility in severe AR', () => {
     ['No', 'tavi-not-suitable'],
     ['Not assessed or uncertain', 'tavi-anatomy-review'],
   ])('anatomy %s ends at %s', (answer, end) => {
-    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'Yes', INELIGIBLE, answer]);
+    const outcome = route(AR_FLOW, [
+      NO_ROOT,
+      'Yes',
+      'None of the three operations planned (including catheter-only)',
+      'Yes',
+      INELIGIBLE,
+      answer,
+    ]);
     expect(outcome.current.id).toBe(end);
     if (answer !== 'Yes') expect(outcome.current).toMatchObject({ stop: true });
   });
 
   it('never sends uncertain surgical eligibility to TAVI', () => {
-    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'Yes', 'Not established']);
+    const outcome = route(AR_FLOW, [
+      NO_ROOT,
+      'Yes',
+      'None of the three operations planned (including catheter-only)',
+      'Yes',
+      'Not established',
+    ]);
     expect(outcome.current).toMatchObject({ id: 'surgical-eligibility-review', stop: true });
   });
 
   it('keeps the existing asymptomatic low-risk Class IIb surgery independent', () => {
-    const result = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'No', 'No', 'Yes', 'Yes']);
+    const result = route(AR_FLOW, [
+      NO_ROOT,
+      'Yes',
+      'None of the three operations planned (including catheter-only)',
+      'No',
+      'No',
+      'Yes',
+      'Yes',
+    ]);
     expect(result.steps.some((step) => step.node.id === 'surgery-class-iib')).toBe(true);
     expect(result.current.id).toBe('valve-repair-candidate');
   });

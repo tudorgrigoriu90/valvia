@@ -66,10 +66,20 @@ blocks:
         table: '2'
         page: '829–833'
         section: 'Patent Foramen Ovale Detection'
+  - id: ar-on-support-method
+    type: note
+    tag: METH
+    title: Outflow graft Doppler acquisition during continuous-flow LVAD support
+    text: 'Use pulsed-wave (PW) Doppler from a high parasternal window, aligning with outflow graft flow and placing the sample volume within 1–1.5 cm of the graft anastomosis with the aorta. Divide peak systolic velocity by peak end-diastolic velocity for the S/D ratio. Measure diastolic acceleration as the velocity slope from the beginning to the end of diastole in cm/s². Document device speed and loading conditions and ensure a reliable Doppler envelope. Either ratio < 5.0 or acceleration > 49 cm/s² supports at least moderate AR in the cited single-centre work; further validation is lacking. For example, ratio 5.2 with acceleration 52 cm/s² meets the acceleration criterion alone. Ratio 5.0 and acceleration 49 cm/s² meet neither strict comparison; this does not exclude AR. Integrate with valve imaging, other Doppler findings and haemodynamics. Neither criterion alone should direct pump adjustment.'
+    citation:
+      source: ase-2024-lvad-tmcs
+      locator:
+        page: '843, 857'
+        figure: '30'
   - id: ar-on-support
     type: threshold-list
     tag: CRIT
-    title: Aortic regurgitation during continuous-flow LVAD support
+    title: Aortic regurgitation during continuous-flow LVAD support (either criterion supports at least moderate AR)
     values:
       - parameter: lvad-outflow-sd-ratio
         context: diagnostic-criterion
@@ -79,12 +89,32 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        setting: Continuous-flow LVAD
+        interpretation: 'Either criterion supports at least moderate AR; single-centre data, not a standalone grade or pump adjustment indication.'
         caveats:
-          - 'Moderate or greater AR (regurgitant fraction ≥ 30%); single-centre observation. A diastolic acceleration of outflow-cannula flow > 49.0 cm/s² is the companion criterion (unit not stored).'
+          - 'ASE describes correlation with regurgitant fraction ≥ 30%. Use high parasternal PW Doppler within 1–1.5 cm of the outflow graft anastomosis; peak systolic divided by peak end-diastolic velocity. Acceleration > 49 cm/s² is an alternative, not a required companion. Integrate with the full echo and haemodynamic assessment.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
-            page: '843'
+            page: '843, 857'
+            figure: '30'
+      - parameter: lvad-outflow-diastolic-acceleration
+        context: diagnostic-criterion
+        operator: '>'
+        value: 49.0
+        unit: cm/s²
+        modality: Echo
+        population:
+          ageGroup: adult
+        setting: Continuous-flow LVAD
+        interpretation: 'Either criterion supports at least moderate AR; single-centre data, not a standalone grade or pump adjustment indication.'
+        caveats:
+          - 'Measure the velocity slope from the start to end of diastole on high parasternal PW Doppler within 1–1.5 cm of the outflow graft anastomosis. Either acceleration > 49 cm/s² or S/D ratio < 5.0 supports significant AR; absence of both does not exclude AR. Further validation is lacking.'
+        citation:
+          source: ase-2024-lvad-tmcs
+          locator:
+            page: '843, 857'
+            figure: '30'
   - id: unloading
     type: threshold-list
     tag: CRIT
@@ -162,10 +192,21 @@ blocks:
           source: ase-2024-lvad-tmcs
           locator:
             page: '851–852'
+  - id: va-ecmo-surveillance
+    type: note
+    tag: METH
+    title: VA ECMO surveillance before considering weaning
+    text: 'Assess adequacy of left-heart unloading at initiation and serially: LV and LA size, spontaneous echo contrast (stasis) or thrombus in both chambers, MR severity, and aortic valve opening frequency (every beat, intermittent or absent). When the valve remains closed, examine the aortic root for stasis or thrombus; root thrombosis may impair coronary perfusion. Inspect newly implanted left-sided prosthetic valves (aortic or mitral) especially carefully for thrombosis and dysfunction. With unexpectedly low ECMO flow, check volume status, cannula displacement or obstruction (especially drainage cannula), and pericardial fluid or clot using multiple views because postoperative collections may be loculated. A distending LV with absent aortic valve opening and spontaneous echo contrast warrants immediate review by the mechanical-support team for inadequate unloading and thrombotic risk, even if a weaning predictor appears favourable. Integrate haemodynamic, clinical and ventilatory data; these predictors cannot establish clearance to wean.'
+    citation:
+      source: ase-2024-lvad-tmcs
+      locator:
+        page: '850–852, 861'
+        figure: '34'
+        section: 'ECMO Device Troubleshooting'
   - id: tmcs-weaning
     type: threshold-list
     tag: CRIT
-    title: Weaning temporary mechanical circulatory support
+    title: Weaning temporary mechanical circulatory support (integrated team assessment, not clearance to wean)
     values:
       - parameter: lvot-vti
         context: diagnostic-criterion
@@ -176,7 +217,9 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Evidence of myocardial recovery at low inotropic, vasopressor and device support maintained over several hours.'
+          - 'Evidence of myocardial recovery at low inotropic, vasopressor and device support maintained over several hours. For VA ECMO, assess unloading and stasis first (see VA ECMO surveillance); a favourable predictor does not offset thrombotic risk.'
+        setting: Temporary mechanical support recovery
+        interpretation: 'Not clearance to wean; for VA ECMO, a distending LV without aortic valve opening and with spontaneous echo contrast warrants immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
@@ -190,7 +233,9 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Temporary support weaning, as above.'
+          - 'Temporary support weaning, as above; no isolated predictor establishes readiness to wean.'
+        setting: Temporary mechanical support recovery
+        interpretation: 'Not clearance to wean; for VA ECMO, a distending LV without aortic valve opening and with spontaneous echo contrast warrants immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
@@ -204,7 +249,9 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - "Printed as '≥ 6 cm'; lateral mitral annular systolic velocity. Temporary support weaning."
+          - "Printed as '≥ 6 cm'; lateral mitral annular systolic velocity. Temporary support weaning; integrate clinical and haemodynamic assessment."
+        setting: Temporary mechanical support recovery
+        interpretation: 'Not clearance to wean; for VA ECMO, a distending LV without aortic valve opening and with spontaneous echo contrast warrants immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
@@ -212,10 +259,10 @@ blocks:
   - id: ecmo-weaning
     type: threshold-list
     tag: CRIT
-    title: Predictors of successful weaning from VA ECMO
+    title: Predictors of successful weaning from VA ECMO (not clearance to wean)
     values:
       - parameter: lvef
-        context: diagnostic-criterion
+        context: prognostic-marker
         operator: range
         rangeOperator: '>='
         min: 20
@@ -226,36 +273,42 @@ blocks:
           ageGroup: adult
         caveats:
           - 'Printed as LVEF ≥ 20%–25%.'
+        setting: VA ECMO weaning predictor
+        interpretation: 'Proceed only with integrated team assessment; a distending LV with absent aortic valve opening and spontaneous echo contrast requires immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
             page: '852'
       - parameter: lvot-vti
-        context: diagnostic-criterion
+        context: prognostic-marker
         operator: '>='
         value: 10
         unit: cm
         modality: Echo
         population:
           ageGroup: adult
+        setting: VA ECMO weaning predictor
+        interpretation: 'Proceed only with integrated team assessment; a distending LV with absent aortic valve opening and spontaneous echo contrast requires immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
             page: '852'
       - parameter: mitral-annular-s-prime-lateral
-        context: diagnostic-criterion
+        context: prognostic-marker
         operator: '>='
         value: 6
         unit: cm/s
         modality: Echo
         population:
           ageGroup: adult
+        setting: VA ECMO weaning predictor
+        interpretation: 'Proceed only with integrated team assessment; a distending LV with absent aortic valve opening and spontaneous echo contrast requires immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
             page: '852'
       - parameter: rv-free-wall-strain
-        context: diagnostic-criterion
+        context: prognostic-marker
         operator: '<'
         value: -10.9
         unit: '%'
@@ -264,18 +317,22 @@ blocks:
           ageGroup: adult
         caveats:
           - 'Printed with sign: RV free wall strain < −10.9%.'
+        setting: VA ECMO weaning predictor
+        interpretation: 'Proceed only with integrated team assessment; a distending LV with absent aortic valve opening and spontaneous echo contrast requires immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:
             page: '852'
       - parameter: rv-ejection-fraction
-        context: diagnostic-criterion
+        context: prognostic-marker
         operator: '>'
         value: 24.6
         unit: '%'
         modality: Echo
         population:
           ageGroup: adult
+        setting: VA ECMO weaning predictor
+        interpretation: 'Proceed only with integrated team assessment; a distending LV with absent aortic valve opening and spontaneous echo contrast requires immediate mechanical-support team review.'
         citation:
           source: ase-2024-lvad-tmcs
           locator:

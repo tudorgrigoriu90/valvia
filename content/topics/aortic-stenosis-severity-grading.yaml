@@ -309,7 +309,7 @@ blocks:
   - id: esc-moderate-definition
     type: threshold-list
     tag: CRIT
-    title: 'Moderate AS, for concomitant SAVR at CABG or aortic surgery (ESC/EACTS 2025)'
+    title: 'Moderate AS, for concomitant SAVR at CABG, ascending aortic surgery or another valve surgery (ESC/EACTS 2025)'
     values:
       - parameter: aortic-valve-area
         context: diagnostic-criterion
@@ -333,6 +333,7 @@ blocks:
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 5', page: '4671' } }
   - id: esc-integrative-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', section: '8.2.1', page: '4663–64' } }
@@ -472,3 +473,11 @@ blocks:
           Valvia editorial adaptation pending clinical review: Figure 6 uses a conjunction of Vmax and mean PG to select its high-gradient arm. Section 8.2.1 (p. 4663) separately defines discordant high-gradient AS by mean PG ≥40 mmHg and AVA >1 cm². The preview separates mixed velocity/gradient patterns, checks measurement validity and reversible high flow, and withholds a grading conclusion when those conditions are unresolved. The source figure and prose should be clinically adjudicated together.
         - >-
           AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress echocardiography; LVEF, left ventricular ejection fraction; LVOT, left ventricular outflow tract; PG, pressure gradient; SVi, stroke volume indexed to body surface area; TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; Vmax, peak transvalvular velocity.
+
+  - id: concomitant-savr
+    type: note
+    tag: CRIT
+    title: Concomitant SAVR with moderate AS
+    text: >-
+      Confirmed moderate AS in normal flow supports considering SAVR (IIa C) with independently planned CABG, ascending aortic surgery (Recommendation Table 5) or surgery on another valve (Recommendation Table 11); assess the individual clinical context. Severe AS in these settings carries I C.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Tables 5 and 11', page: '4671, 4690' } }

@@ -176,6 +176,7 @@ blocks:
         page: '553'
   - id: lap-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Figure 3, a separate question: estimating mean LA pressure in sinus rhythm'
     citation:

@@ -124,6 +124,7 @@ blocks:
         page: '121'
   - id: lflg-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Interpretation of dobutamine stress echo in low-flow, low-gradient AS with reduced LVEF'
     citation:

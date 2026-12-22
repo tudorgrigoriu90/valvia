@@ -15,8 +15,12 @@ test('keeps the whole flowchart with numbered decisions, branches and outcomes b
   const whole = chart.locator('details.fc-whole');
   await expect(whole.locator('.fc-decision').first()).toBeHidden();
   await whole.getByText('Whole algorithm, all branches').click();
-  await expect(whole.locator('.fc-decision').first()).toContainText('Symptoms?');
-  await expect(whole.locator('.fc-label').first()).toHaveText('Yes');
+  await expect(whole.locator('.fc-decision').first()).toContainText(
+    'Which independent cardiac operations are already planned?',
+  );
+  await expect(whole.locator('.fc-label').first()).toHaveText(
+    'No surgery planned (including catheter-only); severe AS confirmed',
+  );
   await expect(whole.locator('.fc-outcome', { hasText: 'TAVI' }).first()).toContainText('Class I');
   await expect(whole.locator('#algorithm--exercise-bp')).toContainText('Sustained BP fall >20 mmHg');
   await expect(whole.locator('#algorithm--risk-markers')).toContainText('Which qualifying high-risk criterion');

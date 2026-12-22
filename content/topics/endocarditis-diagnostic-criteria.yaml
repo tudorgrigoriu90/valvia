@@ -62,6 +62,7 @@ blocks:
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
   - id: nve-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '5', page: '3972' } }
@@ -143,6 +144,7 @@ blocks:
           [18F]FDG, 18F-fluorodeoxyglucose; CT, computed tomography; CTA, computed tomography angiography; IE, infective endocarditis; MRI, magnetic resonance imaging; NVE, native valve endocarditis; PET, positron emission tomography; TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; WBC SPECT, white blood cell single photon emission tomography.
   - id: pve-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '6', page: '3973' } }
@@ -225,6 +227,7 @@ blocks:
           [18F]FDG, 18F-fluorodeoxyglucose; CT, computed tomography; CTA, computed tomography angiography; IE, infective endocarditis; MRI, magnetic resonance imaging; NVE, native valve endocarditis; PET, positron emission tomography; TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; WBC SPECT, white blood cell single photon emission tomography.
   - id: cied-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'ESC 2023 algorithm for diagnosis of CIED-associated IE (Figure 7)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '7', page: '3974' } }

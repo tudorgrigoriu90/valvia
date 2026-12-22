@@ -389,6 +389,7 @@ blocks:
         page: '4697'
   - id: integration-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Integrating multiple parameters of AR severity after aortic valve replacement (ASE 2024, Figure 16)
     citation: { source: ase-2024-prosthetic-valves, locator: { figure: '16', page: '23–24' } }

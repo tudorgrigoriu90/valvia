@@ -31,6 +31,7 @@ async function end(page: Page, node: string, clinicalClass?: string) {
 
 test('A05: MR isolates qualifying AF or pressure and does not infer a class from unrelated AF', async ({ page }) => {
   await page.goto(MR);
+  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
   await steps(page, 'No', 'No', 'No');
   await expect(path(page).last()).toContainText('AF secondary to MR or SPAP at rest >50 mmHg?');
   await expect(path(page).last()).toContainText('SPAP of exactly 50 mmHg does not qualify');
@@ -52,13 +53,22 @@ test('A05: MR isolates qualifying AF or pressure and does not infer a class from
 
 test('A05: unknown AF attribution does not hide an independently qualifying LA route', async ({ page }) => {
   await page.goto(MR);
+  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
   await steps(page, 'No', 'No', 'No', AF_UNKNOWN, 'Yes', 'Yes');
   await end(page, 'surgical-repair', 'Class IIa');
 });
 
 test('A06: symptomatic severe AR with Heart Team ineligibility still requires suitable anatomy', async ({ page }) => {
   await page.goto(AR);
-  await steps(page, NO_ROOT, 'Yes', 'Neither planned', 'Yes', INELIGIBLE, 'Yes');
+  await steps(
+    page,
+    NO_ROOT,
+    'Yes',
+    'None of the three operations planned (including catheter-only)',
+    'Yes',
+    INELIGIBLE,
+    'Yes',
+  );
   const positive = await end(page, 'tavi', 'Class IIb');
   await expect(positive).toContainText('TAVI may be considered');
   await expect(positive).toContainText('experienced centre');
@@ -103,6 +113,7 @@ test('A05: a failed three-marker repair eligibility answer cannot be bypassed th
   page,
 }) => {
   await page.goto(MR);
+  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
   await steps(page, 'No', 'No', 'Yes', 'No', 'No: AF unrelated to MR, resting SPAP ≤50 mmHg');
   await end(page, 'marker-review');
 });

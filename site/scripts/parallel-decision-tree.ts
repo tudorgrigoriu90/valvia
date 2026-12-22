@@ -11,6 +11,11 @@ function init(root: HTMLElement): void {
   const reset = root.querySelector<HTMLButtonElement>('[data-parallel-reset]');
   const exclusive = root.dataset.exclusive ?? '';
   const priority = (root.dataset.outcomeOrder ?? '').split(' ');
+  const independentTarget = root.dataset.independentTarget;
+  const independentPanel = panels.find((panel) => panel.dataset.parallelPanel === independentTarget);
+  const gateOutcome = root.dataset.gateOutcome;
+  const gateRequires = root.dataset.gateRequires;
+  const gateWarning = root.querySelector<HTMLElement>('[data-parallel-gate-warning]');
   let selected: string[] = [];
   const qualifierChoices = [...root.querySelectorAll<HTMLInputElement>('[data-parallel-qualifier-choice]')];
   const qualifierText = (): string | undefined =>
@@ -30,9 +35,17 @@ function init(root: HTMLElement): void {
     const qualifier = qualifierText();
     // Remove old contextual text from both active cards and pooled cards before recomputing.
     for (const note of root.querySelectorAll('[data-parallel-qualifier-note]')) note.remove();
+    const prerequisiteMet =
+      independentPanel !== undefined && outcomeOf(independentPanel)?.dataset.dtNode === gateRequires;
+    let blocked = false;
     const results = panels.flatMap((panel) => {
       const card = panel.hidden ? null : outcomeOf(panel);
       if (card === null) return [];
+      if (gateOutcome !== undefined && card.dataset.dtNode === gateOutcome) {
+        card.hidden = !prerequisiteMet;
+        blocked ||= card.hidden;
+        if (card.hidden) return [];
+      }
       if (qualifier !== undefined) card.append(qualifierNote(qualifier));
       return [{ outcome: card.dataset.dtNode ?? '', panel, card }];
     });
@@ -56,6 +69,7 @@ function init(root: HTMLElement): void {
       }),
     );
     summary.hidden = results.length === 0;
+    if (gateWarning !== null) gateWarning.hidden = !blocked;
   };
   const hideAndClear = (panel: HTMLElement): void => {
     panel.hidden = true;
@@ -72,7 +86,8 @@ function init(root: HTMLElement): void {
       selected = chooseParallelStart(selected, target, input.checked, exclusive);
       syncInputs();
       for (const panel of panels) {
-        if (!selected.includes(panel.dataset.parallelPanel ?? '') && !panel.hidden) hideAndClear(panel);
+        if (panel !== independentPanel && !selected.includes(panel.dataset.parallelPanel ?? '') && !panel.hidden)
+          hideAndClear(panel);
       }
       if (status !== null) {
         status.textContent =
@@ -96,14 +111,26 @@ function init(root: HTMLElement): void {
     summarize();
     newlyOpened[0]?.querySelector<HTMLElement>('[data-dt-path] > .dt-card')?.focus();
   });
-  reset?.addEventListener('click', () => {
+  const resetAll = (): void => {
     selected = [];
     if (qualifierChoices[0] !== undefined) qualifierChoices[0].checked = true;
     syncInputs();
-    for (const panel of panels) hideAndClear(panel);
+    for (const panel of panels) {
+      if (panel === independentPanel) {
+        panel.querySelector('[data-decision-tree]')?.dispatchEvent(new Event('dt-reset'));
+      } else {
+        hideAndClear(panel);
+      }
+    }
     if (status !== null) status.textContent = '';
     summarize();
+  };
+  reset?.addEventListener('click', () => {
+    resetAll();
     inputs[0]?.focus();
+  });
+  root.addEventListener('dt-reset', (event) => {
+    if (event.target === root) resetAll();
   });
   for (const choice of qualifierChoices) choice.addEventListener('change', summarize);
   root.addEventListener('dt-change', summarize);

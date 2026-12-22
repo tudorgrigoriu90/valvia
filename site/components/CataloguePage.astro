@@ -182,7 +182,14 @@ const reference = {
       </ul>
     )}
     {valve !== undefined && table !== undefined && (
-      <>
+      <section data-age-scope="adult" aria-label="Model-specific reference values">
+        <p class="category-notice age-notice" data-age-notice data-pagefind-ignore>
+          Model-specific catalogue observations are not validated paediatric reference limits. Select Adults to see the
+          cited observations and check their individual cohort restrictions.
+          <button type="button" class="category-notice__action" data-category-switch="adult">
+            Switch to Adults
+          </button>
+        </p>
         <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
           {review.label}
         </p>
@@ -315,7 +322,7 @@ const reference = {
             ),
           )}
         </div>
-      </>
+      </section>
     )}
   </article>
 </Base>

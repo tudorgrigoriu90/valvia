@@ -310,6 +310,7 @@ blocks:
             page: '30'
   - id: integration-algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Integrating multiple parameters of MR severity after mitral valve replacement (ASE 2024, Figure 21)
     citation: { source: ase-2024-prosthetic-valves, locator: { figure: '21', page: '29–31' } }

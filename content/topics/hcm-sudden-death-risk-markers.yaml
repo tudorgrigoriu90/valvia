@@ -7,6 +7,7 @@ order: 2
 population: adult
 wave: W1
 status: draft
+seeAlso: [paediatric-cardiomyopathies, hcm-lvot-obstruction]
 blocks:
   - id: imaging-risk-markers
     type: threshold-list
@@ -112,8 +113,22 @@ blocks:
     type: note
     tag: CRIT
     title: 'Other markers (ESC 2023)'
-    text: 'LA diameter is positively associated with SCD (no data for LA area or volume). LV apical aneurysm (thin-walled akinetic or dyskinetic distal segment) should not by itself decide a primary-prevention ICD; use HCM Risk-SCD or HCM Risk-Kids. Abnormal exercise BP response alone is not a primary-prevention ICD indication in low- or intermediate-risk HCM; see the separate risk limitations below.'
+    text: 'LA diameter is positively associated with SCD (no data for LA area or volume). LV apical aneurysm (thin-walled akinetic or dyskinetic distal segment) should not by itself decide a primary-prevention ICD; use an age-appropriate validated model only if eligible (see the model limitations below). Abnormal exercise BP response alone is not a primary-prevention ICD indication in low- or intermediate-risk HCM; see the separate risk limitations below.'
     citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.1', page: '3559' } }
+  - id: scd-model-eligibility
+    type: note
+    tag: CRIT
+    title: 'Eligibility and limits of HCM SCD risk models (ESC 2023)'
+    text: >-
+      For primary-prevention risk estimation, ESC 2023 recommends HCM Risk-SCD from age 16 years,
+      and a validated paediatric model such as HCM Risk-Kids below age 16, only within the model's validated population.
+      For example, an otherwise eligible 15-year-old requires paediatric risk assessment; an otherwise eligible
+      16-year-old uses HCM Risk-SCD. Do not apply either model to elite athletes, metabolic or infiltrative
+      cardiomyopathy (e.g. Fabry disease), or syndromic HCM (e.g. Noonan syndrome). Neither model includes
+      exercise-induced LVOT gradients; do not enter a gradient obtained only during exercise.
+      These models lack validation in the setting of septal myectomy, both before and after the operation.
+      Use specialist assessment rather than extrapolating the model or treating its score alone as an ICD decision.
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.6', page: '3560' } }
   - id: exercise-bp-risk-limitations
     type: note
     tag: CRIT

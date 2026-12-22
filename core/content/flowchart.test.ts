@@ -68,6 +68,26 @@ describe('checkFlowchart', () => {
     ]);
   });
 
+  it('reports invalid independent check and gate without throwing on an unknown target', () => {
+    const parallel: Flowchart = {
+      ...CHART,
+      parallelStart: {
+        exclusiveTarget: 'lvef',
+        outcomeOrder: ['intervention', 'follow-up'],
+        adaptation: 'Adaptation',
+        independentCheck: {
+          target: 'missing',
+          gate: { outcome: 'symptoms', requires: 'intervention', detail: 'Complete required check' },
+        },
+      },
+    };
+    expect(checkFlowchart(parallel).map((problem) => problem.path)).toEqual([
+      ['parallelStart', 'independentCheck', 'target'],
+      ['parallelStart', 'independentCheck', 'gate', 'requires'],
+      ['parallelStart', 'independentCheck', 'gate', 'outcome'],
+    ]);
+  });
+
   it('rejects conditional branches that depend on the independent opening selection', () => {
     const parallel: Flowchart = {
       ...CHART,

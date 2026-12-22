@@ -325,6 +325,7 @@ blocks:
       locator: { figure: '3', page: '8–9' }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Algorithm for evaluating an elevated prosthetic aortic jet velocity
     citation:

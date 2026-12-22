@@ -12,7 +12,7 @@ const { items } = Astro.props;
     <summary>Previous recommendations ({items.length})</summary>
     <ul>
       {items.map((item) => (
-        <li>
+        <li data-age-content={item.ageGroup}>
           <strong>{item.label}</strong>
           {item.qualifier === undefined ? '' : ` · ${item.qualifier}`} · {item.text} ·{' '}
           {item.sourceUrl === undefined ? item.source : <a href={item.sourceUrl}>{item.source}</a>}

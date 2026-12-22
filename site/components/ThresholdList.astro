@@ -41,6 +41,7 @@ const rowSocieties = (value: LoadedValue): string =>
       {list.items.map((item, index) => (
         <tr
           id={itemIds[index]}
+          data-age-content={item.value.population.ageGroup}
           data-value-category={valueCategory(item.value)}
           data-societies={rowSocieties(item.value)}
         >
@@ -63,7 +64,11 @@ const rowSocieties = (value: LoadedValue): string =>
 ) : (
   <ul class="threshold-list">
     {list.items.map((item, index) => (
-      <li id={itemIds[index]}>
+      <li
+        id={itemIds[index]}
+        data-age-content={item.value.population.ageGroup}
+        data-value-category={valueCategory(item.value)}
+      >
         <span class="threshold-list__parameter">
           <abbr title={item.name}>{item.label}</abbr>
           {item.population !== '' && <span class="population">{item.population}</span>}
@@ -74,4 +79,4 @@ const rowSocieties = (value: LoadedValue): string =>
     ))}
   </ul>
 )}
-<Footnotes notes={list.footnotes} blockId={block.id} label={label} />
+<Footnotes entries={list.items} notes={list.footnotes} blockId={block.id} label={label} />

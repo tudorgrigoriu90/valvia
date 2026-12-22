@@ -101,6 +101,7 @@ blocks:
     citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
   - id: timing
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: 'Proposed surgical timing for left-sided infective endocarditis (ESC 2023, Figure 10, with Valvia adaptation)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '10', page: '3988' } }
@@ -113,9 +114,16 @@ blocks:
         - Right-sided IE, which has separate surgical criteria.
       parallelStart:
         exclusiveTarget: other-surgical-indication
+        independentCheck:
+          target: early-pve-check
+          gate:
+            outcome: surveillance
+            requires: early-pve-excluded
+            detail: Medical surveillance conclusion withheld until the independent surgical PVE check excludes the Table 19 indication. Review any positive or unresolved PVE finding with the Endocarditis Team.
         outcomeOrder:
           - emergency-surgery
           - urgent-class-i
+          - early-pve-class-i
           - urgent-class-iia
           - pve-organism-class-iia
           - urgent-class-iib
@@ -126,11 +134,16 @@ blocks:
           - unresolved-organism
           - risk-review
           - assessment-incomplete
+          - early-pve-unknown
+          - early-pve-transcatheter
+          - early-pve-excluded
           - surveillance
         adaptation: >-
           ESC 2023 Figure 10 presents three principal reasons for surgery. Valvia separates the infection-related
           indications in Recommendation Table 12 so concurrent findings can be recorded independently; surgical urgency
-          is conditional on neurological assessment. The additional check and surveillance alternative are adaptations
+          is conditional on neurological assessment. The independent surgical PVE check applies regardless of selected
+          panels: Table 19 recommends surgery for PVE within six months of valve surgery (I C), without assigning
+          a universal timing category. The additional check and surveillance alternative are adaptations
           of Sections 8.1 and 8.2.2, not branches of the original figure. Figure 10 uses a broader resistant-organism
           shorthand than the formal Table 12 fungal/multiresistant indication, and its residual non-urgent Class I arm
           assumes an established indication; the interactive reading does not infer a class from an unexplained selection.
@@ -174,6 +187,7 @@ blocks:
           detail: >-
             Select every positive or suspected feature to assess it independently. Complete the separate organism panels when
             applicable as well as local/persistent infection. Select None of the above only when these features are absent.
+            Complete the independent Table 19 check for surgical prosthetic valve endocarditis regardless of selected features.
           branches:
             - { label: Heart failure or poor haemodynamic tolerance, to: shock }
             - { label: Uncontrolled infection, to: local-complications }
@@ -181,12 +195,50 @@ blocks:
             - { label: Fungal or multiresistant IE, to: fungal-multiresistant }
             - { label: Possible S. aureus or non-HACEK Gram-negative IE, to: pve-status }
             - { label: None of the above, to: other-surgical-indication }
+            - { label: Independent Table 19 check — early surgical PVE, to: early-pve-check }
+        - id: early-pve-check
+          kind: decision
+          text: Is PVE established in a surgically implanted valve, and when was valve surgery?
+          detail: >-
+            Check the affected valve and time since surgery independently of microbiology. Recommendation Table 19 is the
+            surgical indication, not the antimicrobial definition of early PVE. Do not extrapolate its six-month surgical
+            threshold to transcatheter-only PVE. Reconcile any conflicting assessment of PVE status with the Endocarditis Team.
+          branches:
+            - { label: Confirmed surgical PVE within six months of valve surgery, to: early-pve-class-i }
+            - { label: Confirmed surgical PVE more than six months after surgery, to: early-pve-excluded }
+            - { label: Confirmed native valve endocarditis (no PVE), to: early-pve-excluded }
+            - { label: Transcatheter prosthesis only, to: early-pve-transcatheter }
+            - { label: PVE status or surgical timing unknown, to: early-pve-unknown }
+        - id: early-pve-class-i
+          kind: outcome
+          text: Early surgical PVE — surgery recommended (timing not specified by Table 19)
+          detail: >-
+            ESC 2023 Recommendation Table 19 (p. 4000), Class I C: replace the infected valve and thoroughly debride infected
+            tissue. Assess additional Table 12 indications independently; do not override an established emergency indication
+            or infer a universal operative deadline. Apply Table 17 neurological timing qualifications and Endocarditis Team review.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: early-pve-excluded
+          kind: outcome
+          stop: true
+          text: Early surgical PVE indication not established
+          detail: Table 19's early surgical PVE indication does not apply on this answer. Other surgical indications must be assessed independently; this does not exclude surgery.
+        - id: early-pve-transcatheter
+          kind: outcome
+          stop: true
+          text: Transcatheter PVE — additional specialist assessment required
+          detail: ESC 2023 Section 12.3 addresses transcatheter PVE; Table 19 specifies valve surgery. No surgical time threshold is inferred for a transcatheter-only history. Review other indications with the Endocarditis Team.
+        - id: early-pve-unknown
+          kind: outcome
+          stop: true
+          text: Surgical PVE status or timing unresolved
+          detail: Confirm PVE diagnosis, implantation type and surgical date before deciding whether Table 19 applies. Do not defer independently indicated emergency or urgent care.
         - id: other-surgical-indication
           kind: decision
           text: Is there another reason to consider surgery, or is the assessment incomplete?
           detail: >-
-            Check for early prosthetic valve endocarditis, organism-specific indications, and evidence of local
-            progression or poor haemodynamic tolerance. A favourable response to antibiotics alone cannot rule these out.
+            Check for early prosthetic valve endocarditis in the independent Table 19 panel as well as organism-specific
+            indications, local progression and poor haemodynamic tolerance. A favourable response to antibiotics alone cannot rule these out.
           branches:
             - { label: 'Yes', to: team-review }
             - { label: 'No', to: surveillance }
@@ -209,7 +261,7 @@ blocks:
           kind: outcome
           text: Medical management and close surveillance
           items:
-            - Provided there is no haemodynamic compromise or other current surgical indication, continue appropriate antimicrobial treatment with close clinical and echocardiographic monitoring. Initial treatment is intravenous.
+            - Only if the independent Table 19 check excludes early surgical PVE and there is no haemodynamic compromise or other current surgical indication, continue appropriate antimicrobial treatment with close clinical and echocardiographic monitoring. Initial treatment is intravenous.
             - Reassess promptly if symptoms, haemodynamics, imaging findings, infection control or embolic risk change. Surgery may become necessary.
             - After the infection has resolved, assess any residual valve dysfunction according to applicable valvular heart disease guidelines.
           detail: 'Valvia adaptation based on the 2023 ESC Endocarditis Guidelines, Sections 8.1 and 8.2.2; clinical review pending.'

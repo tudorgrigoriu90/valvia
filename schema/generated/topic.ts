@@ -879,6 +879,10 @@ export interface TopicNode {
  */
 export interface GradingTableBlock {
   /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
+  /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   id: string;
@@ -1014,6 +1018,10 @@ export interface Citation {
  */
 export interface NormalRangeTableBlock {
   /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
+  /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   id: string;
@@ -1038,6 +1046,10 @@ export interface NormalRangeTableBlock {
  */
 export interface ThresholdListBlock {
   /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
+  /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   id: string;
@@ -1061,6 +1073,10 @@ export interface ThresholdListBlock {
  * Checklist of criteria, e.g. TEER feasibility (favourable / challenging / unsuitable).
  */
 export interface CriteriaChecklistBlock {
+  /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
   /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
@@ -1117,6 +1133,10 @@ export interface CriteriaChecklistBlock {
  */
 export interface NoteBlock {
   /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
+  /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   id: string;
@@ -1139,6 +1159,10 @@ export interface NoteBlock {
  * Algorithm from the source document: always cited and linked; optionally redrawn as a flowchart in Valvia's own format (decision PO-11). The source figure is never copied.
  */
 export interface AlgorithmReferenceBlock {
+  /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
   /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
@@ -1175,6 +1199,29 @@ export interface Flowchart {
      * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
      */
     exclusiveTarget: string;
+    /**
+     * A root branch always displayed, independent of the mutually exclusive opening choices. May require its negative outcome before a separate reassuring conclusion can be displayed.
+     */
+    independentCheck?: {
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      target: string;
+      gate: {
+        /**
+         * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+         */
+        outcome: string;
+        /**
+         * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+         */
+        requires: string;
+        /**
+         * Non-empty text that may span lines (notes, caveats).
+         */
+        detail: string;
+      };
+    };
     /**
      * Presentation order for independently reached outcomes, highest urgency first; no combined recommendation is implied.
      *
@@ -1550,6 +1597,10 @@ export interface FlowchartOutcome {
  */
 export interface ParameterGlossaryBlock {
   /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
+  /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   id: string;
@@ -1567,6 +1618,10 @@ export interface ParameterGlossaryBlock {
  * Prosthetic valve catalogue (CH-80, PO-9): lists every valve in content/prosthetics by position, group, manufacturer and model; holds no values itself.
  */
 export interface ProstheticCatalogueBlock {
+  /**
+   * Explicit age scope for the block, independent of society or imaging technique. Both is only for verified shared content; otherwise the topic's single-age scope or the individual values apply.
+   */
+  ageApplicability?: 'adult' | 'paediatric' | 'both';
   /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */

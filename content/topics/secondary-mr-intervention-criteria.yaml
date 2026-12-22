@@ -103,12 +103,20 @@ blocks:
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
       - text: 'Class IIb: TEER may be considered for symptom relief in selected patients outside the criteria after assessment for LVAD or transplantation.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
-      - text: 'Class I: MV surgery with CABG in severe ventricular SMR. Class IIb: MV surgery may be considered for moderate SMR at CABG or where TEER is unsuitable.'
+      - text: 'Class I B: MV surgery with CABG in severe ventricular SMR. Class IIb B: MV surgery may be considered for moderate ventricular SMR at CABG. Separately, Class IIb C: MV surgery may be considered for symptomatic severe ventricular SMR without concomitant CAD or advanced HF when TEER is unsuitable.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
       - text: 'After intervention, follow up every 3–6 months according to HF stage.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+  - id: concomitant-smr
+    type: note
+    tag: CRIT
+    title: Secondary MR with planned surgery
+    text: >-
+      A separate Class I C recommendation applies to severe MR with surgery on another valve (Recommendation Table 11). CABG in ventricular SMR has different criteria (Recommendation Table 7): severe ventricular SMR with CABG supports MV surgery; moderate ventricular SMR with CABG may warrant consideration. The isolated Figure 13 pathway is for severe symptomatic SMR without concomitant CAD.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 11', page: '4690' } }
   - id: algorithm
     type: algorithm-reference
+    ageApplicability: adult
     tag: ALG
     title: Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
     citation: { source: esc-eacts-2025-vhd, locator: { figure: '13', page: '4677' } }
@@ -118,8 +126,84 @@ blocks:
       nodes:
         - id: patient
           kind: step
-          text: Patient with severe symptomatic secondary MR without concomitant CAD
-          next: smr-type
+          text: Patient with secondary MR undergoing intervention assessment
+          next: operation-plan
+        - id: operation-plan
+          kind: decision
+          text: Which independent cardiac operations are already planned?
+          detail: >-
+            For the no-operation branch, confirm severe symptomatic SMR without concomitant CAD. Record all independently confirmed planned surgical procedures; select the combination that matches the
+            known plans. Other plans may still need clarification. PCI, TAVI, TEER or another catheter-only treatment
+            do not count as surgery. Select the absence of surgery only if it has been assessed.
+          branches:
+            - { label: 'No surgery planned; severe symptomatic SMR without CAD confirmed', to: smr-type }
+            - { label: 'CABG planned', to: smr-cabg }
+            - { label: 'Ascending aortic surgery planned', to: smr-plan-review }
+            - { label: 'CABG and ascending aortic surgery planned', to: smr-cabg }
+            - { label: 'Another valve surgery planned', to: smr-other-valve }
+            - { label: 'CABG and another valve surgery planned', to: smr-both }
+            - { label: 'Ascending aortic and another valve surgery planned', to: smr-other-valve }
+            - { label: 'CABG, ascending aortic and another valve surgery planned', to: smr-both }
+            - { label: 'No qualifying operation confirmed; plans uncertain', to: smr-plan-review }
+            - {
+                label: 'No surgery planned; CAD present or isolated pathway criteria not established',
+                to: smr-plan-review,
+              }
+        - id: smr-cabg
+          kind: decision
+          text: Is ventricular SMR confirmed and what is its severity?
+          branches:
+            - { label: Severe ventricular SMR, to: smr-cabg-severe }
+            - { label: Moderate ventricular SMR, to: smr-cabg-moderate }
+            - { label: Atrial or uncertain mechanism / severity, to: smr-plan-review }
+        - id: smr-other-valve
+          kind: decision
+          text: Is severe MR confirmed?
+          branches:
+            - { label: Yes, to: smr-valve-severe }
+            - { label: No or uncertain, to: smr-plan-review }
+        - id: smr-both
+          kind: decision
+          text: Confirm MR severity and ventricular versus atrial mechanism
+          branches:
+            - { label: Severe ventricular SMR, to: smr-both-severe }
+            - { label: Severe MR with other confirmed mechanism, to: smr-valve-severe }
+            - { label: Moderate ventricular SMR, to: smr-cabg-moderate }
+            - { label: Other or uncertain, to: smr-plan-review }
+        - id: smr-cabg-severe
+          kind: outcome
+          text: 'MV surgery recommended with CABG'
+          detail: >-
+            Severe ventricular SMR with independently planned CABG (Recommendation Table 7). Assess GDMT, coronary anatomy and risk with the Heart Team; Section 9.2.4.2 describes exceptions for high surgical risk or suitable PCI anatomy.
+          recommendationClass: I
+          levelOfEvidence: B
+        - id: smr-cabg-moderate
+          kind: outcome
+          text: 'MV surgery may be considered with CABG'
+          detail: >-
+            The separate moderate ventricular SMR CABG row in Recommendation Table 7 does not imply routine surgery or a recommendation in moderate MR during another valve operation.
+          recommendationClass: IIb
+          levelOfEvidence: B
+        - id: smr-valve-severe
+          kind: outcome
+          text: 'Concomitant MV surgery recommended with another valve surgery'
+          detail: >-
+            Severe MR undergoing surgery on another valve (Recommendation Table 11). Retain all other operative indications and assess risk with the Heart Team.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: smr-both-severe
+          kind: outcome
+          text: 'MV surgery recommended with both CABG and another valve surgery'
+          detail: >-
+            Severe ventricular SMR meets the CABG recommendation (Recommendation Table 7, I B) and the separate severe MR recommendation with another valve surgery (Recommendation Table 11, I C). Retain both indications and assess combined operative strategy.
+          recommendationClass: I
+          levelOfEvidence: C
+        - id: smr-plan-review
+          kind: outcome
+          text: 'Clarify operative plans and SMR eligibility'
+          detail: >-
+            No automatic isolated pathway recommendation; reassess MR mechanism, severity, CAD, symptoms, GDMT and CRT, procedural eligibility and full planned operation with the Heart Team.
+          stop: true
         - id: smr-type
           kind: decision
           text: Type of secondary MR?

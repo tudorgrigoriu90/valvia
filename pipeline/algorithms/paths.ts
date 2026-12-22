@@ -62,6 +62,13 @@ export function algorithmPathsReport(bundle: ContentBundle): string {
               'Opening branches may run independently; the exclusive alternative clears all others. ' +
                 oneLine(flowchart.parallelStart.adaptation),
               '',
+              ...(flowchart.parallelStart.independentCheck === undefined
+                ? []
+                : [
+                    'The independent check applies to all selections. ' +
+                      oneLine(flowchart.parallelStart.independentCheck.gate.detail),
+                    '',
+                  ]),
             ]),
         ...paths.map(({ answers }, index) => `${String(index + 1)}. ${describePath(flowchart, answers)}`),
         '',
