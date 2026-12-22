@@ -1,0 +1,6 @@
+id: atrial-septal-total-excursion
+name: Total fossa ovalis excursion (right and left)
+quantity: length
+unit: mm
+modalities: [Echo]
+synonyms: [atrial septal aneurysm, ASA, interatrial septum]

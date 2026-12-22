@@ -5,6 +5,7 @@
  */
 export interface CitedSource {
   title: string;
+  type?: string | undefined;
   issuers: readonly string[];
   year: number;
   journal?: string | undefined;
@@ -42,7 +43,7 @@ export function website(url: string, description: string) {
 function citation(source: CitedSource) {
   const link = source.doi === undefined ? source.url : `https://doi.org/${source.doi}`;
   return {
-    '@type': 'ScholarlyArticle',
+    '@type': source.type === 'prosthetic-manufacturer-ifu' ? 'TechArticle' : 'ScholarlyArticle',
     name: source.title,
     author: source.issuers.map((name) => ({ '@type': 'Organization', name })),
     datePublished: String(source.year),

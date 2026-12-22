@@ -19,11 +19,17 @@ export const ALLOWED_ISSUERS: ReadonlySet<string> = new Set(['ESC', 'EACVI', 'AS
 /** ESC associations other than EACVI: allowed with a warning until SME question F3 is answered. */
 export const ESC_ASSOCIATIONS: ReadonlySet<string> = new Set(['EAPCI', 'HFA', 'EHRA', 'EAPC', 'ACVC', 'ACNAP']);
 
+/** Supplemental evidence is permitted only for draft prosthetic catalogue observations, never society recommendations. */
+export const isProstheticEvidence = (source: SourceDocument): boolean =>
+  source.type === 'prosthetic-primary-study' || source.type === 'prosthetic-manufacturer-ifu';
+
 const isAllowedDocument = (source: SourceDocument): boolean =>
-  source.type !== 'z-score-dataset' && source.issuers.some((issuer) => ALLOWED_ISSUERS.has(issuer));
+  source.type !== 'z-score-dataset' &&
+  !isProstheticEvidence(source) &&
+  source.issuers.some((issuer) => ALLOWED_ISSUERS.has(issuer));
 
 function checkIssuers(source: SourceDocument): SourceFinding[] {
-  if (source.type === 'z-score-dataset' || isAllowedDocument(source)) return [];
+  if (source.type === 'z-score-dataset' || isProstheticEvidence(source) || isAllowedDocument(source)) return [];
   const associations = source.issuers.filter((issuer) => ESC_ASSOCIATIONS.has(issuer));
   if (associations.length > 0) {
     return [
@@ -103,6 +109,9 @@ function checkSupersession(source: SourceDocument, byId: ReadonlyMap<string, Sou
   const successor = byId.get(supersededBy);
   if (successor === undefined)
     return finding('source-reference', `supersededBy refers to unknown source '${supersededBy}'`);
+  if (isProstheticEvidence(successor)) {
+    return finding('source-supersession', 'supplemental prosthetic evidence cannot supersede a society document');
+  }
   if (successor.year < source.year) {
     return finding(
       'source-supersession',

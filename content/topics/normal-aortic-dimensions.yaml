@@ -264,6 +264,16 @@ blocks:
           locator:
             table: '2'
             page: '123'
+  - id: matched-aortic-measurement
+    type: note
+    tag: METH
+    title: 'Serial aortic size: match measurements'
+    text: 'Adult TTE root at the sinuses: leading edge to leading edge at end-diastole, perpendicular to the long axis. Keep the annulus and other levels distinct. For CT/CMR comparisons document level, orthogonal plane, phase, edge convention and root axis. Remeasure with matched technique when an apparent small change would alter management.'
+    citation:
+      source: ase-eacvi-2015-thoracic-aorta
+      locator:
+        table: 1–2
+        page: 122–127
   - id: ct-mri-limits
     type: normal-range-table
     tag: NORM

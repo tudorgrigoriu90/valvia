@@ -72,6 +72,16 @@ blocks:
         modality: Echo
         population: { ageGroup: adult }
         citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.1', page: '4663' } }
+  - id: mixed-as-ar-context
+    type: note
+    tag: METH
+    title: Coexistent stenosis and regurgitation
+    text: Confirmed mixed moderate AS and AR have a distinct intervention recommendation (ESC/EACTS 2025 Recommendation Table 12); a high gradient may reflect combined load rather than isolated severe stenosis. Review the mixed-valve-disease topic and check measurement quality and alternative causes of high flow.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: Recommendation Table 12
+        page: '4690'
   - id: calcium-score
     type: grading-table
     tag: GRADE
@@ -191,8 +201,7 @@ blocks:
           kind: decision
           text: Reversible high flow?
           detail: >-
-            High flow may be reversible (anaemia, hyperthyroidism, arteriovenous fistulae). Upper limit of normal flow by
-            pulsed Doppler: cardiac index 4.3 L/min/m², SVi 58 mL/m².
+            High flow may be reversible (anaemia, hyperthyroidism, arteriovenous fistulae). Upper limit of normal flow by pulsed Doppler: cardiac index 4.3 L/min/m², SVi 58 mL/m².
           branches:
             - { label: 'Yes', to: reassess }
             - { label: 'No', to: severe }
@@ -219,9 +228,7 @@ blocks:
           kind: outcome
           text: Normal-flow, low-gradient AS (severe AS less likely)
           detail: >-
-            Available evidence refers to patients with preserved LVEF. Check for bradycardia or uncontrolled hypertension,
-            which may prolong ejection time and reduce flow rate. Depending on symptoms, integrated assessment complemented
-            by CCT aortic valve calcium scoring may be pursued.
+            Available evidence refers to patients with preserved LVEF. Check for bradycardia or uncontrolled hypertension, which may prolong ejection time and reduce flow rate. Depending on symptoms, integrated assessment complemented by CCT aortic valve calcium scoring may be pursued.
         - id: lvef
           kind: decision
           text: LVEF ≥50%?
@@ -238,8 +245,7 @@ blocks:
           kind: decision
           text: DSE with flow reserve and AVA ≤1 cm², and/or AVCS >1200 AU (female) or >2000 AU (male)?
           detail: >-
-            Flow reserve: ≥20% increase in stroke volume with low-dose dobutamine; if stroke volume changes by 10–20%,
-            calculate the projected AVA. If one test is not conclusive, complement diagnostics with the other test.
+            Flow reserve: ≥20% increase in stroke volume with low-dose dobutamine; if stroke volume changes by 10–20%, calculate the projected AVA. If one test is not conclusive, complement diagnostics with the other test.
           branches:
             - { label: 'Yes', to: severe }
             - { label: 'No', to: dse-pseudo }
@@ -254,14 +260,8 @@ blocks:
           kind: outcome
           text: Integrated assessment
           detail: >-
-            Based on clinical judgement (typical symptoms without other explanation), morphological valve changes, LV
-            hypertrophy (without coexistent hypertension) and consistent findings by different modes of assessment (TTE
-            and TOE, invasive assessment, AV planimetry by CT or MRI with a cut-off of 1.2 cm²).
+            Based on clinical judgement (typical symptoms without other explanation), morphological valve changes, LV hypertrophy (without coexistent hypertension) and consistent findings by different modes of assessment (TTE and TOE, invasive assessment, AV planimetry by CT or MRI with a cut-off of 1.2 cm²).
         - { id: severe, kind: outcome, text: Severe AS }
       notes:
         - >-
-          AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body
-          surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress
-          echocardiography; LVEF, left ventricular ejection fraction; LVOT, left ventricular outflow tract; PG, pressure
-          gradient; SVi, stroke volume indexed to body surface area; TOE, transoesophageal echocardiography; TTE,
-          transthoracic echocardiography; Vmax, peak transvalvular velocity.
+          AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress echocardiography; LVEF, left ventricular ejection fraction; LVOT, left ventricular outflow tract; PG, pressure gradient; SVi, stroke volume indexed to body surface area; TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; Vmax, peak transvalvular velocity.

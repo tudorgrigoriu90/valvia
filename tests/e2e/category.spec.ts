@@ -9,7 +9,7 @@ test('offers four categories and defaults to adults', async ({ page }) => {
   await page.goto(LEAF);
   const group = page.getByRole('group', { name: 'Category' });
   await expect(group.getByRole('button')).toHaveText(['Adults', 'Children', 'TEE', 'Stress echo']);
-  await expect(group.getByRole('button', { name: 'Adults' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(group.getByRole('button', { name: 'Adults', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('table', { name: MR_TABLE })).toBeVisible();
   await expect(page.locator('[data-category-notice]:visible')).toHaveCount(0);
 });
@@ -29,7 +29,7 @@ test('the choice persists across pages and reloads', async ({ page }) => {
   await page.getByRole('button', { name: 'TEE', exact: true }).click();
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'TEE', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Adults' }).click();
+  await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await page.goto(LEAF);
   await expect(page.getByRole('table', { name: MR_TABLE })).toBeVisible();
 });
@@ -67,7 +67,7 @@ test('stress echo values appear under Stress echo only (CH-24 content)', async (
   await expect(page.getByRole('table', { name: 'Segmental wall motion score by systolic thickening' })).toBeVisible();
   await page.goto('./');
   await expect(page.getByRole('link', { name: /Stress echocardiography/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Adults' }).click();
+  await page.getByRole('button', { name: 'Adults', exact: true }).click();
 });
 
 test('TEE values appear under TEE only (CH-26 content)', async ({ page }) => {
@@ -76,7 +76,7 @@ test('TEE values appear under TEE only (CH-26 content)', async ({ page }) => {
   await page.getByRole('link', { name: /Transoesophageal echocardiography \(TEE\)/ }).click();
   await page.getByRole('link', { name: /interatrial septum/ }).click();
   await expect(page.locator('#septal-findings .threshold-list')).toBeVisible();
-  await page.getByRole('button', { name: 'Adults' }).click();
+  await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await expect(page.locator('#septal-findings .threshold-list')).toBeHidden();
 });
 
@@ -88,5 +88,5 @@ test('children see paediatric values, e.g. rheumatic carditis criteria (CH-33 co
   const carditis = page.locator('#carditis .threshold-list');
   await expect(carditis.locator('[data-value-category="paediatric"]').first()).toBeVisible();
   await expect(carditis.locator('[data-value-category="adult"]').first()).toBeHidden();
-  await page.getByRole('button', { name: 'Adults' }).click();
+  await page.getByRole('button', { name: 'Adults', exact: true }).click();
 });

@@ -339,6 +339,27 @@ blocks:
           locator:
             table: '8'
             page: '23'
+  - id: rf-50-boundary
+    type: note
+    tag: METH
+    title: 'Regurgitant fraction: source overlap at 50%'
+    text: ASE Table 8 gives moderate 30–50% and severe ≥50%. Figure 16 gives moderate 30–49% and severe ≥50%. Interpret exact 50% with the source tension visible and integrate other parameters. Do not round a fractional value into another class or use RF alone in discordant studies.
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator:
+        figure: '16'
+        table: '8'
+        page: 23–24
+  - id: serial-bioprosthesis
+    type: note
+    tag: METH
+    title: Compare serial studies
+    text: Refer to the bioprosthetic valve dysfunction topic for paired baseline-to-follow-up gradient, EOA/DVI and intraprosthetic regurgitation criteria. Absolute values alone can miss serial deterioration, which does not by itself establish structural degeneration.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: '12'
+        page: '4697'
   - id: integration-algorithm
     type: algorithm-reference
     tag: ALG

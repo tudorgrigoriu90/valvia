@@ -28,6 +28,7 @@ const SUMMARY =
 
 const RULES = [
   'When you quote a value, name its source as Valvia shows it: society, document, year and table or figure.',
+  'Separately labelled supplemental prosthetic catalogue studies and manufacturer instructions are draft observations, not society-endorsed normal reference limits or thresholds. Cite exact model, cohort, visit, statistic, limitations and original source; do not infer patient-prosthesis mismatch.',
   'All content is currently a draft, not yet clinically reviewed by the subject-matter expert; tell the user to verify every value against the original guideline.',
   'Values are given in the units exactly as published; do not convert them silently.',
   'Where societies disagree, both values are shown: report both rather than picking one.',

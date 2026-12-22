@@ -1,0 +1,421 @@
+id: aortic-sapien-3-ultra-resilia
+name: 'SAPIEN 3 Ultra RESILIA'
+manufacturer: 'Edwards'
+model: 'SAPIEN 3 Ultra RESILIA'
+position: aortic
+type: transcatheter
+aliases: ['S3UR']
+sizes:
+  - size: '20'
+    values:
+      - parameter: av-peak-velocity
+        statistic: median-iqr
+        median: 2.6
+        q1: 2.4
+        q3: 2.7
+        unit: 'm/s'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 24
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: median-iqr
+        median: 26
+        q1: 23
+        q3: 28
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 24
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-mean-gradient
+        statistic: median-iqr
+        median: 14
+        q1: 11
+        q3: 16
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 24
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: av-velocity-ratio
+        statistic: median-iqr
+        median: 0.50
+        q1: 0.43
+        q3: 0.55
+        unit: '1'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 24
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 1.37
+        q1: 1.21
+        q3: 1.64
+        unit: 'cm²'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 24
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+  - size: '23'
+    values:
+      - parameter: av-peak-velocity
+        statistic: median-iqr
+        median: 2.3
+        q1: 2.0
+        q3: 2.5
+        unit: 'm/s'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 66
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: median-iqr
+        median: 20
+        q1: 15
+        q3: 24
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 66
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-mean-gradient
+        statistic: median-iqr
+        median: 11
+        q1: 8
+        q3: 13
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 66
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: av-velocity-ratio
+        statistic: median-iqr
+        median: 0.52
+        q1: 0.46
+        q3: 0.60
+        unit: '1'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 66
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 1.69
+        q1: 1.51
+        q3: 1.90
+        unit: 'cm²'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 66
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+  - size: '26'
+    values:
+      - parameter: av-peak-velocity
+        statistic: median-iqr
+        median: 2.1
+        q1: 1.7
+        q3: 2.3
+        unit: 'm/s'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 25
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: median-iqr
+        median: 17
+        q1: 12
+        q3: 20
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 25
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-mean-gradient
+        statistic: median-iqr
+        median: 9
+        q1: 7
+        q3: 11
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 25
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: av-velocity-ratio
+        statistic: median-iqr
+        median: 0.52
+        q1: 0.48
+        q3: 0.57
+        unit: '1'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 25
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 2.14
+        q1: 1.83
+        q3: 2.34
+        unit: 'cm²'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 25
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+  - size: '29'
+    values:
+      - parameter: av-peak-velocity
+        statistic: median-iqr
+        median: 1.9
+        q1: 1.7
+        q3: 2.1
+        unit: 'm/s'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: median-iqr
+        median: 15
+        q1: 12
+        q3: 17
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: aortic-mean-gradient
+        statistic: median-iqr
+        median: 8
+        q1: 6
+        q3: 10
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: av-velocity-ratio
+        statistic: median-iqr
+        median: 0.58
+        q1: 0.39
+        q3: 0.77
+        unit: '1'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'
+      - parameter: prosthetic-eoa
+        statistic: median-iqr
+        median: 2.32
+        q1: 1.74
+        q3: 2.90
+        unit: 'cm²'
+        modality: Echo
+        setting: 'S3UR haemolysis study 2026: Post-TAVR'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Post-TAVR'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Study investigated haemolysis; selected cohort interpretation and precise examination window pending SME review.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-s3ur-2026
+          locator:
+            table: '3'

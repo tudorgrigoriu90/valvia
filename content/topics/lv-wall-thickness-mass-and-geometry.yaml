@@ -1106,6 +1106,15 @@ blocks:
       locator:
         figure: '6'
         page: '17'
+  - id: rwt-equality
+    type: note
+    tag: METH
+    title: RWT equality and source convention
+    text: The chamber quantification text uses >0.42 for concentric and ≤0.42 for non-concentric geometry, combined with LV mass. The figure legend overlaps at equality; hypertension Table 5 has a gap at 0.42. Retain the source-specific convention and do not infer strict-table equality.
+    citation:
+      source: ase-eacvi-2015-chamber-quantification
+      locator:
+        page: 16–17
   - id: severity-height-rwt
     type: grading-table
     tag: GRADE

@@ -14,7 +14,7 @@ export type ExpectedValue = {
   /**
    * How the source reports the value: mean-sd (mean ± SD), mean (no SD reported), median-iqr (median with interquartile range) or threshold (operator + value, e.g. '< 15').
    */
-  statistic: 'mean-sd' | 'mean' | 'median-iqr' | 'threshold';
+  statistic: 'mean-sd' | 'mean' | 'median-iqr' | 'threshold' | 'model-estimate';
   mean?: number;
   sd?: number;
   median?: number;
@@ -71,7 +71,15 @@ export type ExpectedValue = {
    * Non-empty single-line text.
    */
   setting?: string;
-  population: PopulationQualifiers;
+  population:
+    | PopulationQualifiers
+    | {
+        ageGroup: 'mixed-study-cohort';
+        /**
+         * Non-empty single-line text.
+         */
+        cohortDescription: string;
+      };
   /**
    * Footnotes printed with the value, e.g. 'Limited data, no SD reported.'
    *
@@ -79,6 +87,20 @@ export type ExpectedValue = {
    */
   caveats?: string[];
   citation: Citation;
+  /**
+   * Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.
+   */
+  studyObservation?: {
+    /**
+     * Non-empty single-line text.
+     */
+    visit: string;
+    reviewStatus: 'draft';
+    measurementN?: number;
+    groupN?: number;
+    implantedN?: number;
+    meanFollowupMonths?: number;
+  };
 } & {
   /**
    * Id of the parameter (content/parameters/<id>.yaml).
@@ -87,7 +109,7 @@ export type ExpectedValue = {
   /**
    * How the source reports the value: mean-sd (mean ± SD), mean (no SD reported), median-iqr (median with interquartile range) or threshold (operator + value, e.g. '< 15').
    */
-  statistic: 'mean-sd' | 'mean' | 'median-iqr' | 'threshold';
+  statistic: 'mean-sd' | 'mean' | 'median-iqr' | 'threshold' | 'model-estimate';
   mean?: number;
   sd?: number;
   median?: number;
@@ -144,7 +166,15 @@ export type ExpectedValue = {
    * Non-empty single-line text.
    */
   setting?: string;
-  population: PopulationQualifiers;
+  population:
+    | PopulationQualifiers
+    | {
+        ageGroup: 'mixed-study-cohort';
+        /**
+         * Non-empty single-line text.
+         */
+        cohortDescription: string;
+      };
   /**
    * Footnotes printed with the value, e.g. 'Limited data, no SD reported.'
    *
@@ -152,6 +182,20 @@ export type ExpectedValue = {
    */
   caveats?: string[];
   citation: Citation;
+  /**
+   * Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.
+   */
+  studyObservation?: {
+    /**
+     * Non-empty single-line text.
+     */
+    visit: string;
+    reviewStatus: 'draft';
+    measurementN?: number;
+    groupN?: number;
+    implantedN?: number;
+    meanFollowupMonths?: number;
+  };
 };
 
 /**

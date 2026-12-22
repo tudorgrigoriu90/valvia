@@ -56,6 +56,15 @@ blocks:
           source: ase-2020-stress-echo-ischaemic
           locator:
             page: '11'
+  - id: inducible-ischaemia
+    type: note
+    tag: METH
+    title: Stress response pattern
+    text: With adequate stress, new or worsening regional dysfunction compared with baseline supports inducible ischaemia. Fixed defects differ from low-dose recruitment followed by deterioration at higher dose (biphasic response). Akinesis becoming dyskinesis alone may be passive mechanical behaviour. Descriptive thickening bands overlap or have gaps, and WMSI 1.7 overlaps two printed prognostic strata; do not interpolate or assign two event rates.
+    citation:
+      source: ase-2020-stress-echo-ischaemic
+      locator:
+        page: 11, 13, 21, 24–25
   - id: wall-motion-score-index
     type: note
     tag: METH

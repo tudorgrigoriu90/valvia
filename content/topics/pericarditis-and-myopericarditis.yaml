@@ -12,14 +12,35 @@ blocks:
     type: note
     tag: CRIT
     title: 'Diagnosis of pericarditis (ESC 2025, Table 4)'
-    text: 'Within the inflammatory myopericardial syndrome, pericarditis is definite with a clinical presentation plus more than one additional criterion, possible with one, and unlikely with none. Additional criteria: pericardial rub; PR depression or widespread ST elevation; raised C-reactive protein; new or worsening pericardial effusion, or pericardial oedema and/or LGE on CMR. Myocarditis is definite when CMR- or biopsy-proven; on CMR, proven means both updated Lake Louise criteria (T2- and T1-based) are met.'
+    text: 'Pericarditis is definite with an appropriate clinical presentation plus more than one additional criterion, possible with one, and unlikely with none. Additional criteria include a rub, PR depression or widespread ST elevation, raised CRP, new/worsening effusion or pericardial inflammation on CMR. Definite myocarditis pairs clinical presentation with CMR or biopsy proof; CMR proof requires T1 and T2 criteria. A single positive domain is uncertain and can support possible myocarditis with the required clinical/additional evidence.'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { table: '4', page: '3964' } }
+  - id: overlap-syndromes
+    type: note
+    tag: METH
+    title: Myopericarditis versus perimyocarditis
+    text: 'In definite acute pericarditis with raised myocardial injury markers, no new focal or diffuse LV dysfunction supports myopericarditis. New focal or diffuse LV dysfunction suggests predominant myocardial involvement (perimyocarditis): assess myocarditis risk, even if overall EF remains preserved.'
+    citation:
+      source: esc-2025-myocarditis-pericarditis
+      locator:
+        section: '8'
+        page: 3999–4000
   - id: echo
     type: note
     tag: METH
     title: 'Role of echocardiography'
     text: 'TTE is the first imaging test: it detects effusion and its haemodynamic importance, constrictive physiology and concomitant valve disease. In myocarditis, global or regional dysfunction and diastolic dysfunction may occur; reduced GLS, circumferential strain, RV and LA strain may be found even with preserved EF and carry prognostic information. CMR shows myocardial and pericardial inflammation and fibrosis; CT shows pericardial calcification.'
     citation: { source: esc-2025-myocarditis-pericarditis, locator: { section: '5.5', page: '3982' } }
+  - id: pericarditis-red-flags
+    type: note
+    tag: METH
+    title: 'Acute pericarditis: red flags'
+    text: 'Major flags: fever >38°C, subacute onset, effusion >20 mm, tamponade, or no improvement on aspirin/NSAID after at least one week. Minor flags include associated myocarditis, immunodepression, trauma and anticoagulation. Initial TTE can be normal in roughly 40–50% of first episodes.'
+    citation:
+      source: esc-2025-myocarditis-pericarditis
+      locator:
+        table: '16'
+        section: '5.5'
+        page: 3982–3983, 3999
   - id: pericarditis-algorithm
     type: algorithm-reference
     tag: ALG
@@ -48,12 +69,14 @@ blocks:
           kind: decision
           text: High-risk features?
           detail: >-
-            A patient with one or more prognostic predictors (Table 7) is high risk and must be admitted to hospital with an
-            aetiology search. Patients without high-risk features can be managed as outpatients, without aetiology search
-            or admission, if they respond well to empirical anti-inflammatory therapy.
+            Table 7: tamponade, fever >38°C, effusive–constrictive physiology, failed NSAID therapy, incessant disease, effusion >20 mm at end-diastole or extensive pericardial LGE. Intermediate risk includes right HF, 10–20 mm effusion or constrictive physiology. Absence of high-risk features requires a complete assessment, not a normal TTE alone.
           branches:
-            - { label: 'Yes', to: high-risk }
-            - { label: 'No', to: outpatient-follow-up }
+            - label: Yes
+              to: high-risk
+            - label: No, assessment complete
+              to: outpatient-follow-up
+            - label: Incomplete or uncertain
+              to: risk-incomplete
         - { id: outpatient-follow-up, kind: step, text: Outpatient follow-up, next: response }
         - id: response
           kind: decision
@@ -67,11 +90,21 @@ blocks:
           kind: decision
           text: Risk evaluation (Table 7)
           branches:
-            - { label: Intermediate risk, to: close-follow-up }
-            - { label: High risk, to: high-risk }
+            - label: Intermediate risk
+              to: close-follow-up
+            - label: High risk
+              to: high-risk
+            - label: Incomplete or uncertain
+              to: risk-incomplete
+          detail: Reassess Table 7 features including right HF, effusion size and constriction. Consider acute red flags in Table 16.
         - { id: close-follow-up, kind: outcome, text: Admission or close follow-up and aetiology search }
         - { id: high-risk, kind: step, text: High risk, next: admission }
         - { id: admission, kind: outcome, text: 'Admission, aetiology search and anti-inflammatory therapy' }
+        - id: risk-incomplete
+          kind: outcome
+          text: Risk assessment incomplete
+          detail: Obtain clinical assessment and establish risk before outpatient reassurance.
+          stop: true
       notes:
         - CRP, C-reactive protein; ECG, electrocardiogram.
   - id: lake-louise

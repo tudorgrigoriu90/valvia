@@ -22,6 +22,8 @@ test('finds the redrawn algorithms in the content', () => {
 });
 
 for (const { url, id, title, flowchart } of algorithms) {
+  // Multi-selection openings have their own acceptance tests.
+  if (flowchart.parallelStart !== undefined) continue;
   test(`${title} (${url}#${id}) walks to an outcome and starts again`, async ({ page }) => {
     await page.goto(url);
     const tree = page.locator(`section#${id} [data-decision-tree]`);

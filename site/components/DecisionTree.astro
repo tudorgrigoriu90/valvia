@@ -14,8 +14,10 @@ interface Props {
   prefix: string;
   /** The topic is not yet clinically reviewed: recommendation cards say so beside the class (audit 21). */
   draft?: boolean;
+  /** Independent path inside a parallel opening; its parent owns the selection and reset. */
+  embedded?: boolean;
 }
-const { flowchart, label, prefix, draft = false } = Astro.props;
+const { flowchart, label, prefix, draft = false, embedded = false } = Astro.props;
 
 const kindLabel = (node: FlowchartNode): string => {
   if (node.kind === 'decision') return 'Question';
@@ -30,8 +32,15 @@ const textId = (node: FlowchartNode): string => `${prefix}--dt-${node.id}`;
 const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
 ---
 
-<div class="dt" data-decision-tree data-dt-start={flowchart.start} data-pagefind-ignore hidden>
-  {hasQuestions && (
+<div
+  class="dt"
+  data-decision-tree
+  data-dt-start={flowchart.start}
+  data-dt-embedded={embedded ? 'true' : undefined}
+  data-pagefind-ignore
+  hidden
+>
+  {hasQuestions && !embedded && (
     <div class="dt-bar">
       <p class="dt-hint">
         Answer each question to follow the algorithm. Choose another answer at any time to change the path.
@@ -73,7 +82,9 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
           </ul>
         )}
         {node.detail !== undefined && <p class="dt-detail">{node.detail}</p>}
-        {(node.recommendationClass !== undefined || node.levelOfEvidence !== undefined) && (
+        {(node.recommendationClass !== undefined ||
+          node.levelOfEvidence !== undefined ||
+          (draft && node.kind === 'outcome')) && (
           <p class="dt-rec">
             {node.recommendationClass !== undefined && (
               <span class={`dt-badge dt-badge--class-${node.recommendationClass.toLowerCase()}`}>
@@ -81,9 +92,15 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
               </span>
             )}
             {node.levelOfEvidence !== undefined && <span class="dt-badge">Level {node.levelOfEvidence}</span>}
-            {draft && node.recommendationClass !== undefined && (
+            {draft && (node.recommendationClass !== undefined || node.kind === 'outcome') && (
               <span class="dt-badge dt-badge--draft">Not yet clinically reviewed</span>
             )}
+          </p>
+        )}
+        {node.kind === 'decision' && (
+          <p class="dt-detail" data-dt-guard-warning role="status" hidden>
+            Some options are unavailable because their restrictions could not be verified. No conclusion can be drawn
+            from those options. Consult the cited original source.
           </p>
         )}
         {node.kind === 'decision' && (
@@ -95,6 +112,7 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
                 data-dt-choice={index}
                 data-dt-to={branch.to}
                 data-dt-label={branch.label}
+                data-dt-guarded={branch.onlyIf === undefined ? undefined : 'true'}
                 data-dt-only-if={branch.onlyIf === undefined ? undefined : JSON.stringify(branch.onlyIf)}
                 aria-pressed="false"
               >

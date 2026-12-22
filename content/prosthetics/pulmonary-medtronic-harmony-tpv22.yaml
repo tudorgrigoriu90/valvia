@@ -1,0 +1,31 @@
+id: pulmonary-medtronic-harmony-tpv22
+name: 'Medtronic Harmony TPV22'
+manufacturer: 'Medtronic'
+model: 'Harmony TPV22'
+position: pulmonary
+type: transcatheter
+aliases: ['TPV22']
+sizes:
+  - size: 'TPV22 (device designation)'
+    values:
+      - parameter: prosthetic-rvot-mean-gradient
+        statistic: mean-sd
+        mean: 14.8
+        sd: 5.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Morray 2025: 3 years'
+        population:
+          ageGroup: mixed-study-cohort
+          cohortDescription: 'Age-specific normal reference not established; pooled adult and potentially younger recipients.'
+        studyObservation:
+          visit: '3 years'
+          reviewStatus: draft
+        caveats:
+          - 'Designated device model; not early baseline.'
+          - 'Mixed-age study cohort; age-specific reference values were not established. Device designation, not size interpolation. Three-year follow-up only.'
+        citation:
+          source: prosthetic-morray-2025
+          locator:
+            figure: 'S2'
+            section: 'Echocardiographic Outcomes'

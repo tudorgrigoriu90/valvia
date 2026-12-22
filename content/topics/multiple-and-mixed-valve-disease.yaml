@@ -7,3 +7,15 @@ order: 4
 population: adult
 wave: W1
 status: draft
+blocks:
+  - id: mixed-as-ar
+    type: note
+    tag: METH
+    title: 'Mixed moderate AS and moderate AR: intervention considerations'
+    text: High Doppler velocity and gradient reflect combined loading. In confirmed mixed moderate AS/AR with AVA >1 cm², symptomatic patients with mean gradient ≥40 mmHg or Vmax ≥4.0 m/s meet the Class I B criterion. In asymptomatic patients, Vmax ≥4.0 m/s and LVEF <50% without another cardiac explanation meet the Class I C criterion. Confirm measurements and exclude other high-flow explanations; below these triggers assess symptoms, multimodality imaging and cardiac damage together.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: Recommendation Table 12
+        section: 13.3.2
+        page: 4689–4690

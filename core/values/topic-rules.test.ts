@@ -188,6 +188,15 @@ describe('checkTopicValues: per-value rules', () => {
 });
 
 describe('checkTopicValues: grading tables', () => {
+  it('warns when adjacent published grades share an inclusive boundary, preserving the original values', () => {
+    const middle = value({ grade: 'moderate', operator: 'range', value: undefined, min: 0.3, max: 0.4 });
+    const severe = value({ grade: 'severe', operator: '>=', value: 40, unit: 'mm²' });
+    const findings = checkTopicValues(topic([grading([middle, severe])]), PARAMETERS);
+    expect(findings).toContainEqual(expect.objectContaining({ rule: 'grade-overlap', severity: 'warning' }));
+    expect(checkTopicValues(topic([grading([{ ...middle, maxExclusive: true }, severe])]), PARAMETERS)).toEqual([]);
+    expect(checkTopicValues(topic([grading([middle, severe])]), PARAMETERS)).toEqual(findings);
+  });
+
   it('rejects a grade that is not one of the table grades', () => {
     expect(checkTopicValues(topic([grading([value({ grade: 'torrential' })])]), PARAMETERS)).toEqual([
       expect.objectContaining({

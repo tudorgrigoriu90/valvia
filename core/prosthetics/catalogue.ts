@@ -96,6 +96,8 @@ export function formatExpected(value: LoadedExpectedValue): string {
       return n('mean');
     case 'median-iqr':
       return `${n('median')} (${n('q1')}–${n('q3')})`;
+    case 'model-estimate':
+      return `Model estimate: ${n('value')}`;
     case 'threshold':
       return `${OPERATORS[value.operator ?? '<']} ${n('value')}`;
   }
@@ -123,6 +125,7 @@ export interface ModelRow {
   size: string;
   setting: string | undefined;
   cells: (ModelCell | undefined)[];
+  studyEvidence?: true;
 }
 export interface ModelTable {
   columns: ModelColumn[];
@@ -184,9 +187,29 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
           footnotes.push(caveat);
           return footnotes.length;
         });
-        return { text: `${formatExpected(value)}${unit}`, footnotes: notes };
+        const observation = value.studyObservation;
+        const counts = [
+          observation?.measurementN === undefined ? undefined : `measurement n=${String(observation.measurementN)}`,
+          observation?.groupN === undefined ? undefined : `group n=${String(observation.groupN)}`,
+          observation?.implantedN === undefined ? undefined : `implants n=${String(observation.implantedN)}`,
+          observation?.meanFollowupMonths === undefined
+            ? undefined
+            : `mean follow-up ${String(observation.meanFollowupMonths)} months`,
+        ].filter((count) => count !== undefined);
+        const countLabel = counts.length === 0 ? '' : ` (${counts.join('; ')})`;
+        return { text: `${formatExpected(value)}${unit}${countLabel}`, footnotes: notes };
       });
-      rows.push({ id: '', rawSize: size.size, size: sizeLabel(size.size), setting, cells });
+      const studyEvidence = size.values.some(
+        (value) => value.setting === setting && value.studyObservation !== undefined,
+      );
+      rows.push({
+        id: '',
+        rawSize: size.size,
+        size: sizeLabel(size.size),
+        setting,
+        cells,
+        ...(studyEvidence ? { studyEvidence: true as const } : {}),
+      });
     }
   }
   return { columns, rows: withAnchors(rows), footnotes };

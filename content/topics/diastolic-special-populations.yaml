@@ -108,6 +108,71 @@ blocks:
           locator:
             table: '7'
             page: '557'
+  - id: af-lap-figure8
+    type: note
+    tag: METH
+    title: 'ASE Figure 8: mean LA pressure in AF'
+    text: 'Average representative beats at the usual rate. Four initial findings: E ≥100 cm/s, septal E/e′ >11, TRV >2.8 m/s OR PASP >35 mmHg (one combined sign), and DT ≤160 ms. With complete reliable measurements, 0–1 supports normal LAP and 3–4 elevated LAP. For exactly two, assess LARS <18%, pulmonary venous S/D <1 and BMI >30 kg/m²; 0 supports normal LAP, 2–3 elevated, and 1 is indeterminate. If measurements are missing or unreliable, leave the assessment unresolved. Accuracy is moderate.'
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '8'
+        section: H
+        page: '563'
+  - id: af-lap-pathway
+    type: algorithm-reference
+    tag: ALG
+    title: 'AF: ASE Figure 8 pathway for estimating mean LAP'
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '8'
+        page: '563'
+    url: https://doi.org/10.1016/j.echo.2025.03.011
+    flowchart:
+      start: af-signs
+      appliesTo:
+        - Atrial fibrillation; representative beats averaged at the usual rate.
+      nodes:
+        - id: af-signs
+          kind: decision
+          text: How many of the four initial signs are present (complete measurements)?
+          detail: Mitral E ≥100 cm/s; septal E/e′ >11; TRV >2.8 m/s OR PASP >35 mmHg (one sign); DT ≤160 ms.
+          branches:
+            - label: 0–1
+              to: normal
+            - label: '2'
+              to: ancillary
+            - label: 3–4
+              to: elevated
+            - label: Incomplete or unreliable
+              to: indeterminate
+        - id: ancillary
+          kind: decision
+          text: Among the three ancillary signs, how many are present?
+          detail: LARS <18%; pulmonary venous S/D <1; BMI >30 kg/m².
+          branches:
+            - label: None
+              to: normal
+            - label: One
+              to: indeterminate
+            - label: Two or three
+              to: elevated
+            - label: Incomplete or unreliable
+              to: indeterminate
+        - id: normal
+          kind: outcome
+          text: Findings support normal mean LAP
+        - id: elevated
+          kind: outcome
+          text: Findings support elevated mean LAP
+        - id: indeterminate
+          kind: outcome
+          text: Mean LAP remains indeterminate
+          detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
+          stop: true
+      notes:
+        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
   - id: sinus-tachycardia
     type: threshold-list
     tag: CRIT
@@ -360,6 +425,86 @@ blocks:
           locator:
             table: '7'
             page: '557'
+  - id: ph-lap-figure6
+    type: note
+    tag: METH
+    title: 'ASE Figure 6: LAP assessment in PH'
+    text: 'E/A ≤0.8 with E ≤50 cm/s supports normal LAP. If E is >50 cm/s at this ratio, or E/A is >0.8 and <2, assess LA reservoir strain: >18% supports normal LAP, ≤18% elevated LAP. When LARS is unavailable, lateral E/e′ <8 versus >13 supports normal versus elevated LAP; values from 8 to 13 inclusive are unresolved. E/A ≥2 requires reduced e′ for the high LAP pathway. Do not equate this non-invasive LAP approach with invasive PH classification.'
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '6'
+        page: '560'
+  - id: ph-lap-pathway
+    type: algorithm-reference
+    tag: ALG
+    title: 'PH: ASE Figure 6 pathway for estimating mean LAP'
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '6'
+        page: '560'
+    url: https://doi.org/10.1016/j.echo.2025.03.011
+    flowchart:
+      start: ea
+      appliesTo:
+        - Patients with pulmonary hypertension; not an invasive PH classification.
+      nodes:
+        - id: ea
+          kind: decision
+          text: Mitral E/A and E velocity?
+          branches:
+            - label: E/A ≤0.8 and E ≤50 cm/s
+              to: normal
+            - label: E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2
+              to: lars
+            - label: E/A ≥2
+              to: eprime
+            - label: Unreliable or unavailable
+              to: indeterminate
+        - id: eprime
+          kind: decision
+          text: Reduced e′ confirmed?
+          branches:
+            - label: Yes
+              to: elevated
+            - label: No or uncertain
+              to: indeterminate
+        - id: lars
+          kind: decision
+          text: LA reservoir strain available and reliable?
+          branches:
+            - label: '>18%'
+              to: normal
+            - label: ≤18%
+              to: elevated
+            - label: Unavailable
+              to: ee
+            - label: Unreliable
+              to: indeterminate
+        - id: ee
+          kind: decision
+          text: Lateral E/e′?
+          branches:
+            - label: <8
+              to: normal
+            - label: '>13'
+              to: elevated
+            - label: 8–13 inclusive, unavailable or unreliable
+              to: indeterminate
+        - id: normal
+          kind: outcome
+          text: Findings support normal mean LAP
+        - id: elevated
+          kind: outcome
+          text: Findings support elevated mean LAP
+        - id: indeterminate
+          kind: outcome
+          text: Mean LAP remains indeterminate
+          detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
+          stop: true
+      notes:
+        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
   - id: mitral-stenosis
     type: threshold-list
     tag: CRIT
@@ -532,6 +677,67 @@ blocks:
           locator:
             table: '7'
             page: '557'
+  - id: mac-lap-figure4
+    type: note
+    tag: METH
+    title: 'ASE Figure 4: LAP with moderate or severe MAC'
+    text: Figure 4 and its accompanying narrative put E/A from 0.8 through 1.8 inclusive into the IVRT branch. IVRT ≥80 ms supports normal LAP and <80 ms elevated LAP; if IVRT is unavailable, leave it unresolved. The separate Table 7 uses strict bounds and does not specify the exact endpoints.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '4'
+        page: '558'
+  - id: mac-lap-pathway
+    type: algorithm-reference
+    tag: ALG
+    title: 'MAC: ASE Figure 4 pathway for estimating mean LAP'
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '4'
+        page: '558'
+    url: https://doi.org/10.1016/j.echo.2025.03.011
+    flowchart:
+      start: ea
+      appliesTo:
+        - Moderate or severe mitral annular calcification.
+      nodes:
+        - id: ea
+          kind: decision
+          text: Mitral E/A (reliable)?
+          detail: Figure 4 and its narrative include equality in the IVRT route; Table 7 leaves the boundaries open.
+          branches:
+            - label: <0.8
+              to: normal
+            - label: 0.8–1.8 inclusive
+              to: ivrt
+            - label: '>1.8'
+              to: elevated
+            - label: Unavailable or unreliable
+              to: indeterminate
+        - id: ivrt
+          kind: decision
+          text: IVRT?
+          branches:
+            - label: ≥80 ms
+              to: normal
+            - label: <80 ms
+              to: elevated
+            - label: Unavailable or unreliable
+              to: indeterminate
+        - id: normal
+          kind: outcome
+          text: Findings support normal mean LAP
+        - id: elevated
+          kind: outcome
+          text: Findings support elevated mean LAP
+        - id: indeterminate
+          kind: outcome
+          text: Mean LAP remains indeterminate
+          detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
+          stop: true
+      notes:
+        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
   - id: lvad
     type: threshold-list
     tag: CRIT

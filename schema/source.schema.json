@@ -42,7 +42,9 @@
         "position-statement",
         "focused-update",
         "standardized-definitions",
-        "z-score-dataset"
+        "z-score-dataset",
+        "prosthetic-primary-study",
+        "prosthetic-manufacturer-ifu"
       ]
     },
     "year": {
@@ -88,6 +90,10 @@
     "notes": {
       "description": "Internal notes for maintainers.",
       "$ref": "common.schema.json#/$defs/longText"
+    },
+    "limitations": {
+      "description": "Evidence-specific limitations, displayed for supplemental prosthetic studies; not society recommendations.",
+      "$ref": "common.schema.json#/$defs/longText"
     }
   },
   "allOf": [
@@ -121,6 +127,26 @@
           "citedBy": true
         },
         "required": ["citedBy"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": ["prosthetic-primary-study", "prosthetic-manufacturer-ifu"]
+          }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["url", "limitations"],
+        "properties": {
+          "status": {
+            "const": "current"
+          },
+          "url": true,
+          "limitations": true
+        }
       }
     }
   ]

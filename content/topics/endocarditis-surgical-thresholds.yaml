@@ -102,34 +102,104 @@ blocks:
   - id: timing
     type: algorithm-reference
     tag: ALG
-    title: 'Proposed surgical timing for infective endocarditis (ESC 2023, Figure 10)'
+    title: 'Proposed surgical timing for left-sided infective endocarditis (ESC 2023, Figure 10, with Valvia adaptation)'
     citation: { source: esc-2023-endocarditis, locator: { figure: '10', page: '3988' } }
     url: https://doi.org/10.1093/eurheartj/ehad193
     flowchart:
       start: indication
+      appliesTo:
+        - Left-sided native or prosthetic valve infective endocarditis (IE).
+      exclusions:
+        - Right-sided IE, which has separate surgical criteria.
+      parallelStart:
+        exclusiveTarget: other-surgical-indication
+        outcomeOrder:
+          - emergency-surgery
+          - urgent-class-i
+          - urgent-class-iia
+          - urgent-class-iib
+          - urgent-or-non-urgent
+          - non-urgent-class-i
+          - team-review
+          - assessment-incomplete
+          - antibiotics
+          - surveillance
+        adaptation: >-
+          ESC 2023 Figure 10 presents three principal reasons for surgery. The opening multi-selection and the
+          additional check and surveillance alternative are Valvia adaptations of Sections 8.1 and 8.2.2, not branches
+          of the original ESC figure. Clinical review is pending. See Recommendation Tables 12 (p. 3991) and 19 (p. 4000).
+        referenceLinks:
+          - label: 'ESC 2023, Recommendation Table 12 (p. 3991) — main surgical indications'
+            url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Recommendations%20for%20the%20main%20indications%20of%20surgery%20in%20infective%20endocarditis'
+          - label: 'ESC 2023, Recommendation Table 19 (p. 4000) — prosthetic valve endocarditis'
+            url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Recommendations%20for%20prosthetic%20valve%20endocarditis'
+        branchDetails:
+          shock: >-
+            Severe acute aortic or mitral regurgitation or obstruction can be poorly tolerated even without overt heart
+            failure symptoms. Echocardiographic findings may include elevated LV end-diastolic pressure, high LA
+            pressure or moderate to severe pulmonary hypertension; an isolated pulmonary pressure estimate does not
+            establish this surgical indication.
       nodes:
         - id: indication
           kind: decision
-          text: Surgical timing for a patient with left-sided IE
+          text: Which features are present in this patient with left-sided IE?
+          detail: Select every positive feature that applies, or explicitly select None of the above.
           branches:
-            - { label: Heart failure, to: shock }
+            - { label: Heart failure or poor haemodynamic tolerance, to: shock }
             - { label: Uncontrolled infection, to: local-complications }
             - { label: High risk of embolism or established embolism, to: emboli-despite-therapy }
+            - { label: None of the above, to: other-surgical-indication }
+        - id: other-surgical-indication
+          kind: decision
+          text: Is there another reason to consider surgery, or is the assessment incomplete?
+          detail: >-
+            Check for early prosthetic valve endocarditis, organism-specific indications, and evidence of local
+            progression or poor haemodynamic tolerance. A favourable response to antibiotics alone cannot rule these out.
+          branches:
+            - { label: 'Yes', to: team-review }
+            - { label: 'No', to: surveillance }
+            - { label: Unsure, to: assessment-incomplete }
+        - id: team-review
+          kind: outcome
+          stop: true
+          text: Review the applicable surgical indication with the Endocarditis Team.
+          detail: >-
+            Consult ESC Recommendation Tables 12 and 19 (linked above). Early PVE within six months of valve surgery
+            has a surgical indication (Table 19, Class I, Level C); the six-month definition does not specify urgency.
+            If a positive feature is present, change the opening selection and complete the applicable pathway.
+            Do not postpone action on a known emergency or urgent indication.
+        - id: assessment-incomplete
+          kind: outcome
+          stop: true
+          text: Assessment incomplete. Review the clinical, microbiological and imaging findings with the Endocarditis Team.
+          detail: No surveillance conclusion can be drawn until other surgical indications and missing information have been assessed.
+        - id: surveillance
+          kind: outcome
+          text: Medical management and close surveillance
+          items:
+            - Provided there is no haemodynamic compromise or other current surgical indication, continue appropriate antimicrobial treatment with close clinical and echocardiographic monitoring. Initial treatment is intravenous.
+            - Reassess promptly if symptoms, haemodynamics, imaging findings, infection control or embolic risk change. Surgery may become necessary.
+            - After the infection has resolved, assess any residual valve dysfunction according to applicable valvular heart disease guidelines.
+          detail: 'Valvia adaptation based on the 2023 ESC Endocarditis Guidelines, Sections 8.1 and 8.2.2; clinical review pending.'
         - id: shock
           kind: decision
-          text: Cardiogenic shock or pulmonary oedema?
+          text: Refractory pulmonary oedema or cardiogenic shock due to severe acute regurgitation, obstruction or fistula?
           branches:
             - { label: 'Yes', to: emergency-surgery }
             - { label: 'No', to: haemodynamic-tolerance }
         - id: haemodynamic-tolerance
           kind: decision
-          text: Poor haemodynamic tolerance?
+          text: Severe acute aortic or mitral regurgitation or obstruction with HF symptoms or echo evidence of poor haemodynamic tolerance?
+          detail: >-
+            Echocardiographic evidence of poor haemodynamic tolerance can qualify even without symptomatic HF. Do not
+            use isolated pulmonary pressure elevation as a surgical indication. See ESC Recommendation Table 12.
           branches:
             - { label: 'Yes', to: urgent-class-i }
             - { label: 'No', to: non-urgent-class-i }
         - id: local-complications
           kind: decision
-          text: Local complications (abscess, false aneurysm, fistula, enlarging vegetation)?
+          text: Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)?
+          detail: Local progression may persist despite cleared blood cultures.
           branches:
             - { label: 'Yes', to: urgent-class-i }
             - { label: 'No', to: persistent-cultures }
@@ -152,7 +222,7 @@ blocks:
         - id: urgent-or-non-urgent
           kind: outcome
           text: Urgent or non-urgent surgery
-          detail: Urgent for S. aureus, non-urgent for the others.
+          detail: Urgent (3–5 days) for S. aureus, non-urgent (during the same admission) for the others.
           recommendationClass: I
         - id: pve-organism
           kind: decision
@@ -179,11 +249,16 @@ blocks:
           branches:
             - { label: 'Yes', to: urgent-class-iib }
             - { label: 'No', to: antibiotics }
-        - { id: emergency-surgery, kind: outcome, text: Emergency surgery, recommendationClass: I }
-        - { id: urgent-class-i, kind: outcome, text: Urgent surgery, recommendationClass: I }
-        - { id: urgent-class-iia, kind: outcome, text: Urgent surgery, recommendationClass: IIa }
-        - { id: urgent-class-iib, kind: outcome, text: Urgent surgery, recommendationClass: IIb }
-        - { id: non-urgent-class-i, kind: outcome, text: Non-urgent surgery, recommendationClass: I }
+        - { id: emergency-surgery, kind: outcome, text: 'Emergency surgery (within 24 h)', recommendationClass: I }
+        - { id: urgent-class-i, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: I }
+        - { id: urgent-class-iia, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: IIa }
+        - { id: urgent-class-iib, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: IIb }
+        - {
+            id: non-urgent-class-i,
+            kind: outcome,
+            text: 'Non-urgent surgery (during the same admission)',
+            recommendationClass: I,
+          }
         - { id: antibiotics, kind: outcome, text: Antibiotic therapy and continued observation }
       notes:
         - 'Surgery timing: emergency, within 24 h; urgent, within 3–5 days; non-urgent, within the same hospital admission.'

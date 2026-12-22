@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import type { Flowchart } from '../../schema/generated/topic';
-import { choose, everyPath, explorePaths, walkPath } from './decision-path';
+import { choose, everyPath, explorePaths, parseBranchConditions, walkPath } from './decision-path';
 import { checkFlowchart } from './flowchart';
 
 /** Converging branches, a shared step and a shared outcome, plus a three-way question. */
@@ -37,6 +37,34 @@ const CHART: Flowchart = {
 };
 
 const ids = (answers: readonly number[]): string[] => walkPath(CHART, answers).steps.map((step) => step.node.id);
+
+describe('parseBranchConditions', () => {
+  it('distinguishes absent metadata from a damaged guard', () => {
+    expect(parseBranchConditions(undefined, false)).toBeUndefined();
+    for (const value of [undefined, '', '{', '[]', '{}', 'null', '[null]', '[{"node":"symptoms","answer":"No"},{}]']) {
+      expect(parseBranchConditions(value, true)).toEqual([]);
+    }
+    expect(parseBranchConditions('[{"node":"symptoms","answer":"No"}]', true)).toEqual([
+      { node: 'symptoms', answer: 'No' },
+    ]);
+  });
+
+  it('never offers an explicitly empty guard', () => {
+    const chart = {
+      ...CHART,
+      nodes: CHART.nodes.map((node) =>
+        node.id === 'symptoms' && node.kind === 'decision'
+          ? {
+              ...node,
+              branches: node.branches.map((branch, index) => (index === 0 ? { ...branch, onlyIf: [] } : branch)),
+            }
+          : node,
+      ),
+    };
+    expect(walkPath(chart, [0]).steps.at(-1)?.offered).toEqual([1]);
+    expect(walkPath(chart, [0]).complete).toBe(false);
+  });
+});
 
 describe('walkPath', () => {
   it('shows only the root and the first question before any answer', () => {
@@ -231,9 +259,11 @@ describe('ESC/EACTS 2025 Figure 7 (severe AS), audit 01', () => {
     expect(symptomatic.map(({ end }) => end)).toEqual(['savr', 'savr-or-tavi', 'tavi']);
   });
 
-  it('still offers surveillance to asymptomatic patients after Heart Team evaluation', () => {
-    // Symptoms No → LVEF <50% Yes → Heart Team → "Asymptomatic patients only".
-    expect(asymptomatic).toContainEqual({ answers: [1, 0, 3], end: 'surveillance' });
+  it('withholds the Heart Team surveillance branch for otherwise unexplained LVEF <50%', () => {
+    expect(asymptomatic).not.toContainEqual({ answers: [1, 0, 3], end: 'surveillance' });
+    expect(walkPath(figure, [1, 0, 3]).complete).toBe(false);
+    expect(asymptomatic).toContainEqual({ answers: [1, 0, 4], end: 'surveillance-unresolved' });
+    expect(asymptomatic).toContainEqual({ answers: [1, 1, 0, 0, 3], end: 'surveillance' });
   });
 });
 
@@ -366,20 +396,36 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     ['N Y', 'surgery-class-i'],
     ['N N Y Y', 'repair-class-i'],
     ['N N Y N Y', 'surgery-class-iia'],
-    ['N N Y N N Y Y', 'surgical-repair'],
-    ['N N Y N N Y N', 'la-not-eligible'],
-    ['N N Y N N N', 'watchful-waiting'],
+    ['N N Y N X', 'marker-conflict'],
     ['N N N Y', 'surgery-class-iia'],
     ['N N N N Y Y', 'surgical-repair'],
     ['N N N N Y N', 'la-not-eligible'],
     ['N N N N N', 'watchful-waiting'],
   ];
-  const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => (a === 'Y' ? 0 : 1));
+  const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => (a === 'Y' ? 0 : a === 'N' ? 1 : 2));
 
   it('is a valid graph whose branches are all Yes then No', () => {
     expect(checkFlowchart(figure)).toEqual([]);
     for (const node of figure.nodes) {
-      if (node.kind === 'decision') expect(node.branches.map((branch) => branch.label)).toEqual(['Yes', 'No']);
+      if (node.kind === 'decision')
+        expect(node.branches.map((branch) => branch.label)).toEqual(
+          node.id === 'af-spap' ? ['Yes', 'No', 'No (conflicting earlier answer)'] : ['Yes', 'No'],
+        );
+    }
+  });
+
+  it('contains every logically contradictory pair of aggregate marker answers over all 16 Boolean combinations', () => {
+    for (let mask = 0; mask < 16; mask += 1) {
+      const markers = [1, 2, 4, 8].map((bit) => (mask & bit) !== 0);
+      const atLeastThree = markers.filter(Boolean).length >= 3;
+      const afSpap = markers.slice(0, 2).some(Boolean);
+      // Deliberately contradict the aggregate when possible; the actual path must not silently conclude.
+      if (atLeastThree) {
+        expect(afSpap).toBe(true);
+        expect(walkPath(figure, [1, 1, 0, 1, 2]).current.id).toBe('marker-conflict');
+      } else if (!afSpap) {
+        expect(walkPath(figure, [1, 1, 1, 1]).current.id).toBe('la-dilatation');
+      }
     }
   });
 
@@ -392,7 +438,10 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
 
   it('reaches exactly the pathways of the source figure, and every outcome box', () => {
     expect(
-      everyPath(figure).map(({ answers, end }) => [answers.map((a) => (a === 0 ? 'Y' : 'N')).join(' '), end]),
+      everyPath(figure).map(({ answers, end }) => [
+        answers.map((a) => (a === 0 ? 'Y' : a === 1 ? 'N' : 'X')).join(' '),
+        end,
+      ]),
     ).toEqual(PATHWAYS);
     const outcomes = figure.nodes.filter((node) => node.kind === 'outcome').map((node) => node.id);
     expect(new Set(PATHWAYS.map(([, end]) => end))).toEqual(new Set(outcomes));
@@ -412,6 +461,7 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
       'surgical-repair': 'IIa',
       'la-not-eligible': undefined,
       'watchful-waiting': undefined,
+      'marker-conflict': undefined,
     };
     expect(last?.recommendationClass).toBe(printed[end]);
   });
@@ -517,7 +567,8 @@ describe('ASE 2017 native regurgitation integration algorithms, checked against 
       const table = pathwayTable(figure);
       // Three routes reach quantitation (mild 2–3 criteria, intermediate, severe 2–3 criteria), each with six endings,
       // plus definitely mild, definitely severe and indeterminate at the first question.
-      expect(table).toHaveLength(21);
+      expect(table).toHaveLength(22);
+      expect(table.find(([path]) => path === 'Yes or uncertain')?.[1]).toBe('acute-assessment');
       expect(table.filter(([path]) => path.includes('/ ≥4 criteria')).map(([, end]) => end)).toEqual([
         'mild',
         'severe',
@@ -528,7 +579,9 @@ describe('ASE 2017 native regurgitation integration algorithms, checked against 
       expect(table.filter(([path]) => path.endsWith(INDETERMINATE)).every(([, end]) => end === 'indeterminate')).toBe(
         true,
       );
-      expect(new Set(table.map(([, end]) => end))).toEqual(new Set(['mild', 'moderate', 'severe', 'indeterminate']));
+      expect(new Set(table.map(([, end]) => end))).toEqual(
+        new Set(['mild', 'moderate', 'severe', 'indeterminate', 'acute-assessment']),
+      );
       expect(figure.nodes.find((node) => node.id === 'indeterminate')?.text).toBe(`Indeterminate ${valve}`);
     },
   );

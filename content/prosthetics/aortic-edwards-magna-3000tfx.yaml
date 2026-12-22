@@ -1,0 +1,250 @@
+id: aortic-edwards-magna-3000tfx
+name: 'Carpentier-Edwards PERIMOUNT Magna 3000TFX'
+manufacturer: 'Edwards'
+model: 'Magna 3000TFX'
+position: aortic
+type: bioprosthetic-stented
+aliases: ['PERIMOUNT Magna 3000TFX', '3000TFX']
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 16.7
+        sd: 4.7
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 10
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.2
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 10
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 15.8
+        sd: 4.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 18
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.4
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 18
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.3
+        sd: 3.7
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 45
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.6
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 44
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 11.1
+        sd: 4.1
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 37
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.5
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 36
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+  - size: '27'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.4
+        sd: 4.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 12
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.1
+        sd: 0.6
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 12
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+  - size: '29'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.0
+        sd: 0.0
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 2
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.1
+        sd: 0.1
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 2
+        caveats:
+          - 'Exact subgroup; combined cohort overlaps'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '7'

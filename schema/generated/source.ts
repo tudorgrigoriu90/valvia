@@ -35,7 +35,9 @@ export type SourceDocument = {
     | 'position-statement'
     | 'focused-update'
     | 'standardized-definitions'
-    | 'z-score-dataset';
+    | 'z-score-dataset'
+    | 'prosthetic-primary-study'
+    | 'prosthetic-manufacturer-ifu';
   /**
    * Publication year.
    */
@@ -72,4 +74,8 @@ export type SourceDocument = {
    * Internal notes for maintainers.
    */
   notes?: string;
+  /**
+   * Evidence-specific limitations, displayed for supplemental prosthetic studies; not society recommendations.
+   */
+  limitations?: string;
 };

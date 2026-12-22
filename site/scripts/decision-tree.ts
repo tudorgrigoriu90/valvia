@@ -5,28 +5,16 @@
 import {
   choose,
   walkPath,
-  type BranchCondition,
+  parseBranchConditions,
   type DecisionBranch,
   type DecisionGraph,
   type DecisionNode,
 } from '../../core/content/decision-path';
 
-/** Reads a button's `onlyIf` conditions (rendered as JSON by DecisionTree.astro); anything malformed is ignored. */
-function conditionsOf(value: string | undefined): BranchCondition[] | undefined {
-  if (value === undefined) return undefined;
-  const parsed: unknown = JSON.parse(value);
-  if (!Array.isArray(parsed)) return undefined;
-  return parsed.flatMap((entry: unknown) => {
-    if (typeof entry !== 'object' || entry === null || !('node' in entry) || !('answer' in entry)) return [];
-    const { node, answer } = entry;
-    return typeof node === 'string' && typeof answer === 'string' ? [{ node, answer }] : [];
-  });
-}
-
 function branchOf(button: HTMLButtonElement): DecisionBranch {
   const branch: DecisionBranch = { to: button.dataset.dtTo ?? '' };
   if (button.dataset.dtLabel !== undefined) branch.label = button.dataset.dtLabel;
-  const onlyIf = conditionsOf(button.dataset.dtOnlyIf);
+  const onlyIf = parseBranchConditions(button.dataset.dtOnlyIf, button.hasAttribute('data-dt-guarded'));
   if (onlyIf !== undefined) branch.onlyIf = onlyIf;
   return branch;
 }
@@ -45,34 +33,24 @@ function readGraph(root: HTMLElement, cards: HTMLElement[]): DecisionGraph {
     }
     return node;
   });
-  return { start: root.dataset.dtStart ?? '', nodes };
-}
-
-const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/**
- * Removed cards go back to the pool at once (state stays simple); a brief inert copy fades out after the path so
- * the removal is visible. Skipped with reduced motion.
- */
-function fadeOut(cards: Element[], pathList: HTMLElement): void {
-  if (reducedMotion() || typeof Element.prototype.animate !== 'function') return;
-  const ghost = document.createElement('div');
-  ghost.className = 'dt-ghost';
-  ghost.setAttribute('aria-hidden', 'true');
-  ghost.inert = true;
-  for (const card of cards) {
-    const copy = card.cloneNode(true);
-    if (copy instanceof Element) {
-      copy.removeAttribute('tabindex');
-      for (const element of [copy, ...copy.querySelectorAll('[id]')]) element.removeAttribute('id');
-      ghost.append(copy);
+  // Any missing or invalid condition is fail-closed, not a broader clinical branch.
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  for (const node of nodes) {
+    for (const branch of node.branches ?? []) {
+      if (
+        branch.onlyIf?.some((condition) => {
+          const earlier = byId.get(condition.node);
+          return (
+            earlier?.kind !== 'decision' ||
+            earlier.id === node.id ||
+            !earlier.branches?.some((other) => other.label === condition.answer)
+          );
+        })
+      )
+        branch.onlyIf = [];
     }
   }
-  pathList.after(ghost);
-  const fade = ghost.animate([{ opacity: 0.6 }, { opacity: 0 }], { duration: 180, easing: 'ease-in' });
-  void fade.finished.finally(() => {
-    ghost.remove();
-  });
+  return { start: root.dataset.dtStart ?? '', nodes };
 }
 
 function init(root: HTMLElement): void {
@@ -97,7 +75,6 @@ function init(root: HTMLElement): void {
     let keep = 0;
     while (keep < wanted.length && shown[keep] === wanted[keep]?.card) keep += 1;
     const leaving = shown.slice(keep);
-    if (leaving.length > 0) fadeOut(leaving, pathList);
     for (const card of leaving) pool.append(card);
     wanted.forEach(({ card, step }, index) => {
       const state =
@@ -115,9 +92,12 @@ function init(root: HTMLElement): void {
         // A branch restricted by onlyIf is removed from the question when its conditions do not hold.
         button.hidden = step.offered?.includes(index) === false;
       }
+      const warning = card.querySelector<HTMLElement>('[data-dt-guard-warning]');
+      if (warning !== null) warning.hidden = !step.node.branches?.some((branch) => branch.onlyIf?.length === 0);
       if (index >= keep) pathList.append(card);
     });
     if (reset !== null) reset.disabled = answers.length === 0;
+    if (root.dataset.dtEmbedded === 'true') root.dispatchEvent(new Event('dt-change', { bubbles: true }));
     return wanted.at(-1)?.card;
   };
 
@@ -131,6 +111,10 @@ function init(root: HTMLElement): void {
     answers = choose(graph, answers, card.dataset.dtNode ?? '', Number(button.dataset.dtChoice));
     if (answers.join() === before) return;
     render()?.focus();
+  });
+  root.addEventListener('dt-reset', () => {
+    answers = [];
+    render();
   });
   reset?.addEventListener('click', () => {
     answers = [];

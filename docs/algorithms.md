@@ -1,7 +1,7 @@
 # Clinical algorithms: interactive decision trees
 
 > **Purpose:** how Valvia shows guideline algorithms, how to add, change and version one, and where every algorithm
-> stands. **Audience:** engineers, Claude Code sessions, SME. **Last updated:** 2026-12-20
+> stands. **Audience:** engineers, Claude Code sessions, SME. **Last updated:** 2026-12-22
 
 Every guideline algorithm that Valvia redraws (decision PO-11) is shown as an **interactive decision tree**
 (CH-112, CH-113): the reader answers one question at a time and sees only the path that applies, with the whole
@@ -36,6 +36,23 @@ answered questions stay, with the chosen answer pressed and ticked. Choosing ano
 removes everything after it. **Start again** clears every answer without reloading. Outcomes are highlighted and carry
 the class of recommendation and level of evidence when the source prints them.
 
+### Independent opening branches (issue #36)
+
+When a source's indications may coexist, `flowchart.parallelStart` changes only the opening question to explicit multi-selection. `exclusiveTarget` names a root branch that clears all other choices; `outcomeOrder` lists outcome ids in presentation priority, never a new medical recommendation. `adaptation` and optional `referenceLinks` explain which logic is Valvia's rather than reproducing the source figure. Optional `branchDetails` explains a root option and appears in both interactive and whole views. Every selected branch uses the same declarative graph in a separately keyed decision tree. An unchecked branch is immediately hidden and its answers cleared; unrelated branches stay visible. A new choice requires Continue to open its questions. A live summary lists independently reached outcomes with urgent findings first; it never replaces their recommendation cards. Start again resets every branch and returns focus to the first checkbox.
+
+```mermaid
+flowchart TD
+  Selection[Select all applicable positive features or exclusive alternative] --> Continue
+  Continue --> A[Independent path A]
+  Continue --> B[Independent path B]
+  A --> Summary[Ordered display of reached results]
+  B --> Summary
+  Selection -->|exclusive alternative clears other answers| C[Additional review check]
+  C --> Summary
+```
+
+The first use is ESC 2023 IE Figure 10, with the additional indication/unknown check and surveillance result expressly labelled a Valvia adaptation of §§8.1 and 8.2.2 (Recommendation Tables 12 and 19). This topic remains `draft`, and the adaptation must receive clinical SME review. Graph validation rejects malformed root/priority references and conditions depending on the parallel opening. E2E tests cover explicit choice, independent state, priority, resets, keyboard and mobile (360 px); the pathway inventory enumerates each branch's paths independently.
+
 **No calculation (medical-device boundary).** The reader chooses the answers; Valvia never takes a measurement and
 compares it with a threshold. Thresholds, operators (>, ≥, <, ≤), units and AND/OR wording therefore live in the
 question text exactly as printed, and their correctness is part of the clinical review, not of a numeric test.
@@ -55,6 +72,7 @@ locator; the source registry holds publication, year and DOI), optional `url`, a
 | `onlyIf` (branch) | List of `{ node, answer }`: the branch is offered only when each named earlier question was answered with that label (e.g. "asymptomatic patients only" after converging paths). The overview prints "Only when … was answered …" |
 | `stop: true` (outcome) | Safe stop: Valvia draws no conclusion on this path (source silent, discordant or unavailable values, unresolved clinical reading). Shown as "No conclusion from Valvia" in warning colours; the text says what to consult |
 | `notes` | Abbreviations and figure footnotes |
+| `parallelStart` | Optional multi-selection opening configuration: exclusive target, result presentation priority, adaptation citation, references and branch explanations |
 
 Converging paths point at the same node id; a shared outcome is one node. When converging paths must remember an
 earlier answer (a branch the source restricts to some patients), restrict that branch with `onlyIf` instead of

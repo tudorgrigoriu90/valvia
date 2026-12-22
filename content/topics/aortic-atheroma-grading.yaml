@@ -95,11 +95,11 @@ blocks:
     type: grading-table
     tag: GRADE
     title: 'Aortic atheroma severity (EACVI 2021)'
-    grades: ['Mild (grade I)', 'Moderate (grade II)', 'Severe (grade III)']
+    grades: ['Mild intimal thickening (grade I)', 'Moderate atheroma (grade II)', 'Severe atheroma (grade III)']
     values:
       - parameter: aortic-plaque-thickness
         context: grading
-        grade: 'Mild (grade I)'
+        grade: 'Mild intimal thickening (grade I)'
         operator: 'range'
         min: 2
         max: 3
@@ -110,7 +110,7 @@ blocks:
         citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
       - parameter: aortic-plaque-thickness
         context: grading
-        grade: 'Moderate (grade II)'
+        grade: 'Moderate atheroma (grade II)'
         operator: '<'
         value: 4
         unit: 'mm'
@@ -119,13 +119,22 @@ blocks:
         citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
       - parameter: aortic-plaque-thickness
         context: grading
-        grade: 'Severe (grade III)'
+        grade: 'Severe atheroma (grade III)'
         operator: '>='
         value: 4
         unit: 'mm'
         modality: Echo
         population: { ageGroup: adult }
         citation: { source: eacvi-2021-embolic-sources, locator: { page: 'e42' } }
+  - id: atheroma-morphology
+    type: note
+    tag: METH
+    title: Morphology, thickness and grading convention
+    text: EACVI grade I is focal or diffuse intimal thickening 2–3 mm; grade II is atheroma <4 mm with no new lower bound implied. Report maximal thickness, location, ulceration and mobility, and identify the grading scheme. Mobile or ulcerated morphology makes the finding complex regardless of thickness. Embolic risk association is a separate question.
+    citation:
+      source: eacvi-2021-embolic-sources
+      locator:
+        page: e42
   - id: eacvi-2021-complex
     type: note
     tag: CRIT

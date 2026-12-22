@@ -247,6 +247,17 @@ blocks:
           locator:
             table: '11'
             page: '27'
+  - id: occult-mr
+    type: note
+    tag: METH
+    title: 'High-flow prosthetic mitral pattern: look for occult MR'
+    text: Record heart rate and rhythm with the gradient, compare matched cycles in AF and prior studies. Raised prosthetic Vmax and mitral/LVOT VTI ratio with a normal PHT can reflect MR, especially with unexpectedly low forward flow or acoustic shadowing. Use TOE if significant MR is suspected. PHT is supportive, not 220/PHT area. Continuity EOA requires equal relevant flows; significant AR, MR or shunts may invalidate the estimate.
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator:
+        table: 11–12
+        figure: '20'
+        page: 24–30
   - id: interpretation
     type: note
     tag: METH
@@ -257,3 +268,13 @@ blocks:
       locator:
         table: '11'
         page: '27'
+  - id: serial-bioprosthesis
+    type: note
+    tag: METH
+    title: Compare serial studies
+    text: Refer to the bioprosthetic valve dysfunction topic for paired baseline-to-follow-up gradient, EOA/DVI and intraprosthetic regurgitation criteria. Absolute values alone can miss serial deterioration, which does not by itself establish structural degeneration.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: '12'
+        page: '4697'

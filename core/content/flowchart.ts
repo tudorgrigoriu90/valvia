@@ -94,6 +94,50 @@ function checkAnswerPaths(flowchart: Flowchart): FlowchartProblem[] {
   return problems;
 }
 
+/** Parallel choices are independent subtrees: root targets and outcome priorities must be real. */
+function checkParallelStart(flowchart: Flowchart): FlowchartProblem[] {
+  const config = flowchart.parallelStart;
+  if (config === undefined) return [];
+  const root = flowchart.nodes.find((node) => node.id === flowchart.start);
+  if (root?.kind !== 'decision')
+    return [{ path: ['parallelStart'], message: 'parallelStart requires a decision as the first node' }];
+  const problems: FlowchartProblem[] = [];
+  const targets = new Set(root.branches.map((branch) => branch.to));
+  if (targets.size !== root.branches.length)
+    problems.push({ path: ['parallelStart'], message: 'parallel root branch targets must be unique' });
+  if (!targets.has(config.exclusiveTarget))
+    problems.push({
+      path: ['parallelStart', 'exclusiveTarget'],
+      message: 'exclusive target must be an opening branch',
+    });
+  config.outcomeOrder.forEach((id, index) => {
+    if (!flowchart.nodes.some((node) => node.id === id && node.kind === 'outcome'))
+      problems.push({ path: ['parallelStart', 'outcomeOrder', index], message: 'outcome order must name an outcome' });
+  });
+  Object.keys(config.branchDetails ?? {}).forEach((target) => {
+    if (!targets.has(target))
+      problems.push({
+        path: ['parallelStart', 'branchDetails', target],
+        message: 'branch detail must name an opening branch target',
+      });
+  });
+  flowchart.nodes.forEach((node, index) => {
+    if (node.kind !== 'decision') return;
+    node.branches.forEach((branch, branchIndex) => {
+      if (
+        branch.onlyIf !== undefined &&
+        (node.id === root.id || branch.onlyIf.some((condition) => condition.node === root.id))
+      ) {
+        problems.push({
+          path: ['nodes', index, 'branches', branchIndex, 'onlyIf'],
+          message: 'parallel branches cannot depend on the opening decision',
+        });
+      }
+    });
+  });
+  return problems;
+}
+
 /** Unique ids, known references, no loops, every node reachable from `start`. */
 export function checkFlowchart(flowchart: Flowchart): FlowchartProblem[] {
   const problems: FlowchartProblem[] = [];
@@ -138,7 +182,7 @@ export function checkFlowchart(flowchart: Flowchart): FlowchartProblem[] {
       problems.push({ path: ['nodes', index, 'id'], message: `node '${node.id}' cannot be reached from the start` });
     }
   });
-  problems.push(...checkConditions(flowchart, indexById));
+  problems.push(...checkConditions(flowchart, indexById), ...checkParallelStart(flowchart));
   if (problems.length > 0) return problems;
   return checkAnswerPaths(flowchart);
 }

@@ -29,6 +29,15 @@ blocks:
           source: ase-2016-cardiac-source-of-embolism
           locator:
             page: '13'
+  - id: laa-thrombus-imaging
+    type: note
+    tag: METH
+    title: LAA flow and thrombus are distinct assessments
+    text: Low LAA velocity supports stasis risk; a preserved velocity does not exclude thrombus. Retain the distinct published risk thresholds in their evidence contexts. Use multiplane TOE to assess anatomy, spontaneous contrast and suspected clot. When the main question is exclusion and TOE risk outweighs benefit, cardiac CT with suitable delayed imaging can distinguish slow opacification from persistent filling defect.
+    citation:
+      source: eacvi-2021-embolic-sources
+      locator:
+        section: LA/LAA thrombus and cardiac CT
   - id: laa-assessment
     type: note
     tag: METH

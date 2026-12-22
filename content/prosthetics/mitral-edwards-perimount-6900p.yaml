@@ -1,0 +1,420 @@
+id: mitral-edwards-perimount-6900p
+name: 'Carpentier-Edwards PERIMOUNT 6900P'
+manufacturer: 'Edwards'
+model: 'PERIMOUNT 6900P'
+position: mitral
+type: bioprosthetic-stented
+aliases: ['6900P']
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.4
+        sd: 1.87
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 24
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.7
+        sd: 0.87
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 8
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.9
+        sd: 2.36
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 16
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.3
+        sd: 0.16
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 3
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.4
+        sd: 1.52
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 35
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.8
+        sd: 0.58
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 27
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.0
+        sd: 1.45
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 27
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.4
+        sd: 0.76
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 21
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.4
+        sd: 1.47
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 83
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.9
+        sd: 0.93
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 77
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.0
+        sd: 1.61
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 63
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.6
+        sd: 0.74
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 59
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.3
+        sd: 1.20
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 42
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.5
+        sd: 0.67
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 41
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.3
+        sd: 1.26
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 34
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.5
+        sd: 0.67
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 32
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.0
+        sd: 1.38
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 16
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.4
+        sd: 0.52
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 16
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.4
+        sd: 1.25
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 15
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.3
+        sd: 0.83
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 15
+        caveats:
+          - 'Table 10 identifies 6900P, not source cover 7300TFX.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '10'

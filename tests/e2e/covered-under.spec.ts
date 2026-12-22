@@ -24,7 +24,14 @@ for (const slug of ['eisenmenger-and-chd-associated-pah', 'pulmonary-valve-rvot-
     await expect(pointer(page).locator('[data-category-notice="paediatric"]')).toContainText(
       'No Children values for this topic',
     );
-    await choose(page, 'Adults');
+    await pointer(page).getByRole('link').first().click();
+    const action = page.getByRole('button', { name: 'Show Adults topics' });
+    await expect(action).toBeVisible();
+    await action.click();
+    await expect(page.locator('.topic-list li:visible').first()).toBeVisible();
+    await page.goBack();
+    await choose(page, 'Children');
+    await expect(pointer(page)).toBeVisible();
   });
 }
 

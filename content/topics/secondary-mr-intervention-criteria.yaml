@@ -44,7 +44,7 @@ blocks:
   - id: other-table-7-criteria
     type: criteria-checklist
     tag: CRIT
-    title: 'Other Table 7 criteria (all should be met)'
+    title: 'Additional clinical predictors in Table 7 (interpret with the Heart Team)'
     criteria:
       - text: 'Anatomy deemed suitable for M-TEER'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
@@ -105,17 +105,25 @@ blocks:
         - { id: gdmt, kind: step, text: 'GDMT optimisation, including CRT if indicated', next: persistence-ventricular }
         - id: persistence-ventricular
           kind: decision
-          text: Persistence of symptoms and SMR?
+          text: Persistent symptoms and severe ventricular SMR after optimisation?
           branches:
-            - { label: 'Yes', to: teer-criteria }
-            - { label: 'No', to: medical-follow-up }
+            - label: Yes
+              to: teer-criteria
+            - label: No
+              to: medical-follow-up
+            - label: Uncertain or incomplete
+              to: heart-team-review
         - id: teer-criteria
           kind: decision
           text: Clinical and echocardiographic criteria fulfilled according to the Heart Team?
-          detail: Criteria are listed in Table 7 of the guideline.
+          detail: Table 7 predicts outcomes rather than independently establishing the recommendation class. Compare its upper LVEF boundary with Recommendation Table 7.
           branches:
-            - { label: 'Yes', to: teer-class-i }
-            - { label: 'No', to: advanced-hf }
+            - label: Yes
+              to: formal-class-i
+            - label: No
+              to: advanced-hf
+            - label: Uncertain
+              to: heart-team-review
         - id: advanced-hf
           kind: decision
           text: Advanced HF?
@@ -130,29 +138,56 @@ blocks:
           kind: outcome
           text: TEER
           recommendationClass: IIb
-          detail: MV surgery (Class IIb) in patients not suitable for TEER (Supplementary Table S2).
-        - { id: teer-class-i, kind: outcome, text: TEER, recommendationClass: I }
+          detail: 'Selected symptomatic severe ventricular SMR outside the response predictors: consider symptom-relief TEER only after evaluation for LVAD or transplantation; surgery may be considered where TEER is unsuitable.'
+        - {
+            id: teer-class-i,
+            kind: outcome,
+            text: TEER,
+            recommendationClass: I,
+            detail: 'Expected benefits: fewer HF hospitalisations and improved quality of life.',
+            levelOfEvidence: A,
+          }
         - id: medical-optimisation
           kind: step
           text: Optimisation of medical treatment, including rate or rhythm control
           next: persistence-atrial
         - id: persistence-atrial
           kind: decision
-          text: Persistence of symptoms and SMR?
+          text: Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate?
           branches:
-            - { label: 'Yes', to: surgical-risk }
-            - { label: 'No', to: medical-follow-up }
+            - label: Yes
+              to: surgical-risk
+            - label: No
+              to: medical-follow-up
+            - label: Uncertain
+              to: heart-team-review
         - id: surgical-risk
           kind: decision
-          text: High surgical risk according to the Heart Team?
+          text: Surgical eligibility assessed by Heart Team?
           branches:
-            - { label: 'Yes', to: teer-atrial }
-            - { label: 'No', to: mv-surgery }
-        - { id: teer-atrial, kind: outcome, text: TEER, recommendationClass: IIb }
+            - label: Not eligible for surgery
+              to: teer-atrial
+            - label: Eligible for surgery
+              to: mv-surgery
+            - label: High risk but eligibility uncertain
+              to: heart-team-review
+        - { id: teer-atrial, kind: outcome, text: TEER, recommendationClass: IIb, levelOfEvidence: B }
         - { id: mv-surgery, kind: outcome, text: MV surgery, recommendationClass: IIa }
         - { id: medical-follow-up, kind: outcome, text: Medical therapy and follow-up }
+        - id: formal-class-i
+          kind: decision
+          text: 'Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated?'
+          detail: Table 7 includes 50%; formal Recommendation Table 7 requires below 50%. Valvia clarification pending clinical review.
+          branches:
+            - label: Confirmed
+              to: teer-class-i
+            - label: LVEF ≥50%, unstable or incomplete
+              to: heart-team-review
+        - id: heart-team-review
+          kind: outcome
+          text: Heart Team assessment; no automatic recommendation class
+          detail: Review the full recommendation and missing or discordant criteria.
+          stop: true
       notes:
         - >-
-          CAD, coronary artery disease; CRT, cardiac resynchronisation therapy; GDMT, guideline-directed medical therapy;
-          HF, heart failure; HTx, heart transplantation; LVAD, left ventricular assist device; MV, mitral valve; SMR,
-          secondary mitral regurgitation; TEER, transcatheter edge-to-edge repair.
+          CAD, coronary artery disease; CRT, cardiac resynchronisation therapy; GDMT, guideline-directed medical therapy; HF, heart failure; HTx, heart transplantation; LVAD, left ventricular assist device; MV, mitral valve; SMR, secondary mitral regurgitation; TEER, transcatheter edge-to-edge repair.

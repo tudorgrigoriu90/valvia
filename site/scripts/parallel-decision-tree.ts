@@ -1,0 +1,99 @@
+/** Independent branch panels for an explicitly multi-selection opening. */
+import { chooseParallelStart, rankParallelOutcomes } from '../../core/content/parallel-start';
+
+function init(root: HTMLElement): void {
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-parallel-choice]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-parallel-panel]')];
+  const status = root.querySelector<HTMLElement>('[data-parallel-status]');
+  const summary = root.querySelector<HTMLElement>('[data-parallel-summary]');
+  const resultList = root.querySelector<HTMLOListElement>('[data-parallel-results]');
+  const proceed = root.querySelector<HTMLButtonElement>('[data-parallel-continue]');
+  const reset = root.querySelector<HTMLButtonElement>('[data-parallel-reset]');
+  const exclusive = root.dataset.exclusive ?? '';
+  const priority = (root.dataset.outcomeOrder ?? '').split(' ');
+  let selected: string[] = [];
+
+  const outcomeOf = (panel: HTMLElement): HTMLElement | null =>
+    panel.querySelector('[data-dt-path] > [data-dt-kind="outcome"][data-dt-state="end"]');
+  const summarize = (): void => {
+    if (summary === null || resultList === null) return;
+    const results = panels.flatMap((panel) => {
+      const card = panel.hidden ? null : outcomeOf(panel);
+      if (card === null) return [];
+      return [{ outcome: card.dataset.dtNode ?? '', panel, card }];
+    });
+    resultList.replaceChildren(
+      ...rankParallelOutcomes(results, priority).map(({ panel, card }) => {
+        const li = document.createElement('li');
+        const title = card.querySelector<HTMLElement>('.dt-text');
+        const badges = [...card.querySelectorAll<HTMLElement>('.dt-badge')]
+          .map((badge) => badge.textContent.trim())
+          .join(' · ');
+        const link = document.createElement('a');
+        link.href = `#${title?.id ?? ''}`;
+        link.textContent = `${panel.dataset.parallelLabel ?? ''}: ${title?.textContent.trim() ?? ''}${badges === '' ? '' : ` (${badges})`}`;
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          card.focus();
+        });
+        li.append(link);
+        return li;
+      }),
+    );
+    summary.hidden = results.length === 0;
+  };
+  const hideAndClear = (panel: HTMLElement): void => {
+    panel.hidden = true;
+    panel.querySelector('[data-decision-tree]')?.dispatchEvent(new Event('dt-reset'));
+  };
+  const syncInputs = (): void => {
+    for (const input of inputs) input.checked = selected.includes(input.dataset.parallelChoice ?? '');
+  };
+
+  for (const input of inputs) {
+    input.addEventListener('change', () => {
+      const target = input.dataset.parallelChoice ?? '';
+      const hadOther = selected.some((entry) => entry !== exclusive);
+      selected = chooseParallelStart(selected, target, input.checked, exclusive);
+      syncInputs();
+      for (const panel of panels) {
+        if (!selected.includes(panel.dataset.parallelPanel ?? '') && !panel.hidden) hideAndClear(panel);
+      }
+      if (status !== null) {
+        status.textContent =
+          target === exclusive && input.checked && hadOther
+            ? 'Earlier positive features and their answers were cleared. If any still apply, select the relevant feature instead.'
+            : '';
+      }
+      summarize();
+    });
+  }
+  proceed?.addEventListener('click', () => {
+    if (selected.length === 0) {
+      if (status !== null)
+        status.textContent = 'Select at least one feature or the explicit alternative before continuing.';
+      inputs[0]?.focus();
+      return;
+    }
+    if (status !== null) status.textContent = '';
+    const newlyOpened = panels.filter((panel) => panel.hidden && selected.includes(panel.dataset.parallelPanel ?? ''));
+    for (const panel of newlyOpened) panel.hidden = false;
+    summarize();
+    newlyOpened[0]?.querySelector<HTMLElement>('[data-dt-path] > .dt-card')?.focus();
+  });
+  reset?.addEventListener('click', () => {
+    selected = [];
+    syncInputs();
+    for (const panel of panels) hideAndClear(panel);
+    if (status !== null) status.textContent = '';
+    summarize();
+    inputs[0]?.focus();
+  });
+  root.addEventListener('dt-change', summarize);
+  syncInputs();
+  root.hidden = false;
+  const whole = root.closest('figure')?.querySelector<HTMLDetailsElement>('[data-dt-whole]');
+  if (whole !== undefined && whole !== null) whole.open = false;
+}
+
+for (const root of document.querySelectorAll<HTMLElement>('[data-parallel-tree]')) init(root);

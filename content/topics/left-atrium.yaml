@@ -73,3 +73,13 @@ blocks:
           locator:
             table: '4'
             page: '10'
+  - id: la-volume-method
+    type: note
+    tag: METH
+    title: 'LA volume: acquisition and interpretation'
+    text: Measure maximal volume immediately before mitral opening in dedicated, non-foreshortened apical four- and two-chamber acquisitions, using consistent biplane measurement and BSA indexing. Exclude pulmonary veins and appendage and use the mitral annular plane. The 2015 enlargement grades differ from healthy age percentiles and do not establish mean LAP.
+    citation:
+      source: ase-eacvi-2015-chamber-quantification
+      locator:
+        table: '4'
+        page: 25–26

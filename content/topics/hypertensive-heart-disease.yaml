@@ -73,6 +73,15 @@ blocks:
           source: eacvi-ase-2015-hypertension
           locator:
             page: '731'
+  - id: obesity-indexing
+    type: note
+    tag: METH
+    title: Indexing in obesity
+    text: BSA indexation may conceal obesity-associated LV hypertrophy; height-based indexation answers a different question. Retain the method-specific reference limits and report discordant classifications with the indexing method.
+    citation:
+      source: eacvi-ase-2015-hypertension
+      locator:
+        page: 729, 735–736
   - id: geometry-link
     type: note
     tag: METH

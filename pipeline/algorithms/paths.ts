@@ -56,6 +56,13 @@ export function algorithmPathsReport(bundle: ContentBundle): string {
         '',
         `Topic \`${topic.id}\` (${topic.status}) · ${where} · ${String(paths.length)} pathways`,
         '',
+        ...(flowchart.parallelStart === undefined
+          ? []
+          : [
+              'Opening branches may run independently; the exclusive alternative clears all others. ' +
+                oneLine(flowchart.parallelStart.adaptation),
+              '',
+            ]),
         ...paths.map(({ answers }, index) => `${String(index + 1)}. ${describePath(flowchart, answers)}`),
         '',
       );

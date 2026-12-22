@@ -182,7 +182,21 @@ blocks:
             - { label: Age <70 years and low surgical risk, to: savr }
             - { label: All remaining candidates for a bioprosthesis, to: savr-or-tavi }
             - { label: 'Age ≥70 years, tricuspid aortic valve, suitable anatomy', to: tavi }
-            - { label: Asymptomatic patients only, to: surveillance, onlyIf: [{ node: symptoms, answer: 'No' }] }
+            - {
+                label: Asymptomatic patients only,
+                to: surveillance,
+                onlyIf: [{ node: symptoms, answer: 'No' }, { node: lvef, answer: 'No' }],
+              }
+            - {
+                label: Surveillance eligibility unresolved,
+                to: surveillance-unresolved,
+                onlyIf: [{ node: symptoms, answer: 'No' }, { node: lvef, answer: 'Yes' }],
+              }
+        - id: surveillance-unresolved
+          kind: outcome
+          stop: true
+          text: No conclusion on surveillance
+          detail: Unexplained reduced LVEF is relevant to the indication for intervention; review eligibility with the Heart Team and the cited recommendation table.
         - { id: savr, kind: outcome, text: SAVR, recommendationClass: I }
         - { id: savr-or-tavi, kind: outcome, text: SAVR or TAVI, recommendationClass: I }
         - { id: tavi, kind: outcome, text: TAVI, recommendationClass: I }
@@ -191,7 +205,7 @@ blocks:
           text: Close active surveillance
           detail: Educate the patient and reassess at least every 6 months, or promptly if symptoms occur.
       notes:
-        - The branch from Heart Team evaluation back to surveillance (dashed in the source) applies only to asymptomatic patients; it is offered only after Symptoms? No.
+        - The branch from Heart Team evaluation back to surveillance (dashed in the source) applies only to asymptomatic patients; the preview withholds it after otherwise unexplained LVEF <50%. Eligibility exceptions require clinical review.
         - >-
           AS, aortic stenosis; AVCS, aortic valve calcium score; BNP, brain natriuretic peptide; BP, blood pressure;
           LVEF, left ventricular ejection fraction; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic

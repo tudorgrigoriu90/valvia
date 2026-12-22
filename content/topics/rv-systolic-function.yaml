@@ -654,3 +654,12 @@ blocks:
           locator:
             table: '1'
             page: '145'
+  - id: longitudinal-function-context
+    type: note
+    tag: METH
+    title: Longitudinal RV indices need context
+    text: TAPSE and S′ sample basal longitudinal function. Following cardiothoracic surgery, or with severe functional TR, corroborate with FAC, 3D RVEF or other appropriate measures; reduced or apparently preserved longitudinal motion may not reflect global RV function.
+    citation:
+      source: ase-2025-right-heart
+      locator:
+        page: 160–161

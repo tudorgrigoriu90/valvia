@@ -11,7 +11,7 @@ blocks:
   - id: hf-strain
     type: threshold-list
     tag: CRIT
-    title: LVEF and global longitudinal strain in heart failure
+    title: LVEF and GLS in heart failure (ASE/EACVI strain consensus summary)
     values:
       - parameter: lvef
         context: diagnostic-criterion
@@ -56,6 +56,15 @@ blocks:
           source: ase-2025-strain
           locator:
             page: '996'
+  - id: hf-ef-history
+    type: note
+    tag: METH
+    title: Strain consensus scope and longitudinal EF
+    text: The strain consensus summary is not a complete HF classification. The HFimpEF example has previous EF ≤40% followed by >40%; retain the history of systolic dysfunction. Normalised EF or GLS alone does not establish resolution or HFpEF. Refer to the separate HFpEF assessment.
+    citation:
+      source: ase-2025-strain
+      locator:
+        page: 996–997
   - id: gls-screening
     type: note
     tag: METH

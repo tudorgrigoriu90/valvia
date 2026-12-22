@@ -23,6 +23,15 @@ blocks:
       locator:
         table: '2'
         page: '376'
+  - id: proximal-velocity
+    type: note
+    tag: METH
+    title: 'Peak Bernoulli gradient: elevated proximal velocity'
+    text: When proximal velocity exceeds 1.5 m/s or jet velocity is below 3 m/s, the expanded peak estimate is 4 × (Vjet² − Vprox²), velocities in m/s. Do not subtract a peak term from an already traced mean gradient.
+    citation:
+      source: eacvi-ase-2017-aortic-stenosis
+      locator:
+        page: '378'
   - id: stroke-volume
     type: note
     tag: METH
@@ -41,6 +50,17 @@ blocks:
       source: ase-2017-native-regurgitation
       locator:
         page: 311–312
+  - id: unequal-flows
+    type: note
+    tag: METH
+    title: 'Volumetric method: check reference flow'
+    text: The reference flow must represent the intended comparison. Combined MR and AR invalidate simple mitral versus aortic forward stroke-volume subtraction for isolated MR. Use independent quantification with explicit assumptions.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        section: '13.2'
+        table: '9'
+        page: 4688–4689
   - id: pisa
     type: note
     tag: METH

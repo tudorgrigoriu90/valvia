@@ -102,6 +102,15 @@ blocks:
           source: ase-2016-transposition
           locator:
             page: '595'
+  - id: atrial-switch-baffles
+    type: note
+    tag: METH
+    title: 'Mustard/Senning: assess atrial baffles'
+    text: Evaluate systemic venous pathways (superior and inferior), pulmonary venous return, obstruction, baffle leaks, shunt direction and systemic AV valve. Use colour/spectral Doppler; consider agitated saline or TOE when leak assessment is inconclusive, and CMR for volumes and pathway anatomy. Normal systemic RV indices do not exclude important baffle disease.
+    citation:
+      source: ase-2016-transposition
+      locator:
+        page: 575, 590–595
   - id: systemic-rv-tr
     type: note
     tag: METH

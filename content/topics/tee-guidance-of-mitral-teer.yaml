@@ -434,6 +434,15 @@ blocks:
           source: ase-2026-m-teer-imaging
           locator:
             page: '534'
+  - id: leaflet-capture
+    type: note
+    tag: METH
+    title: 'Before device release: loading and leaflet insertion'
+    text: Compare MR after anaesthesia induction with the screening study at comparable BP, heart rate and ventilation. Verify both leaflet insertions, device orientation and stability using orthogonal views and 3D imaging. Before release reassess residual jets, transmitral gradient and residual orifice areas; a low gradient cannot compensate for uncertain capture. Check effusion and transseptal defect at examination end.
+    citation:
+      source: ase-2026-m-teer-imaging
+      locator:
+        page: 531–532, 542–543, 546–549
   - id: leaflet-length-by-device
     type: note
     tag: METH

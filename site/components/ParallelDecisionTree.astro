@@ -1,0 +1,128 @@
+---
+import type { Flowchart } from '../../schema/generated/topic';
+import DecisionTree from './DecisionTree.astro';
+
+interface Props {
+  flowchart: Flowchart;
+  prefix: string;
+  draft: boolean;
+}
+const { flowchart, prefix, draft } = Astro.props;
+const config = flowchart.parallelStart;
+const opening = flowchart.nodes.find((node) => node.id === flowchart.start);
+if (config === undefined || opening?.kind !== 'decision') throw new Error('Invalid parallel flowchart opening');
+// Each panel uses the same graph with its own start and unique card ids.
+---
+
+<div
+  data-parallel-tree
+  data-exclusive={config.exclusiveTarget}
+  data-outcome-order={config.outcomeOrder.join(' ')}
+  data-pagefind-ignore
+  hidden
+>
+  <div class="dt-bar">
+    <p class="dt-hint">Select all that apply. You can change your answers at any time.</p>
+    <button class="dt-reset" type="button" data-parallel-reset>
+      Start again
+    </button>
+  </div>
+  <fieldset class="dt-card dt-parallel-options" id={`${prefix}--opening`}>
+    <legend>{opening.text}</legend>
+    {opening.detail !== undefined && <p class="dt-detail">{opening.detail}</p>}
+    {opening.branches.map((branch) => (
+      <div>
+        <label class="dt-parallel-choice">
+          <input type="checkbox" data-parallel-choice={branch.to} />
+          <span>{branch.label}</span>
+        </label>
+        {config.branchDetails?.[branch.to] !== undefined && (
+          <details class="dt-parallel-explanation">
+            <summary>Explanation: {branch.label}</summary>
+            <p>{config.branchDetails[branch.to]}</p>
+          </details>
+        )}
+      </div>
+    ))}
+    <div class="dt-options">
+      <button type="button" class="dt-option" data-parallel-continue>
+        Continue
+      </button>
+    </div>
+    <p role="status" class="dt-detail" data-parallel-status></p>
+  </fieldset>
+  <section
+    class="dt-card dt-parallel-summary"
+    data-parallel-summary
+    hidden
+    aria-labelledby={`${prefix}--summary-label`}
+  >
+    <p class="dt-text" id={`${prefix}--summary-label`}>
+      Current findings (each pathway independently)
+    </p>
+    <ol data-parallel-results aria-live="polite"></ol>
+  </section>
+  {opening.branches.map((branch) => (
+    <section
+      class="dt-parallel-panel"
+      data-parallel-panel={branch.to}
+      data-parallel-label={branch.label}
+      aria-label={branch.label}
+      hidden
+    >
+      <h3>{branch.label}</h3>
+      <DecisionTree
+        flowchart={{ ...flowchart, start: branch.to }}
+        label={branch.label}
+        prefix={`${prefix}--${branch.to}`}
+        draft={draft}
+        embedded
+      />
+    </section>
+  ))}
+</div>
+<script>
+  import '../scripts/parallel-decision-tree';
+</script>
+<style>
+  .dt-parallel-options {
+    min-width: 0;
+    margin: 0 0 var(--space-3);
+  }
+  .dt-parallel-options legend {
+    font-weight: 700;
+  }
+  .dt-parallel-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .dt-parallel-choice input {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-accent);
+  }
+  .dt-parallel-explanation {
+    margin: 0 0 var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+  }
+  .dt-parallel-explanation summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: list-item;
+  }
+  .dt-parallel-panel,
+  .dt-parallel-summary {
+    margin: var(--space-3) 0;
+  }
+  .dt-parallel-summary ol {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-4);
+  }
+  [hidden] {
+    display: none;
+  }
+</style>

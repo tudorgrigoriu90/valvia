@@ -1,6 +1,6 @@
 id: midventricular-gradient
 name: Midventricular systolic pressure gradient
-abbreviation: MV gradient
+abbreviation: Midventricular systolic gradient
 quantity: pressure
 unit: mmHg
 modalities: [Echo]

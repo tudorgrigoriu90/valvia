@@ -153,6 +153,16 @@ blocks:
       locator:
         figure: '35'
         page: '359'
+  - id: cmr-pr-method
+    type: note
+    tag: METH
+    title: CMR quantification of PR
+    text: Measure reverse and antegrade pulmonary flow using through-plane phase contrast. PR fraction = reverse volume / total antegrade volume ×100%. Check plane, aliasing, phase offset, rhythm and competing shunts before interpretation.
+    citation:
+      source: ase-2017-native-regurgitation
+      locator:
+        table: '3'
+        page: 315–317
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -197,8 +207,6 @@ blocks:
           detail: Consider CMR for quantitation, particularly when significant PR may be suspected.
       notes:
         - >-
-          CW, continuous wave; PA, pulmonary artery; PHT, pressure half-time; PR, pulmonary regurgitation; RF,
-          regurgitant fraction; RV, right ventricle.
+          CW, continuous wave; PA, pulmonary artery; PHT, pressure half-time; PR, pulmonary regurgitation; RF, regurgitant fraction; RV, right ventricle.
         - >-
-          In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question
-          and to the quantitation step.
+          In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.

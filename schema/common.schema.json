@@ -739,6 +739,52 @@
           "description": "Id of the first node.",
           "$ref": "#/$defs/id"
         },
+        "parallelStart": {
+          "description": "Optional multi-selection opening decision; all positive branches are independent. The exclusive target clears all other choices.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["exclusiveTarget", "outcomeOrder", "adaptation"],
+          "properties": {
+            "exclusiveTarget": {
+              "description": "Root branch target that is mutually exclusive with every other root branch.",
+              "$ref": "#/$defs/id"
+            },
+            "outcomeOrder": {
+              "description": "Presentation order for independently reached outcomes, highest urgency first; no combined recommendation is implied.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "adaptation": {
+              "description": "Explanation of the Valvia adaptation and source locators, visible in both views.",
+              "$ref": "#/$defs/longText"
+            },
+            "referenceLinks": {
+              "description": "Links to the source sections or recommendation tables relevant to the adaptation.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "url"],
+                "properties": {
+                  "label": { "$ref": "#/$defs/text" },
+                  "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+                }
+              }
+            },
+            "branchDetails": {
+              "description": "Optional explanations keyed by root branch target.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/longText"
+              }
+            }
+          }
+        },
         "nodes": {
           "type": "array",
           "minItems": 2,

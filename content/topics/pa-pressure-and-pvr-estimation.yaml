@@ -257,3 +257,12 @@ blocks:
           locator:
             table: '1'
             page: '145'
+  - id: rvsp-vs-pasp
+    type: note
+    tag: METH
+    title: 'RVSP, PASP and PVR: method limitations'
+    text: RVSP = 4 × TRV² + RAP (TRV in m/s, pressures in mmHg). RVSP approximates PASP only without relevant RVOT/pulmonary valve or downstream obstruction. Severe TR and an incomplete envelope can underestimate pressure. A described Doppler PVR estimate is 10 × TRV / RVOT VTI + 0.16 WU (VTI in cm), but ASE advises against routine Doppler PVR reporting; it is unreliable at very high resistance (>8 WU) and does not replace catheterisation.
+    citation:
+      source: ase-2025-right-heart
+      locator:
+        page: 162–167

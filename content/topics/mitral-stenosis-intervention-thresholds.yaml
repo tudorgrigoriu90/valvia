@@ -71,7 +71,7 @@ blocks:
     type: note
     tag: CRIT
     title: Anticoagulation in sinus rhythm
-    text: 'In MS with sinus rhythm, oral anticoagulation should also be considered when TOE shows dense spontaneous contrast or the LA is enlarged (M-mode diameter above 50 mm or LA volume above 60 mL/m²). DOACs should be avoided with an MVA of 2.0 cm² or less.'
+    text: 'For rheumatic MS in sinus rhythm, oral anticoagulation is indicated after systemic embolism or with LA thrombus, irrespective of atrial size. It should also be considered with dense spontaneous contrast on TOE or marked LA enlargement (M-mode diameter >50 mm or indexed volume >60 mL/m²). In AF, vitamin K antagonist therapy with INR target 2–3 is indicated; avoid DOACs when MVA is ≤2.0 cm². This area differs from the intervention threshold.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.2', page: '4680' } }
   - id: follow-up
     type: note
@@ -99,9 +99,7 @@ blocks:
           kind: decision
           text: High risk of embolism or haemodynamic decompensation?
           detail: >-
-            High thromboembolic risk: history of systemic embolism, dense spontaneous contrast in the LA, new-onset AF. High
-            risk of haemodynamic decompensation: SPAP >50 mmHg at rest, need for major non-cardiac surgery, desire for
-            pregnancy or pregnant.
+            High thromboembolic risk: history of systemic embolism, dense spontaneous contrast in the LA, new-onset AF. High risk of haemodynamic decompensation: SPAP >50 mmHg at rest, need for major non-cardiac surgery, desire for pregnancy or pregnant.
           branches:
             - { label: 'Yes', to: pmc-unsuitable }
             - { label: 'No', to: exercise }
@@ -129,8 +127,7 @@ blocks:
           kind: decision
           text: Favourable anatomical characteristics?
           detail: >-
-            Unfavourable: echocardiographic score >8, Cormier score 3 (calcification of the MV of any extent on fluoroscopy),
-            severe TR.
+            Unfavourable: echocardiographic score >8, Cormier score 3 (calcification of the MV of any extent on fluoroscopy), severe TR.
           branches:
             - { label: 'Yes', to: pmc }
             - { label: 'No', to: clinical }
@@ -154,6 +151,4 @@ blocks:
       notes:
         - Favourable means the absence of the unfavourable characteristics listed (score definitions in Supplementary Table S3).
         - >-
-          AF, atrial fibrillation; LA, left atrium; MS, mitral stenosis; MV, mitral valve; NYHA, New York Heart Association;
-          PH, pulmonary hypertension; PMC, percutaneous mitral commissurotomy; SPAP, systolic pulmonary artery pressure; TR,
-          tricuspid regurgitation.
+          AF, atrial fibrillation; LA, left atrium; MS, mitral stenosis; MV, mitral valve; NYHA, New York Heart Association; PH, pulmonary hypertension; PMC, percutaneous mitral commissurotomy; SPAP, systolic pulmonary artery pressure; TR, tricuspid regurgitation.

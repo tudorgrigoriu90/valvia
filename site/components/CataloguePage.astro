@@ -2,6 +2,7 @@
 /** A prosthetic valve catalogue page (CH-80): position, group, manufacturer or model (size table). */
 import type { CataloguePage } from '../../core/prosthetics/catalogue';
 import { modelTable, sizeIndex, tableSections } from '../../core/prosthetics/catalogue';
+import { isProstheticEvidence } from '../../core/sources/registry-rules';
 import { withBase } from '../../core/site/base-path';
 import { catalogueDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
@@ -69,7 +70,9 @@ const cohorts = table === undefined ? undefined : tableSections(table.rows);
 const sectioned = cohorts !== undefined;
 const sections = cohorts ?? [{ setting: undefined, rows: table?.rows ?? [] }];
 const sentence = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
-const review = reviewStatus(catalogue.topic);
+const studyPage =
+  valve?.sizes.some((size) => size.values.some((value) => value.studyObservation !== undefined)) ?? false;
+const review = studyPage ? { reviewed: false, label: 'Not yet clinically reviewed' } : reviewStatus(catalogue.topic);
 const context = crumbs.map((c) => c.label).join(' › ');
 const listed =
   page.kind === 'position'
@@ -97,6 +100,7 @@ const description = catalogueDescription({
   model: page.kind === 'model',
   sources,
   reviewed: review.reviewed,
+  supplemental: sources.some(isProstheticEvidence),
 });
 const reference = {
   breadcrumbs: [{ name: 'Home', path: withBase(base, '/') }, ...crumbs.map((c) => ({ name: c.label, path: c.href }))],
@@ -158,6 +162,9 @@ const reference = {
             <a href={href([position.id, group.id, manufacturer.id, slugOf(m.id)])}>
               <span class="topic-list__title">{m.name}</span>
               {m.typeLabel !== undefined && <span class="topic-list__meta">{m.typeLabel}</span>}
+              {m.sizes.some((size) => size.values.some((value) => value.studyObservation !== undefined)) && (
+                <span class="topic-list__meta">Supplemental studies · Not yet clinically reviewed</span>
+              )}
             </a>
           </li>
         ))}
@@ -168,6 +175,13 @@ const reference = {
         <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
           {review.label}
         </p>
+        {studyPage && (
+          <p class="note">
+            Supplemental study observations, not society-endorsed normal values or clinical thresholds. Match exact
+            model, cohort and visit. Do not use these data alone to diagnose prosthetic dysfunction or
+            patient–prosthesis mismatch.
+          </p>
+        )}
         <p data-pagefind-meta="sizes" hidden data-pagefind-ignore>
           {sizeIndex(table.rows)}
         </p>
@@ -176,7 +190,10 @@ const reference = {
           {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
         </p>
         <div class="table-scroll" role="region" aria-label={`${valve.name} by size (scrollable table)`} tabindex="0">
-          <table class="grading-table catalogue-table" aria-label={`${valve.name}: normal values by size`}>
+          <table
+            class="grading-table catalogue-table"
+            aria-label={`${valve.name}: ${studyPage ? 'supplemental study observations' : 'normal values'} by size`}
+          >
             <thead>
               <tr>
                 <th scope="col">Size</th>
@@ -201,6 +218,7 @@ const reference = {
                   <tr id={row.id}>
                     <th scope="row">
                       {row.size}
+                      {row.studyEvidence && <span class="population">Draft · Not yet clinically reviewed</span>}
                       {!sectioned && row.setting !== undefined && <span class="population">{row.setting}</span>}
                     </th>
                     {row.cells.map((cell) =>
@@ -235,8 +253,9 @@ const reference = {
           </ol>
         )}
         <p class="catalogue__meta">
-          Values as published (mean ± SD, median (interquartile range) or limit); – not reported. Manufacturer and model
-          as printed in the source.
+          {studyPage
+            ? 'Study observations as reported: mean ± SD, median (interquartile range), mean only, or explicitly labelled model estimate; – not reported. Counts are labelled by denominator; absence of a count means it was not verified. These are not approved reference limits.'
+            : 'Values as published (mean ± SD, median (interquartile range) or limit); – not reported. Manufacturer and model as printed in the source.'}
         </p>
         <div class="source-chips">
           {citations.map(({ source, locators }) =>
@@ -244,7 +263,13 @@ const reference = {
               <details class="source-chip">
                 <summary>
                   <span class="visually-hidden">Source: </span>
-                  <SocietyBadge issuers={source.issuers} />
+                  {isProstheticEvidence(source) ? (
+                    <span class="society-badge" data-tone="other">
+                      {source.type === 'prosthetic-primary-study' ? 'Primary study' : 'Manufacturer IFU'}
+                    </span>
+                  ) : (
+                    <SocietyBadge issuers={source.issuers} />
+                  )}
                   <span>
                     {source.shortTitle ?? source.title} · {locators.join('; ')}
                   </span>
@@ -253,6 +278,14 @@ const reference = {
                   <p>
                     {source.title}. <em>{source.journal}</em> {source.year}.
                   </p>
+                  {source.limitations !== undefined && <p>{source.limitations}</p>}
+                  {source.url !== undefined && isProstheticEvidence(source) && (
+                    <p>
+                      <a href={source.url} rel="noopener" target="_blank">
+                        Original source<span class="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
                   {source.doi !== undefined && (
                     <p>
                       <a href={`https://doi.org/${source.doi}`} rel="noopener" target="_blank">

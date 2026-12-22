@@ -338,3 +338,19 @@ describe('size row anchors (audit 20)', () => {
     expect(tableSections(blocks.slice(0, 2))).toBeUndefined();
   });
 });
+
+it('formats draft study observations with exact denominator and cohort, distinguishing estimates', () => {
+  const obs = value({
+    statistic: 'model-estimate',
+    value: 8.9,
+    published: { value: '8.9' },
+    setting: 'Early postimplant',
+    studyObservation: { reviewStatus: 'draft', visit: 'Early postimplant', implantedN: 88 },
+  });
+  const table = modelTable(valve({ sizes: [{ size: '23', values: [obs] }] }), PARAMETERS);
+  expect(table.rows[0]).toMatchObject({
+    studyEvidence: true,
+    setting: 'Early postimplant',
+    cells: [{ text: 'Model estimate: 8.9 (implants n=88)' }],
+  });
+});

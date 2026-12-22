@@ -16,6 +16,14 @@ const validate = (text: string, file = 'content/sources/esc-eacts-2025-vhd.yaml'
   validateContentFile('source', file, text);
 
 describe('validateContentFile(source)', () => {
+  it('requires a link and limitations for supplemental studies', () => {
+    const study = VALID_SOURCE.replace('type: guideline', 'type: prosthetic-primary-study');
+    expect(validate(study).problems).toContainEqual(
+      expect.objectContaining({ message: "missing required property 'limitations'" }),
+    );
+    expect(validate(study + 'limitations: Selected cohort.\n').problems).toEqual([]);
+  });
+
   it('accepts a valid source', () => {
     expect(validate(VALID_SOURCE).problems).toEqual([]);
   });
@@ -65,7 +73,7 @@ describe('validateContentFile(source)', () => {
     [
       'type: guideline',
       'type: blog',
-      "type must be one of: guideline, recommendation, consensus-statement, position-statement, focused-update, standardized-definitions, z-score-dataset (got 'blog')",
+      "type must be one of: guideline, recommendation, consensus-statement, position-statement, focused-update, standardized-definitions, z-score-dataset, prosthetic-primary-study, prosthetic-manufacturer-ifu (got 'blog')",
     ],
   ])('rejects %s replaced by %s', (from, to, message) => {
     expect(validate(VALID_SOURCE.replace(from, to)).problems).toEqual([expect.objectContaining({ message })]);

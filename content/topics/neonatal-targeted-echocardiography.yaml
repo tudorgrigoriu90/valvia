@@ -185,3 +185,12 @@ blocks:
           source: ase-2024-targeted-neonatal-echo
           locator:
             page: '188'
+  - id: duct-dependent-anatomy
+    type: note
+    tag: METH
+    title: Exclude duct-dependent structural disease
+    text: Initial comprehensive targeted assessment for suspected PDA significance, particularly infants born before 28 weeks, must evaluate major CHD including duct-dependent systemic or pulmonary flow. Assess anatomy, duct size and flow pattern with pulmonary overcirculation and systemic hypoperfusion. Incomplete arch assessment or suspected CHD warrants timely paediatric cardiology assessment; a right-to-left ductal signal alone does not establish isolated PH or suitability for closure.
+    citation:
+      source: ase-2024-targeted-neonatal-echo
+      locator:
+        page: 177, 183, 188

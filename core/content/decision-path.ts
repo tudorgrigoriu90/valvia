@@ -28,6 +28,30 @@ export interface BranchCondition {
   answer: string;
 }
 
+/** Empty is deliberately an invalid guard, never a permissive one. */
+export function parseBranchConditions(value: string | undefined, guarded: boolean): BranchCondition[] | undefined {
+  if (value === undefined) return guarded ? [] : undefined;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed) || parsed.length === 0) return [];
+    const conditions: BranchCondition[] = [];
+    for (const entry of parsed as unknown[]) {
+      if (typeof entry !== 'object' || entry === null || !('node' in entry) || !('answer' in entry)) return [];
+      if (
+        typeof entry.node !== 'string' ||
+        entry.node === '' ||
+        typeof entry.answer !== 'string' ||
+        entry.answer === ''
+      )
+        return [];
+      conditions.push({ node: entry.node, answer: entry.answer });
+    }
+    return conditions;
+  } catch {
+    return [];
+  }
+}
+
 export interface DecisionGraph<N extends DecisionNode = DecisionNode> {
   start: string;
   nodes: readonly N[];
@@ -72,7 +96,10 @@ export function walkPath<N extends DecisionNode>(graph: DecisionGraph<N>, answer
   const given = new Map<string, string | undefined>();
   const offered = (question: N): number[] =>
     (question.branches ?? []).flatMap((branch, index) =>
-      (branch.onlyIf ?? []).every((condition) => given.get(condition.node) === condition.answer) ? [index] : [],
+      branch.onlyIf === undefined ||
+      (branch.onlyIf.length > 0 && branch.onlyIf.every((condition) => given.get(condition.node) === condition.answer))
+        ? [index]
+        : [],
     );
   let node = find(graph.start);
   for (;;) {

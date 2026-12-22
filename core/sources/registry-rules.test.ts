@@ -164,3 +164,32 @@ describe('checkSourceRegistry: supersession', () => {
     ]);
   });
 });
+
+describe('prosthetic source exception', () => {
+  const supplemental = source({
+    id: 'study',
+    type: 'prosthetic-primary-study',
+    issuers: ['JCS'],
+    url: 'https://example.test',
+    limitations: 'Observational cohort',
+  });
+  it('allows only the two specific supplemental evidence types without a society issuer', () => {
+    expect(checkSourceRegistry([supplemental])).toEqual([]);
+    expect(checkSourceRegistry([{ ...supplemental, type: 'prosthetic-manufacturer-ifu' }])).toEqual([]);
+  });
+  it('cannot supersede a society source', () => {
+    const current = source({ id: 'older', status: 'superseded', supersededBy: 'study' });
+    expect(checkSourceRegistry([current, supplemental])).toContainEqual(
+      expect.objectContaining({
+        rule: 'source-supersession',
+        message: 'supplemental prosthetic evidence cannot supersede a society document',
+      }),
+    );
+  });
+  it('cannot authorize a z-score dataset even with a society issuer', () => {
+    const dataset = source({ id: 'z', type: 'z-score-dataset', citedBy: ['study'] });
+    expect(checkSourceRegistry([dataset, { ...supplemental, issuers: ['ASE'] }])).toContainEqual(
+      expect.objectContaining({ rule: 'source-allowlist', sourceId: 'z' }),
+    );
+  });
+});

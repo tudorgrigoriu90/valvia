@@ -85,6 +85,16 @@ blocks:
           locator:
             table: '8'
             page: '998'
+  - id: normal-thickness-constriction
+    type: note
+    tag: METH
+    title: Constrictive physiology can occur with normal thickness
+    text: Use preserved/increased medial e′ with respirophasic septal shift and expiratory hepatic vein diastolic reversal alongside inflow and tissue velocities. Normal pericardial thickness does not exclude constriction. CT defines thickness/calcification, CMR assesses inflammation and ventricular interaction; persistent discordance may require invasive confirmation. Inflammation and constrictive physiology are separate questions.
+    citation:
+      source: ase-2013-pericardial-disease
+      locator:
+        table: '8'
+        page: 992–995
   - id: differentiation
     type: note
     tag: METH
@@ -129,8 +139,7 @@ blocks:
           kind: decision
           text: Concomitant pericarditis?
           detail: >-
-            Empirical anti-inflammatory therapy is warranted only with evidence of pericarditis (clinical criteria,
-            biomarkers and/or imaging).
+            Empirical anti-inflammatory therapy is warranted only with evidence of pericarditis (clinical criteria, biomarkers and/or imaging).
           branches:
             - { label: 'Yes', to: anti-inflammatory }
             - { label: 'No', to: pericardiectomy }

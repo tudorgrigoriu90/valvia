@@ -1,0 +1,221 @@
+id: mitral-edwards-perimount-6900
+name: 'Carpentier-Edwards PERIMOUNT 6900'
+manufacturer: 'Edwards'
+model: 'PERIMOUNT 6900'
+position: mitral
+type: bioprosthetic-stented
+aliases: ['6900']
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.7
+        sd: 1.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 3
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.5
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 1
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.2
+        sd: 1.7
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 23
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.9
+        sd: 0.9
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 17
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 4.2
+        sd: 1.7
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 36
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 3.1
+        sd: 0.9
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 22
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 3.6
+        sd: 1.0
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 23
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.5
+        sd: 0.7
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 25
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+  - size: '33'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 7.5
+        sd: 5.8
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 3
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 3.0
+        sd: 1.2
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Edwards mitral IFU 2024: Early'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early'
+          reviewStatus: draft
+          measurementN: 5
+        caveats:
+          - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
+          - 'Study acquisition: TTE and some TEE.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-mitral-ifu-2024
+          locator:
+            table: '9'

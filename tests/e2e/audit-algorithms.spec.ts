@@ -37,6 +37,8 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
     const algorithm = tree(page, 'algorithm');
     const cards = algorithm.locator('[data-dt-path] > .dt-card');
     await answer(algorithm, 'No');
+    await answer(algorithm, 'No');
+    await answer(algorithm, 'Yes');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Asymptomatic patients only');
     await expect(cards.last()).toHaveAttribute('data-dt-node', 'surveillance');
@@ -49,7 +51,12 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
 
   test('the whole flowchart labels the restriction', async ({ page }) => {
     await page.goto(url);
-    await expect(page.locator('section#algorithm .fc-only-if')).toHaveText('Only when “Symptoms?” was answered “No”');
+    const restrictions = page.locator('section#algorithm .fc-only-if');
+    await expect(restrictions).toHaveCount(2);
+    await expect(restrictions.filter({ hasText: '“LVEF <50% without another cause?” was answered “No”' })).toHaveCount(
+      1,
+    );
+    await expect(restrictions.filter({ hasText: '“Symptoms?” was answered “No”' })).toHaveCount(2);
   });
 });
 
@@ -151,6 +158,40 @@ test.describe('audit 21: a draft algorithm never shows a recommendation class as
     const whole = page.locator('section#algorithm .fc-whole');
     const classes = whole.locator('.fc-class');
     await expect(classes).not.toHaveCount(0);
-    await expect(whole.locator('.fc-draft')).toHaveCount(await classes.count());
+    await expect(whole.locator('.fc-outcome:not(:has(.fc-draft))')).toHaveCount(0);
   });
+});
+
+test('follow-up F01: otherwise unexplained low LVEF withholds routine surveillance', async ({ page }) => {
+  await page.goto('valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/');
+  const algorithm = tree(page, 'algorithm');
+  await answer(algorithm, 'No');
+  await answer(algorithm, 'Yes');
+  await expect(
+    algorithm
+      .locator('[data-dt-path] [data-dt-node="heart-team"]')
+      .getByRole('button', { name: 'Asymptomatic patients only' }),
+  ).toBeHidden();
+});
+
+test('follow-up F02: contradictory marker selections stop without a recommendation', async ({ page }) => {
+  await page.goto(
+    'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/',
+  );
+  const algorithm = tree(page, 'algorithm');
+  for (const label of ['No', 'No', 'Yes', 'No', 'No (conflicting earlier answer)']) await answer(algorithm, label);
+  await expect(algorithm.locator('[data-dt-path] > [data-dt-node="marker-conflict"]')).toBeVisible();
+  await expect(algorithm.locator('[data-dt-path] > [data-dt-node="watchful-waiting"]')).toHaveCount(0);
+});
+
+test('follow-up F06: removed clinical text does not persist in a visual fade copy', async ({ page }) => {
+  await page.goto('pericardial-disease/cardiac-tamponade/');
+  const algorithm = tree(page, 'esc-management');
+  await answer(algorithm, 'Yes, stable');
+  await answer(algorithm, 'Less than 6 points');
+  const staleCopies = await algorithm.evaluate((root) => {
+    root.querySelector<HTMLButtonElement>('[data-dt-path] [data-dt-node="stability"] [data-dt-choice="1"]')?.click();
+    return root.querySelectorAll('.dt-ghost, [data-dt-path] [data-dt-node="postpone"]').length;
+  });
+  expect(staleCopies).toBe(0);
 });

@@ -27,3 +27,12 @@ blocks:
           source: ase-2022-hcm
           locator:
             page: '543'
+  - id: gradient-quality
+    type: note
+    tag: METH
+    title: Gradient must be attributable to LVOT obstruction
+    text: Confirm the gradient belongs to the LVOT rather than a high-velocity MR envelope; record site, rest/provocation and symptoms.
+    citation:
+      source: ase-2022-hcm
+      locator:
+        page: 543–545, 549

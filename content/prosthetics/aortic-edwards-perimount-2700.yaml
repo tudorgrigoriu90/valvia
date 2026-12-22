@@ -1,0 +1,278 @@
+id: aortic-edwards-perimount-2700
+name: 'Carpentier-Edwards PERIMOUNT 2700'
+manufacturer: 'Edwards'
+model: 'PERIMOUNT 2700'
+position: aortic
+type: bioprosthetic-stented
+aliases: ['2700']
+sizes:
+  - size: '19'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.80
+        sd: 0.49
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 12
+          groupN: 12
+          meanFollowupMonths: 28.6
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 32.22
+        sd: 11.08
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 12
+          groupN: 12
+          meanFollowupMonths: 28.6
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+  - size: '21'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.56
+        sd: 0.46
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 21
+          groupN: 22
+          meanFollowupMonths: 34.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 27.04
+        sd: 10.49
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 21
+          groupN: 22
+          meanFollowupMonths: 34.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+  - size: '23'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.36
+        sd: 0.42
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 15
+          groupN: 15
+          meanFollowupMonths: 36.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 23.00
+        sd: 7.30
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 15
+          groupN: 15
+          meanFollowupMonths: 36.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+  - size: '25'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.15
+        sd: 0.56
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 7
+          groupN: 8
+          meanFollowupMonths: 39.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 19.50
+        sd: 8.16
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 7
+          groupN: 8
+          meanFollowupMonths: 39.9
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+  - size: '27'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.09
+        sd: 0.27
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 3
+          groupN: 3
+          meanFollowupMonths: 31.4
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 17.60
+        sd: 4.70
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 3
+          groupN: 3
+          meanFollowupMonths: 31.4
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+  - size: '29'
+    values:
+      - parameter: av-peak-velocity
+        statistic: mean-sd
+        mean: 2.08
+        sd: 0.1
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 3
+          groupN: 3
+          meanFollowupMonths: 15.3
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'
+      - parameter: aortic-peak-gradient
+        statistic: mean-sd
+        mean: 14.4
+        sd: 0.58
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Edwards aortic IFU 2024: Variable follow-up'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Variable follow-up'
+          reviewStatus: draft
+          measurementN: 3
+          groupN: 3
+          meanFollowupMonths: 15.3
+        caveats:
+          - 'Table 3 reports total N separately from metric n; timing is average months after operation.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-edwards-aortic-ifu-2024
+          locator:
+            table: '3'

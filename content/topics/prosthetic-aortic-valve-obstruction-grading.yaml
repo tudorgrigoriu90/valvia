@@ -134,6 +134,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Flow dependent; valid with normal stroke volume (50–90 mL) and flow rate (200–300 mL/s).
+          - Table 5 prints 3–4 m/s and ≥4 m/s in adjacent grades. At exactly 4.00 m/s the boundary is ambiguous; no single grade is assigned here pending clinical review.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -269,6 +270,16 @@ blocks:
       locator:
         table: '5'
         page: '19'
+  - id: serial-bioprosthesis
+    type: note
+    tag: METH
+    title: Compare serial studies
+    text: Refer to the bioprosthetic valve dysfunction topic for paired baseline-to-follow-up gradient, EOA/DVI and intraprosthetic regurgitation criteria. Absolute values alone can miss serial deterioration, which does not by itself establish structural degeneration.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: '12'
+        page: '4697'
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -320,18 +331,13 @@ blocks:
           stop: true
           text: No classification from Valvia for these measurements
           detail: >-
-            The figure has no box for this combination; values are not rounded into a band. Check the measurements (an
-            improperly placed PW Doppler sample volume changes both DVI and EOA) and integrate at least one flow-dependent
-            (velocity or mean gradient) and one flow-independent (EOA or DVI) parameter, as in Table 5.
+            The figure has no box for this combination; values are not rounded into a band. Check the measurements (an improperly placed PW Doppler sample volume changes both DVI and EOA) and integrate at least one flow-dependent (velocity or mean gradient) and one flow-independent (EOA or DVI) parameter, as in Table 5.
         - id: normal
           kind: outcome
-          text: Normal AVR
-          items: ['Indexed EOA >0.85 cm²/m²: high-flow state', 'Indexed EOA <0.85 cm²/m²: patient–prosthesis mismatch']
+          stop: true
+          text: Early-peaking contour with DVI ≥0.30 — indexed EOA interpretation requires review
           detail: >-
-            The figure's 0.85 cm²/m² split ignores body size and equality. Patient–prosthesis mismatch criteria (Table 7,
-            p. 20): normal >0.85, moderate 0.85–0.66, severe ≤0.65 cm²/m² if BMI <30 kg/m²; >0.70, 0.70–0.56, ≤0.55 cm²/m²
-            if BMI ≥30 kg/m²; only when valve structure and motion are normal and the measured EOA is within 1 SD of the
-            reference EOA. A high-flow state needs corroboration.
+            The figure's 0.85 cm²/m² split ignores body size and equality. Patient–prosthesis mismatch criteria (Table 7, p. 20): normal >0.85, moderate 0.85–0.66, severe ≤0.65 cm²/m² if BMI <30 kg/m²; >0.70, 0.70–0.56, ≤0.55 cm²/m² if BMI ≥30 kg/m²; only when valve structure and motion are normal and the measured EOA is within 1 SD of the reference EOA. A high-flow state needs corroboration. Figure 13 source context only (not a classification): indexed EOA >0.85 cm²/m² suggests high flow and <0.85 cm²/m² suggests mismatch. Do not apply this isolated split.
         - id: possible-stenosis
           kind: outcome
           text: Possible stenosis
@@ -351,9 +357,6 @@ blocks:
         - Stenosis is further substantiated by comparing the EOA with reference values for the same valve type and size.
         - 'Mechanical valve motion: fluoroscopy and CT before TEE. Aetiology of valve stenosis: CT angiography and TEE before CMR.'
         - >-
-          An improperly placed PW Doppler sample volume affects both DVI and EOA: too close to the valve increases them, too
-          far (apical) decreases them.
+          An improperly placed PW Doppler sample volume affects both DVI and EOA: too close to the valve increases them, too far (apical) decreases them.
         - >-
-          AT, acceleration time; AVR, aortic valve replacement; CMR, cardiac magnetic resonance; CT, computed tomography; DVI,
-          Doppler velocity index; EOA, effective orifice area; ET, ejection time; LVOT, left ventricular outflow tract; PW,
-          pulsed-wave; TEE, transoesophageal echocardiography.
+          AT, acceleration time; AVR, aortic valve replacement; CMR, cardiac magnetic resonance; CT, computed tomography; DVI, Doppler velocity index; EOA, effective orifice area; ET, ejection time; LVOT, left ventricular outflow tract; PW, pulsed-wave; TEE, transoesophageal echocardiography.

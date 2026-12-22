@@ -60,7 +60,7 @@ blocks:
     type: note
     tag: CRIT
     title: 'Definition and relatives'
-    text: 'DCM is LV dilatation with global or regional systolic dysfunction not explained solely by loading conditions or CAD. LV dilatation with normal EF is called isolated LV dilatation. In relatives, isolated LV dilatation with preserved function, or a familial causative variant, suffices for a diagnosis of DCM. Predominant RV involvement should prompt consideration of ARVC.'
+    text: 'In relatives, describe the cardiac phenotype separately from a familial pathogenic or likely pathogenic variant. A phenotype-negative carrier is not automatically diagnosed with overt DCM; arrange appropriate family surveillance. Isolated LV dilatation in a family may be meaningful after excluding abnormal loading, CAD and physiological remodelling. A variant of uncertain significance is not a causative familial result. The exact wording of section 7.2.1.2 requires inherited-cardiomyopathy review.'
     citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.2.1', page: '3562' } }
   - id: ndlvc
     type: note

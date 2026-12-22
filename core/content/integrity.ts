@@ -4,6 +4,7 @@ import type { SourceDocument } from '../../schema/generated/source';
 import type { TopicNode } from '../../schema/generated/topic';
 import { valuesOf, type Block } from '../values/topic-rules';
 import { checkFlowchart } from './flowchart';
+import { isProstheticEvidence } from '../sources/registry-rules';
 import type { PathSegment } from './yaml';
 
 export interface IntegrityFinding {
@@ -212,6 +213,15 @@ export function checkIntegrity(
             path: citation.path,
             rule: 'citation-reference',
             message: `citation refers to unknown source '${citation.source}'`,
+          });
+        }
+        const source = sources.get(citation.source);
+        if (source !== undefined && isProstheticEvidence(source)) {
+          findings.push({
+            topicId: topic.id,
+            path: citation.path,
+            rule: 'citation-reference',
+            message: 'supplemental prosthetic evidence can only be cited in the prosthetic catalogue',
           });
         }
       }

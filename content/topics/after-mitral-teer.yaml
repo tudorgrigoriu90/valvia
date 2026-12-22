@@ -8,6 +8,16 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: pisa-not-applicable
+    type: note
+    tag: METH
+    title: 2D PISA is inapplicable after edge-to-edge repair
+    text: Multiple orifices, non-hemispheric convergence and shadowing make 2D PISA EROA and PISA-derived regurgitant volume unsuitable. Independent volumetric measurements are distinct. Integrate device attachment, residual jet distribution, appropriate 3D assessment, pulmonary venous flow, haemodynamics and independent volumetric measurements if valid. Refer to the broader cited source table for non-TEER contexts.
+    citation:
+      source: ase-2019-regurgitation-after-percutaneous-interventions
+      locator:
+        table: '7'
+        page: '457'
   - id: residual-mr
     type: grading-table
     tag: GRADE
@@ -110,58 +120,6 @@ blocks:
         caveats:
           - 'Mild and moderate: single jet. Severe: any jet, or two or more moderate jets.'
           - '3D planimetry by colour Doppler; needs further validation.'
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '7'
-            page: '457'
-      - parameter: eroa
-        context: grading
-        grade: Mild
-        operator: '<'
-        value: 0.2
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - Not recommended after edge-to-edge repair or in paravalvular regurgitation.
-          - By PISA.
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '7'
-            page: '457'
-      - parameter: eroa
-        context: grading
-        grade: Moderate
-        operator: range
-        min: 0.2
-        max: 0.39
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - Not recommended after edge-to-edge repair or in paravalvular regurgitation.
-          - By PISA.
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '7'
-            page: '457'
-      - parameter: eroa
-        context: grading
-        grade: Severe
-        operator: '>='
-        value: 0.4
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - Not recommended after edge-to-edge repair or in paravalvular regurgitation.
-          - By PISA.
         citation:
           source: ase-2019-regurgitation-after-percutaneous-interventions
           locator:

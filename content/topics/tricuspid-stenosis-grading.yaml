@@ -67,6 +67,16 @@ blocks:
           locator:
             table: '10'
             page: '19'
+  - id: ts-source-boundary
+    type: note
+    tag: METH
+    title: Mean gradient and source-specific endpoint
+    text: 2009 EAE/ASE describes mean gradient ≥5 mmHg as suggestive of haemodynamically significant TS; ESC/EACTS 2025 describes severe TS at >5 mmHg at normal heart rate. Record rate/rhythm, account for respiration by averaging or end-expiratory acquisition, and average ≥5 cycles in AF. Tachycardia, flow and concurrent TR affect the gradient.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        section: '12.2'
+        page: 4687–4688
   - id: supportive
     type: criteria-checklist
     tag: CRIT

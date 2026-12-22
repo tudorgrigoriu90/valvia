@@ -130,3 +130,21 @@ test('shows tricuspid prostheses: surgical by model and size, transcatheter ViV/
     '0.96 ± 0.18',
   ]);
 });
+
+test('draft supplemental model clearly distinguishes study and visit, denominators, and original source', async ({
+  page,
+}) => {
+  await page.goto(`${CATALOGUE}aortic/bioprosthetic/edwards/magna-ease-3300tfx/`);
+  await expect(page.getByText('Not yet clinically reviewed', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Supplemental study observations, not society-endorsed normal values/)).toBeVisible();
+  const year = page.getByRole('row', { name: /23 mm.*Tsui 2022: 1 year/ });
+  await expect(year).toContainText('12.2 ± 5.00 (measurement n=90)');
+  await expect(year).toContainText('1.6 ± 0.37 (measurement n=82)');
+  await expect(page.locator('.source-chip summary').first()).toContainText('Primary study');
+  await page.locator('.source-chip summary').first().click();
+  await expect(page.getByRole('link', { name: /Original source/ }).first()).toBeVisible();
+  await page.goto(`${CATALOGUE}aortic/transcatheter/edwards/sapien-3-ultra-resilia/`);
+  await expect(page.getByRole('row', { name: /29 mm/ })).toContainText('2.32 (1.74–2.90) (group n=2)');
+  await page.goto(`${CATALOGUE}aortic/bioprosthetic/abbott/epic-max/`);
+  await expect(page.getByRole('row', { name: /23 mm/ })).toContainText('Model estimate: 8.9 (implants n=88)');
+});

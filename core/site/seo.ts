@@ -60,12 +60,16 @@ export interface CatalogueDescriptionInput {
   /** Sizes on a model page; the listed groups, manufacturers or models otherwise. */
   items: readonly string[];
   model: boolean;
+  supplemental?: boolean;
   sources: readonly SourceRef[];
   reviewed: boolean;
 }
 
 export function catalogueDescription(input: CatalogueDescriptionInput): string {
   const from = sourceLabel(input.sources);
+  if (input.supplemental === true) {
+    return `${subject(input.title, input.context)}: prosthetic valve Doppler study observations from ${from}. Supplemental evidence not yet clinically reviewed; not normal reference limits. Verify the original sources.`;
+  }
   const lead = input.model
     ? `${subject(input.title, input.context)}: normal prosthetic valve Doppler values by size (${items(input.items)}) from ${from}.`
     : `${subject(input.title, input.context)}: ${items(input.items)}. Normal prosthetic valve Doppler values by model and size from ${from}.`;

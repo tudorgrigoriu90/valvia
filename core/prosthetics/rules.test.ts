@@ -164,3 +164,43 @@ describe('checkProsthetic (TS-02.2.8)', () => {
     ]);
   });
 });
+
+describe('supplemental study scope', () => {
+  const source: SourceDocument = {
+    id: 'study',
+    title: 'Study',
+    issuers: ['JCS'],
+    type: 'prosthetic-primary-study',
+    year: 2022,
+    status: 'current',
+    url: 'https://example.test',
+    limitations: 'Observational',
+  };
+  const sources = new Map([...SOURCES, ['study', source]]);
+  const observation = value({
+    citation: { source: 'study', locator: { table: '4' } },
+    setting: '1 year',
+    studyObservation: { visit: '1 year', reviewStatus: 'draft', measurementN: 8, groupN: 9 },
+  });
+  const inspect = (v: ExpectedValue) => checkProsthetic(valve(v), PARAMETERS, sources);
+  it('accepts explicitly drafted study evidence only in a cohort', () => {
+    expect(inspect(observation)).toEqual([]);
+    expect(inspect(value({ citation: { source: 'study', locator: { table: '4' } } }))).toContainEqual(
+      expect.objectContaining({ rule: 'citation-reference' }),
+    );
+    expect(
+      inspect({
+        ...observation,
+        studyObservation: { visit: '1 year', reviewStatus: 'draft', measurementN: 10, groupN: 9 },
+      }),
+    ).toContainEqual(expect.objectContaining({ rule: 'value-range' }));
+  });
+  it('rejects study-derived thresholds or non-study sources on study rows', () => {
+    expect(inspect({ ...observation, statistic: 'threshold', operator: '<', value: 1 })).toContainEqual(
+      expect.objectContaining({ rule: 'citation-reference' }),
+    );
+    expect(
+      inspect({ ...observation, citation: { source: 'ase-2024-prosthetic', locator: { table: 'A4' } } }),
+    ).toContainEqual(expect.objectContaining({ rule: 'citation-reference' }));
+  });
+});

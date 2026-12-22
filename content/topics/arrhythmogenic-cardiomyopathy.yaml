@@ -24,3 +24,13 @@ blocks:
     title: 'ARVC definition (ESC 2023)'
     text: 'ARVC is predominantly RV dilatation and/or dysfunction with histological involvement and/or ECG abnormalities, according to published consensus criteria (RV global or regional dysfunction, fibro-fatty replacement, ECG features, RV-origin arrhythmia, family history or pathogenic variants). LV involvement is common and may exceed RV involvement. The guideline does not use arrhythmogenic cardiomyopathy as a separate subtype and gives no numeric imaging criteria in the main text.'
     citation: { source: esc-2023-cardiomyopathies, locator: { section: '3.2.4', page: '3516' } }
+  - id: arvc-imaging
+    type: note
+    tag: METH
+    title: Structural and functional imaging criteria
+    text: Assess regional RV akinesia, dyskinesia or bulging together with RV dilatation or impaired function. CMR is preferred for evaluating the structural/functional criterion and for contrast-enhanced assessment of LV involvement. Isolated RV enlargement or a strain pattern is not diagnostic. Integrate arrhythmia, ECG, pedigree and genetics; consider physiological adaptation, myocarditis and sarcoidosis.
+    citation:
+      source: esc-2023-cardiomyopathies
+      locator:
+        section: 7.4.1.3–7.4.1.6
+        page: '3569'

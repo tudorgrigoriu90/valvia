@@ -134,7 +134,12 @@ blocks:
           text: AF or SPAP at rest >50 mmHg?
           branches:
             - { label: 'Yes', to: surgery-class-iia }
-            - { label: 'No', to: la-dilatation }
+            - { label: 'No', to: la-dilatation, onlyIf: [{ node: three-of, answer: 'No' }] }
+            - {
+                label: 'No (conflicting earlier answer)',
+                to: marker-conflict,
+                onlyIf: [{ node: three-of, answer: 'Yes' }],
+              }
         - id: la-dilatation
           kind: decision
           text: Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair?
@@ -185,6 +190,11 @@ blocks:
           kind: outcome
           text: Other options
           items: [TMVI if feasible, High-risk surgery in selected patients, Medical treatment]
+        - id: marker-conflict
+          kind: outcome
+          stop: true
+          text: Conflicting marker selections
+          detail: At least three of the four markers cannot coexist with both AF and elevated resting SPAP absent. Revisit the earlier marker answer; no recommendation is established.
         - { id: watchful-waiting, kind: outcome, text: Watchful waiting }
       notes:
         - >-

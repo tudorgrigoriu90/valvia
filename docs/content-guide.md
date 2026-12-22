@@ -25,7 +25,7 @@ flowchart LR
 
 ## 2. Sources
 
-- Only ESC (incl. EACVI) and ASE documents; registry rules reject others (`npm run validate:content`).
+- Only ESC (incl. EACVI) and ASE documents for topic guidance; registry rules reject others (`npm run validate:content`). A narrow 2026-12-22 exception permits `prosthetic-primary-study` and `prosthetic-manufacturer-ifu` in the prosthetic catalogue only, with original URL, source limitations, exact model, cohort-specific `setting`, visit, and `studyObservation.reviewStatus: draft`. Show the metric-specific measurement n, group n and implant count separately when reported. Never put these into thresholds or PPM calculation, and never convert an unreviewed cohort into a normal reference range.
 - Register each document once in `content/sources/<id>.yaml` with metadata from its **PubMed record** (title, journal,
   DOI, PMID in `notes`). Never type metadata from memory.
 - If the PDF you read is a different publication of the same document (JASE vs EHJ-CVI), register the one whose

@@ -90,7 +90,7 @@
         },
         "statistic": {
           "description": "How the source reports the value: mean-sd (mean ± SD), mean (no SD reported), median-iqr (median with interquartile range) or threshold (operator + value, e.g. '< 15').",
-          "enum": ["mean-sd", "mean", "median-iqr", "threshold"]
+          "enum": ["mean-sd", "mean", "median-iqr", "threshold", "model-estimate"]
         },
         "mean": {
           "type": "number"
@@ -128,7 +128,24 @@
           "$ref": "common.schema.json#/$defs/text"
         },
         "population": {
-          "$ref": "common.schema.json#/$defs/populationQualifiers"
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/populationQualifiers"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ageGroup", "cohortDescription"],
+              "properties": {
+                "ageGroup": {
+                  "const": "mixed-study-cohort"
+                },
+                "cohortDescription": {
+                  "$ref": "common.schema.json#/$defs/text"
+                }
+              }
+            }
+          ]
         },
         "caveats": {
           "description": "Footnotes printed with the value, e.g. 'Limited data, no SD reported.'",
@@ -140,6 +157,36 @@
         },
         "citation": {
           "$ref": "common.schema.json#/$defs/citation"
+        },
+        "studyObservation": {
+          "description": "Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visit", "reviewStatus"],
+          "properties": {
+            "visit": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "reviewStatus": {
+              "const": "draft"
+            },
+            "measurementN": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "groupN": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "implantedN": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "meanFollowupMonths": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
         }
       },
       "allOf": [
@@ -228,6 +275,50 @@
               "q3": false,
               "operator": true,
               "value": true
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "statistic": {
+                "const": "model-estimate"
+              }
+            },
+            "required": ["statistic"]
+          },
+          "then": {
+            "required": ["value", "studyObservation"],
+            "properties": {
+              "mean": false,
+              "sd": false,
+              "median": false,
+              "q1": false,
+              "q3": false,
+              "operator": false,
+              "value": true,
+              "studyObservation": true
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population": {
+                "type": "object",
+                "properties": {
+                  "ageGroup": {
+                    "const": "mixed-study-cohort"
+                  }
+                }
+              }
+            },
+            "required": ["population"]
+          },
+          "then": {
+            "required": ["studyObservation"],
+            "properties": {
+              "studyObservation": true
             }
           }
         }

@@ -116,7 +116,7 @@ blocks:
     type: note
     tag: METH
     title: When dobutamine stress remains inconclusive
-    text: 'If the gradient stays below 40 mmHg and the AVA below 1.0 cm² at peak stress, the guideline uses the projected AVA at a normal flow rate (250 mL/s), or the aortic valve calcium score by CT. A projected AVA below 1 cm² indicates severe stenosis; the estimate may not be reliable when flow increases by less than 20%.'
+    text: 'Projected AVA at normal mean flow (250 mL/s) is distinct from stroke-volume reserve. If mean flow rate (SV divided by LV ejection time) rises by less than 20%, or cannot be measured reliably, projected AVA alone should not determine severity. Narrative <1.0 cm² versus Figure 17 ≤1.0 cm² is unresolved at equality; use integrated assessment and CT calcium scoring as appropriate.'
     citation:
       source: eacvi-ase-2017-stress-echo-non-ischaemic
       locator:
@@ -145,30 +145,52 @@ blocks:
           kind: decision
           text: Increase in stroke volume (ΔSV)?
           branches:
-            - { label: '≥20%: LV flow reserve', to: reserve-result }
-            - { label: '<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)', to: projected-ava }
+            - label: '≥20%: LV flow reserve'
+              to: reserve-result
+            - label: '<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)'
+              to: flow-rate-check
+            - label: Other discordant or incomplete results
+              to: indeterminate
         - id: reserve-result
           kind: decision
           text: Peak-stress MPG and AVA?
           branches:
-            - { label: 'MPG ≥40 mmHg (± AVA ≤1.0 cm²)', to: true-severe }
-            - { label: 'MPG <40 mmHg and AVA >1.0 cm²', to: pseudo-severe }
-            - { label: 'MPG <40 mmHg and AVA ≤1.0 cm²', to: projected-ava }
+            - label: MPG ≥40 mmHg and AVA ≤1.0 cm²
+              to: true-severe
+            - label: MPG ≥40 mmHg with AVA >1.0 cm² or uncertain
+              to: indeterminate
+            - label: MPG <40 mmHg and AVA >1.0 cm²
+              to: pseudo-severe
+            - label: MPG <40 mmHg and AVA ≤1.0 cm²
+              to: flow-rate-check
+            - label: Other or uncertain
+              to: indeterminate
         - id: projected-ava
           kind: decision
           text: Projected AVA (calculate if the flow rate increases by ≥20%)
-          detail: The projected AVA may not be reliable when the flow rate increases by <20%.
+          detail: 'Figure 17 and narrative differ at exactly 1.0 cm²: retain the ambiguity and obtain integrated assessment.'
           branches:
-            - { label: '>1.0 cm²', to: pseudo-severe }
-            - { label: '≤1.0 cm²', to: true-severe }
-            - { label: Not measurable, to: indeterminate }
+            - label: '>1.0 cm²'
+              to: pseudo-severe
+            - label: <1.0 cm²
+              to: true-severe
+            - label: Exactly 1.0 cm², unavailable or unreliable
+              to: indeterminate
         - { id: true-severe, kind: outcome, text: True-severe AS }
         - { id: pseudo-severe, kind: outcome, text: Pseudo-severe AS }
         - id: indeterminate
           kind: outcome
           text: Indeterminate AS
-          detail: Consider aortic valve calcium scoring by MDCT.
+          detail: Check discordance or measurement reliability; consider CT aortic valve calcium scoring and integrated multimodality assessment.
+        - id: flow-rate-check
+          kind: decision
+          text: Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%?
+          detail: Distinct from the change in stroke volume.
+          branches:
+            - label: Yes
+              to: projected-ava
+            - label: No or unavailable
+              to: indeterminate
       notes:
         - >-
-          AS, aortic stenosis; AVA, aortic valve area; LVEF, left ventricular ejection fraction; MDCT, multidetector
-          computed tomography; MPG, mean pressure gradient; SV, stroke volume.
+          AS, aortic stenosis; AVA, aortic valve area; LVEF, left ventricular ejection fraction; MDCT, multidetector computed tomography; MPG, mean pressure gradient; SV, stroke volume.

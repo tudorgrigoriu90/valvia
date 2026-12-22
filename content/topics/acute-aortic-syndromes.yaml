@@ -73,3 +73,13 @@ blocks:
       locator:
         table: '12'
         page: '140, 150'
+  - id: tee-limitations
+    type: note
+    tag: METH
+    title: Negative or limited TOE cannot exclude dissection
+    text: The distal ascending aorta and proximal arch can be obscured; TOE also has limited branch coverage. Document visualised segments. CTA assesses the entire aorta and branch malperfusion, and ECG gating reduces proximal motion artefact. Bedside TOE helps when transport is unsafe and for proximal complications, AR or tamponade. Persistent suspicion or incomplete imaging requires urgent definitive evaluation.
+    citation:
+      source: ase-eacvi-2015-thoracic-aorta
+      locator:
+        table: '9'
+        page: '145'

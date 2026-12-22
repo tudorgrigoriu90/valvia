@@ -1,6 +1,7 @@
 /** Pure helpers for the search UI (TS-04.4.2). */
 export interface PagefindData {
   url: string;
+  excerpt?: string;
   meta: { title?: string; context?: string; sources?: string; sizes?: string };
 }
 
@@ -20,6 +21,23 @@ const words = (text: string): string[] =>
     .replace(/(\d)mm\b/g, '$1 mm')
     .split(/[^a-z0-9]+/)
     .filter((word) => word !== '' && word !== 'mm');
+
+/** Pagefind's prefix fallback can match a lone Q or p. in a completely unrelated long query.
+ * Keep matches whose highlighted token meaningfully agrees with the query; retain abbreviation,
+ * stem/prefix and model-name matches without claiming a non-match is a clinical result. */
+export function matchesExcerpt(query: string, excerpt: string | undefined): boolean {
+  if (excerpt === undefined || query.trim() === '') return true;
+  const queryWords = words(query);
+  const alphabetic = queryWords.filter((word) => /[a-z]/.test(word));
+  const terms = alphabetic.length > 0 ? alphabetic : queryWords;
+  const marks = [...excerpt.matchAll(/<mark>(.*?)<\/mark>/gi)].flatMap((match) => words(match[1] ?? ''));
+  return terms.some((term) =>
+    marks.some(
+      (mark) =>
+        mark.startsWith(term) || (term.startsWith(mark) && mark.length >= Math.max(1, Math.ceil(term.length * 0.6))),
+    ),
+  );
+}
 
 /**
  * The size asked for in a model search (audit 20): exactly one number of at least two digits that is not part of the
@@ -55,12 +73,14 @@ function sized(d: PagefindData, query: string): { url: string; size: string } {
 }
 
 export const toResultItems = (data: readonly PagefindData[], query = ''): ResultItem[] =>
-  data.map((d) => ({
-    title: d.meta.title ?? d.url,
-    context: d.meta.context ?? '',
-    sources: d.meta.sources ?? '',
-    ...sized(d, query),
-  }));
+  data
+    .filter((d) => matchesExcerpt(query, d.excerpt))
+    .map((d) => ({
+      title: d.meta.title ?? d.url,
+      context: d.meta.context ?? '',
+      sources: d.meta.sources ?? '',
+      ...sized(d, query),
+    }));
 
 export const resultCountLabel = (count: number): string =>
   count === 0 ? 'No results' : `${String(count)} ${count === 1 ? 'result' : 'results'}`;

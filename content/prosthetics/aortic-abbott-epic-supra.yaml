@@ -1,0 +1,204 @@
+id: aortic-abbott-epic-supra
+name: 'Abbott / St. Jude Medical Epic Supra'
+manufacturer: 'Abbott'
+model: 'Epic Supra'
+position: aortic
+type: bioprosthetic-stented
+aliases: ['St. Jude Medical Epic Supra']
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 11.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Very sparse'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.44
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Very sparse'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 12.5
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 20
+        caveats:
+          - 'Cohort mean'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.57
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 20
+        caveats:
+          - 'Cohort mean'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 10.8
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 22
+        caveats:
+          - 'Cohort mean'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.69
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 22
+        caveats:
+          - 'Cohort mean'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 8.4
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 5
+        caveats:
+          - 'Small group'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.93
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 5
+        caveats:
+          - 'Small group'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+  - size: '27'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 11.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 1
+        caveats:
+          - 'Single observation'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 1.81
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Maitland 2011: 6 months'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '6 months'
+          reviewStatus: draft
+          groupN: 1
+        caveats:
+          - 'Single observation'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-maitland-2011
+          locator:
+            section: 'Abstract results'

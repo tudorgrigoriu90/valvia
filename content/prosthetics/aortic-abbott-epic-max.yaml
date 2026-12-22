@@ -1,0 +1,91 @@
+id: aortic-abbott-epic-max
+name: 'Abbott Epic Max'
+manufacturer: 'Abbott'
+model: 'Epic Max'
+position: aortic
+type: bioprosthetic-stented
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 13.3
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Diz Ferre 2026: Early post-implant estimate'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early post-implant estimate'
+          reviewStatus: draft
+          implantedN: 5
+        caveats:
+          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+        citation:
+          source: prosthetic-diz-ferre-2026
+          locator:
+            figure: '1'
+            section: 'Results'
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: model-estimate
+        value: 11.0
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Diz Ferre 2026: Early post-implant estimate'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early post-implant estimate'
+          reviewStatus: draft
+          implantedN: 36
+        caveats:
+          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+        citation:
+          source: prosthetic-diz-ferre-2026
+          locator:
+            figure: '1'
+            section: 'Results'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: model-estimate
+        value: 8.9
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Diz Ferre 2026: Early post-implant estimate'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early post-implant estimate'
+          reviewStatus: draft
+          implantedN: 88
+        caveats:
+          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+        citation:
+          source: prosthetic-diz-ferre-2026
+          locator:
+            figure: '1'
+            section: 'Results'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: model-estimate
+        value: 8.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Diz Ferre 2026: Early post-implant estimate'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Early post-implant estimate'
+          reviewStatus: draft
+          implantedN: 68
+        caveats:
+          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+        citation:
+          source: prosthetic-diz-ferre-2026
+          locator:
+            figure: '1'
+            section: 'Results'

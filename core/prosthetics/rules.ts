@@ -7,6 +7,7 @@ import type { Parameter } from '../../schema/generated/parameter';
 import type { ProstheticValve } from '../../schema/generated/prosthetic';
 import type { SourceDocument } from '../../schema/generated/source';
 import type { PathSegment } from '../content/yaml';
+import { isProstheticEvidence } from '../sources/registry-rules';
 import { allowedUnits, isUnitAllowed } from '../units/units';
 import { checkValueModality } from '../values/modality';
 import { CAN_BE_NEGATIVE } from '../values/topic-rules';
@@ -58,6 +59,30 @@ export function checkProsthetic(
       const source = value.citation.source;
       if (!sources.has(source) && !invalid.sources.has(source)) {
         add(['citation', 'source'], 'citation-reference', `unknown source '${source}'`);
+      }
+      const registered = sources.get(source);
+      if (registered !== undefined && isProstheticEvidence(registered)) {
+        if (value.studyObservation === undefined || value.setting === undefined || value.statistic === 'threshold') {
+          add(
+            ['citation', 'source'],
+            'citation-reference',
+            'supplemental prosthetic evidence requires a draft study observation and cohort setting, never a threshold',
+          );
+        }
+      } else if (value.studyObservation !== undefined || value.statistic === 'model-estimate') {
+        add(
+          ['citation', 'source'],
+          'citation-reference',
+          'study observation requires a registered supplemental prosthetic evidence source',
+        );
+      }
+      const observation = value.studyObservation;
+      if (
+        observation?.measurementN !== undefined &&
+        observation.groupN !== undefined &&
+        observation.measurementN > observation.groupN
+      ) {
+        add(['studyObservation', 'measurementN'], 'value-range', 'measurement count cannot exceed group count');
       }
       const parameter = parameters.get(value.parameter);
       if (parameter === undefined) {
@@ -112,7 +137,9 @@ function checkGradientOrder(values: readonly CatalogueValue[], sizeIndex: number
     const peak = values.find(
       (other) =>
         other.parameter === mean.parameter.replace(/-mean-gradient$/, '-peak-gradient') &&
-        other.statistic === mean.statistic,
+        other.statistic === mean.statistic &&
+        other.setting === mean.setting &&
+        other.citation.source === mean.citation.source,
     );
     const mg = central(mean);
     const pg = peak === undefined ? undefined : central(peak);

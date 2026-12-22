@@ -27,6 +27,16 @@ blocks:
           source: ase-2025-strain
           locator:
             page: '996'
+  - id: amyloid-typing
+    type: note
+    tag: METH
+    title: 'Suspected amyloidosis: establish subtype separately'
+    text: Apical sparing supports suspicion but cannot establish subtype. Non-biopsy ATTR diagnosis requires compatible cardiac imaging, grade 2 or 3 myocardial bone-tracer uptake confirmed by SPECT, and exclusion of a clonal process using serum free light chains and serum and urine electrophoresis with immunofixation. A monoclonal abnormality, equivocal scan or unresolved discordance requires specialist assessment and tissue typing when indicated. Address possible AL promptly. Scintigraphy cannot distinguish hereditary from wild-type ATTR.
+    citation:
+      source: esc-2023-cardiomyopathies
+      locator:
+        section: 7.7.2
+        page: 3579–3580
   - id: strain-patterns
     type: note
     tag: METH

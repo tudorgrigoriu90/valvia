@@ -105,6 +105,15 @@ blocks:
               locator:
                 table: '4'
                 page: '161'
+  - id: ivc-acquisition
+    type: note
+    tag: METH
+    title: IVC measurement and loading
+    text: Subcostal end-expiratory IVC measurement about 0.5–3 cm from the RA ostium; assess true calibre change during sniff and quiet breathing, including effort and image quality. Athletic adaptation and pregnancy can enlarge the IVC. Integrate secondary signs when uncertain.
+    citation:
+      source: ase-2025-right-heart
+      locator:
+        page: 152, 157
   - id: ivc-special
     type: threshold-list
     tag: CRIT

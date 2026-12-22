@@ -41,6 +41,15 @@ blocks:
           source: ase-2022-hcm
           locator:
             page: '549'
+  - id: doppler-localisation
+    type: note
+    tag: METH
+    title: Identify the site and separate the MR envelope
+    text: Use colour and pulsed Doppler to localise acceleration before CW Doppler. Record the peak obstruction signal separately from MR by sweeping and assessing its timing, contour and direction. Midventricular obstruction requires corresponding mid-cavity systolic obliteration unrelated to SAM. Report site, provocation and symptoms with the peak gradient.
+    citation:
+      source: ase-2022-hcm
+      locator:
+        page: 543–545, 549
   - id: provocation
     type: note
     tag: METH
@@ -125,8 +134,7 @@ blocks:
           kind: outcome
           text: Repeat echocardiogram at 1 year
           detail: >-
-            Exercise echocardiography may be considered in individual patients when the presence of an LVOT gradient is
-            relevant to lifestyle advice and decisions on medical treatment.
+            Exercise echocardiography may be considered in individual patients when the presence of an LVOT gradient is relevant to lifestyle advice and decisions on medical treatment.
       notes:
         - The repeat echocardiogram starts the protocol again.
         - 2D, two-dimensional; LVOTO, left ventricular outflow tract obstruction.

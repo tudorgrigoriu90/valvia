@@ -1,0 +1,603 @@
+id: aortic-edwards-magna-ease-3300tfx
+name: 'Carpentier-Edwards PERIMOUNT Magna Ease 3300TFX'
+manufacturer: 'Edwards'
+model: 'Magna Ease 3300TFX'
+position: aortic
+type: bioprosthetic-stented
+aliases: ['CE Magna Ease', 'Magna Ease', '3300TFX']
+sizes:
+  - size: '19'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 19.2
+        sd: 4.72
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 9
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.37
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 9
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 17.6
+        sd: 6.98
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 8
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.2
+        sd: 0.41
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 7
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 17.73
+        sd: 0.18
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 2
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+  - size: '21'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 16.7
+        sd: 6.21
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 36
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.5
+        sd: 0.42
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 34
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 14.2
+        sd: 5.83
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 30
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.3
+        sd: 0.29
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 28
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 20.27
+        sd: 5.22
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 6
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+  - size: '23'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 13.8
+        sd: 5.00
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 91
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.36
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 87
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.2
+        sd: 5.00
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 90
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.6
+        sd: 0.37
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 82
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 16.03
+        sd: 3.53
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 17
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+  - size: '25'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 13.5
+        sd: 5.42
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 66
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.59
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 66
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.2
+        sd: 3.69
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 62
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.36
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 59
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 15.17
+        sd: 3.88
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 27
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+  - size: '27'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.5
+        sd: 3.79
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 19
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.3
+        sd: 0.67
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 19
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.0
+        sd: 3.74
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 21
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.31
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 19
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 12.65
+        sd: 1.08
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 4
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+  - size: '29'
+    values:
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 9.4
+        sd: 2.43
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 11
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.5
+        sd: 0.61
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 10
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean-sd
+        mean: 8.7
+        sd: 3.19
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 10
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.1
+        sd: 0.28
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Tsui 2022: 1 year'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: '1 year'
+          reviewStatus: draft
+          measurementN: 10
+        caveats:
+          - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
+        citation:
+          source: prosthetic-tsui-2022
+          locator:
+            table: '4'
+      - parameter: aortic-mean-gradient
+        statistic: mean
+        mean: 11.2
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          measurementN: 1
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Study acquisition: TTE Doppler.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'

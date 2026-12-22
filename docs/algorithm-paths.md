@@ -26,29 +26,30 @@ Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 20
 
 ### Algorithm for integrating multiple parameters of AR severity
 
-Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitation 2017, Figure 25, p. 344 · 21 pathways
+Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitation 2017, Figure 25, p. 344 · 22 pathways
 
-1. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **≥4 criteria (definitely mild, quantitation not needed)** ⇒ **Mild AR**
-2. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
-3. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
-4. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
-5. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
-6. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
-7. Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
-8. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
-9. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
-10. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
-11. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
-12. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
-13. Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
-14. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **≥4 criteria (definitely severe, may still quantitate)** ⇒ **Severe AR**
-15. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
-16. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
-17. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
-18. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
-19. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
-20. Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
-21. Does AR meet specific criteria of mild or severe AR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+1. Is acute severe AR suspected? **Yes or uncertain** ⇒ ⛔ no conclusion: **Urgent clinical and imaging assessment; chronic grading not applicable**
+2. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **≥4 criteria (definitely mild, quantitation not needed)** ⇒ **Mild AR**
+3. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+4. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+5. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+6. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+7. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+8. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+9. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+10. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+11. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+12. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+13. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+14. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Neither: intermediate values (AR probably moderate)** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+15. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **≥4 criteria (definitely severe, may still quantitate)** ⇒ **Severe AR**
+16. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol <30 mL, RF <30%, EROA <0.1 cm² (AR grade I)** ⇒ **Mild AR**
+17. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 30–44 mL, RF 30–39%, EROA 0.10–0.19 cm² (AR grade II)** ⇒ **Moderate AR**
+18. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **Yes** ⇒ **Severe AR**
+19. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol 45–59 mL, RF 40–49%, EROA 0.20–0.29 cm² (AR grade III)** → 3 specific criteria for severe AR? **No** ⇒ **Moderate AR**
+20. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm² (AR grade IV)** ⇒ **Severe AR**
+21. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
+22. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
@@ -90,7 +91,7 @@ Topic `asymptomatic-severe-as` (draft) · ESC/EACTS VHD 2025, Figure 7, p. 4666 
 4. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
 5. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
 6. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
-7. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Asymptomatic patients only** ⇒ **Close active surveillance**
+7. Symptoms? **No** → LVEF <50% without another cause? **Yes** → Heart Team evaluation **Surveillance eligibility unresolved** ⇒ ⛔ no conclusion: **No conclusion on surveillance**
 8. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age <70 years and low surgical risk** ⇒ **SAVR** (Class I)
 9. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **All remaining candidates for a bioprosthesis** ⇒ **SAVR or TAVI** (Class I)
 10. Symptoms? **No** → LVEF <50% without another cause? **No** → One or more of the following? **Yes** → Low procedural risk? **Yes** → Heart Team evaluation **Age ≥70 years, tricuspid aortic valve, suitable anatomy** ⇒ **TAVI** (Class I)
@@ -152,6 +153,44 @@ Topic `diastolic-dysfunction-grading` (draft) · ASE diastolic function & HFpEF 
 11. Which of the three variables are abnormal? **All 3 abnormal** → E/A ratio? **<2** ⇒ **Grade 2 diastolic dysfunction (mild to moderate increase in LAP)**
 12. Which of the three variables are abnormal? **All 3 abnormal** → E/A ratio? **≥2** ⇒ **Grade 3 diastolic dysfunction (marked increase in LAP)**
 
+### AF: ASE Figure 8 pathway for estimating mean LAP
+
+Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 8, p. 563 · 7 pathways
+
+1. How many of the four initial signs are present (complete measurements)? **0–1** ⇒ **Findings support normal mean LAP**
+2. How many of the four initial signs are present (complete measurements)? **2** → Among the three ancillary signs, how many are present? **None** ⇒ **Findings support normal mean LAP**
+3. How many of the four initial signs are present (complete measurements)? **2** → Among the three ancillary signs, how many are present? **One** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+4. How many of the four initial signs are present (complete measurements)? **2** → Among the three ancillary signs, how many are present? **Two or three** ⇒ **Findings support elevated mean LAP**
+5. How many of the four initial signs are present (complete measurements)? **2** → Among the three ancillary signs, how many are present? **Incomplete or unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+6. How many of the four initial signs are present (complete measurements)? **3–4** ⇒ **Findings support elevated mean LAP**
+7. How many of the four initial signs are present (complete measurements)? **Incomplete or unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+
+### PH: ASE Figure 6 pathway for estimating mean LAP
+
+Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 6, p. 560 · 10 pathways
+
+1. Mitral E/A and E velocity? **E/A ≤0.8 and E ≤50 cm/s** ⇒ **Findings support normal mean LAP**
+2. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **>18%** ⇒ **Findings support normal mean LAP**
+3. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **≤18%** ⇒ **Findings support elevated mean LAP**
+4. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **Unavailable** → Lateral E/e′? **<8** ⇒ **Findings support normal mean LAP**
+5. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **Unavailable** → Lateral E/e′? **>13** ⇒ **Findings support elevated mean LAP**
+6. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **Unavailable** → Lateral E/e′? **8–13 inclusive, unavailable or unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+7. Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **Unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+8. Mitral E/A and E velocity? **E/A ≥2** → Reduced e′ confirmed? **Yes** ⇒ **Findings support elevated mean LAP**
+9. Mitral E/A and E velocity? **E/A ≥2** → Reduced e′ confirmed? **No or uncertain** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+10. Mitral E/A and E velocity? **Unreliable or unavailable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+
+### MAC: ASE Figure 4 pathway for estimating mean LAP
+
+Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 4, p. 558 · 6 pathways
+
+1. Mitral E/A (reliable)? **<0.8** ⇒ **Findings support normal mean LAP**
+2. Mitral E/A (reliable)? **0.8–1.8 inclusive** → IVRT? **≥80 ms** ⇒ **Findings support normal mean LAP**
+3. Mitral E/A (reliable)? **0.8–1.8 inclusive** → IVRT? **<80 ms** ⇒ **Findings support elevated mean LAP**
+4. Mitral E/A (reliable)? **0.8–1.8 inclusive** → IVRT? **Unavailable or unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+5. Mitral E/A (reliable)? **>1.8** ⇒ **Findings support elevated mean LAP**
+6. Mitral E/A (reliable)? **Unavailable or unreliable** ⇒ ⛔ no conclusion: **Mean LAP remains indeterminate**
+
 ### Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)
 
 Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 8 pathways
@@ -167,7 +206,7 @@ Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 
 
 ### ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 5, p. 3972 · 10 pathways
+Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 5, p. 3972 · 12 pathways
 
 1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
@@ -178,11 +217,13 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 8. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
 9. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
-10. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
+10. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Still possible** ⇒ ⛔ no conclusion: **IE remains possible**
+11. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Assessment incomplete** ⇒ ⛔ no conclusion: **Classification remains incomplete**
+12. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
 
 ### ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 6, p. 3973 · 10 pathways
+Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 6, p. 3973 · 12 pathways
 
 1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
@@ -193,24 +234,31 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 7. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 8. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **No** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
 9. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Rejected** ⇒ **IE rejected**
-10. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
+10. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Still possible** ⇒ ⛔ no conclusion: **IE remains possible**
+11. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Assessment incomplete** ⇒ ⛔ no conclusion: **Classification remains incomplete**
+12. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
 
-### Proposed surgical timing for infective endocarditis (ESC 2023, Figure 10)
+### Proposed surgical timing for left-sided infective endocarditis (ESC 2023, Figure 10, with Valvia adaptation)
 
-Topic `endocarditis-surgical-thresholds` (draft) · ESC endocarditis 2023, Figure 10, p. 3988 · 12 pathways
+Topic `endocarditis-surgical-thresholds` (draft) · ESC endocarditis 2023, Figure 10, p. 3988 · 15 pathways
 
-1. Surgical timing for a patient with left-sided IE **Heart failure** → Cardiogenic shock or pulmonary oedema? **Yes** ⇒ **Emergency surgery** (Class I)
-2. Surgical timing for a patient with left-sided IE **Heart failure** → Cardiogenic shock or pulmonary oedema? **No** → Poor haemodynamic tolerance? **Yes** ⇒ **Urgent surgery** (Class I)
-3. Surgical timing for a patient with left-sided IE **Heart failure** → Cardiogenic shock or pulmonary oedema? **No** → Poor haemodynamic tolerance? **No** ⇒ **Non-urgent surgery** (Class I)
-4. Surgical timing for a patient with left-sided IE **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation)? **Yes** ⇒ **Urgent surgery** (Class I)
-5. Surgical timing for a patient with left-sided IE **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation)? **No** → Persistent positive blood cultures? **Yes** ⇒ **Urgent surgery** (Class IIa)
-6. Surgical timing for a patient with left-sided IE **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **Yes** ⇒ **Urgent or non-urgent surgery** (Class I)
-7. Surgical timing for a patient with left-sided IE **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **No** → PVE caused by S. aureus or non-HACEK Gram-negative bacilli? **Yes** ⇒ **Urgent surgery** (Class IIa)
-8. Surgical timing for a patient with left-sided IE **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **No** → PVE caused by S. aureus or non-HACEK Gram-negative bacilli? **No** ⇒ **Non-urgent surgery** (Class I)
-9. Surgical timing for a patient with left-sided IE **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **Yes** ⇒ **Urgent surgery** (Class I)
-10. Surgical timing for a patient with left-sided IE **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **Yes** ⇒ **Urgent surgery** (Class I)
-11. Surgical timing for a patient with left-sided IE **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **No** → Vegetation ≥10 mm and no evidence of embolus? **Yes** ⇒ **Urgent surgery** (Class IIb)
-12. Surgical timing for a patient with left-sided IE **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **No** → Vegetation ≥10 mm and no evidence of embolus? **No** ⇒ **Antibiotic therapy and continued observation**
+Opening branches may run independently; the exclusive alternative clears all others. ESC 2023 Figure 10 presents three principal reasons for surgery. The opening multi-selection and the additional check and surveillance alternative are Valvia adaptations of Sections 8.1 and 8.2.2, not branches of the original ESC figure. Clinical review is pending. See Recommendation Tables 12 (p. 3991) and 19 (p. 4000).
+
+1. Which features are present in this patient with left-sided IE? **Heart failure or poor haemodynamic tolerance** → Refractory pulmonary oedema or cardiogenic shock due to severe acute regurgitation, obstruction or fistula? **Yes** ⇒ **Emergency surgery (within 24 h)** (Class I)
+2. Which features are present in this patient with left-sided IE? **Heart failure or poor haemodynamic tolerance** → Refractory pulmonary oedema or cardiogenic shock due to severe acute regurgitation, obstruction or fistula? **No** → Severe acute aortic or mitral regurgitation or obstruction with HF symptoms or echo evidence of poor haemodynamic tolerance? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class I)
+3. Which features are present in this patient with left-sided IE? **Heart failure or poor haemodynamic tolerance** → Refractory pulmonary oedema or cardiogenic shock due to severe acute regurgitation, obstruction or fistula? **No** → Severe acute aortic or mitral regurgitation or obstruction with HF symptoms or echo evidence of poor haemodynamic tolerance? **No** ⇒ **Non-urgent surgery (during the same admission)** (Class I)
+4. Which features are present in this patient with left-sided IE? **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class I)
+5. Which features are present in this patient with left-sided IE? **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)? **No** → Persistent positive blood cultures? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class IIa)
+6. Which features are present in this patient with left-sided IE? **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **Yes** ⇒ **Urgent or non-urgent surgery** (Class I)
+7. Which features are present in this patient with left-sided IE? **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **No** → PVE caused by S. aureus or non-HACEK Gram-negative bacilli? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class IIa)
+8. Which features are present in this patient with left-sided IE? **Uncontrolled infection** → Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)? **No** → Persistent positive blood cultures? **No** → Resistant bacteria or fungi? **No** → PVE caused by S. aureus or non-HACEK Gram-negative bacilli? **No** ⇒ **Non-urgent surgery (during the same admission)** (Class I)
+9. Which features are present in this patient with left-sided IE? **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class I)
+10. Which features are present in this patient with left-sided IE? **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class I)
+11. Which features are present in this patient with left-sided IE? **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **No** → Vegetation ≥10 mm and no evidence of embolus? **Yes** ⇒ **Urgent surgery (3–5 days)** (Class IIb)
+12. Which features are present in this patient with left-sided IE? **High risk of embolism or established embolism** → Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy? **No** → Vegetation ≥10 mm and another reason for surgery? **No** → Vegetation ≥10 mm and no evidence of embolus? **No** ⇒ **Antibiotic therapy and continued observation**
+13. Which features are present in this patient with left-sided IE? **None of the above** → Is there another reason to consider surgery, or is the assessment incomplete? **Yes** ⇒ ⛔ no conclusion: **Review the applicable surgical indication with the Endocarditis Team.**
+14. Which features are present in this patient with left-sided IE? **None of the above** → Is there another reason to consider surgery, or is the assessment incomplete? **No** ⇒ **Medical management and close surveillance**
+15. Which features are present in this patient with left-sided IE? **None of the above** → Is there another reason to consider surgery, or is the assessment incomplete? **Unsure** ⇒ ⛔ no conclusion: **Assessment incomplete. Review the clinical, microbiological and imaging findings with the Endocarditis Team.**
 
 ### Protocol for the assessment and treatment of LVOTO (ESC 2023, Figure 12)
 
@@ -247,16 +295,21 @@ Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9
 
 ### Interpretation of dobutamine stress echo in low-flow, low-gradient AS with reduced LVEF
 
-Topic `low-flow-as-dobutamine-stress` (draft) · EACVI/ASE stress echo non-ischaemic 2017, Figure 17, p. 121 · 8 pathways
+Topic `low-flow-as-dobutamine-stress` (draft) · EACVI/ASE stress echo non-ischaemic 2017, Figure 17, p. 121 · 13 pathways
 
-1. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG ≥40 mmHg (± AVA ≤1.0 cm²)** ⇒ **True-severe AS**
-2. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA >1.0 cm²** ⇒ **Pseudo-severe AS**
-3. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Projected AVA (calculate if the flow rate increases by ≥20%) **>1.0 cm²** ⇒ **Pseudo-severe AS**
-4. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Projected AVA (calculate if the flow rate increases by ≥20%) **≤1.0 cm²** ⇒ **True-severe AS**
-5. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Projected AVA (calculate if the flow rate increases by ≥20%) **Not measurable** ⇒ **Indeterminate AS**
-6. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Projected AVA (calculate if the flow rate increases by ≥20%) **>1.0 cm²** ⇒ **Pseudo-severe AS**
-7. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Projected AVA (calculate if the flow rate increases by ≥20%) **≤1.0 cm²** ⇒ **True-severe AS**
-8. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Projected AVA (calculate if the flow rate increases by ≥20%) **Not measurable** ⇒ **Indeterminate AS**
+1. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG ≥40 mmHg and AVA ≤1.0 cm²** ⇒ **True-severe AS**
+2. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG ≥40 mmHg with AVA >1.0 cm² or uncertain** ⇒ **Indeterminate AS**
+3. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA >1.0 cm²** ⇒ **Pseudo-severe AS**
+4. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **>1.0 cm²** ⇒ **Pseudo-severe AS**
+5. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **<1.0 cm²** ⇒ **True-severe AS**
+6. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **Exactly 1.0 cm², unavailable or unreliable** ⇒ **Indeterminate AS**
+7. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG <40 mmHg and AVA ≤1.0 cm²** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **No or unavailable** ⇒ **Indeterminate AS**
+8. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **Other or uncertain** ⇒ **Indeterminate AS**
+9. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **>1.0 cm²** ⇒ **Pseudo-severe AS**
+10. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **<1.0 cm²** ⇒ **True-severe AS**
+11. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **Yes** → Projected AVA (calculate if the flow rate increases by ≥20%) **Exactly 1.0 cm², unavailable or unreliable** ⇒ **Indeterminate AS**
+12. Increase in stroke volume (ΔSV)? **<20%: no LV flow reserve (MPG <40 mmHg and AVA ≤1.0 cm²)** → Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%? **No or unavailable** ⇒ **Indeterminate AS**
+13. Increase in stroke volume (ΔSV)? **Other discordant or incomplete results** ⇒ **Indeterminate AS**
 
 ### Management of clinically severe rheumatic MS (ESC/EACTS 2025, Figure 14)
 
@@ -290,16 +343,18 @@ Topic `paradoxical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figu
 
 ### Diagnostic algorithm and triage for pericarditis (ESC 2025, Figure 7)
 
-Topic `pericarditis-and-myopericarditis` (draft) · ESC myocarditis & pericarditis 2025, Figure 7, p. 3970 · 4 pathways
+Topic `pericarditis-and-myopericarditis` (draft) · ESC myocarditis & pericarditis 2025, Figure 7, p. 3970 · 6 pathways
 
 1. High-risk features? **Yes** ⇒ **Admission, aetiology search and anti-inflammatory therapy**
-2. High-risk features? **No** → Response to therapy after 1–2 weeks? **Yes** ⇒ **Outpatient treatment**
-3. High-risk features? **No** → Response to therapy after 1–2 weeks? **No** → Risk evaluation (Table 7) **Intermediate risk** ⇒ **Admission or close follow-up and aetiology search**
-4. High-risk features? **No** → Response to therapy after 1–2 weeks? **No** → Risk evaluation (Table 7) **High risk** ⇒ **Admission, aetiology search and anti-inflammatory therapy**
+2. High-risk features? **No, assessment complete** → Response to therapy after 1–2 weeks? **Yes** ⇒ **Outpatient treatment**
+3. High-risk features? **No, assessment complete** → Response to therapy after 1–2 weeks? **No** → Risk evaluation (Table 7) **Intermediate risk** ⇒ **Admission or close follow-up and aetiology search**
+4. High-risk features? **No, assessment complete** → Response to therapy after 1–2 weeks? **No** → Risk evaluation (Table 7) **High risk** ⇒ **Admission, aetiology search and anti-inflammatory therapy**
+5. High-risk features? **No, assessment complete** → Response to therapy after 1–2 weeks? **No** → Risk evaluation (Table 7) **Incomplete or uncertain** ⇒ ⛔ no conclusion: **Risk assessment incomplete**
+6. High-risk features? **Incomplete or uncertain** ⇒ ⛔ no conclusion: **Risk assessment incomplete**
 
 ### Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
 
-Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 13 pathways
+Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 11 pathways
 
 1. Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **Yes** ⇒ **TEER** (Class IIa)
 2. Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **No** ⇒ **Other options**
@@ -307,45 +362,44 @@ Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure
 4. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **Yes** ⇒ **MV surgery (preferably repair)** (Class I)
 5. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **Yes** ⇒ **Surgical MV repair** (Class I)
 6. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
-7. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **Yes** ⇒ **Surgical MV repair should be considered** (Class IIa)
-8. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **No** ⇒ ⛔ no conclusion: **No recommendation from Valvia for LA dilatation outside these conditions**
-9. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
-10. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
-11. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **Yes** ⇒ **Surgical MV repair should be considered** (Class IIa)
-12. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **No** ⇒ ⛔ no conclusion: **No recommendation from Valvia for LA dilatation outside these conditions**
-13. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
+7. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **Yes** → Low surgical risk and durable repair likely? **No** → AF or SPAP at rest >50 mmHg? **No (conflicting earlier answer)** ⇒ ⛔ no conclusion: **Conflicting marker selections**
+8. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **Yes** ⇒ **MV surgery (preferably repair)** (Class IIa)
+9. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **Yes** ⇒ **Surgical MV repair should be considered** (Class IIa)
+10. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **Yes** → Low surgical risk, at a Heart Valve Centre? **No** ⇒ ⛔ no conclusion: **No recommendation from Valvia for LA dilatation outside these conditions**
+11. Symptoms? **No** → LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)? **No** → At least 3 of the following? **No** → AF or SPAP at rest >50 mmHg? **No** → Significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and high likelihood of durable repair? **No** ⇒ **Watchful waiting**
 
 ### Algorithm for integrating multiple parameters of MR severity
 
-Topic `primary-mr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 18, p. 333 · 21 pathways
+Topic `primary-mr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 18, p. 333 · 22 pathways
 
-1. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **≥4 criteria (definitely mild)** ⇒ **Mild MR**
-2. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
-3. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
-4. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
-5. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
-6. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
-7. Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
-8. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
-9. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
-10. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
-11. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
-12. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
-13. Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
-14. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **≥4 criteria (definitely severe)** ⇒ **Severe MR**
-15. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
-16. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
-17. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
-18. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
-19. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
-20. Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
-21. Does MR meet specific criteria for mild or severe MR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+1. Is acute severe MR suspected? **Yes or uncertain** ⇒ ⛔ no conclusion: **Urgent clinical and imaging assessment; chronic grading not applicable**
+2. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **≥4 criteria (definitely mild)** ⇒ **Mild MR**
+3. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+4. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+5. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+6. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+7. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+8. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, mild** → How many specific criteria for mild MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+9. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+10. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+11. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+12. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+13. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+14. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Neither: intermediate values (MR probably moderate)** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+15. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **≥4 criteria (definitely severe)** ⇒ **Severe MR**
+16. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)** ⇒ **Mild MR**
+17. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)** ⇒ **Moderate MR**
+18. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **Yes** ⇒ **Severe MR**
+19. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA 0.30–0.39 cm², RVol 45–59 mL, RF 40–49% (MR grade III)** → 3 specific criteria for severe MR or elliptical orifice? **No** ⇒ **Moderate MR**
+20. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **EROA ≥0.4 cm², RVol ≥60 mL, RF ≥50% (MR grade IV)** ⇒ **Severe MR**
+21. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Yes, severe** → How many specific criteria for severe MR are present? **2–3 criteria** → Perform quantitative methods whenever possible. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
+22. Is acute severe MR suspected? **No, chronic presentation established** → Does MR meet specific criteria for mild or severe MR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate MR**
 
 ### Algorithm for evaluating an elevated prosthetic aortic jet velocity
 
 Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic valves 2024, Figure 13, p. 19 · 7 pathways
 
-1. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **≥0.30** ⇒ **Normal AVR**
+1. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **≥0.30** ⇒ ⛔ no conclusion: **Early-peaking contour with DVI ≥0.30 — indexed EOA interpretation requires review**
 2. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
 3. Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **<0.25 (discordant with an early peak), between the printed bands (e.g. 0.295) or not measurable** ⇒ ⛔ no conclusion: **No classification from Valvia for these measurements**
 4. Jet contour? **Late peak: AT >100 ms, AT/ET >0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
@@ -411,29 +465,37 @@ Topic `pulmonary-regurgitation-grading` (draft) · ASE native regurgitation 2017
 
 ### Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
 
-Topic `secondary-mr-intervention-criteria` (draft) · ESC/EACTS VHD 2025, Figure 13, p. 4677 · 7 pathways
+Topic `secondary-mr-intervention-criteria` (draft) · ESC/EACTS VHD 2025, Figure 13, p. 4677 · 12 pathways
 
-1. Type of secondary MR? **Ventricular SMR** → Persistence of symptoms and SMR? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Yes** ⇒ **TEER** (Class I)
-2. Type of secondary MR? **Ventricular SMR** → Persistence of symptoms and SMR? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **No** → Advanced HF? **Yes** ⇒ **LVAD or HTx**
-3. Type of secondary MR? **Ventricular SMR** → Persistence of symptoms and SMR? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **No** → Advanced HF? **No** ⇒ **TEER** (Class IIb)
-4. Type of secondary MR? **Ventricular SMR** → Persistence of symptoms and SMR? **No** ⇒ **Medical therapy and follow-up**
-5. Type of secondary MR? **Atrial SMR** → Persistence of symptoms and SMR? **Yes** → High surgical risk according to the Heart Team? **Yes** ⇒ **TEER** (Class IIb)
-6. Type of secondary MR? **Atrial SMR** → Persistence of symptoms and SMR? **Yes** → High surgical risk according to the Heart Team? **No** ⇒ **MV surgery** (Class IIa)
-7. Type of secondary MR? **Atrial SMR** → Persistence of symptoms and SMR? **No** ⇒ **Medical therapy and follow-up**
+1. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Yes** → Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated? **Confirmed** ⇒ **TEER** (Class I, Level A)
+2. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Yes** → Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated? **LVEF ≥50%, unstable or incomplete** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
+3. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **No** → Advanced HF? **Yes** ⇒ **LVAD or HTx**
+4. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **No** → Advanced HF? **No** ⇒ **TEER** (Class IIb)
+5. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
+6. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **No** ⇒ **Medical therapy and follow-up**
+7. Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Uncertain or incomplete** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
+8. Type of secondary MR? **Atrial SMR** → Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate? **Yes** → Surgical eligibility assessed by Heart Team? **Not eligible for surgery** ⇒ **TEER** (Class IIb, Level B)
+9. Type of secondary MR? **Atrial SMR** → Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate? **Yes** → Surgical eligibility assessed by Heart Team? **Eligible for surgery** ⇒ **MV surgery** (Class IIa)
+10. Type of secondary MR? **Atrial SMR** → Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate? **Yes** → Surgical eligibility assessed by Heart Team? **High risk but eligibility uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
+11. Type of secondary MR? **Atrial SMR** → Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate? **No** ⇒ **Medical therapy and follow-up**
+12. Type of secondary MR? **Atrial SMR** → Persistent symptoms and severe atrial SMR after optimised therapy, including rhythm control where appropriate? **Uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
 
 ### Management of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 17)
 
-Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 17, p. 4686 · 9 pathways
+Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 17, p. 4686 · 12 pathways
 
-1. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Moderate or severe primary or secondary TR** ⇒ **TV surgery**
-2. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Mild secondary TR** → TA dilatation (≥40 mm or >21 mm/m²)? **Yes** ⇒ **TV surgery**
-3. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Mild secondary TR** → TA dilatation (≥40 mm or >21 mm/m²)? **No** ⇒ **No concomitant TV surgery**
-4. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **Yes** ⇒ **Medical therapy**
-5. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **Yes** → Appropriate for surgery according to the Heart Team? **Yes** ⇒ **TV surgery**
-6. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **Yes** → Appropriate for surgery according to the Heart Team? **No** ⇒ **Transcatheter therapy**
-7. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **Yes** → Appropriate for surgery according to the Heart Team? **Yes** ⇒ **TV surgery**
-8. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **Yes** → Appropriate for surgery according to the Heart Team? **No** ⇒ **Transcatheter therapy**
-9. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **No** ⇒ **Medical therapy**
+1. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Severe primary or secondary TR** ⇒ **Concomitant TV surgery recommended** (Class I, Level B)
+2. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Moderate primary or secondary TR** ⇒ **Concomitant TV repair should be considered** (Class IIa, Level B)
+3. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Mild secondary TR** → TA dilatation (≥40 mm or >21 mm/m²)? **Yes** ⇒ **Selected mild secondary TR with annular dilatation: concomitant TV repair may be considered** (Class IIb, Level B)
+4. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Mild secondary TR** → TA dilatation (≥40 mm or >21 mm/m²)? **No** ⇒ **No concomitant TV surgery**
+5. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Other or uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; transcatheter indication not established**
+6. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **Yes** ⇒ **Medical therapy**
+7. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **Yes** → Appropriate for surgery according to the Heart Team? **Yes** ⇒ **TV surgery**
+8. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **Yes** → Appropriate for surgery according to the Heart Team? **No** → Formal transcatheter population confirmed? **High risk, severe symptomatic TR despite optimal treatment; no severe RV dysfunction or pre-capillary PH** ⇒ **Transcatheter therapy** (Class IIa, Level A)
+9. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **Yes** → Appropriate for surgery according to the Heart Team? **No** → Formal transcatheter population confirmed? **Not all conditions met or uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; transcatheter indication not established**
+10. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **Yes** → Appropriate for surgery according to the Heart Team? **Yes** ⇒ **TV surgery**
+11. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **Yes** → Appropriate for surgery according to the Heart Team? **No** → Formal transcatheter population confirmed? **Not all conditions met or uncertain** ⇒ ⛔ no conclusion: **Heart Team assessment; transcatheter indication not established**
+12. Need for left-sided valve surgery? **No** → Severe RV/LV dysfunction or severe pre-capillary pulmonary hypertension? **No** → Symptomatic? **No** → RV dilatation or RV function deterioration? **No** ⇒ **Medical therapy**
 
 ### Stepwise evaluation of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 16)
 

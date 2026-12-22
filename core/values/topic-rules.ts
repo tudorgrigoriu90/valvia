@@ -24,7 +24,8 @@ export interface ValueFinding {
     | 'value-columns'
     | 'value-sign'
     | 'grade-unknown'
-    | 'grade-monotonic';
+    | 'grade-monotonic'
+    | 'grade-overlap';
   message: string;
 }
 
@@ -133,6 +134,35 @@ function representative(value: Value, parameter: Parameter): string | undefined 
   }
 }
 
+/** Numeric intervals as explicitly encoded; directional ranges are not classification bands. */
+function gradingInterval(
+  value: Value,
+  parameter: Parameter,
+): { low: number; high: number; lowClosed: boolean; highClosed: boolean } | undefined {
+  const converted = (number: number): number => Number(convert(String(number), value.unit, parameter.unit));
+  if (value.operator === 'range') {
+    if (value.rangeOperator !== undefined || value.min === undefined || value.max === undefined) return undefined;
+    return {
+      low: converted(value.min),
+      high: converted(value.max),
+      lowClosed: value.minExclusive !== true,
+      highClosed: value.maxExclusive !== true,
+    };
+  }
+  if (value.value === undefined) return undefined;
+  const border = converted(value.value);
+  switch (value.operator) {
+    case '<':
+    case '<=':
+      return { low: -Infinity, high: border, lowClosed: false, highClosed: value.operator === '<=' };
+    case '>':
+    case '>=':
+      return { low: border, high: Infinity, lowClosed: value.operator === '>=', highClosed: false };
+    case '=':
+      return { low: border, high: border, lowClosed: true, highClosed: true };
+  }
+}
+
 function checkGradingTable(
   block: GradingTable,
   blockIndex: number,
@@ -144,6 +174,7 @@ function checkGradingTable(
     label: string;
     number: string;
     path: PathSegment[];
+    value: Value;
   }
   const groups = new Map<string, { parameter: Parameter; entries: Entry[] }>();
 
@@ -165,7 +196,7 @@ function checkGradingTable(
     if (number === undefined) continue;
     const key = stableKey([value.parameter, value.population, value.modality, value.citation.source]);
     const group = groups.get(key) ?? { parameter, entries: [] };
-    group.entries.push({ grade: gradeIndex, label: value.grade, number, path });
+    group.entries.push({ grade: gradeIndex, label: value.grade, number, path, value });
     groups.set(key, group);
   }
 
@@ -190,6 +221,34 @@ function checkGradingTable(
             .join(', ')} (${parameter.unit})`,
         });
         break;
+      }
+    }
+    if (!increasing && !decreasing) continue;
+    for (let index = 1; index < sorted.length; index += 1) {
+      const previous = sorted[index - 1];
+      const current = sorted[index];
+      if (previous === undefined || current?.grade !== previous.grade + 1) continue;
+      if (stableKey(previous.value.citation.locator) !== stableKey(current.value.citation.locator)) continue;
+      // Same-direction threshold pairs are ordered cut-offs, not two explicit classification bands.
+      if (
+        (previous.value.operator.startsWith('>') && current.value.operator.startsWith('>')) ||
+        (previous.value.operator.startsWith('<') && current.value.operator.startsWith('<'))
+      )
+        continue;
+      const a = gradingInterval(previous.value, parameter);
+      const b = gradingInterval(current.value, parameter);
+      if (a === undefined || b === undefined) continue;
+      const low = Math.max(a.low, b.low);
+      const high = Math.min(a.high, b.high);
+      const includes = (band: typeof a, n: number): boolean =>
+        (n > band.low || (n === band.low && band.lowClosed)) && (n < band.high || (n === band.high && band.highClosed));
+      if (low < high || (low === high && includes(a, low) && includes(b, low))) {
+        findings.push({
+          path: current.path,
+          severity: 'warning',
+          rule: 'grade-overlap',
+          message: `${parameter.id}: adjacent grades '${previous.label}' and '${current.label}' overlap at published limits (${parameter.unit}); preserve the source, disclose ambiguity and obtain clinical review`,
+        });
       }
     }
   }

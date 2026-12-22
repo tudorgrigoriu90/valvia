@@ -37,3 +37,14 @@ blocks:
     title: 'Role of echocardiography (ESC 2023)'
     text: 'Diagnosis: TTE first-line (Class I); TOE when TTE is negative or non-diagnostic, with a prosthetic valve or intracardiac device, and in suspected IE even with a positive TTE, except isolated right-sided native valve IE with good-quality TTE and unequivocal findings (Class I); repeat TTE and/or TOE within 5–7 days if initially negative and suspicion remains high (Class I); consider echo in S. aureus, E. faecalis and some streptococcal bacteraemia (Class IIa). Follow-up: repeat imaging when a new complication is suspected and TOE before switching to oral antibiotics (Class I); consider repeat imaging in uncomplicated IE (Class IIa). Intra-operative echo in all surgical cases, and TTE and/or TOE at completion of therapy in non-operated patients (Class I).'
     citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 5', page: '3969' } }
+  - id: cied-imaging
+    type: note
+    tag: METH
+    title: Suspected cardiac device-related IE
+    text: Use TTE and TOE. An incidental lead mass may be fibrinous; negative echo does not exclude infection on extracardiac lead segments. If suspicion persists, repeat within 5–7 days. FDG-PET/CT can help, especially without pocket signs, but interpret cautiously within six weeks of implantation. Chest imaging can identify pulmonary complications.
+    citation:
+      source: esc-2023-endocarditis
+      locator:
+        figure: '7'
+        section: 12.4.5
+        page: 3974, 4002–4004

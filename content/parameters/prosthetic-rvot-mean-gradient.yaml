@@ -1,0 +1,6 @@
+id: prosthetic-rvot-mean-gradient
+name: Prosthetic right ventricular outflow tract mean gradient
+abbreviation: RVOT MG
+quantity: pressure
+unit: 'mmHg'
+modalities: [Echo]

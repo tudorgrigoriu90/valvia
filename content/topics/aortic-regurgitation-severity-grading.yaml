@@ -188,6 +188,17 @@ blocks:
           locator:
             table: '11'
             page: '340'
+  - id: cmr-ar-method
+    type: note
+    tag: METH
+    title: CMR quantification of AR
+    text: Acquire through-plane phase contrast orthogonal to the aortic root just above the valve. Regurgitant fraction is reverse volume divided by total forward volume ×100%. Check acquisition plane, aliasing, phase offset, rhythm and competing shunts; use modality-specific thresholds.
+    citation:
+      source: ase-2017-native-regurgitation
+      locator:
+        table: '3'
+        figure: '24'
+        page: 315–317, 344
   - id: central-jet-ratios
     type: grading-table
     tag: GRADE
@@ -432,6 +443,15 @@ blocks:
       locator:
         figure: '25'
         page: '344'
+  - id: acute-regurgitation
+    type: note
+    tag: METH
+    title: 'Scope: possible acute severe AR'
+    text: A non-dilated LV, short low-velocity jet or premature mitral valve closure may accompany acute severe AR; consider dissection or IE. Seek urgent clinical and imaging evaluation and consider TOE to define mechanism. The chronic grading flowchart is not a rule-out test.
+    citation:
+      source: ase-2017-native-regurgitation
+      locator:
+        page: 336, 342, 345
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -443,7 +463,7 @@ blocks:
         page: '344'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
     flowchart:
-      start: specific
+      start: acute-scope
       appliesTo:
         - Chronic AR assessed by Doppler echocardiography, with good-quality imaging and complete data acquisition.
       nodes:
@@ -469,8 +489,7 @@ blocks:
             - PHT >500 ms
             - Normal LV size
           detail: >-
-            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration
-            of other parameters is advised.
+            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration of other parameters is advised.
           branches:
             - { label: '≥4 criteria (definitely mild, quantitation not needed)', to: mild }
             - { label: 2–3 criteria, to: quantitate }
@@ -486,8 +505,7 @@ blocks:
             - Prominent holodiastolic flow reversal in the descending aorta
             - Enlarged LV with normal function
           detail: >-
-            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration
-            of other parameters is advised.
+            Beware of limitations of colour flow assessment in eccentric AR jets; volumetric quantitation and integration of other parameters is advised.
           branches:
             - { label: '≥4 criteria (definitely severe, may still quantitate)', to: severe }
             - { label: 2–3 criteria, to: quantitate }
@@ -516,11 +534,22 @@ blocks:
           kind: outcome
           text: Indeterminate AR
           detail: 'Consider further testing: TEE or CMR for quantitation.'
+        - id: acute-scope
+          kind: decision
+          text: Is acute severe AR suspected?
+          detail: A non-dilated LV, short low-velocity jet or premature mitral valve closure may accompany acute severe AR; consider dissection or IE. Acute pulmonary oedema or shock warrants urgent evaluation.
+          branches:
+            - label: Yes or uncertain
+              to: acute-assessment
+            - label: No, chronic presentation established
+              to: specific
+        - id: acute-assessment
+          kind: outcome
+          text: Urgent clinical and imaging assessment; chronic grading not applicable
+          detail: Use TOE where needed to clarify mechanism. Do not rely on chronic chamber remodelling criteria.
+          stop: true
       notes:
         - >-
-          CW, continuous wave; EROA, effective regurgitant orifice area; LV, left ventricle; LVOT, LV outflow tract; PHT,
-          pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta.
+          CW, continuous wave; EROA, effective regurgitant orifice area; LV, left ventricle; LVOT, LV outflow tract; PHT, pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta.
         - >-
-          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters;
-          discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers
-          it as an answer to the first question and to the quantitation step.
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.

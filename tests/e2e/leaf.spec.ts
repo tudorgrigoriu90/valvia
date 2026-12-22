@@ -103,8 +103,9 @@ test('leaf pages with several sections have an "On this page" menu that jumps to
   // Leading sections only: later sections come and go with content.
   await expect(menu.getByRole('link').first()).toHaveText('Quantitative grading of chronic MR');
   const links = await menu.getByRole('link').allTextContents();
-  expect(links.slice(0, 4)).toEqual([
+  expect(links.slice(0, 5)).toEqual([
     'Quantitative grading of chronic MR',
+    'CMR quantification of MR',
     'Semiquantitative signs',
     'Specific criteria for severe MR',
     'Specific criteria for mild MR',

@@ -374,3 +374,15 @@ sizes:
     expect(result.problems.map((p) => p.rule)).toEqual(['schema']);
   });
 });
+
+it('rejects a supplemental prosthetic source in a general topic', () => {
+  writeValidTree();
+  write(
+    'sources/esc-2025-vhd.yaml',
+    SOURCE.replace('type: guideline', 'type: prosthetic-primary-study') +
+      'url: https://example.test/study\nlimitations: Cohort study.\n',
+  );
+  expect(problems().join('\n')).toMatch(
+    /supplemental prosthetic evidence can only be cited in the prosthetic catalogue/,
+  );
+});

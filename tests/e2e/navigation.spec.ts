@@ -23,11 +23,13 @@ test('drills down from a root category to a leaf with breadcrumbs on every level
   await expect(crumbs.locator('[aria-current="page"]')).toHaveText(/Primary MR: severity grading/);
 });
 
-// Nodes used below stay empty until ESC documents are supplied (no ASE source covers them).
+// A newly populated mixed-valve topic is now navigable; unpopulated pregnancy remains hidden.
 test('category pages only list children that have content', async ({ page }) => {
   await page.goto('valvular-heart-disease/');
   await expect(page.getByRole('link', { name: /Mitral valve disease/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Multiple & mixed valve disease/ })).toHaveCount(0);
+  await page.getByRole('link', { name: /Multiple & mixed valve disease/ }).click();
+  await expect(page.locator('#mixed-as-ar')).toBeVisible();
+  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
 });
 
 test('nodes without content have no page', async ({ request }) => {

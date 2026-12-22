@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { requestedSize, resultCountLabel, toResultItems, withoutSize } from './search-model';
+import { requestedSize, resultCountLabel, toResultItems, withoutSize, matchesExcerpt } from './search-model';
 
 describe('toResultItems (TS-04.4.2)', () => {
   it('maps Pagefind data to title, context and url, with a fallback title', () => {
@@ -100,5 +100,20 @@ describe('withoutSize (audit 20)', () => {
     expect(withoutSize('SAPIEN 3')).toBeUndefined();
     expect(withoutSize('26')).toBeUndefined();
     expect(withoutSize('EROA')).toBeUndefined();
+  });
+});
+
+describe('Pagefind relevance safeguard', () => {
+  it('rejects long unmatched searches that Pagefind truncates to incidental short marks', () => {
+    expect(matchesExcerpt('qwertyzz', 'flow rate <mark>Q</mark>')).toBe(false);
+    expect(matchesExcerpt('xqzjvfkmpl nonexistentzetaxylophonequasar', '<mark>none</mark> is preferred')).toBe(false);
+  });
+  it('retains meaningful prefix, exact abbreviation, stem and model-size fallback matches', () => {
+    expect(matchesExcerpt('EROA', 'Effective orifice <mark>EROA</mark>')).toBe(true);
+    expect(matchesExcerpt('regurg', 'mitral <mark>regurgitation</mark>')).toBe(true);
+    expect(matchesExcerpt('cardiomyopathy', '<mark>cardiomyopath</mark>')).toBe(true);
+    expect(matchesExcerpt('SAPIEN 3 26', '<mark>SAPIEN</mark> 3')).toBe(true);
+    expect(matchesExcerpt('Q', '<mark>Q</mark>')).toBe(true);
+    expect(matchesExcerpt('EROA', undefined)).toBe(true);
   });
 });

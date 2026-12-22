@@ -8,6 +8,16 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: pisa-not-applicable
+    type: note
+    tag: METH
+    title: 2D PISA is inapplicable after edge-to-edge repair
+    text: Multiple orifices, non-hemispheric convergence and shadowing make 2D PISA EROA and PISA-derived regurgitant volume unsuitable. Independent volumetric measurements are distinct. Integrate device stability, jets, CW and hepatic venous findings with their limitations. Refer to the broader cited source table for non-TEER contexts.
+    citation:
+      source: ase-2019-regurgitation-after-percutaneous-interventions
+      locator:
+        table: '9'
+        page: '467'
   - id: residual-tr
     type: grading-table
     tag: GRADE
@@ -107,55 +117,6 @@ blocks:
           ageGroup: adult
         caveats:
           - Not well validated; best after interventions that leave the valve intact; baseline shift to 25–35 cm/s.
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '9'
-            page: '467'
-      - parameter: eroa
-        context: grading
-        grade: Mild
-        operator: '<'
-        value: 0.20
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - '2D PISA EROA is not suitable after edge-to-edge repair (multiple jets, non-hemispheric flow convergence).'
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '9'
-            page: '467'
-      - parameter: eroa
-        context: grading
-        grade: Moderate
-        operator: range
-        min: 0.20
-        max: 0.39
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - '2D PISA EROA is not suitable after edge-to-edge repair (multiple jets, non-hemispheric flow convergence).'
-        citation:
-          source: ase-2019-regurgitation-after-percutaneous-interventions
-          locator:
-            table: '9'
-            page: '467'
-      - parameter: eroa
-        context: grading
-        grade: Severe
-        operator: '>='
-        value: 0.40
-        unit: cm²
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - '2D PISA EROA is not suitable after edge-to-edge repair (multiple jets, non-hemispheric flow convergence).'
         citation:
           source: ase-2019-regurgitation-after-percutaneous-interventions
           locator:

@@ -41,7 +41,7 @@ blocks:
           source: ase-2015-asd-pfo
           locator:
             page: '917'
-      - parameter: atrial-septal-excursion
+      - parameter: atrial-septal-total-excursion
         context: diagnostic-criterion
         operator: '>'
         value: 15
@@ -55,7 +55,7 @@ blocks:
           source: ase-2015-asd-pfo
           locator:
             page: '917'
-      - parameter: atrial-septal-excursion
+      - parameter: atrial-septal-total-excursion
         context: diagnostic-criterion
         operator: '>'
         value: 15
@@ -69,3 +69,12 @@ blocks:
           source: ase-2015-asd-pfo
           locator:
             page: '917'
+  - id: pfo-shunt
+    type: note
+    tag: METH
+    title: PFO communication and shunt assessment
+    text: A PFO is a flap/tunnel communication; an atrial septal aneurysm is a distinct associated finding. Ensure dense RA opacification and effective Valsalva release with leftward septal shift. Record whether bubbles traverse the septum or arrive through pulmonary veins; early passage within three cycles supports intracardiac transit, whereas delayed opacification may reflect intrapulmonary passage. Poor filling or provocation does not exclude a shunt. Distinguish one-sided displacement >10 mm from total excursion >15 mm.
+    citation:
+      source: ase-2015-asd-pfo
+      locator:
+        page: 916–917, 931–933

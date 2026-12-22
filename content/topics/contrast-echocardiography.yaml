@@ -42,6 +42,15 @@ blocks:
           source: ase-2018-ultrasound-enhancing-agents
           locator:
             page: '252'
+  - id: agent-safety
+    type: note
+    tag: METH
+    title: Before LV opacification with ultrasound enhancing agents
+    text: Check the specific agent, relevant component hypersensitivity, current product instructions and local protocol. Trained personnel and immediate treatment equipment for serious reactions must be available. The listed techniques are examples, not a universal dose; do not confuse LV opacification agents with agitated saline shunt studies.
+    citation:
+      source: ase-2018-ultrasound-enhancing-agents
+      locator:
+        page: 249, 252, 263–264
   - id: uea-recommendations
     type: criteria-checklist
     tag: CRIT

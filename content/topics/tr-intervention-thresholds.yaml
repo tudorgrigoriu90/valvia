@@ -205,7 +205,7 @@ blocks:
     type: note
     tag: METH
     title: 'Why these RV thresholds'
-    text: 'RV function is often overestimated in severe TR, so conservative thresholds are used to detect early dysfunction; severe dysfunction thresholds flag high-risk or possibly futile interventions. Use CMR when accurate RV size and function drive the decision. Echo often underestimates pulmonary pressure in severe TR: right heart catheterisation is recommended in all intervention candidates (severe PH: PVR above 5 WU or mPAP above 35 mmHg).'
+    text: 'RV performance can be overestimated in severe TR. Confirm size and function by CMR when needed. Echo can underestimate pulmonary pressure; right heart catheterisation is recommended for intervention candidates. Figure 15 separately lists PVR >5 WU and mPAP >35 mmHg; neither alone defines pre-capillary PH.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '11.2', page: '4683' } }
   - id: recommendations
     type: note
@@ -233,14 +233,22 @@ blocks:
           kind: decision
           text: Severity and aetiology of TR?
           branches:
-            - { label: Moderate or severe primary or secondary TR, to: tv-surgery }
-            - { label: Mild secondary TR, to: annulus }
+            - label: Severe primary or secondary TR
+              to: concomitant-severe
+            - label: Moderate primary or secondary TR
+              to: concomitant-moderate
+            - label: Mild secondary TR
+              to: annulus
+            - label: Other or uncertain
+              to: heart-team-review
         - id: annulus
           kind: decision
           text: TA dilatation (≥40 mm or >21 mm/m²)?
           branches:
-            - { label: 'Yes', to: tv-surgery }
-            - { label: 'No', to: no-tv-surgery }
+            - label: Yes
+              to: concomitant-mild
+            - label: No
+              to: no-tv-surgery
         - { id: no-tv-surgery, kind: outcome, text: No concomitant TV surgery }
         - id: isolated-severity
           kind: step
@@ -268,19 +276,53 @@ blocks:
           kind: decision
           text: Appropriate for surgery according to the Heart Team?
           branches:
-            - { label: 'Yes', to: tv-surgery }
-            - { label: 'No', to: transcatheter }
+            - label: Yes
+              to: tv-surgery
+            - label: No
+              to: transcatheter-criteria
         - id: transcatheter
           kind: outcome
           text: Transcatheter therapy
           detail: >-
-            The Heart Team with expertise in TV disease evaluates anatomical eligibility for transcatheter therapy, including
-            jet location, coaptation gap, leaflet tethering and potential interference with a pacing lead.
+            The Heart Team with expertise in TV disease evaluates anatomical eligibility for transcatheter therapy, including jet location, coaptation gap, leaflet tethering and potential interference with a pacing lead.
+          recommendationClass: IIa
+          levelOfEvidence: A
         - id: tv-surgery
           kind: outcome
           text: TV surgery
-          detail: Repair whenever possible, particularly in moderate TR or mild TR with significant TA dilatation.
+          detail: Heart Team assessment of surgical indication and repair feasibility; recommendation strength depends on aetiology, symptoms and RV findings.
         - { id: medical-therapy, kind: outcome, text: Medical therapy }
+        - id: concomitant-severe
+          kind: outcome
+          text: Concomitant TV surgery recommended
+          recommendationClass: I
+          levelOfEvidence: B
+        - id: concomitant-moderate
+          kind: outcome
+          text: Concomitant TV repair should be considered
+          recommendationClass: IIa
+          levelOfEvidence: B
+        - id: concomitant-mild
+          kind: outcome
+          text: 'Selected mild secondary TR with annular dilatation: concomitant TV repair may be considered'
+          recommendationClass: IIb
+          levelOfEvidence: B
+        - id: transcatheter-criteria
+          kind: decision
+          text: Formal transcatheter population confirmed?
+          detail: Recommendation Table 9; verify invasive haemodynamics and anatomy. An asymptomatic case does not qualify by RV enlargement alone.
+          branches:
+            - label: High risk, severe symptomatic TR despite optimal treatment; no severe RV dysfunction or pre-capillary PH
+              to: transcatheter
+              onlyIf:
+                - { node: symptomatic, answer: Yes }
+            - label: Not all conditions met or uncertain
+              to: heart-team-review
+        - id: heart-team-review
+          kind: outcome
+          text: Heart Team assessment; transcatheter indication not established
+          detail: Reassess symptoms, RV function, PH haemodynamics, risk and anatomy.
+          stop: true
       notes:
         - 'LV, left ventricular; RV, right ventricular; TA, tricuspid annulus; TR, tricuspid regurgitation; TV, tricuspid valve.'
   - id: tr-stepwise-evaluation

@@ -29,6 +29,15 @@ blocks:
           source: ase-2016-cardiac-source-of-embolism
           locator:
             page: '29'
+  - id: atheroma-risk-context
+    type: note
+    tag: METH
+    title: Plaque risk versus morphology grade
+    text: A ≥4 mm plaque risk marker is not a substitute for describing ulceration or mobility. Report maximum thickness, location and complex morphology with the named grading convention.
+    citation:
+      source: eacvi-2021-embolic-sources
+      locator:
+        page: e42
   - id: views
     type: note
     tag: METH

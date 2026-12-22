@@ -203,6 +203,15 @@ blocks:
       source: ase-2023-rheumatic-heart-disease
       locator:
         page: '8–9'
+  - id: pht-compliance
+    type: note
+    tag: METH
+    title: Pressure half-time limitations
+    text: Concurrent AR or altered chamber compliance can distort MS pressure half-time; prefer appropriate planimetry and independent quantification in discordant studies.
+    citation:
+      source: ase-2023-rheumatic-heart-disease
+      locator:
+        page: 8–9
   - id: clinically-severe
     type: threshold-list
     tag: CRIT

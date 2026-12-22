@@ -194,6 +194,17 @@ blocks:
           locator:
             table: '8'
             page: '332'
+  - id: cmr-mr-method
+    type: note
+    tag: METH
+    title: CMR quantification of MR
+    text: Estimate MR volume by subtracting total antegrade aortic volume (not net aortic volume) from cine LV stroke volume. Fraction = regurgitant volume / LV stroke volume ×100%. Confirm absence of relevant shunts and assess plane, phase offset, aliasing and rhythm; alternative stroke-volume methods have additional flow assumptions.
+    citation:
+      source: ase-2017-native-regurgitation
+      locator:
+        table: '3'
+        figure: 7–8
+        page: 315–317
   - id: semiquantitative-grading
     type: grading-table
     tag: GRADE
@@ -386,6 +397,15 @@ blocks:
       locator:
         figure: '18'
         page: '333'
+  - id: acute-regurgitation
+    type: note
+    tag: METH
+    title: 'Scope: possible acute severe MR'
+    text: A normal LA/LV or a small eccentric colour jet does not exclude acute severe MR; a recent infarction or flail leaflet is concerning. Seek urgent clinical and imaging evaluation and consider TOE to define mechanism. The chronic grading flowchart is not a rule-out test.
+    citation:
+      source: ase-2017-native-regurgitation
+      locator:
+        page: '323'
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -397,7 +417,7 @@ blocks:
         page: '333'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
     flowchart:
-      start: specific
+      start: acute-scope
       appliesTo:
         - Chronic MR assessed by Doppler echocardiography, with good-quality imaging and complete data acquisition.
       nodes:
@@ -437,8 +457,7 @@ blocks:
             - Pulmonary vein systolic flow reversal
             - Enlarged LV with normal function
           detail: >-
-            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate
-            non-holosystolic MR.
+            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate non-holosystolic MR.
           branches:
             - { label: '≥4 criteria (definitely severe)', to: severe }
             - { label: 2–3 criteria, to: quantitate }
@@ -446,8 +465,7 @@ blocks:
           kind: decision
           text: Perform quantitative methods whenever possible. Result?
           detail: >-
-            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate
-            non-holosystolic MR.
+            All values for EROA by PISA assume holosystolic MR; single-frame EROA by PISA and VCW overestimate non-holosystolic MR.
           branches:
             - { label: 'EROA <0.2 cm², RVol <30 mL, RF <30% (MR grade I)', to: mild }
             - { label: 'EROA 0.2–0.29 cm², RVol 30–44 mL, RF 30–39% (MR grade II)', to: moderate }
@@ -470,16 +488,26 @@ blocks:
           kind: outcome
           text: Indeterminate MR
           detail: 'Consider further testing: TEE or CMR for quantitation.'
+        - id: acute-scope
+          kind: decision
+          text: Is acute severe MR suspected?
+          detail: A normal LA/LV or a small eccentric colour jet does not exclude acute severe MR; a recent infarction or flail leaflet is concerning. Acute pulmonary oedema or shock warrants urgent evaluation.
+          branches:
+            - label: Yes or uncertain
+              to: acute-assessment
+            - label: No, chronic presentation established
+              to: specific
+        - id: acute-assessment
+          kind: outcome
+          text: Urgent clinical and imaging assessment; chronic grading not applicable
+          detail: Use TOE where needed to clarify mechanism. Do not rely on chronic chamber remodelling criteria.
+          stop: true
       notes:
         - >-
-          CW, continuous wave; EROA, effective regurgitant orifice area; LA, left atrium; LV, left ventricle; PISA,
-          proximal isovelocity surface area; RF, regurgitant fraction; RVol, regurgitant volume; VCW, vena contracta
-          width.
+          CW, continuous wave; EROA, effective regurgitant orifice area; LA, left atrium; LV, left ventricle; PISA, proximal isovelocity surface area; RF, regurgitant fraction; RVol, regurgitant volume; VCW, vena contracta width.
         - Regurgitant volume for severe MR may be lower in low-flow conditions.
         - >-
-          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters;
-          discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers
-          it as an answer to the first question and to the quantitation step.
+          In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.
   - id: esc-severe-criteria
     type: threshold-list
     tag: CRIT

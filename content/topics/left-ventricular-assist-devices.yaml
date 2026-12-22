@@ -94,6 +94,16 @@ blocks:
           locator:
             table: '5'
             page: '859'
+  - id: lvad-speed-safety
+    type: note
+    tag: METH
+    title: Before supervised speed-change testing
+    text: These device-specific speed examples describe supervised studies, not standalone instructions. Confirm the responsible mechanical support team, anticoagulation appropriate to low support, BP and alarm monitoring, and contraindications. Aortic root thrombus is a reason to defer lowering LVAD speed because the aortic valve can open. LV thrombus is a distinct hazard when advancing an Impella. Recovery measurements alone cannot decide explantation. Stop testing for clinical change or alarm.
+    citation:
+      source: ase-2024-lvad-tmcs
+      locator:
+        table: '5'
+        page: 851–852, 858–859
   - id: lvad-recovery
     type: threshold-list
     tag: CRIT

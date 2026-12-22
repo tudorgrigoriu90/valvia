@@ -1153,6 +1153,57 @@ export interface Flowchart {
    */
   start: string;
   /**
+   * Optional multi-selection opening decision; all positive branches are independent. The exclusive target clears all other choices.
+   */
+  parallelStart?: {
+    /**
+     * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+     */
+    exclusiveTarget: string;
+    /**
+     * Presentation order for independently reached outcomes, highest urgency first; no combined recommendation is implied.
+     *
+     * @minItems 1
+     *
+     * Items: Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+     */
+    outcomeOrder: [string, ...string[]];
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    adaptation: string;
+    /**
+     * Links to the source sections or recommendation tables relevant to the adaptation.
+     *
+     * @minItems 1
+     */
+    referenceLinks?: [
+      {
+        /**
+         * Non-empty single-line text.
+         */
+        label: string;
+        url: string;
+      },
+      ...{
+        /**
+         * Non-empty single-line text.
+         */
+        label: string;
+        url: string;
+      }[],
+    ];
+    /**
+     * Optional explanations keyed by root branch target.
+     */
+    branchDetails?: {
+      /**
+       * Non-empty text that may span lines (notes, caveats).
+       */
+      [k: string]: string;
+    };
+  };
+  /**
    * @minItems 2
    */
   nodes: [FlowchartNode, FlowchartNode, ...FlowchartNode[]];

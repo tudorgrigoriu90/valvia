@@ -5,6 +5,7 @@ import { describeLocator } from '../../core/values/criteria';
 import { getContent } from '../lib/content';
 import DecisionTree from './DecisionTree.astro';
 import FlowChain from './FlowChain.astro';
+import ParallelDecisionTree from './ParallelDecisionTree.astro';
 
 interface Props {
   block: Extract<LoadedBlock, { type: 'algorithm-reference' }>;
@@ -55,9 +56,42 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
         )}
       </div>
     )}
-    <DecisionTree flowchart={block.flowchart} label={block.title} prefix={block.id} draft={!reviewed} />
+    {block.flowchart.parallelStart === undefined ? (
+      <DecisionTree flowchart={block.flowchart} label={block.title} prefix={block.id} draft={!reviewed} />
+    ) : (
+      <>
+        <div class="fc-scope">
+          <p>{block.flowchart.parallelStart.adaptation}</p>
+          {block.flowchart.parallelStart.referenceLinks !== undefined && (
+            <ul>
+              {block.flowchart.parallelStart.referenceLinks.map((reference) => (
+                <li>
+                  <a href={reference.url}>{reference.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <ParallelDecisionTree flowchart={block.flowchart} prefix={block.id} draft={!reviewed} />
+      </>
+    )}
     <details class="fc-whole" open data-dt-whole>
       <summary>Whole algorithm, all branches</summary>
+      {block.flowchart.parallelStart !== undefined && (
+        <>
+          <p>
+            Multiple positive opening branches may apply independently. The exclusive alternative cannot be combined
+            with the others. {block.flowchart.parallelStart.adaptation}
+          </p>
+          {block.flowchart.parallelStart.branchDetails !== undefined && (
+            <ul>
+              {Object.values(block.flowchart.parallelStart.branchDetails).map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
       <FlowChain items={flowchartLayout(block.flowchart)} prefix={block.id} draft={!reviewed} />
     </details>
     {block.flowchart.notes !== undefined && (
@@ -68,8 +102,11 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
       </ul>
     )}
     <figcaption class="fc-caption">
-      Redrawn by Valvia from {where}; the decision logic follows the source, the layout is ours. Check against the
-      original before clinical use.{' '}
+      Redrawn by Valvia from {where};{' '}
+      {block.flowchart.parallelStart === undefined
+        ? 'the decision logic follows the source, the layout is ours.'
+        : 'includes a Valvia adaptation of the accompanying guideline text; the layout is ours.'}{' '}
+      Check against the original before clinical use.{' '}
       {href !== undefined && (
         <a href={href} rel="noopener" target="_blank">
           {linkText}

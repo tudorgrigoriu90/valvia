@@ -3,7 +3,7 @@
 Quick lookup of echocardiography reference and cut-off values (adult and paediatric) from
 **ESC (incl. EACVI)** and **ASE** documents. Every value is cited, disagreements between societies
 are shown side by side, and superseded values stay visible as "Previous recommendations".
-Mobile first, works offline, static site on GitHub Pages.
+Mobile first, works offline, static site on GitHub Pages. Supplemental prosthetic study observations are separately labelled as draft, not society-endorsed reference limits.
 
 Live site: <https://valvia-echo.se/>
 
@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-134: draft label on every recommendation class; release-manifest proposal (audit 21) |
+| Last completed task | CH-135: consolidated December 22 audit implementation (draft clinical content) |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -93,6 +93,8 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Units and conversions](docs/units.md)
 - [Testing guide](docs/testing.md)
 - [Hazard log](docs/safety/hazard-log.md)
+- [December 22 clinical audit disposition](docs/safety/audit-2026-12-22-disposition.md) (not clinically reviewed)
+- [Follow-up audit engineering disposition 2026-12-21](docs/safety/audit-2026-12-21-followup-disposition.md) (clinical review pending)
 - [Pre-launch audit 2026-12-20](docs/safety/audit-2026-12-20.md) and its [disposition](docs/safety/audit-2026-12-20-disposition.md) (restore point: commit `4359f82`)
 - [Copyright assessment](docs/safety/copyright-assessment.md)
 - [Content policy](docs/safety/content-policy.md)

@@ -58,6 +58,15 @@ blocks:
           locator:
             table: '8'
             page: '173'
+  - id: pasp-validity
+    type: note
+    tag: METH
+    title: Confirm PASP before calculating coupling
+    text: RVSP is not PASP with significant RVOT or pulmonary valve obstruction. An incomplete TR envelope or severe TR can underestimate pressure; corroborate when Doppler is unreliable.
+    citation:
+      source: ase-2025-right-heart
+      locator:
+        page: 162–167
   - id: coupling
     type: note
     tag: CRIT

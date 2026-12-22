@@ -85,7 +85,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Small ASD without RV enlargement or pulmonary hypertension: closure not required. ASDs with RA and RV enlargement are closed regardless of symptoms (ACC/AHA, as quoted).'
+          - Small ASD without RV enlargement or PH does not usually require closure. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -99,11 +99,22 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - 'Small ASD without RV enlargement or pulmonary hypertension: closure not required. ASDs with RA and RV enlargement are closed regardless of symptoms (ACC/AHA, as quoted).'
+          - Small ASD without RV enlargement or PH does not usually require closure. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
         citation:
           source: ase-2015-asd-pfo
           locator:
             page: '942'
+  - id: asd-operability
+    type: note
+    tag: METH
+    title: 'Adult ASD: operability before closure'
+    text: Eisenmenger physiology contraindicates defect closure. When PAH is suspected, expert CHD/PH assessment includes shunt direction, oxygen saturation (including exertion), Qp/Qs and invasive PVR. For Qp/Qs >1.5, ASD closure is recommended with PVR <3 WU, considered at 3–5 WU, and may be considered if PVR initially >5 WU falls below 5 WU on PAH treatment. Persistent PVR >5 WU despite treatment does not support closure. Numbers alone cannot establish operability; these adult strata do not apply automatically to children.
+    citation:
+      source: esc-ers-2022-pulmonary-hypertension
+      locator:
+        table: Recommendation Table 18
+        section: 7.5.2
+        page: 3678–3680
   - id: tte-vs-tee
     type: note
     tag: METH

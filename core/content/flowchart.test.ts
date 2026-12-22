@@ -45,6 +45,55 @@ describe('checkFlowchart', () => {
     expect(checkFlowchart(CHART)).toEqual([]);
   });
 
+  it('validates independent multi-selection starting branches and outcome ordering', () => {
+    const parallel: Flowchart = {
+      ...CHART,
+      parallelStart: { exclusiveTarget: 'lvef', outcomeOrder: ['intervention', 'follow-up'], adaptation: 'Adaptation' },
+    };
+    expect(checkFlowchart(parallel)).toEqual([]);
+    expect(
+      checkFlowchart({
+        ...parallel,
+        parallelStart: {
+          exclusiveTarget: 'missing',
+          outcomeOrder: ['symptoms'],
+          adaptation: 'Adaptation',
+          branchDetails: { unknown: 'Detail' },
+        },
+      }).map((problem) => problem.path),
+    ).toEqual([
+      ['parallelStart', 'exclusiveTarget'],
+      ['parallelStart', 'outcomeOrder', 0],
+      ['parallelStart', 'branchDetails', 'unknown'],
+    ]);
+  });
+
+  it('rejects conditional branches that depend on the independent opening selection', () => {
+    const parallel: Flowchart = {
+      ...CHART,
+      parallelStart: { exclusiveTarget: 'lvef', outcomeOrder: ['intervention'], adaptation: 'Adaptation' },
+      nodes: [
+        CHART.nodes[0],
+        {
+          id: 'lvef',
+          kind: 'decision',
+          text: 'LVEF?',
+          branches: [
+            { label: 'Yes', to: 'heart-team', onlyIf: [{ node: 'symptoms', answer: 'No' }] },
+            { label: 'No', to: 'follow-up' },
+          ],
+        },
+        { id: 'heart-team', kind: 'step', text: 'Heart Team evaluation', next: 'intervention' },
+        { id: 'intervention', kind: 'outcome', text: 'Intervention' },
+        { id: 'follow-up', kind: 'outcome', text: 'Periodic follow-up' },
+      ],
+    };
+    expect(checkFlowchart(parallel)).toContainEqual({
+      path: ['nodes', 1, 'branches', 0, 'onlyIf'],
+      message: 'parallel branches cannot depend on the opening decision',
+    });
+  });
+
   it('reports an unknown start, next and branch target with their path', () => {
     const chart: Flowchart = {
       start: 'nowhere',

@@ -114,6 +114,16 @@ blocks:
     title: Other indications
     text: 'Surgery is recommended in symptomatic severe AR regardless of LV function, and in severe AR at the time of CABG or ascending aorta surgery (Class I). When AV surgery is indicated and surgical risk is low, replacement of the aortic root or ascending aorta should be considered at a maximal diameter of 45 mm or more (Class IIa). Exercise testing is advised in severe AR without symptoms or surgical criteria. Follow up asymptomatic severe AR yearly, and every 3–6 months when approaching thresholds or progressing.'
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+  - id: mixed-as-ar-context
+    type: note
+    tag: METH
+    title: Coexistent stenosis and regurgitation
+    text: Confirmed mixed moderate AS and AR have a distinct intervention recommendation (ESC/EACTS 2025 Recommendation Table 12); a high gradient may reflect combined load rather than isolated severe stenosis. Review the mixed-valve-disease topic and check measurement quality and alternative causes of high flow.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        table: Recommendation Table 12
+        page: '4690'
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -162,8 +172,7 @@ blocks:
           kind: decision
           text: Eligible for surgery?
           detail: >-
-            Concomitant replacement of the aortic root or ascending aorta should be considered if the maximal diameter is
-            ≥45 mm and the predicted surgical risk is low.
+            Concomitant replacement of the aortic root or ascending aorta should be considered if the maximal diameter is ≥45 mm and the predicted surgical risk is low.
           branches:
             - { label: 'Yes', to: surgery-class-i }
             - { label: 'No', to: tavi }
@@ -184,8 +193,7 @@ blocks:
           kind: decision
           text: Low surgical risk?
           detail: >-
-            Recommendation Table 3 limits this Class IIb recommendation to asymptomatic patients at low surgical risk; the
-            figure does not show this condition.
+            Recommendation Table 3 limits this Class IIb recommendation to asymptomatic patients at low surgical risk; the figure does not show this condition.
           branches:
             - { label: 'Yes', to: surgery-class-iib }
             - { label: 'No, or not known', to: not-low-risk }
@@ -212,7 +220,4 @@ blocks:
         - { id: follow-up, kind: outcome, text: Follow-up }
       notes:
         - >-
-          AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular
-          end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume
-          indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve
-          implantation; VSARR, valve-sparing aortic root replacement.
+          AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve implantation; VSARR, valve-sparing aortic root replacement.

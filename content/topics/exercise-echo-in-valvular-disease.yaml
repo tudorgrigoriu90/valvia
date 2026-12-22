@@ -201,3 +201,13 @@ blocks:
           locator:
             table: '2'
             page: '109'
+  - id: prosthetic-stress-gradient
+    type: note
+    tag: METH
+    title: 'Prosthetic stress gradient: peak versus change from rest'
+    text: Table 2 prints absolute-looking thresholds (>10 mmHg mitral, >20 mmHg aortic); the dedicated prosthesis section describes a disproportionate rise. Record baseline and peak means and their difference separately, with flow, symptoms, pulmonary pressure and possible mismatch. Neither alone diagnoses obstruction.
+    citation:
+      source: eacvi-ase-2017-stress-echo-non-ischaemic
+      locator:
+        table: '2'
+        page: 109, 123
