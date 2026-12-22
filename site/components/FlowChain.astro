@@ -39,6 +39,7 @@ const anchor = (nodeId: string): string => `${prefix}--${nodeId}`;
             {item.node.recommendationClass !== undefined && (
               <span class="fc-class">Class {item.node.recommendationClass}</span>
             )}
+            {item.node.levelOfEvidence !== undefined && <span class="fc-class">Level {item.node.levelOfEvidence}</span>}
             {draft && (item.node.recommendationClass !== undefined || item.node.kind === 'outcome') && (
               <span class="fc-draft">Not yet clinically reviewed</span>
             )}

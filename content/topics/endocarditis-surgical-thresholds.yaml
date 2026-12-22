@@ -144,18 +144,20 @@ blocks:
             url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Timing%20of%20surgery%20after%20ischaemic%20and%20haemorrhagic%20stroke'
         qualifier:
           title: Neurological status — timing qualifier (independent of cardiac indication)
-          detail: 'ESC 2023, Section 10.4, Figure 11 and Recommendation Table 17. This selection qualifies timing, not the underlying indication; known haemodynamic instability always needs emergency assessment. Clinical review pending.'
+          detail: 'ESC 2023, Sections 9.1.1 and 10.4, Figure 11 and Recommendation Table 17. This selection qualifies timing, not the underlying indication; distinguish isolated MRI cerebral microbleeds from overt haemorrhage. Known haemodynamic instability always needs emergency assessment. Clinical review pending.'
           options:
             - label: Unknown or assessment pending
-              detail: 'Neurological assessment is incomplete. Do not assign an unconditional operative deadline; obtain appropriate brain imaging and multidisciplinary neurological review if an event is suspected. An emergency cardiac indication still requires immediate escalation.'
+              detail: 'Neurological assessment is incomplete. Do not assign an unconditional operative deadline; obtain appropriate brain imaging and multidisciplinary neurological review if an event is suspected. If the imaging report does not distinguish isolated microbleeds from an overt haemorrhage, obtain neuroradiological clarification. An emergency cardiac indication still requires immediate escalation.'
             - label: No recent neurological event identified
               detail: 'No neurological event identified: usual Figure 10 timing categories are emergency within 24 h, urgent within 3–5 days, and non-urgent in the same admission, subject to team assessment.'
             - label: Transient ischaemic attack (TIA)
               detail: 'After a TIA, if an independent cardiac indication exists, ESC Table 17 recommends surgery without delay (I B). The neurological event itself does not establish a surgical indication.'
             - label: Ischaemic stroke
               detail: 'After ischaemic stroke, Table 17 supports non-delayed surgery when HF, uncontrolled infection, abscess or persistent high embolic risk is present, provided coma is absent and cranial CT/MRI excludes haemorrhage. Specialist review of neurological prognosis and imaging is needed before assigning timing; escalate instability immediately.'
+            - label: Isolated cerebral microbleeds (MRI)
+              detail: 'ESC Section 9.1.1 distinguishes isolated cerebral microbleeds from overt intracranial haemorrhage. By themselves they should not postpone surgery when independently indicated. Apply the cardiac indication and individualised timing assessment; if a separate ischaemic stroke or overt haemorrhage is present, use the relevant neurological category. Ambiguous imaging requires neuroradiological clarification. Escalate haemodynamic instability immediately.'
             - label: Intracranial haemorrhage
-              detail: 'No fixed deadline after intracranial haemorrhage: multidisciplinary Endocarditis Team, neurological/neurosurgical and imaging review must individualise timing. If stable, delay beyond one month may be considered where feasible, with frequent reassessment; if unstable from HF, uncontrolled infection or persistent high embolic risk, consider urgent/emergency surgery weighing meaningful neurological outcome (Table 17, IIa C). Escalate haemodynamic instability immediately; do not impose a blanket delay.'
+              detail: 'No fixed deadline after intracranial haemorrhage (not isolated cerebral microbleeds): multidisciplinary Endocarditis Team, neurological/neurosurgical and imaging review must individualise timing. If stable, delay beyond one month may be considered where feasible, with frequent reassessment; if unstable from HF, uncontrolled infection or persistent high embolic risk, consider urgent/emergency surgery weighing meaningful neurological outcome (Table 17, IIa C). Escalate haemodynamic instability immediately; do not impose a blanket delay.'
         branchDetails:
           local-complications: >-
             This panel considers local progression and persistent infection/sepsis. Assess organism-specific indications in the

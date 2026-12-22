@@ -7,6 +7,7 @@ order: 0
 population: adult
 wave: W1
 status: draft
+seeAlso: [bioprosthetic-valve-dysfunction]
 blocks:
   - id: all-aortic-prostheses
     type: grading-table
@@ -263,13 +264,27 @@ blocks:
   - id: interpretation
     type: note
     tag: METH
-    title: Interpretation
+    title: Interpretation (see urgent thrombosis assessment below)
     text: 'Significant stenosis should meet at least one flow-dependent parameter (velocity or mean gradient) and one flow-independent parameter (EOA or DVI). For SAVR, compare the EOA with the reference EOA for the model and size. For TAVI, compare mean gradient, DVI and EOA with the post-procedural baseline study.'
     citation:
       source: ase-2024-prosthetic-valves
       locator:
         table: '5'
         page: '19'
+  - id: urgent-thrombosis-assessment
+    type: note
+    tag: METH
+    title: Urgent alternative to routine serial assessment
+    text: >-
+      Lifelong prosthesis follow-up does not replace urgent evaluation of new dyspnoea, heart failure, embolism or an unexpected
+      gradient rise. Suspect prosthetic thrombosis even if the absolute gradient or change is small. Obtain specialist assessment
+      with TOE for suspected dysfunction; when TTE is uncertain, TOE and/or cardiac CT can help distinguish thrombus, pannus and
+      degeneration. Cinefluoroscopy assesses mechanical valve excursion. For bioprostheses, routine serial TTE is within 3 months,
+      at 1 year and annually thereafter (earlier with new symptoms), not a universal mechanical-valve timetable. See Bioprosthetic
+      valve dysfunction for details; repeat imaging following mechanical-valve thrombosis treatment even if gradients normalise.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { section: '14.2, 14.4.4.2' }
   - id: serial-bioprosthesis
     type: note
     tag: METH
@@ -280,6 +295,34 @@ blocks:
       locator:
         table: '12'
         page: '4697'
+  - id: tavi-sampling-pair
+    type: note
+    tag: METH
+    title: TAVI continuity measurements — pair the diameter and PW Doppler location
+    text: >-
+      Preferred approach: measure outer-to-outer diameter at the ventricular stent edge and obtain PW Doppler immediately
+      proximal to inlet flow acceleration. In selected low-implanted self-expanding valves, an alternative is inner-to-inner
+      stent diameter immediately proximal to the cusps, with in-stent PW Doppler before cusp acceleration. Flow accelerates
+      at the inlet and again at the cusps. Mixing the outer diameter with the in-stent VTI does not represent a matched flow
+      cross-section and requires remeasurement before EOA/DVI interpretation. Never substitute labelled prosthesis size.
+      Record diameter and sample location for comparable serial studies; even matched in-stent sampling can overestimate
+      stroke volume if acceleration is included.
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator: { figure: '4', page: '8–9' }
+  - id: small-bileaflet-pressure-recovery
+    type: note
+    tag: METH
+    title: Small bileaflet mechanical prostheses — local velocity and pressure recovery
+    text: >-
+      A narrow central orifice can generate a high local velocity with downstream pressure recovery, so CW Doppler may
+      overstate the net pressure drop and the continuity EOA may be underestimated, especially with a small valve and high
+      flow. Do not diagnose obstruction from isolated high velocity. Acquire multiple Doppler windows and correlate with
+      leaflet motion, flow, patient–prosthesis mismatch, possible subvalvular obstruction and valve-specific reference data;
+      fluoroscopy, CT or TOE may be needed to clarify mechanical valve motion and structure.
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator: { figure: '3', page: '8–9' }
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -293,7 +336,20 @@ blocks:
     flowchart:
       start: velocity
       nodes:
-        - { id: velocity, kind: step, text: Prosthetic aortic jet velocity >3 m/s, next: contour }
+        - { id: velocity, kind: step, text: Prosthetic aortic jet velocity >3 m/s, next: acquisition }
+        - id: acquisition
+          kind: decision
+          text: Are acquisition and measurement sites appropriate, and isolated high velocity explained or assessed?
+          detail: For TAVI, confirm the matched diameter/PW sample at the ventricular stent edge or matched alternative in-stent pair before interpreting EOA/DVI; if mixed or uncertain, remeasure. Do not use the labelled valve size. For small bileaflet mechanical valves, consider pressure recovery and high flow and check motion, multiple Doppler windows, mismatch and other obstruction levels before grading. Valvia safety adaptation of ASE Figures 3–4.
+          branches:
+            - { label: 'Yes, acquisition and context assessed', to: contour }
+            - { label: 'No, mismatched sampling or isolated velocity unexplained', to: acquisition-limited }
+            - { label: 'Uncertain or incomplete assessment', to: acquisition-limited }
+        - id: acquisition-limited
+          kind: outcome
+          stop: true
+          text: Remeasure and assess mechanism before grading
+          detail: A mixed outer stent diameter and in-stent VTI requires a matched repeat measurement. Review pressure recovery, flow, valve motion, mismatch and subvalvular obstruction as appropriate; no stenosis grade from unreliable data or isolated high velocity.
         - id: contour
           kind: decision
           text: Jet contour?

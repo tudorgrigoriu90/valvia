@@ -71,11 +71,23 @@ blocks:
     type: note
     tag: METH
     title: Measurement
-    text: Measure the echo-free space between parietal and visceral pericardium at end-diastole; an effusion seen only in systole is trivial. An evenly distributed effusion seen from several transducer positions makes the size estimate more reliable.
+    text: Measure the echo-free space between parietal and visceral pericardium at end-diastole; an effusion seen only in systole is trivial. An evenly distributed effusion seen from several transducer positions makes the size estimate more reliable. Separately record the distribution and any regional chamber compression. A small or loculated collection does not exclude tamponade.
     citation:
       source: ase-2013-pericardial-disease
       locator:
-        page: '981'
+        page: '981, 986–987'
+  - id: regional-compression
+    type: note
+    tag: METH
+    title: Size grading does not exclude regional haemodynamic compromise
+    text: >-
+      Distinguish the dimensions and distribution of the effusion from its haemodynamic effect. A loculated posterior
+      effusion or haematoma after cardiac surgery may compress only selected chambers, often left-sided, with no usual
+      RV collapse. A normal-sized IVC in low-pressure tamponade, or absent right-sided collapse with high right heart
+      pressures, is not exclusionary. Postoperative hypotension with poor TTE windows and a posterior collection requires
+      urgent clinical reassessment, additional views and consideration of TEE if TTE is inadequate. Do not delay urgent
+      care when tamponade is suspected.
+    citation: { source: ase-2013-pericardial-disease, locator: { page: '986–987' } }
   - id: esc-size
     type: grading-table
     tag: GRADE

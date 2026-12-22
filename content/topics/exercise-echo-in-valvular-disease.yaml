@@ -25,9 +25,9 @@ blocks:
         population:
           ageGroup: adult
         setting: 'MR patients · exercise (ESE)'
-        interpretation: 'Dynamic mitral regurgitation'
+        interpretation: 'Dynamic mitral regurgitation; equivalent range 0.10–0.13 cm² (divide mm² by 100), not a stand-alone intervention threshold.'
         caveats:
-          - 'Printed as ΔEROA ≥ 10–13 mm².'
+          - 'Printed as ΔEROA ≥ 10–13 mm², equivalent to ≥ 0.10–0.13 cm² (divide by 100). Rest 0.20 cm² and peak 0.32 cm² give ΔEROA 0.12 cm² = 12 mm²; this is not a stand-alone intervention threshold.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:

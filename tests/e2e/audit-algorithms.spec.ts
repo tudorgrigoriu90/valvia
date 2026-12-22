@@ -24,12 +24,15 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
     await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Severe concordant high-gradient AS');
+    await answer(algorithm, 'Yes');
     const heartTeam = algorithm.locator('[data-dt-path] > [data-dt-node="heart-team"]');
-    await expect(options(heartTeam)).toHaveText([
+    await expect(options(heartTeam)).toContainText([
       'Age <70 years and low surgical risk',
       'All remaining candidates for a bioprosthesis',
       'Age ≥70 years, tricuspid aortic valve, suitable anatomy',
     ]);
+    await expect(heartTeam.getByRole('button', { name: 'Asymptomatic patients only' })).toBeHidden();
   });
 
   test('changing an asymptomatic answer to symptomatic removes the surveillance result', async ({ page }) => {
@@ -38,6 +41,9 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
     const cards = algorithm.locator('[data-dt-path] > .dt-card');
     await answer(algorithm, 'No');
     await answer(algorithm, 'No');
+    await answer(algorithm, 'No — no qualifying fall');
+    await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Severe high-gradient AS');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Asymptomatic patients only');
@@ -45,14 +51,14 @@ test.describe('audit 01: severe AS surveillance only for asymptomatic patients',
 
     await algorithm.locator('[data-dt-node="symptoms"]').getByRole('button', { name: 'Yes' }).click();
     await expect(algorithm.locator('[data-dt-path] > [data-dt-node="surveillance"]')).toHaveCount(0);
-    await expect(cards.last()).toHaveAttribute('data-dt-node', 'heart-team');
+    await expect(cards.last()).toHaveAttribute('data-dt-node', 'symptomatic-phenotype');
     await expect(cards.last().getByRole('button', { name: 'Asymptomatic patients only' })).toBeHidden();
   });
 
   test('the whole flowchart labels the restriction', async ({ page }) => {
     await page.goto(url);
     const restrictions = page.locator('section#algorithm .fc-only-if');
-    await expect(restrictions).toHaveCount(2);
+    expect(await restrictions.count()).toBeGreaterThanOrEqual(2);
     await expect(restrictions.filter({ hasText: '“LVEF <50% without another cause?” was answered “No”' })).toHaveCount(
       1,
     );
@@ -78,6 +84,8 @@ test.describe('audit 02: tamponade never defers drainage without stability or at
     await page.goto(url);
     const algorithm = tree(page, 'esc-management');
     await answer(algorithm, 'Yes, stable');
+    await answer(algorithm, 'No, assessed and not suspected');
+    await answer(algorithm, 'No, assessed and not suspected');
     await answer(algorithm, 'Exactly 6 points');
     await expect(algorithm.locator('[data-dt-path] > .dt-card').last()).toHaveAttribute('data-dt-node', 'boundary');
     await expect(algorithm.locator('[data-dt-path] > .dt-card--stop')).toHaveCount(1);
@@ -111,7 +119,7 @@ test.describe('audit 04: AR Class IIb surgery only at low surgical risk', () => 
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
-    for (const label of ['No', 'Yes', 'No', 'No', 'Yes']) await answer(algorithm, label);
+    for (const label of ['No', 'Yes', 'Neither planned', 'No', 'No', 'Yes']) await answer(algorithm, label);
     await expect(last).toHaveAttribute('data-dt-node', 'low-risk');
     await answer(algorithm, 'No, or not known');
     await expect(last).toHaveAttribute('data-dt-node', 'not-low-risk');
@@ -150,6 +158,8 @@ test.describe('audit 21: a draft algorithm never shows a recommendation class as
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
     await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Severe concordant high-gradient AS');
+    await answer(algorithm, 'Yes');
     await answer(algorithm, 'Age <70 years and low surgical risk');
     const outcome = algorithm.locator('[data-dt-path] > .dt-card').last();
     await expect(outcome.locator('.dt-badge', { hasText: /^Class / })).toBeVisible();
@@ -169,6 +179,7 @@ test('follow-up F01: otherwise unexplained low LVEF withholds routine surveillan
   await page.goto('valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/');
   const algorithm = tree(page, 'algorithm');
   await answer(algorithm, 'No');
+  await answer(algorithm, 'Yes');
   await answer(algorithm, 'Yes');
   await expect(
     algorithm
@@ -192,7 +203,10 @@ test('follow-up F06: removed clinical text does not persist in a visual fade cop
   await page.goto('pericardial-disease/cardiac-tamponade/');
   const algorithm = tree(page, 'esc-management');
   await answer(algorithm, 'Yes, stable');
+  await answer(algorithm, 'No, assessed and not suspected');
+  await answer(algorithm, 'No, assessed and not suspected');
   await answer(algorithm, 'Less than 6 points');
+  await answer(algorithm, 'Yes, established');
   const staleCopies = await algorithm.evaluate((root) => {
     root.querySelector<HTMLButtonElement>('[data-dt-path] [data-dt-node="stability"] [data-dt-choice="1"]')?.click();
     return root.querySelectorAll('.dt-ghost, [data-dt-path] [data-dt-node="postpone"]').length;

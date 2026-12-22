@@ -39,3 +39,16 @@ test('lists key formulas with their sources and offers no calculator', async ({ 
   await expect(page.getByText('EROA = (6.28 × r² × Va) / peak V(regurgitant jet)')).toBeVisible();
   await expect(page.locator('input, select, textarea')).toHaveCount(0);
 });
+
+test('B19: exercise ΔEROA has the same source range in the glossary and stress row', async ({ page }) => {
+  await page.goto(`${GLOSSARY}#g-eroa-increase-with-exercise`);
+  const delta = page.locator('#g-eroa-increase-with-exercise [data-glossary-note]');
+  await expect(delta).toContainText('10–13 mm² = 0.10–0.13 cm²');
+  await expect(delta).toContainText('0.12 cm² or 12 mm²');
+  await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/#p-eroa-increase-with-exercise');
+  await page.getByRole('button', { name: 'Show Stress echo values' }).click();
+  const row = page.locator('#p-eroa-increase-with-exercise');
+  await expect(row).toContainText('10–13 mm²');
+  await expect(row).toContainText('0.10–0.13 cm²');
+  await expect(row).toContainText('not a stand-alone intervention threshold');
+});

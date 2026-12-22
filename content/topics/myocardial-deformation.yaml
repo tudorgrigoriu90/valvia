@@ -6,8 +6,7 @@ parent: chamber-size-and-function
 order: 6
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-19'
+status: draft
 blocks:
   - id: lv-gls
     type: grading-table
@@ -27,6 +26,7 @@ blocks:
         caveats:
           - 'More negative than −18%.'
           - Compare values with the same vendor and software version.
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2025-strain
           locator:
@@ -43,6 +43,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Compare values with the same vendor and software version.
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2025-strain
           locator:
@@ -59,10 +60,28 @@ blocks:
         caveats:
           - 'Less negative than −16%.'
           - Compare values with the same vendor and software version.
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2025-strain
           locator:
             page: '995'
+  - id: lv-strain-quality
+    type: note
+    tag: METH
+    title: Check LV strain image and tracking quality before interpretation
+    text: >-
+      Inspect all apical views for adequate visualisation of the true apex and verify segmental tracking. Exclude
+      poorly tracked or uninterpretable segments from the global calculation. If more than three LV segments are
+      uninterpretable (for example four), do not report a numeric LVGLS, assign a GLS band or interpret serial
+      percentage change. Three failed segments do not automatically invalidate or validate the study: review the
+      remaining tracking and comparability of serial studies before interpretation. Apical foreshortening may
+      exaggerate apical strain and distort regional patterns, including apparent apical sparing; reacquire
+      unforeshortened views before interpreting such patterns.
+    citation:
+      source: ase-2025-strain
+      locator:
+        table: '2'
+        page: '990'
   - id: rv-and-la-strain
     type: threshold-list
     tag: CRIT
@@ -131,7 +150,7 @@ blocks:
     type: note
     tag: METH
     title: Using strain values
-    text: "LV GLS is most useful in sequential follow-up compared with the patient's own baseline, where a relative change of 10–15% is likely to be significant. Use R-R gating in the apical four-chamber view for LA strain. 3D strain, regional strain values and RA strain are not endorsed for routine clinical use."
+    text: "With adequate comparable tracking, LV GLS is most useful in sequential follow-up compared with the patient's own baseline, where a relative change of 10–15% is likely to be significant. Do not interpret serial percentage change if more than three LV segments are uninterpretable (Table 2). Use R-R gating in the apical four-chamber view for LA strain. 3D strain, regional strain values and RA strain are not endorsed for routine clinical use."
     citation:
       source: ase-2025-strain
       locator:

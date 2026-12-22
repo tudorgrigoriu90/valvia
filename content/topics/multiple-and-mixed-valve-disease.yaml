@@ -19,3 +19,24 @@ blocks:
         table: Recommendation Table 12
         section: 13.3.2
         page: 4689–4690
+  - id: mixed-ms-mr
+    type: note
+    tag: METH
+    title: 'Mixed mitral stenosis and regurgitation: combined haemodynamic burden'
+    text: >-
+      Mixed mitral disease is often rheumatic or related to mitral annular calcification (MAC). Section 13.3.3 directs
+      mixed disease with MVA ≤1.5 cm² to the isolated MS recommendations, which must be applied with the concomitant MR
+      and procedure-specific suitability constraints: more than mild MR is a contraindication to routine PMC in
+      rheumatic MS (Table 8), and degenerative MS without commissural fusion is not amenable to PMC.
+      With MVA >1.5 cm² and moderate MR, valve replacement evaluation may still be appropriate based on symptoms,
+      anatomy, transmitral gradient and cardiac damage (LA enlargement, AF or PH). For example, MVA 1.7 cm² with
+      moderate MR, symptoms and PH prompts integrated Heart Team assessment, not an automatic decision to replace
+      the valve. Section 10.2.3 describes the general intervention population as MVA <1.5 cm²; at exactly 1.5 cm²
+      retain both source formulations, verify the measurements, and assess symptoms, anatomy and haemodynamic burden
+      before deciding on intervention.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        section: 13.3.3, 10.2.3
+        table: '8'
+        page: 4680, 4682, 4690

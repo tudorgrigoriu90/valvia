@@ -22,8 +22,8 @@ blocks:
   - id: serial-mitral
     type: note
     tag: METH
-    title: 'Mitral bioprosthesis: paired haemodynamic deterioration (ESC 2025)'
-    text: 'Moderate: DVI increase ≥0.4 or ≥20% to ≥2.2, OR EOA decrease ≥0.5 cm² or ≥25% to <1.5 cm²; usual mean gradient rise ≥5 mmHg. Severe: DVI increase ≥0.8 or ≥40% to ≥2.7, OR EOA decrease ≥1.0 cm² or ≥50% to <1.0 cm²; usual mean gradient rise ≥10 mmHg. Mitral DVI is prosthetic mitral VTI/LVOT VTI. Apply the same intraprosthetic grade-change logic for MR; do not make usual gradient increments an additional mandatory condition. Evaluate morphology and haemodynamic comparability; deterioration alone does not establish structural degeneration.'
+    title: 'Mitral bioprosthesis: paired haemodynamic deterioration (ESC 2025, EHJ Table 12)'
+    text: 'Moderate: DVI increase ≥0.4 or ≥20% to ≥2.2, OR EOA decrease ≥0.5 cm² or ≥25% to <1.5 cm²; usual mean gradient rise ≥5 mmHg. Severe: DVI increase ≥0.8 or ≥40% to ≥2.7, OR EOA decrease ≥1.0 cm² or ≥50% to <1.0 cm²; usual mean gradient rise ≥10 mmHg. Mitral DVI is prosthetic mitral VTI/LVOT VTI. A new or worsened intraprosthetic MR by ≥1 grade to at least moderate or ≥2 grades to at least moderate-to-severe represents the corresponding regurgitant pattern; do not make usual gradient increments an additional mandatory condition. Evaluate morphology and haemodynamic comparability; deterioration alone does not establish structural degeneration.'
     citation:
       source: esc-eacts-2025-vhd
       locator:
@@ -40,3 +40,32 @@ blocks:
       locator:
         table: '6'
         page: 19–20, 26
+  - id: routine-follow-up
+    type: note
+    tag: METH
+    title: Lifelong prosthesis surveillance and the baseline comparator
+    text: >-
+      Every prosthetic valve requires lifelong clinical and echocardiographic surveillance. For surgical and transcatheter
+      bioprostheses, record serial TTE gradients, effective orifice area, leaflet morphology and motion within 3 months
+      of implantation, at 1 year and annually thereafter; reassess sooner with new cardiovascular symptoms. Compare
+      deterioration with the discharge or 1–3 month baseline where comparable. An asymptomatic stable surgical
+      bioprosthesis at year 2 therefore warrants annual TTE. The specified bioprosthesis imaging timetable is not a blanket
+      schedule for all mechanical valves.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { section: '14.2' }
+  - id: thrombosis-red-flags
+    type: note
+    tag: METH
+    title: New symptoms or embolism — assess promptly rather than wait for a deterioration threshold
+    text: >-
+      In any prosthetic valve (mechanical or bioprosthetic), new dyspnoea or heart failure, an embolic event, or an
+      unexpected gradient rise should raise suspicion of obstructive thrombosis and prompt urgent specialist assessment;
+      an embolic event with only a small gradient change still requires investigation. Do not wait for a deterioration
+      threshold or the next surveillance study. TOE is recommended when prosthetic dysfunction or endocarditis is suspected.
+      If TTE is uncertain, TOE and/or cardiac CT can clarify thrombus, pannus or degeneration; cinefluoroscopy can evaluate
+      mechanical leaflet excursion. Repeat imaging after thrombolytic or antithrombotic treatment of mechanical-valve
+      thrombosis even if gradients have normalised.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { section: '14.2, 14.4.4.2' }

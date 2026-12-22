@@ -23,10 +23,28 @@ blocks:
           ageGroup: adult
         caveats:
           - "Relative decline from the patient's baseline (per cent of the baseline value, not percentage points); it is reasonable to consider cardioprotective therapy whatever the change in LVEF."
+          - Use only reliable, comparable tracking; more than three uninterpretable LV segments preclude reporting LVGLS and interpreting relative change (ASE/EACVI 2025, Table 2).
         citation:
           source: ase-2025-strain
           locator:
             page: '1000'
+  - id: serial-strain-quality
+    type: note
+    tag: METH
+    title: Check LVGLS quality before using serial change as a treatment signal
+    text: >-
+      Review tracking in every apical view and exclude failed segments. Four or more uninterpretable LV
+      segments mean LVGLS should not be reported; do not calculate or apply a relative-change criterion
+      from such studies. When three segments fail, assess remaining image and tracking quality rather than
+      automatically accepting or rejecting the measurement. Reacquire foreshortened apical views, which
+      can overstate apical strain. Compare only technically adequate, comparable studies with the same
+      analysis approach. This quality safeguard applies before the adult treatment signal and before any
+      paediatric strain assessment; it does not transfer adult numeric bands to children.
+    citation:
+      source: ase-2025-strain
+      locator:
+        table: '2'
+        page: '990'
   - id: coverage
     type: note
     tag: METH
@@ -60,6 +78,7 @@ blocks:
           ageGroup: paediatric
         caveats:
           - Biplane method of disks (area-length if apical 2-chamber views are limited; 3D preferable in adolescents).
+          - The printed bands leave decimal values above 54% and below 55% (e.g. 54.5%) unassigned. Retain the measured value; do not round into a grade.
         citation:
           source: ase-2023-paediatric-cancer-surveillance
           locator:
@@ -76,6 +95,7 @@ blocks:
           ageGroup: paediatric
         caveats:
           - Confirm with a second echocardiogram within 1–2 weeks (during treatment) or within 6 months (after treatment); consider CMR.
+          - The printed bands leave decimal values above 54% and below 55% (e.g. 54.5%) unassigned. Retain the measured value; do not round into a grade.
         citation:
           source: ase-2023-paediatric-cancer-surveillance
           locator:
@@ -106,6 +126,8 @@ blocks:
           ageGroup: paediatric
         caveats:
           - 'Printed: values equal to or more negative than −18%. Use one vendor or vendor-neutral software for serial follow-up.'
+          - The printed GLS bands leave values between −18% and −17% (e.g. −17.5%) without a unique grade; retain the measured value without rounding.
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2023-paediatric-cancer-surveillance
           locator:
@@ -122,6 +144,8 @@ blocks:
           ageGroup: paediatric
         caveats:
           - 'Printed: −16% to −17%.'
+          - The printed GLS bands leave values between −18% and −17% (e.g. −17.5%) without a unique grade; retain the measured value without rounding.
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2023-paediatric-cancer-surveillance
           locator:
@@ -137,10 +161,28 @@ blocks:
           ageGroup: paediatric
         caveats:
           - 'Printed: less negative than −16%. If LVEF > 55% but GLS > −18%, more frequent follow-up could be considered; the predictive value of an early GLS decrease with preserved EF is uncertain.'
+          - 'Use only interpretable tracking: exclude failed segments; do not report or grade LVGLS if more than three segments are uninterpretable (ASE/EACVI 2025, Table 2).'
         citation:
           source: ase-2023-paediatric-cancer-surveillance
           locator:
             page: '1243'
+  - id: paediatric-lv-precision
+    type: note
+    tag: METH
+    title: Paediatric LV function bands leave decimal gaps
+    text: >-
+      The paediatric recommendations print the EF bands as ≥55%, 50–54% and <50%, and the GLS
+      bands as ≤−18%, −17% to −16% and >−16%. Thus EF 54.5% and GLS −17.5% cannot be assigned a
+      unique grade by those printed bands. Preserve the measured precision, avoid rounding into a grade
+      or replacing paediatric values with adult limits, and seek clinical/editorial interpretation of
+      the source boundary. Review acquisition and measurement quality, consider repeat echocardiography
+      or another imaging modality (see confirmation advice above), and discuss an isolated finding with
+      the multidisciplinary cardio-oncology team before considering changes to cancer treatment.
+      The predictive value of early GLS reduction with preserved EF is uncertain.
+    citation:
+      source: ase-2023-paediatric-cancer-surveillance
+      locator:
+        page: '1229–1230, 1241, 1243'
   - id: children-ef-not-fs
     type: note
     tag: METH
@@ -193,6 +235,7 @@ blocks:
           ageGroup: adult
         caveats:
           - 'Relative reduction from baseline: very likely abnormal; confirm with a repeat study 2–3 weeks later. Use the same vendor-specific machine for follow-up.'
+          - Use only reliable, comparable tracking; more than three uninterpretable LV segments preclude reporting LVGLS and interpreting relative change (ASE/EACVI 2025, Table 2).
         citation:
           source: ase-eacvi-2014-cancer-therapy
           locator:
@@ -207,6 +250,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Relative reduction from baseline that appears not to be of clinical significance.
+          - Use only reliable, comparable tracking; more than three uninterpretable LV segments preclude reporting LVGLS and interpreting relative change (ASE/EACVI 2025, Table 2).
         citation:
           source: ase-eacvi-2014-cancer-therapy
           locator:

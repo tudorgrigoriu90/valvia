@@ -162,6 +162,17 @@ blocks:
       source: ase-2025-diastolic-function
       locator:
         page: '565'
+  - id: exercise-echo-source-boundary
+    type: note
+    tag: METH
+    title: Diastolic exercise echo — source boundary and reliable acquisition
+    text: >-
+      The narrative of ASE Section 13C uses peak TR velocity >3.2 m/s, whereas Key Point 3 includes equality; both require average E/e′ ≥14 or septal E/e′ ≥15. At average E/e′ 15, TRV 3.19 m/s does not satisfy definite-positive criteria (HFpEF may remain likely), 3.20 m/s is unresolved within the source, and 3.21 m/s satisfies both. Record mitral E, annular e′ and TR velocity at rest and during exercise or in early recovery (1–2 minutes after exercise), when E and A can be separated if applicable. Unresolved fusion or an unusable TR envelope prevents a confident negative result. Do not turn failure of the definite-positive pair into a normal test. Persistent suspicion after a negative or indeterminate study may require invasive exercise haemodynamics.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '13C and Key Points 2–3'
+        page: '556'
   - id: hfpef-algorithm
     type: algorithm-reference
     tag: ALG
@@ -236,10 +247,17 @@ blocks:
           detail: >-
             Answer by modality. The text names diastolic exercise echocardiography as the next step; if it is inconclusive,
             the next step should be right heart catheterization (p. 566). Diastolic exercise testing is also indicated with
-            indeterminate LV filling pressure at rest (p. 556). An inconclusive study is never a negative test.
+            indeterminate LV filling pressure at rest (p. 556). For exercise echo, record mitral E, e′ and peak TR velocity at rest and during exercise or 1–2 minutes afterwards when E and A are separable (where applicable). Only choose definite-positive or normal when the respective pair is confirmed with reliable measurements and an adequately performed study. Section 13C uses TRV >3.2 m/s, whereas Key Point 3 uses ≥3.2 m/s; at exactly 3.20 m/s with the raised E/e′ criterion, the source boundary is unresolved. Fused waves, unreliable or unavailable TR velocity, or any intermediate/discordant pattern require further assessment, not a negative classification. Clinical review pending (Valvia editorial adaptation).
           branches:
-            - { label: Exercise echo positive, to: hfpef }
-            - { label: Exercise echo negative on an adequate study, to: non-cardiac }
+            - {
+                label: 'Reliable definite-positive exercise echo: (average E/e′ ≥14 or septal E/e′ ≥15) and TRV >3.2 m/s',
+                to: hfpef,
+              }
+            - {
+                label: 'Reliable normal exercise echo: average (or septal) E/e′ <10 and TRV <2.8 m/s on an adequate study',
+                to: non-cardiac,
+              }
+            - { label: 'Source boundary: TRV exactly 3.20 m/s with raised E/e′ criterion', to: rhc }
             - { label: Exercise echo inconclusive, to: rhc }
             - { label: RHC instead of exercise echo, to: rhc }
             - { label: Not performed or result not available, to: no-result }
@@ -293,7 +311,7 @@ blocks:
           text: HFpEF not demonstrated by the adequate exercise assessment
           detail: >-
             Figure 9 directs a negative exercise test toward non-cardiac dyspnoea. This result alone does not prove a
-            specific cause; if symptoms remain unexplained, reassess and investigate other possibilities.
+            specific cause; if symptoms remain unexplained, reassess and investigate other possibilities. If clinical suspicion of HFpEF persists after a negative exercise echo, consider invasive assessment with exercise (p. 556).
       notes:
         - >-
           Valvia editorial adaptation (not yet clinically reviewed) of Figure 9, Table 8 and the text on pp. 556 and

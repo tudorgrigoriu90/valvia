@@ -340,8 +340,32 @@ blocks:
     type: note
     tag: METH
     title: 'How to use the probability'
-    text: 'Use the peak TR velocity, not the estimated sPAP, to assign probability: right atrial pressure estimates are inaccurate and amplify errors. TRV alone cannot confirm or exclude PH; it can underestimate (severe TR) or overestimate (high output states, artefacts). Signs from at least two categories (A ventricles, B pulmonary artery, C IVC and RA) must be present to change the probability level. The TRV threshold was not lowered with the new haemodynamic definition. TAPSE/sPAP below 0.55 mm/mmHg is a further category A sign.'
+    text: 'Use the peak TR velocity, not the estimated sPAP, to assign probability: right atrial pressure estimates are inaccurate and amplify errors. TRV alone cannot confirm or exclude PH; it can underestimate (severe TR) or overestimate (high output states, artefacts). Signs from at least two categories (A ventricles, B pulmonary artery, C IVC and RA) must be present to change the probability level. The TRV threshold was not lowered with the new haemodynamic definition. TAPSE/sPAP below 0.55 mm/mmHg is a further category A sign. Clinical urgency is independent of this echo probability (see the next safety note).'
     citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.5', page: '3643' } }
+  - id: urgency-independent-of-probability
+    type: note
+    tag: METH
+    title: Clinical urgency is independent of echocardiographic probability
+    text: >-
+      The Figure 5 echo probability is not a triage score. Rapid deterioration, markedly limited exercise capacity, near-fainting
+      or syncope on mild activity, evidence of right heart failure or low output, poorly tolerated arrhythmias, or haemodynamic
+      instability call for immediate assessment and inpatient work-up, with PH centre involvement as appropriate (Figure 6,
+      Section 5.2). Do not wait for TRV measurement or completion of this algorithm. The decision to perform RHC depends on
+      the clinical scenario and expected diagnostic or therapeutic benefit; warning signs are not an automatic RHC order.
+      RV dysfunction on echo or elevated cardiac biomarkers should prompt immediate PH centre assessment (Section 5.2.3).
+      That guideline section also directs intermediate/high probability, PAH risk factors or a history of PE to PH centre
+      evaluation; a Figure 5 echo follow-up result is not the whole diagnostic plan.
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '6', section: '5.2' } }
+  - id: cteph-workup
+    type: note
+    tag: METH
+    title: V/Q imaging for chronic thromboembolic disease
+    text: >-
+      A ventilation/perfusion (V/Q) lung scan is recommended during assessment of suspected or newly diagnosed PH to
+      detect or exclude evidence of CTEPH (Section 5.1.6); V/Q SPECT is preferred where available. Prior pulmonary embolism
+      is a risk factor in Figure 6. With persistent or new symptoms after PE, investigate possible chronic thromboembolic
+      disease even without a very high TR velocity. A low echo probability alone is not adequate reassurance.
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '5.1.6' } }
   - id: algorithm
     type: algorithm-reference
     tag: ALG
@@ -354,6 +378,9 @@ blocks:
         - id: trv
           kind: decision
           text: Peak tricuspid regurgitation velocity (m/s)?
+          detail: >-
+            Figure 5 estimates echo probability, not urgency. If warning signs are present, follow the immediate assessment
+            route in Figure 6 (Section 5.2); do not delay care to complete this questionnaire.
           branches:
             - { label: ≤2.8 or not measurable, to: signs-low-trv }
             - { label: 2.9–3.4, to: signs-mid-trv }
@@ -365,6 +392,7 @@ blocks:
           branches:
             - { label: 'Yes', to: intermediate }
             - { label: 'No', to: low }
+            - { label: 'Not established', to: probability-not-established }
         - id: signs-mid-trv
           kind: decision
           text: Other echo signs of PH present (Table 10)?
@@ -372,36 +400,183 @@ blocks:
           branches:
             - { label: 'Yes', to: high }
             - { label: 'No', to: intermediate }
-        - { id: low, kind: step, text: 'PH probability: low', next: risk-factors-low }
-        - { id: intermediate, kind: step, text: 'PH probability: intermediate', next: risk-factors-intermediate }
+            - { label: 'Not established', to: probability-not-established }
+        - { id: low, kind: step, text: 'PH probability: low', next: urgency-low }
+        - { id: intermediate, kind: step, text: 'PH probability: intermediate', next: urgency-intermediate }
         - id: high
           kind: step
           text: 'PH probability: high'
           detail: With or without risk factors or associated conditions for PAH or CTEPH.
-          next: further-assessment
+          next: urgency-high
+        - id: probability-not-established
+          kind: step
+          text: PH echo probability not established
+          detail: Additional signs not assessed; no confident probability estimate from the available measurements.
+          next: urgency-unresolved
+        - id: urgency-low
+          kind: decision
+          text: Clinical warning signs requiring immediate assessment?
+          detail: >-
+            Rapidly worsening symptoms, severely limited exercise capacity, presyncope or syncope on mild activity,
+            signs of RV failure or low output, poorly tolerated arrhythmia, or haemodynamic instability (ESC/ERS
+            Figure 6 and Section 5.2). RV dysfunction on echo or elevated cardiac biomarkers may also warrant
+            immediate PH centre assessment even when these acute warning signs are absent (Section 5.2.3).
+            This clinical safety gate does not change the echo probability above.
+          branches:
+            - { label: 'Yes, any warning sign', to: urgent-assessment }
+            - {
+                label: 'No acute warning signs, but RV dysfunction or elevated cardiac biomarkers',
+                to: immediate-ph-centre,
+              }
+            - { label: 'No, assessed and absent', to: risk-factors-low }
+            - { label: 'Not established', to: urgency-unresolved-stop }
+        - id: urgency-intermediate
+          kind: decision
+          text: Clinical warning signs requiring immediate assessment?
+          detail: >-
+            Rapidly worsening symptoms, severely limited exercise capacity, presyncope or syncope on mild activity,
+            signs of RV failure or low output, poorly tolerated arrhythmia, or haemodynamic instability (ESC/ERS
+            Figure 6 and Section 5.2). RV dysfunction on echo or elevated cardiac biomarkers may also warrant
+            immediate PH centre assessment even when these acute warning signs are absent (Section 5.2.3).
+            This clinical safety gate does not change the echo probability above.
+          branches:
+            - { label: 'Yes, any warning sign', to: urgent-assessment }
+            - {
+                label: 'No acute warning signs, but RV dysfunction or elevated cardiac biomarkers',
+                to: immediate-ph-centre,
+              }
+            - { label: 'No, assessed and absent', to: risk-factors-intermediate }
+            - { label: 'Not established', to: urgency-unresolved-stop }
+        - id: urgency-high
+          kind: decision
+          text: Clinical warning signs requiring immediate assessment?
+          detail: >-
+            Rapidly worsening symptoms, severely limited exercise capacity, presyncope or syncope on mild activity,
+            signs of RV failure or low output, poorly tolerated arrhythmia, or haemodynamic instability (ESC/ERS
+            Figure 6 and Section 5.2). RV dysfunction on echo or elevated cardiac biomarkers may also warrant
+            immediate PH centre assessment even when these acute warning signs are absent (Section 5.2.3).
+            This clinical safety gate does not change the echo probability above.
+          branches:
+            - { label: 'Yes, any warning sign', to: urgent-assessment }
+            - {
+                label: 'No acute warning signs, but RV dysfunction or elevated cardiac biomarkers',
+                to: immediate-ph-centre,
+              }
+            - { label: 'No, assessed and absent', to: further-assessment }
+            - { label: 'Not established', to: urgency-unresolved-stop }
+        - id: urgency-unresolved
+          kind: decision
+          text: Clinical warning signs requiring immediate assessment?
+          detail: >-
+            Rapidly worsening symptoms, severely limited exercise capacity, presyncope or syncope on mild activity,
+            signs of RV failure or low output, poorly tolerated arrhythmia, or haemodynamic instability (ESC/ERS
+            Figure 6 and Section 5.2). RV dysfunction on echo or elevated cardiac biomarkers may also warrant
+            immediate PH centre assessment even when these acute warning signs are absent (Section 5.2.3).
+            This clinical safety gate does not change the echo probability above.
+          branches:
+            - { label: 'Yes, any warning sign', to: urgent-assessment }
+            - {
+                label: 'No acute warning signs, but RV dysfunction or elevated cardiac biomarkers',
+                to: immediate-ph-centre,
+              }
+            - { label: 'No, assessed and absent', to: probability-unresolved-stop }
+            - { label: 'Not established', to: urgency-unresolved-stop }
+        - id: urgent-assessment
+          kind: outcome
+          stop: true
+          text: Immediate assessment and inpatient work-up
+          detail: >-
+            Do not rely on echo probability to defer care. Contact the appropriate hospital or PH centre urgently;
+            further investigation, including V/Q imaging for suspected PH, depends on the clinical situation.
+            RHC is not automatically indicated by warning signs alone (ESC/ERS Section 5.2, Figure 6).
+        - id: immediate-ph-centre
+          kind: outcome
+          stop: true
+          text: Immediate PH centre assessment
+          detail: >-
+            RV dysfunction on echo or elevated cardiac biomarkers warrant immediate PH centre assessment (ESC/ERS
+            Section 5.2.3). If clinical warning signs or haemodynamic instability develop, obtain urgent inpatient
+            assessment instead. RHC is considered according to the clinical situation.
+        - id: urgency-unresolved-stop
+          kind: outcome
+          stop: true
+          text: Clinical urgency has not been established
+          detail: >-
+            No routine follow-up or alternative-diagnosis disposition until the warning signs and haemodynamic status
+            are assessed. If any warning sign is present, immediate inpatient assessment is needed.
+        - id: probability-unresolved-stop
+          kind: outcome
+          stop: true
+          text: Echo probability remains unresolved
+          detail: Reassess the missing echocardiographic data and clinical suspicion; no routine disposition from incomplete measurements.
         - id: risk-factors-low
           kind: decision
           text: Risk factors or associated conditions for PAH or CTEPH?
+          detail: Include prior pulmonary embolism and other CTEPH risk factors described in Figure 6.
           branches:
-            - { label: 'Yes', to: echo-follow-up }
+            - { label: 'Yes', to: low-with-risk-factors }
             - { label: 'No', to: alternative-diagnosis }
+            - { label: 'Not established', to: risk-unresolved }
+        - id: low-with-risk-factors
+          kind: decision
+          text: History of PE, or other clinical suspicion of chronic thromboembolic disease?
+          detail: >-
+            Figure 6 identifies prior PE as a CTEPH risk factor; V/Q imaging is recommended during the work-up of suspected
+            or newly diagnosed PH (Section 5.1.6). This gate supplements Figure 5, not a change to the echo probability.
+          branches:
+            - { label: 'Yes', to: cteph-assessment }
+            - { label: 'No', to: echo-follow-up }
+            - { label: 'Not established', to: risk-unresolved }
         - id: risk-factors-intermediate
           kind: decision
           text: Risk factors or associated conditions for PAH or CTEPH?
+          detail: Include prior pulmonary embolism and other CTEPH risk factors described in Figure 6.
           branches:
             - { label: 'Yes', to: further-assessment }
             - { label: 'No', to: echo-follow-up }
-        - { id: alternative-diagnosis, kind: outcome, text: Alternative diagnosis, recommendationClass: IIa }
-        - { id: echo-follow-up, kind: outcome, text: Echo follow-up, recommendationClass: IIa }
+            - { label: 'Not established', to: risk-unresolved }
+        - id: risk-unresolved
+          kind: outcome
+          stop: true
+          text: PAH and CTEPH risk factors not established
+          detail: Complete clinical assessment before selecting routine follow-up or alternative diagnosis.
+        - id: cteph-assessment
+          kind: outcome
+          stop: true
+          text: Investigate possible chronic thromboembolic disease
+          detail: >-
+            Previous PE or other suspicion in the PH assessment warrants CTEPH work-up despite low echo probability,
+            including V/Q imaging as appropriate under Section 5.1.6. Refer to a PH centre for appropriate further assessment.
+        - id: alternative-diagnosis
+          kind: outcome
+          text: Alternative diagnosis
+          recommendationClass: IIa
+          detail: >-
+            Figure 5 route only in the absence of the specified warning signs and risk factors. Low echo probability
+            alone does not exclude PH or CTEPH; V/Q imaging is recommended when PH remains suspected.
+        - id: echo-follow-up
+          kind: outcome
+          text: Echo follow-up
+          recommendationClass: IIa
+          detail: >-
+            Figure 5 echo route only after warning signs have been assessed and found absent. Section 5.2.3 separately
+            calls for PH centre assessment with intermediate/high probability, PAH risk factors or a history of PE.
+            Investigate suspected PH or chronic thromboembolic disease as appropriate; V/Q scanning is recommended
+            in suspected or newly diagnosed PH (Section 5.1.6).
+
         - id: further-assessment
           kind: outcome
           text: Further intervention / RHC (if indicated)
           recommendationClass: I
           detail: >-
-            Further testing may be necessary (e.g. imaging, CPET). RHC should be performed if useful information or a
+            Further testing may be necessary (e.g. imaging, CPET, V/Q lung scan to evaluate CTEPH). RHC should be performed if useful information or a
             therapeutic consequence is anticipated (e.g. suspected PAH or CTEPH); it may not be indicated in patients without
             risk factors or associated conditions for PAH or CTEPH (e.g. mild PH with predominant left heart or lung disease).
       notes:
+        - >-
+          Editorial safety gates from ESC/ERS 2022 Figure 6, Section 5.2 and Section 5.1.6 qualify the Figure 5 disposition
+          independently of echo probability. At any stage, warning signs require immediate clinical assessment; do not
+          wait for the questionnaire. Unknown warning or risk status does not establish a routine follow-up plan.
         - The TRV threshold of 2.8 m/s was not changed with the updated haemodynamic definition of PH.
         - >-
           CPET, cardiopulmonary exercise testing; CTEPH, chronic thrombo-embolic pulmonary hypertension; IVC, inferior vena

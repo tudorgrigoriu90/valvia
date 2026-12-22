@@ -8,6 +8,39 @@ population: both
 wave: W2
 status: draft
 blocks:
+  - id: anatomy-before-rims
+    type: note
+    tag: METH
+    title: Establish the defect and venous connections before secundum rim assessment
+    text: >-
+      Has the septal anatomy been completely established, including the SVC and IVC atrial junctions and pulmonary
+      venous connections? An apparently intact fossa ovalis does not exclude a sinus venosus communication: unexplained
+      RA/RV volume loading or poor superior septal visualisation warrants dedicated imaging of the caval junctions and
+      pulmonary veins. A superior sinus venosus defect near the SVC may redirect or accompany anomalous right upper
+      pulmonary venous drainage; the inferior type lies near the IVC junction. Use subcostal sagittal and high right
+      parasternal TTE views, colour Doppler and, when needed, bicaval TEE. If anatomy is incomplete, withhold a negative
+      shunt conclusion and routine secundum rim assessment, and obtain specialist anatomic imaging as appropriate.
+      Only an established isolated secundum defect proceeds to standard rim assessment; a sinus venosus defect requires
+      its own specialist evaluation rather than a routine secundum device decision.
+    citation:
+      source: ase-2015-asd-pfo
+      locator:
+        figure: 14–16
+        table: '7'
+        page: 915–917, 921–922, 926, 939
+  - id: further-venous-imaging
+    type: note
+    tag: METH
+    title: Incomplete anatomy in adults
+    text: >-
+      In adults, TEE is generally necessary to establish sinus venosus anatomy. CMR or cardiac CT can clarify
+      anatomy when echo is insufficient; they can be particularly useful for inferior sinus venosus defects or
+      pulmonary venous connections. CMR can also characterise RV volume loading and Qp/Qs. Use an experienced
+      congenital imaging team, including age-appropriate modalities for children.
+    citation:
+      source: esc-2020-achd
+      locator:
+        section: '4.1.3'
   - id: rims
     type: threshold-list
     tag: CRIT
@@ -22,7 +55,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Favourable for transcatheter closure. Assess all six rims (aortic, superior vena cava, right upper pulmonary vein, posterior, inferior vena cava, AV valve) before closure.'
+          - 'Assess only after an isolated secundum ASD and normal pulmonary venous connections are confirmed. Favourable for transcatheter closure. Assess all six rims (aortic, superior vena cava, right upper pulmonary vein, posterior, inferior vena cava, AV valve) before closure.'
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -36,7 +69,7 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - 'Favourable for transcatheter closure. Assess all six rims (aortic, superior vena cava, right upper pulmonary vein, posterior, inferior vena cava, AV valve) before closure.'
+          - 'Assess only after an isolated secundum ASD and normal pulmonary venous connections are confirmed. Favourable for transcatheter closure. Assess all six rims (aortic, superior vena cava, right upper pulmonary vein, posterior, inferior vena cava, AV valve) before closure.'
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -51,7 +84,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Deficient rim: less than 5 mm in multiple sequential views (at least three related multiplane views in 15° steps); may complicate transcatheter closure.'
+          - 'Assess only after an isolated secundum ASD and normal pulmonary venous connections are confirmed; incomplete anatomy requires further imaging, not a rim-based conclusion. Deficient rim: less than 5 mm in multiple sequential views (at least three related multiplane views in 15° steps); may complicate transcatheter closure.'
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -66,7 +99,7 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - 'Deficient rim: less than 5 mm in multiple sequential views (at least three related multiplane views in 15° steps); may complicate transcatheter closure.'
+          - 'Assess only after an isolated secundum ASD and normal pulmonary venous connections are confirmed; incomplete anatomy requires further imaging, not a rim-based conclusion. Deficient rim: less than 5 mm in multiple sequential views (at least three related multiplane views in 15° steps); may complicate transcatheter closure.'
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -85,7 +118,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Small ASD without RV enlargement or PH does not usually require closure. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
+          - For a confirmed isolated secundum ASD, a small defect without RV enlargement or PH does not usually require closure. An intact fossa ovalis or an incompletely visualised septum is not a negative shunt result. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
         citation:
           source: ase-2015-asd-pfo
           locator:
@@ -99,7 +132,7 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - Small ASD without RV enlargement or PH does not usually require closure. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
+          - For a confirmed isolated secundum ASD, a small defect without RV enlargement or PH does not usually require closure. An intact fossa ovalis or an incompletely visualised septum is not a negative shunt result. Right-heart volume loading supports evaluation for closure, only after physiological operability and anatomy are confirmed.
         citation:
           source: ase-2015-asd-pfo
           locator:

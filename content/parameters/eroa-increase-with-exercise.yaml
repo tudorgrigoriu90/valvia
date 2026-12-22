@@ -5,3 +5,7 @@ quantity: area
 unit: cm²
 modalities: [Echo]
 synonyms: [dynamic mitral regurgitation, exercise MR]
+glossaryNote: >-
+  In MR during exercise stress echo (EACVI/ASE 2017 Table 2, p. 109), the published ΔEROA threshold is ≥10–13 mm².
+  The equivalent range is 10–13 mm² = 0.10–0.13 cm² (divide by 100). A synthetic change from 0.20 to 0.32 cm²
+  is 0.12 cm² or 12 mm². Keep the printed range and exercise context; this is not a stand-alone intervention threshold.

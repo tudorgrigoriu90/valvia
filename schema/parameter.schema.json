@@ -42,6 +42,10 @@
         "$ref": "common.schema.json#/$defs/text"
       }
     },
+    "glossaryNote": {
+      "description": "Optional source-attributed glossary context or explicit unit equivalence; not an independent clinical cutoff.",
+      "$ref": "common.schema.json#/$defs/longText"
+    },
     "method": {
       "description": "View / method note: how and where it is measured, pitfalls (METH).",
       "$ref": "common.schema.json#/$defs/longText"

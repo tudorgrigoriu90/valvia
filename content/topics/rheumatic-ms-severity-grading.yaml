@@ -257,3 +257,20 @@ blocks:
     title: Evaluation
     text: '2D planimetry is the most commonly used measure of MVA; 3D TTE and TOE add diagnostic value. Mean gradient and pulmonary pressures reflect the consequences of stenosis and carry prognostic value. Exercise echo is preferred over dobutamine stress when symptoms are absent, equivocal or discordant with severity. TOE is systematic in PMC candidates to exclude LA thrombus.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '10.2.1', page: '4680' } }
+  - id: mixed-mitral-context
+    type: note
+    tag: METH
+    title: Mixed MS and MR
+    text: >-
+      Apply isolated MS assessment in mixed disease when MVA ≤1.5 cm² (ESC/EACTS 2025 Section 13.3.3), without
+      ignoring concomitant MR or the Table 8 contraindication to PMC with more than mild MR. The general
+      intervention section (10.2.3) uses <1.5 cm²; exactly 1.5 cm² requires integration of both source formulations
+      and clinical context. With MVA >1.5 cm² and moderate MR, assess the combined burden (symptoms, anatomy,
+      transmitral gradient, LA size, AF and PH); an integrated valve replacement evaluation may be appropriate
+      but the area alone establishes neither suitability nor a replacement indication.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator:
+        section: 13.3.3, 10.2.3
+        table: '8'
+        page: 4680, 4682, 4690

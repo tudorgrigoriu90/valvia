@@ -68,7 +68,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Deficiency of specific rims around a secundum ASD may preclude device closure; measure all rims (TEE).
+          - Assess only once an isolated secundum ASD and normal pulmonary venous connections are confirmed; do not use rim measurements to exclude a sinus venosus defect. Deficiency of specific rims may preclude routine secundum device closure; measure all rims (TEE).
         citation:
           source: ase-2022-tee-screening-structural
           locator:
@@ -77,8 +77,37 @@ blocks:
     type: note
     tag: METH
     title: Interatrial septum before closure or transseptal access
-    text: 'Image the septum from 0° in 15° steps up to 120°. Defects larger than available devices and anomalous pulmonary venous connections may need surgery. Assess a PFO from the midoesophageal inflow-outflow view (45–60°) for size at both atrial ends, tunnel length and additional defects; use colour Doppler with a low Nyquist limit (below 40 cm/s) and, if needed, agitated saline with manoeuvres.'
+    text: 'Image the septum from 0° in 15° steps up to 120°. Confirm both caval junctions and pulmonary venous connections before evaluating a presumed secundum ASD. Defects larger than available devices and anomalous pulmonary venous connections may need surgery. Assess a PFO from the midoesophageal inflow-outflow view (45–60°) for size at both atrial ends, tunnel length and additional defects; use colour Doppler with a low Nyquist limit (below 40 cm/s) and, if needed, agitated saline with manoeuvres.'
     citation:
       source: ase-2022-tee-screening-structural
       locator:
         page: '53–54'
+  - id: sinus-venosus-screening
+    type: note
+    tag: METH
+    title: An intact fossa ovalis does not exclude a sinus venosus defect
+    text: >-
+      Ask whether the SVC and IVC atrial junctions and pulmonary venous connections are adequately demonstrated.
+      Unexplained right-heart volume loading with an intact-appearing fossa ovalis or poor superior septal visualisation
+      raises concern for a superior sinus venosus communication and anomalous right pulmonary venous drainage.
+      Evaluate both caval junctions and the pulmonary veins with multiplane imaging, including midoesophageal
+      bicaval TEE at 90°, 105° and 120° and colour Doppler. If the anatomy is incomplete, do not report an excluded
+      shunt or enter routine secundum device rim assessment; obtain additional congenital anatomic imaging as needed.
+      For a confirmed isolated secundum defect assess all rims and associated structures as usual.
+    citation:
+      source: ase-2015-asd-pfo
+      locator:
+        figure: 14–16
+        table: '7'
+        page: 915–917, 921–922, 926, 939
+  - id: venous-connections-imaging
+    type: note
+    tag: METH
+    title: Further anatomical assessment
+    text: >-
+      Adult congenital guidance supports CMR or cardiac CT when venous connections or the sinus venosus anatomy
+      remain uncertain after echocardiography; congenital imaging expertise is important.
+    citation:
+      source: esc-2020-achd
+      locator:
+        section: '4.1.3'

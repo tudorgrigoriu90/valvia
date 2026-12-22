@@ -37,6 +37,17 @@ blocks:
       - text: 'Small annulus relative to body size (risk of prosthesis–patient mismatch; supra-annular TAVI or SAVR with annular enlargement)'
         category: challenging
         citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
+  - id: special-mode-recommendations
+    type: note
+    tag: CRIT
+    title: Specific TAVI mode-of-intervention recommendations
+    text: >-
+      Non-transfemoral TAVI should be considered when both surgery and transfemoral access are unsuitable (IIa B).
+      TAVI may be considered in severe bicuspid AS at increased surgical risk with suitable anatomy (IIb B).
+      These are specific mode-of-intervention classes (Recommendation Table 4), not the indication for intervention
+      or the generic Class I mode recommendation for other candidates. If conditions overlap or anatomy is uncertain,
+      obtain individual Heart Team assessment rather than inferring a class.
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
   - id: ct-role
     type: criteria-checklist
     tag: CRIT

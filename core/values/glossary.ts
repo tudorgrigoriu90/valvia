@@ -14,6 +14,7 @@ export interface GlossaryEntry {
   /** Unit in which values are compared; undefined for dimensionless ratios. */
   unit: string | undefined;
   modalities: string[];
+  note?: string;
 }
 
 export function glossaryEntries(parameters: ReadonlyMap<string, Parameter>): GlossaryEntry[] {
@@ -25,6 +26,7 @@ export function glossaryEntries(parameters: ReadonlyMap<string, Parameter>): Glo
       synonyms: [...(parameter.synonyms ?? [])],
       unit: parameter.unit === '1' ? undefined : parameter.unit,
       modalities: [...parameter.modalities],
+      ...(parameter.glossaryNote === undefined ? {} : { note: parameter.glossaryNote }),
     }))
     .sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
 }

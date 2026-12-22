@@ -55,3 +55,22 @@ describe('glossaryEntries (CH-61)', () => {
     expect(glossaryEntries(new Map())).toEqual([]);
   });
 });
+
+it('retains explicit source context and equivalent units when provided', () => {
+  const entry = glossaryEntries(
+    new Map([
+      [
+        'delta-eroa',
+        parameter({
+          id: 'delta-eroa',
+          name: 'Change in EROA',
+          quantity: 'area',
+          unit: 'cm²',
+          glossaryNote: '10–13 mm² = 0.10–0.13 cm²',
+        }),
+      ],
+    ]),
+  )[0];
+  expect(entry?.unit).toBe('cm²');
+  expect(entry?.note).toBe('10–13 mm² = 0.10–0.13 cm²');
+});

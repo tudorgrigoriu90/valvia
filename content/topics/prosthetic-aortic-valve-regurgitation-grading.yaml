@@ -8,10 +8,36 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: jet-origin
+    type: note
+    tag: METH
+    title: Establish jet mechanism before grading pathological regurgitation
+    text: >-
+      Mechanical prostheses normally show closing-volume and low-volume transvalvular washing jets at hinges or leaflet
+      interfaces. Confirm expected model-specific location and pattern, including symmetric narrow-origin jets where expected,
+      normal occluder motion and no other abnormality. Jet number or length alone cannot establish pathological regurgitation;
+      normal washing jets may extend surprisingly far. A jet originating outside the sewing ring is paravalvular rather than
+      physiological. Use multiple positions, off-axis views and multiplanar/3D TOE as needed because shadowing may conceal PVL.
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator: { section: 'II.F–G', figure: '1–2', page: '10' }
+  - id: pvl-haemolysis
+    type: note
+    tag: METH
+    title: Paravalvular leak — haemolysis and specialist escalation
+    text: >-
+      A new eccentric jet outside the ring with haemolysis requires systematic TOE assessment even with inconclusive TTE.
+      Assess lactate dehydrogenase (LDH), haptoglobin, haemolytic symptoms, blood transfusion requirement and evidence of
+      possible endocarditis. Symptoms, transfusion-requiring haemolysis or PVL secondary to endocarditis may require
+      intervention assessment. Surgery or transcatheter closure is a Heart Team decision based on mechanism and clinical
+      impact, feasibility, location and anatomy; do not select a procedure from colour grade alone.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { section: '14.4.2.2' }
   - id: severity-grading
     type: grading-table
     tag: GRADE
-    title: Severity of prosthetic aortic regurgitation
+    title: Severity of pathological prosthetic aortic regurgitation
     grades: ['Mild', 'Moderate', 'Severe']
     values:
       - parameter: ar-jet-width-to-lvot-width
@@ -24,6 +50,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
+          - Confirm pathological mechanism before grading; expected physiological mechanical washing and closing jets are not graded by jet length or number alone.
           - Central jets; less accurate in eccentric jets. Nyquist limit 50–60 cm/s.
         citation:
           source: ase-2024-prosthetic-valves
@@ -371,12 +398,27 @@ blocks:
       nodes:
         - id: reliability
           kind: decision
-          text: Are imaging and Doppler data adequate, without unresolved internal or clinical discordance?
-          detail: Assess image quality, completeness, shadowing, eccentric jets and any unexplained discordance before assigning a grade. This is a Valvia safety gate based on the Figure 16 caption.
+          text: Is pathological regurgitation established and are imaging and Doppler data adequate, without unresolved internal or clinical discordance?
+          detail: Establish pathological jet origin and mechanism first; confirm that the jet is not simply expected model-specific physiological mechanical washing or closing flow. Assess image quality, completeness, shadowing, eccentric jets and unexplained discordance before grading. Suspected PVL with haemolysis requires systematic TOE even with inconclusive TTE. This is a Valvia safety gate based on ASE Figure 16, sections II.F–G and ESC 2025 section 14.4.2.2.
           branches:
             - { label: 'Yes, adequate and no unresolved discordance', to: specific-criteria }
             - { label: 'No, technical inadequacy or discordant findings', to: indeterminate }
             - { label: 'Uncertain or incomplete assessment', to: indeterminate }
+            - {
+                label: 'Expected physiological jets only, normal valve motion and no other abnormality',
+                to: physiological-jets,
+              }
+            - { label: 'Suspected paravalvular leak with haemolysis', to: pvl-evaluation }
+        - id: physiological-jets
+          kind: outcome
+          stop: true
+          text: Expected physiological mechanical jets — no pathological grade
+          detail: The specific model's normal washing and closing flow, with narrow expected origin, normal motion and no other abnormality, is not pathological regurgitation solely because of jet length or number. If mechanism or clinical concordance is uncertain, investigate rather than classify.
+        - id: pvl-evaluation
+          kind: outcome
+          stop: true
+          text: Systematic TOE and specialist assessment for suspected PVL
+          detail: New eccentric or outside-ring jet and haemolysis require systematic TOE even when TTE is inconclusive. Assess LDH, haptoglobin, symptoms, transfusion requirement and possible endocarditis. No procedure selection from colour grade alone.
         - id: specific-criteria
           kind: decision
           text: Does AR meet specific criteria of mild or severe AR?
@@ -438,15 +480,15 @@ blocks:
         - id: mild
           kind: outcome
           text: Mild AR
-          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+          detail: 'Integration assumes a pathological jet mechanism and adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
         - id: moderate
           kind: outcome
           text: Moderate AR
-          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+          detail: 'Integration assumes a pathological jet mechanism and adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
         - id: severe
           kind: outcome
           text: Severe AR
-          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+          detail: 'Integration assumes a pathological jet mechanism and adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
         - id: indeterminate
           kind: outcome
           text: Indeterminate AR

@@ -58,7 +58,7 @@ test('A05: unknown AF attribution does not hide an independently qualifying LA r
 
 test('A06: symptomatic severe AR with Heart Team ineligibility still requires suitable anatomy', async ({ page }) => {
   await page.goto(AR);
-  await steps(page, NO_ROOT, 'Yes', 'Yes', INELIGIBLE, 'Yes');
+  await steps(page, NO_ROOT, 'Yes', 'Neither planned', 'Yes', INELIGIBLE, 'Yes');
   const positive = await end(page, 'tavi', 'Class IIb');
   await expect(positive).toContainText('TAVI may be considered');
   await expect(positive).toContainText('experienced centre');

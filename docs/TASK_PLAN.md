@@ -446,6 +446,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-135 | Consolidated December 22 audit and outstanding follow-up, IE pathway and supplemental prosthetic catalogue | 0 | done | Draft deployment authorised by product owner; clinical review and PO-12 pending |
 | CH-136 | Resolve outstanding SME GitHub instructions, preserving source provenance and review status per revision | 0 | done | Engineering fixes and eligible clinical review labels; renewed SME review still required on amended topics |
 | CH-137 | Pre-MVP audit 9094d89: safety gates, caveats, comparison/provenance, cache update and regression testing | 0 | done | Engineering changes only; clinical adjudication remains pending |
+| CH-138 | Clinical re-audit f89bc68: B01–B19, source-boundary and unique-anchor safeguards | 0 | done | Engineering draft; independent clinical review remains pending |
 
 ## Go-live follow-ups (found in TS-08.8)
 
@@ -705,3 +706,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-22 | CH-136 | Implement open issue instructions: taxonomy redirects, reviewed topic statuses, source-specific comparisons, CIED diagnostic pathway, valve imaging, corrected sources and draft prosthetics/genetic cardiomyopathy additions | `CH-136: resolve outstanding SME issue instructions` |
 
 | 2026-12-22 | CH-137 | Correct pre-MVP audit A01–A22: safe AS/IE/MR/AR/HFpEF paths, uncertainty and provenance, source caveats, stale PWA cache replacement and review-status safeguards | `CH-137: implement pre-MVP clinical audit safeguards` |
+
+| 2026-12-22 | CH-138 | Clinical re-audit B01–B19, concomitant surgery, urgency and cause checks, AS indication/mode distinction, reference caveats, unit and anchor safeguards | `CH-138: implement clinical re-audit safeguards` |

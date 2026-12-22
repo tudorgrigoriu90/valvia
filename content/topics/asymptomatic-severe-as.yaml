@@ -74,7 +74,10 @@ blocks:
         unit: '%'
         modality: Echo
         population: { ageGroup: adult }
-        caveats: ['Without another cause, if procedural risk is low: intervention should be considered (Class IIa).']
+        caveats:
+          [
+            'LVEF ≥50% and <55% without another cause, if procedural risk is low: intervention should be considered (Class IIa B).',
+          ]
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
       - parameter: aortic-mean-gradient
         context: intervention-threshold
@@ -113,7 +116,24 @@ blocks:
     type: note
     tag: CRIT
     title: Non-imaging triggers and early intervention
-    text: 'Intervention should also be considered (Class IIa) with markedly elevated BNP or NT-proBNP (more than three times the age- and sex-corrected normal range, confirmed and unexplained) or a sustained fall in blood pressure of more than 20 mmHg during exercise testing. In asymptomatic severe high-gradient AS with LVEF of 50% or more and low procedural risk, early intervention should be considered as an alternative to close active surveillance (Class IIa); confirm the absence of symptoms with an exercise test only where feasible and appropriate (see exercise safety below).'
+    text: >-
+      A sustained BP fall >20 mmHg during appropriate exercise testing is a separate IIa C indication in asymptomatic
+      severe AS, without the low procedural risk prerequisite in Recommendation Table 4. Exactly 20 mmHg does not qualify.
+      Markedly elevated BNP or NT-proBNP (>3 times the age- and sex-adjusted normal range), confirmed on repeat testing
+      without another explanation, requires LVEF ≥50% and low procedural risk for the IIa B indication.
+      Asymptomatic severe high-gradient AS with LVEF ≥50% and low procedural risk has a separate IIa A indication for
+      early intervention as an alternative to active surveillance; confirm the absence of symptoms with a normal exercise
+      test where feasible and appropriate (see exercise safety below).
+    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+  - id: symptomatic-indication
+    type: note
+    tag: CRIT
+    title: Symptomatic severe AS — indication versus mode of intervention
+    text: >-
+      Attributable symptoms with severe concordant high-gradient AS or confirmed severe low-flow, low-gradient AS
+      with LVEF <50% support intervention (I B). Confirmed severe low-flow, low-gradient AS with LVEF ≥50% supports
+      consideration of intervention (IIa B). Reassess severity and symptom attribution when the phenotype is unresolved;
+      the separate recommendation class for a mode of intervention does not specify whether intervention is indicated.
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
   - id: exercise-safety
     type: note
@@ -152,52 +172,199 @@ blocks:
           kind: decision
           text: Symptoms?
           detail: >-
-            Exercise testing is contraindicated in severe AS with definite or probable cardiac symptoms (EACVI/ASE 2017 non-ischaemic stress echo, p. 119). In appropriately selected patients who appear asymptomatic, supervised exercise testing with ECG and blood-pressure monitoring can uncover symptoms or an abnormal pressure response. Confirm absence of symptoms with a normal exercise test where feasible and appropriate; low-dose dobutamine imaging for classical low-flow AS is a different indication.
+            Exercise testing is contraindicated in severe AS with definite or probable cardiac symptoms (EACVI/ASE 2017 non-ischaemic stress echo, p. 119). In appropriately selected patients who appear asymptomatic, supervised exercise testing with ECG and blood-pressure monitoring can uncover symptoms or an abnormal pressure response. Confirm absence of symptoms with a normal exercise test where feasible and appropriate; low-dose dobutamine imaging for classical low-flow AS is a different indication. Confirm that symptoms are attributable to AS.
           branches:
-            - { label: 'Yes', to: heart-team }
+            - { label: 'Yes', to: symptomatic-phenotype }
             - { label: 'No', to: lvef }
+            - { label: Attribution uncertain or symptom status unknown, to: symptomatic-review }
+        - id: symptomatic-phenotype
+          kind: decision
+          text: Which severe AS haemodynamic phenotype is established?
+          detail: Table 4 recommends intervention differently according to the phenotype. Confirm severity carefully in low-flow low-gradient AS, not just valve area.
+          branches:
+            - {
+                label: Severe concordant high-gradient AS (mean gradient ≥40 mmHg and Vmax ≥4 m/s),
+                to: symptomatic-high-gradient,
+              }
+            - {
+                label: Confirmed severe low-flow low-gradient AS (SVi ≤35 mL/m² and mean gradient <40 mmHg) with LVEF <50%,
+                to: symptomatic-low-ef,
+              }
+            - {
+                label: Confirmed severe low-flow low-gradient AS (SVi ≤35 mL/m² and mean gradient <40 mmHg) with LVEF ≥50%,
+                to: symptomatic-preserved-ef,
+              }
+            - { label: Phenotype or severity unresolved / other pattern, to: symptomatic-review }
+        - id: symptomatic-review
+          kind: outcome
+          stop: true
+          text: Intervention indication requires clarification
+          detail: No recommendation class or mode is assigned. Obtain integrated assessment of severity, phenotype, attributable symptoms and expected benefit with the Heart Team. Do not route to routine surveillance on incomplete symptomatic assessment.
+        - id: symptomatic-high-gradient
+          kind: step
+          text: Intervention indication — symptomatic severe high-gradient AS
+          detail: Concordant severe high-gradient AS with attributable symptoms, mean gradient ≥40 mmHg, Vmax ≥4 m/s and AVA ≤1 cm² (or AVAi ≤0.6 cm²/m²); Recommendation Table 4.
+          recommendationClass: I
+          levelOfEvidence: B
+          next: benefit
+        - id: symptomatic-low-ef
+          kind: step
+          text: Intervention indication — confirmed symptomatic severe low-flow low-gradient AS with reduced LVEF
+          detail: Confirm genuinely severe AS with low-flow and low-gradient measures and LVEF <50%; Recommendation Table 4.
+          recommendationClass: I
+          levelOfEvidence: B
+          next: benefit
+        - id: symptomatic-preserved-ef
+          kind: step
+          text: Intervention should be considered — confirmed symptomatic severe low-flow low-gradient AS with preserved LVEF
+          detail: Confirm genuinely severe AS, attributable symptoms, SVi ≤35 mL/m², mean gradient <40 mmHg and LVEF ≥50%; Recommendation Table 4. Mode-of-intervention classes downstream are not the class of this indication.
+          recommendationClass: IIa
+          levelOfEvidence: B
+          next: benefit
         - id: lvef
           kind: decision
           text: LVEF <50% without another cause?
           branches:
-            - { label: 'Yes', to: heart-team }
-            - { label: 'No', to: risk-markers }
+            - { label: 'Yes', to: lvef-indication }
+            - { label: 'No', to: exercise-bp }
+            - { label: Unknown, to: exercise-bp }
+        - id: lvef-indication
+          kind: step
+          text: Intervention indication — unexplained LVEF <50%
+          detail: Asymptomatic severe AS and LVEF <50% without another cause (Recommendation Table 4).
+          recommendationClass: I
+          levelOfEvidence: B
+          next: benefit
+        - id: exercise-bp
+          kind: decision
+          text: Sustained BP fall >20 mmHg during appropriate exercise testing?
+          detail: The separate IIa C row of Recommendation Table 4 has no low procedural risk prerequisite. Exactly 20 mmHg does not meet it. Do not exercise-test symptomatic severe AS; an unperformed or inconclusive test is not a negative result.
+          branches:
+            - { label: Yes — sustained drop >20 mmHg, to: exercise-bp-indication }
+            - { label: No — no qualifying fall (including exactly 20 mmHg), to: preserved-ef }
+            - { label: Not assessed or uncertain, to: preserved-ef }
+        - id: exercise-bp-indication
+          kind: step
+          text: Intervention should be considered — pathological exercise BP response
+          detail: Separate indication (Recommendation Table 4); low procedural risk is not a prerequisite, although procedural risk and expected benefit inform the Heart Team decision.
+          recommendationClass: IIa
+          levelOfEvidence: C
+          next: benefit
+        - id: preserved-ef
+          kind: decision
+          text: LVEF established at ≥50%?
+          detail: Required for the following low-risk asymptomatic recommendation rows. A reduced EF attributed to another cause is not the same as EF ≥50%.
+          branches:
+            - { label: 'Yes', to: risk-markers }
+            - { label: No or uncertain, to: marker-review }
         - id: risk-markers
           kind: decision
-          text: One or more of the following?
-          items:
-            - High-gradient AS
-            - Severe valve calcification (AVCS >2000 in men, >1200 in women) and Vmax progression ≥0.3 m/s/year
-            - BNP or NT-proBNP more than three times the age- and sex-corrected normal range, attributable to AS
-            - LVEF <55% attributable to AS
-            - Exercise test with a sustained fall in BP >20 mmHg
+          text: Which qualifying high-risk criterion is established?
+          detail: Select an established criterion. If several apply, record all for the Heart Team. High-gradient severe AS has a distinct Class IIa A recommendation; the other listed criteria share Class IIa B and require low procedural risk and LVEF ≥50%.
           branches:
-            - { label: 'Yes', to: procedural-risk }
-            - { label: 'No', to: surveillance }
+            - { label: Severe high-gradient AS, to: procedural-risk-high-gradient }
+            - { label: Very severe AS (mean gradient ≥60 mmHg or Vmax >5.0 m/s), to: procedural-risk }
+            - { label: Severe valve calcification and Vmax progression ≥0.3 m/s/year, to: procedural-risk }
+            - {
+                label: Repeated unexplained BNP or NT-proBNP >3 times age- and sex-adjusted normal,
+                to: procedural-risk,
+              }
+            - { label: LVEF 50% to <55% without another cause, to: procedural-risk }
+            - { label: 'None — assessed, including nonqualifying BNP', to: surveillance-check }
+            - { label: Uncertain or only a single elevated BNP, to: marker-review }
+        - id: procedural-risk-high-gradient
+          kind: decision
+          text: Low procedural risk?
+          detail: The separate high-gradient row (IIa A) requires low procedural risk and LVEF ≥50%, with asymptomatic status confirmed by normal exercise testing if feasible.
+          branches:
+            - { label: 'Yes', to: intervention-high-gradient }
+            - { label: 'No', to: surveillance-check }
+            - { label: Unknown, to: marker-review }
         - id: procedural-risk
           kind: decision
           text: Low procedural risk?
+          detail: The other risk-marker rows (IIa B) require low procedural risk and LVEF ≥50%; the exercise BP response is not subject to this gate.
           branches:
             - { label: 'Yes', to: intervention }
-            - { label: 'No', to: surveillance }
+            - { label: 'No', to: surveillance-check }
+            - { label: Unknown, to: marker-review }
+        - id: intervention-high-gradient
+          kind: step
+          text: Early intervention should be considered — severe high-gradient AS
+          detail: Asymptomatic severe high-gradient AS with LVEF ≥50% and low procedural risk (Recommendation Table 4). Verify absence of symptoms with exercise testing if feasible and appropriate.
+          recommendationClass: IIa
+          levelOfEvidence: A
+          next: benefit
         - id: intervention
           kind: step
-          text: Intervention
+          text: Intervention should be considered — qualifying higher-risk criterion
+          detail: One qualifying marker in the Table 4 group, asymptomatic severe AS, LVEF ≥50% and low procedural risk.
           recommendationClass: IIa
-          next: heart-team
+          levelOfEvidence: B
+          next: benefit
+        - id: surveillance-check
+          kind: decision
+          text: Is the exercise BP assessment nonqualifying?
+          detail: Routine surveillance is not an unconditional endpoint when the exercise response or an independent indication remains unresolved.
+          branches:
+            - {
+                label: No qualifying BP fall and surveillance appropriate,
+                to: surveillance,
+                onlyIf: [{ node: exercise-bp, answer: 'No — no qualifying fall (including exactly 20 mmHg)' }],
+              }
+            - {
+                label: Exercise BP response unresolved,
+                to: marker-review,
+                onlyIf: [{ node: exercise-bp, answer: 'Not assessed or uncertain' }],
+              }
+        - id: marker-review
+          kind: outcome
+          stop: true
+          text: Intervention assessment incomplete
+          detail: Establish the ventricular function, qualifying markers, exercise findings where appropriate, and clinical/procedural risk with the Heart Team. A single high BNP does not meet the repeat-confirmation criterion. No unconditional surveillance or intervention class is assigned.
+        - id: benefit
+          kind: decision
+          text: Has Heart Team assessment established expected benefit and life expectancy beyond one year?
+          detail: Consider individual symptom attribution, life expectancy, quality of life, patient preferences, frailty, comorbidity and clinical/procedural risk (§8.4.1); the preceding indication class is not a mandate to intervene regardless of benefit.
+          branches:
+            - { label: 'Yes', to: heart-team }
+            - { label: No or uncertain, to: benefit-review }
+        - id: benefit-review
+          kind: outcome
+          stop: true
+          text: Expected benefit or eligibility not established
+          detail: Retain the preceding indication evidence; individualise the decision with the Heart Team. A mode of intervention is not selected.
         - id: heart-team
           kind: decision
           text: Heart Team evaluation
-          detail: Based on individual patient factors (Figure 9; Recommendation Table 4).
+          detail: Mode-of-intervention assessment after indication/benefit assessment (Figure 9 and Recommendation Table 4). Select the category established by the Heart Team; non-transfemoral and bicuspid TAVI have their own conditional rows, and overlapping or unresolved special categories require individual review.
           recommendationClass: I
+          levelOfEvidence: C
           branches:
             - { label: Age <70 years and low surgical risk, to: savr }
-            - { label: All remaining candidates for a bioprosthesis, to: savr-or-tavi }
-            - { label: 'Age ≥70 years, tricuspid aortic valve, suitable anatomy', to: tavi }
+            - {
+                label: All remaining candidates for a bioprosthesis (excluding separately specified special techniques),
+                to: savr-or-tavi,
+              }
+            - {
+                label: 'Age ≥70 years, tricuspid aortic valve, suitable anatomy including transfemoral access',
+                to: tavi,
+              }
+            - {
+                label: 'Unsuitable for surgery and transfemoral access, alternative TAVI access feasible',
+                to: non-transfemoral-tavi,
+              }
+            - { label: Severe bicuspid AS with increased surgical risk and suitable anatomy, to: bicuspid-tavi }
+            - { label: Eligibility not established or overlapping special categories, to: mode-review }
             - {
                 label: Asymptomatic patients only,
                 to: surveillance,
-                onlyIf: [{ node: symptoms, answer: 'No' }, { node: lvef, answer: 'No' }],
+                onlyIf:
+                  [
+                    { node: symptoms, answer: 'No' },
+                    { node: lvef, answer: 'No' },
+                    { node: exercise-bp, answer: 'No — no qualifying fall (including exactly 20 mmHg)' },
+                  ],
               }
             - {
                 label: Surveillance eligibility unresolved,
@@ -209,15 +376,57 @@ blocks:
           stop: true
           text: No conclusion on surveillance
           detail: Unexplained reduced LVEF is relevant to the indication for intervention; review eligibility with the Heart Team and the cited recommendation table.
-        - { id: savr, kind: outcome, text: SAVR, recommendationClass: I }
-        - { id: savr-or-tavi, kind: outcome, text: SAVR or TAVI, recommendationClass: I }
-        - { id: tavi, kind: outcome, text: TAVI, recommendationClass: I }
+        - id: mode-review
+          kind: outcome
+          stop: true
+          text: Mode of intervention not selected
+          detail: Clarify surgical risk, valve morphology, anatomical feasibility of access, lifetime considerations and patient preferences. Preserve any indication class already recorded; special procedures do not inherit generic Class I mode wording.
+        - {
+            id: savr,
+            kind: outcome,
+            text: SAVR — mode of intervention,
+            recommendationClass: I,
+            levelOfEvidence: B,
+            detail: 'Mode of intervention only, distinct from the indication class above.',
+          }
+        - {
+            id: savr-or-tavi,
+            kind: outcome,
+            text: SAVR or TAVI — mode of intervention,
+            recommendationClass: I,
+            levelOfEvidence: B,
+            detail: Remaining bioprosthesis candidates after Heart Team assessment; not the class of the indication or a generic recommendation for special TAVI techniques.,
+          }
+        - {
+            id: tavi,
+            kind: outcome,
+            text: TAVI — mode of intervention,
+            recommendationClass: I,
+            levelOfEvidence: A,
+            detail: Mode only in age ≥70 years with tricuspid AV stenosis and suitable anatomy/access; not the indication class.,
+          }
+        - {
+            id: non-transfemoral-tavi,
+            kind: outcome,
+            text: Non-transfemoral TAVI should be considered — mode of intervention,
+            recommendationClass: IIa,
+            levelOfEvidence: B,
+            detail: Surgery and transfemoral access unsuitable; alternative access and anatomy must be evaluated by an experienced Heart Team.,
+          }
+        - {
+            id: bicuspid-tavi,
+            kind: outcome,
+            text: TAVI may be considered for severe bicuspid AS — mode of intervention,
+            recommendationClass: IIb,
+            levelOfEvidence: B,
+            detail: Increased surgical risk and suitable anatomy; not a Class I indication or mode recommendation.,
+          }
         - id: surveillance
           kind: outcome
           text: Close active surveillance
-          detail: Educate the patient and reassess at least every 6 months, or promptly if symptoms occur.
+          detail: Only in an assessed asymptomatic patient after independent intervention indications are evaluated and the Heart Team considers surveillance appropriate. Reassess at least every 6 months or promptly if symptoms occur.
       notes:
-        - The branch from Heart Team evaluation back to surveillance (dashed in the source) applies only to asymptomatic patients; the preview withholds it after otherwise unexplained LVEF <50%. Eligibility exceptions require clinical review.
+        - The pathway retains Figure 7 but separates Table 4 intervention indications, phenotype and mode-of-intervention recommendations. The separate exercise BP row (IIa C) overrides the simplified figure’s low-risk gate, and the surveillance feedback is withheld for positive or unresolved independent indications. These are editorial safety adaptations to the figure, not new recommendation classes.
         - >-
           AS, aortic stenosis; AVCS, aortic valve calcium score; BNP, brain natriuretic peptide; BP, blood pressure;
           LVEF, left ventricular ejection fraction; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic

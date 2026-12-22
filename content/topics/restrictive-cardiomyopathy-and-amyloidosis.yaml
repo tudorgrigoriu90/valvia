@@ -23,10 +23,26 @@ blocks:
           ageGroup: adult
         caveats:
           - 'Apical sparing of regional longitudinal strain: mean apical strain more than 2 times the mean of the rest of the heart, in patients with increased LV mass, points towards possible cardiac amyloidosis.'
+          - Exclude failed segmental tracking. A foreshortened apex can exaggerate apparent apical strain and imitate apical sparing; reacquire true apical views before using the pattern. Do not report LVGLS with more than three uninterpretable segments (ASE/EACVI 2025, Table 2).
         citation:
           source: ase-2025-strain
           locator:
             page: '996'
+  - id: apical-pattern-quality
+    type: note
+    tag: METH
+    title: Verify tracking and the true apex
+    text: >-
+      Poor tracking can make a regional pattern unreliable. Exclude unusable segments; more than three
+      uninterpretable LV segments preclude numeric LVGLS reporting. Three failed segments require assessment
+      of the remaining tracking, rather than automatic acceptance or rejection. Foreshortened apical images
+      may exaggerate apical segment strain and distort the relative apical-sparing ratio. Repeat imaging
+      with the true apex visible; do not infer a disease pattern from unreliable regional measurements.
+    citation:
+      source: ase-2025-strain
+      locator:
+        table: '2'
+        page: '990'
   - id: amyloid-typing
     type: note
     tag: METH

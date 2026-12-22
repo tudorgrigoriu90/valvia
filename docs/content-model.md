@@ -279,6 +279,7 @@ One file per parameter: `content/parameters/<id>.yaml`. Values reference a param
 | `modalities` | yes | `modality[]` (≥ 1) | Modalities in which it is measured |
 | `synonyms` | no | `text[]` | Search synonyms |
 | `method` | no | `longText` | View / method note and pitfalls |
+| `glossaryNote` | no | `longText` | Visible source-attributed context or explicit unit equivalence beside the glossary entry; never a new standalone cutoff |
 
 ```yaml
 id: eroa

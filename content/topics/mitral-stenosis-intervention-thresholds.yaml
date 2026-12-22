@@ -91,38 +91,76 @@ blocks:
         - { id: patient, kind: step, text: Patient with rheumatic MS and mitral valve area ≤1.5 cm², next: symptoms }
         - id: symptoms
           kind: decision
-          text: Symptoms?
+          text: Symptoms attributable to clinically severe rheumatic MS?
           branches:
             - { label: 'Yes', to: pmc-contraindication }
             - { label: 'No', to: high-risk }
+            - { label: 'Uncertain', to: assessment-unresolved }
         - id: high-risk
           kind: decision
           text: High risk of embolism or haemodynamic decompensation?
           detail: >-
-            High thromboembolic risk: history of systemic embolism, dense spontaneous contrast in the LA, new-onset AF. High risk of haemodynamic decompensation: SPAP >50 mmHg at rest, need for major non-cardiac surgery, desire for pregnancy or pregnant.
+            Figure 14 names new-onset AF; Recommendation Table 8 also includes paroxysmal AF (including established recurrent AF).
+            Other high thromboembolic risk markers include previous systemic embolism or dense LA spontaneous contrast.
+            Haemodynamic risk markers include SPAP >50 mmHg at rest, planned major non-cardiac surgery, or pregnancy/planned pregnancy.
+            Permanent AF alone is an unfavourable clinical characteristic for PMC, not the paroxysmal-AF trigger.
           branches:
-            - { label: 'Yes', to: pmc-unsuitable }
-            - { label: 'No', to: exercise }
+            - { label: 'Yes — new-onset AF', to: pmc-unsuitable }
+            - { label: 'Yes — paroxysmal AF, including established recurrent AF', to: pmc-unsuitable }
+            - { label: 'Yes — other qualifying risk factor, without permanent AF', to: pmc-unsuitable }
+            - { label: 'No — AF absent and no other qualifying risk factor', to: exercise }
+            - { label: 'Permanent AF with another qualifying risk factor', to: af-assessment }
+            - { label: 'Permanent AF only, without another qualifying risk factor', to: af-assessment }
+            - { label: 'Uncertain or incomplete assessment', to: assessment-unresolved }
         - { id: exercise, kind: step, text: Exercise testing, next: exercise-symptoms }
         - id: exercise-symptoms
           kind: decision
-          text: Symptoms?
+          text: Symptoms attributable to MS on adequate exercise testing?
           branches:
-            - { label: 'Yes', to: pmc-unsuitable }
+            - { label: 'Yes', to: pmc-unsuitable-exercise }
             - { label: 'No', to: follow-up }
+            - { label: 'Not assessed or inconclusive', to: assessment-unresolved }
         - id: pmc-unsuitable
           kind: decision
-          text: Contraindication to, or unfavourable characteristics for, PMC?
+          text: Contraindication to PMC or unfavourable clinical or anatomical characteristics?
+          detail: >-
+            The Class IIa C recommendation for asymptomatic high-risk patients requires that none are present.
+            Confirm suitable morphology and TOE exclusion of LA thrombus. More than mild MR, severe or bi-commissural
+            calcification, absent commissural fusion, and other Table 8 contraindications preclude routine PMC.
+            Unfavourable characteristics include permanent AF, old age, previous commissurotomy, NYHA IV, severe PH,
+            echocardiographic score >8, Cormier group 3 or severe TR.
+          branches:
+            - { label: 'Yes', to: asymptomatic-surgical-risk }
+            - { label: 'No — confirmed suitable and contraindications excluded', to: pmc-consider }
+            - { label: 'Unknown or incompletely assessed', to: assessment-unresolved }
+        - id: pmc-unsuitable-exercise
+          kind: decision
+          text: Contraindication to PMC or unfavourable clinical or anatomical characteristics?
+          detail: >-
+            Check Table 8, including TOE exclusion of LA thrombus, no more than mild MR and the required valve morphology.
+            Review permanent AF and other unfavourable clinical or anatomical characteristics. Exercise-induced symptoms are
+            distinct from asymptomatic risk markers; do not infer the asymptomatic Class IIa C indication from this route.
+          branches:
+            - { label: 'Yes', to: asymptomatic-surgical-risk }
+            - { label: 'No — confirmed suitable and contraindications excluded', to: pmc }
+            - { label: 'Unknown or incompletely assessed', to: assessment-unresolved }
+        - id: asymptomatic-surgical-risk
+          kind: decision
+          text: Low operative risk confirmed by the Heart Team?
+          detail: Figure 14 qualifies the surgery option in this branch by low operative risk; assess other independent indications and the reason PMC is unsuitable.
           branches:
             - { label: 'Yes', to: surgery-low-risk }
-            - { label: 'No', to: pmc }
+            - { label: 'No or unknown', to: assessment-unresolved }
         - id: pmc-contraindication
           kind: decision
           text: Contraindication to PMC?
-          detail: Contraindications are listed in Table 8 of the guideline.
+          detail: >-
+            Table 8 lists contraindications including LA thrombus (systematic TOE in PMC candidates), more than mild MR,
+            severe or bi-commissural calcification, and absence of commissural fusion. Do not select PMC while these are unresolved.
           branches:
             - { label: 'Yes', to: surgery }
             - { label: 'No', to: anatomy }
+            - { label: 'Unknown', to: assessment-unresolved }
         - id: anatomy
           kind: decision
           text: Favourable anatomical characteristics?
@@ -131,6 +169,7 @@ blocks:
           branches:
             - { label: 'Yes', to: pmc }
             - { label: 'No', to: clinical }
+            - { label: 'Unknown', to: assessment-unresolved }
         - id: clinical
           kind: decision
           text: Favourable clinical characteristics?
@@ -138,17 +177,57 @@ blocks:
           branches:
             - { label: 'Yes', to: pmc }
             - { label: 'No', to: surgical-risk }
+            - { label: 'Unknown', to: assessment-unresolved }
         - id: surgical-risk
           kind: decision
           text: Contraindication or high risk for surgery?
           branches:
             - { label: 'Yes', to: pmc }
             - { label: 'No', to: surgery }
-        - { id: pmc, kind: outcome, text: PMC }
-        - { id: surgery, kind: outcome, text: Surgery }
-        - { id: surgery-low-risk, kind: outcome, text: Surgery, detail: If operative risk is low. }
-        - { id: follow-up, kind: outcome, text: Follow-up }
+            - { label: 'Unknown', to: assessment-unresolved }
+        - id: pmc-consider
+          kind: outcome
+          text: PMC should be considered
+          detail: >-
+            Recommendation Table 8 (Class IIa, Level C) applies to asymptomatic clinically severe rheumatic MS with high thromboembolic
+            or haemodynamic risk and no unfavourable clinical/anatomical characteristics or PMC contraindications.
+            This includes recurrent paroxysmal AF, not just newly detected AF. Heart Team assessment at an experienced
+            centre is required; the class is not automatic procedure selection.
+          recommendationClass: IIa
+          levelOfEvidence: C
+        - {
+            id: pmc,
+            kind: outcome,
+            text: PMC,
+            detail: Heart Team eligibility and expected clinical benefit must be confirmed.,
+          }
+        - {
+            id: surgery,
+            kind: outcome,
+            text: Surgery,
+            detail: Review surgical eligibility and risk with the Heart Team.,
+          }
+        - id: surgery-low-risk
+          kind: outcome
+          text: Surgery assessment
+          detail: Figure 14 permits this option if operative risk is low. Review the reasons for PMC unsuitability and the individual indications.
+        - id: follow-up
+          kind: outcome
+          text: Follow-up
+          detail: No listed high-risk marker or attributable exercise symptom was established on adequate testing; review individual risk and other independent indications.
+        - id: af-assessment
+          kind: outcome
+          stop: true
+          text: Permanent AF — individual clinical assessment
+          detail: Permanent AF is unfavourable for PMC, not the new-onset or paroxysmal AF indication. If another risk marker qualifies, it remains a reason for intervention assessment. Review all independent high-risk features and procedural eligibility; do not infer an asymptomatic PMC recommendation.
+        - id: assessment-unresolved
+          kind: outcome
+          stop: true
+          text: Assessment incomplete — Heart Team review
+          detail: Clarify symptoms, rhythm history, risk factors, anatomy and contraindications before an intervention or follow-up conclusion.
       notes:
+        - >-
+          Editorial safety adaptation of Figure 14 using Recommendation Table 8 (p. 4682): include established paroxysmal AF in high-risk assessment, distinguish permanent AF and incomplete assessment, and show the asymptomatic IIa C recommendation only after contraindications and unfavourable characteristics are excluded.
         - Favourable means the absence of the unfavourable characteristics listed (score definitions in Supplementary Table S3).
         - >-
           AF, atrial fibrillation; LA, left atrium; MS, mitral stenosis; MV, mitral valve; NYHA, New York Heart Association; PH, pulmonary hypertension; PMC, percutaneous mitral commissurotomy; SPAP, systolic pulmonary artery pressure; TR, tricuspid regurgitation.

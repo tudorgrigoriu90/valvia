@@ -18,9 +18,9 @@ test('keeps the whole flowchart with numbered decisions, branches and outcomes b
   await expect(whole.locator('.fc-decision').first()).toContainText('Symptoms?');
   await expect(whole.locator('.fc-label').first()).toHaveText('Yes');
   await expect(whole.locator('.fc-outcome', { hasText: 'TAVI' }).first()).toContainText('Class I');
-  await expect(
-    whole.locator('.fc-decision', { hasText: 'One or more of the following?' }).getByRole('listitem'),
-  ).toHaveCount(5);
+  await expect(whole.locator('#algorithm--exercise-bp')).toContainText('Sustained BP fall >20 mmHg');
+  await expect(whole.locator('#algorithm--risk-markers')).toContainText('Which qualifying high-risk criterion');
+  await expect(whole.locator('.fc-label', { hasText: 'Repeated unexplained BNP' })).toBeVisible();
   await expect(chart.getByRole('link', { name: 'Open the original (opens in a new tab)' })).toHaveAttribute(
     'href',
     'https://doi.org/10.1093/eurheartj/ehaf194',
@@ -33,10 +33,14 @@ test('in the whole flowchart, a path that rejoins an earlier step links to it in
 }) => {
   await page.goto(LEAF);
   await page.getByRole('figure', { name: TITLE }).getByText('Whole algorithm, all branches').click();
-  const link = page.getByRole('link', { name: /^Continue at \d+: Heart Team evaluation$/ }).first();
-  expect(await link.getAttribute('href')).toBe('#algorithm--heart-team');
+  const link = page
+    .getByRole('link', {
+      name: /^Continue at \d+: Has Heart Team assessment established expected benefit and life expectancy beyond one year\?$/,
+    })
+    .first();
+  expect(await link.getAttribute('href')).toBe('#algorithm--benefit');
   await link.click();
-  await expect(page.locator('#algorithm--heart-team')).toBeInViewport();
+  await expect(page.locator('#algorithm--benefit')).toBeInViewport();
 });
 
 test('the whole flowchart fits a 360 px screen without horizontal scrolling and passes axe', async ({ page }) => {

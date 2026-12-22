@@ -100,6 +100,10 @@ export interface Parameter {
    */
   synonyms?: string[];
   /**
+   * Optional source-attributed glossary context or explicit unit equivalence; not an independent clinical cutoff.
+   */
+  glossaryNote?: string;
+  /**
    * View / method note: how and where it is measured, pitfalls (METH).
    */
   method?: string;

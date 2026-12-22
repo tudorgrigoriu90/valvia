@@ -38,18 +38,18 @@ blocks:
           locator:
             table: '6'
             page: '985'
-      - text: Dilated IVC and hepatic veins
+      - text: Dilated IVC and hepatic veins; IVC dilation may be minimal or absent in low-pressure tamponade and a normal-sized IVC cannot exclude haemodynamic compromise.
         citation:
           source: ase-2013-pericardial-disease
           locator:
             table: '6'
-            page: '985'
-      - text: Cardiac chamber collapses
+            page: '985–987'
+      - text: Cardiac chamber collapse; high pre-existing right heart pressures may prevent right-sided collapse. Postoperative loculated effusion or haematoma can instead compress the left chambers, and the absence of RV collapse does not exclude regional tamponade.
         citation:
           source: ase-2013-pericardial-disease
           locator:
             table: '6'
-            page: '985'
+            page: '985–987'
       - text: 'Respiratory variation in chamber size: RV increases and LV decreases with inspiration'
         citation:
           source: ase-2013-pericardial-disease
@@ -68,6 +68,28 @@ blocks:
           locator:
             table: '6'
             page: '985'
+  - id: atypical-signs
+    type: note
+    tag: METH
+    title: Regional and low-pressure tamponade may lack classic findings
+    text: >-
+      These signs support a diagnosis; absence of one or more does not exclude tamponade. Regional compression from a
+      loculated effusion or haematoma, especially after cardiac surgery, may preferentially affect the left atrium or
+      ventricle. Elevated pre-existing right heart pressures (for example severe pulmonary hypertension) may blunt or
+      abolish right-sided collapse. In low-pressure tamponade the IVC may be normal in size. Hypotension or suspected
+      haemodynamic compromise with a postoperative posterior collection needs urgent clinical reassessment and additional
+      echo views, considering TEE when TTE is inadequate. Imaging must not delay emergency drainage when indicated.
+    citation: { source: ase-2013-pericardial-disease, locator: { page: '986–987' } }
+  - id: urgent-aetiology
+    type: note
+    tag: METH
+    title: Cause modifies the drainage decision
+    text: >-
+      Tamponade requires prompt drainage if unstable. Suspected purulent pericarditis warrants drainage regardless of
+      haemodynamic status; surgical drainage is recommended (Section 11.5.2). Urgent bleeding into the pericardium may
+      also require surgical drainage (Section 11.8.3). Do not use the cumulative triage score to postpone urgent
+      assessment or drainage in these circumstances.
+    citation: { source: esc-2025-myocarditis-pericarditis, locator: { section: '11.5.2; 11.8.3' } }
   - id: esc-management
     type: algorithm-reference
     tag: ALG
@@ -85,15 +107,57 @@ blocks:
             Valvia safety check (pre-launch audit 2026-12-20), not a box of the source figure: the deferred route is
             offered only once stability is established.
           branches:
-            - { label: 'Yes, stable', to: high-risk }
+            - { label: 'Yes, stable', to: purulent-cause }
             - { label: 'No, or not known', to: unstable }
         - id: unstable
           kind: outcome
           stop: true
           text: No deferred route for an unstable patient or unknown stability
           detail: >-
-            Valvia does not offer the triage-score route here. Read the treatment of cardiac tamponade in the ESC 2025
-            guideline and the legend of Figure 12.
+            Valvia does not offer the triage-score route here. Immediate specialist evaluation; drainage without delay
+            if unstable. Assess suspected purulent disease and urgent bleeding for surgical drainage as appropriate
+            (ESC 2025 Sections 11.5.2 and 11.8.3). Do not wait for score completion.
+        - id: purulent-cause
+          kind: decision
+          text: Suspected purulent pericarditis?
+          detail: >-
+            Editorial safety gate from ESC 2025 Section 11.5.2. A low score does not overrule the independent drainage
+            indication when purulent pericarditis is suspected.
+          branches:
+            - { label: 'Yes, suspected', to: purulent-drainage }
+            - { label: 'No, assessed and not suspected', to: bleeding-cause }
+            - { label: 'Not established', to: cause-unresolved }
+        - id: bleeding-cause
+          kind: decision
+          text: Suspected bleeding into the pericardium requiring urgent assessment?
+          detail: >-
+            Editorial safety gate from ESC 2025 Section 11.8.3. Bleeding may require surgical drainage; the cumulative
+            score does not select the drainage approach.
+          branches:
+            - { label: 'Yes, suspected', to: bleeding-assessment }
+            - { label: 'No, assessed and not suspected', to: high-risk }
+            - { label: 'Not established', to: cause-unresolved }
+        - id: purulent-drainage
+          kind: outcome
+          stop: true
+          text: Urgent assessment and drainage for suspected purulent pericarditis
+          detail: >-
+            Drainage is indicated even if haemodynamically stable; surgical drainage is recommended to enable complete
+            evacuation and reduce the risk of constriction (ESC 2025 Section 11.5.2). No low-score deferral.
+        - id: bleeding-assessment
+          kind: outcome
+          stop: true
+          text: Urgent specialist assessment of pericardial bleeding
+          detail: >-
+            Consider the appropriate drainage approach, including surgery, guided by the suspected cause and
+            haemodynamics (ESC 2025 Section 11.8.3). Do not postpone because of a low triage score.
+        - id: cause-unresolved
+          kind: outcome
+          stop: true
+          text: Urgent causes not adequately assessed
+          detail: >-
+            No deferred route when suspicion of purulent disease or bleeding is unresolved. Prompt specialist assessment
+            is required; do not wait for this questionnaire if urgency is suspected.
         - id: high-risk
           kind: decision
           text: High-risk features (cumulative triage score)?
@@ -104,7 +168,7 @@ blocks:
           branches:
             - { label: More than 6 points from at least two categories, to: drainage }
             - { label: 'Exactly 6 points, or more than 6 points from one category only', to: boundary }
-            - { label: Less than 6 points, to: postpone }
+            - { label: Less than 6 points, to: inflammation }
             - { label: Score not established, to: no-score }
         - id: boundary
           kind: outcome
@@ -118,7 +182,37 @@ blocks:
           stop: true
           text: No conclusion without an established triage score
           detail: The score items are listed with the source figure; a missing item is not counted as zero.
-        - { id: postpone, kind: outcome, text: Postpone pericardiocentesis; empiric anti-inflammatory therapy }
+        - id: inflammation
+          kind: decision
+          text: Is there evidence of pericardial inflammation?
+          detail: >-
+            Editorial safety gate from ESC 2025 Section 11.7.4. Assess CRP and inflammatory findings on imaging in clinical
+            context. The triage score does not establish inflammation or an indication for medication.
+          branches:
+            - { label: 'Yes, established', to: postpone }
+            - { label: 'No, assessed and absent', to: postpone-non-inflammatory }
+            - { label: 'Not established', to: inflammation-unresolved }
+        - id: postpone
+          kind: outcome
+          text: Low-score route may permit delayed drainage after specialist assessment
+          detail: >-
+            Only in the stable, fully assessed setting without the urgent causes above. The cause-directed treatment plan
+            may include anti-inflammatory therapy for established inflammation when appropriate. Figure 12 illustrates
+            the delayed pathway, but the decision must be individualised.
+        - id: postpone-non-inflammatory
+          kind: outcome
+          text: Low-score route may permit delayed drainage; no default anti-inflammatory therapy
+          detail: >-
+            Only after specialist assessment in the stable setting without urgent causes. Investigate and manage the
+            underlying cause. Without evidence of pericardial inflammation, anti-inflammatory therapy is not recommended
+            (ESC 2025 Section 11.7.4).
+        - id: inflammation-unresolved
+          kind: outcome
+          stop: true
+          text: Inflammatory status unresolved; no treatment disposition
+          detail: >-
+            A low score alone does not justify postponing drainage or prescribing anti-inflammatory drugs. Complete
+            the cause-directed specialist assessment.
         - { id: drainage, kind: step, text: Pericardiocentesis with drainage, next: improvement }
         - id: improvement
           kind: decision
@@ -128,3 +222,8 @@ blocks:
             - { label: 'No', to: window }
         - { id: follow-up, kind: outcome, text: Outpatient follow-up }
         - { id: window, kind: outcome, text: Pericardial window }
+      notes:
+        - >-
+          Editorial cause and inflammation safety gates qualify the simplified Figure 12 route using ESC 2025
+          Sections 11.5.2, 11.7.4 and 11.8.3. No score overrides an independent urgent indication. Never delay urgent
+          assessment to complete this questionnaire. All changed dispositions remain clinically unreviewed.

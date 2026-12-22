@@ -112,7 +112,14 @@ blocks:
     type: note
     tag: CRIT
     title: Other indications
-    text: 'Surgery is recommended in symptomatic severe AR regardless of LV function, and in severe AR at the time of CABG or ascending aorta surgery (Class I). When AV surgery is indicated and surgical risk is low, replacement of the aortic root or ascending aorta should be considered at a maximal diameter of 45 mm or more (Class IIa). Exercise testing is advised in severe AR without symptoms or surgical criteria. Follow up asymptomatic severe AR yearly, and every 3–6 months when approaching thresholds or progressing.'
+    text: >-
+      Symptomatic severe AR is an independent indication for surgery irrespective of LV function (I B). Severe AR in a
+      patient undergoing CABG, ascending aortic surgery, or both is a concomitant AV surgery indication irrespective of
+      symptoms (I C); establish both plans independently of any aortic root indication. In moderate AR with planned
+      CABG or MV surgery, the Heart Team instead individualises any AV treatment (§7.6). When AV surgery is already
+      indicated and surgical risk is low, consider root or ascending aorta replacement at a maximal diameter ≥45 mm
+      (IIa C). Exercise testing may assess symptoms when no surgical criteria are present. Follow-up for asymptomatic
+      severe AR without an intervention indication is yearly, or every 3–6 months if progressing or near thresholds.
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
   - id: mixed-as-ar-context
     type: note
@@ -141,7 +148,9 @@ blocks:
             Root enlargement by itself is not a surgical indication. The aortic phenotype, diameter, progression,
             aetiology and other risk factors must be assessed under the 2024 ESC guideline on peripheral arterial
             and aortic diseases (Figure 5 footnote a, Section 7.4). The ≥45 mm concomitant-surgery threshold when AV
-            surgery is already indicated is not an isolated root-surgery indication.
+            surgery is already indicated is not an isolated root-surgery indication. CABG and ascending aorta surgery are distinct concomitant plans; when either is planned
+            in severe AR, the separate Class I C indication for AV surgery applies, including when a root operation is
+            independently indicated. Preserve all indications when selecting a combined operation.
           branches:
             - { label: 'Yes', to: significant-ar }
             - { label: 'No — assessed, no independent indication', to: severe-ar }
@@ -150,14 +159,59 @@ blocks:
           kind: outcome
           stop: true
           text: Root surgery indication not established
-          detail: Review aortic measurements and risk with the specialist team before selecting any root operation. Independently assess AR severity and any symptoms or ventricular indication for AV surgery; acute severe AR requires immediate specialist assessment.
+          detail: Review aortic measurements and risk with the specialist team before selecting any root operation. Independently assess AR severity, symptoms and ventricular indications for AV surgery, and whether CABG or ascending aortic surgery is planned. In confirmed severe AR either concomitant operation is an independent Class I C indication (Recommendation Table 3). Acute severe AR requires immediate specialist assessment.
         - id: significant-ar
           kind: decision
           text: Significant AR?
           branches:
-            - { label: 'Yes', to: root-repair-candidate }
+            - { label: 'Yes', to: root-severe-ar }
             - { label: 'No', to: root-preservation-candidate }
             - { label: 'Not established', to: root-technique-review }
+        - id: root-severe-ar
+          kind: decision
+          text: Is severe AR confirmed in addition to the root indication?
+          detail: If severe AR is confirmed, check whether CABG or ascending aortic surgery is planned too before selecting the root/valve technique.
+          branches:
+            - { label: 'Yes', to: root-concomitant }
+            - { label: 'No', to: root-repair-candidate }
+            - { label: Unknown, to: root-technique-review }
+        - id: root-concomitant
+          kind: decision
+          text: Separate concomitant operation planned in addition to independently indicated root surgery?
+          detail: Severe AR undergoing CABG or ascending aortic surgery has an independent Class I C indication. Establish symptoms and LV function as other independent indications irrespective of the root indication.
+          branches:
+            - { label: CABG planned (ascending aortic surgery not confirmed), to: root-cabg }
+            - { label: Ascending aortic surgery planned (CABG not confirmed), to: root-ascending }
+            - { label: Both planned, to: root-both }
+            - { label: Neither planned, to: root-repair-candidate }
+            - { label: Neither confirmed and plans uncertain, to: root-technique-review }
+        - {
+            id: root-cabg,
+            kind: step,
+            text: Concomitant AV surgery indicated with CABG,
+            recommendationClass: I,
+            levelOfEvidence: C,
+            next: root-repair-candidate,
+            detail: Separate Class I C indication with severe AR regardless of symptoms; retain root indication and evaluate independent symptoms/LV criteria (Table 3).,
+          }
+        - {
+            id: root-ascending,
+            kind: step,
+            text: Concomitant AV surgery indicated with ascending aortic surgery,
+            recommendationClass: I,
+            levelOfEvidence: C,
+            next: root-repair-candidate,
+            detail: Separate Class I C indication with severe AR regardless of symptoms; retain root indication and evaluate independent symptoms/LV criteria (Table 3).,
+          }
+        - {
+            id: root-both,
+            kind: step,
+            text: Concomitant AV surgery indicated with CABG and ascending aortic surgery,
+            recommendationClass: I,
+            levelOfEvidence: C,
+            next: root-repair-candidate,
+            detail: Separate Class I C indication with severe AR regardless of symptoms; retain both plans and evaluate independent symptoms/LV criteria (Table 3).,
+          }
         - id: root-preservation-candidate
           kind: decision
           text: Young patient, suitable native cusps, likely durable valve preservation and an experienced centre?
@@ -190,13 +244,90 @@ blocks:
           kind: outcome
           stop: true
           text: Root/valve procedure not selected
-          detail: An indication for root surgery is established, but the criteria supporting valve preservation are not established. A composite valve graft (Bentall) may be an option when valve preservation is unsuitable; the specialist team decides the operation after assessing anatomy, age, lifetime considerations and procedural risk. Do not default to valve preservation.
+          detail: An indication for root surgery is established, but the criteria supporting valve preservation or the complete concomitant operative plan are not established. A composite valve graft (Bentall) may be an option when valve preservation is unsuitable; the specialist team decides the operation after assessing anatomy, age, lifetime considerations and procedural risk. Do not default to valve preservation.
         - id: severe-ar
           kind: decision
           text: Severe AR?
           branches:
-            - { label: 'Yes', to: symptoms }
+            - { label: 'Yes', to: concomitant-surgery }
+            - { label: 'No', to: moderate-ar-review }
+            - { label: 'Severity not established', to: ar-severity-review }
+        - id: ar-severity-review
+          kind: outcome
+          stop: true
+          text: AR severity not established
+          detail: Confirm severity by integrated imaging and assess symptoms, acuity, ventricular consequences and planned operations before any surveillance disposition.
+        - id: moderate-ar-review
+          kind: decision
+          text: Any planned CABG, ascending aortic or other cardiac operation?
+          detail: Moderate AR does not inherit the severe AR Class I C recommendation. For moderate AR undergoing CABG or MV surgery, individual Heart Team assessment is required (§7.6).
+          branches:
+            - { label: 'Yes', to: nonsevere-concomitant-review }
             - { label: 'No', to: follow-up }
+            - { label: 'Unknown', to: nonsevere-concomitant-review }
+        - id: nonsevere-concomitant-review
+          kind: outcome
+          stop: true
+          text: Concomitant operation and non-severe AR require individual assessment
+          detail: Do not apply the Class I C rule for severe AR to moderate AR; discuss the planned operation, valve aetiology, life expectancy, operative risk and progression with the Heart Team.
+        - id: concomitant-surgery
+          kind: decision
+          text: Is CABG or ascending aortic surgery already planned?
+          detail: Recommendation Table 3 gives a separate Class I C indication for severe AR regardless of symptoms. Root surgery has its own preceding question. Record any confirmed qualifying procedure, even if the status of the other is uncertain.
+          branches:
+            - { label: CABG planned (ascending aortic surgery not confirmed), to: concomitant-cabg }
+            - { label: Ascending aortic surgery planned (CABG not confirmed), to: concomitant-ascending }
+            - { label: Both planned, to: concomitant-both }
+            - { label: Neither planned, to: symptoms }
+            - { label: Neither confirmed and plans uncertain, to: concomitant-other-indications }
+        - id: concomitant-cabg
+          kind: step
+          text: Concomitant AV surgery indicated with CABG
+          detail: >-
+            Severe AR undergoing CABG, irrespective of symptoms (Recommendation Table 3). Determine whether ascending
+            aortic surgery is also indicated, and retain other established indications.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-ascending
+          kind: step
+          text: Concomitant AV surgery indicated with ascending aortic surgery
+          detail: >-
+            Severe AR undergoing ascending aortic surgery, irrespective of symptoms (Recommendation Table 3).
+            Determine whether CABG is also indicated, and retain other established indications.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-both
+          kind: step
+          text: Concomitant AV surgery indicated with CABG and ascending aortic surgery
+          detail: Severe AR with both procedures planned, irrespective of symptoms (Recommendation Table 3). Retain both plans and other established indications.
+          recommendationClass: I
+          levelOfEvidence: C
+          next: concomitant-other-indications
+        - id: concomitant-other-indications
+          kind: decision
+          text: Are independent symptomatic or LV dysfunction indications also present?
+          detail: Severe AR with symptoms, LVEF ≤50%, LVESD >50 mm or LVESDi >25 mm/m² has a separate Class I B indication. Assess all of these even when an operation is already planned; low-risk early intervention criteria and progressive LV enlargement remain relevant if no Class I criterion is met.
+          branches:
+            - { label: Yes — symptoms or qualifying LV measurement, to: concomitant-independent }
+            - { label: No — assessed, to: concomitant-review }
+            - { label: Unknown or incomplete, to: concomitant-review }
+        - id: concomitant-independent
+          kind: step
+          text: Independent Class I indication for AV surgery
+          detail: Severe AR with attributable symptoms regardless of LV function, or asymptomatic severe AR with any of the specified LV thresholds (Recommendation Table 3). The concomitant indication, if recorded, remains independent.
+          recommendationClass: I
+          levelOfEvidence: B
+          next: concomitant-review
+        - id: concomitant-review
+          kind: outcome
+          stop: true
+          text: Combined surgical plan or indications require Heart Team review
+          detail: >-
+            Retain each established indication. If CABG or ascending aortic surgery status is unknown, establish the
+            operative plans before selecting treatment or surveillance. Discuss procedural risk, valve preservation,
+            aortic anatomy and progression; no routine follow-up or isolated procedure is selected by this pathway.
         - id: symptoms
           kind: decision
           text: Symptoms?
@@ -282,8 +413,11 @@ blocks:
             - { label: 'No', to: savr }
         - { id: av-repair, kind: outcome, text: AV repair, recommendationClass: IIa }
         - { id: savr, kind: outcome, text: SAVR }
-        - { id: follow-up, kind: outcome, text: Follow-up }
+        - id: follow-up
+          kind: outcome
+          text: Follow-up
+          detail: No independent root or concomitant surgery indication has been established on the selected path. Reassess symptoms, AR severity and LV measurements, particularly if approaching thresholds or progressing; this is not a disposition for acute symptomatic severe AR.
       notes:
-        - The indication, technique and eligibility questions are editorial safety adaptations to Figure 5 using Section 7.4 and Recommendation Table 3; they are not new guideline recommendation classes.
+        - The indication, technique and eligibility questions, including the independent CABG and ascending aortic surgery rule (I C), are editorial safety adaptations to Figure 5 using Sections 7.4 and 7.6 and Recommendation Table 3; they are not new guideline recommendation classes.
         - >-
           AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve implantation; VSARR, valve-sparing aortic root replacement.

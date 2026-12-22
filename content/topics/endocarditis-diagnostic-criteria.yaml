@@ -43,8 +43,8 @@ blocks:
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
       - text: 'Fever: temperature >38°C.'
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
-      - text: 'Vascular dissemination, including asymptomatic lesions found on imaging: major systemic or pulmonary emboli/infarction and abscesses, blood-borne septic osteoarticular disease (e.g. spondylodiscitis), mycotic aneurysm, ischaemic or haemorrhagic intracranial lesions, conjunctival bleeding, or Janeway lesions.'
-        citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
+      - text: 'Vascular dissemination, including asymptomatic lesions found on imaging: major systemic or pulmonary emboli/infarction and abscesses, blood-borne septic osteoarticular disease (e.g. spondylodiscitis), mycotic aneurysm, ischaemic or haemorrhagic intracranial lesions, conjunctival bleeding, or Janeway lesions. Exception: isolated cerebral microbleeds detected on MRI do not count as a minor criterion (ESC section 5.4.3); distinguish these from qualifying ischaemic or haemorrhagic lesions. Seek neuroradiological clarification when the lesion type is uncertain.'
+        citation: { source: esc-2023-endocarditis, locator: { table: '10', section: '5.4.3', page: '3971' } }
       - text: 'Immunological findings: glomerulonephritis, Osler nodes, Roth spots, or rheumatoid factor.'
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
       - text: 'Microbiology below the major-criterion threshold: positive cultures that do not qualify as the major criterion, or serological evidence of active infection by an organism consistent with IE.'
@@ -56,7 +56,7 @@ blocks:
     criteria:
       - text: 'Definite IE: two major criteria, one major with at least three minor criteria, or all five minor criteria.'
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
-      - text: 'Possible IE: one major with one or two minor criteria, or three to four minor criteria.'
+      - text: 'Possible IE: one major with one or two minor criteria, or three to four minor criteria. For example, one major and two qualifying minor criteria plus isolated cerebral microbleeds remain possible IE on those criteria; the microbleeds do not add a third minor criterion (section 5.4.3).'
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }
       - text: 'Rejected IE: the criteria for definite or possible IE are not met on admission, irrespective of whether a clear alternative diagnosis is established. Incomplete evidence must not be interpreted by itself as a negative finding.'
         citation: { source: esc-2023-endocarditis, locator: { table: '10', page: '3971' } }

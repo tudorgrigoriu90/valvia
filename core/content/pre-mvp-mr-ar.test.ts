@@ -79,7 +79,7 @@ describe('pre-MVP A06 – TAVI eligibility in severe AR', () => {
     expect(checkFlowchart(AR_FLOW)).toEqual([]);
     const paths = everyPath(AR_FLOW).filter(({ end }) => end === 'tavi');
     expect(paths).toHaveLength(1);
-    expect(paths[0]?.answers).toEqual([1, 0, 0, 1, 0]);
+    expect(paths[0]?.answers).toEqual([1, 0, 3, 0, 1, 0]);
     const path = paths[0];
     if (!path) throw new Error('Missing TAVI path');
     const tavi = walkPath(AR_FLOW, path.answers).current;
@@ -93,18 +93,18 @@ describe('pre-MVP A06 – TAVI eligibility in severe AR', () => {
     ['No', 'tavi-not-suitable'],
     ['Not assessed or uncertain', 'tavi-anatomy-review'],
   ])('anatomy %s ends at %s', (answer, end) => {
-    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Yes', INELIGIBLE, answer]);
+    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'Yes', INELIGIBLE, answer]);
     expect(outcome.current.id).toBe(end);
     if (answer !== 'Yes') expect(outcome.current).toMatchObject({ stop: true });
   });
 
   it('never sends uncertain surgical eligibility to TAVI', () => {
-    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Yes', 'Not established']);
+    const outcome = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'Yes', 'Not established']);
     expect(outcome.current).toMatchObject({ id: 'surgical-eligibility-review', stop: true });
   });
 
   it('keeps the existing asymptomatic low-risk Class IIb surgery independent', () => {
-    const result = route(AR_FLOW, [NO_ROOT, 'Yes', 'No', 'No', 'Yes', 'Yes']);
+    const result = route(AR_FLOW, [NO_ROOT, 'Yes', 'Neither planned', 'No', 'No', 'Yes', 'Yes']);
     expect(result.steps.some((step) => step.node.id === 'surgery-class-iib')).toBe(true);
     expect(result.current.id).toBe('valve-repair-candidate');
   });
@@ -116,7 +116,7 @@ describe('pre-MVP A07 – root surgical indication and valve preservation', () =
       id: 'root-indication-review',
       stop: true,
     });
-    expect(route(AR_FLOW, [NO_ROOT, 'No']).current.id).toBe('follow-up');
+    expect(route(AR_FLOW, [NO_ROOT, 'No', 'No']).current.id).toBe('follow-up');
     for (const { answers } of everyPath(AR_FLOW).filter(({ end }) => end.startsWith('vsarr'))) {
       expect(answers[0]).toBe(0);
       expect(answers.at(-1)).toBe(0);
@@ -133,7 +133,7 @@ describe('pre-MVP A07 – root surgical indication and valve preservation', () =
     ['Yes', 'No', 'root-technique-review'],
     ['Yes', 'Not established', 'root-technique-review'],
   ])('significant AR %s, preservation suitability %s ends at %s', (ar, suitable, id) => {
-    const result = route(AR_FLOW, ['Yes', ar, suitable]);
+    const result = route(AR_FLOW, ar === 'Yes' ? ['Yes', ar, 'No', suitable] : ['Yes', ar, suitable]);
     expect(result.current.id).toBe(id);
     if (suitable !== 'Yes') expect(result.current).toMatchObject({ stop: true });
   });

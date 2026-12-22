@@ -21,7 +21,12 @@ describe.each(['aortic', 'mitral'])('A11 prosthetic %s regurgitation', (valve) =
     expect(checkFlowchart(chart)).toEqual([]);
     const traversals = explorePaths(chart);
     expect(traversals.deadEnds).toEqual([]);
-    expect(traversals.paths.every(({ answers, end }) => end === 'indeterminate' || answers[0] === 0)).toBe(true);
+    expect(
+      traversals.paths.every(
+        ({ answers, end }) =>
+          ['indeterminate', 'physiological-jets', 'pvl-evaluation'].includes(end) || answers[0] === 0,
+      ),
+    ).toBe(true);
     expect(end([])).toBe('reliability');
     expect(end([1])).toBe('indeterminate');
     expect(end([2])).toBe('indeterminate');

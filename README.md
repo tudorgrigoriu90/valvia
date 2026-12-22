@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-137: pre-MVP clinical audit safety corrections |
+| Last completed task | CH-138: clinical re-audit safety corrections |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -92,6 +92,7 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Units and conversions](docs/units.md)
 - [Testing guide](docs/testing.md)
 - [Hazard log](docs/safety/hazard-log.md)
+- [Clinical re-audit f89bc68 disposition](docs/safety/clinical-reaudit-f89bc68-disposition.md) (clinical review pending)
 - [Pre-MVP audit 9094d89 disposition](docs/safety/pre-mvp-audit-9094d89-disposition.md) (clinical review pending)
 - [December 22 SME issue disposition](docs/safety/sme-issues-2026-12-22.md)
 - [December 22 clinical audit disposition](docs/safety/audit-2026-12-22-disposition.md) (not clinically reviewed)

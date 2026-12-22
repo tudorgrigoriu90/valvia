@@ -17,6 +17,11 @@ const entries = glossaryEntries(bundle.parameters);
         <span class="glossary__meta">
           {[entry.unit === undefined ? 'no unit' : entry.unit, ...entry.modalities].join(' · ')}
         </span>
+        {entry.note !== undefined && (
+          <span class="glossary__meta" data-glossary-note>
+            {entry.note}
+          </span>
+        )}
       </dd>
     </div>
   ))}

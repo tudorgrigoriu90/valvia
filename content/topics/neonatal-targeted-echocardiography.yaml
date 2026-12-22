@@ -101,7 +101,8 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - Pulmonary vascular resistance index; may be expressed as RVET/PAAT or PAAT/RVET.
+          - Dimensionless Doppler surrogate of pulmonary vascular resistance, not invasively measured indexed PVR (Wood units·m²); RVET/PAAT and PAAT/RVET are reciprocal.
+          - Obtain PW Doppler from the main PA at the open pulmonary leaflet tips. Use the earliest aspect of a rounded peak for PAAT; if PAAT or RVET cannot be measured reliably (e.g. a PDA obscures end-systole), withhold both ratio interpretations.
           - Neonates in the NICU.
           - As corrected in JASE 2024;37(7):722 (the original Table 3 printed 'normal <4').
         citation:
@@ -118,7 +119,8 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - Pulmonary vascular resistance index; may be expressed as RVET/PAAT or PAAT/RVET.
+          - Dimensionless Doppler surrogate of pulmonary vascular resistance, not invasively measured indexed PVR (Wood units·m²); RVET/PAAT and PAAT/RVET are reciprocal.
+          - Obtain PW Doppler from the main PA at the open pulmonary leaflet tips. Use the earliest aspect of a rounded peak for PAAT; if PAAT or RVET cannot be measured reliably (e.g. a PDA obscures end-systole), withhold both ratio interpretations.
           - Neonates in the NICU.
           - As corrected in JASE 2024;37(7):722 (the original Table 3 printed 'normal <0.25').
         citation:
@@ -142,6 +144,26 @@ blocks:
           locator:
             table: '3'
             page: '181'
+  - id: neonatal-paat-rvet-method
+    type: note
+    tag: METH
+    title: Pulmonary Doppler ratios (dimensionless) and acquisition
+    text: >-
+      These reciprocal ratios are Doppler surrogates of pulmonary vascular resistance, not invasively
+      measured indexed PVR. From PLAX or PSAX, place pulsed-wave Doppler in the main pulmonary artery
+      at the tips of the open pulmonary valve leaflets. Measure PAAT from onset of ejection to peak
+      velocity; for a rounded peak use its earliest aspect rather than its midpoint. Measure RVET
+      across the complete ejection envelope. A patent ductus arteriosus (PDA) may obscure the end of
+      systolic flow and make RVET unreliable; if either timing cannot be measured reliably, withhold
+      interpretation of both ratios. For example, PAAT 50 ms and RVET 200 ms give PAAT/RVET = 0.25
+      and RVET/PAAT = 4.0, both at the corrected normal boundaries. Interpret in clinical and
+      haemodynamic context rather than treating a ratio as an invasive PVR result.
+    citation:
+      source: ase-2024-targeted-neonatal-echo
+      locator:
+        table: '3'
+        figure: '17'
+        page: '180, 191'
   - id: gestational-age
     type: note
     tag: METH

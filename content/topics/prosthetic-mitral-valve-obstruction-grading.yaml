@@ -7,6 +7,7 @@ order: 0
 population: adult
 wave: W1
 status: draft
+seeAlso: [bioprosthetic-valve-dysfunction]
 blocks:
   - id: stenosis-grading
     type: grading-table
@@ -283,13 +284,27 @@ blocks:
   - id: interpretation
     type: note
     tag: METH
-    title: Interpretation
+    title: Interpretation (see urgent thrombosis assessment below)
     text: 'Applies to mechanical and biological valves; accuracy is best when most parameters agree. Values in the possible-stenosis range should prompt closer evaluation and consideration of increased flow, increased heart rate or patient–prosthesis mismatch.'
     citation:
       source: ase-2024-prosthetic-valves
       locator:
         table: '11'
         page: '27'
+  - id: urgent-thrombosis-assessment
+    type: note
+    tag: METH
+    title: Urgent alternative to routine serial assessment
+    text: >-
+      Lifelong prosthesis follow-up does not replace urgent evaluation of new dyspnoea, heart failure, embolism or an unexpected
+      gradient rise. Suspect prosthetic thrombosis even if the absolute gradient or change is small. Obtain specialist assessment
+      with TOE for suspected dysfunction; when TTE is uncertain, TOE and/or cardiac CT can help distinguish thrombus, pannus and
+      degeneration. Cinefluoroscopy assesses mechanical valve excursion. For bioprostheses, routine serial TTE is within 3 months,
+      at 1 year and annually thereafter (earlier with new symptoms), not a universal mechanical-valve timetable. See Bioprosthetic
+      valve dysfunction for details; repeat imaging following mechanical-valve thrombosis treatment even if gradients normalise.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { section: '14.2, 14.4.4.2' }
   - id: serial-bioprosthesis
     type: note
     tag: METH

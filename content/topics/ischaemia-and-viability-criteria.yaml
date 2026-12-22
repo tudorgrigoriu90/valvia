@@ -125,10 +125,21 @@ blocks:
           ageGroup: adult
         caveats:
           - 'Exercise testing: failure to achieve at least 80% of the age- and sex-predicted workload may reduce sensitivity for ischaemia.'
+          - 'Workload alone does not establish diagnostic-quality images. Record acquisition delay and adequacy; in treadmill testing transient wall-motion abnormalities may resolve before late recovery images.'
         citation:
           source: ase-2020-stress-echo-ischaemic
           locator:
             page: '8'
+  - id: treadmill-acquisition
+    type: note
+    tag: METH
+    title: Treadmill post-exercise acquisition and study adequacy
+    text: >-
+      When ischaemia is the main question, prioritise wall-motion acquisition immediately after treadmill exercise, aiming for adequate images within 1–2 minutes of cessation. Record the time to the first images, completeness and technical quality in addition to achieved workload. A study with adequate complete views at 60 seconds is different from one where the first clips are obtained at four minutes despite the same workload: a normal late study may have reduced sensitivity because transient wall-motion abnormalities can resolve during recovery. This is a limitation to report, not a new binary invalidity threshold. Peak or incremental bicycle imaging is a different acquisition protocol; the treadmill recovery timing does not apply to images acquired during cycling.
+    citation:
+      source: ase-2020-stress-echo-ischaemic
+      locator:
+        page: '8'
   - id: risk-stratification
     type: threshold-list
     tag: PROG

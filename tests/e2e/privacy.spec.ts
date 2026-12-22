@@ -33,3 +33,12 @@ test('the privacy page has no detectable accessibility violations', async ({ pag
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
+
+test('problem reporting and report privacy headings have unique stable anchors', async ({ page }) => {
+  await page.goto('privacy/#reports');
+  await expect(page.locator('#reports')).toHaveText('Reporting a problem');
+  await expect(page.locator('#problem-reports')).toHaveText('Problem reports');
+  expect(
+    await page.locator('[id]').evaluateAll((elements) => new Set(elements.map((el) => el.id)).size === elements.length),
+  ).toBe(true);
+});

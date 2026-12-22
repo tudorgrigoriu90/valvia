@@ -12,7 +12,7 @@ blocks:
   - id: abnormal-test
     type: threshold-list
     tag: CRIT
-    title: Definitely abnormal test (increased LV filling pressure)
+    title: Definitely abnormal test (increased LV filling pressure; narrative criteria)
     values:
       - parameter: e-over-e-prime-average
         context: diagnostic-criterion
@@ -24,7 +24,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Average E/e′ ≥ 14 or septal E/e′ ≥ 15, and peak TR velocity > 3.2 m/s.'
+          - '(Average E/e′ ≥14 or septal E/e′ ≥15) plus peak TR velocity >3.2 m/s in Section 13C. At exact TRV 3.20 m/s the Key Point 3 comparator differs (≥3.2); do not grade the boundary definitively.'
           - Diastolic exercise echocardiography.
         citation:
           source: ase-2025-diastolic-function
@@ -40,7 +40,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Or average E/e′ ≥ 14; together with peak TR velocity > 3.2 m/s.'
+          - 'Or average E/e′ ≥14; with peak TR velocity >3.2 m/s in Section 13C. At exact TRV 3.20 m/s the Key Point 3 comparator differs (≥3.2); do not grade the boundary definitively.'
           - Diastolic exercise echocardiography.
         citation:
           source: ase-2025-diastolic-function
@@ -56,7 +56,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Together with the E/e′ criterion.
+          - Together with the E/e′ criterion. Section 13C narrative uses >3.2 m/s, but Key Point 3 on the same page uses ≥3.2 m/s; at exactly 3.20 m/s the source is internally inconsistent. Do not assign a definitive positive or negative result from the boundary alone.
           - Diastolic exercise echocardiography.
         citation:
           source: ase-2025-diastolic-function
@@ -93,17 +93,28 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Together with E/e′ < 10.'
+          - 'Together with E/e′ < 10 in an adequately performed study with interpretable Doppler measurements; failure of the definite-positive rule alone is not a normal result.'
           - Diastolic exercise echocardiography.
         citation:
           source: ase-2025-diastolic-function
           locator:
             page: '556'
+  - id: acquisition-and-boundary
+    type: note
+    tag: METH
+    title: Diastolic exercise Doppler acquisition and source boundary
+    text: >-
+      Record mitral E, mitral annular e′ and peak TR velocity at rest and during exercise, or in early recovery (1–2 minutes after exercise) once mitral inflow E and A are separable (where applicable). Agitated saline may help obtain the TR envelope when needed. Unresolved fused waves or an unusable TR envelope preclude a confident negative classification. Section 13C and Key Point 3 disagree at exactly 3.20 m/s when the E/e′ criterion is met. With average E/e′ 15, TRV 3.19 m/s does not satisfy the definite-positive pair (HFpEF may still be likely); 3.20 m/s is a source-boundary result; 3.21 m/s satisfies both source versions. Preserve the observed precision without rounding the boundary into a positive or normal result.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '13C and Key Points 2–3'
+        page: '556'
   - id: interpretation
     type: note
     tag: METH
     title: Interpretation
-    text: 'HFpEF is likely when E/e′ is > 14 and peak TR velocity is > 2.8 but < 3.2 m/s; it is not supported by an E/e′ < 14 even if TR velocity rises above 3.2 m/s. Be cautious with an isolated rise in TR velocity: normal subjects can increase it with higher pulmonary blood flow.'
+    text: 'HFpEF is likely when E/e′ is > 14 and peak TR velocity is > 2.8 but < 3.2 m/s; it is not supported by an E/e′ < 14 even if TR velocity rises above 3.2 m/s. Be cautious with an isolated rise in TR velocity: normal subjects can increase it with higher pulmonary blood flow. A result that does not meet the definite-positive pair is not necessarily negative; a negative or indeterminate stress echo with persistent strong clinical suspicion may still warrant invasive haemodynamic assessment with exercise.'
     citation:
       source: ase-2025-diastolic-function
       locator:
