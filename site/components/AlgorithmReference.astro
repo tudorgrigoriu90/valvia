@@ -83,6 +83,19 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
             Multiple positive opening branches may apply independently. The exclusive alternative cannot be combined
             with the others. {block.flowchart.parallelStart.adaptation}
           </p>
+          {block.flowchart.parallelStart.qualifier !== undefined && (
+            <div class="fc-scope">
+              <p class="fc-scope__title">{block.flowchart.parallelStart.qualifier.title}</p>
+              <p>{block.flowchart.parallelStart.qualifier.detail}</p>
+              <ul>
+                {block.flowchart.parallelStart.qualifier.options.map((option) => (
+                  <li>
+                    <strong>{option.label}:</strong> {option.detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {block.flowchart.parallelStart.branchDetails !== undefined && (
             <ul>
               {Object.values(block.flowchart.parallelStart.branchDetails).map((detail) => (
@@ -104,7 +117,7 @@ const linkText = block.flowchart === undefined ? 'Open the algorithm in the sour
     <figcaption class="fc-caption">
       Redrawn by Valvia from {where};{' '}
       {block.flowchart.parallelStart === undefined
-        ? 'the decision logic follows the source, the layout is ours.'
+        ? 'Valvia redrawing with explicit safety checks where noted; the layout is ours.'
         : 'includes a Valvia adaptation of the accompanying guideline text; the layout is ours.'}{' '}
       Check against the original before clinical use.{' '}
       {href !== undefined && (

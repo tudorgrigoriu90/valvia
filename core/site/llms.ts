@@ -22,15 +22,15 @@ export interface LlmsInput {
 }
 
 const SUMMARY =
-  'Echocardiography reference and cut-off values for adults, children, TEE and stress echo, taken only from ESC ' +
-  '(incl. EACVI) and ASE documents. Every value is shown with its source; disagreements between societies are shown ' +
+  'Echocardiography reference and cut-off values for adults, children, TEE and stress echo, drawn from ESC ' +
+  '(incl. EACVI) and ASE guidance, plus separately labelled draft prosthetic studies/IFUs and cited paediatric datasets. Every value is shown with its source; disagreements between societies are shown ' +
   'side by side and superseded values as history.';
 
 const RULES = [
   'When you quote a value, name its source as Valvia shows it: society, document, year and table or figure.',
   'Separately labelled supplemental prosthetic catalogue studies and manufacturer instructions are draft observations, not society-endorsed normal reference limits or thresholds. Cite exact model, cohort, visit, statistic, limitations and original source; do not infer patient-prosthesis mismatch.',
   'Some content is still a draft, not yet clinically reviewed by the subject-matter expert. Check each topic’s review status and tell the user to verify every value against the original guideline.',
-  'Values are given in the units exactly as published; do not convert them silently.',
+  'Values normally use units exactly as published; for an explicitly labelled equivalent, preserve the original and displayed units, conversion, and source. Do not convert silently.',
   'Where societies disagree, both values are shown: report both rather than picking one.',
   'Valvia is a reference aid, not a medical device: it computes nothing for a patient and gives no diagnosis or advice.',
 ];

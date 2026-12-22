@@ -174,16 +174,32 @@ blocks:
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
     flowchart:
       start: history
+      appliesTo:
+        - Adults with compatible heart failure symptoms and/or signs and LVEF ≥50%, after assessment for alternative diagnoses.
       nodes:
         - id: history
           kind: step
           text: History and physical examination, chest X-ray, labs, natriuretic peptides
-          detail: Exclude non-cardiac causes of dyspnoea.
-          next: echo
+          detail: Assess for heart failure and alternative causes of symptoms.
+          next: symptoms
+        - id: symptoms
+          kind: decision
+          text: Compatible heart failure symptoms and/or signs established?
+          branches:
+            - { label: 'Yes', to: echo }
+            - { label: 'No', to: outside-population }
+            - { label: Uncertain or not assessed, to: incomplete-workup }
         - id: echo
           kind: step
           text: Comprehensive echocardiogram
-          next: exclude
+          next: ef
+        - id: ef
+          kind: decision
+          text: LVEF confirmed ≥50% (Table 8)?
+          branches:
+            - { label: 'Yes', to: exclude }
+            - { label: 'No, LVEF <50%', to: outside-population }
+            - { label: Unknown or unreliable LVEF, to: incomplete-workup }
         - id: exclude
           kind: step
           text: Exclude alternative diagnoses
@@ -195,7 +211,17 @@ blocks:
           detail: >-
             Multimodality imaging and cardiac catheterization should be used as needed to establish the presence of
             alternative diagnoses to HFpEF (CAD, non-cardiac PH, cardiac amyloidosis, HCM, pericardial constriction).
-          next: lap
+          next: exclusions-assessed
+        - id: exclusions-assessed
+          kind: decision
+          text: Alternative cardiac and non-cardiac causes adequately assessed?
+          detail: >-
+            This is a Valvia safety checkpoint, not a separate diagnostic criterion. Use the clinical assessment,
+            natriuretic peptides and appropriate testing in context. Do not ignore a competing explanation for symptoms.
+          branches:
+            - { label: Assessment complete and no alternative diagnosis explains the findings, to: lap }
+            - { label: Alternative cause identified, to: alternative-cause }
+            - { label: Assessment incomplete or uncertain, to: incomplete-workup }
         - id: lap
           kind: decision
           text: LAP by the algorithm for LAP estimation (Figure 3)?
@@ -203,6 +229,7 @@ blocks:
             - { label: LAP elevated, to: hfpef }
             - { label: Dyspnoea with LAP normal by rest echo, to: exercise }
             - { label: LAP indeterminate by rest echo, to: exercise }
+            - { label: Not assessed or unreliable, to: incomplete-workup }
         - id: exercise
           kind: decision
           text: Diastolic exercise echo or RHC with or without exercise
@@ -212,28 +239,66 @@ blocks:
             indeterminate LV filling pressure at rest (p. 556). An inconclusive study is never a negative test.
           branches:
             - { label: Exercise echo positive, to: hfpef }
-            - { label: Exercise echo negative, to: non-cardiac }
+            - { label: Exercise echo negative on an adequate study, to: non-cardiac }
             - { label: Exercise echo inconclusive, to: rhc }
             - { label: RHC instead of exercise echo, to: rhc }
             - { label: Not performed or result not available, to: no-result }
         - id: rhc
           kind: decision
-          text: Right heart catheterization, with or without exercise
+          text: Right heart catheterization — which haemodynamic results are available?
           detail: >-
-            PCWP >15 mm Hg at rest, or ≥25 mm Hg with exercise, measured at end-expiration, is consistent with the
-            diagnosis of HFpEF (p. 566).
+            End-expiratory PCWP >15 mmHg at rest or ≥25 mmHg with exercise supports HFpEF in the eligible clinical
+            population (p. 566). A normal resting pressure alone does not exclude exertional HFpEF.
           branches:
-            - { label: Consistent with HFpEF, to: hfpef }
-            - { label: Not consistent with HFpEF, to: non-cardiac }
+            - { label: Rest PCWP >15 mmHg, to: hfpef }
+            - { label: PCWP ≥25 mmHg on adequate exercise, to: hfpef }
+            - { label: Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise, to: non-cardiac }
+            - { label: Rest PCWP ≤15 mmHg without adequate exercise haemodynamics, to: rest-only }
             - { label: 'Not performed, inadequate or unresolved', to: no-result }
+        - id: outside-population
+          kind: outcome
+          stop: true
+          text: Outside the HFpEF definition used by this pathway
+          detail: Compatible symptoms or signs and preserved LVEF are required. Assess other clinical possibilities.
+        - id: incomplete-workup
+          kind: outcome
+          stop: true
+          text: HFpEF assessment incomplete
+          detail: Complete the clinical and echocardiographic assessment or pursue appropriate further testing; no diagnostic conclusion.
+        - id: alternative-cause
+          kind: outcome
+          stop: true
+          text: Alternative diagnosis requires evaluation
+          detail: Evaluate and integrate the alternative cause; this pathway cannot independently establish HFpEF.
+        - id: rest-only
+          kind: outcome
+          stop: true
+          text: Exertional HFpEF remains possible
+          detail: >-
+            Normal resting haemodynamics without an adequate exercise assessment cannot establish the cause of
+            exertional dyspnoea. If symptoms remain unexplained, consider further evaluation including exercise haemodynamics when appropriate.
         - id: no-result
           kind: outcome
           stop: true
           text: No conclusion without an interpretable exercise or invasive study
           detail: Neither HFpEF nor a non-cardiac cause can be concluded; a missing or inadequate study is not a negative test.
-        - { id: hfpef, kind: outcome, text: HFpEF confirmed }
-        - { id: non-cardiac, kind: outcome, text: Non-cardiac dyspnoea }
+        - id: hfpef
+          kind: outcome
+          text: Findings support HFpEF
+          detail: >-
+            Compatible symptoms or signs, LVEF ≥50%, assessment of alternative diagnoses, and evidence supporting
+            elevated filling pressures are required. Integrate with clinical assessment and the applicable society definition (Table 8).
+        - id: non-cardiac
+          kind: outcome
+          text: HFpEF not demonstrated by the adequate exercise assessment
+          detail: >-
+            Figure 9 directs a negative exercise test toward non-cardiac dyspnoea. This result alone does not prove a
+            specific cause; if symptoms remain unexplained, reassess and investigate other possibilities.
       notes:
+        - >-
+          Valvia editorial adaptation (not yet clinically reviewed) of Figure 9, Table 8 and the text on pp. 556 and
+          566. Explicit eligibility, uncertainty and different exercise/rest-only routes prevent inference outside
+          the source population. No patient-specific diagnosis is calculated.
         - >-
           AR, aortic regurgitation; AS, aortic stenosis; CAD, coronary artery disease; HCM, hypertrophic cardiomyopathy;
           HFpEF, heart failure with preserved ejection fraction; LAP, left atrial pressure; MR, mitral regurgitation;

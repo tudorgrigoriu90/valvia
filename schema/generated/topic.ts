@@ -1209,6 +1209,54 @@ export interface Flowchart {
       }[],
     ];
     /**
+     * Independent contextual qualifier displayed beside each reached outcome and in the full static reading. The first option is the conservative default; this does not change recommendation classes or order.
+     */
+    qualifier?: {
+      /**
+       * Non-empty single-line text.
+       */
+      title: string;
+      /**
+       * Non-empty text that may span lines (notes, caveats).
+       */
+      detail: string;
+      /**
+       * @minItems 2
+       */
+      options: [
+        {
+          /**
+           * Non-empty single-line text.
+           */
+          label: string;
+          /**
+           * Non-empty text that may span lines (notes, caveats).
+           */
+          detail: string;
+        },
+        {
+          /**
+           * Non-empty single-line text.
+           */
+          label: string;
+          /**
+           * Non-empty text that may span lines (notes, caveats).
+           */
+          detail: string;
+        },
+        ...{
+          /**
+           * Non-empty single-line text.
+           */
+          label: string;
+          /**
+           * Non-empty text that may span lines (notes, caveats).
+           */
+          detail: string;
+        }[],
+      ];
+    };
+    /**
      * Optional explanations keyed by root branch target.
      */
     branchDetails?: {

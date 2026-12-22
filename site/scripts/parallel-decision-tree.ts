@@ -12,14 +12,28 @@ function init(root: HTMLElement): void {
   const exclusive = root.dataset.exclusive ?? '';
   const priority = (root.dataset.outcomeOrder ?? '').split(' ');
   let selected: string[] = [];
+  const qualifierChoices = [...root.querySelectorAll<HTMLInputElement>('[data-parallel-qualifier-choice]')];
+  const qualifierText = (): string | undefined =>
+    (qualifierChoices.find((choice) => choice.checked) ?? qualifierChoices[0])?.dataset.parallelQualifierChoice;
+  const qualifierNote = (detail: string): HTMLParagraphElement => {
+    const note = document.createElement('p');
+    note.className = 'dt-detail';
+    note.dataset.parallelQualifierNote = '';
+    note.textContent = detail;
+    return note;
+  };
 
   const outcomeOf = (panel: HTMLElement): HTMLElement | null =>
     panel.querySelector('[data-dt-path] > [data-dt-kind="outcome"][data-dt-state="end"]');
   const summarize = (): void => {
     if (summary === null || resultList === null) return;
+    const qualifier = qualifierText();
+    // Remove old contextual text from both active cards and pooled cards before recomputing.
+    for (const note of root.querySelectorAll('[data-parallel-qualifier-note]')) note.remove();
     const results = panels.flatMap((panel) => {
       const card = panel.hidden ? null : outcomeOf(panel);
       if (card === null) return [];
+      if (qualifier !== undefined) card.append(qualifierNote(qualifier));
       return [{ outcome: card.dataset.dtNode ?? '', panel, card }];
     });
     resultList.replaceChildren(
@@ -37,6 +51,7 @@ function init(root: HTMLElement): void {
           card.focus();
         });
         li.append(link);
+        if (qualifier !== undefined) li.append(qualifierNote(qualifier));
         return li;
       }),
     );
@@ -83,12 +98,14 @@ function init(root: HTMLElement): void {
   });
   reset?.addEventListener('click', () => {
     selected = [];
+    if (qualifierChoices[0] !== undefined) qualifierChoices[0].checked = true;
     syncInputs();
     for (const panel of panels) hideAndClear(panel);
     if (status !== null) status.textContent = '';
     summarize();
     inputs[0]?.focus();
   });
+  for (const choice of qualifierChoices) choice.addEventListener('change', summarize);
   root.addEventListener('dt-change', summarize);
   syncInputs();
   root.hidden = false;

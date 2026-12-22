@@ -8,6 +8,22 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: conduction-and-pacing
+    type: note
+    tag: METH
+    title: AV block, bundle branch block and pacing
+    text: >-
+      First-degree AV block permits usual Doppler interpretation only if mitral E and A waves remain distinct.
+      Fusion with AV delay, faster rates or pacing can distort E/A and mimic impaired relaxation. With complete fusion
+      or an isolated A wave, consider peak TR velocity and other available LA findings in context; LA strain accuracy
+      with fusion is not established. In LBBB, septal e′ may be reduced by dyssynchrony, lowering the reliability of
+      septal and average E/e′ for filling pressure; lateral E/e′ may help, but is not a universally validated
+      replacement in LBBB, RV pacing or CRT. Integrate reliable measurements and the clinical context without forcing
+      a conventional diastolic grade from unreliable or fused Doppler signals.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        page: '560–561'
   - id: af
     type: threshold-list
     tag: CRIT

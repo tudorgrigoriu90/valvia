@@ -78,7 +78,7 @@ blocks:
         population: { ageGroup: adult }
         caveats:
           [
-            'Aortic or mitral NVE or PVE: urgent surgery recommended for persistent vegetation after one or more embolic episodes despite antibiotics, or with other indications for surgery (Class I); may be considered without severe valve dysfunction or embolism if surgical risk is low (Class IIb).',
+            'Aortic or mitral NVE or PVE: urgent surgery recommended for persistent vegetation after one or more embolic episodes despite antibiotics, or with other indications for surgery (Class I); the isolated size-based Class IIb option requires low surgical risk. The interactive isolated preventive route requires no embolism, no severe valve dysfunction and no other surgical indication (conservative Valvia adaptation; review the formal table wording and other concurrent indications).',
           ]
         citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
       - parameter: vegetation-length
@@ -97,7 +97,7 @@ blocks:
     type: note
     tag: CRIT
     title: 'Other imaging-related indications (ESC 2023)'
-    text: 'Emergency surgery (within 24 h): severe acute regurgitation, obstruction or fistula causing refractory pulmonary oedema or cardiogenic shock. Urgent surgery (3–5 days): severe acute regurgitation or obstruction with HF symptoms or echo signs of poor haemodynamic tolerance (raised LV end-diastolic or LA pressure, moderate or severe pulmonary hypertension); locally uncontrolled infection (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence, new AV block). Confirm perivalvular extension by TOE; cardiac CT is an accurate alternative.'
+    text: 'Emergency surgery (within 24 h): severe acute regurgitation, obstruction or fistula causing refractory pulmonary oedema or cardiogenic shock. Urgent surgery (3–5 days): severe acute regurgitation or obstruction with HF symptoms or echo signs of poor haemodynamic tolerance (raised LV end-diastolic or LA pressure, moderate or severe pulmonary hypertension); locally uncontrolled infection (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence, new AV block). Confirm perivalvular extension by TOE; cardiac CT is an accurate alternative. These are the usual cardiac-indication timing categories; after a neurological event, qualify timing using ESC 2023 Section 10.4 and Recommendation Table 17.'
     citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
   - id: timing
     type: algorithm-reference
@@ -117,23 +117,49 @@ blocks:
           - emergency-surgery
           - urgent-class-i
           - urgent-class-iia
+          - pve-organism-class-iia
           - urgent-class-iib
           - urgent-or-non-urgent
-          - non-urgent-class-i
           - team-review
+          - unresolved-infection
+          - unresolved-embolic-risk
+          - unresolved-organism
+          - risk-review
           - assessment-incomplete
-          - antibiotics
           - surveillance
         adaptation: >-
-          ESC 2023 Figure 10 presents three principal reasons for surgery. The opening multi-selection and the
-          additional check and surveillance alternative are Valvia adaptations of Sections 8.1 and 8.2.2, not branches
-          of the original ESC figure. Clinical review is pending. See Recommendation Tables 12 (p. 3991) and 19 (p. 4000).
+          ESC 2023 Figure 10 presents three principal reasons for surgery. Valvia separates the infection-related
+          indications in Recommendation Table 12 so concurrent findings can be recorded independently; surgical urgency
+          is conditional on neurological assessment. The additional check and surveillance alternative are adaptations
+          of Sections 8.1 and 8.2.2, not branches of the original figure. Figure 10 uses a broader resistant-organism
+          shorthand than the formal Table 12 fungal/multiresistant indication, and its residual non-urgent Class I arm
+          assumes an established indication; the interactive reading does not infer a class from an unexplained selection.
+          These adaptations require clinical review. Consult Recommendation Tables 12 (p. 3991), 17 (p. 3997) and 19 (p. 4000).
         referenceLinks:
           - label: 'ESC 2023, Recommendation Table 12 (p. 3991) — main surgical indications'
             url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Recommendations%20for%20the%20main%20indications%20of%20surgery%20in%20infective%20endocarditis'
           - label: 'ESC 2023, Recommendation Table 19 (p. 4000) — prosthetic valve endocarditis'
             url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Recommendations%20for%20prosthetic%20valve%20endocarditis'
+          - label: 'ESC 2023, Recommendation Table 17 and Figure 11 (p. 3997) — timing after neurological complications'
+            url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Timing%20of%20surgery%20after%20ischaemic%20and%20haemorrhagic%20stroke'
+        qualifier:
+          title: Neurological status — timing qualifier (independent of cardiac indication)
+          detail: 'ESC 2023, Section 10.4, Figure 11 and Recommendation Table 17. This selection qualifies timing, not the underlying indication; known haemodynamic instability always needs emergency assessment. Clinical review pending.'
+          options:
+            - label: Unknown or assessment pending
+              detail: 'Neurological assessment is incomplete. Do not assign an unconditional operative deadline; obtain appropriate brain imaging and multidisciplinary neurological review if an event is suspected. An emergency cardiac indication still requires immediate escalation.'
+            - label: No recent neurological event identified
+              detail: 'No neurological event identified: usual Figure 10 timing categories are emergency within 24 h, urgent within 3–5 days, and non-urgent in the same admission, subject to team assessment.'
+            - label: Transient ischaemic attack (TIA)
+              detail: 'After a TIA, if an independent cardiac indication exists, ESC Table 17 recommends surgery without delay (I B). The neurological event itself does not establish a surgical indication.'
+            - label: Ischaemic stroke
+              detail: 'After ischaemic stroke, Table 17 supports non-delayed surgery when HF, uncontrolled infection, abscess or persistent high embolic risk is present, provided coma is absent and cranial CT/MRI excludes haemorrhage. Specialist review of neurological prognosis and imaging is needed before assigning timing; escalate instability immediately.'
+            - label: Intracranial haemorrhage
+              detail: 'No fixed deadline after intracranial haemorrhage: multidisciplinary Endocarditis Team, neurological/neurosurgical and imaging review must individualise timing. If stable, delay beyond one month may be considered where feasible, with frequent reassessment; if unstable from HF, uncontrolled infection or persistent high embolic risk, consider urgent/emergency surgery weighing meaningful neurological outcome (Table 17, IIa C). Escalate haemodynamic instability immediately; do not impose a blanket delay.'
         branchDetails:
+          local-complications: >-
+            This panel considers local progression and persistent infection/sepsis. Assess organism-specific indications in the
+            separate fungal/multiresistant and PVE organism panels whenever applicable, even when another positive indication exists.
           shock: >-
             Severe acute aortic or mitral regurgitation or obstruction can be poorly tolerated even without overt heart
             failure symptoms. Echocardiographic findings may include elevated LV end-diastolic pressure, high LA
@@ -143,11 +169,15 @@ blocks:
         - id: indication
           kind: decision
           text: Which features are present in this patient with left-sided IE?
-          detail: Select every positive feature that applies, or explicitly select None of the above.
+          detail: >-
+            Select every positive or suspected feature to assess it independently. Complete the separate organism panels when
+            applicable as well as local/persistent infection. Select None of the above only when these features are absent.
           branches:
             - { label: Heart failure or poor haemodynamic tolerance, to: shock }
             - { label: Uncontrolled infection, to: local-complications }
             - { label: High risk of embolism or established embolism, to: emboli-despite-therapy }
+            - { label: Fungal or multiresistant IE, to: fungal-multiresistant }
+            - { label: Possible S. aureus or non-HACEK Gram-negative IE, to: pve-status }
             - { label: None of the above, to: other-surgical-indication }
         - id: other-surgical-indication
           kind: decision
@@ -195,7 +225,8 @@ blocks:
             use isolated pulmonary pressure elevation as a surgical indication. See ESC Recommendation Table 12.
           branches:
             - { label: 'Yes', to: urgent-class-i }
-            - { label: 'No', to: non-urgent-class-i }
+            - { label: 'No', to: team-review }
+            - { label: Unsure, to: assessment-incomplete }
         - id: local-complications
           kind: decision
           text: Local complications (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence or new AV block)?
@@ -203,65 +234,161 @@ blocks:
           branches:
             - { label: 'Yes', to: urgent-class-i }
             - { label: 'No', to: persistent-cultures }
+            - { label: Unsure, to: unresolved-infection }
         - id: persistent-cultures
           kind: decision
-          text: Persistent positive blood cultures?
-          detail: Despite appropriate antibiotic therapy for >1 week and control of septic embolic foci.
+          text: Have blood cultures remained positive for more than one week?
+          detail: Early persistent cultures are concerning but do not by themselves establish the duration criterion in Table 12(ii).
+          branches:
+            - { label: 'Yes', to: appropriate-therapy }
+            - { label: 'No', to: persistent-sepsis }
+            - { label: Unsure, to: persistent-sepsis }
+        - id: persistent-sepsis
+          kind: decision
+          text: Is there persistent sepsis attributed to IE?
+          detail: This is a separate alternative to prolonged culture positivity, including culture-negative persistent sepsis.
+          branches:
+            - { label: 'Yes', to: appropriate-therapy }
+            - { label: 'No', to: unresolved-infection }
+            - { label: Unsure, to: unresolved-infection }
+        - id: appropriate-therapy
+          kind: decision
+          text: Has appropriate antimicrobial therapy been given?
+          detail: For persistent positive cultures, the >1 week condition must be met despite appropriate treatment; persistent sepsis is the separate alternative.
+          branches:
+            - { label: 'Yes', to: source-control }
+            - { label: 'No', to: unresolved-infection }
+            - { label: Unsure, to: unresolved-infection }
+        - id: source-control
+          kind: decision
+          text: Are metastatic septic foci adequately controlled and other causes excluded?
+          detail: Assess extracardiac infection, infected lines and other explanations for persistent sepsis or bacteraemia with the Endocarditis Team.
           branches:
             - { label: 'Yes', to: urgent-class-iia }
-            - { label: 'No', to: resistant }
-        - id: resistant
-          kind: decision
-          text: Resistant bacteria or fungi?
-          detail: >-
-            S. aureus (methicillin-resistant and non-methicillin-resistant), vancomycin-resistant enterococci, non-HACEK
-            Gram-negative bacteria and fungi.
-          branches:
-            - { label: 'Yes', to: urgent-or-non-urgent }
-            - { label: 'No', to: pve-organism }
-        - id: urgent-or-non-urgent
+            - { label: 'No', to: unresolved-infection }
+            - { label: Unsure, to: unresolved-infection }
+        - id: unresolved-infection
           kind: outcome
-          text: Urgent or non-urgent surgery
-          detail: Urgent (3–5 days) for S. aureus, non-urgent (during the same admission) for the others.
-          recommendationClass: I
+          stop: true
+          text: Unresolved infection indication — Endocarditis Team review
+          detail: >-
+            No qualifying local or persistent-infection indication has been established on this path. This is not a recommendation
+            against surgery. Reassess sepsis, microbiology, treatment and source control. Complete the separate organism panels when
+            relevant. An independently established emergency or other surgical indication remains actionable.
+        - id: fungal-multiresistant
+          kind: decision
+          text: Is IE caused by fungi or a confirmed multiresistant organism?
+          detail: >-
+            Recommendation Table 12(ii) limits this Class I organism indication to fungi or multiresistant pathogens. Susceptible
+            S. aureus and non-HACEK Gram-negative isolates are not automatically multiresistant. Figure 10's broader footnote and
+            organism timing shorthand differ (footnote d distinguishes urgent S. aureus from non-urgent timing for others). Section 8.3.3.3 cautions particularly about virulent organisms and poor early response. The operational distinction needs clinical adjudication.
+          branches:
+            - { label: Fungal IE, to: urgent-or-non-urgent }
+            - { label: Confirmed multiresistant organism, to: urgent-or-non-urgent }
+            - { label: Neither, to: unresolved-organism }
+            - { label: Unknown, to: unresolved-organism }
+        - id: pve-status
+          kind: decision
+          text: Is prosthetic valve endocarditis (PVE) established?
+          branches:
+            - { label: 'Yes', to: pve-organism }
+            - { label: 'No', to: unresolved-organism }
+            - { label: Unsure, to: unresolved-organism }
         - id: pve-organism
           kind: decision
-          text: PVE caused by S. aureus or non-HACEK Gram-negative bacilli?
+          text: Which causative organism is established in the PVE?
+          detail: Susceptibility is assessed independently in the fungal/multiresistant panel, not used to exclude this PVE indication.
           branches:
-            - { label: 'Yes', to: urgent-class-iia }
-            - { label: 'No', to: non-urgent-class-i }
+            - { label: S. aureus, to: pve-organism-class-iia }
+            - { label: Non-HACEK Gram-negative organism, to: pve-organism-class-iia }
+            - { label: Neither, to: unresolved-organism }
+            - { label: Unknown, to: unresolved-organism }
+        - id: unresolved-organism
+          kind: outcome
+          stop: true
+          text: Organism-specific surgical indication not established on this pathway
+          detail: >-
+            Review with the Endocarditis Team, particularly virulent organisms or unfavourable early response. Susceptible
+            S. aureus native-valve IE alone does not establish the formal Table 12 fungal/multiresistant Class I or PVE-specific
+            Class IIa indication. Review other indications independently; do not infer that medical treatment alone is sufficient.
+        - id: urgent-or-non-urgent
+          kind: outcome
+          text: Fungal or multiresistant IE — surgery recommended (urgency to assess)
+          detail: >-
+            Table 12(ii), Class I C: urgent or non-urgent timing according to the haemodynamic condition, with neurological
+            qualification where applicable. Figure 10's organism-specific shorthand does not override the formal table.
+          recommendationClass: I
+        - id: pve-organism-class-iia
+          kind: outcome
+          text: PVE due to S. aureus or non-HACEK Gram-negative organism — urgent surgery should be considered (timing conditional)
+          detail: Table 12(ii), Class IIa C. This organism-specific PVE indication is independent of fungal/multiresistant infection; neurological assessment may alter timing.
+          recommendationClass: IIa
         - id: emboli-despite-therapy
           kind: decision
-          text: Vegetation ≥10 mm and emboli despite appropriate antibiotic therapy?
+          text: Does a persistent aortic or mitral vegetation ≥10 mm remain after one or more embolic events despite appropriate antibiotic therapy?
+          detail: Confirm persistence, valve location, embolic event and treatment; do not count a vegetation alone as evidence of embolism despite therapy.
           branches:
             - { label: 'Yes', to: urgent-class-i }
             - { label: 'No', to: other-reason }
+            - { label: Unsure, to: unresolved-embolic-risk }
         - id: other-reason
           kind: decision
-          text: Vegetation ≥10 mm and another reason for surgery?
+          text: Vegetation ≥10 mm and another established reason for surgery?
           detail: E.g. significant valvular dysfunction, whether or not it is a direct result of the endocarditis process.
           branches:
             - { label: 'Yes', to: urgent-class-i }
             - { label: 'No', to: no-embolus }
+            - { label: Unsure, to: unresolved-embolic-risk }
         - id: no-embolus
           kind: decision
-          text: Vegetation ≥10 mm and no evidence of embolus?
+          text: Aortic or mitral vegetation ≥10 mm, no clinical evidence of embolism and no severe valve dysfunction?
+          detail: >-
+            Isolated preventive route. Table 12(iii) specifies low surgical risk in addition to the size and population criteria;
+            its wording uses “or” between absence of severe valve dysfunction and absence of clinical embolism. Valvia conservatively
+            requires both to be absent on this isolated route. Review other scenarios and independent indications with the team.
+          branches:
+            - { label: 'Yes', to: operative-risk }
+            - { label: 'No', to: unresolved-embolic-risk }
+            - { label: Unsure, to: unresolved-embolic-risk }
+        - id: operative-risk
+          kind: decision
+          text: Has low operative risk been established by the surgical/Endocarditis Team?
           branches:
             - { label: 'Yes', to: urgent-class-iib }
-            - { label: 'No', to: antibiotics }
-        - { id: emergency-surgery, kind: outcome, text: 'Emergency surgery (within 24 h)', recommendationClass: I }
-        - { id: urgent-class-i, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: I }
-        - { id: urgent-class-iia, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: IIa }
-        - { id: urgent-class-iib, kind: outcome, text: 'Urgent surgery (3–5 days)', recommendationClass: IIb }
-        - {
-            id: non-urgent-class-i,
-            kind: outcome,
-            text: 'Non-urgent surgery (during the same admission)',
-            recommendationClass: I,
-          }
-        - { id: antibiotics, kind: outcome, text: Antibiotic therapy and continued observation }
+            - { label: 'No', to: risk-review }
+            - { label: Unsure, to: risk-review }
+        - id: risk-review
+          kind: outcome
+          stop: true
+          text: Isolated size-based preventive surgery recommendation not established
+          detail: Low operative risk has not been confirmed. Table 12's isolated Class IIb preventive option must not be assigned automatically; assess patient-specific risks and other indications independently.
+        - id: unresolved-embolic-risk
+          kind: outcome
+          stop: true
+          text: No size-based embolic prevention indication established on this pathway
+          detail: Reassess valve location, vegetation size and persistence, embolic history, treatment, and other surgery indications. This is not a recommendation against surgery.
+        - id: emergency-surgery
+          kind: outcome
+          text: Emergency surgery indication — immediate escalation
+          detail: Table 12(i) Class I B. Usual emergency category is within 24 h; neurological complications require immediate multidisciplinary assessment without ignoring haemodynamic instability.
+          recommendationClass: I
+        - id: urgent-class-i
+          kind: outcome
+          text: Urgent surgery indicated (timing conditional)
+          detail: Table 12; usual urgent category is 3–5 days only when neurological assessment permits. The underlying cardiac indication remains visible; after a neurological event refer to Table 17.
+          recommendationClass: I
+        - id: urgent-class-iia
+          kind: outcome
+          text: Persistent infection or sepsis — urgent surgery should be considered (timing conditional)
+          detail: Table 12(ii), Class IIa B. Section 8.3.1 stresses prompt action in persistent sepsis or septic shock if surgery is non-futile; urgent Endocarditis Team assessment is required.
+          recommendationClass: IIa
+        - id: urgent-class-iib
+          kind: outcome
+          text: Isolated preventive indication — urgent surgery may be considered (timing conditional)
+          detail: Table 12(iii), Class IIb B, in the specified low-risk population; review neurological status and patient-specific risks with the Endocarditis Team.
+          recommendationClass: IIb
       notes:
-        - 'Surgery timing: emergency, within 24 h; urgent, within 3–5 days; non-urgent, within the same hospital admission.'
+        - 'Usual Figure 10 timing in the absence of a neurological contraindication: emergency within 24 h; urgent within 3–5 days; non-urgent within the same hospital admission. Table 17 qualifies timing after neurological events; do not interpret a cardiac indication as an unconditional operative deadline.'
         - >-
           HACEK, Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella and Kingella; IE, infective endocarditis; PVE,
           prosthetic valve endocarditis.

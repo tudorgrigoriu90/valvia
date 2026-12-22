@@ -25,6 +25,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 bands overlap at exactly 2.5 m/s; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -42,6 +43,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 bands overlap at exactly 2.5 m/s; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -58,6 +60,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 bands overlap at exactly 2.5 m/s; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -74,6 +77,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 leaves a gap between 5 and 6 mmHg; do not round a fractional measurement to assign a grade.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -91,6 +95,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 leaves a gap between 5 and 6 mmHg; do not round a fractional measurement to assign a grade.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -107,6 +112,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Also abnormal with significant prosthetic MR; slightly higher values may be seen in some bioprostheses.
+          - Printed Table 11 leaves a gap between 5 and 6 mmHg; do not round a fractional measurement to assign a grade.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -170,6 +176,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Printed Table 11 bands overlap at exactly 2.0 cm²; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -185,6 +193,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Printed Table 11 bands overlap at exactly 2.0 cm²; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -199,6 +209,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Printed Table 11 bands overlap at exactly 2.0 cm²; do not assign a unique grade from this value.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -247,6 +259,16 @@ blocks:
           locator:
             table: '11'
             page: '27'
+  - id: stenosis-source-boundaries
+    type: note
+    tag: METH
+    title: 'Source boundary caveat: preserve Table 11 ranges'
+    text: 'Peak velocity 2.5 m/s lies in both Possible and Suggests significant stenosis; EOA 2.0 cm² lies in both Normal and Possible stenosis. A mean gradient of 5.5 mmHg lies in neither the ≤5 nor the 6–10 mmHg band. These are overlaps and a gap in the printed table, not a basis for a unique grade. Keep the measured precision, integrate the remaining reliable Doppler and anatomical findings, and consider rate, rhythm, flow and valve type.'
+    citation:
+      source: ase-2024-prosthetic-valves
+      locator:
+        table: '11'
+        page: '27'
   - id: occult-mr
     type: note
     tag: METH

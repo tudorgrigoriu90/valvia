@@ -112,5 +112,15 @@ blocks:
     type: note
     tag: CRIT
     title: 'Other markers (ESC 2023)'
-    text: 'LA diameter is positively associated with SCD (no data for LA area or volume). LV apical aneurysm (thin-walled akinetic or dyskinetic distal segment) should not by itself decide a primary-prevention ICD; use HCM Risk-SCD or HCM Risk-Kids. An abnormal blood pressure response to exercise is a further clinical marker.'
+    text: 'LA diameter is positively associated with SCD (no data for LA area or volume). LV apical aneurysm (thin-walled akinetic or dyskinetic distal segment) should not by itself decide a primary-prevention ICD; use HCM Risk-SCD or HCM Risk-Kids. Abnormal exercise BP response alone is not a primary-prevention ICD indication in low- or intermediate-risk HCM; see the separate risk limitations below.'
     citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.1', page: '3559' } }
+  - id: exercise-bp-risk-limitations
+    type: note
+    tag: CRIT
+    title: 'Abnormal exercise blood pressure response: ICD limitations'
+    text: 'ESC 2023 defines an abnormal systolic BP response as a rise of less than 20 mmHg from rest to peak exercise or a fall of more than 20 mmHg from the peak. Its predictive accuracy for SCD in adults aged 40 or younger is limited, and prognostic significance above age 40 is uncertain. Evidence does not establish an increased SCD risk from this sign in children. An abnormal response alone is not recommended as a primary-prevention ICD indication for low- or intermediate-risk HCM; integrate validated, age-appropriate risk assessment.'
+    citation:
+      source: esc-2023-cardiomyopathies
+      locator:
+        page: '3559'
+        section: '7.1.5.4'

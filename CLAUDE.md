@@ -270,12 +270,12 @@ Applies to every content PR and every piece of code that handles content.
   (sex, age band, BSA band, rhythm). The schema rejects values without population.
 - **Modality:** every value has `modality` (Echo / CT / CMR); CT and CMR values are badged.
 - **Units (decision PO-4):** store **and display** values with the number and unit **as published** in the guideline;
-  never convert for display. `core/units` converts only to *compare* values across sources (discrepancies,
+  never convert silently for display. SME issue #50 permits an explicitly labelled equivalent retaining original value/unit and exact conversion. `core/units` converts to *compare* values across sources (discrepancies,
   plausibility), with exact decimal shifts, every conversion unit-tested ([`docs/units.md`](docs/units.md)).
 - **BSA (decision PO-8):** DuBois formula unless the source specifies another, for indexation conventions only (display; no patient calculation).
 - **History:** values from superseded sources are kept and shown under "Previous recommendations"
   with year and superseding document. Never delete a superseded value.
-- **Discrepancies:** same parameter + population + grade + context, different numbers from different
+- **Discrepancies:** same parameter + population + grade + context + technique + clinical setting, different numbers from different
   current sources → flagged at build time and shown side by side. Never resolve a disagreement by picking one.
 - **Algorithms (decision PO-11):** `ALG` blocks always cite and link the source figure, and carry a `flowchart` that redraws
   the decision logic in Valvia's own format (step / decision / outcome nodes, `core/content/flowchart.ts`). Transcribe the

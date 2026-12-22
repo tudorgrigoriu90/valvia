@@ -12,12 +12,12 @@ blocks:
     type: note
     tag: METH
     title: Which documents are used
-    text: 'Only documents of the European Society of Cardiology (including the European Association of Cardiovascular Imaging) and of the American Society of Echocardiography are used, plus paediatric reference datasets that one of these documents cites. Each value names its society, document, year and the table, figure, section or page it comes from, with a link to the document.'
+    text: 'Guideline content uses ESC/EACVI and ASE documents, plus cited paediatric reference datasets. The separately labelled draft prosthetic catalogue also contains independently checked primary studies and manufacturer instructions; these observations are not society-endorsed reference limits or cutoffs. Each value identifies its source, year, and available table, figure, section or page locator.'
   - id: disagreements
     type: note
     tag: METH
     title: When societies disagree
-    text: 'When current documents give different numbers for the same parameter, population, grade and technique, all of them are shown side by side and marked; Valvia never picks one.'
+    text: 'When current documents give different numbers for the same parameter, population, grade, technique and clinical setting, all of them are shown side by side and marked; Valvia never picks one.'
   - id: previous
     type: note
     tag: METH
@@ -27,4 +27,4 @@ blocks:
     type: note
     tag: METH
     title: Review status and corrections
-    text: 'Pages marked "Not yet clinically reviewed" were transcribed but not yet checked by the clinical reviewer. New documents and published corrections of the cited documents are checked for every week, and every change to a value is reviewed before it is published.'
+    text: 'Pages marked "Not yet clinically reviewed" were transcribed but not yet checked by the clinical reviewer. New documents and published corrections of the cited documents are checked for every week, and draft changes may be published before clinical review; clinically reviewed labels apply to the specific reviewed revision. Always verify against the original source before clinical use.'

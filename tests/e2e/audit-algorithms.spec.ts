@@ -130,6 +130,9 @@ test.describe('audit 05: HFpEF inconclusive exercise study', () => {
     await page.goto('diastolic-function-and-filling-pressures/hfpef-diagnosis/');
     const algorithm = tree(page, 'hfpef-algorithm');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
+    await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Yes');
+    await answer(algorithm, 'Assessment complete and no alternative diagnosis explains the findings');
     await answer(algorithm, 'Dyspnoea with LAP normal by rest echo');
     await answer(algorithm, 'Exercise echo inconclusive');
     await expect(last).toHaveAttribute('data-dt-node', 'rhc');
@@ -179,7 +182,8 @@ test('follow-up F02: contradictory marker selections stop without a recommendati
     'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/',
   );
   const algorithm = tree(page, 'algorithm');
-  for (const label of ['No', 'No', 'Yes', 'No', 'No (conflicting earlier answer)']) await answer(algorithm, label);
+  for (const label of ['No', 'No', 'Yes', 'No', 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)'])
+    await answer(algorithm, label);
   await expect(algorithm.locator('[data-dt-path] > [data-dt-node="marker-conflict"]')).toBeVisible();
   await expect(algorithm.locator('[data-dt-path] > [data-dt-node="watchful-waiting"]')).toHaveCount(0);
 });

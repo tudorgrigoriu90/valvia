@@ -50,9 +50,10 @@ describe('SME issues: chamber quantification and navigation', () => {
       'left-atrium',
       'rv-systolic-function',
       'inferior-vena-cava-and-ra-pressure-estimation',
+      'diastolic-parameters',
     ])
       expect(topic(id).status).toBe('draft');
-    for (const id of ['right-atrium', 'myocardial-deformation', 'diastolic-parameters', 'rv-dimensions'])
+    for (const id of ['right-atrium', 'myocardial-deformation', 'rv-dimensions'])
       expect(topic(id).status).toBe('published');
   });
 });

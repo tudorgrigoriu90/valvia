@@ -35,9 +35,12 @@ blocks:
     type: note
     tag: METH
     title: 'Fabry disease'
-    text: 'Possible clues include concentric thickening, RV wall thickening, enlarged papillary muscles, thickened valve leaflets and reduced inferobasal longitudinal strain. CMR can show low native T1, basal inferolateral scar and regional T2 elevation suggesting inflammation. These patterns are not specific; confirm with disease-appropriate biochemical and genetic assessment.'
+    text: 'Possible clues include concentric thickening, RV wall thickening, enlarged papillary muscles, thickened valve leaflets and reduced inferobasal longitudinal strain. CMR can show low native T1, basal inferolateral scar and regional T2 elevation suggesting inflammation. Fibrosis may raise T1 into the normal range (pseudonormalisation); a locally normal T1 in a segment with basal inferolateral late gadolinium enhancement does not exclude Fabry disease. Integrate mapping and scar distribution with the clinical phenotype and disease-appropriate biochemical and genetic confirmation.'
     citation:
-      { source: ase-2026-genetic-cardiomyopathies, locator: { page: '1121–1122', section: 'Fabry disease key points' } }
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { table: '8', page: '1119–1121', section: 'Fabry disease' },
+      }
   - id: glycogen-storage
     type: note
     tag: METH

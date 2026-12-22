@@ -69,7 +69,7 @@ blocks:
         population: { ageGroup: adult }
         caveats:
           [
-            'Original: 30 mm², shown as 0.3 cm² for consistency. If the regurgitant orifice is elliptical. Associated with outcome, and prognosis improves after treatment.',
+            'Original: 30 mm², shown as 0.3 cm² for consistency (divide by 100; 30 mm² = 0.30 cm²). Source class: ESC/EACTS guideline. If the regurgitant orifice is elliptical. Associated with outcome, and prognosis improves after treatment.',
           ]
         citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
       - parameter: regurgitant-volume

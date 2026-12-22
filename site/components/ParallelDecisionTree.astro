@@ -51,6 +51,23 @@ if (config === undefined || opening?.kind !== 'decision') throw new Error('Inval
     </div>
     <p role="status" class="dt-detail" data-parallel-status></p>
   </fieldset>
+  {config.qualifier !== undefined && (
+    <fieldset class="dt-card dt-parallel-options" data-parallel-qualifier>
+      <legend>{config.qualifier.title}</legend>
+      <p class="dt-detail">{config.qualifier.detail}</p>
+      {config.qualifier.options.map((option, index) => (
+        <label class="dt-parallel-choice">
+          <input
+            type="radio"
+            name={`${prefix}--qualifier`}
+            data-parallel-qualifier-choice={option.detail}
+            checked={index === 0}
+          />
+          <span>{option.label}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
   <section
     class="dt-card dt-parallel-summary"
     data-parallel-summary

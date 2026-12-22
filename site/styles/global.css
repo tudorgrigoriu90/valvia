@@ -524,6 +524,8 @@ main {
 }
 
 .table-scroll {
+  /* Keep absolutely positioned visually-hidden table labels inside the scroller. */
+  position: relative;
   overflow-x: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);

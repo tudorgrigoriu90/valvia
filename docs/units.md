@@ -5,13 +5,13 @@
 
 ## Rules
 
-1. **Store as published.** A value is stored with the number and unit printed in the source.
-2. **Display as published (PO-4, 2026-11-09).** The site shows exactly that number and unit. There is no conversion to
-   house units and no "original on tap": a vena contracta published as `0.7 cm` is shown as `≥ 0.7 cm`. When one parameter
+1. **Store as published.** A value normally retains the number and unit printed in the source. The explicitly approved equivalent-unit EROA display (SME issue #50) preserves the source number/unit and conversion in its cited caveat.
+2. **Display as published (PO-4, 2026-11-09).** The site shows exactly that number and unit. Do not silently convert to
+   house units; when an equivalent display is explicitly agreed, both the original and the conversion remain visible: a vena contracta published as `0.7 cm` is shown as `≥ 0.7 cm`. When one parameter
    appears in two units in the same table (two sources), each unit gets its own row.
 3. **Convert only to compare.** To decide whether values from different sources agree (discrepancies) or whether grades
    are monotonic (plausibility), values are converted to the parameter's **common unit**. These converted numbers are
-   never displayed.
+   not normally displayed; the labelled EROA equivalent is an explicit exception (30 mm² ÷ 100 = 0.30 cm²).
 4. **Exact conversion.** All supported conversions are powers of ten, done by moving the decimal point in the published
    digits, never with floating-point arithmetic. `40 mm²` compares equal to `0.40 cm²`.
 
@@ -21,7 +21,7 @@ flowchart LR
     yaml --> q{"parameter quantity<br/>= area"}
     q --> common["common unit cm²"]
     common --> shift["shift decimal point −2<br/>(exact)"]
-    shift --> cmp["0.40 cm²: compared with other sources<br/>(discrepancies, plausibility), never shown"]
+    shift --> cmp["0.40 cm²: compared with other sources<br/>(discrepancies, plausibility), not normally shown"]
 ```
 
 ## Quantities

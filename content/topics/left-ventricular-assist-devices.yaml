@@ -55,6 +55,17 @@ blocks:
           source: ase-2024-lvad-tmcs
           locator:
             page: '823'
+  - id: peri-implant-shunt
+    type: note
+    tag: METH
+    title: 'Peri-implant TEE: interatrial communication'
+    text: 'Before implantation assess the interatrial septum for a patent foramen ovale (PFO) or atrial septal defect, including shunt direction. Reassess the septum early after separation from cardiopulmonary bypass: LV unloading can lower left atrial pressure and unmask a previously occult communication. A negative preimplantation study does not exclude subsequent right-to-left shunting. Unexplained hypoxaemia after LVAD activation warrants prompt reassessment for such a shunt with the mechanical support team.'
+    citation:
+      source: ase-2024-lvad-tmcs
+      locator:
+        table: '2'
+        page: '829–833'
+        section: 'Patent Foramen Ovale Detection'
   - id: ar-on-support
     type: threshold-list
     tag: CRIT

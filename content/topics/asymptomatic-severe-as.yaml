@@ -113,8 +113,15 @@ blocks:
     type: note
     tag: CRIT
     title: Non-imaging triggers and early intervention
-    text: 'Intervention should also be considered (Class IIa) with markedly elevated BNP or NT-proBNP (more than three times the age- and sex-corrected normal range, confirmed and unexplained) or a sustained fall in blood pressure of more than 20 mmHg during exercise testing. In asymptomatic severe high-gradient AS with LVEF of 50% or more and low procedural risk, early intervention should be considered as an alternative to close active surveillance (Class IIa); confirm the absence of symptoms with an exercise test where feasible.'
+    text: 'Intervention should also be considered (Class IIa) with markedly elevated BNP or NT-proBNP (more than three times the age- and sex-corrected normal range, confirmed and unexplained) or a sustained fall in blood pressure of more than 20 mmHg during exercise testing. In asymptomatic severe high-gradient AS with LVEF of 50% or more and low procedural risk, early intervention should be considered as an alternative to close active surveillance (Class IIa); confirm the absence of symptoms with an exercise test only where feasible and appropriate (see exercise safety below).'
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 4', page: '4670' } }
+  - id: exercise-safety
+    type: note
+    tag: METH
+    title: Exercise testing in severe AS
+    text: >-
+      Do not exercise-test patients with severe AS and definite or probable cardiac symptoms. In apparently asymptomatic patients, appropriately selected and physician-supervised exercise testing with ECG and blood-pressure monitoring can uncover symptoms or an abnormal blood-pressure response. This exercise indication is distinct from low-dose dobutamine stress assessment in classical low-flow AS with reduced LVEF.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { page: '119–123' } }
   - id: prognostic-gls
     type: note
     tag: METH
@@ -144,7 +151,8 @@ blocks:
         - id: symptoms
           kind: decision
           text: Symptoms?
-          detail: Absence of symptoms confirmed by a normal exercise test, if feasible.
+          detail: >-
+            Exercise testing is contraindicated in severe AS with definite or probable cardiac symptoms (EACVI/ASE 2017 non-ischaemic stress echo, p. 119). In appropriately selected patients who appear asymptomatic, supervised exercise testing with ECG and blood-pressure monitoring can uncover symptoms or an abnormal pressure response. Confirm absence of symptoms with a normal exercise test where feasible and appropriate; low-dose dobutamine imaging for classical low-flow AS is a different indication.
           branches:
             - { label: 'Yes', to: heart-team }
             - { label: 'No', to: lvef }

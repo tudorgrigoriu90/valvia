@@ -11,7 +11,7 @@ const Q = {
   symptoms: 'Symptoms?',
   lv: /^LVEF ≤60% or LV dilatation/,
   threeOf: 'At least 3 of the following?',
-  afSpap: 'AF or SPAP at rest >50 mmHg?',
+  afSpap: 'AF secondary to MR or SPAP at rest >50 mmHg?',
   la: /^Significant LA dilatation/,
   risk: 'High surgical risk according to the Heart Team?',
   teer: 'Anatomically suitable for TEER?',
@@ -19,9 +19,11 @@ const Q = {
   laEligible: 'Low surgical risk, at a Heart Valve Centre?',
 };
 
+const AF_SPAP_NO = 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg';
+
 const tree = (page: Page) => page.getByRole('list', { name: `${TITLE}: your path` });
 const cards = (page: Page) => tree(page).locator('.dt-card');
-const answer = async (page: Page, question: string | RegExp, label: 'Yes' | 'No') => {
+const answer = async (page: Page, question: string | RegExp, label: string) => {
   await tree(page).getByRole('group', { name: question }).getByRole('button', { name: label, exact: true }).click();
 };
 
@@ -48,7 +50,7 @@ test('reveals one question at a time and keeps answered questions with the chose
 
   await answer(page, Q.lv, 'No');
   await answer(page, Q.threeOf, 'No');
-  await answer(page, Q.afSpap, 'No');
+  await answer(page, Q.afSpap, AF_SPAP_NO);
   await answer(page, Q.la, 'No');
   await expect(cards(page)).toHaveCount(7);
   await expect(cards(page).last()).toContainText('Watchful waiting');
@@ -87,7 +89,7 @@ test('Start again restores the first question without reloading the page', async
 });
 
 /** Every pathway of Figure 11 (checked against the guideline, p4673) and the box it ends in. */
-const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][] = [
+const PATHWAYS: [[string | RegExp, string][], string, string | undefined][] = [
   [
     [
       [Q.symptoms, 'Yes'],
@@ -140,7 +142,7 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.threeOfEligible, 'No'],
       [Q.afSpap, 'Yes'],
     ],
-    'MV surgery (preferably repair)',
+    'MV surgery (preferably repair) should be considered',
     'Class IIa',
   ],
   [
@@ -150,7 +152,7 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.threeOf, 'No'],
       [Q.afSpap, 'Yes'],
     ],
-    'MV surgery (preferably repair)',
+    'MV surgery (preferably repair) should be considered',
     'Class IIa',
   ],
   [
@@ -158,7 +160,7 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.symptoms, 'No'],
       [Q.lv, 'No'],
       [Q.threeOf, 'No'],
-      [Q.afSpap, 'No'],
+      [Q.afSpap, AF_SPAP_NO],
       [Q.la, 'Yes'],
       [Q.laEligible, 'Yes'],
     ],
@@ -170,7 +172,7 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.symptoms, 'No'],
       [Q.lv, 'No'],
       [Q.threeOf, 'No'],
-      [Q.afSpap, 'No'],
+      [Q.afSpap, AF_SPAP_NO],
       [Q.la, 'Yes'],
       [Q.laEligible, 'No'],
     ],
@@ -182,7 +184,7 @@ const PATHWAYS: [[string | RegExp, 'Yes' | 'No'][], string, string | undefined][
       [Q.symptoms, 'No'],
       [Q.lv, 'No'],
       [Q.threeOf, 'No'],
-      [Q.afSpap, 'No'],
+      [Q.afSpap, AF_SPAP_NO],
       [Q.la, 'No'],
     ],
     'Watchful waiting',

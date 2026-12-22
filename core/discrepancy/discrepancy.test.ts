@@ -263,3 +263,9 @@ describe('valueKey', () => {
     expect(valueKey('t', ['blocks', 0, 'values', 2])).toBe('t#blocks.0.values.2');
   });
 });
+
+it('does not compare different clinical purposes/contexts even for the same parameter', () => {
+  const ase = value('ase', { setting: 'Phenotype', value: 0.3, published: { value: '0.30' } });
+  expect(detectDiscrepancies(bundle(topic('t', [value('esc', { setting: 'Probability' }), ase])))).toEqual([]);
+  expect(detectDiscrepancies(bundle(topic('t', [value('esc', { setting: 'Phenotype' }), ase])))).toHaveLength(1);
+});

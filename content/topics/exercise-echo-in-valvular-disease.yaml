@@ -145,14 +145,15 @@ blocks:
         population:
           ageGroup: adult
         setting: 'Aortic stenosis · exercise (ESE)'
-        interpretation: 'Limited valve compliance or fixed stenosis'
+        interpretation: 'Limited valve compliance or fixed stenosis. Exercise testing is contraindicated in severe AS with definite or probable cardiac symptoms; supervised exercise testing can clarify symptoms in appropriately selected apparently asymptomatic patients (p. 119).'
         caveats:
           - 'Printed as ΔMPG > 18–20 mmHg.'
+          - 'Exercise guidance is distinct from low-dose dobutamine stress echo for classical low-flow, low-gradient AS with reduced LVEF (pp. 119–123).'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
             table: '2'
-            page: '109'
+            page: '109, 119–123'
       - parameter: mitral-mean-gradient
         context: diagnostic-criterion
         operator: '>'
@@ -201,6 +202,13 @@ blocks:
           locator:
             table: '2'
             page: '109'
+  - id: as-exercise-safety
+    type: note
+    tag: METH
+    title: Aortic stenosis exercise-testing safety
+    text: >-
+      Patients with severe AS and definite or probable cardiac symptoms should not undergo exercise testing. Supervised exercise testing with ECG and blood-pressure monitoring can help clarify symptoms or abnormal pressure responses in appropriately selected apparently asymptomatic patients. This guidance does not replace the separate low-dose dobutamine stress echo assessment for classical low-flow AS with reduced LVEF.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { page: '119–123' } }
   - id: prosthetic-stress-gradient
     type: note
     tag: METH

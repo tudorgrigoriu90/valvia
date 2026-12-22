@@ -59,6 +59,8 @@ export function detectDiscrepancies(bundle: ContentBundle): Discrepancy[] {
         value.grade ?? null,
         value.modality,
         value.technique ?? 'TTE',
+        // Threshold settings encode the measurement protocol and clinical question.
+        value.setting ?? null,
         value.population,
       ]);
       const group = groups.get(key) ?? [];

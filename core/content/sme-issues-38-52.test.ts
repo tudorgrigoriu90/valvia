@@ -13,6 +13,8 @@ describe('SME issues #38–52', () => {
   it('retains the review ribbon on topics with new or altered clinical content', () => {
     for (const slug of [
       'aortic-stenosis-severity-grading',
+      'classical-low-flow-low-gradient-as',
+      'paradoxical-low-flow-low-gradient-as',
       'asymptomatic-severe-as',
       'tavi-imaging',
       'aortic-regurgitation-severity-grading',
@@ -26,16 +28,11 @@ describe('SME issues #38–52', () => {
     }
   });
   it('marks only explicitly reviewed topics without intervening clinical changes as published', () => {
-    for (const slug of [
-      'classical-low-flow-low-gradient-as',
-      'paradoxical-low-flow-low-gradient-as',
-      'tavi-for-aortic-regurgitation',
-      'ventricular-secondary-mr-severity-grading',
-    ]) {
+    for (const slug of ['tavi-for-aortic-regurgitation', 'ventricular-secondary-mr-severity-grading']) {
       expect(topic(slug)).toMatchObject({ status: 'published', lastReviewed: '2026-12-22' });
     }
   });
-  it('preserves endpoint context on the discordant AS page without rewriting the shared figure', () => {
+  it('preserves endpoint context on the discordant AS page', () => {
     const endpoint = block('aortic-stenosis-discordant-grading', 'severe-as-endpoint-context');
     expect(endpoint?.type).toBe('note');
     if (endpoint?.type !== 'note') throw new Error('test fixture missing');

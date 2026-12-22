@@ -75,3 +75,32 @@ test('shows an offline indicator while the connection is lost', async ({ page, c
   await context.setOffline(false);
   await expect(indicator).toBeHidden();
 });
+
+test('a reinstalled release drops an obsolete cached safety result before serving offline content', async ({
+  page,
+  context,
+}) => {
+  await page.goto('./');
+  await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    const old = await caches.open('valvia-obsolete-safety-fixture');
+    const base = document.documentElement.dataset.base ?? '/';
+    await old.put(
+      `${base}valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/`,
+      new Response('<h1>Obsolete non-severe AS outcome</h1>', { headers: { 'Content-Type': 'text/html' } }),
+    );
+    await registration.unregister();
+  });
+  await page.close();
+  const fresh = await context.newPage();
+  await fresh.goto('./');
+  await expect
+    .poll(async () => fresh.evaluate(async () => (await caches.keys()).includes('valvia-obsolete-safety-fixture')))
+    .toBe(false);
+  await expect.poll(async () => fresh.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+  await context.setOffline(true);
+  await fresh.goto('valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/');
+  await expect(fresh.getByRole('heading', { level: 1, name: /discordant grading/ })).toBeVisible();
+  await expect(fresh.getByText('Obsolete non-severe AS outcome')).toHaveCount(0);
+  await context.setOffline(false);
+});

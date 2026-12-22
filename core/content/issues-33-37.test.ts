@@ -84,7 +84,7 @@ describe('SME issues 33–37 (December 2026)', () => {
     const timing = block('endocarditis-surgical-thresholds', 'timing');
     if (timing.type !== 'algorithm-reference' || timing.flowchart === undefined) throw new Error('No timing tree');
     expect(timing.flowchart.parallelStart?.exclusiveTarget).toBe('other-surgical-indication');
-    expect(walkPath(timing.flowchart, [3, 1]).current.id).toBe('surveillance');
+    expect(walkPath(timing.flowchart, [5, 1]).current.id).toBe('surveillance');
     expect(topic('endocarditis-surgical-thresholds').status).toBe('draft');
   });
 

@@ -136,26 +136,61 @@ blocks:
         - { id: patient, kind: step, text: Patient with AR, next: root }
         - id: root
           kind: decision
-          text: Significant aortic root enlargement?
-          detail: Indications for surgery on the root or ascending aorta are in the 2024 ESC Guidelines on peripheral arterial and aortic diseases.
+          text: Is there an independently established indication for aortic root surgery?
+          detail: >-
+            Root enlargement by itself is not a surgical indication. The aortic phenotype, diameter, progression,
+            aetiology and other risk factors must be assessed under the 2024 ESC guideline on peripheral arterial
+            and aortic diseases (Figure 5 footnote a, Section 7.4). The ≥45 mm concomitant-surgery threshold when AV
+            surgery is already indicated is not an isolated root-surgery indication.
           branches:
             - { label: 'Yes', to: significant-ar }
-            - { label: 'No', to: severe-ar }
+            - { label: 'No — assessed, no independent indication', to: severe-ar }
+            - { label: 'Not established or uncertain', to: root-indication-review }
+        - id: root-indication-review
+          kind: outcome
+          stop: true
+          text: Root surgery indication not established
+          detail: Review aortic measurements and risk with the specialist team before selecting any root operation. Independently assess AR severity and any symptoms or ventricular indication for AV surgery; acute severe AR requires immediate specialist assessment.
         - id: significant-ar
           kind: decision
           text: Significant AR?
           branches:
             - { label: 'Yes', to: root-repair-candidate }
-            - { label: 'No', to: vsarr }
-        - { id: vsarr, kind: outcome, text: Valve-sparing aortic root replacement (VSARR) }
+            - { label: 'No', to: root-preservation-candidate }
+            - { label: 'Not established', to: root-technique-review }
+        - id: root-preservation-candidate
+          kind: decision
+          text: Young patient, suitable native cusps, likely durable valve preservation and an experienced centre?
+          detail: >-
+            Recommendation Table 3 gives a Class I recommendation for valve-sparing root replacement in young
+            patients with root dilatation when durable results are expected at an experienced centre. Assess cusp
+            tissue, motion, age/life expectancy and valve phenotype even in the absence of significant AR.
+          branches:
+            - { label: 'Yes', to: vsarr }
+            - { label: 'No', to: root-technique-review }
+            - { label: 'Not established', to: root-technique-review }
+        - id: vsarr
+          kind: outcome
+          text: Valve-sparing aortic root replacement (VSARR)
+          detail: Independently indicated root surgery in a young patient, suitable native cusps, durable preservation expected at an experienced centre (Recommendation Table 3).
+          recommendationClass: I
         - id: root-repair-candidate
           kind: decision
-          text: Good tissue quality, team expertise and young patient?
+          text: Young patient, suitable valve tissue, likely durable valve repair and an experienced centre?
+          detail: When significant AR accompanies an established root-surgery indication, the repair probability depends on valve anatomy, age/life expectancy, tissue quality and centre expertise (Section 7.4 and Figure 5).
           branches:
             - { label: 'Yes', to: vsarr-av-repair }
-            - { label: 'No', to: bentall }
-        - { id: vsarr-av-repair, kind: outcome, text: VSARR and AV repair }
-        - { id: bentall, kind: outcome, text: Bentall }
+            - { label: 'No', to: root-technique-review }
+            - { label: 'Not established', to: root-technique-review }
+        - id: vsarr-av-repair
+          kind: outcome
+          text: VSARR and AV repair may be appropriate
+          detail: Independently indicated root surgery, significant AR, suitable valve tissue and an experienced centre with likely durable repair (Section 7.4 and Figure 5). Confirm the operative strategy with the specialist team.
+        - id: root-technique-review
+          kind: outcome
+          stop: true
+          text: Root/valve procedure not selected
+          detail: An indication for root surgery is established, but the criteria supporting valve preservation are not established. A composite valve graft (Bentall) may be an option when valve preservation is unsuitable; the specialist team decides the operation after assessing anatomy, age, lifetime considerations and procedural risk. Do not default to valve preservation.
         - id: severe-ar
           kind: decision
           text: Severe AR?
@@ -170,13 +205,43 @@ blocks:
             - { label: 'No', to: lv-severe }
         - id: eligible
           kind: decision
-          text: Eligible for surgery?
+          text: According to the Heart Team, is the patient eligible for surgery?
           detail: >-
-            Concomitant replacement of the aortic root or ascending aorta should be considered if the maximal diameter is ≥45 mm and the predicted surgical risk is low.
+            Concomitant replacement of the aortic root or ascending aorta should be considered if AV surgery is
+            indicated, the maximal diameter is ≥45 mm and predicted surgical risk is low. This is not a standalone
+            root-surgery criterion.
           branches:
             - { label: 'Yes', to: surgery-class-i }
-            - { label: 'No', to: tavi }
-        - { id: tavi, kind: outcome, text: TAVI, recommendationClass: IIb }
+            - { label: 'No — Heart Team confirms ineligibility', to: tavi-anatomy }
+            - { label: 'Not established', to: surgical-eligibility-review }
+        - id: surgical-eligibility-review
+          kind: outcome
+          stop: true
+          text: Surgical eligibility not established
+          detail: Symptomatic severe AR warrants Heart Team assessment. Establish surgical eligibility and, if surgery is unsuitable, assess transcatheter feasibility before selecting an intervention.
+        - id: tavi-anatomy
+          kind: decision
+          text: Is anatomy established to be suitable for TAVI in AR?
+          detail: Recommendation Table 3 requires suitable anatomy in symptomatic severe AR when the Heart Team deems surgery unsuitable. Assess anatomy and device feasibility at an experienced centre; the guideline does not provide numerical suitability thresholds.
+          branches:
+            - { label: 'Yes', to: tavi }
+            - { label: 'No', to: tavi-not-suitable }
+            - { label: 'Not assessed or uncertain', to: tavi-anatomy-review }
+        - id: tavi
+          kind: outcome
+          text: TAVI may be considered
+          detail: Symptomatic severe AR, surgical ineligibility established by the Heart Team, suitable anatomy, and treatment at an experienced centre (Recommendation Table 3 and Section 7.4).
+          recommendationClass: IIb
+        - id: tavi-not-suitable
+          kind: outcome
+          stop: true
+          text: Transcatheter anatomical criterion not met
+          detail: No transcatheter procedure selected. Symptomatic severe AR with Heart Team-determined surgical ineligibility and unsuitable anatomy requires specialist review of treatment options.
+        - id: tavi-anatomy-review
+          kind: outcome
+          stop: true
+          text: Anatomical suitability not established
+          detail: No transcatheter procedure selected. Complete anatomical imaging and device feasibility assessment with the Heart Team at an experienced centre before considering intervention.
         - id: lv-severe
           kind: decision
           text: LVEF ≤50% or LVESD >50 mm or LVESDi >25 mm/m²?
@@ -219,5 +284,6 @@ blocks:
         - { id: savr, kind: outcome, text: SAVR }
         - { id: follow-up, kind: outcome, text: Follow-up }
       notes:
+        - The indication, technique and eligibility questions are editorial safety adaptations to Figure 5 using Section 7.4 and Recommendation Table 3; they are not new guideline recommendation classes.
         - >-
           AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve implantation; VSARR, valve-sparing aortic root replacement.

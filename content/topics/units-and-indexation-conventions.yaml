@@ -12,7 +12,7 @@ blocks:
     type: note
     tag: METH
     title: Values exactly as published
-    text: 'Every value is shown with the number and the unit printed in the cited document (decision PO-4); Valvia never converts a value for display. When two documents use different units for the same parameter (for example cm and mm), each value keeps its own unit. Units are converted only behind the scenes, to detect when current documents disagree.'
+    text: 'Values normally retain the source number and unit (decision PO-4). An explicitly labelled equivalent-unit display may be used for comparison; in that case we retain the original value and unit, the displayed value and unit, and the conversion with its source. For example, 30 mm² in the ESC/EACTS 2025 guideline is 0.30 cm² (divide by 100). Units are also normalised internally to compare genuinely equivalent clinical settings.'
   - id: indexation
     type: note
     tag: METH

@@ -776,6 +776,29 @@
                 }
               }
             },
+            "qualifier": {
+              "description": "Independent contextual qualifier displayed beside each reached outcome and in the full static reading. The first option is the conservative default; this does not change recommendation classes or order.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "detail", "options"],
+              "properties": {
+                "title": { "$ref": "#/$defs/text" },
+                "detail": { "$ref": "#/$defs/longText" },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "detail"],
+                    "properties": {
+                      "label": { "$ref": "#/$defs/text" },
+                      "detail": { "$ref": "#/$defs/longText" }
+                    }
+                  }
+                }
+              }
+            },
             "branchDetails": {
               "description": "Optional explanations keyed by root branch target.",
               "type": "object",

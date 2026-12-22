@@ -1,6 +1,6 @@
 ---
 /** A prosthetic valve catalogue page (CH-80): position, group, manufacturer or model (size table). */
-import type { CataloguePage } from '../../core/prosthetics/catalogue';
+import type { CataloguePage, ModelCell } from '../../core/prosthetics/catalogue';
 import { modelTable, sizeIndex, tableSections } from '../../core/prosthetics/catalogue';
 import { isProstheticEvidence } from '../../core/sources/registry-rules';
 import { withBase } from '../../core/site/base-path';
@@ -66,6 +66,17 @@ const citations =
           ),
         ],
       }));
+const cellProvenance = (citation: NonNullable<ModelCell['citation']>): string => {
+  const source = bundle.sources.get(citation.source);
+  if (source === undefined) return `${citation.source} · ${describeLocator(citation.locator)}`;
+  const kind =
+    source.type === 'prosthetic-primary-study'
+      ? 'Primary study · Draft'
+      : source.type === 'prosthetic-manufacturer-ifu'
+        ? 'Manufacturer IFU · Draft'
+        : 'Society reference';
+  return `${kind} · ${source.shortTitle ?? source.title} · ${String(source.year)} · ${describeLocator(citation.locator)}`;
+};
 const cohorts = table === undefined ? undefined : tableSections(table.rows);
 const sectioned = cohorts !== undefined;
 const sections = cohorts ?? [{ setting: undefined, rows: table?.rows ?? [] }];
@@ -229,6 +240,11 @@ const reference = {
                       ) : (
                         <td>
                           {cell.text}
+                          {cell.citation !== undefined && (
+                            <span class="population" data-cell-provenance>
+                              {cellProvenance(cell.citation)}
+                            </span>
+                          )}
                           {cell.footnotes.map((n) => (
                             <sup>
                               <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>

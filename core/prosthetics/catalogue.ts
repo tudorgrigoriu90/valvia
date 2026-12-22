@@ -116,6 +116,8 @@ export interface ModelColumn {
 export interface ModelCell {
   text: string;
   footnotes: number[];
+  /** Keep original citation attached to cells on multi-source models (including copied or printed rows). */
+  citation?: LoadedExpectedValue['citation'];
 }
 export interface ModelRow {
   /** Stable row anchor, e.g. 'size-26' (audit 20); a size printed in several rows adds the setting. */
@@ -174,6 +176,8 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
     });
   }
   const rows: ModelRow[] = [];
+  const mixedSources =
+    new Set(valve.sizes.flatMap((size) => size.values.map((value) => value.citation.source))).size > 1;
   for (const size of valve.sizes) {
     const settings = [...new Set(size.values.map((v) => v.setting))];
     for (const setting of settings) {
@@ -197,7 +201,11 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
             : `mean follow-up ${String(observation.meanFollowupMonths)} months`,
         ].filter((count) => count !== undefined);
         const countLabel = counts.length === 0 ? '' : ` (${counts.join('; ')})`;
-        return { text: `${formatExpected(value)}${unit}${countLabel}`, footnotes: notes };
+        return {
+          text: `${formatExpected(value)}${unit}${countLabel}`,
+          footnotes: notes,
+          ...(mixedSources ? { citation: value.citation } : {}),
+        };
       });
       const studyEvidence = size.values.some(
         (value) => value.setting === setting && value.studyObservation !== undefined,

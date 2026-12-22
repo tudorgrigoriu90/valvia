@@ -385,9 +385,8 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
   if (figure === undefined) throw new Error('Figure 11 flowchart missing');
 
   /**
-   * Every pathway: Y/N answers in order → the box it ends in. Audit 03: the three-marker Class I route and the LA
-   * dilatation route carry the eligibility conditions of Recommendation Table 6 that the figure leaves out (low
-   * risk, durable repair, Heart Valve Centre); without them the path continues with the other indications or stops.
+   * Source pathways plus safety gates: Y/N are branch slots 0/1; X/U/V are slots 2/3/4.
+   * The original three-marker rule is retained, and the isolated Class IIa route follows Table 6's AF attribution.
    */
   const PATHWAYS: [string, string][] = [
     ['Y Y Y', 'teer'],
@@ -397,21 +396,42 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     ['N N Y Y', 'repair-class-i'],
     ['N N Y N Y', 'surgery-class-iia'],
     ['N N Y N X', 'marker-conflict'],
+    ['N N Y N U', 'marker-review'],
+    ['N N Y N W', 'marker-review'],
     ['N N N Y', 'surgery-class-iia'],
     ['N N N N Y Y', 'surgical-repair'],
     ['N N N N Y N', 'la-not-eligible'],
     ['N N N N N', 'watchful-waiting'],
+    ['N N N N X', 'marker-review'],
+    ['N N N V Y Y', 'surgical-repair'],
+    ['N N N V Y N', 'la-not-eligible'],
+    ['N N N V N', 'marker-review'],
+    ['N N N V X', 'marker-review'],
   ];
-  const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => (a === 'Y' ? 0 : a === 'N' ? 1 : 2));
+  const toAnswers = (yn: string): number[] => yn.split(' ').map((a) => 'YNXUVW'.indexOf(a));
 
-  it('is a valid graph whose branches are all Yes then No', () => {
+  it('is a valid graph and the isolated AF/SPAP route distinguishes unrelated or unknown AF', () => {
     expect(checkFlowchart(figure)).toEqual([]);
-    for (const node of figure.nodes) {
-      if (node.kind === 'decision')
-        expect(node.branches.map((branch) => branch.label)).toEqual(
-          node.id === 'af-spap' ? ['Yes', 'No', 'No (conflicting earlier answer)'] : ['Yes', 'No'],
-        );
-    }
+    const afSpap = figure.nodes.find((node) => node.id === 'af-spap');
+    expect(afSpap).toMatchObject({
+      kind: 'decision',
+      text: 'AF secondary to MR or SPAP at rest >50 mmHg?',
+      branches: [
+        { label: 'Yes', to: 'surgery-class-iia' },
+        { label: 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg', to: 'la-dilatation' },
+        {
+          label: 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)',
+          to: 'marker-conflict',
+        },
+        { label: 'No: AF unrelated to MR, resting SPAP ≤50 mmHg', to: 'marker-review' },
+        { label: 'AF attribution or resting SPAP unknown', to: 'la-dilatation-unresolved' },
+        {
+          label: 'AF attribution or resting SPAP unknown; prior repair eligibility not established',
+          to: 'marker-review',
+        },
+      ],
+    });
+    expect(figure.nodes.find((node) => node.id === 'three-of')?.items).toContain('AF');
   });
 
   it('contains every logically contradictory pair of aggregate marker answers over all 16 Boolean combinations', () => {
@@ -419,10 +439,11 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
       const markers = [1, 2, 4, 8].map((bit) => (mask & bit) !== 0);
       const atLeastThree = markers.filter(Boolean).length >= 3;
       const afSpap = markers.slice(0, 2).some(Boolean);
-      // Deliberately contradict the aggregate when possible; the actual path must not silently conclude.
+      // Any AF counts toward the three-marker rule, but not every AF qualifies for the isolated Class IIa route.
       if (atLeastThree) {
         expect(afSpap).toBe(true);
         expect(walkPath(figure, [1, 1, 0, 1, 2]).current.id).toBe('marker-conflict');
+        expect(walkPath(figure, [1, 1, 0, 1, 3]).current.id).toBe('marker-review');
       } else if (!afSpap) {
         expect(walkPath(figure, [1, 1, 1, 1]).current.id).toBe('la-dilatation');
       }
@@ -436,13 +457,10 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
     ]);
   });
 
-  it('reaches exactly the pathways of the source figure, and every outcome box', () => {
-    expect(
-      everyPath(figure).map(({ answers, end }) => [
-        answers.map((a) => (a === 0 ? 'Y' : a === 1 ? 'N' : 'X')).join(' '),
-        end,
-      ]),
-    ).toEqual(PATHWAYS);
+  it('reaches exactly the adapted pathways, and every outcome box', () => {
+    expect(everyPath(figure).map(({ answers, end }) => [answers.map((a) => 'YNXUVW'[a]).join(' '), end])).toEqual(
+      PATHWAYS,
+    );
     const outcomes = figure.nodes.filter((node) => node.kind === 'outcome').map((node) => node.id);
     expect(new Set(PATHWAYS.map(([, end]) => end))).toEqual(new Set(outcomes));
   });
@@ -462,6 +480,7 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
       'la-not-eligible': undefined,
       'watchful-waiting': undefined,
       'marker-conflict': undefined,
+      'marker-review': undefined,
     };
     expect(last?.recommendationClass).toBe(printed[end]);
   });
@@ -497,20 +516,32 @@ describe('ASE 2025 Figure 3 (mean LAP in sinus rhythm), checked against the guid
     expect(figure.exclusions).toHaveLength(7);
   });
 
-  it('reaches exactly the pathways of the source figure', () => {
-    expect(pathwayTable(figure)).toEqual([
-      ['All normal', 'normal-df'],
+  it('retains the source pathways with separate applicability and integration safeguards', () => {
+    const prefix = 'General pathway applicable with reliable measurements / ';
+    const safePaths: [string, string][] = [
+      ['All normal / Concordant with normal diastolic function', 'normal-df'],
+      ['All normal / Discordant diagnostic markers or uncertain assessment', 'normal-lap-discordant'],
       ['Reduced e′ only / ≤0.8', 'grade-1'],
       ['Reduced e′ only / >0.8 / ≥1 present / <2', 'grade-2'],
       ['Reduced e′ only / >0.8 / ≥1 present / ≥2', 'grade-3'],
+      ['Reduced e′ only / >0.8 / ≥1 present / E/A unreliable or unavailable', 'no-grade'],
       ['Reduced e′ only / >0.8 / None present', 'normal-lap'],
       ['Reduced e′ only / >0.8 / None available or reliable', 'supplemental'],
+      ['Reduced e′ only / E/A unreliable or unavailable', 'special-population'],
       [`${OTHER} / ≥1 present / <2`, 'grade-2'],
       [`${OTHER} / ≥1 present / ≥2`, 'grade-3'],
+      [`${OTHER} / ≥1 present / E/A unreliable or unavailable`, 'no-grade'],
       [`${OTHER} / None present`, 'normal-lap'],
       [`${OTHER} / None available or reliable`, 'supplemental'],
       ['All 3 abnormal / <2', 'grade-2'],
       ['All 3 abnormal / ≥2', 'grade-3'],
+      ['All 3 abnormal / E/A unreliable or unavailable', 'no-grade'],
+      ['Missing or unreliable data', 'special-population'],
+    ];
+    expect(pathwayTable(figure)).toEqual([
+      ...safePaths.map(([path, end]) => [prefix + path, end]),
+      ['Special population or unreliable measurements', 'special-population'],
+      ['Applicability or measurement reliability uncertain', 'special-population'],
     ]);
   });
 
@@ -527,24 +558,40 @@ describe('ASE 2025 Figure 3 (mean LAP in sinus rhythm), checked against the guid
 describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p564', () => {
   const figure = figureOf('hfpef-diagnosis', 'hfpef-algorithm');
 
-  it('reaches exactly the pathways of the source figure', () => {
+  it('requires an eligible clinical population and separates rest-only from exercise haemodynamics', () => {
     expect(checkFlowchart(figure)).toEqual([]);
-    // Audit 05: answers by modality; an inconclusive exercise study goes to RHC (text p566, Key Point 5) and an
-    // indeterminate resting LAP to exercise testing (p556, Key Point 1); no result → safe stop, never negative.
+    const prefix = 'Yes / Yes / Assessment complete and no alternative diagnosis explains the findings / ';
     const normal = 'Dyspnoea with LAP normal by rest echo';
     const indeterminate = 'LAP indeterminate by rest echo';
+    const rhc = (from: string): [string, string][] => [
+      [`${from} / Rest PCWP >15 mmHg`, 'hfpef'],
+      [`${from} / PCWP ≥25 mmHg on adequate exercise`, 'hfpef'],
+      [`${from} / Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise`, 'non-cardiac'],
+      [`${from} / Rest PCWP ≤15 mmHg without adequate exercise haemodynamics`, 'rest-only'],
+      [`${from} / Not performed, inadequate or unresolved`, 'no-result'],
+    ];
     const exercise = (from: string): [string, string][] => [
       [`${from} / Exercise echo positive`, 'hfpef'],
-      [`${from} / Exercise echo negative`, 'non-cardiac'],
-      [`${from} / Exercise echo inconclusive / Consistent with HFpEF`, 'hfpef'],
-      [`${from} / Exercise echo inconclusive / Not consistent with HFpEF`, 'non-cardiac'],
-      [`${from} / Exercise echo inconclusive / Not performed, inadequate or unresolved`, 'no-result'],
-      [`${from} / RHC instead of exercise echo / Consistent with HFpEF`, 'hfpef'],
-      [`${from} / RHC instead of exercise echo / Not consistent with HFpEF`, 'non-cardiac'],
-      [`${from} / RHC instead of exercise echo / Not performed, inadequate or unresolved`, 'no-result'],
+      [`${from} / Exercise echo negative on an adequate study`, 'non-cardiac'],
+      ...rhc(`${from} / Exercise echo inconclusive`),
+      ...rhc(`${from} / RHC instead of exercise echo`),
       [`${from} / Not performed or result not available`, 'no-result'],
     ];
-    expect(pathwayTable(figure)).toEqual([['LAP elevated', 'hfpef'], ...exercise(normal), ...exercise(indeterminate)]);
+    const eligiblePaths: [string, string][] = [
+      ['LAP elevated', 'hfpef'],
+      ...exercise(normal),
+      ...exercise(indeterminate),
+      ['Not assessed or unreliable', 'incomplete-workup'],
+    ];
+    expect(pathwayTable(figure)).toEqual([
+      ...eligiblePaths.map(([path, end]) => [prefix + path, end]),
+      ['Yes / Yes / Alternative cause identified', 'alternative-cause'],
+      ['Yes / Yes / Assessment incomplete or uncertain', 'incomplete-workup'],
+      ['Yes / No, LVEF <50%', 'outside-population'],
+      ['Yes / Unknown or unreliable LVEF', 'incomplete-workup'],
+      ['No', 'outside-population'],
+      ['Uncertain or not assessed', 'incomplete-workup'],
+    ]);
   });
 });
 

@@ -64,3 +64,13 @@ describe('renderServiceWorker', () => {
     expect(sw).toContain("self.addEventListener('fetch'");
   });
 });
+
+it('prepares the fresh snapshot before automatic activation and restricts fallback to the current cache', () => {
+  const sw = renderServiceWorker(['/valvia/'], 'clinical-fix', '/valvia/');
+  expect(sw).toContain("new Request(url, { cache: 'reload' })");
+  expect(sw).toContain('.then(() => self.skipWaiting())');
+  expect(sw).toContain('key !== CACHE');
+  expect(sw).toContain('client.navigate(client.url)');
+  expect(sw).toContain("fetch(request, { cache: 'no-store' })");
+  expect(sw).not.toContain('caches.match(');
+});

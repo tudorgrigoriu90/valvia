@@ -6,8 +6,7 @@ parent: diastolic-function-and-filling-pressures
 order: 0
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-19'
+status: draft
 blocks:
   - id: normal-ranges-by-age
     type: normal-range-table
@@ -51,6 +50,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -72,6 +72,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -114,6 +115,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -135,6 +137,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -177,6 +180,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -198,6 +202,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -240,6 +245,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -261,6 +267,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -303,6 +310,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -324,6 +332,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -366,6 +375,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -387,6 +397,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -429,6 +440,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -450,6 +462,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -492,6 +505,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -513,6 +527,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -555,6 +570,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -576,6 +592,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -618,6 +635,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -639,6 +657,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -681,6 +700,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -702,6 +722,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -744,6 +765,7 @@ blocks:
             label: '40–60 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 60–80 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -765,6 +787,7 @@ blocks:
             label: '60–80 years'
         caveats:
           - '5th to 95th percentile limits.'
+          - Age 60 overlaps the printed 40–60 year group; neither group is uniquely assigned at equality.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -774,7 +797,14 @@ blocks:
     type: note
     tag: METH
     title: How the ranges were derived
-    text: 'Limits are the 5th and 95th percentiles from population studies of people free of cardiovascular disease and risk factors. Prognostically relevant changes can occur within these ranges, and LA volume index and LA strain also differ by measurement method and strain software vendor.'
+    text: >-
+      Limits are the 5th and 95th percentiles from population studies of people free of cardiovascular disease and
+      risk factors. They are population reference intervals, not diagnostic cut-offs. The printed 40–60 and 60–80
+      strata overlap at age 60. For example, average e′ 6.0 cm/s is below the younger group's 6.7 cm/s lower reference
+      limit but above the older group's 4.7 cm/s limit. Neither age stratum takes precedence at equality; integrate
+      diagnostic criteria and clinical context rather than assigning a diagnosis from an arbitrary age band.
+      Prognostically relevant changes can occur within these ranges, and LA volume index and LA strain also differ
+      by measurement method and strain software vendor.
     citation:
       source: ase-2025-diastolic-function
       locator:

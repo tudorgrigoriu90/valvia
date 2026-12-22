@@ -364,11 +364,19 @@ blocks:
     type: algorithm-reference
     tag: ALG
     title: Integrating multiple parameters of AR severity after aortic valve replacement (ASE 2024, Figure 16)
-    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '16', page: '24' } }
+    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '16', page: '23–24' } }
     url: 'https://doi.org/10.1016/j.echo.2023.10.004'
     flowchart:
-      start: specific-criteria
+      start: reliability
       nodes:
+        - id: reliability
+          kind: decision
+          text: Are imaging and Doppler data adequate, without unresolved internal or clinical discordance?
+          detail: Assess image quality, completeness, shadowing, eccentric jets and any unexplained discordance before assigning a grade. This is a Valvia safety gate based on the Figure 16 caption.
+          branches:
+            - { label: 'Yes, adequate and no unresolved discordance', to: specific-criteria }
+            - { label: 'No, technical inadequacy or discordant findings', to: indeterminate }
+            - { label: 'Uncertain or incomplete assessment', to: indeterminate }
         - id: specific-criteria
           kind: decision
           text: Does AR meet specific criteria of mild or severe AR?
@@ -376,9 +384,10 @@ blocks:
             - { label: 'Yes, mild', to: mild-criteria }
             - { label: 'Intermediate values: AR probably moderate', to: quantitative }
             - { label: 'Yes, severe', to: severe-criteria }
+            - { label: 'Poor quality, incomplete or discordant findings', to: indeterminate }
         - id: mild-criteria
           kind: decision
-          text: How many specific criteria for mild AR?
+          text: How many reliably assessed and concordant specific criteria for mild AR?
           items:
             - 'VC width <0.3 cm'
             - 'VCA <0.10 cm²'
@@ -388,11 +397,13 @@ blocks:
             - 'PHT >500 ms'
             - 'No or brief diastolic flow reversal in the descending aorta'
           branches:
-            - { label: '≥4 criteria: definitely mild', to: mild }
-            - { label: 2–3 criteria, to: quantitative }
+            - { label: '≥4 criteria, adequate and concordant: definitely mild', to: mild }
+            - { label: '2–3 criteria, reliable and no unresolved discordance', to: quantitative }
+            - { label: '0–1 criteria or insufficient data to establish a count', to: indeterminate }
+            - { label: 'Poor quality, low confidence or discordant findings', to: indeterminate }
         - id: severe-criteria
           kind: decision
-          text: How many specific criteria for severe AR?
+          text: How many reliably assessed and concordant specific criteria for severe AR?
           items:
             - 'VC width >0.6 cm'
             - 'VCA ≥0.30 cm²'
@@ -402,33 +413,46 @@ blocks:
             - 'PHT <200 ms'
             - 'Prominent holodiastolic flow reversal in the descending aorta'
           branches:
-            - { label: '≥4 criteria: definitely severe', to: severe }
-            - { label: 2–3 criteria, to: quantitative }
+            - { label: '≥4 criteria, adequate and concordant: definitely severe', to: severe }
+            - { label: '2–3 criteria, reliable and no unresolved discordance', to: quantitative }
+            - { label: '0–1 criteria or insufficient data to establish a count', to: indeterminate }
+            - { label: 'Poor quality, low confidence or discordant findings', to: indeterminate }
         - id: quantitative
           kind: decision
-          text: Quantitative methods, whenever possible
+          text: Quantitative methods, whenever possible and sufficiently reliable
           branches:
             - { label: 'RVol <30 mL, RF <30%, EROA <0.1 cm²', to: mild }
             - { label: 'RVol 30–59 mL, RF 30–49%, EROA 0.10–0.29 cm²', to: intermediate-quantitative }
             - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.3 cm²', to: severe }
             - {
-                label: 'Poor TTE quality, low confidence in Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
+                label: 'Poor TTE quality, incomplete or low-confidence Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
                 to: indeterminate,
               }
         - id: intermediate-quantitative
           kind: decision
-          text: 3 specific criteria for severe AR?
+          text: 3 reliably assessed specific criteria for severe AR?
           branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: moderate }
-        - { id: mild, kind: outcome, text: Mild AR }
-        - { id: moderate, kind: outcome, text: Moderate AR }
-        - { id: severe, kind: outcome, text: Severe AR }
+            - { label: 'Yes, criteria confirmed', to: severe }
+            - { label: 'No, assessment adequate and concordant', to: moderate }
+            - { label: 'Uncertain, incomplete or discordant findings', to: indeterminate }
+        - id: mild
+          kind: outcome
+          text: Mild AR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+        - id: moderate
+          kind: outcome
+          text: Moderate AR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+        - id: severe
+          kind: outcome
+          text: Severe AR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
         - id: indeterminate
           kind: outcome
           text: Indeterminate AR
-          detail: 'Consider further testing: TEE or CMR.'
+          detail: 'Do not assign a grade from inadequate, insufficient or conflicting data. Consider TEE or CMR for severity; if structural prosthetic dysfunction is suspected, use appropriate complementary imaging to define mechanism, including CT where indicated.'
       notes:
+        - 'Valvia safety adaptation of Figure 16: the adequacy gate and insufficient-data options make the figure caption explicit before any severity conclusion; no new numerical grading rules.'
         - 'Beware of eccentric AR jets when grading by colour Doppler: jet width is not used and the VC may be difficult to ascertain.'
         - 'Regurgitant volume for severe AR may be lower in low-flow conditions.'
         - 'Good-quality imaging and complete data acquisition are assumed. If imaging is technically difficult, consider TEE or CMR.'

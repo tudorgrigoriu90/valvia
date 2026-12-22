@@ -15,14 +15,15 @@ blocks:
     values:
       - parameter: e-prime-septal
         context: diagnostic-criterion
-        operator: '<'
+        operator: '<='
         value: 6
         unit: cm/s
         modality: Echo
         population:
           ageGroup: adult
         caveats:
-          - Indicates abnormal LV relaxation irrespective of age.
+          - Figure 2 artwork uses an inclusive threshold; the adjacent text Key Point 2 and Table 6 use strict less-than.
+          - At exact equality, the figure and prose differ; integrate age-specific values and other findings rather than treating equality as a definitive diagnosis.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -30,14 +31,15 @@ blocks:
             page: '553'
       - parameter: e-prime-lateral
         context: diagnostic-criterion
-        operator: '<'
+        operator: '<='
         value: 7
         unit: cm/s
         modality: Echo
         population:
           ageGroup: adult
         caveats:
-          - Indicates abnormal LV relaxation irrespective of age.
+          - Figure 2 artwork uses an inclusive threshold; the adjacent text Key Point 2 and Table 6 use strict less-than.
+          - At exact equality, the figure and prose differ; integrate age-specific values and other findings rather than treating equality as a definitive diagnosis.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -45,14 +47,15 @@ blocks:
             page: '553'
       - parameter: e-prime-average
         context: diagnostic-criterion
-        operator: '<'
+        operator: '<='
         value: 6.5
         unit: cm/s
         modality: Echo
         population:
           ageGroup: adult
         caveats:
-          - Indicates abnormal LV relaxation irrespective of age.
+          - Figure 2 artwork uses an inclusive threshold; the adjacent text Key Point 2 and Table 6 use strict less-than.
+          - At exact equality, the figure and prose differ; integrate age-specific values and other findings rather than treating equality as a definitive diagnosis.
         citation:
           source: ase-2025-diastolic-function
           locator:
@@ -157,6 +160,20 @@ blocks:
           locator:
             figure: '2'
             page: '553'
+  - id: figure2-supportive-context
+    type: note
+    tag: METH
+    title: Figure 2 source convention and supportive context
+    text: >-
+      The Figure 2 footnote also identifies increased LV mass index (printed as >95 g/m² for women or 115 g/m² for men) as compatible
+      with diastolic dysfunction after excluding athletic adaptation. Treat it as supportive context rather than an
+      additional automatic count. The adjacent Key Point 2 uses strict septal <6, lateral <7 and average <6.5 cm/s;
+      Figure 2 and Figure 3 use ≤. The difference at equality remains for clinical review.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        figure: '2'
+        page: '553'
   - id: lap-algorithm
     type: algorithm-reference
     tag: ALG
@@ -168,7 +185,7 @@ blocks:
         page: '554'
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
     flowchart:
-      start: assess
+      start: applicability
       appliesTo:
         - Patients in sinus rhythm.
       exclusions:
@@ -180,6 +197,18 @@ blocks:
         - LV assist device.
         - Mitral valve repair, mitral valve replacement or mitral transcatheter edge-to-edge repair.
       nodes:
+        - id: applicability
+          kind: decision
+          text: Is the general sinus-rhythm pathway applicable and are measurements reliable?
+          detail: >-
+            Check rhythm, heart rate, blood pressure and the exclusions above. Left bundle branch block (LBBB),
+            RV pacing and cardiac resynchronization therapy (CRT) reduce annular e′ and E/e′ accuracy; mitral E/A
+            fusion from AV conduction delay or pacing can invalidate inflow assessment. If unreliable, do not force
+            the general pathway; see Special populations (pp. 560–561).
+          branches:
+            - { label: General pathway applicable with reliable measurements, to: assess }
+            - { label: Special population or unreliable measurements, to: special-population }
+            - { label: Applicability or measurement reliability uncertain, to: special-population }
         - id: assess
           kind: step
           text: Assess the three main variables
@@ -196,16 +225,28 @@ blocks:
           kind: decision
           text: Which of the three variables are abnormal?
           branches:
-            - { label: All normal, to: normal-df }
+            - { label: All normal, to: diagnostic-integration }
             - { label: Reduced e′ only, to: e-only-ea }
             - { label: 'Increased TR/PASP only, increased E/e′ only, or any 2 abnormal', to: additional }
             - { label: All 3 abnormal, to: increased-lap }
+            - { label: Missing or unreliable data, to: special-population }
+        - id: diagnostic-integration
+          kind: decision
+          text: Are independent Figure 2 diagnostic findings concordant with normal diastolic function?
+          detail: >-
+            The three principal Figure 3 variables support normal resting LAP, but Figure 2 separately considers
+            reduced E/A, LAVi, LARS and average E/e′. Do not call diastolic function normal if independent diagnostic
+            markers are discordant or have not been evaluated. Exclude other causes of increased LA size.
+          branches:
+            - { label: Concordant with normal diastolic function, to: normal-df }
+            - { label: Discordant diagnostic markers or uncertain assessment, to: normal-lap-discordant }
         - id: e-only-ea
           kind: decision
           text: E/A ratio?
           branches:
             - { label: '≤0.8', to: grade-1 }
             - { label: '>0.8', to: additional }
+            - { label: E/A unreliable or unavailable, to: special-population }
         - id: additional
           kind: decision
           text: Additional variables consistent with increased LAP?
@@ -228,9 +269,34 @@ blocks:
           branches:
             - { label: '<2', to: grade-2 }
             - { label: '≥2', to: grade-3 }
+            - { label: E/A unreliable or unavailable, to: no-grade }
         - id: normal-df
           kind: outcome
-          text: Normal LAP, normal diastolic function
+          text: Normal resting LAP and findings consistent with normal diastolic function
+          detail: >-
+            This is the Figure 3 all-normal route with concordant Figure 2 findings. If symptoms remain unexplained,
+            normal LAP at rest does not exclude exercise-induced elevation; consider diastolic exercise assessment when appropriate.
+        - id: normal-lap-discordant
+          kind: outcome
+          stop: true
+          text: Normal resting LAP supported; diastolic function requires integration
+          detail: >-
+            No diastolic grade assigned. Figure 2 diagnostic markers can indicate dysfunction even when the three
+            Figure 3 variables support normal resting pressure. In symptomatic patients with abnormal LA/LV morphology
+            or function, consider diastolic exercise echocardiography; see p. 554.
+        - id: special-population
+          kind: outcome
+          stop: true
+          text: General Figure 3 grading not reliable or not applicable
+          detail: >-
+            Integrate available measurements with clinical, rhythm and conduction context and population-specific
+            assessment. Do not assign a grade from unreliable e′, E/e′ or fused E/A. See Special populations
+            (AV block, bundle branch block and electronic pacing; pp. 560–561).
+        - id: no-grade
+          kind: outcome
+          stop: true
+          text: Elevated LAP supported; diastolic grade unresolved
+          detail: E/A is not interpretable and cannot establish grade 2 versus grade 3.
         - id: grade-1
           kind: outcome
           text: Normal LAP, grade 1 diastolic dysfunction
@@ -259,6 +325,10 @@ blocks:
           kind: outcome
           text: Grade 3 diastolic dysfunction (marked increase in LAP)
       notes:
+        - >-
+          Valvia editorial safety adaptation, not yet clinically reviewed: the applicability checkpoint reflects
+          the special-population text (pp. 560–561), and the all-normal route checks Figure 2 diagnostic findings
+          separately before assigning normal diastolic function (pp. 553–554). The printed operators are retained.
         - >-
           DF, diastolic function; E/A, mitral early-to-late diastolic velocity ratio; e′, mitral annular early diastolic
           velocity; IVRT, isovolumic relaxation time; LAP, left atrial pressure; LARS, LA reservoir strain; LAVi, LA

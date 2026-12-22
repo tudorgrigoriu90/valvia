@@ -71,3 +71,14 @@ blocks:
           locator:
             table: '5'
             page: '450'
+  - id: iatrogenic-atrial-septal-defect
+    type: note
+    tag: METH
+    title: 'After M-TEER: assess the iatrogenic atrial septal defect'
+    text: 'Document defect size and shape, colour Doppler shunt direction, RV function, TR and haemodynamic consequences, including oxygenation. Use complementary orthogonal TEE views and spectral Doppler as needed. A small, uncomplicated left-to-right shunt does not imply a closure indication; routine closure is not recommended. Right-to-left or bidirectional flow, pulmonary hypertension, new RV dysfunction or severe TR should prompt immediate procedural-team assessment in context, especially with new hypoxaemia. Shape and size influence closure decisions, but size alone does not establish a universal indication; consider closure individually.'
+    citation:
+      source: ase-2026-m-teer-imaging
+      locator:
+        figure: '27'
+        page: '548–549'
+        section: 'Iatrogenic Atrial Septal Defect'

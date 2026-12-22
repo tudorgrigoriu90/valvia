@@ -6,8 +6,7 @@ parent: aortic-stenosis
 order: 1
 population: adult
 wave: W1
-status: published
-lastReviewed: 2026-12-22
+status: draft
 comparisonPresentation:
   mode: overview
   explanation: >-
@@ -250,7 +249,7 @@ blocks:
     type: algorithm-reference
     tag: ALG
     title: Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
-    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', page: '4664' } }
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '6', section: '8.2.1', page: '4663–64' } }
     url: https://doi.org/10.1093/eurheartj/ehaf194
     flowchart:
       start: suspected
@@ -258,43 +257,86 @@ blocks:
         - { id: suspected, kind: step, text: Patient with suspected AS, next: high-gradient }
         - id: high-gradient
           kind: decision
-          text: Vmax ≥4 m/s and mean PG ≥40 mmHg?
+          text: Do peak velocity and mean gradient agree?
+          detail: >-
+            Use resting measurements from the highest reliable Doppler signal, with a correctly traced envelope. Do not equate failure to meet both high-gradient criteria with both measurements being low; the four distinct measurement patterns below adapt Figure 6 using section 8.2.1.
           branches:
-            - { label: 'Yes', to: ava-high-gradient }
-            - { label: 'No', to: ava-low-gradient }
+            - { label: 'Vmax ≥4 m/s and mean PG ≥40 mmHg', to: ava-high-gradient }
+            - { label: 'Vmax <4 m/s and mean PG <40 mmHg', to: ava-low-gradient }
+            - { label: 'Vmax <4 m/s and mean PG ≥40 mmHg', to: ava-high-mean }
+            - { label: 'Vmax ≥4 m/s and mean PG <40 mmHg', to: velocity-gradient-discordance }
+            - { label: Measurements unavailable or unreliable, to: measurement-unresolved }
         - id: ava-high-gradient
           kind: decision
           text: AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)?
+          detail: Use the indexed criterion where appropriate; if the area assessment is unreliable or the criteria conflict, integrate the findings rather than forcing a grade.
           branches:
             - { label: 'Yes', to: severe }
             - { label: 'No', to: errors-high-gradient }
+            - { label: Uncertain or discordant area, to: measurement-unresolved }
+        - id: ava-high-mean
+          kind: decision
+          text: AVA >1 cm²?
+          detail: Mean PG ≥40 mmHg with AVA >1 cm² is the discordant high-gradient phenotype in ESC/EACTS 2025 section 8.2.1. The other mixed velocity/gradient pattern with an uncertain or smaller AVA requires integrated review.
+          branches:
+            - { label: 'Yes', to: errors-high-gradient }
+            - { label: 'No', to: velocity-gradient-discordance }
+            - { label: Unknown or unreliable, to: measurement-unresolved }
         - id: errors-high-gradient
-          kind: step
-          text: Exclude measurement errors
-          detail: In particular, verify the LVOT diameter and multiwindow Doppler interrogation.
-          next: high-flow
+          kind: decision
+          text: Are the measurements valid after checking for errors?
+          detail: >-
+            Verify LVOT diameter and sampling, multiwindow Doppler acquisition and tracing of the dense CW envelope (including that peak velocity and mean gradient are from an appropriate recording). Integrate AVA and AVAi, valve morphology and flow; assess concomitant AR as a potential contributor to higher forward flow.
+          branches:
+            - { label: 'Yes', to: high-flow }
+            - { label: 'No', to: measurement-unresolved }
+            - { label: Uncertain, to: measurement-unresolved }
         - id: high-flow
           kind: decision
-          text: Reversible high flow?
+          text: Is a reversible high-flow cause present?
           detail: >-
-            High flow may be reversible (anaemia, hyperthyroidism, arteriovenous fistulae). Upper limit of normal flow by
-            pulsed Doppler: cardiac index 4.3 L/min/m², SVi 58 mL/m².
+            Consider anaemia, hyperthyroidism and arteriovenous fistulae; the figure gives upper normal limits of cardiac index 4.3 L/min/m² and SVi 58 mL/m² (pulsed Doppler). Assess significant AR separately as a contributor to forward flow; mixed AS and AR require integrated valve assessment rather than assuming reversibility.
           branches:
             - { label: 'Yes', to: reassess }
-            - { label: 'No', to: severe }
-        - { id: reassess, kind: outcome, text: Reassess under normal flow }
+            - { label: 'No', to: severe-discordant }
+            - { label: Uncertain, to: measurement-unresolved }
+        - id: reassess
+          kind: outcome
+          text: Reassess under normal flow
+          detail: Reassess after correction of the reversible cause; do not conclude that AS is non-severe from this path alone.
+        - id: severe-discordant
+          kind: outcome
+          text: Severe AS (discordant high-gradient interpretation)
+          detail: >-
+            ESC/EACTS 2025 section 8.2.1 interprets discordant high-gradient AS as severe when valid measurements are not explained by reversible high flow. Consider significant AR and assess any mixed lesion separately using its clinical and haemodynamic criteria (section 13.3.2, Recommendation Table 12). This is a severity interpretation, not a standalone intervention recommendation.
+        - id: velocity-gradient-discordance
+          kind: outcome
+          stop: true
+          text: Integrated velocity/gradient discordance review
+          detail: >-
+            Review multiwindow CW Doppler acquisition and envelope tracing, LVOT measurements, valve morphology, AVA and flow, including concomitant regurgitation. Integrate the clinical and multimodality findings (Figure 6 and section 8.2.1). Do not assign a grade from this peak velocity and mean gradient mismatch alone.
+        - id: measurement-unresolved
+          kind: outcome
+          stop: true
+          text: No conclusion until measurements and flow are clarified
+          detail: Repeat or complement uncertain measurements and assess flow and valve morphology before selecting a severity pathway.
         - id: ava-low-gradient
           kind: decision
           text: AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)?
+          detail: This path is restricted to both velocity and gradient below the high-gradient cutoffs. If the area assessment is unreliable or the criteria conflict, do not force a grade.
           branches:
             - { label: 'Yes', to: errors-low-gradient }
             - { label: 'No', to: non-severe }
+            - { label: Uncertain or discordant area, to: measurement-unresolved }
         - { id: non-severe, kind: outcome, text: Non-severe AS }
         - id: errors-low-gradient
-          kind: step
-          text: Exclude measurement errors
-          detail: In particular, verify the LVOT diameter and multiwindow Doppler interrogation.
-          next: low-flow
+          kind: decision
+          text: Are the measurements valid after checking for errors?
+          detail: Verify the LVOT diameter, sampling and multiwindow Doppler acquisition and tracing; assess flow and concomitant regurgitation.
+          branches:
+            - { label: 'Yes', to: low-flow }
+            - { label: 'No', to: measurement-unresolved }
+            - { label: Uncertain, to: measurement-unresolved }
         - id: low-flow
           kind: decision
           text: SVi ≤35 mL/m²?
@@ -345,6 +387,8 @@ blocks:
             and TOE, invasive assessment, AV planimetry by CT or MRI with a cut-off of 1.2 cm²).
         - { id: severe, kind: outcome, text: Severe AS }
       notes:
+        - >-
+          Valvia editorial adaptation pending clinical review: Figure 6 uses a conjunction of Vmax and mean PG to select its high-gradient arm. Section 8.2.1 (p. 4663) separately defines discordant high-gradient AS by mean PG ≥40 mmHg and AVA >1 cm². The preview separates mixed velocity/gradient patterns, checks measurement validity and reversible high flow, and withholds a grading conclusion when those conditions are unresolved. The source figure and prose should be clinically adjudicated together.
         - >-
           AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body
           surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress

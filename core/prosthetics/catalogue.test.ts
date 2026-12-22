@@ -354,3 +354,25 @@ it('formats draft study observations with exact denominator and cohort, distingu
     cells: [{ text: 'Model estimate: 8.9 (implants n=88)' }],
   });
 });
+
+it('keeps individual citations attached to populated cells of a mixed-source model', () => {
+  const table = modelTable(
+    valve({
+      sizes: [
+        {
+          size: '23',
+          values: [
+            value({ citation: { source: 'study', locator: { table: '2' } } }),
+            value({
+              parameter: 'aortic-mean-gradient',
+              unit: 'mmHg',
+              citation: { source: 'ase', locator: { table: 'A4' } },
+            }),
+          ],
+        },
+      ],
+    }),
+    PARAMETERS,
+  );
+  expect(table.rows[0]?.cells.map((cell) => cell?.citation?.source)).toEqual(['study', 'ase']);
+});

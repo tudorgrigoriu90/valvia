@@ -22,7 +22,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Within normal limits across the branch pulmonary arteries after the arterial switch; higher velocities may require intervention. Estimate RV pressure from the TR jet.
+          - Within normal limits across the branch pulmonary arteries after the arterial switch; higher velocities may require intervention. Estimate RV pressure from the TR jet. Normal branch velocities alone do not exclude coronary, neoaortic valve/root or other outflow-tract complications.
         citation:
           source: ase-2016-transposition
           locator:
@@ -36,11 +36,31 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - Within normal limits across the branch pulmonary arteries after the arterial switch; higher velocities may require intervention. Estimate RV pressure from the TR jet.
+          - Within normal limits across the branch pulmonary arteries after the arterial switch; higher velocities may require intervention. Estimate RV pressure from the TR jet. Normal branch velocities alone do not exclude coronary, neoaortic valve/root or other outflow-tract complications.
         citation:
           source: ase-2016-transposition
           locator:
             page: '587'
+  - id: arterial-switch-surveillance
+    type: note
+    tag: METH
+    title: 'Arterial switch: comprehensive surveillance'
+    text: 'Assess both ventricles (size, global and regional function), residual shunts, both outflow tracts and anastomoses, neoaortic root size and valve regurgitation, neopulmonary valve function and branch pulmonary arteries. Review reimplanted coronary origins and flow where visualised; TTE may not adequately establish coronary patency, especially later in life. New regional LV dysfunction despite normal branch PA velocities warrants assessment for coronary obstruction or ischaemia, particularly if the origins are not well seen.'
+    citation:
+      source: ase-2016-transposition
+      locator:
+        table: '5'
+        page: '584, 587–588'
+  - id: arterial-switch-multimodality
+    type: note
+    tag: METH
+    title: 'Arterial switch: complementary imaging'
+    text: 'When echocardiography is limited, CMR can quantify biventricular volumes and function, flow and valve regurgitation, and define outflow anatomy. CT can resolve the anatomy and course of transferred coronary arteries when clinically needed. Coronary assessment and the choice of further imaging depend on the clinical question and congenital heart team assessment; normal branch PA velocities are not evidence of normal coronary anatomy.'
+    citation:
+      source: ase-2016-transposition
+      locator:
+        table: '8'
+        page: '595, 599, 606–607'
   - id: systemic-rv
     type: threshold-list
     tag: CRIT

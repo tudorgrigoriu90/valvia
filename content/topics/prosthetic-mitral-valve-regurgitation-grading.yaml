@@ -285,11 +285,19 @@ blocks:
     type: algorithm-reference
     tag: ALG
     title: Integrating multiple parameters of MR severity after mitral valve replacement (ASE 2024, Figure 21)
-    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '21', page: '31' } }
+    citation: { source: ase-2024-prosthetic-valves, locator: { figure: '21', page: '29–31' } }
     url: 'https://doi.org/10.1016/j.echo.2023.10.004'
     flowchart:
-      start: specific-criteria
+      start: reliability
       nodes:
+        - id: reliability
+          kind: decision
+          text: Are imaging and Doppler data adequate, without unresolved internal or clinical discordance?
+          detail: Assess image quality, completeness, shadowing, eccentric jets and any unexplained discordance before assigning a grade. This is a Valvia safety gate based on the Figure 21 caption.
+          branches:
+            - { label: 'Yes, adequate and no unresolved discordance', to: specific-criteria }
+            - { label: 'No, technical inadequacy or discordant findings', to: indeterminate }
+            - { label: 'Uncertain or incomplete assessment', to: indeterminate }
         - id: specific-criteria
           kind: decision
           text: Does MR meet specific criteria of mild or severe MR?
@@ -297,9 +305,10 @@ blocks:
             - { label: 'Yes, mild', to: mild-criteria }
             - { label: 'Intermediate values: MR probably moderate', to: quantitative }
             - { label: 'Yes, severe', to: severe-criteria }
+            - { label: 'Poor quality, incomplete or discordant findings', to: indeterminate }
         - id: mild-criteria
           kind: decision
-          text: How many specific criteria for mild MR?
+          text: How many reliably assessed and concordant specific criteria for mild MR?
           items:
             - 'Small, narrow central jet'
             - 'VCW ≤0.3 cm'
@@ -308,11 +317,13 @@ blocks:
             - 'Mitral A-wave-dominant inflow'
             - 'Soft or incomplete jet by CW Doppler'
           branches:
-            - { label: '≥4 criteria: definitely mild', to: mild }
-            - { label: 2–3 criteria, to: quantitative }
+            - { label: '≥4 criteria, adequate and concordant: definitely mild', to: mild }
+            - { label: '2–3 criteria, reliable and no unresolved discordance', to: quantitative }
+            - { label: '0–1 criteria or insufficient data to establish a count', to: indeterminate }
+            - { label: 'Poor quality, low confidence or discordant findings', to: indeterminate }
         - id: severe-criteria
           kind: decision
-          text: How many specific criteria for severe MR?
+          text: How many reliably assessed and concordant specific criteria for severe MR?
           items:
             - 'Valve dehiscence, incomplete occluder closure, bioprosthetic flail leaflet'
             - 'VCW ≥0.7 cm or ≥2 moderate jets'
@@ -321,33 +332,46 @@ blocks:
             - 'Central large jet >50% of LA area'
             - 'Pulmonary vein systolic flow reversal'
           branches:
-            - { label: '≥4 criteria: definitely severe', to: severe }
-            - { label: 2–3 criteria, to: quantitative }
+            - { label: '≥4 criteria, adequate and concordant: definitely severe', to: severe }
+            - { label: '2–3 criteria, reliable and no unresolved discordance', to: quantitative }
+            - { label: '0–1 criteria or insufficient data to establish a count', to: indeterminate }
+            - { label: 'Poor quality, low confidence or discordant findings', to: indeterminate }
         - id: quantitative
           kind: decision
-          text: Quantitative methods, whenever possible
+          text: Quantitative methods, whenever possible and sufficiently reliable
           branches:
             - { label: 'RVol <30 mL, RF <30%, EROA <0.2 cm²', to: mild }
             - { label: 'RVol 30–59 mL, RF 30–49%, EROA 0.2–0.39 cm²', to: intermediate-quantitative }
             - { label: 'RVol ≥60 mL, RF ≥50%, EROA ≥0.4 cm²', to: severe }
             - {
-                label: 'Poor TTE quality, low confidence in Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
+                label: 'Poor TTE quality, incomplete or low-confidence Doppler measurements, or discordant quantitative, qualitative and/or clinical data',
                 to: indeterminate,
               }
         - id: intermediate-quantitative
           kind: decision
-          text: 3 specific criteria for severe MR?
+          text: 3 reliably assessed specific criteria for severe MR?
           branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: moderate }
-        - { id: mild, kind: outcome, text: Mild MR }
-        - { id: moderate, kind: outcome, text: Moderate MR }
-        - { id: severe, kind: outcome, text: Severe MR }
+            - { label: 'Yes, criteria confirmed', to: severe }
+            - { label: 'No, assessment adequate and concordant', to: moderate }
+            - { label: 'Uncertain, incomplete or discordant findings', to: indeterminate }
+        - id: mild
+          kind: outcome
+          text: Mild MR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+        - id: moderate
+          kind: outcome
+          text: Moderate MR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
+        - id: severe
+          kind: outcome
+          text: Severe MR
+          detail: 'Integration assumes adequate, reliable imaging with no unresolved disagreement between Doppler, other imaging and clinical findings. If this condition is not met, use the indeterminate route.'
         - id: indeterminate
           kind: outcome
           text: Indeterminate MR
-          detail: 'Consider further testing: TEE or CMR.'
+          detail: 'Do not assign a grade from inadequate, insufficient or conflicting data. If significant MR is suspected, perform TEE assessment; consider CMR to quantify severity. Complementary imaging, including CT where indicated, can clarify a suspected structural mechanism.'
       notes:
+        - 'Valvia safety adaptation of Figure 21: the adequacy gate and insufficient-data options make the figure caption explicit before any severity conclusion; no new numerical grading rules.'
         - 'Beware of underestimating MR by colour Doppler on TTE because of flow masking, particularly with mechanical valves, and of underestimation in eccentric, wall-impinging jets.'
         - 'EROA and PISA may overestimate severity if the PISA is ovoid or constrained by the LV wall.'
         - 'Regurgitant volume cut-offs for severe MR may be lower in low-flow conditions.'

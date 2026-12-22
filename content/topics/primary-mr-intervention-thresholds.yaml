@@ -131,13 +131,37 @@ blocks:
             - { label: 'No', to: af-spap }
         - id: af-spap
           kind: decision
-          text: AF or SPAP at rest >50 mmHg?
+          text: AF secondary to MR or SPAP at rest >50 mmHg?
+          detail: >-
+            Figure 11 uses AF as shorthand. For this isolated Class IIa route, Recommendation Table 6 requires
+            AF attributable to MR or resting SPAP above 50 mmHg. SPAP of exactly 50 mmHg does not qualify.
+            Answer Yes if either finding is confirmed, even when the other is uncertain. This attribution requirement
+            does not change the separate three-marker Class I rule, which lists AF without that qualification.
           branches:
             - { label: 'Yes', to: surgery-class-iia }
-            - { label: 'No', to: la-dilatation, onlyIf: [{ node: three-of, answer: 'No' }] }
             - {
-                label: 'No (conflicting earlier answer)',
+                label: 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg',
+                to: la-dilatation,
+                onlyIf: [{ node: three-of, answer: 'No' }],
+              }
+            - {
+                label: 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)',
                 to: marker-conflict,
+                onlyIf: [{ node: three-of, answer: 'Yes' }],
+              }
+            - {
+                label: 'No: AF unrelated to MR, resting SPAP ≤50 mmHg',
+                to: marker-review,
+                onlyIf: [{ node: three-of, answer: 'Yes' }],
+              }
+            - {
+                label: 'AF attribution or resting SPAP unknown',
+                to: la-dilatation-unresolved,
+                onlyIf: [{ node: three-of, answer: 'No' }],
+              }
+            - {
+                label: 'AF attribution or resting SPAP unknown; prior repair eligibility not established',
+                to: marker-review,
                 onlyIf: [{ node: three-of, answer: 'Yes' }],
               }
         - id: la-dilatation
@@ -146,6 +170,26 @@ blocks:
           branches:
             - { label: 'Yes', to: la-eligible }
             - { label: 'No', to: watchful-waiting }
+            - { label: 'Not established', to: marker-review }
+        - id: la-dilatation-unresolved
+          kind: decision
+          text: Independent Class IIa LA criterion — significant LA dilatation (LAVI ≥60 mL/m² or diameter ≥55 mm) and likely durable repair?
+          detail: >-
+            An uncertain AF attribution or pressure result cannot confirm the isolated AF/SPAP indication.
+            Assess the independent LA route, without inferring watchful waiting if the assessment remains unresolved.
+          branches:
+            - { label: 'Yes', to: la-eligible }
+            - { label: 'No', to: marker-review }
+            - { label: 'Not established', to: marker-review }
+        - id: marker-review
+          kind: outcome
+          stop: true
+          text: Intervention assessment unresolved — Heart Valve Team review
+          detail: >-
+            No isolated AF/SPAP or LA recommendation is established by these answers. Clarify missing or inconsistent
+            findings, consider other independent indications and assess LA repair eligibility. If three markers were
+            selected but repair eligibility was not established, revisit that eligibility answer before selecting any LA
+            repair recommendation. No routine surveillance conclusion follows from an unresolved assessment.
         - id: la-eligible
           kind: decision
           text: Low surgical risk, at a Heart Valve Centre?
@@ -169,7 +213,11 @@ blocks:
             - { label: 'Yes', to: teer }
             - { label: 'No', to: alternatives }
         - { id: surgery-class-i, kind: outcome, text: MV surgery (preferably repair), recommendationClass: I }
-        - { id: surgery-class-iia, kind: outcome, text: MV surgery (preferably repair), recommendationClass: IIa }
+        - id: surgery-class-iia
+          kind: outcome
+          text: MV surgery (preferably repair) should be considered
+          detail: Asymptomatic severe primary MR without LV dysfunction, with resting SPAP above 50 mmHg or AF attributable to MR (Recommendation Table 6).
+          recommendationClass: IIa
         - id: repair-class-i
           kind: outcome
           text: Surgical MV repair
@@ -194,9 +242,10 @@ blocks:
           kind: outcome
           stop: true
           text: Conflicting marker selections
-          detail: At least three of the four markers cannot coexist with both AF and elevated resting SPAP absent. Revisit the earlier marker answer; no recommendation is established.
+          detail: At least three of the four markers cannot coexist with both AF of any cause and elevated resting SPAP absent. Revisit the earlier marker answer; no recommendation is established.
         - { id: watchful-waiting, kind: outcome, text: Watchful waiting }
       notes:
+        - The AF/SPAP attribution, uncertainty and conflicting-answer gates are editorial safety adaptations to Figure 11 using the conditions of Recommendation Table 6.
         - >-
           AF, atrial fibrillation; LA, left atrial; LAVI, left atrial volume index; LV, left ventricular; LVEF, left
           ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface

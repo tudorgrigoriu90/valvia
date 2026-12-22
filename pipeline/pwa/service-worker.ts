@@ -33,16 +33,27 @@ const PRECACHE = ${JSON.stringify(urls)};
 const CACHE = 'valvia-' + VERSION;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+  // A clinical safety correction must not wait behind an obsolete cached release.
+  // Revalidate all resources, then activate only after the entire new snapshot is ready.
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('valvia-') && key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter((key) => key.startsWith('valvia-') && key !== CACHE);
+    await Promise.all(old.map((key) => caches.delete(key)));
+    await self.clients.claim();
+    if (old.length > 0) {
+      // An already-open tab can contain an obsolete decision tree. Refresh existing Valvia documents
+      // after activation; do not await navigations inside activate (requests may need the active worker).
+      for (const client of await self.clients.matchAll({ type: 'window' })) {
+        if (new URL(client.url).pathname.startsWith(BASE)) void client.navigate(client.url).catch(() => undefined);
+      }
+    }
+  })());
 });
 
 self.addEventListener('message', (event) => {
@@ -56,13 +67,13 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     // Network first for pages so online users always get the latest content; cache when offline.
     event.respondWith(
-      fetch(request).catch(() =>
-        caches.match(url.pathname, { ignoreSearch: true }).then((hit) => hit || caches.match(BASE + '404.html')),
+      fetch(request, { cache: 'no-store' }).catch(() =>
+        caches.open(CACHE).then(async (cache) => (await cache.match(url.pathname, { ignoreSearch: true })) || cache.match(BASE + '404.html')),
       ),
     );
     return;
   }
-  event.respondWith(caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)));
+  event.respondWith(caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true })).then((hit) => hit || fetch(request)));
 });
 `;
 }

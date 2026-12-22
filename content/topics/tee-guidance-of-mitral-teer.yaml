@@ -41,6 +41,8 @@ blocks:
         technique: TEE
         population:
           ageGroup: adult
+        caveats:
+          - 'Figure 2 intervals overlap at exactly 3.5 cm². Preserve both printed intervals; do not assign a unique complexity tier at this boundary. Integrate morphology and Heart Team assessment.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -57,6 +59,8 @@ blocks:
         technique: TEE
         population:
           ageGroup: adult
+        caveats:
+          - 'Figure 2 intervals overlap at exactly 3.5 cm². Preserve both printed intervals; do not assign a unique complexity tier at this boundary. Integrate morphology and Heart Team assessment.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -120,6 +124,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Minimum leaflet length requirements are device specific.
+          - 'Figure 2 intervals overlap at exactly 8 mm. Do not assign a unique complexity tier; assess leaflet anatomy and device-specific requirements.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -138,6 +143,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Minimum leaflet length requirements are device specific.
+          - 'Figure 2 intervals overlap at exactly 8 mm. Do not assign a unique complexity tier; assess leaflet anatomy and device-specific requirements.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -211,6 +217,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Primary MR.
+          - 'Figure 3 uses strict comparators: exactly 15 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -228,6 +235,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Primary MR.
+          - 'Figure 3 uses strict comparators: exactly 15 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -245,6 +253,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Primary MR.
+          - 'Figure 3 uses strict comparators: exactly 10 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -262,6 +271,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Primary MR.
+          - 'Figure 3 uses strict comparators: exactly 10 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -279,6 +289,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Ventricular secondary MR.
+          - 'Figure 3 uses strict comparators: exactly 3 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -296,6 +307,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Ventricular secondary MR.
+          - 'Figure 3 uses strict comparators: exactly 3 mm fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -347,6 +359,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Atrial secondary MR.
+          - 'Figure 3 uses strict comparators: exactly 85 mL/m² fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -364,6 +377,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Atrial secondary MR.
+          - 'Figure 3 uses strict comparators: exactly 85 mL/m² fits neither printed band. Do not infer a complexity tier; integrate the overall mechanism and morphology with the specialist team.'
         citation:
           source: ase-2026-m-teer-imaging
           locator:
@@ -438,11 +452,22 @@ blocks:
     type: note
     tag: METH
     title: 'Before device release: loading and leaflet insertion'
-    text: Compare MR after anaesthesia induction with the screening study at comparable BP, heart rate and ventilation. Verify both leaflet insertions, device orientation and stability using orthogonal views and 3D imaging. Before release reassess residual jets, transmitral gradient and residual orifice areas; a low gradient cannot compensate for uncertain capture. Check effusion and transseptal defect at examination end.
+    text: Compare MR after anaesthesia induction with the screening study at comparable BP, heart rate and ventilation. Verify both leaflet insertions, device orientation and stability using orthogonal views and 3D imaging. Before release reassess residual jets, transmitral gradient and residual orifice areas; a low gradient cannot compensate for uncertain capture. Check effusion and transseptal defect at examination end, including shunt direction, RV function and haemodynamic impact (see below).
     citation:
       source: ase-2026-m-teer-imaging
       locator:
         page: 531–532, 542–543, 546–549
+  - id: iatrogenic-atrial-septal-defect
+    type: note
+    tag: METH
+    title: 'After M-TEER: assess the iatrogenic atrial septal defect'
+    text: 'Document defect size and shape, colour Doppler shunt direction, RV function, TR and haemodynamic consequences, including oxygenation. Use complementary orthogonal TEE views and spectral Doppler as needed. A small, uncomplicated left-to-right shunt does not imply a closure indication; routine closure is not recommended. Right-to-left or bidirectional flow, pulmonary hypertension, new RV dysfunction or severe TR should prompt immediate procedural-team assessment in context, especially with new hypoxaemia. Shape and size influence closure decisions, but size alone does not establish a universal indication; consider closure individually.'
+    citation:
+      source: ase-2026-m-teer-imaging
+      locator:
+        figure: '27'
+        page: '548–549'
+        section: 'Iatrogenic Atrial Septal Defect'
   - id: leaflet-length-by-device
     type: note
     tag: METH

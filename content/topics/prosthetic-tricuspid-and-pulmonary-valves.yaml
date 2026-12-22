@@ -252,7 +252,7 @@ blocks:
   - id: tricuspid-stenosis-bioprosthetic
     type: threshold-list
     tag: CRIT
-    title: 'Prosthetic tricuspid stenosis: bioprosthetic valve'
+    title: 'Prosthetic tricuspid stenosis: bioprosthetic reference criteria'
     values:
       - parameter: tricuspid-e-velocity
         context: diagnostic-criterion
@@ -263,7 +263,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -278,7 +278,8 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
+          - 'General bioprosthetic Table 19 reference; do not apply this isolated threshold to valve-in-valve or valve-in-ring procedures. Their distinct postimplant gradient criterion is >10 mmHg (p. 38).'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -293,7 +294,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -308,7 +309,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -344,7 +345,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -359,7 +360,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -374,7 +375,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -389,7 +390,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Suggestive of prosthetic tricuspid stenosis.
+          - Suggestive of prosthetic tricuspid stenosis; interpret with valve type, procedure, heart rate, flow, device size and postimplant baseline.
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -411,6 +412,27 @@ blocks:
           locator:
             table: '19'
             page: '36'
+  - id: tricuspid-stenosis-viv-vir
+    type: threshold-list
+    tag: CRIT
+    title: 'Tricuspid valve-in-valve or valve-in-ring: postimplant gradient'
+    values:
+      - parameter: tricuspid-mean-gradient
+        context: diagnostic-criterion
+        operator: '>'
+        value: 10
+        unit: mmHg
+        modality: Echo
+        population:
+          ageGroup: adult
+        caveats:
+          - Applies to transcatheter tricuspid valve-in-valve or valve-in-ring implantation, not the general bioprosthetic Table 19 threshold.
+          - A postimplant gradient above 10 mmHg is evidence of stenosis; neither 9.5 nor exactly 10 mmHg meets this strict criterion, whereas 11 mmHg does.
+          - 'A lower gradient does not exclude dysfunction. Record procedure, valve size and type, heart rate and flow; compare postimplant baseline and assess morphology, leaflet movement and accompanying Doppler findings.'
+        citation:
+          source: ase-2024-prosthetic-valves
+          locator:
+            page: '38'
   - id: tr-after-tvr-or-repair
     type: grading-table
     tag: GRADE

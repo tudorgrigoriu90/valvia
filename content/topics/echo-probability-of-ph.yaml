@@ -50,6 +50,7 @@ blocks:
     values:
       - parameter: rvot-acceleration-time
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '<='
         value: 105
         unit: ms
@@ -63,12 +64,15 @@ blocks:
             page: '173'
       - parameter: pr-end-diastolic-velocity
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '>='
         value: 2.2
         unit: m/s
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - End-diastolic pulmonary regurgitation velocity; not the early-diastolic ESC probability sign.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -76,6 +80,7 @@ blocks:
             page: '173'
       - parameter: ra-area
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '>='
         value: 19
         unit: cm²
@@ -91,6 +96,7 @@ blocks:
             page: '173'
       - parameter: rv-lv-ratio
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '>'
         value: 1
         unit: '1'
@@ -106,6 +112,7 @@ blocks:
             page: '173'
       - parameter: lv-eccentricity-index
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '>'
         value: 1.1
         unit: '1'
@@ -121,6 +128,7 @@ blocks:
             page: '173'
       - parameter: pa-diameter
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '>'
         value: 25
         unit: mm
@@ -136,6 +144,7 @@ blocks:
             page: '173'
       - parameter: e-over-e-prime-average
         context: diagnostic-criterion
+        setting: precapillary PH phenotype
         operator: '<'
         value: 8
         unit: '1'
@@ -156,6 +165,7 @@ blocks:
     values:
       - parameter: e-over-e-prime-average
         context: diagnostic-criterion
+        setting: postcapillary PH phenotype
         operator: '>'
         value: 14
         unit: '1'
@@ -171,6 +181,7 @@ blocks:
             page: '173–174'
       - parameter: lv-eccentricity-index
         context: diagnostic-criterion
+        setting: postcapillary PH phenotype
         operator: '<'
         value: 1.2
         unit: '1'
@@ -178,7 +189,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Normal LV eccentricity index in group 2.
+          - Phenotype description in Table 8; an LVEI below 1.2 alone does not establish group 2 PH.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -241,6 +252,7 @@ blocks:
     values:
       - parameter: rv-lv-basal-ratio
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 1.0
         unit: '1'
@@ -250,6 +262,7 @@ blocks:
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: lv-eccentricity-index
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 1.1
         unit: '1'
@@ -259,6 +272,7 @@ blocks:
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: rvot-acceleration-time
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '<'
         value: 105
         unit: 'ms'
@@ -268,15 +282,20 @@ blocks:
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: pr-early-diastolic-velocity
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 2.2
         unit: 'm/s'
         modality: Echo
         population: { ageGroup: adult }
-        caveats: ['Category B: pulmonary artery.']
+        caveats:
+          [
+            'Category B: pulmonary artery; early-diastolic pulmonary regurgitation velocity, not end-diastolic velocity.',
+          ]
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: pa-diameter
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 25
         unit: 'mm'
@@ -286,6 +305,7 @@ blocks:
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: ivc-diameter
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 21
         unit: 'mm'
@@ -298,6 +318,7 @@ blocks:
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
       - parameter: ra-area
         context: diagnostic-criterion
+        setting: echocardiographic PH probability
         operator: '>'
         value: 18
         unit: 'cm²'
@@ -305,6 +326,16 @@ blocks:
         population: { ageGroup: adult }
         caveats: ['Category C: IVC and RA; end-systole.']
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
+  - id: measurement-phase-and-purpose
+    type: note
+    tag: METH
+    title: Distinguish PH phenotype from echocardiographic probability
+    text: >-
+      ASE Table 8 describes phenotypes of PH; ESC/ERS Table 10 provides additional signs for estimating PH probability.
+      Early and end-diastolic PR velocity are different measurements: early PR 2.4 m/s with end-diastolic PR 1.8 m/s meets
+      the ESC early-diastolic sign but not the ASE end-diastolic phenotype criterion. An LVEI of 1.15 alone does not
+      establish PH group or distinguish pre- from postcapillary PH. Integrate the clinical and haemodynamic assessment.
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '10', page: '3645' } }
   - id: how-to-use
     type: note
     tag: METH
