@@ -42,3 +42,26 @@ describe('redirects (TS-02.1.3)', () => {
     expect(redirects(buildNavigation(topics))).toEqual([]);
   });
 });
+
+describe('full path redirect after taxonomy move (SME issues #18 and #29)', () => {
+  it('redirects an old complete path and visible descendants after reparenting, and aliases a removed leaf', () => {
+    const topics = new Map(
+      [
+        node('chambers', null),
+        node('contrast', 'chambers', { blocks: NOTE, formerPaths: ['stress/contrast/'] }),
+        node('aortic', null),
+        node('dimensions', 'aortic', { blocks: NOTE, formerPaths: ['chambers/aortic-root/'] }),
+      ].map((t) => [t.id, t]),
+    );
+    expect(redirects(buildNavigation(topics))).toEqual([
+      { from: 'chambers/aortic-root/', to: 'aortic/dimensions/' },
+      { from: 'stress/contrast/', to: 'chambers/contrast/' },
+    ]);
+  });
+  it('does not overwrite a visible topic with a redirect', () => {
+    const topics = new Map(
+      [node('a', null, { blocks: NOTE, formerPaths: ['b/'] }), node('b', null, { blocks: NOTE })].map((t) => [t.id, t]),
+    );
+    expect(() => redirects(buildNavigation(topics))).toThrow(/current topic/);
+  });
+});

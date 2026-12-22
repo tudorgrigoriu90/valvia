@@ -25,7 +25,7 @@ import { topicDescription } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
 import { blockCitations } from '../../core/values/citations';
 import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
-import { differingValues, leafView } from '../../core/view/leaf';
+import { differingValues, leafView, pageComparisons } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
 
@@ -53,6 +53,8 @@ const pointerCovered = CATEGORIES.filter(({ id }) => pointerCategories.has(id))
 const blocks = topic.blocks ?? [];
 const review = reviewStatus(topic);
 const sections = leafView(topic, bundle);
+const comparisonPresentation = topic.comparisonPresentation;
+const overviewComparisons = comparisonPresentation?.mode === 'overview' ? pageComparisons(sections) : [];
 const anchors = parameterAnchorBlocks(sections.filter((s) => !s.noCurrentValue).map((s) => s.block));
 const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
 const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
@@ -107,7 +109,12 @@ const reference = {
 };
 ---
 
-<Base title={topic.title} description={description} reference={reference}>
+<Base
+  title={topic.title}
+  description={description}
+  reference={reference}
+  clinicallyReviewedTopic={blocks.length > 0 && review.reviewed}
+>
   <Breadcrumbs topic={topic} />
   <article
     data-page-categories={pageCategories.length > 0 ? pageCategories.join(' ') : undefined}
@@ -173,10 +180,22 @@ const reference = {
         </button>
       </p>
     ))}
+    {comparisonPresentation?.mode === 'overview' && (
+      <Comparisons
+        comparisons={overviewComparisons}
+        explanation={comparisonPresentation.explanation}
+        preferEsc={comparisonPresentation.preferEsc === true}
+      />
+    )}
+    {comparisonPresentation?.mode === 'contextual' && (
+      <p class="note" data-comparison-context>
+        {comparisonPresentation.explanation}
+      </p>
+    )}
     <JumpMenu blocks={blocks} societies={societiesAttr} />
     {sections.map((section) => {
       const { block, history, noCurrentValue, categories, comparisons } = section;
-      const differing = differingValues(section);
+      const differing = comparisonPresentation?.mode === 'contextual' ? new Set<never>() : differingValues(section);
       const heading = blockHeading(block);
       return (
         <section
@@ -200,7 +219,7 @@ const reference = {
           {block.type === 'algorithm-reference' && <AlgorithmReference block={block} reviewed={review.reviewed} />}
           {block.type === 'parameter-glossary' && <ParameterGlossary />}
           {block.type === 'prosthetic-catalogue' && <ProstheticCatalogue />}
-          <Comparisons comparisons={comparisons} />
+          {comparisonPresentation === undefined && <Comparisons comparisons={comparisons} />}
           <PreviousRecommendations items={history} />
           <ReportLink topic={topic.title} section={heading} anchor={block.id} />
         </section>

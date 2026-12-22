@@ -4,3 +4,4 @@ abbreviation: RVD1
 quantity: length
 unit: mm
 modalities: [Echo]
+method: 'End-diastolic RV-focused apical 4-chamber; basal free wall-to-septum span below the tricuspid annular plane.'

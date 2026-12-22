@@ -6,7 +6,8 @@ parent: left-ventricle
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-19'
 blocks:
   - id: normal-values-2d
     type: normal-range-table
@@ -1359,13 +1360,3 @@ blocks:
           locator:
             table: 'Supplemental 3'
             page: '39.e8'
-  - id: method
-    type: note
-    tag: METH
-    title: Measurement
-    text: "Volumes by the biplane method of disks (modified Simpson's rule); indexed volumes are divided by body surface area."
-    citation:
-      source: ase-eacvi-2015-chamber-quantification
-      locator:
-        table: '2'
-        page: '7'

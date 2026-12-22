@@ -13,17 +13,30 @@ export interface Redirect {
 
 export function redirects(navigation: Navigation): Redirect[] {
   const out: Redirect[] = [];
+  const currentPaths = new Set(navigation.visibleNodes().map((node) => navigation.urlPath(node.id)));
+  const seen = new Map<string, string>();
+  const add = (from: string, to: string): void => {
+    if (currentPaths.has(from)) throw new Error('redirect would overwrite current topic: ' + from);
+    const previous = seen.get(from);
+    if (previous !== undefined && previous !== to) throw new Error('conflicting redirect: ' + from);
+    if (previous !== undefined) return;
+    seen.set(from, to);
+    out.push({ from, to });
+  };
   const descendants = (id: string): string[] =>
     navigation.visibleChildren(id).flatMap((child) => [child.id, ...descendants(child.id)]);
   for (const node of navigation.visibleNodes()) {
     const current = navigation.urlPath(node.id);
     const parentPath = current.slice(0, current.length - node.slug.length - 1);
-    for (const former of node.formerSlugs ?? []) {
-      const oldPrefix = `${parentPath}${former}/`;
-      out.push({ from: oldPrefix, to: current });
+    const prefixes = [
+      ...(node.formerSlugs ?? []).map((former) => `${parentPath}${former}/`),
+      ...(node.formerPaths ?? []),
+    ];
+    for (const oldPrefix of prefixes) {
+      add(oldPrefix, current);
       for (const id of descendants(node.id)) {
         const target = navigation.urlPath(id);
-        out.push({ from: oldPrefix + target.slice(current.length), to: target });
+        add(oldPrefix + target.slice(current.length), target);
       }
     }
   }

@@ -13,12 +13,17 @@ const { items } = Astro.props;
     <ul>
       {items.map((item) => (
         <li>
-          <strong>{item.label}</strong> {item.text} · {item.source}
+          <strong>{item.label}</strong>
+          {item.qualifier === undefined ? '' : ` · ${item.qualifier}`} · {item.text} ·{' '}
+          {item.sourceUrl === undefined ? item.source : <a href={item.sourceUrl}>{item.source}</a>}
           {item.status === 'withdrawn'
             ? ' · withdrawn'
             : item.supersededBy === undefined
               ? ' · superseded'
               : ` · superseded by ${item.supersededBy}`}
+          {item.caveats?.map((caveat) => (
+            <p class="caveat">{caveat}</p>
+          ))}
         </li>
       ))}
     </ul>

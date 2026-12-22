@@ -140,6 +140,7 @@ One file per node: `content/topics/<id>.yaml`. The tree is built from `parent` l
 | `ref` | no | dotted number | Taxonomy number for humans (`3.2.1.2`); may change, never in URLs |
 | `slug` | yes | `slug` | URL segment |
 | `formerSlugs` | no | `slug[]` | Previous slugs → static redirect pages (TS-02.1.3) |
+| `formerPaths` | no | relative path[] | Prior full paths after taxonomy moves or consolidation; visible destinations and their descendants redirect; collision with a current topic is rejected. |
 | `title` | yes | `text` | Display title |
 | `parent` | yes | `id` or `null` | Parent node; `null` for a root category |
 | `order` | yes | integer ≥ 0 | Position among siblings |

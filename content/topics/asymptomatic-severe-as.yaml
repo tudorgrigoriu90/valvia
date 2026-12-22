@@ -7,6 +7,10 @@ order: 4
 population: adult
 wave: W1
 status: draft
+comparisonPresentation:
+  mode: overview
+  explanation: >-
+    EACVI/ASE 2017 lists peak velocity >5.5 m/s as a prognostic marker in severe AS; ESC/EACTS 2025 defines very severe AS by peak velocity >5.0 m/s or mean gradient ≥60 mmHg, a marker supporting early intervention in asymptomatic patients with preserved LVEF and low procedural risk. These are different source cutoffs for risk stratification, not revised definitions of ordinary severe AS. Preserve the separate context of each guideline and the ESC intervention prerequisites.
 blocks:
   - id: decision-markers
     type: threshold-list

@@ -80,6 +80,7 @@ describe('superseded', () => {
     expect(sectionOf('superseded').history).toEqual([
       {
         label: 'EROA',
+        qualifier: 'moderate',
         text: '≥ 0.35 cm²',
         source: 'Fixture ASE 2014 (2014)',
         status: 'superseded',

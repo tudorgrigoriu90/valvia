@@ -6,8 +6,22 @@ parent: right-ventricle
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-19'
 blocks:
+  - id: method
+    type: criteria-checklist
+    tag: CRIT
+    title: 'RV-focused apical four-chamber measurements (end-diastole)'
+    criteria:
+      - text: 'RVD1: basal internal diameter, measured just below and parallel to the tricuspid annular plane.'
+        citation: { source: ase-2025-right-heart, locator: { table: '2', page: '148' } }
+      - text: 'RVD1 index: RVD1 divided by body surface area; retain the published indexed unit.'
+        citation: { source: ase-2025-right-heart, locator: { table: '1', page: '145' } }
+      - text: 'RVD2: mid-cavity diameter, halfway between the annular plane and apex, parallel to the annulus.'
+        citation: { source: ase-2025-right-heart, locator: { table: '2', page: '148' } }
+      - text: 'RVD3: long-axis distance from the midpoint just below the tricuspid annulus to the RV apex; avoid foreshortening. RV volumes use 3D echocardiography.'
+        citation: { source: ase-2025-right-heart, locator: { table: '2', page: '148' } }
   - id: normal-values
     type: normal-range-table
     tag: NORM
@@ -235,16 +249,6 @@ blocks:
           locator:
             table: '8'
             page: '20'
-  - id: method
-    type: note
-    tag: METH
-    title: Measurement
-    text: Measure RV linear dimensions in a dedicated RV-focused apical view; RV volumes require 3D echocardiography.
-    citation:
-      source: ase-eacvi-2015-chamber-quantification
-      locator:
-        table: '7'
-        page: '19'
   - id: ase-2025-grading
     type: grading-table
     tag: GRADE

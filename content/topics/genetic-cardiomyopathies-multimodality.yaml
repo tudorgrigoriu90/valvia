@@ -1,0 +1,110 @@
+id: genetic-cardiomyopathies-multimodality
+ref: '6.11'
+slug: genetic-cardiomyopathies-multimodality
+title: Genetic cardiomyopathies — multimodality imaging
+parent: cardiomyopathies-and-heart-failure
+order: 10
+population: adult
+wave: W1
+status: draft
+seeAlso:
+  [
+    hcm-diagnostic-wall-thickness,
+    hcm-lvot-obstruction,
+    dilated-non-dilated-lv-cardiomyopathy,
+    arrhythmogenic-cardiomyopathy,
+    restrictive-cardiomyopathy-and-amyloidosis,
+    takotsubo-fabry-sarcoidosis,
+    lv-hypertrabeculation,
+  ]
+blocks:
+  - id: initial-assessment
+    type: note
+    tag: METH
+    title: 'Phenotype-first assessment'
+    text: 'For suspected inherited myocardial disease, establish a family history and symptoms, ECG and baseline TTE. Consider three entry phenotypes: increased wall thickness, LV dilatation or impaired systolic function, and ventricular arrhythmia disproportionate to structural findings. CMR adds chamber quantification and tissue characterization. Genetic and clinical evaluation, not imaging alone, establishes the etiology.'
+    citation:
+      { source: ase-2026-genetic-cardiomyopathies, locator: { page: '1105–1106', section: 'Initial evaluation' } }
+  - id: hcm
+    type: note
+    tag: CRIT
+    title: 'Hypertrophic cardiomyopathy'
+    text: 'In adults, unexplained maximal LV wall thickness of at least 15 mm supports HCM; 13–14 mm may be diagnostic in the context of affected relatives or a positive genetic test. TTE establishes morphology and obstruction; assess LVOT gradients at rest and with provocation (obstruction at ≥30 mmHg), mitral valve systolic anterior motion and MR. CMR identifies scar and better defines segments difficult to assess by echo. Severe hypertrophy, impaired EF, apical aneurysm and substantial scar are important risk markers, not standalone device indications.'
+    citation: { source: ase-2026-genetic-cardiomyopathies, locator: { page: '1114–1115', section: 'HCM key points' } }
+  - id: fabry
+    type: note
+    tag: METH
+    title: 'Fabry disease'
+    text: 'Possible clues include concentric thickening, RV wall thickening, enlarged papillary muscles, thickened valve leaflets and reduced inferobasal longitudinal strain. CMR can show low native T1, basal inferolateral scar and regional T2 elevation suggesting inflammation. These patterns are not specific; confirm with disease-appropriate biochemical and genetic assessment.'
+    citation:
+      { source: ase-2026-genetic-cardiomyopathies, locator: { page: '1121–1122', section: 'Fabry disease key points' } }
+  - id: glycogen-storage
+    type: note
+    tag: METH
+    title: 'Glycogen storage cardiomyopathies'
+    text: 'TTE tracks thickening and systolic or diastolic function. CMR may help distinguish myocardial patterns: concentric hypertrophy and mid-wall fibrosis in Pompe, profound hypertrophy and septal-sparing scar in Danon, and hypertrophy with conduction disease in PRKAG2 syndrome. Use genotype and clinical findings to interpret imaging and plan individualized follow-up.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1124', section: 'Glycogen storage diseases key points' },
+      }
+  - id: mucopolysaccharidosis
+    type: note
+    tag: METH
+    title: 'Mucopolysaccharidoses'
+    text: 'Progressive valve disease, apparent LV hypertrophy, chamber dilatation and reduced function may reflect glycosaminoglycan storage. Echo and strain support longitudinal follow-up; CT and CMR complement assessment of aortic or coronary involvement. Coronary disease may be present even when standard angiography underestimates diffuse involvement.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1125', section: 'Mucopolysaccharidoses key points' },
+      }
+  - id: friedreich
+    type: note
+    tag: METH
+    title: 'Friedreich ataxia and mitochondrial disease'
+    text: 'Friedreich ataxia commonly produces concentric thickening with initially preserved EF and potential late systolic impairment. Genetic confirmation is required; annual TTE tracks LV wall thickness, filling and EF, and CMR adds accurate mass, EF and myocardial fibrosis assessment. Mitochondrial disorders can likewise show progressive myocardial thickening and dysfunction; interpret in their systemic and genetic context.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1125–1127', section: 'Mitochondrial disease and FRDA' },
+      }
+  - id: attrv
+    type: note
+    tag: CRIT
+    title: 'Hereditary transthyretin amyloidosis'
+    text: 'Increased LV and RV wall thickness, valvular or interatrial septal thickening, restrictive filling, low tissue Doppler velocities, relative apical strain sparing and effusion raise suspicion but are not diagnostic. Exclude a monoclonal process with serum free light chains and serum and urine immunofixation before attributing positive bone-tracer scintigraphy to ATTR; use multimodality imaging and TTR genetic testing in the appropriate diagnostic pathway.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1127–1132', section: 'Variant transthyretin amyloidosis' },
+      }
+  - id: dcm
+    type: note
+    tag: METH
+    title: 'Familial dilated cardiomyopathy'
+    text: 'Exclude loading conditions and coronary disease as the sole explanation for dilatation and impaired systolic function. Serial TTE, including GLS, can identify subtle progression. CMR helps resolve borderline or discordant studies and evaluates fibrosis distribution and arrhythmic risk; genetic context modifies surveillance. First-degree relatives of affected probands should receive ECG and echo; subsequent follow-up depends on genotype, age, phenotype and symptoms.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1134–1135', section: 'DCM key points and recommendations' },
+      }
+  - id: acm
+    type: note
+    tag: METH
+    title: 'Arrhythmogenic cardiomyopathy'
+    text: 'Assess both ventricles; LV-predominant and biventricular disease are recognized in addition to classical ARVC. The 2024 European Task Force criteria incorporate contrast CMR tissue characterization and LV criteria as well as sex- and athlete-adjusted volumes. Combine ventricular morphology and regional function with scar, ECG, arrhythmias, pedigree and genetics; no single imaging finding establishes the diagnosis.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1139–1140', section: 'Arrhythmogenic cardiomyopathy key points' },
+      }
+  - id: hypertrabeculation
+    type: note
+    tag: CRIT
+    title: 'Excessive LV trabeculation'
+    text: 'Jenni echo criteria use a noncompacted-to-compacted ratio >2 in end-systolic short-axis imaging; Petersen CMR criteria use >2.3 at end-diastole. These modality- and phase-specific measurements are not interchangeable. Isolated hypertrabeculation can occur with pregnancy, athletic adaptation and altered loading and is a morphological trait, not by itself a cardiomyopathy diagnosis. Seek accompanying dysfunction, dilation, hypertrophy or other clinical evidence.'
+    citation:
+      {
+        source: ase-2026-genetic-cardiomyopathies,
+        locator: { page: '1140–1141', section: 'Excessive trabeculation key points' },
+      }

@@ -27,6 +27,16 @@
       },
       "uniqueItems": true
     },
+    "formerPaths": {
+      "description": "Previous complete site-relative paths after a taxonomy move or consolidation. Redirects preserve existing links.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+$",
+        "x-format-name": "a complete relative topic path such as old-category/topic/"
+      }
+    },
     "title": {
       "$ref": "common.schema.json#/$defs/text"
     },
@@ -76,6 +86,17 @@
         "$ref": "common.schema.json#/$defs/id"
       },
       "uniqueItems": true
+    },
+    "comparisonPresentation": {
+      "description": "SME-approved presentation of source differences. Keep numerical data and citation records unchanged except explicit unit normalization.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "explanation"],
+      "properties": {
+        "mode": { "enum": ["overview", "contextual"] },
+        "explanation": { "$ref": "common.schema.json#/$defs/longText" },
+        "preferEsc": { "type": "boolean" }
+      }
     },
     "blocks": {
       "description": "Content blocks of a leaf node, in display order. Only leaves have blocks; nodes without published blocks are hidden.",

@@ -4,3 +4,4 @@ abbreviation: RVD1 index
 quantity: indexed-length
 unit: 'cm/m²'
 modalities: [Echo]
+method: 'Basal RV diameter divided by body surface area.'

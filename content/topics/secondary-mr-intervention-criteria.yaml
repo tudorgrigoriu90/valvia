@@ -9,59 +9,76 @@ wave: W1
 status: draft
 blocks:
   - id: teer-outcome-criteria
-    type: threshold-list
-    tag: CRIT
-    title: 'Ventricular SMR: echo criteria predicting benefit from M-TEER (Table 7)'
-    values:
-      - parameter: lvef
-        context: feasibility
-        grade: Favourable
-        operator: range
-        min: 20
-        max: 50
-        unit: '%'
-        modality: Echo
-        population: { ageGroup: adult }
-        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - parameter: lvesd
-        context: feasibility
-        grade: Favourable
-        operator: '<='
-        value: 70
-        unit: mm
-        modality: Echo
-        population: { ageGroup: adult }
-        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - parameter: spap
-        context: feasibility
-        grade: Favourable
-        operator: '<='
-        value: 70
-        unit: mmHg
-        modality: Echo
-        population: { ageGroup: adult }
-        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-  - id: other-table-7-criteria
     type: criteria-checklist
     tag: CRIT
-    title: 'Additional clinical predictors in Table 7 (interpret with the Heart Team)'
+    title: 'Criteria predicting outcome improvement in severe ventricular SMR (Table 7)'
     criteria:
-      - text: 'Anatomy deemed suitable for M-TEER'
+      - text: 'Valve anatomy suitable for mitral TEER.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'NYHA class II or higher despite optimised GDMT and CRT if indicated'
+      - text: 'NYHA class II or greater.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'At least one HF hospitalisation in the past year, or BNP ≥300 pg/mL or NT-proBNP ≥1000 pg/mL'
+      - text: 'Left ventricular ejection fraction'
+        values:
+          - {
+              parameter: lvef,
+              context: feasibility,
+              grade: Favourable,
+              operator: range,
+              min: 20,
+              max: 50,
+              unit: '%',
+              modality: Echo,
+              population: { ageGroup: adult },
+              citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } },
+            }
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'No severe RV dysfunction'
+      - text: 'LV end-systolic diameter'
+        values:
+          - {
+              parameter: lvesd,
+              context: feasibility,
+              grade: Favourable,
+              operator: '<=',
+              value: 70,
+              unit: mm,
+              modality: Echo,
+              population: { ageGroup: adult },
+              citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } },
+            }
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'No stage D or advanced HF'
+      - text: 'One or more HF admissions in the preceding year, or BNP ≥300 pg/mL or NT-proBNP ≥1000 pg/mL.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'No CAD requiring revascularisation'
+      - text: 'Systolic pulmonary artery pressure'
+        values:
+          - {
+              parameter: spap,
+              context: feasibility,
+              grade: Favourable,
+              operator: '<=',
+              value: 70,
+              unit: mmHg,
+              modality: Echo,
+              population: { ageGroup: adult },
+              citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } },
+            }
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'No severe aortic or tricuspid valve disease'
+      - text: 'No severe RV dysfunction.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
-      - text: 'No hypertrophic, restrictive or infiltrative cardiomyopathy'
+      - text: 'No advanced HF (stage D).'
         citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No coronary disease requiring revascularisation.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'No severe aortic or tricuspid valve disease.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+      - text: 'Absence of hypertrophic, restrictive or infiltrative cardiomyopathy.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: '7', page: '4678' } }
+  - id: other-table-7-criteria
+    type: note
+    tag: METH
+    title: Interpreting Table 7
+    text: >-
+      The guideline presents all 11 predictors together without a weighted score or statement that every item is necessary for any clinical benefit. Section 9.2.4.2 reports evidence of symptom and quality-of-life benefit even among selected patients outside the predictors. However, the Class I recommendation has separate formal eligibility conditions, including fulfilling specific clinical and echocardiographic criteria, and LVEF <50%. Do not infer Class I from any single predictor, assign a score, or assume patients outside the predictors cannot benefit. NYHA II–IV describes persistent symptoms in section 9.2.4.2 after its 2026 correction (doi:10.1093/eurheartj/ehag625); the displayed Table 7 retains the EHJ edition's ≥II criterion.
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.2', table: '7', page: '4678' } }
   - id: surgical-repair-limit
     type: threshold-list
     tag: CRIT
@@ -78,11 +95,18 @@ blocks:
           ['Above this, reverse remodelling after annuloplasty is limited and MV replacement is usually required.']
         citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.2', page: '4678' } }
   - id: recommendations
-    type: note
+    type: criteria-checklist
     tag: CRIT
-    title: Recommendations for ventricular SMR
-    text: 'TEER is recommended (Class I) in haemodynamically stable symptomatic patients with LVEF below 50% and persistent severe ventricular SMR despite optimised GDMT and CRT, who meet the Table 7 criteria; it may be considered (Class IIb) for symptom relief in selected patients not meeting them, after evaluation for LVAD or transplant. MV surgery is recommended with CABG for severe ventricular SMR (Class I), and may be considered for moderate SMR at CABG or when TEER is unsuitable (Class IIb). Follow up every 3–6 months after intervention.'
-    citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+    title: 'Recommendations for ventricular SMR'
+    criteria:
+      - text: 'Class I: in haemodynamically stable symptomatic patients with LVEF <50%, severe ventricular SMR persisting despite optimised GDMT and CRT if indicated, and appropriate clinical and echo selection criteria, TEER is recommended.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+      - text: 'Class IIb: TEER may be considered for symptom relief in selected patients outside the criteria after assessment for LVAD or transplantation.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+      - text: 'Class I: MV surgery with CABG in severe ventricular SMR. Class IIb: MV surgery may be considered for moderate SMR at CABG or where TEER is unsuitable.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+      - text: 'After intervention, follow up every 3–6 months according to HF stage.'
+        citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
   - id: algorithm
     type: algorithm-reference
     tag: ALG

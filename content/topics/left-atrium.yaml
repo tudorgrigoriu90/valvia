@@ -83,3 +83,126 @@ blocks:
       locator:
         table: '4'
         page: 25–26
+  - id: la-ap-diameter-normal
+    type: normal-range-table
+    tag: NORM
+    title: 'LA anteroposterior diameter (PLAX): normal ranges'
+    values:
+      - parameter: la-diameter
+        context: normal-range
+        operator: range
+        min: 2.7
+        max: 3.8
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation:
+          { source: ase-eacvi-2015-chamber-quantification, locator: { table: 'Supplemental 9', page: '39.e14' } }
+      - parameter: la-diameter
+        context: normal-range
+        operator: range
+        min: 3.0
+        max: 4.0
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        citation:
+          { source: ase-eacvi-2015-chamber-quantification, locator: { table: 'Supplemental 9', page: '39.e14' } }
+  - id: la-ap-diameter-method
+    type: note
+    tag: METH
+    title: 'How to measure LA AP diameter'
+    text: 'Measure from leading edge to leading edge at maximal LA size in parasternal long axis at the level of the aortic sinuses, perpendicular to the aortic root long axis. AP diameter alone may underrepresent an asymmetric LA; maximum indexed LA volume remains preferred for assessing LA enlargement. The 2015 update retained normal AP ranges but did not republish abnormal severity partitions.'
+    citation: { source: ase-eacvi-2015-chamber-quantification, locator: { table: '12', page: '25–26' } }
+  - id: la-ap-diameter-historical-grading
+    type: grading-table
+    tag: GRADE
+    title: 'Historical LA AP diameter severity partitions (ASE 2005 Table 9)'
+    grades: ['Normal range', 'Mildly abnormal', 'Moderately abnormal', 'Severely abnormal']
+    values:
+      - parameter: la-diameter
+        context: grading
+        grade: Normal range
+        operator: range
+        min: 2.7
+        max: 3.8
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Mildly abnormal
+        operator: range
+        min: 3.9
+        max: 4.2
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Moderately abnormal
+        operator: range
+        min: 4.3
+        max: 4.6
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Severely abnormal
+        operator: '>='
+        value: 4.7
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: female }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Normal range
+        operator: range
+        min: 3
+        max: 4
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Mildly abnormal
+        operator: range
+        min: 4.1
+        max: 4.6
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Moderately abnormal
+        operator: range
+        min: 4.7
+        max: 5.2
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        caveats:
+          [
+            'Historical table overlaps at exactly 5.2 cm; no unique grade is stated at equality. Prefer indexed LA volume.',
+          ]
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }
+      - parameter: la-diameter
+        context: grading
+        grade: Severely abnormal
+        operator: '>='
+        value: 5.2
+        unit: cm
+        modality: Echo
+        population: { ageGroup: adult, sex: male }
+        caveats:
+          [
+            'Historical table overlaps at exactly 5.2 cm; no unique grade is stated at equality. Prefer indexed LA volume.',
+          ]
+        citation: { source: ase-2005-chamber-quantification, locator: { table: '9', page: '1456' } }

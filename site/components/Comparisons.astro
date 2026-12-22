@@ -3,15 +3,21 @@ import type { Comparison } from '../../core/view/leaf';
 
 interface Props {
   comparisons: Comparison[];
+  explanation?: string;
+  preferEsc?: boolean;
 }
-const { comparisons } = Astro.props;
+const { comparisons, explanation, preferEsc = false } = Astro.props;
 ---
 
-{comparisons.length > 0 && (
+{(comparisons.length > 0 || explanation !== undefined) && (
   <div class="comparisons">
     <p class="comparisons__title">
-      <span aria-hidden="true">≠</span> Differs between sources: values shown side by side, none is preferred.
+      <span aria-hidden="true">≠</span> Differs between sources:{' '}
+      {preferEsc
+        ? 'ESC cut-off values preferred for European practice; source-specific context remains essential.'
+        : 'values shown side by side, none is preferred.'}
     </p>
+    {explanation !== undefined && <p>{explanation}</p>}
     {comparisons.map((comparison) => (
       <dl class="comparison">
         <dt>{comparison.label}</dt>

@@ -564,8 +564,15 @@ blocks:
         population: { ageGroup: adult }
         citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
   - id: esc-qualitative
-    type: note
+    type: criteria-checklist
     tag: CRIT
     title: 'Qualitative and other signs of severe MR (ESC/EACTS 2025)'
-    text: 'Qualitative: flail leaflet, large coaptation defect or severe tenting; large central jet; large holosystolic flow convergence zone. Semi-quantitative: systolic flow reversal in the pulmonary veins. CMR is an alternative to quantify regurgitant volume and fraction when echo measurements are inconclusive or discordant.'
-    citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+    criteria:
+      - text: 'Valve anatomy: flail segment, markedly impaired coaptation, or severe leaflet tenting.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - text: 'Colour Doppler: broad central jet and large flow convergence throughout systole.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - text: 'Semi-quantitative Doppler: systolic pulmonary venous flow reversal.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }
+      - text: 'If echo measurements remain discordant or inconclusive, CMR can quantify regurgitant volume and fraction.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '10', page: '4672' } }

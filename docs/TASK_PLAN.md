@@ -444,6 +444,7 @@ The product owner supplied an external pre-launch audit ([verbatim](safety/audit
 | CH-133 | Audit 20: size-aware model search with a row anchor | 0 | done | |
 | CH-134 | Audit 21: draft label on every recommendation class; release-manifest proposal (PO-12) | 0 | done | Gating itself awaits product-owner decision PO-12 |
 | CH-135 | Consolidated December 22 audit and outstanding follow-up, IE pathway and supplemental prosthetic catalogue | 0 | done | Draft deployment authorised by product owner; clinical review and PO-12 pending |
+| CH-136 | Resolve outstanding SME GitHub instructions, preserving source provenance and review status per revision | 0 | done | Engineering fixes and eligible clinical review labels; renewed SME review still required on amended topics |
 
 ## Go-live follow-ups (found in TS-08.8)
 
@@ -699,3 +700,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-20 | CH-134 | Audit 21: on draft topics every recommendation class (decision tree card and whole algorithm) carries "Not yet clinically reviewed"; release-manifest options A/B/C written up as decision PO-12 in the audit disposition | `CH-134: label recommendation classes on draft topics` |
 
 | 2026-12-22 | CH-135 | Reconcile prior audits, implement residual safety and usability fixes, new clinical context and safeguards, parallel IE indications, source-verified draft supplemental prosthetic catalogue, regression tests | `CH-135: implement consolidated draft audit corrections` |
+
+| 2026-12-22 | CH-136 | Implement open issue instructions: taxonomy redirects, reviewed topic statuses, source-specific comparisons, CIED diagnostic pathway, valve imaging, corrected sources and draft prosthetics/genetic cardiomyopathy additions | `CH-136: resolve outstanding SME issue instructions` |

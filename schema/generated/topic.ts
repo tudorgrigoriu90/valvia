@@ -815,6 +815,10 @@ export interface TopicNode {
    */
   formerSlugs?: string[];
   /**
+   * Previous complete site-relative paths after a taxonomy move or consolidation. Redirects preserve existing links.
+   */
+  formerPaths?: string[];
+  /**
    * Non-empty single-line text.
    */
   title: string;
@@ -854,6 +858,17 @@ export interface TopicNode {
    * Items: Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */
   seeAlso?: string[];
+  /**
+   * SME-approved presentation of source differences. Keep numerical data and citation records unchanged except explicit unit normalization.
+   */
+  comparisonPresentation?: {
+    mode: 'overview' | 'contextual';
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    explanation: string;
+    preferEsc?: boolean;
+  };
   /**
    * Content blocks of a leaf node, in display order. Only leaves have blocks; nodes without published blocks are hidden.
    */

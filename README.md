@@ -14,19 +14,18 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-135: consolidated December 22 audit implementation (draft clinical content) |
+| Last completed task | CH-136: resolve outstanding SME GitHub issue instructions |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 ## Waiting on the product owner
 
-Everything Claude can do without you is done; these need a person (details in [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md)):
+Outstanding human review and configuration decisions (details in [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md)):
 
 - **SME comment handler:** the Claude scheduled task exists but is switched off because its model needs usage credits;
   turn it back on (or pick another model) under scheduled tasks in Claude ([runbook](docs/runbooks/sme-comments.md)).
-- **Erratum texts:** issues #3–#5 and #7–#12 need the correction text pasted (the publisher blocks automated access).
-- **SME questions:** issue #13 (prosthetic catalogue grouping and odd printed values).
-- **Source PDFs** for the 26 empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
+- **Clinical review:** amended clinical topics and the new Hancock II/homograft observations (issue #13) need fresh SME review. See the [December 22 issue disposition](docs/safety/sme-issues-2026-12-22.md).
+- **Source PDFs** for remaining empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).
 - **Analytics and search engines:** create the Cloudflare Web Analytics site and set the repository variable
@@ -93,6 +92,7 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Units and conversions](docs/units.md)
 - [Testing guide](docs/testing.md)
 - [Hazard log](docs/safety/hazard-log.md)
+- [December 22 SME issue disposition](docs/safety/sme-issues-2026-12-22.md)
 - [December 22 clinical audit disposition](docs/safety/audit-2026-12-22-disposition.md) (not clinically reviewed)
 - [Follow-up audit engineering disposition 2026-12-21](docs/safety/audit-2026-12-21-followup-disposition.md) (clinical review pending)
 - [Pre-launch audit 2026-12-20](docs/safety/audit-2026-12-20.md) and its [disposition](docs/safety/audit-2026-12-20-disposition.md) (restore point: commit `4359f82`)

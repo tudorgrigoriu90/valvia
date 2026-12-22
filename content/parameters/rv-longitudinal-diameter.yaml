@@ -4,3 +4,4 @@ abbreviation: RVD3
 quantity: length
 unit: mm
 modalities: [Echo]
+method: 'End-diastolic RV-focused apical view; midpoint beneath tricuspid annulus to RV apex, avoiding foreshortening.'

@@ -51,6 +51,12 @@ Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitatio
 21. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, severe** → How many specific criteria for severe AR are present? **2–3 criteria** → Perform quantitative methods whenever possible to refine assessment. Result? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
 22. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Poor TTE quality, low confidence in the Doppler parameters, or discordant data** ⇒ **Indeterminate AR**
 
+### ESC/EACTS 2025 Figure 4 · Integrative imaging assessment of AR
+
+Topic `aortic-regurgitation-severity-grading` (draft) · ESC/EACTS VHD 2025, Figure 4, p. 4659 · 1 pathways
+
+1. ⇒ **Integrate severity, mechanism, ventricular response and aortic findings**
+
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
 Topic `aortic-stenosis-discordant-grading` (draft) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
@@ -112,7 +118,7 @@ Topic `cardiac-tamponade` (draft) · ESC myocarditis & pericarditis 2025, Figure
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `classical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
+Topic `classical-low-flow-low-gradient-as` (published) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
 
 1. Vmax ≥4 m/s and mean PG ≥40 mmHg? **Yes** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Vmax ≥4 m/s and mean PG ≥40 mmHg? **Yes** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Reversible high flow? **Yes** ⇒ **Reassess under normal flow**
@@ -238,6 +244,18 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 11. ESC 2023 diagnostic criteria for IE **Possible** → Reclassify with the ESC 2023 criteria **Assessment incomplete** ⇒ ⛔ no conclusion: **Classification remains incomplete**
 12. ESC 2023 diagnostic criteria for IE **Rejected** ⇒ **IE rejected**
 
+### ESC 2023 algorithm for diagnosis of CIED-associated IE (Figure 7)
+
+Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 7, p. 3974 · 7 pathways
+
+1. Classification using the ESC 2023 diagnostic criteria **Definite** ⇒ **Definite CIED-associated IE**
+2. Classification using the ESC 2023 diagnostic criteria **Possible** → Reassess the diagnostic classification after further work-up **Definite** ⇒ **Definite CIED-associated IE**
+3. Classification using the ESC 2023 diagnostic criteria **Possible** → Reassess the diagnostic classification after further work-up **Rejected** ⇒ **CIED-associated IE rejected by the clinical assessment**
+4. Classification using the ESC 2023 diagnostic criteria **Possible** → Reassess the diagnostic classification after further work-up **Still possible** ⇒ ⛔ no conclusion: **CIED-associated IE remains possible**
+5. Classification using the ESC 2023 diagnostic criteria **Possible** → Reassess the diagnostic classification after further work-up **Assessment incomplete** ⇒ ⛔ no conclusion: **Assessment remains incomplete**
+6. Classification using the ESC 2023 diagnostic criteria **Rejected** ⇒ **CIED-associated IE rejected by the clinical assessment**
+7. Classification using the ESC 2023 diagnostic criteria **Assessment incomplete** ⇒ ⛔ no conclusion: **Assessment remains incomplete**
+
 ### Proposed surgical timing for left-sided infective endocarditis (ESC 2023, Figure 10, with Valvia adaptation)
 
 Topic `endocarditis-surgical-thresholds` (draft) · ESC endocarditis 2023, Figure 10, p. 3988 · 15 pathways
@@ -328,7 +346,7 @@ Topic `mitral-stenosis-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, F
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `paradoxical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
+Topic `paradoxical-low-flow-low-gradient-as` (published) · ESC/EACTS VHD 2025, Figure 6, p. 4664 · 10 pathways
 
 1. Vmax ≥4 m/s and mean PG ≥40 mmHg? **Yes** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Vmax ≥4 m/s and mean PG ≥40 mmHg? **Yes** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Reversible high flow? **Yes** ⇒ **Reassess under normal flow**
@@ -521,4 +539,3 @@ Topic `tr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 31,
 |---|---|---|
 | `atrial-secondary-mr#algorithm` | Criteria for the diagnosis of atrial secondary MR (ESC/EACTS 2025, Figure 12) | ESC/EACTS VHD 2025, Figure 12, p. 4676 |
 | `pericarditis-and-myopericarditis#lake-louise` | CMR diagnostic criteria: updated Lake Louise criteria (ESC 2025, Figure 4) | ESC myocarditis & pericarditis 2025, Figure 4, p. 3965 |
-| `tavi-imaging#factors-figure` | Factors to consider when selecting the mode of intervention for AS (ESC/EACTS 2025, Figure 9) | ESC/EACTS VHD 2025, Figure 9, p. 4669 |

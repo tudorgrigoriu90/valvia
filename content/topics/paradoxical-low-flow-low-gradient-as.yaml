@@ -6,7 +6,12 @@ parent: aortic-stenosis
 order: 2
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: 2026-12-22
+comparisonPresentation:
+  mode: overview
+  explanation: >-
+    EACVI/ASE 2017 identifies low flow at SVi <35 mL/m²; ESC/EACTS 2025 uses ≤35 mL/m², with normal-flow low-gradient AS at >35 mL/m² and preserved EF. Figure 6 gives 58 mL/m² as the upper normal-flow limit. ASE/EACVI 2017 lists a mean gradient of 30–40 mmHg and AVA ≤0.8 cm² as supportive features increasing the likelihood of severe AS in discordant cases; these are not the same as the ESC 2025 definition (mean gradient <40 mmHg and AVA ≤1 cm²). The 2017 calcium thresholds use ≥2000 AU in men and ≥1200 AU in women for likely severe AS, whereas ESC 2025 uses >2000 and >1200 AU respectively. The 2017 very likely thresholds are ≥3000/≥1600 AU; ESC 2025 describes >3000/>1600 AU as very specific. Interpret calcium with the clinical and morphologic setting.
 blocks:
   - id: definition
     type: threshold-list

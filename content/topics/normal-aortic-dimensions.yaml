@@ -1,13 +1,13 @@
 id: normal-aortic-dimensions
 ref: '10.1'
 slug: normal-aortic-dimensions
+formerPaths: [chamber-size-and-function/aortic-root-and-ascending-aorta/]
 title: Normal aortic dimensions
 parent: aortic-disease
 order: 0
 population: adult
 wave: W2
 status: draft
-seeAlso: [aortic-root-and-ascending-aorta]
 blocks:
   - id: aortic-root-by-age
     type: normal-range-table

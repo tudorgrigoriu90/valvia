@@ -6,7 +6,8 @@ parent: chamber-size-and-function
 order: 3
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-19'
 blocks:
   - id: ra-size-grading
     type: grading-table

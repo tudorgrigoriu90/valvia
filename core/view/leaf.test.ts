@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Parameter } from '../../schema/generated/parameter';
 import type { SourceDocument } from '../../schema/generated/source';
 import type { ContentBundle, LoadedBlock, LoadedTopic, LoadedValue } from '../content/types';
-import { differingValues, leafView } from './leaf';
+import { differingValues, leafView, pageComparisons, uniqueComparisonEntries } from './leaf';
 
 const src = (
   id: string,
@@ -120,5 +120,40 @@ describe('leafView (TS-04.7.2)', () => {
     const [section] = leafView(topic([list('a', [ase, esc])]), { ...bundle, sources });
     expect(section === undefined ? [] : [...differingValues(section)]).toEqual([ase, esc]);
     expect(section?.comparisons[0]?.entries.map((e) => e.source)).toEqual(['ASE 2025 (2025)', 'esc (2025)']);
+  });
+});
+
+describe('SME issues #40–42: comparison overview', () => {
+  it('deduplicates repeated display values from the same society but preserves independent sources and values', () => {
+    const entries = [
+      { source: 'ASE', display: '< 1.0 cm²' },
+      { source: 'ESC', display: '≤ 1 cm²' },
+      { source: 'ESC', display: '≤ 1 cm²' },
+      { source: 'ESC', display: '> 1 cm²' },
+    ];
+    expect(uniqueComparisonEntries(entries)).toEqual([entries[0], entries[1], entries[3]]);
+  });
+  it('consolidates exact comparison rows across blocks while preserving row markers', () => {
+    const sources = new Map([...SOURCES, ['esc', src('esc', 'current', 2025, { issuers: ['ESC'] })]]);
+    const a = value('new', '14');
+    const b = value('esc', '15');
+    const sections = leafView(topic([list('a', [a]), list('b', [b, b])]), { ...bundle, sources });
+    expect(pageComparisons(sections)).toHaveLength(1);
+    expect(pageComparisons(sections)[0]?.entries).toHaveLength(2);
+    expect(sections.every((section) => section.differs.every(Boolean))).toBe(true);
+  });
+});
+
+it('retains the grade, sex and caveats on historical clinical values', () => {
+  const historical = {
+    ...value('old', '13'),
+    grade: 'Moderately abnormal',
+    population: { ageGroup: 'adult', sex: 'male' },
+    caveats: ['Boundary overlap in the historical table.'],
+  } as LoadedValue;
+  const [section] = leafView(topic([list('a', [historical])]), bundle);
+  expect(section?.history[0]).toMatchObject({
+    qualifier: 'Moderately abnormal · Male',
+    caveats: ['Boundary overlap in the historical table.'],
   });
 });

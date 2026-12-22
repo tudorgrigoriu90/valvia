@@ -11,7 +11,7 @@ blocks:
   - id: key-criteria
     type: threshold-list
     tag: CRIT
-    title: Key criteria for atrial secondary MR (all required)
+    title: Key criteria — atrial SMR (use together; LV dimension or volume are alternatives)
     values:
       - parameter: lvef
         context: diagnostic-criterion
@@ -74,12 +74,57 @@ blocks:
         modality: Echo
         population: { ageGroup: adult }
         citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
-  - id: supportive-features
-    type: note
+  - id: key-criteria-ventricular
+    type: criteria-checklist
     tag: CRIT
-    title: Supportive features and pitfalls
-    text: 'Typical echo findings are normal leaflet morphology and motion, planar coaptation and a central jet. A history of atrial fibrillation or HFpEF supports the diagnosis. In advanced stages, late LV damage from volume overload can make atrial and ventricular SMR criteria overlap.'
-    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.3', page: '4676' } }
+    title: 'Key criteria — ventricular SMR'
+    criteria:
+      - text: 'LVEF <50%, with or without regional ventricular wall-motion abnormalities.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'Restricted leaflet motion caused by tethering.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'Leaflets have normal morphology; the regurgitant jet may be central or eccentric.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+  - id: supportive-features
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Additional echocardiographic criteria — atrial SMR'
+    criteria:
+      - text: 'Normal leaflet movement and leaflet morphology.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'Usually a central MR jet; planar leaflet coaptation commonly occurs.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'These supplementary echo signs may disappear in advanced stages and phenotypes may overlap after chronic volume loading damages the LV.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+  - id: supportive-ventricular
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Additional echocardiographic criteria — ventricular SMR'
+    criteria:
+      - text: 'LV dilatation.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'LA enlargement.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'Widened mitral annulus.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+  - id: clinical-atrial
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Additional clinical criteria — atrial SMR'
+    criteria:
+      - text: 'History of AF.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'HFpEF.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+  - id: clinical-ventricular
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Additional clinical criteria — ventricular SMR'
+    criteria:
+      - text: 'Ischaemic heart disease.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
+      - text: 'Dilated cardiomyopathy.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '12', page: '4676' } }
   - id: management
     type: note
     tag: CRIT

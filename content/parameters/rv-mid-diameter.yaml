@@ -4,3 +4,4 @@ abbreviation: RVD2
 quantity: length
 unit: mm
 modalities: [Echo]
+method: 'End-diastolic RV-focused apical view; halfway between tricuspid annular plane and RV apex.'

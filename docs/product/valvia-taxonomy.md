@@ -54,7 +54,7 @@
   - 1.3.1 RV dimensions: basal, mid, longitudinal, RVOT, wall thickness `NORM`
   - 1.3.2 RV systolic function: TAPSE, S′, FAC, RV free-wall strain, 3D RVEF `NORM`
 - **1.4 Right atrium:** area, volume index `NORM`
-- **1.5 Aortic root & ascending aorta:** normal dimensions → see 10.1 `NORM`
+- **1.5 Contrast echocardiography:** indications and administration safety `CRIT` `METH` (moved from 9.5 at SME request; aortic dimensions live in 10.1 only)
 - **1.6 Inferior vena cava & RA pressure estimation** `CRIT` `METH`
 - **1.7 Myocardial deformation (strain):** normal values, vendor considerations `NORM` `METH`
 - **1.8 Indexing & reference populations:** BSA (DuBois), sex / age / ethnicity-specific ranges `METH`
@@ -167,6 +167,7 @@
 - 6.8 Athlete's heart vs cardiomyopathy (grey zone) `NORM`
 - 6.9 Takotsubo, Fabry, sarcoidosis `CRIT`
 - 6.10 LVAD and temporary mechanical circulatory support `CRIT` `PROG` *(new, 10 Nov 2026)*
+- 6.11 Genetic cardiomyopathies — multimodality imaging `METH` *(ASE 2026, issue #17; draft)*
 
 ## 7. Pericardial disease (W1)
 
@@ -199,7 +200,7 @@
 - 9.2 Low-flow AS: dobutamine stress → see 3.1.1.2
 - 9.3 Exercise echo in valvular disease (MR, MS, AS, AR) `CRIT`
 - 9.4 Diastolic stress test → see 2.5
-- 9.5 Contrast echocardiography: indications `CRIT`
+- Contrast echocardiography → see 1.5 (cross-link, not a separate subtopic)
 - 9.6 Stress echo in cardiomyopathies, heart failure and the pulmonary circulation `CRIT` *(new, PO-5)*
 
 ## 10. Aortic disease (W2)

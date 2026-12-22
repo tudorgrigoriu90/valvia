@@ -38,14 +38,55 @@ blocks:
         category: challenging
         citation: { source: esc-eacts-2025-vhd, locator: { section: '8.5.1.2', page: '4668' } }
   - id: ct-role
-    type: note
-    tag: METH
-    title: Role of CT and TOE
-    text: 'Cardiac CT is the key tool for TAVI suitability and planning: annulus size, root and ascending aorta dimensions, extent and distribution of valve and LVOT calcium, coronary ostial heights, fluoroscopic projections and vascular access. TOE or CMR may be considered when CT is difficult to interpret or relatively contraindicated (e.g. renal failure). When life expectancy may exceed valve durability, CT analysis should anticipate a future valve-in-valve procedure.'
-    citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.3', page: '4663' } }
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Role of CT and TOE'
+    criteria:
+      - text: 'Cardiac CT is central for TAVI planning: size the annulus and aorta; map valve and LVOT calcium, coronary ostial heights, fluoroscopic views and vascular access.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.3', page: '4663' } }
+      - text: 'Consider TOE or CMR when CT is unsuitable or hard to interpret, for example in renal failure.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.3', page: '4663' } }
+      - text: 'When the expected lifespan may exceed valve durability, assess anatomical feasibility of a future valve-in-valve intervention on CT.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '8.2.3', page: '4663' } }
   - id: factors-figure
-    type: algorithm-reference
-    tag: ALG
-    title: Factors to consider when selecting the mode of intervention for AS (ESC/EACTS 2025, Figure 9)
-    citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
-    url: https://doi.org/10.1093/eurheartj/ehaf194
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Figure 9 · Age: factors favouring SAVR or TAVI'
+    criteria:
+      - text: 'Favours SAVR: age <70 years.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'Favours TAVI: age ≥70 years.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+  - id: factors-anatomic
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Figure 9 · Anatomic features'
+    criteria:
+      - text: 'Favours SAVR: difficult annular/LVOT calcification, bicuspid valve anatomy, annulus outside TAVI device sizing range, possible coronary obstruction.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'Favours TAVI: suitable femoral arterial access, porcelain aorta, patent bypass grafts, or severe chest wall deformity/scoliosis.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+  - id: factors-concomitant
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Figure 9 · Concomitant conditions'
+    criteria:
+      - text: 'Favours SAVR: relevant additional primary valve disease, complex coronary disease, aneurysmal aortic root or ascending aorta, or septal hypertrophy needing myectomy.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'Favours TAVI: substantial comorbidity or cardiac disease raising surgical risk, frailty, or prior chest radiation-related damage.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'LV thrombus and infective endocarditis are relative contraindications to TAVI, not comparison factors.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+  - id: factors-lifetime
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Figure 9 · Lifetime management'
+    criteria:
+      - text: 'The figure does not assign lifetime management to one preferred modality. Consider likely later procedures and their risks at the first replacement, especially when life expectancy exceeds anticipated valve durability.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'After SAVR: repeat operation risk.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'After TAVI: surgical transcatheter-valve removal may carry additional risk.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }
+      - text: 'Valve-in-valve TAVI: consider coronary obstruction, access to coronary arteries, and patient–prosthesis mismatch.'
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '9', page: '4669' } }

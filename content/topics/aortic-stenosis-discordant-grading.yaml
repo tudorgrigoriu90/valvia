@@ -265,3 +265,14 @@ blocks:
       notes:
         - >-
           AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress echocardiography; LVEF, left ventricular ejection fraction; LVOT, left ventricular outflow tract; PG, pressure gradient; SVi, stroke volume indexed to body surface area; TOE, transoesophageal echocardiography; TTE, transthoracic echocardiography; Vmax, peak transvalvular velocity.
+  - id: severe-as-endpoint-context
+    type: note
+    tag: METH
+    title: 'Severe AS endpoint: discordant high-gradient and mixed valve disease'
+    text: >-
+      When mean gradient is ≥40 mmHg and AVA exceeds 1 cm², ESC/EACTS 2025 treats discordant high-gradient AS as severe unless reversible high flow explains it. Confirm measurement validity and assess significant AR as a possible contributor to increased forward flow; a dimensionless index above 0.25 does not by itself settle severity. Combined moderate AS and AR can impose a severe haemodynamic load despite neither isolated lesion meeting all severe criteria. The guideline gives a separate intervention recommendation for this mixed phenotype (Recommendation Table 12); apply its specific clinical and haemodynamic conditions rather than assuming any high-flow state has identical prognosis or intervention eligibility. This is a Valvia clarification pending clinical review.
+    citation:
+      {
+        source: esc-eacts-2025-vhd,
+        locator: { section: '8.2.1 and 13.3.2', table: 'Recommendation Table 12', page: '4663, 4690' },
+      }

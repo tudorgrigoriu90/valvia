@@ -1,0 +1,355 @@
+id: mitral-medtronic-hancock-ii
+name: 'Medtronic Hancock II'
+manufacturer: 'Medtronic'
+model: 'Hancock II'
+position: mitral
+type: bioprosthetic-stented
+sizes:
+  - size: '25'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 5.7
+        sd: 3.21
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 3
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.7
+        sd: 0.26
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 3
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 73
+        sd: 10.4
+        unit: 'ms'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 3
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.44
+        sd: 0.59
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 3
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-mitral-vti-ratio
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.55
+        unit: '1'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 3
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+  - size: '27'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 7.4
+        sd: 2.59
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 10
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 2.0
+        sd: 0.31
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 10
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 91
+        sd: 16.9
+        unit: 'ms'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 10
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.51
+        sd: 0.32
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 10
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-mitral-vti-ratio
+        statistic: mean-sd
+        mean: 2.2
+        sd: 0.58
+        unit: '1'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 10
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+  - size: '29'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.3
+        sd: 2.06
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 18
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.23
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 18
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 69
+        sd: 16.8
+        unit: 'ms'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 18
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.8
+        sd: 0.69
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 18
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-mitral-vti-ratio
+        statistic: mean-sd
+        mean: 2.4
+        sd: 0.71
+        unit: '1'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 18
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+  - size: '31'
+    values:
+      - parameter: mitral-mean-gradient
+        statistic: mean-sd
+        mean: 6.8
+        sd: 2.17
+        unit: 'mmHg'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 5
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: mitral-peak-velocity
+        statistic: mean-sd
+        mean: 1.9
+        sd: 0.56
+        unit: 'm/s'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 5
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: pressure-half-time
+        statistic: mean-sd
+        mean: 87
+        sd: 16.2
+        unit: 'ms'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 5
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.58
+        sd: 0.31
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 5
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'
+      - parameter: prosthetic-mitral-vti-ratio
+        statistic: mean-sd
+        mean: 2.7
+        sd: 0.28
+        unit: '1'
+        modality: Echo
+        setting: 'Blauwet 2010: early postoperative TTE (all patients)'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Within 30 days'
+          reviewStatus: draft
+          groupN: 5
+        citation:
+          source: prosthetic-blauwet-2010
+          locator:
+            table: '1'

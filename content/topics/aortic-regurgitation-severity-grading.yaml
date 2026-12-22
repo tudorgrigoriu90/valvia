@@ -553,3 +553,140 @@ blocks:
           CW, continuous wave; EROA, effective regurgitant orifice area; LV, left ventricle; LVOT, LV outflow tract; PHT, pressure half-time; RF, regurgitant fraction; RVol, regurgitant volume; VC, vena contracta.
         - >-
           In the figure the indeterminate box (poor TTE quality or low confidence in measured Doppler parameters; discordant quantitative and qualitative parameters and/or clinical data) stands beside the flow; Valvia offers it as an answer to the first question and to the quantitation step.
+  - id: esc-severe-ar-qualitative
+    type: criteria-checklist
+    tag: CRIT
+    title: 'ESC/EACTS 2025: qualitative findings supporting severe AR'
+    criteria:
+      - text: Morphologically abnormal aortic valve.
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - text: Flail aortic cusp.
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - text: Substantial defect in cusp coaptation.
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+  - id: esc-severe-ar-semiquantitative
+    type: threshold-list
+    tag: CRIT
+    title: 'ESC/EACTS 2025: semiquantitative criteria for severe AR'
+    values:
+      - parameter: vena-contracta-width
+        context: diagnostic-criterion
+        operator: '>'
+        value: 6
+        unit: mm
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: pressure-half-time
+        context: diagnostic-criterion
+        operator: '<'
+        value: 200
+        unit: ms
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: ar-jet-width-to-lvot-width
+        context: diagnostic-criterion
+        operator: '>='
+        value: 65
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Large central jet. Eccentric jets require other corroboration.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: descending-aorta-end-diastolic-reversal-velocity
+        context: diagnostic-criterion
+        operator: '>='
+        value: 20
+        unit: cm/s
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['With holodiastolic flow reversal in the descending aorta.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+  - id: esc-severe-ar-quantitative
+    type: threshold-list
+    tag: CRIT
+    title: 'ESC/EACTS 2025: quantitative criteria for severe AR (Echo and CMR)'
+    values:
+      - parameter: eroa
+        context: diagnostic-criterion
+        operator: '>='
+        value: 30
+        unit: mm²
+        modality: Echo
+        population: { ageGroup: adult }
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: regurgitant-volume
+        context: diagnostic-criterion
+        operator: '>='
+        value: 60
+        unit: mL
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['Per heartbeat.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: regurgitant-fraction
+        context: diagnostic-criterion
+        operator: '>'
+        value: 50
+        unit: '%'
+        modality: Echo
+        population: { ageGroup: adult }
+        caveats: ['The 2025 ESC figure prints >50%, not the ASE 2017 grading table’s ≥50%.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+      - parameter: regurgitant-fraction
+        context: diagnostic-criterion
+        operator: '>'
+        value: 40
+        unit: '%'
+        modality: CMR
+        population: { ageGroup: adult }
+        caveats: ['CMR-specific value; do not apply as an echocardiographic threshold.']
+        citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+  - id: esc-ar-imaging-overview
+    type: algorithm-reference
+    tag: ALG
+    title: 'ESC/EACTS 2025 Figure 4 · Integrative imaging assessment of AR'
+    citation: { source: esc-eacts-2025-vhd, locator: { figure: '4', page: '4659' } }
+    url: https://doi.org/10.1093/eurheartj/ehaf194
+    flowchart:
+      start: assessment
+      appliesTo:
+        [
+          'Stepwise assessment of AR in the haemodynamically characterised patient; the figure is an overview of domains, not a severity decision tree.',
+        ]
+      exclusions: ['Do not use chronic chamber-size findings to rule out acute severe AR.']
+      nodes:
+        - id: assessment
+          kind: step
+          text: 'Start: echocardiographic assessment of AR'
+          detail: Evaluate loading conditions, including blood pressure. Integrate several measurements rather than relying on one value.
+          next: severity
+        - id: severity
+          kind: step
+          text: Assess severity
+          items:
+            - Valve morphology, cusp flail and impaired coaptation.
+            - Corroborate semiquantitative Doppler findings with quantitative EROA, regurgitant volume and fraction.
+            - Consider CMR-specific regurgitant fraction when echo is uncertain.
+          next: mechanism
+        - id: mechanism
+          kind: step
+          text: Determine mechanism
+          items:
+            - Cusp prolapse, retraction, or perforation.
+            - Aortic enlargement with inadequate cusp closure; use cardiac CT or CMR for aortic assessment where appropriate.
+          next: damage
+        - id: damage
+          kind: step
+          text: Evaluate LV impact and aortic dimensions
+          items:
+            - LVEF, LVESDi and LVESVi (use Recommendation Table 3 for intervention thresholds).
+            - CMR/3D echo improve ventricular volume and LVEF assessment in borderline cases; image the aorta at all relevant levels.
+          next: summary
+        - id: summary
+          kind: outcome
+          text: Integrate severity, mechanism, ventricular response and aortic findings
+          detail: The 2025 guideline gives severe AR markers but no separate mild/moderate decision tree in Figure 4. Use multimodality findings in unresolved cases; apply intervention criteria separately.
+      notes:
+        - 'ESC/EACTS 2025 section 7.2 and Figure 4. The sequence is a reading aid for the three assessment domains, not a new binary classifier.'

@@ -4,13 +4,17 @@ import { detectDiscrepancies, valueKey } from '../discrepancy/discrepancy';
 import { loadedValuesOf } from '../content/walk';
 import { previousRecommendations, withoutHistory } from '../history/history';
 import { formatValue } from '../values/format';
+import { populationLabel } from '../values/population-label';
 import { sortCategories, valueCategory, type Category } from '../population/category';
 
 export interface HistoryItem {
   label: string;
   text: string;
+  qualifier?: string;
+  caveats?: string[];
   /** e.g. 'ASE/EACVI diastolic function 2016 (2016)'. */
   source: string;
+  sourceUrl?: string;
   status: 'superseded' | 'withdrawn';
   supersededBy: string | undefined;
 }
@@ -39,6 +43,28 @@ export function differingValues(section: LeafSection): ReadonlySet<LoadedValue> 
   return new Set(values.filter((_value, index) => section.differs[index] === true));
 }
 
+/** One entry per source and displayed value; never collapse different numeric values or societies. */
+export function uniqueComparisonEntries(entries: Comparison['entries']): Comparison['entries'] {
+  const unique = new Map<string, Comparison['entries'][number]>();
+  for (const entry of entries) unique.set(JSON.stringify([entry.source, entry.display]), entry);
+  return [...unique.values()];
+}
+
+/** A discrepancy occurs in each source block; summarize it exactly once at the top. */
+export function pageComparisons(sections: readonly LeafSection[]): Comparison[] {
+  const unique = new Map<string, Comparison>();
+  for (const section of sections)
+    for (const comparison of section.comparisons) {
+      const entries = uniqueComparisonEntries(comparison.entries);
+      const key = JSON.stringify([
+        comparison.label,
+        entries.map((entry) => JSON.stringify([entry.source, entry.display])).sort(),
+      ]);
+      unique.set(key, { ...comparison, entries });
+    }
+  return [...unique.values()];
+}
+
 export function leafView(topic: LoadedTopic, bundle: ContentBundle): LeafSection[] {
   const discrepancies = detectDiscrepancies({ ...bundle, topics: new Map([[topic.id, topic]]) });
   const differingKeys = new Set(discrepancies.flatMap((d) => d.entries.map((e) => valueKey(e.topicId, e.path))));
@@ -53,7 +79,11 @@ export function leafView(topic: LoadedTopic, bundle: ContentBundle): LeafSection
       const parameter = bundle.parameters.get(item.value.parameter);
       const text = parameter === undefined ? undefined : formatValue(item.value, parameter);
       if (parameter === undefined || text === undefined) continue;
+      const qualifier = [item.value.grade, populationLabel(item.value.population)].filter(Boolean).join(' · ');
       history.push({
+        ...(qualifier === '' ? {} : { qualifier }),
+        ...(item.source.url === undefined ? {} : { sourceUrl: item.source.url }),
+        ...(item.value.caveats === undefined || item.value.caveats.length === 0 ? {} : { caveats: item.value.caveats }),
         label: parameter.abbreviation ?? parameter.name,
         text,
         source: `${item.source.shortTitle ?? item.source.title} (${String(item.source.year)})`,
@@ -77,7 +107,9 @@ export function leafView(topic: LoadedTopic, bundle: ContentBundle): LeafSection
         const parameter = bundle.parameters.get(d.parameter);
         return {
           label: parameter?.abbreviation ?? parameter?.name ?? d.parameter,
-          entries: d.entries.map((e) => ({ source: sourceLabel(e.source), display: e.display })),
+          entries: uniqueComparisonEntries(
+            d.entries.map((e) => ({ source: sourceLabel(e.source), display: e.display })),
+          ),
         };
       });
     return { block, history, noCurrentValue, categories, differs, comparisons };

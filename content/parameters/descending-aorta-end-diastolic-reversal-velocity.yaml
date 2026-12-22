@@ -1,0 +1,7 @@
+id: descending-aorta-end-diastolic-reversal-velocity
+name: End-diastolic flow reversal velocity in the descending aorta
+quantity: velocity-blood
+unit: m/s
+modalities: [Echo]
+synonyms: [holodiastolic reversal, diastolic reverse flow, AR flow reversal]
+method: End-diastolic velocity of reverse flow measured with spectral Doppler in the descending aorta; interpret in conjunction with holodiastolic reversal and other AR markers.

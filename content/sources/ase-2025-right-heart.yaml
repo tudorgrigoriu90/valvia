@@ -6,6 +6,6 @@ type: guideline
 year: 2025
 journal: 'Journal of the American Society of Echocardiography'
 doi: 10.1016/j.echo.2025.01.006
-url: https://doi.org/10.1016/j.echo.2025.01.006
+url: https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf
 status: current
-notes: 'Metadata from PubMed record PMID 40044341 (retrieved 2026-11-02). Correction JASE 2025;38(7):641, doi:10.1016/j.echo.2025.05.001, read from the notice supplied by the SME 2026-12-18 (issue 7). The PDF used is the uncorrected March 2025 version. The corrected Table 4 equations (PVR, PAC), the PAEDP key point and the Table 9 sphericity index are not used by Valvia. Table 1 (several typographic errors, not listed in the notice) is the source of the RV and RA reference values: they need a check against the corrected online Table 1.'
+notes: 'Metadata from PubMed record PMID 40044341. Correction JASE 2025;38(7):641, doi:10.1016/j.echo.2025.05.001. Compared the March 2025 and corrected May 2025 PDFs on 2026-12-22 (issue 7); the corrected official PDF matches the SME-supplied guideline. All represented Table 1 values match the corrected version, including RA area-length, indexed RV area units, PA diameter, TAPSE, S′, 3D RVEF, RVFWS and RVOT acceleration time. The corrected Table 1 RV diastolic rows, Table 3, Figure 1, Table 4 equations (PVR, PAC), PAEDP key point and Table 9 sphericity index are not used by Valvia.'

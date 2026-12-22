@@ -6,7 +6,8 @@ parent: left-ventricle
 order: 2
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-19'
 blocks:
   - id: lvef-grading
     type: grading-table
@@ -140,12 +141,3 @@ blocks:
           locator:
             table: '4'
             page: '10'
-  - id: method
-    type: note
-    tag: METH
-    title: Measurement
-    text: 'LVEF is calculated from end-diastolic and end-systolic volumes by the biplane method of disks; 3D measurements are accurate and reproducible and should be used when available. LVEF below 52% in men and below 54% in women suggests abnormal LV systolic function.'
-    citation:
-      source: ase-eacvi-2015-chamber-quantification
-      locator:
-        page: '10'

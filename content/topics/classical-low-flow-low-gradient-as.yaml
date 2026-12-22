@@ -6,7 +6,13 @@ parent: aortic-stenosis
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: 2026-12-22
+comparisonPresentation:
+  mode: overview
+  explanation: >-
+    For resting low-flow, low-gradient AS with reduced LVEF, EACVI/ASE 2017 uses AVA <1.0 cm² and SVi <35 mL/m²; ESC/EACTS 2025 uses AVA ≤1 cm² and SVi ≤35 mL/m². Both use a mean gradient <40 mmHg and LVEF <50%. For stress, ASE/EACVI 2017 describes flow reserve as an increase in stroke volume >20%; the 2025 ESC figure uses ≥20%. The ESC AVA ≤1 cm² criterion during dobutamine testing is a different setting from the resting definition and is retained there, not a second duplicate resting cutoff.
+  preferEsc: true
 blocks:
   - id: definition
     type: threshold-list

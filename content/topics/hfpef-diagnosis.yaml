@@ -135,19 +135,6 @@ blocks:
           source: ase-2025-diastolic-function
           locator:
             page: '565'
-        values:
-          - parameter: spap
-            context: diagnostic-criterion
-            operator: '>'
-            value: 35
-            unit: mmHg
-            modality: Echo
-            population:
-              ageGroup: adult
-            citation:
-              source: ase-2025-diastolic-function
-              locator:
-                page: '565'
       - text: 'Elder: age > 60 years (1 point).'
         citation:
           source: ase-2025-diastolic-function
@@ -158,19 +145,6 @@ blocks:
           source: ase-2025-diastolic-function
           locator:
             page: '565'
-        values:
-          - parameter: e-over-e-prime-septal
-            context: diagnostic-criterion
-            operator: '>'
-            value: 9
-            unit: '1'
-            modality: Echo
-            population:
-              ageGroup: adult
-            citation:
-              source: ase-2025-diastolic-function
-              locator:
-                page: '565'
       - text: 'Score 0–9: 0–2 low probability; 2–5 intermediate (40–80% likelihood); > 5 high probability of HFpEF.'
         citation:
           source: ase-2025-diastolic-function
