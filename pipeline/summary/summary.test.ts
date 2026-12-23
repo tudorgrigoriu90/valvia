@@ -2,6 +2,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { MeasurementMethod } from '../../schema/generated/measurement';
+import type { LoadedMethod } from '../../core/measurements/atlas';
 import { loadContent } from '../../core/content/loader';
 import { renderSummary, summariseChanges } from './summary';
 
@@ -28,7 +30,7 @@ const headBundle = () => loadContent(head).bundle;
 
 describe('summariseChanges (TS-06.2.4)', () => {
   it('reports nothing when the content is unchanged', () => {
-    expect(summariseChanges(base, headBundle())).toEqual({ values: [], topics: [], sources: [] });
+    expect(summariseChanges(base, headBundle())).toEqual({ values: [], topics: [], sources: [], methods: [] });
   });
 
   it('shows a changed number as old → new with topic, parameter, population, society and locator', () => {
@@ -124,7 +126,9 @@ describe('summariseChanges: more cases', () => {
       'severe: ≥ 0.40 cm² (Not valid in atrial fibrillation.)',
     );
     expect(rows.find((r) => r.change === 'added')?.population).toBe('Adults · TEE');
-    expect(renderSummary({ values: rows, topics: [], sources: [] })).toContain('1 value changed, 1 added, 1 removed.');
+    expect(renderSummary({ values: rows, topics: [], sources: [], methods: [] })).toContain(
+      '1 value changed, 1 added, 1 removed.',
+    );
   });
 
   it('keeps two values with the same identity apart and counts plural changes', () => {
@@ -149,12 +153,59 @@ describe('renderSummary', () => {
   });
 
   it('says so when no clinical value changed', () => {
-    expect(renderSummary({ values: [], topics: [], sources: [] })).toContain('No clinical value changed');
+    expect(renderSummary({ values: [], topics: [], sources: [], methods: [] })).toContain('No clinical value changed');
   });
 
   it('lists topic and source changes under their own headings', () => {
-    const markdown = renderSummary({ values: [], topics: ['T: status draft → published'], sources: ['s: added'] });
+    const markdown = renderSummary({
+      values: [],
+      topics: ['T: status draft → published'],
+      sources: ['s: added'],
+      methods: [],
+    });
     expect(markdown).toContain('### Topics\n\n- T: status draft → published');
     expect(markdown).toContain('### Sources\n\n- s: added');
   });
+});
+
+it('reports measurement changes separately from numeric reference values', () => {
+  const method: MeasurementMethod = {
+    id: 'test-method',
+    parameter: 'eroa',
+    referenceAssociation: { topic: 'fixture-leaf', block: 'grading' },
+    age: 'adult',
+    modality: 'Echo',
+    route: 'TTE',
+    technique: '2D',
+    requiredViews: ['plax'],
+    phase: 'example',
+    timing: 'example',
+    steps: ['example'],
+    qualityCheck: 'example',
+    figure: { asset: 'test', alt: 'example', caption: 'example' },
+    evidence: [
+      {
+        source: 'fixture-ase-2021',
+        locator: 'Example',
+        supports: ['scope', 'phase', 'timing', 'steps', 'qualityCheck', 'figure'],
+      },
+    ],
+    review: { status: 'draft' },
+  };
+  const entry: LoadedMethod = { method, svg: '<svg/>' };
+  const changed = { ...base, measurements: new Map([[method.id, entry]]) };
+  const result = summariseChanges(base, changed);
+  expect(result.values).toEqual([]);
+  expect(renderSummary(result)).toContain('Measurement methods');
+  expect(renderSummary(result)).toContain('test-method');
+  expect(renderSummary(result)).toContain('draft');
+  expect(renderSummary(summariseChanges(changed, base))).toContain('Removed:');
+  expect(
+    renderSummary(
+      summariseChanges(changed, {
+        ...changed,
+        measurements: new Map([[method.id, { ...entry, svg: '<svg>changed</svg>' }]]),
+      }),
+    ),
+  ).toContain('Changed (review exact YAML and drawing):');
 });

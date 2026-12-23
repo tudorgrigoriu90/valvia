@@ -3,6 +3,7 @@
  * PR and lists every value that was added, removed or changed, in the columns of the content PR template, plus topic
  * status and source registry changes. The SME reads this next to the YAML diff (no hosted previews, ADR 0005).
  */
+import { methodDigest, type LoadedMethod } from '../../core/measurements/atlas';
 import type { ContentBundle, LoadedValue } from '../../core/content/types';
 import { loadedValuesOf } from '../../core/content/walk';
 import { describeLocator } from '../../core/values/criteria';
@@ -25,6 +26,7 @@ export interface ChangeSummary {
   values: ValueChange[];
   topics: string[];
   sources: string[];
+  methods: string[];
 }
 
 interface Entry {
@@ -152,7 +154,24 @@ export function summariseChanges(base: ContentBundle, head: ContentBundle): Chan
   for (const source of head.sources.values()) {
     if (!base.sources.has(source.id)) sources.push(`${label(source.id, source.shortTitle ?? source.title)}: added`);
   }
-  return { values, topics, sources };
+  const methods: string[] = [];
+  const describeMethod = (entry: LoadedMethod) => {
+    const { method, svg } = entry;
+    return `${method.id} · ${method.referenceAssociation.topic}/${method.referenceAssociation.block}/${method.parameter} · ${method.age} ${method.route} ${method.technique} · ${method.review.status} · ${methodDigest(method, svg)} · ${method.evidence.map(({ source, locator }) => `${source}: ${locator}`).join('; ')}`;
+  };
+  for (const [id, old] of base.measurements) {
+    const now = head.measurements.get(id);
+    if (!now) methods.push(`Removed: ${describeMethod(old)}`);
+    else if (
+      methodDigest(old.method, old.svg) !== methodDigest(now.method, now.svg) ||
+      JSON.stringify(old.method.review) !== JSON.stringify(now.method.review)
+    ) {
+      methods.push(`Changed (review exact YAML and drawing): ${describeMethod(old)} → ${describeMethod(now)}`);
+    }
+  }
+  for (const [id, now] of head.measurements)
+    if (!base.measurements.has(id)) methods.push(`Added: ${describeMethod(now)}`);
+  return { values, topics, sources, methods };
 }
 
 const cell = (text: string): string => text.replace(/\s+/g, ' ').replaceAll('|', '\\|');
@@ -176,5 +195,12 @@ export function renderSummary(summary: ChangeSummary): string {
   }
   if (summary.topics.length > 0) parts.push('', '### Topics', '', ...summary.topics.map((t) => `- ${t}`));
   if (summary.sources.length > 0) parts.push('', '### Sources', '', ...summary.sources.map((s) => `- ${s}`));
+  if (summary.methods.length > 0)
+    parts.push(
+      '',
+      '### Measurement methods (independent clinical review required)',
+      '',
+      ...summary.methods.map((m) => `- ${cell(m)}`),
+    );
   return `${parts.join('\n')}\n`;
 }

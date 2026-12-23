@@ -42,7 +42,13 @@ const topic = (blocks: LoadedBlock[]): LoadedTopic => ({
   status: 'draft',
   blocks,
 });
-const bundle: ContentBundle = { topics: new Map(), parameters: PARAMS, sources: SOURCES, prosthetics: new Map() };
+const bundle: ContentBundle = {
+  topics: new Map(),
+  parameters: PARAMS,
+  sources: SOURCES,
+  prosthetics: new Map(),
+  measurements: new Map(),
+};
 
 describe('leafView (TS-04.7.2)', () => {
   it('separates current values from previous recommendations per block', () => {

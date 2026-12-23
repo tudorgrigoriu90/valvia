@@ -96,6 +96,8 @@ For the **initial** content the product owner waived approval (2026-11-02, [`doc
   with a reply on the issue. A scheduled Claude task reads new comments by the SME (`ovidiu40k`) and applies them
   ([runbook](docs/runbooks/sme-comments.md)).
 
+**Measurement Atlas initial preview exception (product owner, 2026-12-23):** the product owner explicitly deferred clinical validation and requested publication with the original yellow review ribbon. The three exact CH-149 initial draft candidates, identified by their source-record and figure digests in `core/measurements/atlas.ts`, may be seeded directly to main as unvalidated educational previews under the same principle as PO-3. This is not SME approval. Public preview methods remain `draft`, are excluded from indexing, and carry the review ribbon on the directory, method pages and standalone figures. Changed or additional drafts are not published by this exception. Clinical approval, revisions, other new content and all existing reviewed reference content continue under §3.2; the SME alone approves and merges clinical PRs.
+
 ### 3.4 Commit messages
 
 ```

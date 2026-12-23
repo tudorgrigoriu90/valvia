@@ -26,6 +26,14 @@ const flush = async (): Promise<void> => {
 };
 
 describe('registration and update prompt', () => {
+  it('never registers a worker for a private Atlas review', async () => {
+    vi.resetModules();
+    document.documentElement.dataset.privateAtlasPreview = 'true';
+    const { container } = fakeWorker();
+    await import('./register-sw');
+    expect(container.register).not.toHaveBeenCalled();
+    delete document.documentElement.dataset.privateAtlasPreview;
+  });
   it('does not require service-worker support', async () => {
     vi.resetModules();
     Reflect.deleteProperty(navigator, 'serviceWorker');

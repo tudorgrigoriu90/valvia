@@ -1,4 +1,5 @@
 /** Types of content as loaded by the loader (validated data plus published number text). */
+import type { LoadedMethod } from '../measurements/atlas';
 import type { Parameter } from '../../schema/generated/parameter';
 import type { ProstheticValve } from '../../schema/generated/prosthetic';
 import type { SourceDocument } from '../../schema/generated/source';
@@ -38,4 +39,6 @@ export interface ContentBundle {
   sources: ReadonlyMap<string, SourceDocument>;
   /** Prosthetic valve catalogue by id (TS-02.2.8). */
   prosthetics: ReadonlyMap<string, LoadedProsthetic>;
+  /** Separate method records; publication is gated independently of topic content. */
+  measurements: ReadonlyMap<string, LoadedMethod>;
 }

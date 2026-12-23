@@ -3,8 +3,10 @@
  * checks cross-file integrity and content rules, and returns the bundle the site renders. The same loader runs
  * in the CLI, CI and the site build, so what CI validates is exactly what is published.
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, lstatSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import type { MeasurementMethod } from '../../schema/generated/measurement';
+import { checkMethod, type LoadedMethod } from '../measurements/atlas';
 import type { Parameter } from '../../schema/generated/parameter';
 import type { ProstheticValve } from '../../schema/generated/prosthetic';
 import type { SourceDocument } from '../../schema/generated/source';
@@ -26,6 +28,7 @@ export const CONTENT_FOLDERS: Readonly<Record<string, ContentKind>> = {
   parameters: 'parameter',
   topics: 'topic',
   prosthetics: 'prosthetic',
+  measurements: 'measurement',
 };
 
 interface Entity<T> {
@@ -99,6 +102,7 @@ export function loadContent(root: string, contentDir = 'content'): LoadResult {
     parameter: [] as Entity<Parameter>[],
     topic: [] as Entity<TopicNode>[],
     prosthetic: [] as Entity<ProstheticValve>[],
+    measurement: [] as Entity<MeasurementMethod>[],
   };
   const directory = join(root, contentDir);
   let fileCount = 0;
@@ -107,6 +111,7 @@ export function loadContent(root: string, contentDir = 'content'): LoadResult {
     parameter: new Set<string>(),
     source: new Set<string>(),
     prosthetic: new Set<string>(),
+    measurement: new Set<string>(),
   };
 
   if (existsSync(directory)) {
@@ -182,6 +187,31 @@ export function loadContent(root: string, contentDir = 'content'): LoadResult {
 
   const topics = new Map(entities.topic.map((e) => [e.data.id, publishedNumbers(e)]));
   const prosthetics = new Map(entities.prosthetic.map((e) => [e.data.id, publishedStatistics(e)]));
+  const measurements = new Map<string, LoadedMethod>();
+  const bundle: ContentBundle = { topics, parameters, sources, prosthetics, measurements };
+  const assets = join(directory, 'measurements', 'figures');
+  for (const entity of entities.measurement) {
+    const method = entity.data;
+    const asset = join(assets, method.figure.asset + '.svg');
+    let svg: string | undefined;
+    if (
+      existsSync(assets) &&
+      !lstatSync(assets).isSymbolicLink() &&
+      existsSync(asset) &&
+      lstatSync(asset).isFile() &&
+      lstatSync(asset).size <= 200_000
+    ) {
+      try {
+        svg = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(readFileSync(asset));
+      } catch {
+        // Missing or malformed asset fails the clinical gate below.
+      }
+    }
+    const findings = checkMethod(method, svg, bundle);
+    if (measurements.has(method.id)) findings.push('Duplicate measurement ID');
+    for (const finding of findings) problems.push(at(entity, ['id'], 'error', 'measurement-method', finding));
+    if (findings.length === 0 && svg !== undefined) measurements.set(method.id, { method, svg });
+  }
   problems.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.column - b.column);
-  return { bundle: { topics, parameters, sources, prosthetics }, problems, fileCount };
+  return { bundle, problems, fileCount };
 }

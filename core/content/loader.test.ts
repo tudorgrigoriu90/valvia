@@ -106,7 +106,7 @@ describe('loadContent', () => {
   it('reports a YAML file with an unknown folder kind only once as a warning', () => {
     write('misc/x.yaml', 'a: 1\n');
     expect(problems()).toEqual([
-      'content/misc/x.yaml:1 warning unknown-folder files in content/misc/ are not loaded (expected sources, parameters, topics, prosthetics)',
+      'content/misc/x.yaml:1 warning unknown-folder files in content/misc/ are not loaded (expected sources, parameters, topics, prosthetics, measurements)',
     ]);
   });
 

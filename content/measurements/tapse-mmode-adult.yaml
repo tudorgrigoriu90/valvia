@@ -1,0 +1,39 @@
+{
+  'id': 'tapse-mmode-adult',
+  'parameter': 'tapse',
+  'referenceAssociation': { 'topic': 'rv-systolic-function', 'block': 'ase-2025-grading' },
+  'age': 'adult',
+  'modality': 'Echo',
+  'route': 'TTE',
+  'technique': 'M-mode',
+  'requiredViews': ['rv-focused-a4c'],
+  'phase': 'End-diastole to peak systole',
+  'timing': 'On the trace locate the annular level at end-diastole and the greatest systolic excursion toward the apex in that beat.',
+  'steps':
+    [
+      'Optimize the RV-focused apical four-chamber view and identify the lateral tricuspid annulus.',
+      'Align the M-mode cursor with the direction of longitudinal annular movement. Confirm that it crosses the RV apex and lateral tricuspid annulus throughout the cycle.',
+      'Measure the difference in depth between those levels. The vertical bracket represents displacement. The horizontal axis represents time.',
+    ],
+  'qualityCheck': 'An oblique cursor can distort the measured excursion. TAPSE describes longitudinal motion. A static drawing shows one alignment only; confirm alignment throughout the cycle and retain the existing limitations.',
+  'figure':
+    {
+      'asset': 'tapse',
+      'alt': 'Left panel shows a dashed M-mode cursor crossing the RV apex and lateral tricuspid annulus. Right panel shows an idealized depth-time trace with a vertical bracket from end-diastolic level to peak systolic displacement.',
+      'caption': 'Illustrative cursor alignment and depth-time trace. No numerical distance or velocity scale.',
+    },
+  'evidence':
+    [
+      {
+        'source': 'ase-2025-right-heart',
+        'locator': 'Table 3, p. 154 (corrected guideline)',
+        'supports': ['scope', 'steps', 'qualityCheck', 'figure'],
+      },
+      {
+        'source': 'ase-eacvi-2015-chamber-quantification',
+        'locator': 'Table 9, TAPSE row',
+        'supports': ['phase', 'timing'],
+      },
+    ],
+  'review': { 'status': 'draft' },
+}

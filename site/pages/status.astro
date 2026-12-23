@@ -1,10 +1,14 @@
 ---
+import { atlasEntries } from '../lib/measurements';
+import { atlasPath } from '../lib/measurements';
 import { contentStatus } from '../../core/view/status';
 import Base from '../layouts/Base.astro';
 import TableScroll from '../components/TableScroll.astro';
 import { getContent } from '../lib/content';
 
 const { navigation } = getContent();
+const measurements = atlasEntries();
+const reviewedMethods = measurements.filter(({ method }) => method.review.status === 'approved').length;
 const { categories, totals } = contentStatus(navigation);
 const percent = (part: number, whole: number): string =>
   whole === 0 ? '0%' : `${String(Math.round((part / whole) * 100))}%`;
@@ -16,6 +20,13 @@ const percent = (part: number, whole: number): string =>
     {totals.populated} of {totals.leaves} topics have content ({percent(totals.populated, totals.leaves)}).
     {totals.published} reviewed, {totals.inReview} in review, {totals.draft} draft.
   </p>
+  {measurements.length > 0 && (
+    <p>
+      <a href={atlasPath(import.meta.env.BASE_URL)}>Measurement Atlas</a>: {reviewedMethods} clinically reviewed,{' '}
+      {measurements.length - reviewedMethods} unreviewed educational preview methods. These are counted separately from
+      reference topics.
+    </p>
+  )}
   <TableScroll label="Content status by category" id="status">
     <table class="grading-table" aria-label="Content status by category">
       <thead>

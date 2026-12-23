@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://valvia.invalid/schema/measurement.schema.json",
+  "title": "MeasurementMethod",
+  "description": "An independently reviewed adult TTE acquisition method, not reference values.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Stable identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "parameter": {
+      "description": "Stable identifier.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "referenceAssociation": {
+      "description": "Exact related reference context (not a navigation parent).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "description": "Stable identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "block": {
+          "description": "Stable identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        }
+      },
+      "required": ["topic", "block"]
+    },
+    "age": {
+      "description": "Pilot adult only.",
+      "const": "adult"
+    },
+    "modality": {
+      "description": "Echo only.",
+      "const": "Echo"
+    },
+    "route": {
+      "description": "TTE only.",
+      "const": "TTE"
+    },
+    "technique": {
+      "description": "Acquisition technique.",
+      "type": "string",
+      "enum": ["2D", "M-mode"]
+    },
+    "requiredViews": {
+      "description": "All required views.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "Acoustic view.",
+        "type": "string",
+        "enum": ["plax", "la-focused-a4c", "la-focused-a2c", "rv-focused-a4c"]
+      }
+    },
+    "phase": {
+      "description": "Non-empty text.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "timing": {
+      "description": "Non-empty text.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "steps": {
+      "description": "Ordered method instructions.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "Non-empty text.",
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "qualityCheck": {
+      "description": "Non-empty text.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "figure": {
+      "description": "Local figure and text equivalent.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "description": "Stable identifier.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "alt": {
+          "description": "Non-empty text.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "caption": {
+          "description": "Non-empty text.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": ["asset", "alt", "caption"]
+    },
+    "evidence": {
+      "description": "Every clinical field must have evidence.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "Method evidence.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "description": "Stable identifier.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 100
+          },
+          "locator": {
+            "description": "Non-empty text.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "supports": {
+            "description": "Evidence fields.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "description": "Field supported.",
+              "type": "string",
+              "enum": ["scope", "phase", "timing", "steps", "qualityCheck", "figure"]
+            }
+          }
+        },
+        "required": ["source", "locator", "supports"]
+      }
+    },
+    "review": {
+      "description": "Independent clinical approval.",
+      "oneOf": [
+        {
+          "description": "Unapproved draft.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "description": "Draft.",
+              "const": "draft"
+            }
+          },
+          "required": ["status"]
+        },
+        {
+          "description": "Approved exact revision.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "description": "Approved.",
+              "const": "approved"
+            },
+            "reviewer": {
+              "description": "Current SME GitHub identity.",
+              "const": "ovidiu40k"
+            },
+            "date": {
+              "description": "Approval date.",
+              "type": "string",
+              "format": "date"
+            },
+            "digest": {
+              "description": "SHA-256 of exact record and asset.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": ["status", "reviewer", "date", "digest"]
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "parameter",
+    "referenceAssociation",
+    "age",
+    "modality",
+    "route",
+    "technique",
+    "requiredViews",
+    "phase",
+    "timing",
+    "steps",
+    "qualityCheck",
+    "figure",
+    "evidence",
+    "review"
+  ]
+}

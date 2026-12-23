@@ -1,0 +1,34 @@
+{
+  'id': 'lavi-biplane-adult',
+  'parameter': 'la-volume-index',
+  'referenceAssociation': { 'topic': 'left-atrium', 'block': 'la-volume-grading' },
+  'age': 'adult',
+  'modality': 'Echo',
+  'route': 'TTE',
+  'technique': '2D',
+  'requiredViews': ['la-focused-a4c', 'la-focused-a2c'],
+  'phase': 'End of ventricular systole',
+  'timing': 'In each view select the maximal LA frame immediately before mitral opening.',
+  'steps':
+    [
+      'Optimize both views for the left atrium. Avoid shortening the atrium to accommodate an LV-centred image.',
+      'Trace the atrial blood–tissue boundary. Bridge pulmonary vein entrances and exclude the atrial appendage. Close the contour with a straight segment between the two mitral annular hinge points.',
+      'Check that the atrial long-axis lengths are similar. The selected method is biplane disk summation. LAVi refers to the resulting maximum LA volume indexed to body surface area.',
+    ],
+  'qualityCheck': 'The closure line joins the annulus. It does not dip toward the mitral leaflet tips. The paired crops illustrate boundaries only. The number and position of visible vein openings vary; do not expect every structure to be visible in both views.',
+  'figure':
+    {
+      'asset': 'lavi',
+      'alt': 'Two enlarged LA crops. Each trace follows the inner atrial wall, crosses the mouths of the pulmonary veins and closes between mitral annular hinge points. The appendage lies outside the contour.',
+      'caption': 'Illustrative four- and two-chamber crops, showing the contours and annular closing lines only. Not to scale.',
+    },
+  'evidence':
+    [
+      {
+        'source': 'ase-eacvi-2015-chamber-quantification',
+        'locator': 'Sections 9.1–9.3 and Table 11',
+        'supports': ['scope', 'phase', 'timing', 'steps', 'qualityCheck', 'figure'],
+      },
+    ],
+  'review': { 'status': 'draft' },
+}

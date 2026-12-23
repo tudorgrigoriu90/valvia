@@ -1,0 +1,38 @@
+---
+/** Decorative Atlas pictograms, independent of clinical taxonomy and teaching diagrams. */
+interface Props {
+  kind?: string;
+  small?: boolean;
+}
+const { kind = 'atlas', small = false } = Astro.props;
+---
+
+<svg
+  class={small ? 'topic-card__glyph' : 'category-icon'}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={small ? '3' : '2'}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {kind === 'lvedd-2d-plax-adult' ? (
+    <path d="M10 15h28M10 33h28M24 15v18M20 15h8M20 33h8M24 29h5v4" />
+  ) : kind === 'lavi-biplane-adult' ? (
+    <>
+      <path class="ci-soft" d="M5 15h16v13a8 8 0 0 1-16 0ZM27 15h16v13a8 8 0 0 1-16 0Z" />
+      <path d="M5 15h16M27 15h16" />
+    </>
+  ) : kind === 'tapse-mmode-adult' ? (
+    <>
+      <path d="M5 35h38M5 12v23M8 30c6 0 6-16 15-16s8 16 15 16M32 14h10M32 30h10M40 14v16" />
+    </>
+  ) : (
+    <>
+      <path class="ci-soft" d="M24 4 3 35a38 38 0 0 0 42 0Z" />
+      <path d="M15 25h18M15 21v8M33 21v8M24 25v8h7" />
+    </>
+  )}
+</svg>

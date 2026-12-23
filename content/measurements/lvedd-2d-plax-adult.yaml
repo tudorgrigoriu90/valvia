@@ -1,0 +1,39 @@
+{
+  'id': 'lvedd-2d-plax-adult',
+  'parameter': 'lvedd',
+  'referenceAssociation': { 'topic': 'lv-dimensions-and-volumes', 'block': 'normal-values-2d' },
+  'age': 'adult',
+  'modality': 'Echo',
+  'route': 'TTE',
+  'technique': '2D',
+  'requiredViews': ['plax'],
+  'phase': 'End-diastole',
+  'timing': 'Identify the first frame after mitral closure or the frame with the largest LV internal dimension. Confirm the selected frame visually.',
+  'steps':
+    [
+      'Obtain a parasternal long-axis image that displays the LV long axis and mitral leaflet tips.',
+      'At the leaflet tips or immediately apical to them, draw the diameter perpendicular to the LV long axis.',
+      'Set one caliper on the LV-facing septal border and the other on the opposing LV blood–tissue interface. Measure the internal span only.',
+    ],
+  'qualityCheck': 'Neither caliper includes myocardium. Follow the ventricular axis even if the image is tilted; the guide in the drawing represents this axis locally. Do not copy its screen orientation mechanically.',
+  'figure':
+    {
+      'asset': 'lvedd',
+      'alt': 'LVEDD in PLAX. The vertical line spans the LV cavity between septal and posterior endocardial surfaces at mitral leaflet-tip level. The square marks a right angle to the LV long axis.',
+      'caption': 'Schematic adult parasternal long axis at end-diastole. The dots mark the two interfaces; RV, Ao and LA are orientation landmarks. Not to scale.',
+    },
+  'evidence':
+    [
+      {
+        'source': 'ase-eacvi-2015-chamber-quantification',
+        'locator': 'Section 1.1 and Table 1',
+        'supports': ['scope', 'steps', 'qualityCheck', 'figure'],
+      },
+      {
+        'source': 'ase-eacvi-2015-chamber-quantification',
+        'locator': 'Section 2 opening paragraph',
+        'supports': ['phase', 'timing'],
+      },
+    ],
+  'review': { 'status': 'draft' },
+}

@@ -2,6 +2,7 @@
 import { Ajv2020, type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 import common from '../../schema/common.schema.json' with { type: 'json' };
+import measurement from '../../schema/measurement.schema.json' with { type: 'json' };
 import parameter from '../../schema/parameter.schema.json' with { type: 'json' };
 import prosthetic from '../../schema/prosthetic.schema.json' with { type: 'json' };
 import source from '../../schema/source.schema.json' with { type: 'json' };
@@ -13,6 +14,7 @@ export const SCHEMA_IDS = {
   source: source.$id,
   parameter: parameter.$id,
   prosthetic: prosthetic.$id,
+  measurement: measurement.$id,
 } as const;
 
 export type ContentKind = keyof typeof SCHEMA_IDS;
@@ -30,7 +32,7 @@ function createAjv(): Ajv2020 {
   addFormats(ajv);
   // Human-readable name of a pattern, used in error messages ("must be lowercase kebab-case").
   ajv.addKeyword({ keyword: 'x-format-name', schemaType: 'string' });
-  ajv.addSchema([common, topic, source, parameter, prosthetic]);
+  ajv.addSchema([common, topic, source, parameter, prosthetic, measurement]);
   return ajv;
 }
 

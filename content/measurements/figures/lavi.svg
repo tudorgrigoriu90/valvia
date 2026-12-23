@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 526" width="840" height="526" role="img" aria-labelledby="title desc">
+<title id="title">LAVi   /   Trace the maximum LA</title>
+<desc id="desc">Two enlarged atrial insets. Straight hinge-to-hinge mitral annular closure in both. The contours bridge pulmonary vein ostia and exclude the appendage.</desc>
+<rect width="840" height="526" rx="18" fill="#102b42"/>
+<text x="30" y="40" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#59ebce" text-anchor="start">VALVIA   /   02     •     ADULT TTE</text>
+<text x="30" y="83" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#f4f9ff" text-anchor="start">LAVi   /   Trace the maximum LA</text>
+<text x="30" y="114" font-family="Arial, sans-serif" font-weight="500" font-size="20" fill="#adc3d2" text-anchor="start">Dedicated apical views   ·   Ventricular end-systole, just before mitral opening</text>
+<path d="M30 135H810M30 462H810" stroke="#355169" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(28 0)">
+<text x="180" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f4f9ff" text-anchor="middle">Four-chamber crop</text>
+<path d="M80 194L95 245Q46 296 72 355Q93 399 145 404L139 437H171L177 408Q214 410 242 398L259 430 285 417 264 386Q321 336 273 265L266 244 280 194" stroke="#65859a" stroke-width="12" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 245Q172 199 266 245" stroke="#adc3d2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 245H266Q323 337 264 386Q228 419 145 404Q93 399 72 355Q46 296 95 245Z" stroke="#59ebce" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="245" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<circle cx="266" cy="245" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<text x="180" y="216" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#adc3d2" text-anchor="middle">LV</text>
+<text x="171" y="337" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f4f9ff" text-anchor="middle">LA</text>
+<text x="180" y="275" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#59ebce" text-anchor="middle">Annular line</text>
+<text x="71" y="434" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#ffd283" text-anchor="start">PV</text>
+<path d="M102 429L150 421" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(445 0)">
+<text x="180" y="172" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#f4f9ff" text-anchor="middle">Two-chamber crop</text>
+<path d="M80 194L95 245Q46 296 72 355Q93 399 145 404L139 437H171L177 408Q214 410 242 398L259 430 285 417 264 386Q321 336 273 265L266 244 280 194" stroke="#65859a" stroke-width="12" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 276L315 224 331 239 294 310" stroke="#65859a" stroke-width="7" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 245Q172 199 266 245" stroke="#adc3d2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95 245H266Q323 337 264 386Q228 419 145 404Q93 399 72 355Q46 296 95 245Z" stroke="#59ebce" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="245" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<circle cx="266" cy="245" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<text x="180" y="216" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#adc3d2" text-anchor="middle">LV</text>
+<text x="171" y="337" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#f4f9ff" text-anchor="middle">LA</text>
+<text x="180" y="275" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#59ebce" text-anchor="middle">Annular line</text>
+<text x="330" y="214" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#ffd283" text-anchor="middle">LAA</text>
+<path d="M326 219L314 239" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M419 161V439" stroke="#355169" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="500" font-family="Arial, sans-serif" font-weight="500" font-size="19" fill="#f4f9ff" text-anchor="start">Trace the inner border. Leave pulmonary veins (PV) and the appendage (LAA) out.</text>
+</svg>

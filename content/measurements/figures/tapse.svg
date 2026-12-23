@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 526" width="840" height="526" role="img" aria-labelledby="title desc">
+<title id="title">TAPSE   /   Measure displacement</title>
+<desc id="desc">Cursor through RV apex and lateral tricuspid annulus. On the trace, a vertical bracket spans the end-diastolic to peak systolic levels.</desc>
+<rect width="840" height="526" rx="18" fill="#102b42"/>
+<text x="30" y="40" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#59ebce" text-anchor="start">VALVIA   /   03     •     ADULT TTE</text>
+<text x="30" y="83" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#f4f9ff" text-anchor="start">TAPSE   /   Measure displacement</text>
+<text x="30" y="114" font-family="Arial, sans-serif" font-weight="500" font-size="20" fill="#adc3d2" text-anchor="start">RV-focused apical four-chamber view   ·   M-mode</text>
+<path d="M30 135H810M30 462H810" stroke="#355169" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="173" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#f4f9ff" text-anchor="start">Align the cursor</text>
+<text x="426" y="173" font-family="Arial, sans-serif" font-weight="700" font-size="21" fill="#f4f9ff" text-anchor="start">Read the excursion</text>
+<path d="M87 353Q93 244 159 213Q203 219 215 350L206 413Q96 442 87 353Z" stroke="#65859a" stroke-width="9" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 350Q204 224 177 213Q287 143 333 339L318 410Q257 440 206 413" stroke="#65859a" stroke-width="9" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M87 353Q153 312 215 350Q278 311 333 339" stroke="#adc3d2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 188L53 419" stroke="#59ebce" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<circle cx="159" cy="213" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<circle cx="87" cy="353" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<text x="144" y="287" font-family="Arial, sans-serif" font-weight="500" font-size="21" fill="#f4f9ff" text-anchor="start">RV</text>
+<text x="250" y="279" font-family="Arial, sans-serif" font-weight="500" font-size="21" fill="#f4f9ff" text-anchor="start">LV</text>
+<text x="137" y="387" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#adc3d2" text-anchor="start">RA</text>
+<text x="256" y="389" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#adc3d2" text-anchor="start">LA</text>
+<text x="32" y="209" font-family="Arial, sans-serif" font-weight="500" font-size="16" fill="#ffd283" text-anchor="start">RV apex</text>
+<path d="M100 204L149 213" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86 365L102 432H113" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="439" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#ffd283" text-anchor="start">Lateral annulus</text>
+<path d="M390 161V439" stroke="#355169" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M431 211V393H798M790 386L798 393 790 400" stroke="#adc3d2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M442 330Q469 340 484 354C510 352 555 237 609 237S650 348 694 336Q715 308 746 350" stroke="#f4f9ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 354H779M609 237H779" stroke="#59ebce" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="484" cy="354" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<circle cx="609" cy="237" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<path d="M779 237V354M769 237H789M769 354H789" stroke="#59ebce" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="609" y="220" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#59ebce" text-anchor="middle">Peak systole</text>
+<text x="484" y="379" font-family="Arial, sans-serif" font-weight="500" font-size="17" fill="#59ebce" text-anchor="middle">ED</text>
+<text x="625" y="423" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#adc3d2" text-anchor="middle">Time</text>
+<text x="759" y="290" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#59ebce" text-anchor="end">TAPSE</text>
+<text x="30" y="500" font-family="Arial, sans-serif" font-weight="500" font-size="19" fill="#f4f9ff" text-anchor="start">Measure the change in depth from end-diastole (ED) to peak systole.</text>
+</svg>

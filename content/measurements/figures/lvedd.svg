@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 526" width="840" height="526" role="img" aria-labelledby="title desc">
+<title id="title">LVEDD   /   Set the calipers</title>
+<desc id="desc">Vertical internal diameter at the mitral leaflet tips. The calipers touch the two blood–myocardium interfaces and are perpendicular to the horizontal LV axis.</desc>
+<rect width="840" height="526" rx="18" fill="#102b42"/>
+<text x="30" y="40" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="#59ebce" text-anchor="start">VALVIA   /   01     •     ADULT TTE</text>
+<text x="30" y="83" font-family="Arial, sans-serif" font-weight="700" font-size="30" fill="#f4f9ff" text-anchor="start">LVEDD   /   Set the calipers</text>
+<text x="30" y="114" font-family="Arial, sans-serif" font-weight="500" font-size="20" fill="#adc3d2" text-anchor="start">Parasternal long axis   ·   2D   ·   End-diastole</text>
+<path d="M30 135H810M30 462H810" stroke="#355169" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 253Q235 153 485 185L548 201 492 223Q217 208 65 253Z" stroke="#adc3d2" stroke-width="2" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 263Q233 215 435 221Q520 221 623 170L777 170V238L638 237 573 268 597 340Q514 404 348 402Q142 397 74 349Q42 306 74 263Z" stroke="#65859a" stroke-width="3" fill="#65859a" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 287Q183 245 391 245H435Q546 245 635 187H775V225L636 224 559 265 558 346Q502 377 436 377H323Q165 375 82 336Q54 313 82 287Z" stroke="#adc3d2" stroke-width="3" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 265Q621 219 736 264Q818 316 734 379Q647 417 558 346L435 311Z" stroke="#adc3d2" stroke-width="3" fill="#0a1e31" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559 265Q495 274 435 311Q525 318 558 346" stroke="#f4f9ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 187L663 205 636 224" stroke="#adc3d2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 311H434" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M435 245V377M423 245H447M423 377H447M419 311V295H435" stroke="#59ebce" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="435" cy="245" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<circle cx="435" cy="377" r="7" stroke="#0a1e31" stroke-width="2" fill="#59ebce"/>
+<text x="204" y="293" font-family="Arial, sans-serif" font-weight="500" font-size="23" fill="#f4f9ff" text-anchor="start">LV</text>
+<text x="241" y="342" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#ffd283" text-anchor="start">Long axis</text>
+<text x="414" y="278" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#59ebce" text-anchor="end">LVEDD</text>
+<text x="690" y="212" font-family="Arial, sans-serif" font-weight="500" font-size="21" fill="#f4f9ff" text-anchor="start">Ao</text>
+<text x="668" y="330" font-family="Arial, sans-serif" font-weight="500" font-size="21" fill="#f4f9ff" text-anchor="start">LA</text>
+<text x="282" y="211" font-family="Arial, sans-serif" font-weight="500" font-size="18" fill="#adc3d2" text-anchor="start">RV</text>
+<path d="M455 311L543 420H591" stroke="#ffd283" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="427" font-family="Arial, sans-serif" font-weight="500" font-size="19" fill="#ffd283" text-anchor="start">Leaflet tips</text>
+<text x="65" y="433" font-family="Arial, sans-serif" font-weight="500" font-size="19" fill="#59ebce" text-anchor="start">Inner edge to inner edge</text>
+<text x="30" y="500" font-family="Arial, sans-serif" font-weight="500" font-size="19" fill="#f4f9ff" text-anchor="start">Place both calipers at the blood–tissue interfaces. Exclude wall thickness.</text>
+</svg>

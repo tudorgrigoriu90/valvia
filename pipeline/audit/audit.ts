@@ -71,7 +71,12 @@ export function auditEntry(
 ): AuditEntry | undefined {
   if (pr.merged_at === null) return undefined;
   const sources = idsIn(files, 'sources');
-  const topics = idsIn(files, 'topics');
+  const methods = idsIn(files, 'measurements').map((id) => `measurement:${id}`);
+  const figures = files.flatMap((file) => {
+    const id = /^content\/measurements\/figures\/([^/]+)\.svg$/.exec(file)?.[1];
+    return id === undefined ? [] : [`measurement-figure:${id}`];
+  });
+  const topics = [...idsIn(files, 'topics'), ...methods, ...figures];
   if (sources.length + topics.length + idsIn(files, 'parameters').length === 0) return undefined;
   const approved = approvals(reviews);
   const row = [

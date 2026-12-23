@@ -25,6 +25,7 @@ const bundle = (updated = false): ContentBundle => ({
   topics: new Map([['a', topic]]),
   parameters: new Map(),
   prosthetics: new Map(),
+  measurements: new Map(),
   sources: new Map([['s', { id: 's', title: updated ? 'Revised' : 'Original' } as never]]),
 });
 describe('review release inventory (dry run)', () => {

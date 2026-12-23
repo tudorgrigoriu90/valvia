@@ -65,6 +65,7 @@ const bundle = (...topics: LoadedTopic[]): ContentBundle => ({
   parameters: PARAMETERS,
   sources: SOURCES,
   prosthetics: new Map(),
+  measurements: new Map(),
 });
 
 describe('detectDiscrepancies (TS-02.4.1)', () => {

@@ -405,3 +405,7 @@ year: 2025
 journal: European Heart Journal
 status: current
 ```
+
+## Measurement methods (CH-149 pilot)
+
+Separate records in `content/measurements` reference the exact topic, block and parameter through `referenceAssociation`, independently of the standalone Atlas route. See [measurement review workflow](safety/measurement-atlas.md) for schema, evidence, approval digest and publication rules. They never alter clinical reference values.

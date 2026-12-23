@@ -27,6 +27,13 @@ Branch: content/<node-id>-<short-slug> or source/<source-id>. Base: main.
 - [ ] Superseded values appear under "Previous recommendations"
 - [ ] Every value has a locator (table, figure, section or page)
 
+## Measurement Atlas only (when applicable)
+
+- [ ] Exact topic/block/parameter, adult scope, TTE method and required views verified
+- [ ] Timing, placement, quality check, alt text and exact final SVG reviewed separately from existing reference approval
+- [ ] Linked method evidence and locators reviewed; approval digest matches the exact reviewed candidate
+- [ ] Approved-only build, private draft isolation, context, print and offline tests passed
+
 ## Checks
 
 - [ ] `npm run validate:content` passes (CI annotations are clean)

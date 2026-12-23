@@ -25,6 +25,8 @@
   category the page has values for ("Show Stress echo values"), which switches the category and keeps the URL anchor;
   the society filter and jump menu are hidden while the page has nothing in the chosen category.
 
+- **Measurement Atlas (CH-149):** acquisition methods with independent review status on standalone routes, separate Home grouping; validated method records and fingerprinted SVGs, exact reference association, population/view gates independently of saved society filters. Private preview is separate from the public build; the exact initially authorized yellow-ribbon pilot drafts are a narrow exception, still not clinically reviewed. See [review workflow](safety/measurement-atlas.md).
+
 ## 2. System context
 
 ```mermaid

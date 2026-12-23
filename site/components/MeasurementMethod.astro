@@ -1,0 +1,166 @@
+---
+import { publicPreviewMethod, type LoadedMethod } from '../../core/measurements/atlas';
+import { atlasFigure, atlasViews } from '../lib/measurements';
+import { getContent } from '../lib/content';
+import SocietyBadge from './SocietyBadge.astro';
+
+interface Props {
+  entry: LoadedMethod;
+}
+const { entry } = Astro.props;
+const { method } = entry;
+const { bundle } = getContent();
+const parameter = bundle.parameters.get(method.parameter);
+const label = parameter?.abbreviation ?? parameter?.name ?? method.parameter;
+const figure = atlasFigure(import.meta.env.BASE_URL, entry);
+const draft = method.review.status === 'draft';
+const publicPreview = publicPreviewMethod(entry);
+---
+
+<section
+  class="measurement-atlas"
+  data-measurement-atlas
+  data-pagefind-ignore="all"
+  data-age-content="adult"
+  data-categories="adult"
+  aria-label="Measurement technique"
+>
+  <div class="atlas-body">
+    {draft && <p class="atlas-review">Not yet clinically reviewed · Educational preview only · Not for clinical use</p>}
+    <p class="atlas-scope">
+      Adult TTE · {method.technique} · {atlasViews(entry)} · {method.phase}
+    </p>
+    <p>
+      <strong>When:</strong> {method.timing}
+    </p>
+    <figure>
+      <img
+        src={figure}
+        alt={method.figure.alt}
+        width="840"
+        height={publicPreview ? 590 : 526}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{method.figure.caption}</figcaption>
+    </figure>
+    <a class="atlas-link" href={figure} target="_blank" rel="noopener">
+      View full size<span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+    <ol>
+      {method.steps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+    <p class="atlas-check">
+      <strong>Check:</strong> {method.qualityCheck}
+    </p>
+    <div class="atlas-evidence">
+      <h2>Measurement method sources</h2>
+      <ul>
+        {method.evidence.map(({ source: id, locator }) => {
+          const source = bundle.sources.get(id);
+          if (!source) return null;
+          return (
+            <li>
+              <SocietyBadge issuers={source.issuers} />{' '}
+              <a href={source.url ?? `https://doi.org/${source.doi}`} target="_blank" rel="noopener">
+                {source.shortTitle ?? source.title}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>{' '}
+              · {locator}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    {draft ? (
+      <p class="atlas-review">
+        {publicPreview
+          ? 'Clinical validation pending. Consult the cited original sources.'
+          : 'For private review only. No public method link yet.'}
+      </p>
+    ) : (
+      <div class="atlas-share" data-method-share>
+        <button type="button" class="ux-button" data-method-copy aria-label={`Copy method link: ${label}`}>
+          Copy method link
+        </button>
+        <span role="status" data-method-copy-status></span>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  import '../scripts/atlas-share';
+</script>
+<style>
+  .measurement-atlas {
+    margin-block: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .atlas-body {
+    padding: var(--space-3);
+  }
+  .atlas-scope {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  figure {
+    margin: var(--space-3) 0 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .atlas-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+  ol,
+  ul {
+    padding-inline-start: 1.4rem;
+  }
+  li {
+    margin-block: var(--space-2);
+  }
+  .atlas-check,
+  .atlas-review {
+    padding: var(--space-3);
+    border-left: 3px solid currentColor;
+    background: var(--color-accent-soft);
+  }
+  .atlas-review {
+    background: var(--color-warning-bg);
+    font-weight: 600;
+  }
+  .atlas-evidence h2 {
+    font-size: 1rem;
+  }
+  .atlas-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  @media print {
+    .atlas-share,
+    .atlas-link {
+      display: none !important;
+    }
+    figure {
+      break-inside: avoid;
+    }
+  }
+</style>

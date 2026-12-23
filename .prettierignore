@@ -7,3 +7,5 @@ schema/generated/
 docs/product/
 *.md
 .lighthouseci/
+
+.atlas-private-preview/

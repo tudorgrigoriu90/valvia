@@ -10,6 +10,7 @@ export default tseslint.config(
     ignores: [
       'dist/',
       '.astro/',
+      '.atlas-private-preview/',
       'coverage/',
       'node_modules/',
       'playwright-report/',

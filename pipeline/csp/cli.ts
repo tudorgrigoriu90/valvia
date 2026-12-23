@@ -3,7 +3,10 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { withStyleHashes } from './style-hashes';
 
-const dist = resolve(import.meta.dirname, '../../dist');
+const dist = resolve(
+  import.meta.dirname,
+  process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' ? '../../.atlas-private-preview' : '../../dist',
+);
 let count = 0;
 const walk = (directory: string): void => {
   for (const name of readdirSync(directory)) {

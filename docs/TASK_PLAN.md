@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-148: Q1–Q10 and F2–F6 from revised QoL audit; clinical content and SME approval unchanged |
-| Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
+| Last completed | CH-149: standalone Measurement Atlas with three explicitly authorized unvalidated educational previews |
+| Next up | Atlas pilot content PRs, subject to independent SME approval and usability review; existing reference release unchanged. |
 
 ## Next up: R0 sequence
 
@@ -728,3 +728,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-147 | Expand the approved pilot to 130 direct navigation destinations across 31 directories, retain complete-set fallback and all clinical content. See [disposition](safety/subtopic-pictograms-deb28df-disposition.md). | `CH-147: expand subtopic pictograms` |
 
 | 2026-12-23 | CH-148 | Quality-of-life and feature audit: Q1–Q10 and F2–F6, preserving model-level bookmarks and clinical data. See [disposition](safety/qol-audit-2d36be0-disposition.md). | `CH-148: implement reference navigation and QoL audit` |
+
+| 2026-12-23 | CH-149 | Standalone Measurement Atlas home grouping, independent directory and method routes, exact reference association and view gate, safe fingerprinted artwork, private preview isolation, content audit/summary and regression tests; product-owner exception for three exact initial drafts with yellow review ribbons, no clinical approval. [Review workflow](safety/measurement-atlas.md). | `CH-149: publish labelled standalone measurement atlas preview` |

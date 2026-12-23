@@ -9,13 +9,16 @@ import { defineConfig } from 'astro/config';
 const site = process.env.VALVIA_SITE ?? 'https://tudorgrigoriu90.github.io';
 const base = process.env.VALVIA_BASE ?? '/valvia/';
 
+const privateAtlas = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
+if (privateAtlas && process.env.GITHUB_ACTIONS === 'true') throw new Error('Private Atlas preview is forbidden in CI');
+
 export default defineConfig({
   site,
   base,
   output: 'static',
   srcDir: './site',
   publicDir: './site/public',
-  outDir: './dist',
+  outDir: privateAtlas ? './.atlas-private-preview' : './dist',
   trailingSlash: 'always',
   // The dev toolbar injects inline scripts that the CSP forbids; keep dev and production alike.
   devToolbar: { enabled: false },

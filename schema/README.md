@@ -11,6 +11,8 @@ Field reference: [`docs/content-model.md`](../docs/content-model.md).
 | `parameter.schema.json` | Measured parameter | `Parameter` in `generated/parameter.ts` |
 | `prosthetic.schema.json` | Prosthetic valve model in one position with expected values by size (TS-02.2.8) | `ProstheticValve` in `generated/prosthetic.ts` |
 
+| `measurement.schema.json` | Independently reviewed adult TTE measurement method | `MeasurementMethod` in `generated/measurement.ts` |
+
 ## Changing a schema
 
 1. Write the failing test first (valid and invalid examples in `core/content/*.test.ts`).

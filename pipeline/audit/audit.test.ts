@@ -89,3 +89,14 @@ describe('recordEntry', () => {
     expect(() => recordEntry('# Changelog\n', entry)).toThrow(/marker/);
   });
 });
+
+it('records separately reviewed method and illustration PRs, even when no reference value changes', () => {
+  expect(
+    auditEntry(
+      pr,
+      [review('ovidiu40k', 'APPROVED', '2026-11-20T13:58:00Z')],
+      ['content/measurements/lvedd-2d-plax-adult.yaml', 'content/measurements/figures/lvedd.svg'],
+    )?.row,
+  ).toContain('measurement:lvedd-2d-plax-adult, measurement-figure:lvedd');
+  expect(auditEntry(pr, [], ['content/measurements/figures/lvedd.svg'])?.row).toContain('measurement-figure:lvedd');
+});

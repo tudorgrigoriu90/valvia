@@ -53,6 +53,7 @@ const bundle = {
   sources: new Map([['esc', source]]),
   parameters: new Map(),
   prosthetics: new Map(),
+  measurements: new Map(),
 } as unknown as ContentBundle;
 
 describe('algorithmPathsReport', () => {

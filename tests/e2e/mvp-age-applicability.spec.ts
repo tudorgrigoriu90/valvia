@@ -11,8 +11,17 @@ test('C01 saved Children deep links hide adult algorithms, static paths, print a
   page,
 }) => {
   await page.goto('./');
-  await expect(page.locator('script[src$="population-init.js"]')).toHaveCount(0);
+  // The standalone adult-only Atlas card needs the same synchronous population bootstrap
+  // as age-scoped reference pages. Without an Atlas, the old Home optimization still applies.
+  const atlas = page.locator('[data-atlas-home]');
+  const hasAtlas = (await atlas.count()) > 0;
+  await expect(page.locator('script[src$="population-init.js"]')).toHaveCount(hasAtlas ? 1 : 0);
   await page.getByRole('button', { name: 'Children', exact: true }).click();
+  if (hasAtlas) {
+    await expect(atlas).toBeHidden();
+    await page.reload();
+    await expect(atlas).toBeHidden();
+  }
   for (const url of [MR, AR, AS]) {
     await page.goto(url + '#algorithm');
     const section = page.locator('#algorithm');

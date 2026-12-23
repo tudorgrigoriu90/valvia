@@ -19,7 +19,7 @@ function showPrompt(registration: ServiceWorkerRegistration): void {
   });
 }
 
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && document.documentElement.dataset.privateAtlasPreview !== 'true') {
   const base = document.documentElement.dataset.base ?? '/';
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     // The first install also claims the page; never reload unless the user asked for the new version.

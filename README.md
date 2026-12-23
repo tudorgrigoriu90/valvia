@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-148: quality-of-life audit and five reference navigation features; clinical content unchanged |
-| Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
+| Last completed task | CH-149: standalone Measurement Atlas, exact initial drafts as yellow-ribbon educational previews; reference content unchanged |
+| Next task | Independent SME review and content PRs for the three unvalidated Atlas pilot previews; see [review workflow](docs/safety/measurement-atlas.md). Other product-owner decisions remain in the task plan. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.

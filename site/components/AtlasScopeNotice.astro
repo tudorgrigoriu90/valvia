@@ -1,0 +1,63 @@
+---
+import { atlasPath } from '../lib/measurements';
+import { withBase } from '../../core/site/base-path';
+interface Props {
+  method?: boolean;
+}
+const { method = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<aside
+  class="atlas-scope-notice"
+  aria-label="Measurement Atlas population and view"
+  data-atlas-scope-notice
+  data-pagefind-ignore="all"
+>
+  <p>
+    The Measurement Atlas pilot covers adult transthoracic echocardiography only. The selected population or view is
+    incompatible. No acquisition instructions are available in this context.
+  </p>
+  <button type="button" class="ux-button" data-category-switch="adult" data-atlas-switch>
+    Show Adults (TTE)
+  </button>
+  <a href={method ? atlasPath(base) : withBase(base, '/')}>
+    {method ? 'Return to Measurement Atlas' : 'Return to Home'}
+  </a>
+</aside>
+<style>
+  .atlas-scope-notice {
+    margin-block: var(--space-4);
+    padding: var(--space-4);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+  }
+  .atlas-scope-notice button,
+  .atlas-scope-notice a {
+    margin-inline-end: var(--space-3);
+    min-height: var(--touch-target);
+  }
+  :global(html[data-category='adult'][data-age-group='adult']) .atlas-scope-notice,
+  :global(html:has(#age-no-js)) .atlas-scope-notice {
+    display: none;
+  }
+  @media print {
+    .atlas-scope-notice button,
+    .atlas-scope-notice a {
+      display: none;
+    }
+  }
+</style>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-atlas-switch]')) {
+    button.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        if (
+          document.documentElement.dataset.ageGroup === 'adult' &&
+          document.documentElement.dataset.category === 'adult'
+        )
+          document.querySelector<HTMLElement>('[data-atlas-heading]')?.focus();
+      });
+    });
+  }
+</script>
