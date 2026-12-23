@@ -70,7 +70,7 @@ test('U08 exact single-record layout preserves cells, distinct denominators, mar
   await expect(row).toBeHidden();
   await page.emulateMedia({ media: 'print' });
   await expect(row).toBeHidden();
-  await expect(page.getByText('Population: Children', { exact: true })).toBeVisible();
+  await expect(page.locator('.print-context').getByText('Population: Children', { exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
   await page.getByRole('button', { name: 'Switch to Adults', exact: true }).click();
   await expect(page.locator('tbody tr[id]:visible')).toHaveCount(18);
@@ -105,7 +105,7 @@ test('U03 print fits actual last cells and keeps adult sources, footnotes and ro
     await page.goto(path);
     await page.emulateMedia({ media: 'print' });
     await expect(page.getByText('Society filter: All sources', { exact: true })).toBeVisible();
-    await expect(page.getByText('Population: Adults', { exact: true })).toBeVisible();
+    await expect(page.locator('.print-context').getByText('Population: Adults', { exact: true })).toBeVisible();
     const geometry = await page.locator('.grading-table td:visible').evaluateAll((cells) =>
       cells.map((cell) => ({
         end: cell.getBoundingClientRect().right,
