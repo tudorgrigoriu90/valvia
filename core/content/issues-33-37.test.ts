@@ -88,13 +88,13 @@ describe('SME issues 33–37 (December 2026)', () => {
     expect(topic('endocarditis-surgical-thresholds').status).toBe('draft');
   });
 
-  it('renders the ESC echocardiography role as individual recommendations and keeps new CIED details draft (issue 37)', () => {
+  it('renders the ESC echocardiography role as individual recommendations and retains SME-approved CIED details (issue 37)', () => {
     const role = block('endocarditis-tte-tee-indications', 'echo-recommendations');
     if (role.type !== 'criteria-checklist') throw new Error('No role checklist');
     expect(role.criteria).toHaveLength(9);
     expect(role.criteria.every((item) => item.citation.locator.table === 'Recommendation Table 5')).toBe(true);
     expect(role.criteria.map((item) => item.text).join(' ')).toContain('5–7 days');
     expect(block('endocarditis-tte-tee-indications', 'cied-imaging').type).toBe('note');
-    expect(topic('endocarditis-tte-tee-indications').status).toBe('draft');
+    expect(topic('endocarditis-tte-tee-indications').status).toBe('published');
   });
 });
