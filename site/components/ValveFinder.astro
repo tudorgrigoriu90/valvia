@@ -20,13 +20,20 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
 ---
 
 {catalogue !== null && (
-  <section class="valve-finder" data-age-scope="adult" data-pagefind-ignore>
-    <p class="category-notice age-notice" data-age-notice>
-      Model-specific catalogue observations are not validated paediatric reference limits.
-      <button type="button" class="category-notice__action" data-category-switch="adult">
-        Switch to Adults
-      </button>
-    </p>
+  <section
+    class="valve-finder"
+    data-age-scope={compact ? undefined : 'adult'}
+    data-age-content={compact ? 'adult' : undefined}
+    data-pagefind-ignore
+  >
+    {!compact && (
+      <p class="category-notice age-notice" data-age-notice>
+        Model-specific catalogue observations are not validated paediatric reference limits.
+        <button type="button" class="category-notice__action" data-category-switch="adult">
+          Switch to Adults
+        </button>
+      </p>
+    )}
     <details data-finder-root open={!compact}>
       <summary>{compact ? 'Find another valve' : 'Find a prosthetic valve'}</summary>
       <form data-finder-form hidden autocomplete="off">

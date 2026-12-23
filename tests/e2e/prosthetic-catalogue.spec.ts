@@ -10,7 +10,7 @@ test('the catalogue topic lists the four valve positions', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`${CATALOGUE}$`));
   const section = page.getByRole('region', { name: 'Browse by valve position' });
   for (const position of ['Aortic', 'Mitral', 'Tricuspid', 'Pulmonary']) {
-    await expect(section.getByText(position, { exact: true })).toBeVisible();
+    await expect(section.locator('.topic-list').getByText(position, { exact: true })).toBeVisible();
   }
   await expect(section).toContainText('nothing is calculated');
 });

@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 const catalogue = 'prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/';
 
+test.use({ serviceWorkers: 'block' });
+
 test('finder routes to an exact visit, restores results and never persists free text', async ({ page }) => {
   await page.goto(catalogue);
   const input = page.locator('[data-finder-query]');
