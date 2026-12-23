@@ -12,3 +12,5 @@ window.addEventListener('afterprint', () => {
   for (const source of opened) source.open = false;
   opened.clear();
 });
+
+export {};

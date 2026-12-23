@@ -8,3 +8,5 @@ if (indicator !== null) {
   window.addEventListener('offline', update);
   update();
 }
+
+export {};

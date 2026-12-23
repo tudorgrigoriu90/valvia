@@ -67,3 +67,5 @@ for (const view of document.querySelectorAll<HTMLElement>('[data-catalogue-row-v
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
   controls.hidden = false;
 }
+
+export {};
