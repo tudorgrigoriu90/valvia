@@ -29,10 +29,12 @@ const browse = withBase(import.meta.env.BASE_URL, '/#categories-heading');
     <p class="search-results__group">Prosthetic valve models</p>
     <ul class="search-results" data-search-model-results></ul>
   </div>
-  <p class="search-results__group" data-search-topic-heading hidden>
-    Topics and parameters
-  </p>
-  <ul class="search-results" data-search-results></ul>
+  <div data-search-topics>
+    <p class="search-results__group" data-search-topic-heading hidden>
+      Topics and parameters
+    </p>
+    <ul class="search-results" data-search-results></ul>
+  </div>
   <button type="button" class="search__action" data-search-more hidden>
     Show more
   </button>

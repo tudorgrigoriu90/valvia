@@ -134,6 +134,19 @@ describe('audit U09 section destinations', () => {
     );
     expect(result[0]).toMatchObject({ url: '/valvia/rv/', section: { title: 'TAPSE', url: '/valvia/rv/#p-tapse' } });
   });
+  it('preserves meaningful parameter symbols while matching Unicode prime variants', () => {
+    const data = {
+      url: '/valvia/a/',
+      meta: {
+        parameterLinks: JSON.stringify([
+          { id: 'p-eroa', label: 'EROA', terms: ['EROA'] },
+          { id: 'p-e-e-prime', label: 'E/e′', terms: ['E/e′'] },
+        ]),
+      },
+    };
+    expect(toResultItems([data], 'ΔEROA')[0]?.section).toBeUndefined();
+    expect(toResultItems([data], "E/e'")[0]?.section?.url).toBe('/valvia/a/#p-e-e-prime');
+  });
   it('only links heading matches on the same canonical topic to a section', () => {
     const data = {
       url: '/valvia/ie/',

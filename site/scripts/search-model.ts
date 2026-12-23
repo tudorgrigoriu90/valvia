@@ -75,13 +75,22 @@ function sized(d: PagefindData, query: string): { url: string; size: string } {
 }
 
 /** Match punctuation variants without changing the displayed approved label. */
-const normal = (text: string): string => words(text).join(' ');
+const normal = (text: string): string =>
+  text
+    .normalize('NFKC')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .join(' ');
+// An exact parameter alias must not erase a meaningful symbol (e.g. ΔEROA versus EROA).
+const normalParameter = (text: string): string =>
+  text.normalize('NFKC').toLowerCase().replace(/[′’]/g, "'").replace(/\s+/g, ' ').trim();
 
 function exactParameterLink(data: PagefindData, query: string): ResultItem['section'] {
   if (data.meta.parameterLinks === undefined || query.trim() === '') return undefined;
   try {
     const links = JSON.parse(data.meta.parameterLinks) as { id: string; label: string; terms: string[] }[];
-    const matches = links.filter((link) => link.terms.some((term) => normal(term) === normal(query)));
+    const matches = links.filter((link) => link.terms.some((term) => normalParameter(term) === normalParameter(query)));
     const link = matches.length === 1 ? matches[0] : undefined;
     if (link !== undefined && /^p-[a-z0-9-]+$/.test(link.id)) {
       return { title: link.label, url: `${data.url}#${link.id}` };

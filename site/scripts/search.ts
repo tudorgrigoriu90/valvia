@@ -87,6 +87,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   const models = form.querySelector<HTMLElement>('[data-search-models]');
   const modelList = form.querySelector<HTMLElement>('[data-search-model-results]');
   const topicHeading = form.querySelector<HTMLElement>('[data-search-topic-heading]');
+  const topics = form.querySelector<HTMLElement>('[data-search-topics]');
   const more = form.querySelector<HTMLButtonElement>('[data-search-more]');
   const errorPanel = form.querySelector<HTMLElement>('[data-search-error]');
   const retry = form.querySelector<HTMLButtonElement>('[data-search-retry]');
@@ -97,6 +98,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     models === null ||
     modelList === null ||
     topicHeading === null ||
+    topics === null ||
     more === null ||
     retry === null ||
     errorPanel === null
@@ -113,6 +115,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   let finderFailed = false;
   let seen = new Set<string>();
   let lastLink: HTMLAnchorElement | null = null;
+  let focusAfterMore = false;
 
   form.hidden = false;
   form.addEventListener('submit', (event) => {
@@ -120,11 +123,17 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   });
 
   const renderPage = (): void => {
+    let nextLink: HTMLAnchorElement | null = null;
     for (const item of buffer.splice(0, MAX_RESULTS)) {
       const model = isModelResult(item);
-      (model ? modelList : list).append(renderItem(item));
+      const element = renderItem(item);
+      nextLink ??= element.querySelector('a');
+      (model ? modelList : list).append(element);
       shown++;
     }
+    // General topic queries keep clinical topic results before incidental models. Strong named-device intent reverses it.
+    if (finderItems.length > 0 && models.nextElementSibling !== topics) topics.before(models);
+    else if (finderItems.length === 0 && topics.nextElementSibling !== models) models.before(topics);
     models.hidden = modelList.childElementCount === 0;
     topicHeading.hidden = models.hidden || list.childElementCount === 0;
     const remaining = !exhausted || buffer.length > 0;
@@ -135,6 +144,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       ? `${shown === 0 ? 'No topics found' : count}. Valve finder unavailable; results may be incomplete.`
       : count;
     errorPanel.hidden = !finderFailed;
+    if (focusAfterMore) (nextLink ?? input).focus();
+    focusAfterMore = false;
   };
 
   const failed = (): void => {
@@ -153,6 +164,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       shown === 0
         ? 'Search unavailable. Try again or browse by category.'
         : 'General search unavailable. Showing valve finder matches only.';
+    if (focusAfterMore) retry.focus();
+    focusAfterMore = false;
   };
 
   const accept = (data: ResultItem[]): void => {
@@ -219,6 +232,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     finderItems = [];
     finderFailed = false;
     lastLink = null;
+    focusAfterMore = false;
     models.hidden = true;
     topicHeading.hidden = true;
     more.hidden = true;
@@ -232,9 +246,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     begin(120);
   });
   retry.addEventListener('click', () => {
+    input.focus();
     begin(0);
   });
   more.addEventListener('click', () => {
+    focusAfterMore = true;
     more.disabled = true;
     status.textContent = 'Loading more results…';
     void retrieve(latest, input.value.trim(), false);

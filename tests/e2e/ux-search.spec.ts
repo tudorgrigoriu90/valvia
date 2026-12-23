@@ -95,3 +95,51 @@ test('broad searches say Showing until exhausted and continue to unique addition
   expect(links).toHaveLength(20);
   expect(new Set(links).size).toBe(20);
 });
+
+test('strong model intent uses the dedicated catalogue finder, not an ambiguous first visit', async ({ page }) => {
+  await page.goto('./');
+  const form = page.getByRole('search');
+  const box = form.getByRole('searchbox');
+  await box.fill('Magna Ease 23');
+  const rows = form.locator('[data-search-model-results] a');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.filter({ hasText: 'Discharge' })).toHaveCount(2);
+  await expect(rows.filter({ hasText: /1 year/i })).toHaveCount(1);
+  const anchors = await rows.evaluateAll((items) => items.map((item) => item.getAttribute('href')?.split('#')[1]));
+  expect(anchors.sort()).toEqual([
+    'size-23-mayr-2021-discharge',
+    'size-23-tsui-2022-1-year',
+    'size-23-tsui-2022-discharge',
+  ]);
+  await box.fill('mitral Mosaic 25 mm');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toHaveAttribute('href', /\/mitral\/bioprosthetic\/medtronic\/mosaic\/#size-25$/);
+  await box.fill('Mosaic 25');
+  await expect(rows).toHaveCount(3);
+  for (const position of ['Aortic', 'Mitral', 'Tricuspid'])
+    await expect(rows.filter({ hasText: position })).toHaveCount(1);
+});
+
+test('exact parameters offer their canonical anchor as well as the topic link', async ({ page }) => {
+  await page.goto('./');
+  const form = page.getByRole('search');
+  await form.getByRole('searchbox').fill('TAPSE');
+  const section = form.getByRole('link', { name: 'Go to: TAPSE' }).first();
+  await expect(section).toHaveAttribute('href', /#p-tapse$/);
+  await section.click();
+  await expect(page.locator('#p-tapse')).toBeVisible();
+});
+
+test.describe('independent valve finder during index outage', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('shows exact model rows and marks general search unavailable', async ({ page }) => {
+    await page.route('**/pagefind/pagefind-entry.json*', (route) => route.abort());
+    await page.goto('./');
+    const form = page.getByRole('search');
+    await form.getByRole('searchbox').fill('Magna Ease 23');
+    await expect(form.locator('[data-search-model-results] a')).toHaveCount(3);
+    await expect(form.locator('[data-search-status]')).toHaveText(
+      'General search unavailable. Showing valve finder matches only.',
+    );
+  });
+});
