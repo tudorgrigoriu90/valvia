@@ -14,16 +14,18 @@ const destinations = [
   { id: 'topic:a', title: 'Topic A', path: 'a/', sections: { x: 'Section X' } },
   { id: 'model:b', title: 'Mitral B', path: 'mitral/b/', sections: {} },
 ];
-const get = <T extends HTMLElement = HTMLElement>(selector: string) => {
-  const match = document.querySelector<T>(selector);
+const get = (selector: string) => {
+  const match = document.querySelector<HTMLElement>(selector);
   if (!match) throw new Error('Missing fixture ' + selector);
   return match;
 };
 const click = (selector: string) => {
-  get<HTMLButtonElement>(selector).click();
+  get(selector).click();
 };
 const wait = async () => {
-  await vi.waitFor(() => expect(get('[data-saved-status]').textContent).toBe('Stored on this device only.'));
+  await vi.waitFor(() => {
+    expect(get('[data-saved-status]').textContent).toBe('Stored on this device only.');
+  });
 };
 beforeEach(() => {
   vi.resetModules();
@@ -79,7 +81,9 @@ describe('saved reference UI', () => {
     mount(Array.from({ length: 100 }, (_, i) => ({ id: `topic:ref-${String(i)}` })));
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ version: 'old', destinations }))));
     await import('./saved-ui');
-    await vi.waitFor(() => expect(get('[data-saved-status]').textContent).toContain('Cannot resolve'));
+    await vi.waitFor(() => {
+      expect(get('[data-saved-status]').textContent).toContain('Cannot resolve');
+    });
     click('[data-save-id="topic:a"]');
     expect(get('[data-save-status]').textContent).toContain('Remove a saved link');
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -93,7 +97,9 @@ describe('saved reference UI', () => {
     mount([{ id: 'topic:a', anchor: 'x' }]);
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 404 })));
     await import('./saved-ui');
-    await vi.waitFor(() => expect(get('[data-saved-status]').textContent).toContain('Cannot resolve'));
+    await vi.waitFor(() => {
+      expect(get('[data-saved-status]').textContent).toContain('Cannot resolve');
+    });
     expect(get('[data-saved-links] ol').querySelectorAll('a')).toHaveLength(0);
   });
 });
