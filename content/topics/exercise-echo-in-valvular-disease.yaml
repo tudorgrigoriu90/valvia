@@ -7,6 +7,7 @@ order: 2
 population: adult
 wave: W2
 status: draft
+seeAlso: [exercise-echo-in-mr, aortic-regurgitation-severity-grading, exercise-echo-in-ph]
 blocks:
   - id: valvular-cut-offs
     type: threshold-list
@@ -27,7 +28,7 @@ blocks:
         setting: 'MR patients · exercise (ESE)'
         interpretation: 'Dynamic mitral regurgitation; equivalent range 0.10–0.13 cm² (divide mm² by 100), not a stand-alone intervention threshold.'
         caveats:
-          - 'Printed as ΔEROA ≥ 10–13 mm², equivalent to ≥ 0.10–0.13 cm² (divide by 100). Rest 0.20 cm² and peak 0.32 cm² give ΔEROA 0.12 cm² = 12 mm²; this is not a stand-alone intervention threshold.'
+          - 'Printed as ΔEROA ≥ 10–13 mm², equivalent to ≥ 0.10–0.13 cm² (divide by 100). Rest 0.20 cm² and peak 0.32 cm² give ΔEROA 0.12 cm² = 12 mm²; this lies within the table’s stated range but below the secondary-MR narrative prognostic threshold ΔEROA ≥13 mm² on p. 117. Neither is a stand-alone intervention threshold.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -48,6 +49,7 @@ blocks:
         interpretation: 'Inadequate contractile reserve'
         caveats:
           - 'Printed as ΔLVEF < 4–5%.'
+          - 'For AR, this concerns LV contractile reserve, not regrading regurgitation severity.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -79,7 +81,9 @@ blocks:
         population:
           ageGroup: adult
         setting: 'Primary MR · exercise (ESE)'
-        interpretation: 'RV dysfunction'
+        interpretation: 'Limited RV recruitment — prognostic context in primary MR'
+        caveats:
+          - 'Table 2 gives stress TAPSE <19 mm, while the primary MR narrative (p. 117) reports <18 mm. At exactly 18 mm, only Table 2 is met; between 18 and 19 mm, preserve the measurement and report the source discrepancy, not a definitive abnormal response. These are separate from resting RV function criteria.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -95,7 +99,9 @@ blocks:
         population:
           ageGroup: adult
         setting: 'Lesion not specified in the table · exercise (ESE)'
-        interpretation: 'Systolic pulmonary hypertension'
+        interpretation: 'Historical exercise pulmonary-pressure risk marker'
+        caveats:
+          - 'Not a diagnosis of exercise PH by modern pressure–flow criteria and not a resting SPAP trigger for MR intervention. Record workload, symptoms, flow/haemodynamic context and uncertainty.'
         citation:
           source: eacvi-ase-2017-stress-echo-non-ischaemic
           locator:
@@ -202,6 +208,20 @@ blocks:
           locator:
             table: '2'
             page: '109'
+  - id: mr-stress-context
+    type: note
+    tag: METH
+    title: Exercise MR interpretation is clinical and prognostic
+    text: >-
+      Seek symptom reproduction or exercise-induced haemodynamic consequences when symptoms and resting MR severity disagree or capacity is unclear. Record workload, rhythm, pressure response, MR change, pulmonary pressure and LV/RV reserve. The primary MR narrative uses stress TAPSE <18 mm (Table 2 uses <19 mm); a value of 18 mm meets the table criterion but not the narrative criterion. In secondary MR the narrative associates ΔEROA ≥13 mm² with prognosis; an increase of 12 mm² is within the table range but below that narrative threshold. Exercise SPAP ≥60 mmHg is a historical prognostic finding, not a modern exercise PH diagnosis or the resting MR surgical criterion.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { table: '2', page: '109, 117' } }
+  - id: ar-stress-limitations
+    type: note
+    tag: METH
+    title: Stress echo does not regrade AR severity
+    text: >-
+      In symptomatic AR, neither exercise nor dobutamine stress echo should be used to regrade regurgitation severity: stress-related tachycardia shortens diastole and limits quantification. Reassess resting echo acquisition, loading, mechanism and multiparametric findings; use CMR when appropriate to clarify discordance. Exercise symptom provocation in eligible apparently asymptomatic patients and contractile-reserve findings are separate questions, not a basis for downgrading resting AR severity.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { page: '117–118' } }
   - id: as-exercise-safety
     type: note
     tag: METH

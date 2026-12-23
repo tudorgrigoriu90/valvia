@@ -40,6 +40,7 @@ test('C01 Adults → result → Children → TEE/stress → Adults clears answer
   await page.goto(MR + '#algorithm');
   const section = page.locator('#algorithm');
   const tree = section.locator('[data-decision-tree]');
+  await tree.getByRole('button', { name: 'Established chronic and stable', exact: true }).click();
   await tree.getByRole('button', { name: 'Another valve surgery planned', exact: true }).click();
   await expect(tree.locator('[data-dt-path] [data-dt-kind="outcome"]')).toContainText('Class I');
   await page.getByRole('button', { name: 'Children', exact: true }).click();

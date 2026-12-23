@@ -15,7 +15,7 @@ function graph(id: string): Flowchart {
   return block.flowchart;
 }
 function route(figure: Flowchart, labels: string[]) {
-  let answers: number[] = figure === as ? [0] : [];
+  let answers: number[] = [0];
   for (const label of labels) {
     const current = walkPath(figure, answers).current;
     if (current.kind !== 'decision') throw new Error('Not a decision: ' + current.id);
@@ -70,6 +70,7 @@ describe('B01: concomitant surgery for severe AR', () => {
       'No',
       'No',
       'No',
+      'No symptoms and preserved exercise capacity documented',
     ]);
     expect(negative.current.id).toBe('follow-up');
     const unknown = route(ar, [noRoot, 'Yes', 'No qualifying operation confirmed; plans uncertain', 'No — assessed']);

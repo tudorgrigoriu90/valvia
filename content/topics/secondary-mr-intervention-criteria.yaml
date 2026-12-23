@@ -105,8 +105,14 @@ blocks:
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
       - text: 'Class I B: MV surgery with CABG in severe ventricular SMR. Class IIb B: MV surgery may be considered for moderate ventricular SMR at CABG. Separately, Class IIb C: MV surgery may be considered for symptomatic severe ventricular SMR without concomitant CAD or advanced HF when TEER is unsuitable.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
-      - text: 'After intervention, follow up every 3–6 months according to HF stage.'
+      - text: 'Class IIb C: in selected symptomatic patients with chronic severe ventricular SMR and non-complex CAD, PCI may be considered followed by MR reassessment, then possible TEER if severe MR and symptoms persist and suitability is confirmed by the Heart Team. PCI alone is not an indication for TEER.'
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 7', page: '4679' } }
+      - text: 'Optimise HF treatment, including CRT if indicated, and revascularise where appropriate before reassessing ventricular SMR. Improvement with GDMT may occur within 1–3 months; this is an observation, not a mandatory delay for every patient.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.1', page: '4676' } }
+      - text: 'Asymptomatic and/or moderate or dynamic ventricular SMR: clinical and echo follow-up at least twice yearly, with earlier review according to HF status.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.3', page: '4678' } }
+      - text: 'After intervention: HF-specialist clinical, laboratory and echocardiographic review every three or six months according to HF stage. Continue and optimise HF treatment.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.4.3', page: '4678' } }
   - id: concomitant-smr
     type: note
     tag: CRIT
@@ -147,8 +153,22 @@ blocks:
             - { label: 'No qualifying operation confirmed; plans uncertain', to: smr-plan-review }
             - {
                 label: 'No surgery planned; CAD present or isolated pathway criteria not established',
-                to: smr-plan-review,
+                to: smr-pci-assessment,
               }
+        - id: smr-pci-assessment
+          kind: decision
+          text: Is this symptomatic chronic severe ventricular SMR with non-complex CAD, suitable for a staged PCI strategy?
+          detail: Establish ventricular mechanism, severity, symptoms, coronary anatomy and the Heart Team revascularisation plan. This branch is distinct from the isolated Figure 13 pathway and independently planned CABG.
+          branches:
+            - { label: 'Confirmed selected patient and staged PCI plan', to: smr-pci }
+            - { label: 'No or not established', to: smr-plan-review }
+        - id: smr-pci
+          kind: outcome
+          text: Staged PCI followed by MR reassessment and possible TEER
+          recommendationClass: IIb
+          levelOfEvidence: C
+          detail: >-
+            In the selected symptomatic chronic severe ventricular SMR with non-complex CAD population, PCI followed by reassessment of MR severity and symptoms and possible TEER may be considered (Recommendation Table 7). Optimise GDMT and CRT if indicated. Reassess after revascularisation; persistent severe symptomatic MR requires new specialist assessment of clinical and anatomical eligibility. PCI or a pre-PCI severe jet does not establish a TEER indication. If MR improves to moderate or is dynamic, continue clinical and echo surveillance at least twice yearly.
         - id: smr-cabg
           kind: decision
           text: Is ventricular SMR confirmed and what is its severity?
@@ -210,7 +230,13 @@ blocks:
           branches:
             - { label: Ventricular SMR, to: gdmt }
             - { label: Atrial SMR, to: medical-optimisation }
-        - { id: gdmt, kind: step, text: 'GDMT optimisation, including CRT if indicated', next: persistence-ventricular }
+        - {
+            id: gdmt,
+            kind: step,
+            text: 'GDMT optimisation, including CRT if indicated',
+            detail: 'Reassess severity and symptoms after optimisation and revascularisation where appropriate. Improvement can occur within 1–3 months of optimised treatment; this is not a universal delay before assessment.',
+            next: persistence-ventricular,
+          }
         - id: persistence-ventricular
           kind: decision
           text: Persistent symptoms and severe ventricular SMR after optimisation?
@@ -281,7 +307,12 @@ blocks:
               to: heart-team-review
         - { id: teer-atrial, kind: outcome, text: TEER, recommendationClass: IIb, levelOfEvidence: B }
         - { id: mv-surgery, kind: outcome, text: MV surgery, recommendationClass: IIa }
-        - { id: medical-follow-up, kind: outcome, text: Medical therapy and follow-up }
+        - {
+            id: medical-follow-up,
+            kind: outcome,
+            text: Medical therapy and follow-up,
+            detail: 'For ventricular SMR that is asymptomatic and/or moderate or dynamic, clinical and echo review at least twice yearly, with earlier visits according to HF status. For atrial SMR, continue rhythm/HF management and individualise surveillance.',
+          }
         - id: formal-class-i
           kind: decision
           text: 'Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated?'

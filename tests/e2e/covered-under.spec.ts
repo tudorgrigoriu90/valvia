@@ -6,14 +6,19 @@ import { expect, test, type Page } from '@playwright/test';
 const choose = async (page: Page, label: string): Promise<void> => {
   await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: label, exact: true }).click();
 };
-const pointer = (page: Page) => page.getByRole('region', { name: 'Covered under' });
 
-test('a pointer to a Stress echo page stays visible in Adults and names its category', async ({ page }) => {
+test('MR exercise reference gives interpretation in Adults and links the stress table by its category', async ({
+  page,
+}) => {
   await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/exercise-echo-in-mr/');
   await choose(page, 'Adults');
-  const link = pointer(page).getByRole('link').first();
-  await expect(link).toBeVisible();
-  await expect(link).toContainText('Values for: Stress echo');
+  await expect(page.locator('#mr-exercise-context .note')).toBeVisible();
+  await expect(page.locator('#mr-exercise-context')).toContainText('at 18 mm only the table criterion is met');
+  const related = page.getByRole('navigation', { name: 'See also' });
+  await related.getByRole('button', { name: 'Show Stress echo topics' }).click();
+  await expect(
+    related.getByRole('link', { name: /Exercise and dobutamine stress echo in valvular disease/ }),
+  ).toBeVisible();
 });
 
 for (const [slug, block] of [

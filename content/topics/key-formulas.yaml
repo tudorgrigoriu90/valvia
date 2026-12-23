@@ -77,3 +77,11 @@ blocks:
       source: ase-2017-native-regurgitation
       locator:
         page: '312'
+  - id: pisa-limitations
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: PISA assumptions and jet timing
+    text: >-
+      Use an adequately hemispheric, unconstrained convergence surface, appropriate aliasing velocity, and radius and jet velocity from the same moment. Peak EROA is instantaneous; multiplying it by whole-jet VTI assumes that it adequately represents the duration of regurgitation. In dynamic or non-holosystolic MR, inspect CW and colour M-mode or a frame sequence and favour corroborating volumetric quantification or CMR when discordant. Do not sum unrelated peak measurements from different jets. At fixed velocity, a 10% radius overestimate increases the hemispheric flow estimate by 21% because radius is squared.
+    citation: { source: ase-2017-native-regurgitation, locator: { page: '312–313' } }

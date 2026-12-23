@@ -100,9 +100,10 @@ test.describe('audit 03: primary MR three-marker route needs low risk and a like
   test('asks for eligibility before the Class I repair and continues without it', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
+    await answer(algorithm, 'Established chronic and stable');
     await answer(algorithm, 'No independent cardiac surgery planned (including catheter-only treatment)');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
-    for (const label of ['No', 'No', 'Yes']) await answer(algorithm, label);
+    for (const label of ['No', 'No', 'Reliable resting SPAP ≤50 mmHg', 'Yes']) await answer(algorithm, label);
     await expect(last).toHaveAttribute('data-dt-node', 'three-of-eligible');
     await answer(algorithm, 'Yes');
     await expect(last).toHaveAttribute('data-dt-node', 'repair-class-i');
@@ -123,7 +124,8 @@ test.describe('audit 04: AR Class IIb surgery only at low surgical risk', () => 
     const algorithm = tree(page, 'algorithm');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
     for (const label of [
-      'No',
+      'Established chronic and stable',
+      'No — assessed, no independent indication',
       'Yes',
       'None of the three operations planned (including catheter-only)',
       'No',
@@ -209,8 +211,16 @@ test('follow-up F02: contradictory marker selections stop without a recommendati
     'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-intervention-thresholds/',
   );
   const algorithm = tree(page, 'algorithm');
+  await answer(algorithm, 'Established chronic and stable');
   await answer(algorithm, 'No independent cardiac surgery planned (including catheter-only treatment)');
-  for (const label of ['No', 'No', 'Yes', 'No', 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)'])
+  for (const label of [
+    'No',
+    'No',
+    'Reliable resting SPAP ≤50 mmHg',
+    'Yes',
+    'No',
+    'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)',
+  ])
     await answer(algorithm, label);
   await expect(algorithm.locator('[data-dt-path] > [data-dt-node="marker-conflict"]')).toBeVisible();
   await expect(algorithm.locator('[data-dt-path] > [data-dt-node="watchful-waiting"]')).toHaveCount(0);

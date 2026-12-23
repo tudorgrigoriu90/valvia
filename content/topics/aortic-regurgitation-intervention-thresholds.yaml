@@ -6,9 +6,15 @@ parent: aortic-regurgitation
 order: 1
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-23'
+status: draft
 blocks:
+  - id: acute-ar-scope
+    type: note
+    tag: CRIT
+    title: Acute AR is outside the elective pathway
+    text: >-
+      Suspected acute severe AR, sudden deterioration or haemodynamic instability requires emergency assessment of the mechanism and urgent surgical/aortic team involvement. Acute severe AR usually requires immediate surgery depending on the cause, including endocarditis or aortic dissection. A normal-sized LV cannot exclude acute severe AR. Do not use the elective TAVI or chronic follow-up recommendations in this setting.
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
   - id: class-i
     type: threshold-list
     tag: INTV
@@ -119,9 +125,23 @@ blocks:
       symptoms (I C); establish all plans independently of any aortic root indication. In moderate AR with planned
       CABG or MV surgery, the Heart Team instead individualises any AV treatment (§7.6). When AV surgery is already
       indicated and surgical risk is low, consider root or ascending aorta replacement at a maximal diameter ≥45 mm
-      (IIa C). Exercise testing may assess symptoms when no surgical criteria are present. Follow-up for asymptomatic
+      (IIa C). Exercise testing should be undertaken when feasible in severe AR without reported symptoms or an independent indication for surgery. If testing is unsafe or infeasible, document this and arrange individual assessment; do not delay an independently indicated intervention. Follow-up for asymptomatic
       severe AR without an intervention indication is yearly, or every 3–6 months if progressing or near thresholds.
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 3', page: '4662' } }
+  - id: aortic-surveillance
+    type: note
+    tag: METH
+    title: Separate valve and aorta surveillance intervals
+    text: >-
+      With chronic moderate AR, review clinically every year and perform echocardiography every two years unless an earlier study is indicated. New ascending aortic dilatation on TTE warrants ECG-triggered CCT or CMR to confirm maximal diameter and sinus anatomy and establish baseline. If baseline diameter is >45 mm, repeat TTE at six months; if stable, repeat yearly. Validate an increase >3 mm using CTA or CMR compared with baseline. Apply disease-specific aortopathy guidance and earlier assessment with new symptoms or progression. A baseline of exactly 45 mm does not meet the >45 mm surveillance rule; this is distinct from the ≥45 mm consideration for concomitant aortic surgery when valve surgery is already indicated and surgical risk is low.
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '7.5', page: '4662' } }
+  - id: ar-exercise-limitations
+    type: note
+    tag: METH
+    title: Stress echo does not regrade AR severity
+    text: >-
+      In symptomatic AR, neither exercise nor dobutamine stress echo should be used to regrade severity because stress-related tachycardia shortens diastole and limits quantification. Reassess resting echo, loading and mechanism and use CMR when needed to clarify discordance. Exercise symptom provocation in eligible apparently asymptomatic patients is a separate question.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { page: '117–118' } }
   - id: other-valve-recommendation
     type: note
     tag: CRIT
@@ -149,7 +169,27 @@ blocks:
     flowchart:
       start: patient
       nodes:
-        - { id: patient, kind: step, text: Patient with AR, next: root }
+        - { id: patient, kind: step, text: Patient with AR, next: acuity }
+        - id: acuity
+          kind: decision
+          text: Established chronic, haemodynamically stable disease without suspected acute onset or deterioration?
+          detail: >-
+            Check acuity and clinical stability before any elective pathway, even when severe regurgitation was confirmed elsewhere. Normal LV size does not exclude acute severe regurgitation.
+          branches:
+            - { label: Established chronic and stable, to: root }
+            - { label: 'Acute onset or deterioration suspected, or haemodynamic instability', to: acute-review }
+            - { label: Acuity not established, to: acuity-review }
+        - id: acute-review
+          kind: outcome
+          stop: true
+          text: Suspected acute AR or instability — emergency surgical/aortic assessment
+          detail: >-
+            Urgently assess the mechanism, including suspected type A dissection or endocarditis. Acute severe AR usually requires immediate surgery according to the cause. Normal LV dimensions are not reassuring. No elective recommendation class is assigned.
+        - id: acuity-review
+          kind: outcome
+          stop: true
+          text: AR acuity unresolved — clarify before elective classification
+          detail: Establish onset, suspected acute deterioration, stability and mechanism. Emergency evaluation if acute AR or instability is suspected. Do not assign elective treatment or surveillance while acuity is unresolved.
         - id: root
           kind: decision
           text: Is there an independently established indication for aortic root surgery?
@@ -412,9 +452,25 @@ blocks:
         - id: symptoms
           kind: decision
           text: Symptoms?
+          detail: >-
+            Select Yes if symptoms are attributable to chronic severe AR. If absence of symptoms is established, still consider objective functional assessment when no surgical criteria are present. Limited activity, uncertain attribution or inability to assess symptoms reliably require individual review.
           branches:
             - { label: 'Yes', to: eligible }
             - { label: 'No', to: lv-severe }
+            - { label: 'Attribution or functional capacity uncertain / unable to test', to: lv-uncertain }
+        - id: lv-uncertain
+          kind: decision
+          text: Any independently established Class I LV trigger (LVEF ≤50%, LVESD >50 mm or LVESDi >25 mm/m²)?
+          detail: Retain an independent qualifying LV indication even when symptom status is unclear. Do not wait for exercise testing to act on a separately established indication.
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No or unknown', to: functional-review }
+        - id: functional-review
+          kind: outcome
+          stop: true
+          text: Clarify symptoms and functional capacity — no routine surveillance conclusion
+          detail: >-
+            Review other causes and objective functional status. Exercise testing should be performed when feasible in apparently asymptomatic severe AR without other indications for surgery. If unsafe or infeasible, record this and arrange individual Heart Team assessment, including independent LV, aortic and concomitant surgery indications and early-intervention criteria.
         - id: eligible
           kind: decision
           text: According to the Heart Team, is the patient eligible for surgery?
@@ -442,7 +498,7 @@ blocks:
         - id: tavi
           kind: outcome
           text: TAVI may be considered
-          detail: Symptomatic severe AR, surgical ineligibility established by the Heart Team, suitable anatomy, and treatment at an experienced centre (Recommendation Table 3 and Section 7.4).
+          detail: Established chronic, stable symptomatic severe AR, surgical ineligibility established by the Heart Team, suitable anatomy, and treatment at an experienced centre (Recommendation Table 3 and Section 7.4).
           recommendationClass: IIb
         - id: tavi-not-suitable
           kind: outcome
@@ -460,12 +516,23 @@ blocks:
           branches:
             - { label: 'Yes', to: surgery-class-i }
             - { label: 'No', to: lv-early }
+            - { label: 'LV criteria uncertain', to: functional-review }
         - id: lv-early
           kind: decision
           text: LVEF ≤55% or LVESDi >22 mm/m² or LVESVi >45 mL/m²?
           branches:
             - { label: 'Yes', to: low-risk }
-            - { label: 'No', to: follow-up }
+            - { label: 'No', to: exercise-assessment }
+            - { label: 'LV criteria uncertain', to: functional-review }
+        - id: exercise-assessment
+          kind: decision
+          text: Exercise testing when feasible — symptom and functional assessment
+          detail: >-
+            For apparently asymptomatic severe AR with no independent surgical criterion, exercise testing should be performed when feasible. Do not use stress echo to regrade AR severity.
+          branches:
+            - { label: 'Symptoms attributable to severe AR during testing', to: eligible }
+            - { label: 'No symptoms and preserved exercise capacity documented', to: follow-up }
+            - { label: 'Test not done / unsafe / infeasible, or findings uncertain', to: functional-review }
         - id: low-risk
           kind: decision
           text: Low surgical risk?
@@ -479,11 +546,16 @@ blocks:
           stop: true
           text: No recommendation from Valvia for these thresholds without low surgical risk
           detail: The Class IIb recommendation applies only at low surgical risk (Recommendation Table 3); Heart Team review.
-        - { id: surgery-class-i, kind: step, text: AV surgery, recommendationClass: I, next: valve-repair-candidate }
+        - id: surgery-class-i
+          kind: step
+          text: AV surgery
+          recommendationClass: I
+          next: valve-repair-candidate
+          detail: Established chronic, stable severe AR with attributable symptoms and surgical eligibility or an independent qualifying Class I LV indication. Confirm the procedural strategy with the Heart Team.
         - id: surgery-class-iib
           kind: step
           text: AV surgery may be considered
-          detail: Asymptomatic patient at low surgical risk (Recommendation Table 3).
+          detail: Established chronic, stable severe AR with asymptomatic status, qualifying ventricular threshold and low surgical risk (Recommendation Table 3).
           recommendationClass: IIb
           next: valve-repair-candidate
         - id: valve-repair-candidate
@@ -497,8 +569,8 @@ blocks:
         - id: follow-up
           kind: outcome
           text: Follow-up
-          detail: No independent root or concomitant surgery indication has been established on the selected path. Reassess symptoms, AR severity and LV measurements, particularly if approaching thresholds or progressing; this is not a disposition for acute symptomatic severe AR.
+          detail: No independent root or concomitant surgery indication has been established on the selected path. In chronic moderate AR review yearly and echo every two years unless earlier indicated; chronic severe asymptomatic AR warrants yearly follow-up, or 3–6 months with progression or near thresholds. Separately assess dilated aortic surveillance including baseline CCT/CMR, >45 mm six-month recheck and >3 mm growth confirmation. Reassess symptoms, AR severity and LV measurements sooner with clinical change.
       notes:
-        - The indication, technique and eligibility questions, including the independent CABG and ascending aortic surgery rule (I C), are editorial safety adaptations to Figure 5 using Sections 7.4 and 7.6 and Recommendation Table 3; they are not new guideline recommendation classes.
+        - The acuity, exercise assessment, indication, technique and eligibility questions, including the independent CABG and ascending aortic surgery rule (I C), are editorial safety adaptations to Figure 5 using Sections 7.4 and 7.6 and Recommendation Table 3; they are not new guideline recommendation classes.
         - >-
           AR, aortic regurgitation; AV, aortic valve; LVEF, left ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface area; LVESVi, left ventricular end-systolic volume indexed to body surface area; SAVR, surgical aortic valve replacement; TAVI, transcatheter aortic valve implantation; VSARR, valve-sparing aortic root replacement.

@@ -10,8 +10,13 @@ function figure(id: string): Flowchart {
   const topic = parse(
     readFileSync(join(import.meta.dirname, '../../content/topics', id + '.yaml'), 'utf8'),
   ) as TopicNode;
-  expect(topic.status).toBe('draft');
-  expect(topic.lastReviewed).toBeUndefined();
+  if (id === 'asymptomatic-severe-as') {
+    expect(topic.status).toBe('published');
+    expect(topic.lastReviewed).toBe('2026-12-23');
+  } else {
+    expect(topic.status).toBe('draft');
+    expect(topic.lastReviewed).toBeUndefined();
+  }
   const block = topic.blocks?.find((b) => b.id === 'algorithm');
   if (block?.type !== 'algorithm-reference' || !block.flowchart) throw new Error('Missing algorithm');
   expect(checkFlowchart(block.flowchart)).toEqual([]);
@@ -19,7 +24,7 @@ function figure(id: string): Flowchart {
 }
 
 function route(flowchart: Flowchart, labels: string[]) {
-  let answers: number[] = [];
+  let answers: number[] = flowchart === MR || flowchart === AR ? [0] : [];
   for (const label of labels) {
     const current = walkPath(flowchart, answers).current;
     if (current.kind !== 'decision') throw new Error('Not a decision: ' + current.id);
@@ -58,7 +63,10 @@ describe('C02 - independent concomitant surgical indications', () => {
     expect(symptoms.steps.some((s) => s.node.id === 'concomitant-independent')).toBe(true);
   });
   it('AR controls handle no plan or catheter-only, unknown plan, and moderate AR', () => {
-    expect(route(AR, [NOROOT, 'Yes', NONE_AR, 'No', 'No', 'No']).current.id).toBe('follow-up');
+    expect(
+      route(AR, [NOROOT, 'Yes', NONE_AR, 'No', 'No', 'No', 'No symptoms and preserved exercise capacity documented'])
+        .current.id,
+    ).toBe('follow-up');
     expect(route(AR, [NOROOT, 'Yes', UNKNOWN, 'No — assessed']).current.id).toBe('concomitant-review');
     expect(route(AR, [NOROOT, 'No', 'Yes']).current).toMatchObject({ id: 'nonsevere-concomitant-review', stop: true });
     const root = route(AR, ['Yes', 'Yes', 'Yes', 'Another valve surgery planned', 'Yes']);
@@ -122,8 +130,15 @@ describe('C02 - independent concomitant surgical indications', () => {
     expect(route(MR, ['MR non-severe or severity / mechanism not confirmed']).current).toMatchObject({ stop: true });
     expect(route(MR, ['CABG planned']).current).toMatchObject({ stop: true });
     expect(
-      route(MR, [NONE_MR, 'No', 'No', 'No', 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg', 'No']).current
-        .id,
+      route(MR, [
+        NONE_MR,
+        'No',
+        'No',
+        'Reliable resting SPAP ≤50 mmHg',
+        'No',
+        'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg',
+        'No',
+      ]).current.id,
     ).toBe('watchful-waiting');
   });
   it('separate ventricular SMR CABG and other-valve surgery recommendations', () => {

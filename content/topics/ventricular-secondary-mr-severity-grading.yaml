@@ -6,8 +6,7 @@ parent: mitral-regurgitation
 order: 4
 population: adult
 wave: W1
-status: published
-lastReviewed: 2026-12-22
+status: draft
 comparisonPresentation:
   mode: contextual
   explanation: >-
@@ -46,6 +45,13 @@ blocks:
           source: ase-2017-native-regurgitation
           locator:
             page: '334'
+  - id: pisa-timing
+    type: note
+    tag: METH
+    title: Peak EROA is not whole-beat regurgitant burden
+    text: >-
+      A peak PISA estimate describes a moment; ventricular SMR often varies within systole. Compare colour M-mode or a frame sequence with the CW tracing. Brief early-systolic and holosystolic jets can share a peak EROA of 0.40 cm² but differ substantially in total regurgitant volume. Multiplying peak EROA by whole-jet VTI assumes that the chosen EROA represents the regurgitant period. Check that the PISA surface is adequately hemispheric and unconstrained, the radius and velocity correspond to the same moment, and aliasing velocity is appropriate. Do not sum unrelated peak measurements from multiple jets. Corroborate discordance with appropriate volumetric quantification or CMR.
+    citation: { source: ase-2017-native-regurgitation, locator: { page: '312–313, 334' } }
   - id: secondary-considerations
     type: note
     tag: METH
@@ -85,5 +91,5 @@ blocks:
     type: note
     tag: METH
     title: How to assess secondary MR
-    text: 'Grade secondary MR after optimising medical therapy, in a euvolaemic and normotensive state. Lower EROA and RVol thresholds may apply because of an elliptical orifice or low flow. CMR confirms severity and measures chamber size and function; myocardial fibrosis on CMR carries a poor prognosis. Exercise echo can help when resting values are inconclusive. The other ESC criteria for severe MR are under primary MR grading.'
+    text: 'Grade secondary MR after optimising medical therapy, CRT if indicated, and revascularisation when appropriate, in a euvolaemic and normotensive state. Lower EROA and RVol thresholds may apply because of an elliptical orifice or low flow. CMR confirms severity and measures chamber size and function; myocardial fibrosis on CMR carries a poor prognosis. Exercise echo can help when resting values are inconclusive. The other ESC criteria for severe MR are under primary MR grading.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '9.2.2', page: '4675' } }

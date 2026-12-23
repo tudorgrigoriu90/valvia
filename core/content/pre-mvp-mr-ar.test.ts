@@ -22,7 +22,7 @@ function flowchartOf(topic: ReturnType<typeof readTopic>): Flowchart {
 }
 
 function route(flowchart: Flowchart, labels: string[]) {
-  let answers: number[] = flowchart === MR_FLOW ? [0] : [];
+  let answers: number[] = flowchart === MR_FLOW ? [0, 0] : [0];
   for (const label of labels) {
     const current = walkPath(flowchart, answers).current;
     if (current.kind !== 'decision') throw new Error(`No decision available for answer ${label}`);
@@ -39,6 +39,8 @@ const AR_FLOW = flowchartOf(AR);
 const MR_FLOW = flowchartOf(MR);
 const NO_ROOT = 'No — assessed, no independent indication';
 const INELIGIBLE = 'No — Heart Team confirms ineligibility';
+const PRESSURE_LOW = 'Reliable resting SPAP ≤50 mmHg';
+const PRESSURE_HIGH = 'Confirmed resting SPAP >50 mmHg';
 const AF_NOT_QUALIFYING = 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg';
 
 describe('pre-MVP A05 – AF attribution in primary MR', () => {
@@ -52,22 +54,29 @@ describe('pre-MVP A05 – AF attribution in primary MR', () => {
   });
 
   it.each([
-    ['AF secondary to MR; resting SPAP 38 mmHg', ['Yes'], 'surgery-class-iia'],
-    ['Longstanding unrelated AF; resting SPAP 38 mmHg', [AF_NOT_QUALIFYING, 'No'], 'watchful-waiting'],
+    [
+      'AF secondary to MR; resting SPAP 38 mmHg',
+      PRESSURE_LOW,
+      ['Yes — AF attributable to MR confirmed'],
+      'surgery-class-iia',
+    ],
+    ['Longstanding unrelated AF; resting SPAP 38 mmHg', PRESSURE_LOW, [AF_NOT_QUALIFYING, 'No'], 'watchful-waiting'],
     [
       'Uncertain AF attribution; resting SPAP 38 mmHg',
-      ['AF attribution or resting SPAP unknown', 'No'],
+      PRESSURE_LOW,
+      ['AF attribution unknown; reliable resting SPAP ≤50 mmHg', 'No'],
       'marker-review',
     ],
-    ['No AF; resting SPAP 51 mmHg', ['Yes'], 'surgery-class-iia'],
-    ['No AF; resting SPAP 50 mmHg', [AF_NOT_QUALIFYING, 'No'], 'watchful-waiting'],
+    ['No AF; resting SPAP 51 mmHg', PRESSURE_HIGH, ['Yes — confirmed resting SPAP >50 mmHg'], 'surgery-class-iia'],
+    ['No AF; resting SPAP 50 mmHg', PRESSURE_LOW, [AF_NOT_QUALIFYING, 'No'], 'watchful-waiting'],
     [
       'Uncertain AF attribution, but an independent eligible LA criterion is present',
-      ['AF attribution or resting SPAP unknown', 'Yes', 'Yes'],
+      PRESSURE_LOW,
+      ['AF attribution unknown; reliable resting SPAP ≤50 mmHg', 'Yes', 'Yes'],
       'surgical-repair',
     ],
-  ])('%s follows %j to %s', (_, steps, end) => {
-    const outcome = route(MR_FLOW, ['No', 'No', 'No', ...steps]);
+  ])('%s follows %j to %s', (_, pressure, steps, end) => {
+    const outcome = route(MR_FLOW, ['No', 'No', pressure, 'No', ...steps]);
     expect(outcome.complete).toBe(true);
     expect(outcome.current.id).toBe(end);
   });
@@ -78,8 +87,13 @@ describe('pre-MVP A06 – TAVI eligibility in severe AR', () => {
     expect(AR.status).toBe('draft');
     expect(checkFlowchart(AR_FLOW)).toEqual([]);
     const paths = everyPath(AR_FLOW).filter(({ end }) => end === 'tavi');
-    expect(paths).toHaveLength(1);
-    expect(paths[0]?.answers).toEqual([1, 0, 3, 0, 1, 0]);
+    expect(paths).toHaveLength(2); // symptoms at rest or unmasked with exercise
+    for (const { answers } of paths) {
+      const p = walkPath(AR_FLOW, answers);
+      expect(answers[0]).toBe(0);
+      expect(p.steps.find((step) => step.node.id === 'eligible')?.choice).toBe(1);
+      expect(p.steps.find((step) => step.node.id === 'tavi-anatomy')?.choice).toBe(0);
+    }
     const path = paths[0];
     if (!path) throw new Error('Missing TAVI path');
     const tavi = walkPath(AR_FLOW, path.answers).current;
@@ -139,7 +153,7 @@ describe('pre-MVP A07 – root surgical indication and valve preservation', () =
     });
     expect(route(AR_FLOW, [NO_ROOT, 'No', 'No']).current.id).toBe('follow-up');
     for (const { answers } of everyPath(AR_FLOW).filter(({ end }) => end.startsWith('vsarr'))) {
-      expect(answers[0]).toBe(0);
+      expect(answers.slice(0, 2)).toEqual([0, 0]);
       expect(answers.at(-1)).toBe(0);
     }
     const root = AR_FLOW.nodes.find((node) => node.id === 'root');

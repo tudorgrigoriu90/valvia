@@ -400,113 +400,122 @@ describe('ESC/EACTS 2025 Figure 11 (severe primary MR), checked against the guid
   const figure = topic.blocks.find((block) => block.id === 'algorithm')?.flowchart;
   if (figure === undefined) throw new Error('Figure 11 flowchart missing');
 
-  /**
-   * Source pathways plus safety gates: Y/N are branch slots 0/1; X/U/V are slots 2/3/4.
-   * The original three-marker rule is retained, and the isolated Class IIa route follows Table 6's AF attribution.
-   */
-  const PATHWAYS: [string, string][] = [
-    ['Y Y Y', 'teer'],
-    ['Y Y N', 'alternatives'],
-    ['Y N', 'surgery-class-i'],
-    ['N Y', 'surgery-class-i'],
-    ['N N Y Y', 'repair-class-i'],
-    ['N N Y N Y', 'surgery-class-iia'],
-    ['N N Y N X', 'marker-conflict'],
-    ['N N Y N U', 'marker-review'],
-    ['N N Y N W', 'marker-review'],
-    ['N N N Y', 'surgery-class-iia'],
-    ['N N N N Y Y', 'surgical-repair'],
-    ['N N N N Y N', 'la-not-eligible'],
-    ['N N N N N', 'watchful-waiting'],
-    ['N N N N X', 'marker-review'],
-    ['N N N V Y Y', 'surgical-repair'],
-    ['N N N V Y N', 'la-not-eligible'],
-    ['N N N V N', 'marker-review'],
-    ['N N N V X', 'marker-review'],
-  ];
-  const toAnswers = (yn: string): number[] => [0, ...yn.split(' ').map((a) => 'YNXUVW'.indexOf(a))];
+  const plan = 'No independent cardiac surgery planned (including catheter-only treatment)';
+  const lower = 'Reliable resting SPAP ≤50 mmHg';
+  const higher = 'Confirmed resting SPAP >50 mmHg';
+  const unknown = 'Unconfirmed or unreliable pressure / competing cause unresolved';
+  const af = 'Yes — AF attributable to MR confirmed';
+  const pressure = 'Yes — confirmed resting SPAP >50 mmHg';
+  const absent = 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg';
+  const afUnknown = 'AF attribution unknown; reliable resting SPAP ≤50 mmHg';
+  const conflict = 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)';
+  const unrelated = 'No: AF unrelated to MR, resting SPAP ≤50 mmHg';
+  const base = ['Established chronic and stable', plan];
+  const asymptomatic = [...base, 'No', 'No'];
 
-  it('is a valid graph and the isolated AF/SPAP route distinguishes unrelated or unknown AF', () => {
+  const PATHWAYS: [string[], string, string | undefined][] = [
+    [[...base, 'Yes', 'Yes', 'Yes'], 'teer', 'IIa'],
+    [[...base, 'Yes', 'Yes', 'No'], 'alternatives', undefined],
+    [[...base, 'Yes', 'No'], 'surgery-class-i', 'I'],
+    [[...base, 'No', 'Yes'], 'surgery-class-i', 'I'],
+    [[...asymptomatic, lower, 'Yes', 'Yes'], 'repair-class-i', 'I'],
+    [[...asymptomatic, higher, 'Yes', 'No', pressure], 'surgery-class-iia', 'IIa'],
+    [[...asymptomatic, lower, 'Yes', 'No', conflict], 'marker-conflict', undefined],
+    [[...asymptomatic, lower, 'Yes', 'No', unrelated], 'marker-review', undefined],
+    [
+      [...asymptomatic, lower, 'Yes', 'No', 'AF attribution uncertain; prior repair eligibility not established'],
+      'marker-review',
+      undefined,
+    ],
+    [[...asymptomatic, lower, 'No', af], 'surgery-class-iia', 'IIa'],
+    [[...asymptomatic, higher, 'No', pressure], 'surgery-class-iia', 'IIa'],
+    [[...asymptomatic, lower, 'No', absent, 'Yes', 'Yes'], 'surgical-repair', 'IIa'],
+    [[...asymptomatic, lower, 'No', absent, 'Yes', 'No'], 'la-not-eligible', undefined],
+    [[...asymptomatic, lower, 'No', absent, 'No'], 'watchful-waiting', undefined],
+    [[...asymptomatic, lower, 'No', absent, 'Not established'], 'marker-review', undefined],
+    [[...asymptomatic, lower, 'No', afUnknown, 'Yes', 'Yes'], 'surgical-repair', 'IIa'],
+    [[...asymptomatic, lower, 'No', afUnknown, 'Yes', 'No'], 'la-not-eligible', undefined],
+    [[...asymptomatic, lower, 'No', afUnknown, 'No'], 'marker-review', undefined],
+    [
+      [...asymptomatic, unknown, 'No', 'Pressure unconfirmed; qualifying AF not established', 'Not established'],
+      'marker-review',
+      undefined,
+    ],
+  ];
+  const route = (labels: string[]) => {
+    let answers: number[] = [];
+    for (const label of labels) {
+      const current = walkPath(figure, answers).current;
+      if (current.kind !== 'decision') throw new Error('No decision available for ' + label);
+      const slot = current.branches.findIndex((branch) => branch.label === label);
+      if (slot < 0) throw new Error('Missing answer ' + label + ' at ' + current.id);
+      answers = choose(figure, answers, current.id, slot);
+    }
+    return walkPath(figure, answers);
+  };
+
+  it('is valid and isolates AF attribution and independently confirmed resting pressure', () => {
     expect(checkFlowchart(figure)).toEqual([]);
     const afSpap = figure.nodes.find((node) => node.id === 'af-spap');
-    expect(afSpap).toMatchObject({
-      kind: 'decision',
-      text: 'AF secondary to MR or SPAP at rest >50 mmHg?',
-      branches: [
-        { label: 'Yes', to: 'surgery-class-iia' },
-        { label: 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg', to: 'la-dilatation' },
-        {
-          label: 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)',
-          to: 'marker-conflict',
-        },
-        { label: 'No: AF unrelated to MR, resting SPAP ≤50 mmHg', to: 'marker-review' },
-        { label: 'AF attribution or resting SPAP unknown', to: 'la-dilatation-unresolved' },
-        {
-          label: 'AF attribution or resting SPAP unknown; prior repair eligibility not established',
-          to: 'marker-review',
-        },
-      ],
-    });
+    expect(afSpap).toMatchObject({ kind: 'decision', text: 'AF secondary to MR or SPAP at rest >50 mmHg?' });
     expect(figure.nodes.find((node) => node.id === 'three-of')?.items).toContain('AF');
+    const unresolved = route([...asymptomatic, unknown, 'No']);
+    expect(unresolved.current.kind).toBe('decision');
+    if (unresolved.current.kind !== 'decision') throw new Error('expected decision');
+    expect(
+      unresolved.steps
+        .at(-1)
+        ?.offered?.map((i) => unresolved.current.kind === 'decision' && unresolved.current.branches[i]?.label),
+    ).not.toContain(pressure);
   });
-
   it('contains every logically contradictory pair of aggregate marker answers over all 16 Boolean combinations', () => {
     for (let mask = 0; mask < 16; mask += 1) {
       const markers = [1, 2, 4, 8].map((bit) => (mask & bit) !== 0);
       const atLeastThree = markers.filter(Boolean).length >= 3;
       const afSpap = markers.slice(0, 2).some(Boolean);
-      // Any AF counts toward the three-marker rule, but not every AF qualifies for the isolated Class IIa route.
       if (atLeastThree) {
         expect(afSpap).toBe(true);
-        expect(walkPath(figure, [0, 1, 1, 0, 1, 2]).current.id).toBe('marker-conflict');
-        expect(walkPath(figure, [0, 1, 1, 0, 1, 3]).current.id).toBe('marker-review');
+        expect(route([...asymptomatic, lower, 'Yes', 'No', conflict]).current.id).toBe('marker-conflict');
+        expect(route([...asymptomatic, lower, 'Yes', 'No', unrelated]).current.id).toBe('marker-review');
       } else if (!afSpap) {
-        expect(walkPath(figure, [0, 1, 1, 1, 1]).current.id).toBe('la-dilatation');
+        expect(route([...asymptomatic, lower, 'No', absent]).current.id).toBe('la-dilatation');
       }
     }
   });
-
-  it('gives the three-marker Class I repair only to low-risk patients with a likely durable repair', () => {
+  it('gives three-marker Class I repair only after acuity, functional status, pressure and low-risk durability gates', () => {
     const classI = everyPath(figure).filter(({ end }) => end === 'repair-class-i');
-    expect(classI.map(({ answers }) => walkPath(figure, answers).steps.map((step) => step.node.id))).toEqual([
-      ['patient', 'operation-plan', 'symptoms', 'lv', 'three-of', 'three-of-eligible', 'repair-class-i'],
-    ]);
+    expect(classI).toHaveLength(3);
+    for (const { answers } of classI) {
+      expect(walkPath(figure, answers).steps.map((step) => step.node.id)).toEqual([
+        'patient',
+        'acuity',
+        'operation-plan',
+        'symptoms',
+        'lv',
+        'spap-confidence',
+        'three-of',
+        'three-of-eligible',
+        'repair-class-i',
+      ]);
+      expect(answers.at(-1)).toBe(0);
+    }
   });
-
-  it('reaches exactly the adapted pathways, and every outcome box', () => {
-    expect(
-      everyPath(figure)
-        .filter(({ answers }) => answers[0] === 0)
-        .map(({ answers, end }) => [
-          answers
-            .slice(1)
-            .map((a) => 'YNXUVW'[a])
-            .join(' '),
-          end,
-        ]),
-    ).toEqual(PATHWAYS);
+  it('reaches every declared outcome and never recommends an elective procedure in acute/uncertain disease', () => {
+    const paths = everyPath(figure);
     const outcomes = figure.nodes.filter((node) => node.kind === 'outcome').map((node) => node.id);
-    expect(new Set(PATHWAYS.map(([, end]) => end))).toEqual(new Set(outcomes.filter((id) => !id.startsWith('mr-'))));
+    expect(new Set(paths.map(({ end }) => end))).toEqual(new Set(outcomes));
+    for (const { answers, end } of paths) {
+      if (answers[0] !== 0) {
+        expect(['acute-review', 'acuity-review']).toContain(end);
+        expect(walkPath(figure, answers).current.recommendationClass).toBeUndefined();
+      }
+    }
   });
-
-  it.each(PATHWAYS)('answers %s end at %s with the class printed in the figure', (yn, end) => {
-    const path = walkPath(figure, toAnswers(yn));
+  it.each(PATHWAYS)('answers %j end at %s with the class printed in the figure', (labels, end, recommendation) => {
+    const path = route(labels);
     expect(path.complete).toBe(true);
-    const last = path.steps.at(-1)?.node;
-    expect(last?.id).toBe(end);
-    const printed: Record<string, string | undefined> = {
-      teer: 'IIa',
-      alternatives: undefined,
-      'surgery-class-i': 'I',
-      'repair-class-i': 'I',
-      'surgery-class-iia': 'IIa',
-      'surgical-repair': 'IIa',
-      'la-not-eligible': undefined,
-      'watchful-waiting': undefined,
-      'marker-conflict': undefined,
-      'marker-review': undefined,
-    };
-    expect(last?.recommendationClass).toBe(printed[end]);
+    expect(path.current.id).toBe(end);
+    expect(path.current.recommendationClass).toBe(recommendation);
   });
 });
 

@@ -6,7 +6,9 @@ const AR =
 const NO_ROOT = 'No — assessed, no independent indication';
 const INELIGIBLE = 'No — Heart Team confirms ineligibility';
 const NO_AF_SPAP = 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg';
-const AF_UNKNOWN = 'AF attribution or resting SPAP unknown';
+const AF_UNKNOWN = 'AF attribution unknown; reliable resting SPAP ≤50 mmHg';
+const STABLE = 'Established chronic and stable';
+const PRESSURE_LOW = 'Reliable resting SPAP ≤50 mmHg';
 const flow = (page: Page) => page.locator('section#algorithm [data-decision-tree]');
 const path = (page: Page) => flow(page).locator('[data-dt-path] > .dt-card');
 
@@ -31,12 +33,12 @@ async function end(page: Page, node: string, clinicalClass?: string) {
 
 test('A05: MR isolates qualifying AF or pressure and does not infer a class from unrelated AF', async ({ page }) => {
   await page.goto(MR);
-  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
-  await steps(page, 'No', 'No', 'No');
+  await steps(page, STABLE, 'No independent cardiac surgery planned (including catheter-only treatment)');
+  await steps(page, 'No', 'No', PRESSURE_LOW, 'No');
   await expect(path(page).last()).toContainText('AF secondary to MR or SPAP at rest >50 mmHg?');
   await expect(path(page).last()).toContainText('SPAP of exactly 50 mmHg does not qualify');
   // AF secondary to MR, or SPAP 51 mmHg even without AF.
-  await steps(page, 'Yes');
+  await steps(page, 'Yes — AF attributable to MR confirmed');
   await end(page, 'surgery-class-iia', 'Class IIa');
   const af = flow(page).locator('[data-dt-path] [data-dt-node="af-spap"]');
   await af.getByRole('button', { name: NO_AF_SPAP, exact: true }).click();
@@ -53,8 +55,8 @@ test('A05: MR isolates qualifying AF or pressure and does not infer a class from
 
 test('A05: unknown AF attribution does not hide an independently qualifying LA route', async ({ page }) => {
   await page.goto(MR);
-  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
-  await steps(page, 'No', 'No', 'No', AF_UNKNOWN, 'Yes', 'Yes');
+  await steps(page, STABLE, 'No independent cardiac surgery planned (including catheter-only treatment)');
+  await steps(page, 'No', 'No', PRESSURE_LOW, 'No', AF_UNKNOWN, 'Yes', 'Yes');
   await end(page, 'surgical-repair', 'Class IIa');
 });
 
@@ -62,6 +64,7 @@ test('A06: symptomatic severe AR with Heart Team ineligibility still requires su
   await page.goto(AR);
   await steps(
     page,
+    STABLE,
     NO_ROOT,
     'Yes',
     'None of the three operations planned (including catheter-only)',
@@ -89,6 +92,7 @@ test('A06: symptomatic severe AR with Heart Team ineligibility still requires su
 
 test('A07: independent root indication and confirmed valve preservation suitability are distinct', async ({ page }) => {
   await page.goto(AR);
+  await steps(page, STABLE);
   await expect(path(page).last()).toContainText('independently established indication for aortic root surgery');
   await expect(path(page).last()).toContainText('not an isolated root-surgery indication');
   await steps(page, 'Not established or uncertain');
@@ -113,8 +117,8 @@ test('A05: a failed three-marker repair eligibility answer cannot be bypassed th
   page,
 }) => {
   await page.goto(MR);
-  await steps(page, 'No independent cardiac surgery planned (including catheter-only treatment)');
-  await steps(page, 'No', 'No', 'Yes', 'No', 'No: AF unrelated to MR, resting SPAP ≤50 mmHg');
+  await steps(page, STABLE, 'No independent cardiac surgery planned (including catheter-only treatment)');
+  await steps(page, 'No', 'No', PRESSURE_LOW, 'Yes', 'No', 'No: AF unrelated to MR, resting SPAP ≤50 mmHg');
   await end(page, 'marker-review');
 });
 

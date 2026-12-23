@@ -22,7 +22,14 @@ test('B01: planned CABG, ascending surgery and both independently preclude follo
   page,
 }) => {
   await page.goto(AR);
-  await answers(page, NO_ROOT, 'Yes', CABG, 'Yes — symptoms or qualifying LV measurement');
+  await answers(
+    page,
+    'Established chronic and stable',
+    NO_ROOT,
+    'Yes',
+    CABG,
+    'Yes — symptoms or qualifying LV measurement',
+  );
   await expect(card(page, 'concomitant-cabg')).toContainText('Class I');
   await expect(card(page, 'concomitant-cabg')).toContainText('Level C');
   await expect(card(page, 'concomitant-independent')).toContainText('Level B');
@@ -41,7 +48,7 @@ test('B01: planned CABG, ascending surgery and both independently preclude follo
   await card(page, 'concomitant-surgery')
     .getByRole('button', { name: 'None of the three operations planned (including catheter-only)', exact: true })
     .click();
-  await answers(page, 'No', 'No', 'No');
+  await answers(page, 'No', 'No', 'No', 'No symptoms and preserved exercise capacity documented');
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'follow-up');
   await card(page, 'concomitant-surgery')
     .getByRole('button', { name: 'No qualifying operation confirmed; plans uncertain', exact: true })
@@ -95,7 +102,7 @@ test('B05: symptomatic phenotype indication and subsequent mode are separate sta
   await expect(card(page, 'symptomatic-preserved-ef')).toContainText('Level B');
   await expect(card(page, 'savr-or-tavi')).toContainText('Class I');
   await expect(card(page, 'savr-or-tavi')).toContainText('mode of intervention');
-  await expect(card(page, 'savr-or-tavi')).toContainText('Not yet clinically reviewed');
+  await expect(card(page, 'savr-or-tavi')).not.toContainText('Not yet clinically reviewed');
   await card(page, 'symptomatic-phenotype').getByRole('button', { name: HIGH_GRADIENT, exact: true }).click();
   await expect(card(page, 'symptomatic-preserved-ef')).toHaveCount(0);
   await expect(card(page, 'savr-or-tavi')).toHaveCount(0);
@@ -110,7 +117,7 @@ test('B05: symptomatic phenotype indication and subsequent mode are separate sta
   await expect(path(page).last().locator('.dt-badge--class-i')).toHaveCount(0);
 });
 
-test('re-audit safeguards are present in expanded print figures and source filter, cite original, remain draft', async ({
+test('re-audit safeguards are present in expanded print figures and source filter, cite original, reflect review status', async ({
   page,
 }) => {
   for (const url of [AR, AS]) {
@@ -123,7 +130,8 @@ test('re-audit safeguards are present in expanded print figures and source filte
     await whole.getByText('Whole algorithm, all branches').click();
     await page.emulateMedia({ media: 'print' });
     await expect(whole).toBeVisible();
-    await expect(whole).toContainText('Not yet clinically reviewed');
+    if (url === AR) await expect(whole).toContainText('Not yet clinically reviewed');
+    else await expect(whole).not.toContainText('Not yet clinically reviewed');
     await expect(page.locator('#algorithm')).toContainText('editorial safety adaptations');
     if (url === AR) {
       await expect(whole.locator('#algorithm--concomitant-cabg')).toContainText('Class I');

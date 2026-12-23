@@ -17,6 +17,7 @@ test('C02 independently planned mitral surgery in severe AR and CABG together re
   await page.goto(AR);
   await select(
     page,
+    'Established chronic and stable',
     'No — assessed, no independent indication',
     'Yes',
     'CABG and another valve surgery planned',
@@ -29,7 +30,7 @@ test('C02 independently planned mitral surgery in severe AR and CABG together re
   await card(page, 'concomitant-surgery')
     .getByRole('button', { name: 'None of the three operations planned (including catheter-only)', exact: true })
     .click();
-  await select(page, 'No', 'No', 'No');
+  await select(page, 'No', 'No', 'No', 'No symptoms and preserved exercise capacity documented');
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'follow-up');
   await card(page, 'concomitant-surgery')
     .getByRole('button', { name: 'No qualifying operation confirmed; plans uncertain', exact: true })
@@ -71,7 +72,7 @@ test('C02 severe versus moderate AS with independent CABG or another valve opera
 
 test('C02 severe primary MR with independently planned AVR cannot lead to watchful waiting', async ({ page }) => {
   await page.goto(MR);
-  await select(page, 'Another valve surgery planned');
+  await select(page, 'Established chronic and stable', 'Another valve surgery planned');
   await expect(path(page).last()).toContainText('Class I');
   await expect(path(page).last()).toContainText('Level C');
   await card(page, 'operation-plan')
@@ -80,7 +81,15 @@ test('C02 severe primary MR with independently planned AVR cannot lead to watchf
       exact: true,
     })
     .click();
-  await select(page, 'No', 'No', 'No', 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg', 'No');
+  await select(
+    page,
+    'No',
+    'No',
+    'Reliable resting SPAP ≤50 mmHg',
+    'No',
+    'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg',
+    'No',
+  );
   await expect(path(page).last()).toContainText('Watchful waiting');
   await card(page, 'operation-plan')
     .getByRole('button', { name: 'No qualifying operation confirmed; plans uncertain', exact: true })

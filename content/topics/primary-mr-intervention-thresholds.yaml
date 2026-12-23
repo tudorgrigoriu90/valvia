@@ -6,9 +6,15 @@ parent: mitral-regurgitation
 order: 2
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-23'
+status: draft
 blocks:
+  - id: acute-mr-scope
+    type: note
+    tag: CRIT
+    title: Acute primary MR is outside the elective pathway
+    text: >-
+      Suspected acute severe MR, acute deterioration or haemodynamic instability requires emergency assessment of the mechanism and urgent valve/surgical team involvement. Acute severe MR is poorly tolerated even with normal LV dimensions. Papillary muscle rupture after infarction or endocarditis generally requires surgical replacement; acute degenerative chordal rupture may be amenable to repair or selected high-risk transcatheter treatment. Do not select an elective recommendation until chronicity and stability are established.
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.1.4', page: '4674' } }
   - id: lv-dysfunction
     type: threshold-list
     tag: INTV
@@ -52,7 +58,7 @@ blocks:
         population: { ageGroup: adult }
         caveats:
           [
-            'At rest. Alone (or AF secondary to MR): MV surgery should be considered (Class IIa). Counts towards the three-criteria rule for surgical repair (Class I).',
+            'At rest. When established, this pressure alone (or AF attributable to MR) supports consideration of MV surgery (Class IIa). Confirm pressure and clinical context before counting it in either this route or the three-marker Class I rule. RHC is important when MR severity and symptoms disagree or lung disease coexists (§9.1.2.1).',
           ]
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
       - parameter: la-volume-index
@@ -76,17 +82,24 @@ blocks:
         population: { ageGroup: adult }
         caveats: ['Alternative to LAVI ≥60 mL/m² for significant LA dilatation.']
         citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
+  - id: pressure-confirmation
+    type: note
+    tag: METH
+    title: Verify resting pulmonary pressure before assigning a marker
+    text: >-
+      Verify the CW TR envelope, RAP estimate and absence of RV outflow obstruction before interpreting echo-derived SPAP. RHC is important to confirm pulmonary pressures when MR severity and symptoms are discordant or concomitant lung disease is present. For example, an echo estimate of 54 mmHg in a patient with COPD is not an established surgical marker without clinical and haemodynamic clarification. Do not count unconfirmed pressure in either risk-marker rule; retain independently confirmed indications.
+    citation: { source: esc-eacts-2025-vhd, locator: { section: '9.1.2.1', page: '4671' } }
   - id: three-criteria-rule
     type: note
     tag: CRIT
     title: Three-criteria rule for surgical repair (Class I)
-    text: 'In low-risk asymptomatic patients with severe primary MR without LV dysfunction (LVESD below 40 mm, LVESDi below 20 mm/m² and LVEF above 60%), surgical MV repair is recommended when a durable result is likely and at least three of these are present: atrial fibrillation; SPAP at rest above 50 mmHg; LA dilatation (LAVI 60 mL/m² or more, or LA diameter 55 mm or more); concomitant secondary TR at least moderate.'
+    text: 'In low-risk asymptomatic patients with severe primary MR without LV dysfunction (LVESD below 40 mm, LVESDi below 20 mm/m² and LVEF above 60%), surgical MV repair is recommended when a durable result is likely and at least three of these are present: atrial fibrillation; validated SPAP at rest above 50 mmHg; LA dilatation (LAVI 60 mL/m² or more, or LA diameter 55 mm or more); concomitant secondary TR at least moderate.'
     citation: { source: esc-eacts-2025-vhd, locator: { table: 'Recommendation Table 6', page: '4675' } }
   - id: other
     type: note
     tag: CRIT
     title: Symptomatic patients and follow-up
-    text: 'MV surgery (preferably repair) is recommended in symptomatic operable patients (Class I); TEER should be considered in symptomatic, anatomically suitable patients at high surgical risk (Class IIa). Asymptomatic severe MR without intervention criteria: clinical and echo follow-up twice a year. Moderate MR with preserved LV function: yearly review with echo every 1–2 years.'
+    text: 'MV surgery (preferably repair) is recommended in symptomatic operable patients (Class I); TEER should be considered in symptomatic, anatomically suitable patients at high surgical risk (Class IIa). With chronic severe MR, no intervention criteria and documented preserved exercise capacity, arrange clinical and echo follow-up twice yearly, ideally at a Heart Valve Clinic. If symptoms are uncertain, activity is self-limited, or exercise assessment is unsafe or infeasible, clarify functional status individually before assigning watchful waiting. Moderate MR with preserved LV function: yearly review with echo every 1–2 years.'
     citation: { source: esc-eacts-2025-vhd, locator: { section: '9.1.5', page: '4675' } }
   - id: concomitant-mr
     type: note
@@ -105,7 +118,28 @@ blocks:
     flowchart:
       start: patient
       nodes:
-        - { id: patient, kind: step, text: Patient with severe primary mitral regurgitation, next: operation-plan }
+        - { id: patient, kind: step, text: Patient with severe primary mitral regurgitation, next: acuity }
+        - id: acuity
+          kind: decision
+          text: Established chronic, haemodynamically stable disease without suspected acute onset or deterioration?
+          detail: >-
+            Check acuity and clinical stability before any elective pathway, even when severe regurgitation was confirmed elsewhere. Normal LV size does not exclude acute severe regurgitation.
+          branches:
+            - { label: Established chronic and stable, to: operation-plan }
+            - { label: 'Acute onset or deterioration suspected, or haemodynamic instability', to: acute-review }
+            - { label: Acuity not established, to: acuity-review }
+        - id: acute-review
+          kind: outcome
+          stop: true
+          text: Suspected acute MR or instability — emergency valve team assessment
+          detail: >-
+            Urgently assess mechanism and haemodynamic consequences. Acute severe primary MR needs urgent intervention assessment; papillary muscle rupture or infective endocarditis generally requires surgical replacement. Acute degenerative chordal rupture may be treated differently in selected high-risk patients. Normal LV size is not reassuring. No elective recommendation class is assigned.
+        - id: acuity-review
+          kind: outcome
+          stop: true
+          text: MR acuity unresolved — clarify before elective classification
+          detail: >-
+            Establish onset, suspected acute deterioration, stability and mechanism. Emergency assessment if acute MR or instability is suspected. No elective procedure or surveillance class follows.
         - id: operation-plan
           kind: decision
           text: Which independent cardiac operations are already planned?
@@ -128,7 +162,7 @@ blocks:
           kind: outcome
           text: 'Concomitant MV surgery recommended'
           detail: >-
-            Confirmed severe primary MR with independently planned surgery on another valve meets Recommendation Table 11 irrespective of symptoms. Record any other operations and independent symptom or LV indications before Heart Team assessment of surgical risk and repair durability.
+            Established chronic, stable severe primary MR with independently planned surgery on another valve meets Recommendation Table 11 irrespective of symptoms. Record any other operations and independent symptom or LV indications before Heart Team assessment of surgical risk and repair durability.
           recommendationClass: I
           levelOfEvidence: C
         - id: mr-plan-review
@@ -140,26 +174,55 @@ blocks:
         - id: symptoms
           kind: decision
           text: Symptoms?
+          detail: >-
+            Select Yes for symptoms attributable to chronic MR. Select No only if absence of symptoms is established with documented preserved exercise capacity. Limited activity, uncertain symptom attribution, inability to assess exercise capacity or testing that is unsafe/infeasible require the uncertain route; do not infer absence of symptoms.
           branches:
             - { label: 'Yes', to: surgical-risk }
             - { label: 'No', to: lv }
+            - { label: 'Attribution or functional capacity uncertain / unable to test', to: lv-uncertain }
+        - id: lv-uncertain
+          kind: decision
+          text: Any independently established LV trigger (LVEF ≤60%, LVESD ≥40 mm or LVESDi ≥20 mm/m²)?
+          detail: Document whether any LV threshold is met independently of symptom attribution. Do not await exercise testing before acting on a separately established indication.
+          branches:
+            - { label: 'Yes', to: surgery-class-i }
+            - { label: 'No or unknown', to: functional-review }
+        - id: functional-review
+          kind: outcome
+          stop: true
+          text: Clarify symptoms and functional capacity — no watchful-waiting conclusion
+          detail: >-
+            In stable patients, seek objective functional assessment and exercise testing when appropriate and safe, and review competing causes of symptoms. Record if testing is unsafe or infeasible and arrange individual Heart Valve Team assessment, including any independent operative or ventricular indications and risk markers.
         - id: lv
           kind: decision
           text: LVEF ≤60% or LV dilatation (LVESD ≥40 mm or LVESDi ≥20 mm/m²)?
           branches:
             - { label: 'Yes', to: surgery-class-i }
-            - { label: 'No', to: three-of }
+            - { label: 'No', to: spap-confidence }
+            - { label: 'LV criteria uncertain', to: marker-review }
+        - id: spap-confidence
+          kind: decision
+          text: Is resting SPAP established and clinically interpretable?
+          detail: >-
+            Check the TR envelope, RAP estimate and absence of RV outflow obstruction. In concomitant lung disease or discrepancy between MR severity and symptoms, RHC is important to confirm pulmonary pressures. A high but unreliable/unconfirmed pressure is not a confirmed marker.
+          branches:
+            - { label: 'Confirmed resting SPAP >50 mmHg', to: three-of }
+            - { label: 'Reliable resting SPAP ≤50 mmHg', to: three-of }
+            - { label: 'Unconfirmed or unreliable pressure / competing cause unresolved', to: three-of }
         - id: three-of
           kind: decision
           text: At least 3 of the following?
+          detail: >-
+            Count only established findings; count SPAP only if the previous answer confirmed resting SPAP >50 mmHg. If SPAP is unconfirmed or ≤50 mmHg, a Yes requires all three non-pressure markers. If a third marker could be present but is not established, choose Not established rather than assuming it is absent.
           items:
             - AF
-            - SPAP at rest >50 mmHg
+            - Confirmed resting SPAP >50 mmHg
             - LAVI ≥60 mL/m² or LA diameter ≥55 mm
             - Concomitant secondary TR ≥ moderate
           branches:
             - { label: 'Yes', to: three-of-eligible }
             - { label: 'No', to: af-spap }
+            - { label: 'Not established', to: af-spap }
         - id: three-of-eligible
           kind: decision
           text: Low surgical risk and durable repair likely?
@@ -174,35 +237,105 @@ blocks:
           text: AF secondary to MR or SPAP at rest >50 mmHg?
           detail: >-
             Figure 11 uses AF as shorthand. For this isolated Class IIa route, Recommendation Table 6 requires
-            AF attributable to MR or resting SPAP above 50 mmHg. SPAP of exactly 50 mmHg does not qualify.
-            Answer Yes if either finding is confirmed, even when the other is uncertain. This attribution requirement
+            AF attributable to MR or validated resting SPAP above 50 mmHg. SPAP of exactly 50 mmHg does not qualify.
+            Select the confirmed finding even when the other is uncertain; a pressure-only positive choice requires the prior confirmed pressure answer. This attribution requirement
             does not change the separate three-marker Class I rule, which lists AF without that qualification.
           branches:
-            - { label: 'Yes', to: surgery-class-iia }
+            - { label: 'Yes — AF attributable to MR confirmed', to: surgery-class-iia }
+            - {
+                label: 'Yes — confirmed resting SPAP >50 mmHg',
+                to: surgery-class-iia,
+                onlyIf: [{ node: spap-confidence, answer: 'Confirmed resting SPAP >50 mmHg' }],
+              }
             - {
                 label: 'No: AF absent or unrelated to MR, resting SPAP ≤50 mmHg',
                 to: la-dilatation,
-                onlyIf: [{ node: three-of, answer: 'No' }],
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'No' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
               }
             - {
                 label: 'No (conflicting earlier answer: AF absent and resting SPAP ≤50 mmHg)',
                 to: marker-conflict,
-                onlyIf: [{ node: three-of, answer: 'Yes' }],
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Yes' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
               }
             - {
                 label: 'No: AF unrelated to MR, resting SPAP ≤50 mmHg',
                 to: marker-review,
-                onlyIf: [{ node: three-of, answer: 'Yes' }],
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Yes' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
               }
             - {
-                label: 'AF attribution or resting SPAP unknown',
+                label: 'AF attribution unknown; reliable resting SPAP ≤50 mmHg',
                 to: la-dilatation-unresolved,
-                onlyIf: [{ node: three-of, answer: 'No' }],
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'No' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
               }
             - {
-                label: 'AF attribution or resting SPAP unknown; prior repair eligibility not established',
+                label: 'Pressure unconfirmed; qualifying AF not established',
+                to: la-dilatation-unresolved,
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'No' },
+                    {
+                      node: spap-confidence,
+                      answer: 'Unconfirmed or unreliable pressure / competing cause unresolved',
+                    },
+                  ],
+              }
+            - {
+                label: 'No confirmed qualifying AF or pressure; prior repair eligibility not established',
                 to: marker-review,
-                onlyIf: [{ node: three-of, answer: 'Yes' }],
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Yes' },
+                    {
+                      node: spap-confidence,
+                      answer: 'Unconfirmed or unreliable pressure / competing cause unresolved',
+                    },
+                  ],
+              }
+            - {
+                label: 'No or uncertain; three-marker assessment unresolved',
+                to: la-dilatation-unresolved,
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Not established' },
+                    {
+                      node: spap-confidence,
+                      answer: 'Unconfirmed or unreliable pressure / competing cause unresolved',
+                    },
+                  ],
+              }
+            - {
+                label: 'AF attribution uncertain; prior repair eligibility not established',
+                to: marker-review,
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Yes' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
+              }
+            - {
+                label: 'No or uncertain qualifying AF; pressure ≤50 mmHg and three-marker assessment unresolved',
+                to: la-dilatation-unresolved,
+                onlyIf:
+                  [
+                    { node: three-of, answer: 'Not established' },
+                    { node: spap-confidence, answer: 'Reliable resting SPAP ≤50 mmHg' },
+                  ],
               }
         - id: la-dilatation
           kind: decision
@@ -252,28 +385,36 @@ blocks:
           branches:
             - { label: 'Yes', to: teer }
             - { label: 'No', to: alternatives }
-        - { id: surgery-class-i, kind: outcome, text: MV surgery (preferably repair), recommendationClass: I }
+        - id: surgery-class-i
+          kind: outcome
+          text: MV surgery (preferably repair)
+          recommendationClass: I
+          detail: Established chronic, stable severe primary MR with attributable symptoms in an operable patient or an independent qualifying LV indication. Confirm procedural strategy with the Heart Team.
         - id: surgery-class-iia
           kind: outcome
           text: MV surgery (preferably repair) should be considered
-          detail: Asymptomatic severe primary MR without LV dysfunction, with resting SPAP above 50 mmHg or AF attributable to MR (Recommendation Table 6).
+          detail: Established chronic, stable asymptomatic severe primary MR with preserved exercise capacity and without LV dysfunction, with validated resting SPAP above 50 mmHg or AF attributable to MR (Recommendation Table 6).
           recommendationClass: IIa
         - id: repair-class-i
           kind: outcome
           text: Surgical MV repair
-          detail: Low-risk asymptomatic patient, durable repair likely (Recommendation Table 6).
+          detail: Established chronic, stable severe primary MR, asymptomatic with documented preserved exercise capacity and at least three established markers. Low surgical risk and likely durable repair (Recommendation Table 6).
           recommendationClass: I
         - id: surgical-repair
           kind: outcome
           text: Surgical MV repair should be considered
-          detail: Low-risk patient at a Heart Valve Centre, durable repair likely (Recommendation Table 6).
+          detail: Established chronic, stable severe primary MR and confirmed asymptomatic status, significant LA dilatation, low surgical risk at a Heart Valve Centre, durable repair likely (Recommendation Table 6).
           recommendationClass: IIa
         - id: la-not-eligible
           kind: outcome
           stop: true
           text: No recommendation from Valvia for LA dilatation outside these conditions
           detail: The figure and Recommendation Table 6 give no class here; Heart Team review.
-        - { id: teer, kind: outcome, text: TEER, recommendationClass: IIa }
+        - id: teer
+          kind: outcome
+          text: TEER
+          recommendationClass: IIa
+          detail: Established chronic, stable symptomatic severe primary MR, high surgical risk per the Heart Team and suitable anatomy; acute severe MR requires emergency specialist assessment instead.
         - id: alternatives
           kind: outcome
           text: Other options
@@ -283,9 +424,12 @@ blocks:
           stop: true
           text: Conflicting marker selections
           detail: At least three of the four markers cannot coexist with both AF of any cause and elevated resting SPAP absent. Revisit the earlier marker answer; no recommendation is established.
-        - { id: watchful-waiting, kind: outcome, text: Watchful waiting }
+        - id: watchful-waiting
+          kind: outcome
+          text: Watchful waiting
+          detail: Chronic severe primary MR with documented preserved exercise capacity and no established intervention indication. Clinical and echocardiographic review twice yearly, ideally at a Heart Valve Clinic (§9.1.5). Reassess sooner with symptom or clinical change.
       notes:
-        - The AF/SPAP attribution, uncertainty and conflicting-answer gates are editorial safety adaptations to Figure 11 using the conditions of Recommendation Table 6.
+        - The acuity, functional status and pressure-confirmation checkpoints are editorial safety adaptations to Figure 11 using §§9.1.2.1, 9.1.4–5 and Recommendation Table 6, not new guideline recommendation classes.
         - >-
           AF, atrial fibrillation; LA, left atrial; LAVI, left atrial volume index; LV, left ventricular; LVEF, left
           ventricular ejection fraction; LVESD, left ventricular end-systolic diameter; LVESDi, LVESD indexed to body surface

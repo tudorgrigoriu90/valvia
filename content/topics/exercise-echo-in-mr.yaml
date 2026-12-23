@@ -8,3 +8,11 @@ population: adult
 wave: W1
 status: draft
 seeAlso: [exercise-echo-in-valvular-disease]
+blocks:
+  - id: mr-exercise-context
+    type: note
+    tag: METH
+    title: Why and how to assess exercise response in MR
+    text: >-
+      In stable selected patients, exercise echo can clarify symptom–severity mismatch, functional limitation and dynamic MR. Record rest and peak exercise workload, symptoms, rhythm and blood-pressure response, MR change, SPAP, and LV/RV reserve. The 2017 EACVI/ASE prognostic primary-MR TAPSE thresholds differ: <19 mm (Table 2) versus <18 mm (text); at 18 mm only the table criterion is met. Secondary MR ΔEROA ≥13 mm² is a narrative prognostic threshold, while Table 2 gives ≥10–13 mm². Exercise SPAP ≥60 mmHg is a historical risk marker, not a stand-alone modern exercise PH diagnosis or a resting MR surgery trigger. Use exercise rather than dobutamine to assess physiological dynamic MR.
+    citation: { source: eacvi-ase-2017-stress-echo-non-ischaemic, locator: { table: '2', page: '109, 116–117' } }

@@ -6,14 +6,15 @@ parent: aortic-regurgitation
 order: 2
 population: adult
 wave: W1
-status: published
-lastReviewed: 2026-12-22
+status: draft
 blocks:
   - id: tavi-ar
     type: criteria-checklist
     tag: CRIT
-    title: 'Role of TAVI in aortic regurgitation'
+    title: 'Role of TAVI in established chronic severe aortic regurgitation'
     criteria:
+      - text: 'Elective TAVI criteria below apply to established chronic, stable AR. Suspected acute severe AR, acute deterioration or haemodynamic instability requires emergency evaluation of the mechanism and urgent surgical/aortic team assessment; acute severe AR usually requires immediate surgery depending on the cause (e.g. dissection or endocarditis). Do not apply elective TAVI criteria while acuity is unresolved.'
+        citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
       - text: 'Class IIb: TAVI may be considered for symptomatic severe AR if the Heart Team finds surgery unsuitable, in an experienced centre and with suitable anatomy.'
         citation: { source: esc-eacts-2025-vhd, locator: { section: '7.4', page: '4660' } }
       - text: 'Non-dedicated transcatheter valves are off-label for AR and have higher risks than TAVI for AS: malposition, residual AR, second valve implantation (about 10%), or surgical conversion.'
