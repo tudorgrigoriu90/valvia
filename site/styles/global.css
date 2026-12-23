@@ -198,8 +198,13 @@ h2 {
   fill: var(--logo-light);
 }
 
-.logo__commissures {
+.logo__commissures,
+.logo__rim {
   stroke: var(--logo-light);
+}
+
+.logo__chambers {
+  stroke: var(--logo-leaflets);
 }
 
 .review-banner {

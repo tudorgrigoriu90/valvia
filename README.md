@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-139: MVP audit engineering safeguards |
+| Last completed task | CH-142: Fossil Collar logo; CH-140–141 SME approvals and independent clinical validation |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -24,7 +24,7 @@ Outstanding human review and configuration decisions (details in [`docs/TASK_PLA
 
 - **SME comment handler:** the Claude scheduled task exists but is switched off because its model needs usage credits;
   turn it back on (or pick another model) under scheduled tasks in Claude ([runbook](docs/runbooks/sme-comments.md)).
-- **Clinical review:** amended clinical topics and the new Hancock II/homograft observations (issue #13) need fresh SME review. See the [December 22 issue disposition](docs/safety/sme-issues-2026-12-22.md) and [MVP audit engineering disposition C01–C14](docs/safety/mvp-clinical-audit-63625fc-disposition.md).
+- **Clinical review:** 38 amended clinical topics need fresh SME review. The previous revision’s 14 outstanding SME issue approvals are recorded separately; eight unchanged topics retain clinical review, and approved Hancock II/homograft study observations remain separately labelled. See the [December 23 SME issue disposition](docs/safety/sme-issues-2026-12-23.md) and [independent validation implementation](docs/safety/independent-clinical-validation-b1925b8-disposition.md).
 - **Source PDFs** for remaining empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).
@@ -94,6 +94,8 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 - [Hazard log](docs/safety/hazard-log.md)
 - [Clinical re-audit f89bc68 disposition](docs/safety/clinical-reaudit-f89bc68-disposition.md) (clinical review pending)
 - [Pre-MVP audit 9094d89 disposition](docs/safety/pre-mvp-audit-9094d89-disposition.md) (clinical review pending)
+- [Independent clinical validation b1925b8 disposition](docs/safety/independent-clinical-validation-b1925b8-disposition.md) (clinical sign-off pending)
+- [December 23 SME issue disposition](docs/safety/sme-issues-2026-12-23.md)
 - [December 22 SME issue disposition](docs/safety/sme-issues-2026-12-22.md)
 - [December 22 clinical audit disposition](docs/safety/audit-2026-12-22-disposition.md) (not clinically reviewed)
 - [Follow-up audit engineering disposition 2026-12-21](docs/safety/audit-2026-12-21-followup-disposition.md) (clinical review pending)

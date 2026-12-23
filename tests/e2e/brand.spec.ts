@@ -36,3 +36,18 @@ test('the app icon and manifest use the brand colours', async ({ request }) => {
   const manifest = (await (await request.get('manifest.webmanifest')).json()) as { theme_color: string };
   expect(manifest.theme_color).toBe('#0A2745');
 });
+
+test('the selected nummulite chamber geometry is consistent in header and app icon', async ({ page, request }) => {
+  await page.goto('./');
+  const chamber = page.locator('.wordmark svg [data-nummulite-coil]');
+  await expect(chamber).toBeVisible();
+  expect(await chamber.evaluate((el) => getComputedStyle(el).stroke)).toBe(TURQUOISE);
+  const path = await chamber.getAttribute('d');
+  expect(path?.match(/M/g)).toHaveLength(22);
+  const icon = await (await request.get('icon.svg')).text();
+  const iconPath = /data-nummulite-coil=""\s+d="([^"]+)"/.exec(icon)?.[1];
+  expect(iconPath?.replace(/\s+/g, ' ').trim()).toBe(path?.replace(/\s+/g, ' ').trim());
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await chamber.evaluate((el) => getComputedStyle(el).stroke)).toBe(TURQUOISE);
+  await expect(page.locator('.wordmark svg')).toHaveCSS('width', '32px');
+});
