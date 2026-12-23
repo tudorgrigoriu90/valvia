@@ -6,6 +6,7 @@ import { societiesOf } from '../../core/values/society';
 import { buildThresholdList } from '../../core/values/table';
 import { getContent } from '../lib/content';
 import Footnotes from './Footnotes.astro';
+import GlossaryLink from './GlossaryLink.astro';
 import ValueText from './ValueText.astro';
 
 interface Props {
@@ -51,6 +52,7 @@ const rowSocieties = (value: LoadedValue): string =>
           </td>
           <th scope="row" data-label="Measurement">
             <abbr title={item.name}>{item.label}</abbr>
+            <GlossaryLink parameter={item.value.parameter} />
             {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
           </th>
           <td data-label="Criterion">
@@ -71,6 +73,7 @@ const rowSocieties = (value: LoadedValue): string =>
       >
         <span class="threshold-list__parameter">
           <abbr title={item.name}>{item.label}</abbr>
+          <GlossaryLink parameter={item.value.parameter} />
           {item.population !== '' && <span class="population">{item.population}</span>}
         </span>
         <ValueText entry={item} blockId={block.id} differs={differing.has(item.value)} />

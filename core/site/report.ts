@@ -9,6 +9,8 @@ export interface ReportContext {
   pageUrl: string;
   topic: string;
   section: string;
+  build?: string;
+  source?: string;
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -22,12 +24,16 @@ export function reportIssueUrl(context: ReportContext): string {
   url.searchParams.set('template', 'value-problem.yml');
   url.searchParams.set('title', titleOf(context));
   url.searchParams.set('page', context.pageUrl);
+  if (context.build !== undefined) url.searchParams.set('build', context.build);
+  if (context.source !== undefined && context.source !== '') url.searchParams.set('source', context.source);
   return url.href;
 }
 
 export function reportMailto(email: string, context: ReportContext): string {
   const body = [
     `Page: ${context.pageUrl}`,
+    ...(context.build ? [`Build: ${context.build}`] : []),
+    ...(context.source ? [`Source: ${context.source}`] : []),
     '',
     'Which value (parameter, population, grade):',
     '',

@@ -1,0 +1,25 @@
+---
+import { withBase } from '../../core/site/base-path';
+import { getContent } from '../lib/content';
+interface Props {
+  parameter: string;
+}
+const { parameter } = Astro.props;
+const { bundle } = getContent();
+const entry = bundle.parameters.get(parameter);
+const href =
+  withBase(import.meta.env.BASE_URL, 'reference-and-methodology/abbreviations-and-glossary/') + '#g-' + parameter;
+---
+
+{entry !== undefined && (
+  <a
+    class="glossary-action"
+    href={href}
+    data-glossary-link={parameter}
+    data-pagefind-ignore
+    aria-label={`Glossary: ${entry.abbreviation ?? entry.name}`}
+  ></a>
+)}
+<script>
+  import '../scripts/glossary-panel';
+</script>

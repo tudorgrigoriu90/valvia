@@ -38,9 +38,25 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
       </button>
     </div>
     <ol></ol>
+    <button type="button" data-recent-more class="ux-button" hidden aria-expanded="false">
+      Show all
+    </button>
     <p class="recent__note">Stored on this device only.</p>
   </section>
 
+  <section data-saved-links class="saved-links recent" hidden aria-labelledby="saved-heading">
+    <div class="recent__header">
+      <h2 id="saved-heading">Saved references</h2>
+      <button type="button" class="recent__clear" data-saved-clear>
+        Clear saved
+      </button>
+    </div>
+    <p role="status" data-saved-status></p>
+    <ol></ol>
+  </section>
+  <script>
+    import '../scripts/saved-ui';
+  </script>
   <section aria-labelledby="categories-heading">
     <h2 id="categories-heading" class="section-heading">
       Browse by category

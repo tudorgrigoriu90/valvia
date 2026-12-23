@@ -4,6 +4,7 @@ import type { LoadedValue } from '../../core/content/types';
 import { rowAnchors } from '../../core/navigation/anchors';
 import type { ValueTable } from '../../core/values/table';
 import Footnotes from './Footnotes.astro';
+import GlossaryLink from './GlossaryLink.astro';
 import ValueText from './ValueText.astro';
 
 interface Props {
@@ -39,6 +40,7 @@ const rowIds = rowAnchors(
         >
           <th scope="row">
             <abbr title={row.name}>{row.label}</abbr>
+            <GlossaryLink parameter={row.parameter.id} />
             {row.population !== '' && <span class="population">{row.population}</span>}
             {row.unit !== undefined && <span class="unit">{row.unit}</span>}
           </th>

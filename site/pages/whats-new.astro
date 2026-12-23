@@ -22,9 +22,37 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
     change is recorded in the public Git history.
   </p>
   {changes.length === 0 && <p class="gap">No content changes are recorded in this build.</p>}
+  {changes.length > 0 && (
+    <div class="change-tools" data-change-tools hidden>
+      <label for="change-search">Find changes by topic</label>
+      <input id="change-search" type="search" data-change-search autocomplete="off" />
+      <label for="change-category">Category</label>
+      <select id="change-category" data-change-category>
+        <option value="">All categories</option>
+        {navigation.visibleRoots().map((root) => (
+          <option value={root.id}>{root.title}</option>
+        ))}
+      </select>
+      <p role="status" data-change-count></p>
+    </div>
+  )}
   <ol class="changes">
     {changes.map((change) => (
-      <li class="change">
+      <li
+        class="change"
+        data-change-topics={change.topics.map(titleOf).join(' · ')}
+        data-change-categories={[...new Set(change.topics.map((id) => navigation.ancestors(id)[0]?.id ?? id))].join(
+          ' ',
+        )}
+      >
+        {change.sha === 'a47302f' && (
+          <p class="change__meta">
+            <strong>Clinical review record</strong> ·{' '}
+            <a href={`https://github.com/${REPOSITORY}/blob/main/docs/safety/clinical-signoff-0190e10.md`}>
+              SME sign-off
+            </a>
+          </p>
+        )}
         <p class="change__meta">
           <time datetime={change.date}>{change.date}</time> ·
           {change.pullRequest !== undefined ? (
@@ -39,13 +67,16 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
         </p>
         <p class="change__subject">{change.subject}</p>
         {change.topics.length > 0 && (
-          <ul class="change__topics">
-            {change.topics.map((id) => (
-              <li>
-                <a href={withBase(base, navigation.urlPath(id))}>{titleOf(id)}</a>
-              </li>
-            ))}
-          </ul>
+          <details>
+            <summary>{plural(change.topics.length, 'affected topic')}</summary>
+            <ul class="change__topics">
+              {change.topics.map((id) => (
+                <li>
+                  <a href={withBase(base, navigation.urlPath(id))}>{titleOf(id)}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         {change.sources.length + change.parameters.length > 0 && (
           <p class="change__extra">
@@ -61,3 +92,27 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
     ))}
   </ol>
 </Base>
+
+<script>
+  const tools = document.querySelector<HTMLElement>('[data-change-tools]');
+  const search = document.querySelector<HTMLInputElement>('[data-change-search]');
+  const category = document.querySelector<HTMLSelectElement>('[data-change-category]');
+  const status = document.querySelector<HTMLElement>('[data-change-count]');
+  const changes = [...document.querySelectorAll<HTMLElement>('.change')];
+  function filterChanges(): void {
+    if (!search || !category || !status) return;
+    const query = search.value.toLocaleLowerCase('en').trim();
+    let count = 0;
+    for (const change of changes) {
+      change.hidden =
+        !(change.dataset.changeTopics ?? '').toLocaleLowerCase('en').includes(query) ||
+        (category.value !== '' && !(change.dataset.changeCategories ?? '').split(' ').includes(category.value));
+      if (!change.hidden) ++count;
+    }
+    status.textContent = `${count} of ${changes.length} changes`;
+  }
+  if (tools) tools.hidden = false;
+  search?.addEventListener('input', filterChanges);
+  category?.addEventListener('change', filterChanges);
+  filterChanges();
+</script>

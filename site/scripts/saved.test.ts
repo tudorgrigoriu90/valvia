@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { isSavedLink, readSaved, resolveSaved, writeSaved } from './saved';
+
+describe('saved references', () => {
+  it('accepts only canonical IDs and anchors', () => {
+    expect(isSavedLink({ id: 'model:aortic-mosaic' })).toBe(true);
+    expect(isSavedLink({ id: 'topic:primary-mr', anchor: 'severity' })).toBe(true);
+    expect(isSavedLink({ id: 'https://example.com/' })).toBe(false);
+    expect(isSavedLink({ id: 'topic:primary-mr', anchor: '?query=patient' })).toBe(false);
+  });
+  it('does not retain unexpected keys and tolerates blocked storage', () => {
+    expect(
+      readSaved({
+        getItem: () => JSON.stringify([{ id: 'topic:primary-mr', query: 'private' }]),
+      } as unknown as Storage),
+    ).toEqual([{ id: 'topic:primary-mr' }]);
+    expect(readSaved(undefined)).toEqual([]);
+    expect(writeSaved(undefined, [])).toBe(false);
+  });
+  it('falls back to the topic with a visible outdated-anchor flag', () => {
+    const destinations = [
+      { id: 'topic:primary-mr', title: 'Primary MR', path: 'mr/', sections: { severity: 'Severity' } },
+    ];
+    expect(resolveSaved({ id: 'topic:primary-mr', anchor: 'old' }, destinations)).toEqual({
+      path: 'mr/',
+      title: 'Primary MR',
+      outdated: true,
+    });
+    expect(resolveSaved({ id: 'topic:primary-mr', anchor: 'severity' }, destinations)).toEqual({
+      path: 'mr/#severity',
+      title: 'Primary MR · Severity',
+      outdated: false,
+    });
+    expect(resolveSaved({ id: 'model:missing' }, destinations)).toBeUndefined();
+  });
+});

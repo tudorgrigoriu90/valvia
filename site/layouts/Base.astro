@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/convenience.css';
 import { withBase } from '../../core/site/base-path';
 import Logo from '../components/Logo.astro';
 import ReviewBanner from '../components/ReviewBanner.astro';
@@ -59,7 +60,7 @@ const structuredData = isHome
 ---
 
 <!doctype html>
-<html lang="en" data-base={base} data-category="adult" data-age-group="unknown">
+<html lang="en" data-base={base} data-build={version} data-category="adult" data-age-group="unknown">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

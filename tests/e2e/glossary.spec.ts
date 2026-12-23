@@ -37,7 +37,7 @@ test('lists key formulas with their sources and offers no calculator', async ({ 
   await page.goto('reference-and-methodology/key-formulas/');
   await expect(page.getByText('AVA = CSA(LVOT) × VTI(LVOT) / VTI(AV)')).toBeVisible();
   await expect(page.getByText('EROA = (6.28 × r² × Va) / peak V(regurgitant jet)')).toBeVisible();
-  await expect(page.locator('input, select, textarea')).toHaveCount(0);
+  await expect(page.locator('main input:not([readonly]), main select, main textarea:not([readonly])')).toHaveCount(0);
 });
 
 test('B19: exercise ΔEROA has the same source range in the glossary and stress row', async ({ page }) => {

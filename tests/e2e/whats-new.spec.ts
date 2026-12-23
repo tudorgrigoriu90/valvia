@@ -14,6 +14,7 @@ test('lists recent content changes with links to the changed topics', async ({ p
   await expect(first.getByRole('link', { name: /^(commit [0-9a-f]{7}|pull request #\d+)$/ })).toBeVisible();
   const topic = page.locator('.change__topics a').first();
   const title = await topic.textContent();
+  await page.locator('.change details').first().locator('summary').click();
   await topic.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title ?? '');
 });

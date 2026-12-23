@@ -5,11 +5,30 @@ import { getContent } from '../lib/content';
 
 const { bundle } = getContent();
 const entries = glossaryEntries(bundle.parameters);
+const groupOf = (term: string): string => term.charAt(0).toUpperCase();
+const groups = [...new Set(entries.map((entry) => groupOf(entry.term)))];
 ---
 
+<div class="glossary-tools" data-glossary-tools hidden data-pagefind-ignore>
+  <label for="glossary-filter">Find an abbreviation or term</label>
+  <input type="search" id="glossary-filter" data-glossary-filter autocomplete="off" />
+  <p data-glossary-count role="status"></p>
+  <nav class="glossary-letters" aria-label="Glossary alphabet">
+    {groups.map((group) => (
+      <a data-glossary-letter={group} href={`#g-${entries.find((entry) => groupOf(entry.term) === group)?.id ?? ''}`}>
+        {group}
+      </a>
+    ))}
+  </nav>
+</div>
 <dl class="glossary">
   {entries.map((entry) => (
-    <div class="glossary__entry" id={`g-${entry.id}`}>
+    <div
+      class="glossary__entry"
+      id={`g-${entry.id}`}
+      data-glossary-group={groupOf(entry.term)}
+      data-glossary-search={[entry.term, entry.name, ...entry.synonyms].filter(Boolean).join(' ')}
+    >
       <dt>{entry.term}</dt>
       <dd>
         {entry.name !== undefined && <span class="glossary__name">{entry.name}</span>}
@@ -26,3 +45,7 @@ const entries = glossaryEntries(bundle.parameters);
     </div>
   ))}
 </dl>
+
+<script>
+  import '../scripts/glossary-filter';
+</script>

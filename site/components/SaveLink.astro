@@ -1,0 +1,26 @@
+---
+interface Props {
+  id: string;
+  anchor?: string;
+  label: 'section' | 'model';
+}
+const { id, anchor, label } = Astro.props;
+---
+
+<span class="save-link" data-pagefind-ignore>
+  <button
+    hidden
+    class="ux-button"
+    type="button"
+    aria-pressed="false"
+    data-save-id={id}
+    data-save-anchor={anchor}
+    data-save-label={label}
+  >
+    Save {label}
+  </button>
+  <span role="status" data-save-status class="visually-hidden"></span>
+</span>
+<script>
+  import '../scripts/saved-ui';
+</script>

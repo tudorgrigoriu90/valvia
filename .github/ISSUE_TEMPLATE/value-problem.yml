@@ -18,6 +18,16 @@ body:
     validations:
       required: true
   - type: input
+    id: build
+    attributes:
+      label: Content build
+      description: Public version shown in the page footer.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source locator
+      description: Public citation and section, table or figure locator.
+  - type: input
     id: value
     attributes:
       label: Which value

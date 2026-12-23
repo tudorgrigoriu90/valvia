@@ -57,6 +57,9 @@ function init(root: HTMLElement): void {
   const pathList = root.querySelector<HTMLOListElement>('[data-dt-path]');
   const pool = root.querySelector<HTMLOListElement>('[data-dt-pool]');
   const reset = root.querySelector<HTMLButtonElement>('[data-dt-reset]');
+  const previous = root.querySelector<HTMLButtonElement>('[data-dt-previous]');
+  const review = root.querySelector<HTMLDetailsElement>('[data-dt-review]');
+  const history = root.querySelector<HTMLOListElement>('[data-dt-history]');
   if (pathList === null || pool === null) return;
   const cards = [...pool.querySelectorAll<HTMLElement>(':scope > [data-dt-node]')];
   const byId = new Map(cards.map((card) => [card.dataset.dtNode ?? '', card]));
@@ -75,7 +78,12 @@ function init(root: HTMLElement): void {
     let keep = 0;
     while (keep < wanted.length && shown[keep] === wanted[keep]?.card) keep += 1;
     const leaving = shown.slice(keep);
-    for (const card of leaving) pool.append(card);
+    for (const card of leaving) {
+      // A discarded answer must not remain marked even in the hidden server-rendered pool.
+      for (const button of card.querySelectorAll<HTMLButtonElement>('[data-dt-choice]'))
+        button.setAttribute('aria-pressed', 'false');
+      pool.append(card);
+    }
     wanted.forEach(({ card, step }, index) => {
       const state =
         step.node.kind !== 'decision'
@@ -97,6 +105,31 @@ function init(root: HTMLElement): void {
       if (index >= keep) pathList.append(card);
     });
     if (reset !== null) reset.disabled = answers.length === 0;
+    if (previous !== null) previous.disabled = answers.length === 0;
+    if (review !== null) {
+      review.open = false;
+      review.hidden = answers.length === 0;
+    }
+    if (history !== null) {
+      // Only answers on the current walked path; no separate source of clinical wording or state.
+      const answered = wanted.filter(({ step }) => step.choice !== undefined);
+      history.replaceChildren(
+        ...answered.map(({ card, step }, index) => {
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'dt-option';
+          button.dataset.dtRevise = String(index);
+          const question = document.createElement('span');
+          question.textContent = card.querySelector('.dt-text')?.textContent.trim() ?? '';
+          const label = document.createElement('span');
+          label.textContent = step.node.branches?.[step.choice ?? -1]?.label ?? '';
+          button.append(question, label);
+          item.append(button);
+          return item;
+        }),
+      );
+    }
     if (root.dataset.dtEmbedded === 'true') root.dispatchEvent(new Event('dt-change', { bubbles: true }));
     return wanted.at(-1)?.card;
   };
@@ -116,6 +149,20 @@ function init(root: HTMLElement): void {
     answers = [];
     render();
   });
+  const revise = (index: number): void => {
+    if (!Number.isInteger(index) || index < 0 || index >= answers.length) return;
+    answers = answers.slice(0, index);
+    render()?.focus();
+  };
+  previous?.addEventListener('click', () => {
+    revise(answers.length - 1);
+  });
+  history?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-dt-revise]');
+    if (button === null || !history.contains(button)) return;
+    revise(Number(button.dataset.dtRevise));
+  });
   reset?.addEventListener('click', () => {
     answers = [];
     render();
@@ -130,3 +177,12 @@ function init(root: HTMLElement): void {
 }
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-decision-tree]')) init(root);
+
+// The answers are ephemeral, including a page kept alive by the browser's back/forward cache.
+// Reset before it is frozen; same-document hash navigation does not dispatch pagehide.
+window.addEventListener('pagehide', () => {
+  for (const tree of document.querySelectorAll(
+    '[data-parallel-tree], [data-decision-tree]:not([data-dt-embedded="true"])',
+  ))
+    tree.dispatchEvent(new Event('dt-reset'));
+});

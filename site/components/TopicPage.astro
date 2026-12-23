@@ -12,6 +12,7 @@ import SocietyFilter from './SocietyFilter.astro';
 import Comparisons from './Comparisons.astro';
 import PreviousRecommendations from './PreviousRecommendations.astro';
 import ReportLink from './ReportLink.astro';
+import SaveLink from './SaveLink.astro';
 import SourceChips from './SourceChips.astro';
 import ThresholdList from './ThresholdList.astro';
 import CategoryIcon from './CategoryIcon.astro';
@@ -275,7 +276,22 @@ const reference = {
           {block.type === 'prosthetic-catalogue' && <ProstheticCatalogue />}
           {comparisonPresentation === undefined && <Comparisons comparisons={comparisons} />}
           <PreviousRecommendations items={history} />
-          <ReportLink topic={topic.title} section={heading} anchor={block.id} />
+          <div class="section-utilities" data-pagefind-ignore>
+            <SaveLink id={`topic:${topic.id}`} anchor={block.id} label="section" />
+            <ReportLink
+              topic={topic.title}
+              section={heading}
+              anchor={block.id}
+              source={[
+                ...new Set(
+                  blockCitations(block).map(
+                    (citation) =>
+                      `${bundle.sources.get(citation.source)?.shortTitle ?? citation.source} · ${citation.locators.join('; ')}`,
+                  ),
+                ),
+              ].join('; ')}
+            />
+          </div>
         </section>
       );
     })}

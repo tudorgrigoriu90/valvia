@@ -11,6 +11,8 @@ import Base from '../layouts/Base.astro';
 import { cataloguePath, getCatalogue } from '../lib/catalogue';
 import { getContent } from '../lib/content';
 import SocietyBadge from './SocietyBadge.astro';
+import SaveLink from './SaveLink.astro';
+import ReportLink from './ReportLink.astro';
 
 interface Props {
   page: CataloguePage;
@@ -165,6 +167,7 @@ const reference = {
     data-pagefind-meta={page.kind === 'model' ? `context:${context}` : undefined}
   >
     <h1 data-pagefind-meta="title">{title}</h1>
+    {valve !== undefined && <SaveLink id={`model:${valve.id}`} label="model" />}
     {page.kind === 'position' && position.groups.length === 0 && (
       <p class="gap">The ASE 2024 appendix gives no model-specific values for this position.</p>
     )}
@@ -216,7 +219,7 @@ const reference = {
       </ul>
     )}
     {valve !== undefined && table !== undefined && (
-      <section data-age-scope="adult" aria-label="Model-specific reference values">
+      <section id="model-reference-values" data-age-scope="adult" aria-label="Model-specific reference values">
         <p class="category-notice age-notice" data-age-notice data-pagefind-ignore>
           Model-specific catalogue observations are not validated paediatric reference limits. Select Adults to see the
           cited observations and check their individual cohort restrictions.
@@ -404,6 +407,26 @@ const reference = {
             ),
           )}
         </div>
+        <ReportLink
+          topic={`${position.label} · ${valve.name}`}
+          section="Model-specific reference values"
+          anchor="model-reference-values"
+          source={citations
+            .map(({ source, locators }) => `${source?.shortTitle ?? source?.title ?? ''} · ${locators.join('; ')}`)
+            .join('; ')}
+          rows={Object.fromEntries(
+            table.rows.map((row) => [
+              row.id,
+              [
+                ...new Set(
+                  row.cells.flatMap((cell) =>
+                    cell?.citation === undefined ? [] : [cellProvenance(cell.citation, cell.studyObservation)],
+                  ),
+                ),
+              ].join('; '),
+            ]),
+          )}
+        />
       </section>
     )}
   </article>

@@ -45,22 +45,28 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
       <p class="dt-hint">
         Answer each question to follow the algorithm. Choose another answer at any time to change the path.
       </p>
-      <button type="button" class="dt-reset" data-dt-reset>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-        </svg>
-        Start again
-      </button>
     </div>
   )}
   <ol class="dt-path" data-dt-path aria-label={`${label}: your path`}></ol>
+  {hasQuestions && (
+    <div class="dt-revision">
+      <div class="dt-revision__controls" role="group" aria-label="Revise this pathway">
+        <button type="button" class="dt-reset" data-dt-previous disabled>
+          Previous answer
+        </button>
+        <button type="button" class="dt-reset" data-dt-reset disabled>
+          {embedded ? 'Reset this pathway' : 'Start again'}
+        </button>
+      </div>
+      <details class="dt-review" data-dt-review hidden>
+        <summary>Review answers</summary>
+        <p class="dt-detail">
+          Choose an answer to revisit its question. That answer and all later answers will be cleared.
+        </p>
+        <ol class="dt-review__list" data-dt-history></ol>
+      </details>
+    </div>
+  )}
   <ol class="dt-pool" data-dt-pool hidden>
     {flowchart.nodes.map((node) => (
       <li
@@ -135,3 +141,59 @@ const hasQuestions = flowchart.nodes.some((node) => node.kind === 'decision');
 <script>
   import '../scripts/decision-tree';
 </script>
+
+<style>
+  .dt-revision {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .dt-revision__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .dt-revision__controls button {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .dt-review {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding-inline: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+  .dt-review[hidden] {
+    display: none;
+  }
+  .dt-review summary {
+    cursor: pointer;
+    min-height: 44px;
+    align-content: center;
+    font-weight: 600;
+  }
+  .dt-review__list {
+    margin: var(--space-2) 0;
+    padding-inline-start: var(--space-4);
+  }
+  .dt-review__list :global(li + li) {
+    margin-block-start: var(--space-2);
+  }
+  .dt-review__list :global(button) {
+    display: block;
+    padding: var(--space-2);
+    text-align: start;
+    overflow-wrap: anywhere;
+    min-height: 44px;
+  }
+  .dt-review__list :global(span) {
+    display: block;
+    inline-size: 100%;
+  }
+  @media print {
+    .dt-revision {
+      display: none;
+    }
+  }
+</style>
