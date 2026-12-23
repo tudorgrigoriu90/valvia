@@ -9,7 +9,7 @@ export async function findCatalogueSearchItems(query: string): Promise<ResultIte
   if (!isAdultCatalogue()) return [];
   const base = document.documentElement.dataset.base ?? '/';
   return matchFinder(models, query)
-    .filter((match) => match.named)
+    .filter((match) => match.named || match.manufacturerMatch === true)
     .flatMap(({ model, rows, requestedSize, missingSize }) => {
       const url = withBase(base, model.href);
       const context = finderContext(model);

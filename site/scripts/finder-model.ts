@@ -35,6 +35,7 @@ export interface FinderMatch {
   conflict: boolean;
   /** A query matched an actual model name/alias, not merely a filter. */
   named: boolean;
+  manufacturerMatch?: boolean | undefined;
 }
 
 const tokens = (s: string): string[] =>
@@ -151,6 +152,7 @@ export function matchFinder(models: readonly FinderModel[], query: string, filte
       missingSize: !conflict && requestedSize !== undefined && rows.length === 0,
       conflict,
       named,
+      manufacturerMatch: manufacturer !== undefined,
       score: span?.score ?? 0,
     });
   }
@@ -165,13 +167,14 @@ export function matchFinder(models: readonly FinderModel[], query: string, filte
         a.model.displayName.localeCompare(b.model.displayName, 'en') ||
         a.model.id.localeCompare(b.model.id, 'en'),
     )
-    .map(({ model, rows, requestedSize, missingSize, conflict, named }) => ({
+    .map(({ model, rows, requestedSize, missingSize, conflict, named, manufacturerMatch }) => ({
       model,
       rows,
       requestedSize,
       missingSize,
       conflict,
       named,
+      manufacturerMatch,
     }));
 }
 

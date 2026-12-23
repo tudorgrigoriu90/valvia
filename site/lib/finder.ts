@@ -65,6 +65,7 @@ export function getFinderIndex(): { version: string; json: string; models: Finde
             valve.model,
             ...(valve.aliases ?? []),
             // Presentation alias for the exact published label; not equivalence to a device model.
+            ...(valve.id === 'aortic-edwards-magna-ease-3300tfx' ? ['Perimount Magna Ease'] : []),
             ...(valve.id === 'tricuspid-transcatheter-valve-in-valve-valve-in-ring'
               ? ['Valve-in-valve / valve-in-ring']
               : []),

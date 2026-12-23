@@ -46,6 +46,7 @@ describe('dedicated prosthetic finder (U06–07)', () => {
       ['aortic-edwards-magna-ease-3300tfx', 'size-23-mayr-2021-discharge'],
     ]);
     expect(links('3300TFX 23')).toEqual(links('Magna Ease 23'));
+    expect(links('Perimount Magna Ease 23')).toEqual(links('Magna Ease 23'));
     expect(match('Magna Ease 23')[0]?.rows.map(finderRowLabel).join(' ')).toContain('Discharge');
     expect(match('Magna Ease 22')[0]?.missingSize).toBe(true);
     expect(links('Magna Ease 22')).toEqual([]);
@@ -71,5 +72,8 @@ describe('dedicated prosthetic finder (U06–07)', () => {
     expect(match('nonexistent device 25')).toEqual([]);
     expect(match('SJM').every((m) => m.model.manufacturer === 'St. Jude Medical')).toBe(true);
     expect(match('SJM').length).toBeGreaterThan(0);
+    expect(match('SJM 23').every((m) => m.manufacturerMatch && m.model.manufacturer === 'St. Jude Medical')).toBe(true);
+    expect(match('SJM 23').length).toBeGreaterThan(0);
+    expect(match('23').every((m) => !m.manufacturerMatch)).toBe(true);
   });
 });
