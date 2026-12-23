@@ -59,9 +59,11 @@ test('B08: source boundary stays unresolved and an inadequately measured test ca
   await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Adults', exact: true }).click();
   const algorithm = tree(page);
   for (const label of [
+    'Adult outpatient or non-operative acute hospital assessment',
     'Yes',
     'Yes',
     'Assessment complete and no alternative diagnosis explains the findings',
+    'Sinus rhythm — Figure 3 applicable',
     'Dyspnoea with LAP normal by rest echo',
   ])
     await answer(algorithm, label);

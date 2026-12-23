@@ -8,6 +8,20 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: ase-scope
+    type: note
+    tag: METH
+    title: ASE 2025 clinical setting and limits of applicability
+    text: >-
+      The evidence base is from adult outpatient and acute hospital evaluations. These criteria and pathways are
+      not intended for children, normal pregnancy or intraoperative assessment. In those settings do not infer
+      a diastolic grade or normal filling pressure from the adult criteria; use setting-appropriate assessment.
+      Suspected cardiac disease during pregnancy still requires clinical evaluation.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '1, Key Point 1'
+        page: '539'
   - id: conduction-and-pacing
     type: note
     tag: METH
@@ -128,7 +142,7 @@ blocks:
     type: note
     tag: METH
     title: 'ASE Figure 8: mean LA pressure in AF'
-    text: 'Average representative beats at the usual rate. Four initial findings: E ≥100 cm/s, septal E/e′ >11, TRV >2.8 m/s OR PASP >35 mmHg (one combined sign), and DT ≤160 ms. With complete reliable measurements, 0–1 supports normal LAP and 3–4 elevated LAP. For exactly two, assess LARS <18%, pulmonary venous S/D <1 and BMI >30 kg/m²; 0 supports normal LAP, 2–3 elevated, and 1 is indeterminate. If measurements are missing or unreliable, leave the assessment unresolved. Accuracy is moderate.'
+    text: 'Within the adult non-operative setting, average representative beats at the usual rate. Table 7 indicators and the Figure 8 count differ: for the count use the following exact operators. Four initial findings: E ≥100 cm/s, septal E/e′ >11, TRV >2.8 m/s OR PASP >35 mmHg (one combined sign), and DT ≤160 ms. With complete reliable measurements, 0–1 supports normal LAP and 3–4 elevated LAP. For exactly two, assess LARS <18%, pulmonary venous S/D <1 and BMI >30 kg/m²; 0 supports normal LAP, 2–3 elevated, and 1 is indeterminate. If measurements are missing or unreliable, leave the assessment unresolved. Accuracy is moderate.'
     citation:
       source: ase-2025-diastolic-function
       locator:
@@ -147,10 +161,26 @@ blocks:
         page: '563'
     url: https://doi.org/10.1016/j.echo.2025.03.011
     flowchart:
-      start: af-signs
+      start: setting
       appliesTo:
         - Atrial fibrillation; representative beats averaged at the usual rate.
+        - Adult outpatient or non-operative acute hospital assessment.
+      exclusions:
+        - Children, normal pregnancy and intraoperative assessment (ASE 2025 Section 1).
       nodes:
+        - id: setting
+          kind: decision
+          text: Is this within the applicable ASE 2025 adult clinical setting?
+          detail: Check the specified clinical population; normal pregnancy and intraoperative assessment are outside the guidance.
+          branches:
+            - { label: Eligible adult outpatient or non-operative acute hospital assessment, to: af-signs }
+            - { label: 'Normal pregnancy, intraoperative assessment or child', to: outside-setting }
+            - { label: Clinical population or setting uncertain, to: outside-setting }
+        - id: outside-setting
+          kind: outcome
+          stop: true
+          text: Outside or uncertain ASE 2025 scope — mean LAP not assigned
+          detail: Obtain appropriate setting-specific assessment; this does not exclude cardiac disease during pregnancy.
         - id: af-signs
           kind: decision
           text: How many of the four initial signs are present (complete measurements)?
@@ -189,7 +219,7 @@ blocks:
           detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
           stop: true
       notes:
-        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
+        - Valvia adaptation of the listed source figure. Section 1 excludes normal pregnancy, children and intraoperative assessment (p. 539). Count only complete, reliable observations; no automated patient calculation.
   - id: sinus-tachycardia
     type: threshold-list
     tag: CRIT
@@ -464,10 +494,26 @@ blocks:
         page: '560'
     url: https://doi.org/10.1016/j.echo.2025.03.011
     flowchart:
-      start: ea
+      start: setting
       appliesTo:
         - Patients with pulmonary hypertension; not an invasive PH classification.
+        - Adult outpatient or non-operative acute hospital assessment.
+      exclusions:
+        - Children, normal pregnancy and intraoperative assessment (ASE 2025 Section 1).
       nodes:
+        - id: setting
+          kind: decision
+          text: Is this within the applicable ASE 2025 adult clinical setting?
+          detail: Check the specified clinical population; normal pregnancy and intraoperative assessment are outside the guidance.
+          branches:
+            - { label: Eligible adult outpatient or non-operative acute hospital assessment, to: ea }
+            - { label: 'Normal pregnancy, intraoperative assessment or child', to: outside-setting }
+            - { label: Clinical population or setting uncertain, to: outside-setting }
+        - id: outside-setting
+          kind: outcome
+          stop: true
+          text: Outside or uncertain ASE 2025 scope — mean LAP not assigned
+          detail: Obtain appropriate setting-specific assessment; this does not exclude cardiac disease during pregnancy.
         - id: ea
           kind: decision
           text: Mitral E/A and E velocity?
@@ -522,7 +568,7 @@ blocks:
           detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
           stop: true
       notes:
-        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
+        - Valvia adaptation of the listed source figure. Section 1 excludes normal pregnancy, children and intraoperative assessment (p. 539). Count only complete, reliable observations; no automated patient calculation.
   - id: mitral-stenosis
     type: threshold-list
     tag: CRIT
@@ -717,10 +763,26 @@ blocks:
         page: '558'
     url: https://doi.org/10.1016/j.echo.2025.03.011
     flowchart:
-      start: ea
+      start: setting
       appliesTo:
         - Moderate or severe mitral annular calcification.
+        - Adult outpatient or non-operative acute hospital assessment.
+      exclusions:
+        - Children, normal pregnancy and intraoperative assessment (ASE 2025 Section 1).
       nodes:
+        - id: setting
+          kind: decision
+          text: Is this within the applicable ASE 2025 adult clinical setting?
+          detail: Check the specified clinical population; normal pregnancy and intraoperative assessment are outside the guidance.
+          branches:
+            - { label: Eligible adult outpatient or non-operative acute hospital assessment, to: ea }
+            - { label: 'Normal pregnancy, intraoperative assessment or child', to: outside-setting }
+            - { label: Clinical population or setting uncertain, to: outside-setting }
+        - id: outside-setting
+          kind: outcome
+          stop: true
+          text: Outside or uncertain ASE 2025 scope — mean LAP not assigned
+          detail: Obtain appropriate setting-specific assessment; this does not exclude cardiac disease during pregnancy.
         - id: ea
           kind: decision
           text: Mitral E/A (reliable)?
@@ -756,7 +818,7 @@ blocks:
           detail: Incomplete, discordant, or intermediate observations warrant clinical integration; the flowchart is not a diagnosis of invasive PH or HF.
           stop: true
       notes:
-        - Valvia adaptation of the listed source figure. Count only complete, reliable observations; no automated patient calculation.
+        - Valvia adaptation of the listed source figure. Section 1 excludes normal pregnancy, children and intraoperative assessment (p. 539). Count only complete, reliable observations; no automated patient calculation.
   - id: lvad
     type: threshold-list
     tag: CRIT

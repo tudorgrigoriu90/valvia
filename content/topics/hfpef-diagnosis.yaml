@@ -6,9 +6,23 @@ parent: diastolic-function-and-filling-pressures
 order: 3
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-23'
+status: draft
+seeAlso: [diastolic-dysfunction-grading, diastolic-special-populations, exercise-echo-in-ph]
 blocks:
+  - id: ase-scope
+    type: note
+    tag: METH
+    title: ASE 2025 clinical setting and limits of applicability
+    text: >-
+      The evidence base is from adult outpatient and acute hospital evaluations. These criteria and pathways are
+      not intended for children, normal pregnancy or intraoperative assessment. In those settings do not infer
+      a diastolic grade or normal filling pressure from the adult criteria; use setting-appropriate assessment.
+      Suspected cardiac disease during pregnancy still requires clinical evaluation.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '1, Key Point 1'
+        page: '539'
   - id: hfpef-echo
     type: threshold-list
     tag: CRIT
@@ -174,6 +188,39 @@ blocks:
       locator:
         section: '13C and Key Points 2–3'
         page: '556'
+  - id: invasive-pressure-flow
+    type: note
+    tag: METH
+    title: Invasive haemodynamics — pressure and flow must be interpreted together
+    text: >-
+      ASE specifies end-expiratory mean PCWP >15 mmHg at rest or ≥25 mmHg with exercise (Section 16F).
+      Table 1 also identifies PCWP/cardiac-output slope >2 mmHg·min/L during supine exercise as abnormal.
+      A synthetic example with cardiac output 4, 6 and 8 L/min and mean PCWP 12, 17 and 22 mmHg has a
+      slope of 2.5 mmHg·min/L despite both absolute pressures below those cut-offs. This indicates an abnormal
+      pressure response, warrants integrated review and does not by itself establish HFpEF. Use interpretable
+      pressure and flow measurements during adequate exercise; retain the body position and acquisition conditions.
+      Normal rest pressure alone does not exclude exertional HFpEF.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '16F; Table 1'
+        page: '539, 566'
+  - id: invasive-pressure-flow-esc
+    type: note
+    tag: METH
+    title: ESC/ERS exercise haemodynamics — complementary framework
+    text: >-
+      ESC/ERS recommends obtaining serial pressure and cardiac output measurements at each increment of exercise,
+      and describes PAWP/CO slope >2 mmHg·min/L as useful in recognising an abnormal rise in wedge pressure,
+      particularly with resting PAWP 12–15 mmHg. It discusses >25 mmHg during supine exercise, whereas ASE
+      uses ≥25 mmHg. Preserve the comparators and body position; do not apply supine invasive thresholds to
+      upright Doppler estimates. Integrate with clinical assessment, measured flow, quality, breathing and
+      loading, including potential pulmonary or dynamic valvular causes.
+    citation:
+      source: esc-ers-2022-pulmonary-hypertension
+      locator:
+        section: '5.1.12.3'
+        page: '3647'
   - id: hfpef-algorithm
     type: algorithm-reference
     ageApplicability: adult
@@ -186,10 +233,26 @@ blocks:
         page: '564'
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
     flowchart:
-      start: history
+      start: setting
       appliesTo:
         - Adults with compatible heart failure symptoms and/or signs and LVEF ≥50%, after assessment for alternative diagnoses.
+        - Adult outpatient or non-operative acute hospital care; choose LAP method by rhythm and clinical setting.
+      exclusions:
+        - Normal pregnancy, children and intraoperative assessment (ASE 2025 Section 1).
       nodes:
+        - id: setting
+          kind: decision
+          text: Is the ASE 2025 adult clinical setting applicable?
+          detail: Adult outpatient or acute hospital assessment outside an operation; normal pregnancy and intraoperative assessment are excluded.
+          branches:
+            - { label: Adult outpatient or non-operative acute hospital assessment, to: history }
+            - { label: 'Normal pregnancy, intraoperative assessment or child', to: outside-setting }
+            - { label: Clinical setting uncertain, to: outside-setting }
+        - id: outside-setting
+          kind: outcome
+          stop: true
+          text: Outside or uncertain ASE 2025 scope — HFpEF assessment unresolved
+          detail: Use setting-specific clinical assessment; cardiac disease in pregnancy remains possible.
         - id: history
           kind: step
           text: History and physical examination, chest X-ray, labs, natriuretic peptides
@@ -232,17 +295,74 @@ blocks:
             This is a Valvia safety checkpoint, not a separate diagnostic criterion. Use the clinical assessment,
             natriuretic peptides and appropriate testing in context. Do not ignore a competing explanation for symptoms.
           branches:
-            - { label: Assessment complete and no alternative diagnosis explains the findings, to: lap }
+            - { label: Assessment complete and no alternative diagnosis explains the findings, to: lap-method }
             - { label: Alternative cause identified, to: alternative-cause }
             - { label: Assessment incomplete or uncertain, to: incomplete-workup }
+        - id: lap-method
+          kind: decision
+          text: Which resting LAP estimation method is applicable?
+          detail: >-
+            Figure 9 points to Figure 3; Section 16B specifically directs patients in atrial fibrillation to their
+            rhythm-specific guidance (Section 15H, Figure 8). Do not use the sinus-rhythm method in AF or treat a
+            missing A wave as a low E/A. Check exclusions (severe primary MR, any MS, moderate or severe MAC,
+            cardiac transplant, non-cardiac PH, constriction, LVAD, mitral intervention), rhythm and measurement reliability.
+          branches:
+            - { label: Sinus rhythm — Figure 3 applicable, to: lap }
+            - { label: Atrial fibrillation — Figure 8 applicable, to: af-signs }
+            - { label: Other excluded population or uncertain applicable method, to: method-unresolved }
+        - id: method-unresolved
+          kind: outcome
+          stop: true
+          text: Resting LAP method unresolved
+          detail: Use the appropriate approach in Special populations (Section 15) and integrate reliable observations. No HFpEF conclusion from an inapplicable LAP method; consider specialist exercise or invasive assessment when appropriate.
         - id: lap
           kind: decision
-          text: LAP by the algorithm for LAP estimation (Figure 3)?
+          text: LAP in sinus rhythm by the applicable Figure 3 method?
+          detail: Choose a resting conclusion only after reliable assessment in the separate sinus-rhythm LAP pathway.
           branches:
-            - { label: LAP elevated, to: hfpef }
+            - { label: LAP elevated, to: hfpef-rest-sinus }
             - { label: Dyspnoea with LAP normal by rest echo, to: exercise }
             - { label: LAP indeterminate by rest echo, to: exercise }
             - { label: Not assessed or unreliable, to: incomplete-workup }
+        - id: af-signs
+          kind: decision
+          text: AF Figure 8 — how many of the four initial signs are present (complete measurements)?
+          detail: >-
+            Average representative cycles at the usual heart rate. Mitral E ≥100 cm/s; septal E/e′ >11; TRV >2.8 m/s
+            OR PASP >35 mmHg (one sign); DT ≤160 ms. Use these operational Figure 8 thresholds, not the differing
+            Table 7 indicators (septal E/e′ ≥11, DT <160 ms in reduced EF).
+          branches:
+            - { label: 0–1, to: af-normal }
+            - { label: '2', to: af-ancillary }
+            - { label: 3–4, to: hfpef-rest-af }
+            - { label: Incomplete or unreliable, to: af-indeterminate }
+        - id: af-ancillary
+          kind: decision
+          text: AF Figure 8 — among the three ancillary signs, how many are present?
+          detail: LARS <18%; pulmonary venous S/D <1; BMI >30 kg/m².
+          branches:
+            - { label: None, to: af-normal }
+            - { label: One, to: af-indeterminate }
+            - { label: Two or three, to: hfpef-rest-af }
+            - { label: Incomplete or unreliable, to: af-indeterminate }
+        - id: af-normal
+          kind: step
+          text: AF Figure 8 supports normal resting LAP
+          detail: Moderate accuracy; if exertional symptoms remain unexplained, investigate further. Normal resting LAP does not exclude HFpEF.
+          next: exercise
+        - id: af-indeterminate
+          kind: step
+          text: AF Figure 8 — mean LAP remains indeterminate
+          detail: Neither normal nor elevated pressure is established. Review measurements and consider further assessment, including exercise or invasive haemodynamics if appropriate.
+          next: exercise
+        - id: hfpef-rest-sinus
+          kind: outcome
+          text: Findings support HFpEF — elevated resting LAP by Figure 3 in sinus rhythm
+          detail: Integrate the reliable resting LAP inference with symptoms/signs, LVEF ≥50% and clinical assessment of alternative diagnoses.
+        - id: hfpef-rest-af
+          kind: outcome
+          text: Findings support HFpEF — elevated resting LAP by Figure 8 in AF
+          detail: The AF multiparametric method has moderate accuracy. Integrate with the eligible clinical HFpEF population and alternative diagnoses; AF alone does not establish HFpEF.
         - id: exercise
           kind: decision
           text: Diastolic exercise echo or RHC with or without exercise
@@ -268,13 +388,43 @@ blocks:
           text: Right heart catheterization — which haemodynamic results are available?
           detail: >-
             End-expiratory PCWP >15 mmHg at rest or ≥25 mmHg with exercise supports HFpEF in the eligible clinical
-            population (p. 566). A normal resting pressure alone does not exclude exertional HFpEF.
+            population (p. 566). Record body position, interpretable end-expiratory pressure and adequate exercise,
+            including serial cardiac output when assessing pressure–flow response. Do not equate upright Doppler
+            estimates with supine invasive thresholds. Table 1 includes supine PCWP/CO slope >2 mmHg·min/L;
+            ESC/ERS 2022 discusses >25 mmHg during supine exercise, not the same comparator as ASE ≥25.
+            A normal resting pressure alone does not exclude exertional HFpEF. Choose absolute-positive branches
+            only for reliable findings; if contradictory, select discordant assessment.
           branches:
             - { label: Rest PCWP >15 mmHg, to: hfpef }
             - { label: PCWP ≥25 mmHg on adequate exercise, to: hfpef }
-            - { label: Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise, to: non-cardiac }
+            - { label: Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise, to: rhc-slope }
             - { label: Rest PCWP ≤15 mmHg without adequate exercise haemodynamics, to: rest-only }
             - { label: 'Not performed, inadequate or unresolved', to: no-result }
+            - { label: Discordant pressure–flow or other haemodynamic results, to: rhc-discordant }
+        - id: rhc-slope
+          kind: decision
+          text: With both absolute pressures below threshold, what does the pressure–flow assessment show?
+          detail: >-
+            For technically adequate supine exercise with reliable serial pressure and output, PCWP/CO slope
+            >2 mmHg·min/L supports an abnormal increase in wedge pressure. For example, PCWP 12, 17, 22 mmHg
+            with cardiac output 4, 6, 8 L/min yields slope 2.5 mmHg·min/L despite low absolute pressures.
+            Do not conclude a normal response from absolute cut-offs alone. Interpret protocol, body position and clinical context.
+          branches:
+            - {
+                label: Concordant interpretable supine assessment with PCWP/CO slope ≤2 and no other discordant findings,
+                to: non-cardiac,
+              }
+            - { label: PCWP/CO slope >2 mmHg·min/L or other discordant findings, to: rhc-discordant }
+            - { label: Slope unavailable or unreliable or protocol not comparable, to: no-result }
+        - id: rhc-discordant
+          kind: outcome
+          stop: true
+          text: Discordant haemodynamics — HFpEF remains unresolved
+          detail: >-
+            An abnormal pressure rise relative to flow can coexist with both absolute pressures below threshold.
+            Reassess the technical quality, exercise protocol and body position, flow, breathing and loading;
+            integrate pressure–flow findings and alternative cardiac or pulmonary explanations. An abnormal slope
+            alone does not establish HFpEF and the low absolute pressures do not exclude it.
         - id: outside-population
           kind: outcome
           stop: true
@@ -316,8 +466,9 @@ blocks:
             specific cause; if symptoms remain unexplained, reassess and investigate other possibilities. If clinical suspicion of HFpEF persists after a negative exercise echo, consider invasive assessment with exercise (p. 556).
       notes:
         - >-
-          Valvia editorial adaptation (not yet clinically reviewed) of Figure 9, Table 8 and the text on pp. 556 and
-          566. Explicit eligibility, uncertainty and different exercise/rest-only routes prevent inference outside
+          Valvia editorial adaptation (not yet clinically reviewed) of Figure 9, Table 8, Figure 8 (p. 563), Section 16B
+          (p. 565), Table 1 (p. 539) and Section 16F (p. 566); ESC/ERS 2022 Section 5.1.12.3 supplies complementary
+          pressure–flow context. Explicit setting, rhythm, uncertainty and exercise/rest-only routes prevent inference outside
           the source population. No patient-specific diagnosis is calculated.
         - >-
           AR, aortic regurgitation; AS, aortic stenosis; CAD, coronary artery disease; HCM, hypertrophic cardiomyopathy;

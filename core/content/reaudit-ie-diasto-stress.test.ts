@@ -78,7 +78,7 @@ describe('Clinical re-audit B07–B09', () => {
   it('requires confirmed pairs and routes source-boundary or incomplete exercise echo to further assessment', () => {
     const chart = graph('hfpef-diagnosis', 'hfpef-algorithm');
     expect(checkFlowchart(chart)).toEqual([]);
-    const prior = [0, 0, 0, 1];
+    const prior = [0, 0, 0, 0, 0, 1];
     const atExercise = walkPath(chart, prior).current;
     expect(atExercise.id).toBe('exercise');
     if (!('branches' in atExercise)) throw new Error('Missing exercise decision branches');

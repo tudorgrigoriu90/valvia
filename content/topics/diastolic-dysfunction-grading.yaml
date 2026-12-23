@@ -8,10 +8,24 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: ase-scope
+    type: note
+    tag: METH
+    title: ASE 2025 clinical setting and limits of applicability
+    text: >-
+      The evidence base is from adult outpatient and acute hospital evaluations. These criteria and pathways are
+      not intended for children, normal pregnancy or intraoperative assessment. In those settings do not infer
+      a diastolic grade or normal filling pressure from the adult criteria; use setting-appropriate assessment.
+      Suspected cardiac disease during pregnancy still requires clinical evaluation.
+    citation:
+      source: ase-2025-diastolic-function
+      locator:
+        section: '1, Key Point 1'
+        page: '539'
   - id: reduced-relaxation
     type: threshold-list
     tag: CRIT
-    title: 'Figure 2, diagnosing diastolic dysfunction. Step 1: reduced e′ velocity'
+    title: 'Figure 2, diagnosing diastolic dysfunction. Step 1: reduced e′ velocity (ASE adult non-operative scope)'
     values:
       - parameter: e-prime-septal
         context: diagnostic-criterion
@@ -64,7 +78,7 @@ blocks:
   - id: lap-markers
     type: threshold-list
     tag: CRIT
-    title: 'Figure 2, step 2: markers of remodelling and elevated LA pressure'
+    title: 'Figure 2, step 2: markers of remodelling and elevated LA pressure (ASE adult non-operative scope)'
     values:
       - parameter: e-over-e-prime-average
         context: diagnostic-criterion
@@ -146,7 +160,7 @@ blocks:
   - id: diagnosis
     type: criteria-checklist
     tag: CRIT
-    title: 'Figure 2: diastolic dysfunction is present if'
+    title: 'Figure 2: diastolic dysfunction criteria (not for normal pregnancy or intraoperative assessment)'
     criteria:
       - text: e′ is reduced and one or more step-2 markers are present
         citation:
@@ -186,10 +200,11 @@ blocks:
         page: '554'
     url: 'https://doi.org/10.1016/j.echo.2025.03.011'
     flowchart:
-      start: applicability
+      start: setting
       appliesTo:
-        - Patients in sinus rhythm.
+        - Patients in sinus rhythm in adult outpatient or non-operative acute hospital care.
       exclusions:
+        - Children, normal pregnancy and intraoperative assessment (ASE 2025 Section 1).
         - Severe primary MR, any degree of mitral stenosis, or moderate or severe mitral annular calcification (MAC).
         - Atrial fibrillation.
         - Heart transplant recipients.
@@ -198,6 +213,20 @@ blocks:
         - LV assist device.
         - Mitral valve repair, mitral valve replacement or mitral transcatheter edge-to-edge repair.
       nodes:
+        - id: setting
+          kind: decision
+          text: Is this within the ASE 2025 adult clinical setting?
+          detail: Adult outpatient or acute hospital care outside an operation; normal pregnancy and intraoperative assessment are excluded.
+          branches:
+            - { label: Adult outpatient or non-operative acute hospital assessment, to: applicability }
+            - { label: Normal pregnancy, to: outside-setting }
+            - { label: Intraoperative assessment, to: outside-setting }
+            - { label: Child or uncertain applicability, to: outside-setting }
+        - id: outside-setting
+          kind: outcome
+          stop: true
+          text: Outside the ASE 2025 setting — no diastolic grade assigned
+          detail: Use appropriate setting-specific assessment; this does not exclude cardiac disease during pregnancy.
         - id: applicability
           kind: decision
           text: Is the general sinus-rhythm pathway applicable and are measurements reliable?
@@ -328,7 +357,7 @@ blocks:
       notes:
         - >-
           Valvia editorial safety adaptation, not yet clinically reviewed: the applicability checkpoint reflects
-          the special-population text (pp. 560–561), and the all-normal route checks Figure 2 diagnostic findings
+          Section 1 (p. 539) and the special-population text (pp. 560–561), and the all-normal route checks Figure 2 diagnostic findings
           separately before assigning normal diastolic function (pp. 553–554). The printed operators are retained.
         - >-
           DF, diastolic function; E/A, mitral early-to-late diastolic velocity ratio; e′, mitral annular early diastolic

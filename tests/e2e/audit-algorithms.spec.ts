@@ -149,9 +149,11 @@ test.describe('audit 05: HFpEF inconclusive exercise study', () => {
     await page.goto('diastolic-function-and-filling-pressures/hfpef-diagnosis/');
     const algorithm = tree(page, 'hfpef-algorithm');
     const last = algorithm.locator('[data-dt-path] > .dt-card').last();
+    await answer(algorithm, 'Adult outpatient or non-operative acute hospital assessment');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Yes');
     await answer(algorithm, 'Assessment complete and no alternative diagnosis explains the findings');
+    await answer(algorithm, 'Sinus rhythm — Figure 3 applicable');
     await answer(algorithm, 'Dyspnoea with LAP normal by rest echo');
     await answer(algorithm, 'Exercise echo inconclusive');
     await expect(last).toHaveAttribute('data-dt-node', 'rhc');

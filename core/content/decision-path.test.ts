@@ -536,12 +536,16 @@ describe('ASE 2025 Figure 3 (mean LAP in sinus rhythm), checked against the guid
 
   it('is a valid graph that keeps the source exclusions', () => {
     expect(checkFlowchart(figure)).toEqual([]);
-    expect(figure.appliesTo).toEqual(['Patients in sinus rhythm.']);
-    expect(figure.exclusions).toHaveLength(7);
+    expect(figure.appliesTo).toEqual([
+      'Patients in sinus rhythm in adult outpatient or non-operative acute hospital care.',
+    ]);
+    expect(figure.exclusions).toHaveLength(8);
+    expect(figure.exclusions?.[0]).toContain('normal pregnancy and intraoperative assessment');
   });
 
   it('retains the source pathways with separate applicability and integration safeguards', () => {
-    const prefix = 'General pathway applicable with reliable measurements / ';
+    const setting = 'Adult outpatient or non-operative acute hospital assessment / ';
+    const prefix = setting + 'General pathway applicable with reliable measurements / ';
     const safePaths: [string, string][] = [
       ['All normal / Concordant with normal diastolic function', 'normal-df'],
       ['All normal / Discordant diagnostic markers or uncertain assessment', 'normal-lap-discordant'],
@@ -564,8 +568,11 @@ describe('ASE 2025 Figure 3 (mean LAP in sinus rhythm), checked against the guid
     ];
     expect(pathwayTable(figure)).toEqual([
       ...safePaths.map(([path, end]) => [prefix + path, end]),
-      ['Special population or unreliable measurements', 'special-population'],
-      ['Applicability or measurement reliability uncertain', 'special-population'],
+      [setting + 'Special population or unreliable measurements', 'special-population'],
+      [setting + 'Applicability or measurement reliability uncertain', 'special-population'],
+      ['Normal pregnancy', 'outside-setting'],
+      ['Intraoperative assessment', 'outside-setting'],
+      ['Child or uncertain applicability', 'outside-setting'],
     ]);
   });
 
@@ -584,15 +591,23 @@ describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p56
 
   it('requires an eligible clinical population and separates rest-only from exercise haemodynamics', () => {
     expect(checkFlowchart(figure)).toEqual([]);
-    const prefix = 'Yes / Yes / Assessment complete and no alternative diagnosis explains the findings / ';
+    const setting = 'Adult outpatient or non-operative acute hospital assessment / ';
+    const prefix = setting + 'Yes / Yes / Assessment complete and no alternative diagnosis explains the findings / ';
     const normal = 'Dyspnoea with LAP normal by rest echo';
     const indeterminate = 'LAP indeterminate by rest echo';
+    const pressure = 'Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise';
     const rhc = (from: string): [string, string][] => [
       [`${from} / Rest PCWP >15 mmHg`, 'hfpef'],
       [`${from} / PCWP ≥25 mmHg on adequate exercise`, 'hfpef'],
-      [`${from} / Rest PCWP ≤15 mmHg and exercise PCWP <25 mmHg on adequate exercise`, 'non-cardiac'],
+      [
+        `${from} / ${pressure} / Concordant interpretable supine assessment with PCWP/CO slope ≤2 and no other discordant findings`,
+        'non-cardiac',
+      ],
+      [`${from} / ${pressure} / PCWP/CO slope >2 mmHg·min/L or other discordant findings`, 'rhc-discordant'],
+      [`${from} / ${pressure} / Slope unavailable or unreliable or protocol not comparable`, 'no-result'],
       [`${from} / Rest PCWP ≤15 mmHg without adequate exercise haemodynamics`, 'rest-only'],
       [`${from} / Not performed, inadequate or unresolved`, 'no-result'],
+      [`${from} / Discordant pressure–flow or other haemodynamic results`, 'rhc-discordant'],
     ];
     const exercise = (from: string): [string, string][] => [
       [
@@ -609,19 +624,35 @@ describe('ASE 2025 Figure 9 (HFpEF diagnosis), checked against the guideline p56
       [`${from} / Not performed or result not available`, 'no-result'],
     ];
     const eligiblePaths: [string, string][] = [
-      ['LAP elevated', 'hfpef'],
+      ['LAP elevated', 'hfpef-rest-sinus'],
       ...exercise(normal),
       ...exercise(indeterminate),
       ['Not assessed or unreliable', 'incomplete-workup'],
     ];
     expect(pathwayTable(figure)).toEqual([
-      ...eligiblePaths.map(([path, end]) => [prefix + path, end]),
-      ['Yes / Yes / Alternative cause identified', 'alternative-cause'],
-      ['Yes / Yes / Assessment incomplete or uncertain', 'incomplete-workup'],
-      ['Yes / No, LVEF <50%', 'outside-population'],
-      ['Yes / Unknown or unreliable LVEF', 'incomplete-workup'],
-      ['No', 'outside-population'],
-      ['Uncertain or not assessed', 'incomplete-workup'],
+      ...eligiblePaths.map(([path, end]) => [prefix + 'Sinus rhythm — Figure 3 applicable / ' + path, end]),
+      ...exercise('Atrial fibrillation — Figure 8 applicable / 0–1').map(([path, end]) => [prefix + path, end]),
+      ...exercise('Atrial fibrillation — Figure 8 applicable / 2 / None').map(([path, end]) => [prefix + path, end]),
+      ...exercise('Atrial fibrillation — Figure 8 applicable / 2 / One').map(([path, end]) => [prefix + path, end]),
+      [prefix + 'Atrial fibrillation — Figure 8 applicable / 2 / Two or three', 'hfpef-rest-af'],
+      ...exercise('Atrial fibrillation — Figure 8 applicable / 2 / Incomplete or unreliable').map(([path, end]) => [
+        prefix + path,
+        end,
+      ]),
+      [prefix + 'Atrial fibrillation — Figure 8 applicable / 3–4', 'hfpef-rest-af'],
+      ...exercise('Atrial fibrillation — Figure 8 applicable / Incomplete or unreliable').map(([path, end]) => [
+        prefix + path,
+        end,
+      ]),
+      [prefix + 'Other excluded population or uncertain applicable method', 'method-unresolved'],
+      [setting + 'Yes / Yes / Alternative cause identified', 'alternative-cause'],
+      [setting + 'Yes / Yes / Assessment incomplete or uncertain', 'incomplete-workup'],
+      [setting + 'Yes / No, LVEF <50%', 'outside-population'],
+      [setting + 'Yes / Unknown or unreliable LVEF', 'incomplete-workup'],
+      [setting + 'No', 'outside-population'],
+      [setting + 'Uncertain or not assessed', 'incomplete-workup'],
+      ['Normal pregnancy, intraoperative assessment or child', 'outside-setting'],
+      ['Clinical setting uncertain', 'outside-setting'],
     ]);
   });
 });

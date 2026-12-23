@@ -65,19 +65,19 @@ describe('December 22 clinical review safeguards (draft, SME approval pending)',
 describe('special-population filling-pressure pathways', () => {
   it('V19 counts TRV and PASP as one sign, leaves one ancillary sign uncertain', () => {
     const b = block('diastolic-special-populations', 'af-lap-pathway');
-    expect(b.flowchart?.nodes[0]?.detail).toContain('(one sign)');
-    expect(end('diastolic-special-populations', 'af-lap-pathway', [1, 1])).toBe('indeterminate');
-    expect(end('diastolic-special-populations', 'af-lap-pathway', [3])).toBe('indeterminate');
-    expect(end('diastolic-special-populations', 'af-lap-pathway', [1, 2])).toBe('elevated');
+    expect(b.flowchart?.nodes.find((node) => node.id === 'af-signs')?.detail).toContain('(one sign)');
+    expect(end('diastolic-special-populations', 'af-lap-pathway', [0, 1, 1])).toBe('indeterminate');
+    expect(end('diastolic-special-populations', 'af-lap-pathway', [0, 3])).toBe('indeterminate');
+    expect(end('diastolic-special-populations', 'af-lap-pathway', [0, 1, 2])).toBe('elevated');
   });
   it('V20 low E/A with elevated E requires a further LA strain assessment', () => {
-    expect(end('diastolic-special-populations', 'ph-lap-pathway', [1, 1])).toBe('elevated');
-    expect(end('diastolic-special-populations', 'ph-lap-pathway', [1, 2, 2])).toBe('indeterminate');
+    expect(end('diastolic-special-populations', 'ph-lap-pathway', [0, 1, 1])).toBe('elevated');
+    expect(end('diastolic-special-populations', 'ph-lap-pathway', [0, 1, 2, 2])).toBe('indeterminate');
   });
   it('V21 both exact E/A boundaries enter the IVRT question', () => {
-    expect(end('diastolic-special-populations', 'mac-lap-pathway', [1, 0])).toBe('normal');
-    expect(end('diastolic-special-populations', 'mac-lap-pathway', [1, 1])).toBe('elevated');
-    expect(end('diastolic-special-populations', 'mac-lap-pathway', [1, 2])).toBe('indeterminate');
+    expect(end('diastolic-special-populations', 'mac-lap-pathway', [0, 1, 0])).toBe('normal');
+    expect(end('diastolic-special-populations', 'mac-lap-pathway', [0, 1, 1])).toBe('elevated');
+    expect(end('diastolic-special-populations', 'mac-lap-pathway', [0, 1, 2])).toBe('indeterminate');
   });
 });
 
