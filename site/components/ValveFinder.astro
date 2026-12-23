@@ -36,15 +36,22 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
     )}
     <details data-finder-root open={!compact}>
       <summary>{compact ? 'Find another valve' : 'Find a prosthetic valve'}</summary>
-      <form data-finder-form hidden autocomplete="off">
+      <form data-finder-form autocomplete="off">
         <label>
           Model or code (e.g. Magna Ease 23)
-          <input type="search" data-finder-query placeholder="Model, code or size" maxlength="256" autocomplete="off" />
+          <input
+            type="search"
+            disabled
+            data-finder-query
+            placeholder="Model, code or size"
+            maxlength="256"
+            autocomplete="off"
+          />
         </label>
         <div class="finder-filters">
           <label>
             Position
-            <select data-finder-position>
+            <select disabled data-finder-position>
               <option value="">All positions</option>
               {catalogue.positions.map((p) => (
                 <option value={p.id} selected={p.id === position}>
@@ -55,7 +62,7 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
           </label>
           <label>
             Type
-            <select data-finder-type>
+            <select disabled data-finder-type>
               <option value="">All types</option>
               {['bioprosthetic', 'mechanical', 'transcatheter'].map((t) => (
                 <option value={t} selected={t === type}>
@@ -66,7 +73,7 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
           </label>
           <label>
             Manufacturer
-            <select data-finder-manufacturer>
+            <select disabled data-finder-manufacturer>
               <option value="">All manufacturers</option>
               {manufacturers.map((m) => (
                 <option value={m} selected={m === manufacturer}>
@@ -77,7 +84,7 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
           </label>
           <label>
             Exact size
-            <select data-finder-size>
+            <select disabled data-finder-size>
               <option value="">All size labels</option>
               {sizes.map((s) => (
                 <option value={s}>{s} mm</option>
@@ -85,10 +92,12 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
             </select>
           </label>
         </div>
-        <button type="button" data-finder-clear>
+        <button type="button" data-finder-clear disabled>
           Clear filters
         </button>
-        <p data-finder-status role="status" aria-live="polite"></p>
+        <p data-finder-status role="status" aria-live="polite">
+          Enter a model, size or filter.
+        </p>
         <button type="button" data-finder-retry hidden>
           Retry
         </button>

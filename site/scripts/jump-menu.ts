@@ -1,5 +1,6 @@
 const menu = document.querySelector<HTMLElement>('.jump-menu--long');
-const disclosure = menu?.querySelector<HTMLDetailsElement>('details');
+const disclosure =
+  menu?.querySelector<HTMLDetailsElement>('[data-jump-contents]') ?? menu?.querySelector<HTMLDetailsElement>('details');
 if (menu !== null && disclosure !== null && disclosure !== undefined) {
   const links = Array.from(disclosure.querySelectorAll<HTMLAnchorElement>('li > a'));
   const desktop = window.matchMedia('(min-width: 84rem)');
@@ -16,8 +17,14 @@ if (menu !== null && disclosure !== null && disclosure !== undefined) {
     const algorithmLinks = visible.filter((link) => link.parentElement?.hasAttribute('data-jump-algorithm'));
     const shortcut = menu.querySelector<HTMLAnchorElement>('[data-jump-shortcut]');
     const first = algorithmLinks[0];
+    const choices = menu.querySelector<HTMLDetailsElement>('[data-jump-algorithms]');
+    if (choices) {
+      choices.hidden = algorithmLinks.length < 2;
+      const title = choices.querySelector('[data-jump-algorithm-count]');
+      if (title) title.textContent = 'Algorithms (' + String(algorithmLinks.length) + ')';
+    }
     if (shortcut !== null) {
-      shortcut.hidden = first === undefined;
+      shortcut.hidden = first === undefined || (choices !== null && algorithmLinks.length > 1);
       if (first !== undefined) {
         shortcut.href = first.href;
         shortcut.textContent = `Algorithms (${String(algorithmLinks.length)})`;
@@ -29,10 +36,12 @@ if (menu !== null && disclosure !== null && disclosure !== undefined) {
   updateCount();
   desktop.addEventListener('change', fit);
   document.addEventListener('valvia:contextchange', updateCount);
-  for (const link of links) {
+  for (const link of menu.querySelectorAll<HTMLAnchorElement>('li > a')) {
     link.addEventListener('click', () => {
       lastSection = link.hash;
       if (!desktop.matches) disclosure.open = false;
+      const choices = link.closest<HTMLDetailsElement>('[data-jump-algorithms]');
+      if (choices) choices.open = false;
     });
   }
   for (const back of document.querySelectorAll<HTMLAnchorElement>('[data-return-section]')) {

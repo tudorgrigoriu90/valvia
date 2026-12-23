@@ -11,8 +11,11 @@ const base = import.meta.env.BASE_URL;
     <button type="button" data-row-copy>
       Copy row link
     </button>
+    <button type="button" data-row-focus hidden>
+      Focus this row
+    </button>
     <a href={withBase(base, catalogue.basePath)} data-row-back>
-      Back to results
+      Open valve finder
     </a>
     <p data-row-copy-status role="status"></p>
   </div>

@@ -30,6 +30,10 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
       disagree, both values are shown.
     </p>
     <Search />
+    <p>
+      <a href="#categories-heading">Browse categories</a> · <a href="#saved-heading">Saved references</a> ·{' '}
+      <a href={withBase(base, 'algorithms/')}>Algorithms</a>
+    </p>
     {catalogue !== null && (
       <p>
         <a href={withBase(base, catalogue.basePath)}>Find a prosthetic valve</a>
@@ -51,21 +55,37 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
     <p class="recent__note">Stored on this device only.</p>
   </section>
 
+  <p role="status" data-saved-announcement class="visually-hidden"></p>
   <section data-saved-links class="saved-links recent" hidden aria-labelledby="saved-heading">
     <div class="recent__header">
-      <h2 id="saved-heading">Saved references</h2>
+      <h2 id="saved-heading" tabindex="-1">
+        Saved references
+      </h2>
       <button type="button" class="recent__clear" data-saved-clear>
         Clear saved
       </button>
     </div>
     <p role="status" data-saved-status></p>
+    <div data-saved-confirm hidden role="group" aria-labelledby="saved-confirm-text">
+      <p id="saved-confirm-text" data-saved-confirm-text></p>
+      <button type="button" class="ux-button" data-saved-cancel>
+        Cancel
+      </button>
+      <button type="button" class="ux-button" data-saved-confirm-clear>
+        Clear saved
+      </button>
+    </div>
+    <input type="search" data-saved-filter aria-label="Search saved references" hidden autocomplete="off" />
     <ol></ol>
+    <button type="button" class="ux-button" data-saved-more aria-expanded="false" hidden>
+      View all saved
+    </button>
   </section>
   <script>
     import '../scripts/saved-ui';
   </script>
   <section aria-labelledby="categories-heading">
-    <h2 id="categories-heading" class="section-heading">
+    <h2 id="categories-heading" tabindex="-1" class="section-heading">
       Browse by category
     </h2>
     <ul class="category-grid">

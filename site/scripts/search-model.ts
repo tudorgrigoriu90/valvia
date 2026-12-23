@@ -2,7 +2,14 @@
 export interface PagefindData {
   url: string;
   excerpt?: string;
-  meta: { title?: string; context?: string; sources?: string; sizes?: string; parameterLinks?: string };
+  meta: {
+    title?: string;
+    context?: string;
+    sources?: string;
+    sizes?: string;
+    parameterLinks?: string;
+    ageLinks?: string;
+  };
   sub_results?: { title?: string; url: string }[];
 }
 
@@ -14,7 +21,9 @@ export interface ResultItem {
   url: string;
   /** Requested prosthesis size (audit 20): '26 mm row', a 'No … row' notice, or '' when none was asked for. */
   size: string;
-  section?: { url: string; title: string };
+  section?: { url: string; title: string; age?: string };
+  age?: string;
+  algorithm?: boolean;
 }
 
 const words = (text: string): string[] =>
@@ -126,12 +135,24 @@ export const toResultItems = (data: readonly PagefindData[], query = ''): Result
     .filter((d) => matchesExcerpt(query, d.excerpt) || sectionLink(d, query) !== undefined)
     .map((d) => {
       const section = sectionLink(d, query);
+      let ages: Record<string, string> = {};
+      try {
+        ages = JSON.parse(d.meta.ageLinks ?? '{}') as Record<string, string>;
+      } catch {
+        /* optional metadata */
+      }
+      const sectionAge = section ? ages[section.url.split('#')[1] ?? ''] : undefined;
+      const age = ages[''];
+
       return {
         title: d.meta.title ?? d.url,
         context: d.meta.context ?? '',
         sources: d.meta.sources ?? '',
         ...sized(d, query),
-        ...(section === undefined ? {} : { section }),
+        ...(age === undefined ? {} : { age }),
+        ...(section === undefined
+          ? {}
+          : { section: { ...section, ...(sectionAge === undefined ? {} : { age: sectionAge }) } }),
       };
     });
 
@@ -154,3 +175,9 @@ export const isModelResult = (item: ResultItem): boolean =>
 
 export const resultCountLabel = (count: number): string =>
   count === 0 ? 'No results' : `${String(count)} ${count === 1 ? 'result' : 'results'}`;
+
+export function populationNote(scope: string | undefined, age: string | undefined): string {
+  if (scope === 'adult' && age !== 'adult') return 'Adults only · switch at destination';
+  if (scope === 'paediatric' && age !== 'paediatric') return 'Children only · switch at destination';
+  return scope === 'unknown' ? 'Population unconfirmed · verify at destination' : '';
+}

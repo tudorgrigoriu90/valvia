@@ -14,13 +14,15 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-147: all 31 primary directories have decorative subtopic pictograms, retaining SME approval |
+| Last completed task | CH-148: quality-of-life audit and five reference navigation features; clinical content unchanged |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.
 
 Subtopic pictograms: [full rollout and verification record](docs/safety/subtopic-pictograms-deb28df-disposition.md). These are decorative navigation landmarks, not clinical illustrations; complete sibling sets fall back together if an icon is missing.
+
+QoL release: [implementation and verification record](docs/safety/qol-audit-2d36be0-disposition.md). Finder return, device-only saved references, population-aware search, algorithm discovery, section sharing, change filtering, source reuse and exact row focus preserve clinical content and the educational-use boundary.
 
 ## Waiting on the product owner
 

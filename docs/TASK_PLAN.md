@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-147: decorative subtopic pictograms in all 31 primary directories; clinical content and SME approval unchanged |
+| Last completed | CH-148: Q1–Q10 and F2–F6 from revised QoL audit; clinical content and SME approval unchanged |
 | Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
@@ -726,3 +726,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-146 | Pilot three decorative subtopic pictograms in Infective endocarditis only; complete-set fallback and visual/accessibility tests, unchanged clinical content. See [disposition](safety/subtopic-pictograms-65727c7-disposition.md). | `CH-146: subtopic pictograms` |
 
 | 2026-12-23 | CH-147 | Expand the approved pilot to 130 direct navigation destinations across 31 directories, retain complete-set fallback and all clinical content. See [disposition](safety/subtopic-pictograms-deb28df-disposition.md). | `CH-147: expand subtopic pictograms` |
+
+| 2026-12-23 | CH-148 | Quality-of-life and feature audit: Q1–Q10 and F2–F6, preserving model-level bookmarks and clinical data. See [disposition](safety/qol-audit-2d36be0-disposition.md). | `CH-148: implement reference navigation and QoL audit` |

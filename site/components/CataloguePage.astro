@@ -230,7 +230,7 @@ const reference = {
     data-pagefind-meta={page.kind === 'model' ? `context:${context}` : undefined}
   >
     <h1 data-pagefind-meta="title">{title}</h1>
-    {valve !== undefined && <SaveLink id={`model:${valve.id}`} label="model" />}
+    {valve !== undefined && <SaveLink id={`model:${valve.id}`} label="model" title={valve.name} />}
     <ValveFinder
       position={position.id}
       type={group?.id}

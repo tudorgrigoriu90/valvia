@@ -54,3 +54,6 @@ describe('saved references', () => {
     ).toBeUndefined();
   });
 });
+it('rejects model bookmarks tied to a particular row', () => {
+  expect(isSavedLink({ id: 'model:a', anchor: 'size-23' })).toBe(false);
+});

@@ -13,6 +13,12 @@ const groups = [...new Set(entries.map((entry) => groupOf(entry.term)))];
   <label for="glossary-filter">Find an abbreviation or term</label>
   <input type="search" id="glossary-filter" data-glossary-filter autocomplete="off" />
   <p data-glossary-count role="status"></p>
+  <div data-glossary-fallback hidden>
+    No registered glossary entry matches.{' '}
+    <button type="button" class="ux-button" data-glossary-global>
+      Search all Valvia
+    </button>
+  </div>
   <nav class="glossary-letters" aria-label="Glossary alphabet">
     {groups.map((group) => (
       <a data-glossary-letter={group} href={`#g-${entries.find((entry) => groupOf(entry.term) === group)?.id ?? ''}`}>
@@ -27,10 +33,14 @@ const groups = [...new Set(entries.map((entry) => groupOf(entry.term)))];
       class="glossary__entry"
       id={`g-${entry.id}`}
       data-glossary-group={groupOf(entry.term)}
+      data-glossary-label={entry.term}
+      data-glossary-name={entry.name}
+      data-glossary-aliases={entry.synonyms.join('\n')}
       data-glossary-search={[entry.term, entry.name, ...entry.synonyms].filter(Boolean).join(' ')}
     >
       <dt>{entry.term}</dt>
       <dd>
+        <span data-glossary-match class="glossary__meta" hidden></span>
         {entry.name !== undefined && <span class="glossary__name">{entry.name}</span>}
         {entry.synonyms.length > 0 && <span class="glossary__synonyms">Also: {entry.synonyms.join(', ')}</span>}
         <span class="glossary__meta">

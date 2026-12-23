@@ -179,9 +179,16 @@ export function matchFinder(models: readonly FinderModel[], query: string, filte
 }
 
 export const finderRowLabel = (row: FinderRow): string =>
-  [...new Set([row.displaySize, row.setting, row.visit, row.cohort].filter((s): s is string => Boolean(s)))].join(
-    ' · ',
-  );
+  [
+    ...new Set(
+      [
+        row.displaySize,
+        row.setting,
+        row.visit && row.setting?.split(/[:;·]/).some((part) => part.trim() === row.visit) ? undefined : row.visit,
+        row.cohort,
+      ].filter((s): s is string => Boolean(s)),
+    ),
+  ].join(' · ');
 
 export const finderContext = (model: FinderModel): string =>
   [model.position, model.type]

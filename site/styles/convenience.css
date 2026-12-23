@@ -136,3 +136,27 @@
 .recent[hidden] {
   display: none !important;
 }
+.saved-shortcut {
+  margin-block: 0 var(--space-2);
+  font-size: 0.875rem;
+}
+.saved-shortcut a {
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+}
+.section-share {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.section-share summary {
+  cursor: pointer;
+}
+.saved-links input {
+  max-width: 100%;
+}
+@media print {
+  .saved-shortcut {
+    display: none;
+  }
+}

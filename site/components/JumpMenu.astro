@@ -9,7 +9,10 @@ interface Props {
 }
 const { blocks, societies = () => undefined } = Astro.props;
 const algorithms = blocks.filter((block) => block.type === 'algorithm-reference');
-const long = blocks.length > 8;
+const long =
+  blocks.length > 8 ||
+  algorithms.length > 1 ||
+  blocks.reduce((sum, block) => sum + Math.max(28, blockHeading(block).length), 0) > 200;
 ---
 
 {blocks.length > 1 && (
@@ -21,12 +24,24 @@ const long = blocks.length > 8;
   >
     {long ? (
       <>
+        {algorithms.length > 1 && (
+          <details data-jump-algorithms>
+            <summary data-jump-algorithm-count>Algorithms ({algorithms.length})</summary>
+            <ul>
+              {algorithms.map((block) => (
+                <li data-societies={societies(block.id)}>
+                  <a href={`#${block.id}`}>{blockHeading(block)}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         {algorithms.length > 0 && (
-          <a class="jump-menu__algorithm" data-jump-shortcut href={`#${algorithms[0]?.id ?? ''}`}>
-            Algorithms ({algorithms.length})
+          <a class="jump-menu__algorithm" data-jump-shortcut href={`#${algorithms[0]?.id ?? ''}`} hidden>
+            Algorithm
           </a>
         )}
-        <details>
+        <details data-jump-contents>
           <summary>
             On this page (<span data-jump-count>{blocks.length}</span>)
           </summary>

@@ -106,6 +106,15 @@ describe('finder DOM', () => {
     await delay();
     expect(get('results').textContent).toContain('No exact 24 mm row');
     expect(get('results').querySelector('a[href$="#group"]')).not.toBeNull();
+    get('results')
+      .querySelector<HTMLAnchorElement>('a')
+      ?.addEventListener('click', (e) => {
+        e.preventDefault();
+      });
+    get('results').querySelector<HTMLAnchorElement>('a')?.click();
+    window.dispatchEvent(new Event('pageshow'));
+    await delay();
+    expect(get('results').textContent).toContain('No exact 24 mm row');
     typeQuery('Widget');
     await delay();
     expect(get('results').querySelector('details summary')?.textContent).toContain('Choose size / setting');
@@ -137,7 +146,7 @@ describe('finder DOM', () => {
     );
     window.dispatchEvent(new Event('pageshow'));
     await delay();
-    expect(get('status').textContent).toContain('No matching');
+    expect(get('status').textContent).toContain('fresh lookup');
     document.documentElement.dataset.ageGroup = 'paediatric';
     await delay();
     expect((get('query') as HTMLInputElement).value).toBe('');

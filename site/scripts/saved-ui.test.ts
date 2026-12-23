@@ -7,7 +7,7 @@ const mount = (links: SavedLink[] = []) => {
   document.documentElement.dataset.build = 'test';
   document.body.innerHTML = `<div><button hidden data-save-id="topic:a" data-save-anchor="x" data-save-label="section"></button><span data-save-status></span></div>
     <div><button hidden data-save-id="model:b" data-save-label="model"></button><span data-save-status></span></div>
-    <button data-save-id="invalid"></button><section data-saved-links hidden><p data-saved-status></p><ol></ol><button data-saved-clear>Clear</button></section>`;
+    <button data-save-id="invalid"></button><section data-saved-links hidden><p data-saved-status></p><ol></ol><button data-saved-clear>Clear</button><div data-saved-confirm hidden><p data-saved-confirm-text></p><button data-saved-cancel>Cancel</button><button data-saved-confirm-clear>Clear</button></div></section>`;
   localStorage.setItem(SAVED_KEY, JSON.stringify(links));
 };
 const destinations = [
@@ -52,6 +52,19 @@ describe('saved reference UI', () => {
     expect(localStorage.getItem(SAVED_KEY)).toBe('[]');
     expect(fetch).not.toHaveBeenCalled();
   });
+  it('adds without discarding references saved in another tab and does not resurrect removed ones', async () => {
+    mount();
+    await import('./saved-ui');
+    localStorage.setItem(SAVED_KEY, JSON.stringify([{ id: 'model:b' }]));
+    click('[data-save-id="topic:a"]');
+    expect(JSON.parse(localStorage.getItem(SAVED_KEY) ?? '[]')).toEqual([
+      { id: 'model:b' },
+      { id: 'topic:a', anchor: 'x' },
+    ]);
+    localStorage.setItem(SAVED_KEY, '[]');
+    window.dispatchEvent(new StorageEvent('storage', { key: SAVED_KEY }));
+    expect(get('[data-save-id="topic:a"]').getAttribute('aria-pressed')).toBe('false');
+  });
   it('resolves model and section labels, handles outdated/deleted entries, reorders and clears', async () => {
     mount([
       { id: 'topic:a', anchor: 'x' },
@@ -74,6 +87,8 @@ describe('saved reference UI', () => {
     click('[aria-label="Remove Mitral B"]');
     expect(list.querySelectorAll('a')).toHaveLength(2);
     click('[data-saved-clear]');
+    expect(get('[data-saved-cancel]')).toBe(document.activeElement);
+    click('[data-saved-confirm-clear]');
     expect(get('[data-saved-links]').hidden).toBe(true);
     expect(localStorage.getItem(SAVED_KEY)).toBe('[]');
   });
@@ -90,6 +105,8 @@ describe('saved reference UI', () => {
       throw new Error('Denied');
     });
     click('[data-saved-clear]');
+    expect(get('[data-saved-cancel]')).toBe(document.activeElement);
+    click('[data-saved-confirm-clear]');
     expect(get('[data-saved-status]').textContent).toContain('storage is unavailable');
     expect(get('[data-saved-links]').hidden).toBe(false);
   });

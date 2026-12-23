@@ -1,5 +1,12 @@
 /** Lazy, generation-bound search. Query text is transient: no URL, storage, analytics or logging. */
-import { isModelResult, rankItems, resultCountLabel, toResultItems, type ResultItem } from './search-model';
+import {
+  isModelResult,
+  populationNote,
+  rankItems,
+  resultCountLabel,
+  toResultItems,
+  type ResultItem,
+} from './search-model';
 import type { SearchRequest, SearchResponse } from './search-worker';
 
 const MAX_RESULTS = 10;
@@ -21,12 +28,24 @@ function renderItem(item: ResultItem): HTMLElement {
     span.textContent = value;
     link.append(span);
   }
+  const note = populationNote(item.age, document.documentElement.dataset.ageGroup);
+  if (note) {
+    const badge = document.createElement('span');
+    badge.className = 'search-results__context';
+    badge.textContent = note;
+    link.append(badge);
+  }
+  if (item.algorithm) {
+    link.setAttribute('aria-label', item.title + (note ? ' · ' + note : ''));
+    link.setAttribute('aria-description', item.context + ' · ' + item.sources);
+  }
   li.append(link);
   if (item.section !== undefined) {
     const section = document.createElement('a');
     section.className = 'search-results__section';
     section.href = item.section.url;
-    section.textContent = `Go to: ${item.section.title}`;
+    const sectionNote = populationNote(item.section.age, document.documentElement.dataset.ageGroup);
+    section.textContent = `Go to: ${item.section.title}${sectionNote ? ' · ' + sectionNote : ''}`;
     li.append(section);
   }
   return li;
@@ -104,6 +123,12 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     errorPanel === null
   )
     continue;
+  const algorithms = form.querySelector<HTMLElement>('[data-search-algorithms]');
+  const algorithmList = algorithms?.querySelector<HTMLElement>('[data-search-algorithm-results]');
+  const other = form.querySelector<HTMLElement>('[data-search-other]');
+  const otherList = other?.querySelector<HTMLElement>('[data-search-other-results]');
+  const modelHeading = models.querySelector<HTMLElement>('[data-search-model-heading]');
+  let algorithmFailed = false;
   const worker = new SearchWorker();
   const base = document.documentElement.dataset.base ?? '/';
   let latest = 0;
@@ -128,13 +153,21 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       const model = isModelResult(item);
       const element = renderItem(item);
       nextLink ??= element.querySelector('a');
-      (model ? modelList : list).append(element);
+      const incompatible =
+        populationNote(item.section?.age ?? item.age, document.documentElement.dataset.ageGroup) !== '';
+      (item.algorithm ? (algorithmList ?? list) : model ? modelList : incompatible ? (otherList ?? list) : list).append(
+        element,
+      );
       shown++;
     }
     // General topic queries keep clinical topic results before incidental models. Strong named-device intent reverses it.
     if (finderItems.length > 0 && models.nextElementSibling !== topics) topics.before(models);
     else if (finderItems.length === 0 && topics.nextElementSibling !== models) models.before(topics);
     models.hidden = modelList.childElementCount === 0;
+    if (modelHeading)
+      modelHeading.textContent = finderItems.length ? 'Prosthetic valve models' : 'Other matches in valve tables';
+    if (algorithms) algorithms.hidden = !algorithmList?.childElementCount;
+    if (other) other.hidden = !otherList?.childElementCount;
     topicHeading.hidden = models.hidden || list.childElementCount === 0;
     const remaining = !exhausted || buffer.length > 0;
     more.hidden = !remaining;
@@ -143,7 +176,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     status.textContent = finderFailed
       ? `${shown === 0 ? 'No topics found' : count}. Valve finder unavailable; results may be incomplete.`
       : count;
-    errorPanel.hidden = !finderFailed;
+    if (algorithmFailed) status.textContent += '. Algorithm index unavailable; browse Algorithms from Home.';
+    errorPanel.hidden = !finderFailed && !algorithmFailed;
     if (focusAfterMore) (nextLink ?? input).focus();
     focusAfterMore = false;
   };
@@ -175,7 +209,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       if (seen.has(item.url)) continue;
       seen.add(item.url);
       if (isModelResult(item) && document.documentElement.dataset.ageGroup !== 'adult') {
-        buffer.push({ ...item, size: 'Adult reference: select Adults at the destination.' });
+        buffer.push({ ...item, size: 'Adult reference: select Adults at the destination.', age: 'adult' });
       } else {
         buffer.push(item);
       }
@@ -194,13 +228,27 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
           .catch(() => {
             if (ticket === latest) finderFailed = true;
           });
-        const general = await Promise.allSettled([worker.request({ kind: 'search', ticket, query, base }), finder]);
+        const pathway = algorithms
+          ? import('./algorithm-search')
+              .then((module) => module.findAlgorithms(query))
+              .catch(() => {
+                if (ticket === latest) algorithmFailed = true;
+                return [];
+              })
+          : Promise.resolve([]);
+        const general = await Promise.allSettled([
+          worker.request({ kind: 'search', ticket, query, base }),
+          finder,
+          pathway,
+        ] as const);
         if (ticket !== latest) return;
         for (const item of finderItems) {
           if (seen.has(item.url)) continue;
           seen.add(item.url);
           buffer.push(item);
         }
+        const pathResults = general[2];
+        if (pathResults.status === 'fulfilled') accept(pathResults.value);
         const first = general[0];
         if (first.status === 'rejected') throw new Error('Search unavailable');
         exhausted = first.value.exhausted;
@@ -225,6 +273,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     worker.cancel();
     list.replaceChildren();
     modelList.replaceChildren();
+    algorithmList?.replaceChildren();
+    otherList?.replaceChildren();
+    if (algorithms) algorithms.hidden = true;
+    if (other) other.hidden = true;
+    algorithmFailed = false;
     buffer = [];
     seen = new Set();
     shown = 0;

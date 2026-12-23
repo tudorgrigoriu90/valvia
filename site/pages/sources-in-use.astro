@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { sourceUses } from '../lib/reference-index';
+import { getContent } from '../lib/content';
+import { withBase } from '../../core/site/base-path';
+const { bundle } = getContent();
+const sources = [...sourceUses()].filter(([, uses]) => uses.length > 1).sort(([a], [b]) => a.localeCompare(b, 'en'));
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Sources used in Valvia" description="Find sections citing the same registered source edition.">
+  <h1>Sources used in Valvia</h1>
+  <p>
+    Links are grouped by registered document and edition, not by inferred equivalence. Open a section to verify its
+    population and clinical context.
+  </p>
+  {sources.map(([id, uses]) => {
+    const source = bundle.sources.get(id);
+    const topics = new Map<string, typeof uses>();
+    for (const use of uses) topics.set(use.topic, [...(topics.get(use.topic) ?? []), use]);
+    return (
+      <section id={id} class="block">
+        <h2 tabindex="-1">
+          {source?.title} · {source?.year}
+        </h2>
+        {source?.url && (
+          <p>
+            <a href={source.url} target="_blank" rel="noopener">
+              Open original source (new tab)
+            </a>
+          </p>
+        )}
+        <ul>
+          {[...topics].map(([topic, sections]) => (
+            <li>
+              <strong>{topic}</strong>
+              <ul>
+                {sections.map((use) => (
+                  <li>
+                    <a href={withBase(base, use.path)}>{use.heading}</a>
+                    <br />
+                    {use.locators.join('; ')}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+</Base>

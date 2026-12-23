@@ -77,3 +77,24 @@ describe('dedicated prosthetic finder (U06–07)', () => {
     expect(match('23').every((m) => !m.manufacturerMatch)).toBe(true);
   });
 });
+
+it('does not repeat a complete visit label already in the setting', () => {
+  expect(
+    finderRowLabel({
+      anchor: 'x',
+      displaySize: '23 mm',
+      setting: 'Tsui 2022: Discharge',
+      visit: 'Discharge',
+      evidenceRefs: [],
+    }),
+  ).toBe('23 mm · Tsui 2022: Discharge');
+  expect(
+    finderRowLabel({
+      anchor: 'x',
+      displaySize: '23 mm',
+      setting: 'Pre-discharge',
+      visit: 'Discharge',
+      evidenceRefs: [],
+    }),
+  ).toBe('23 mm · Pre-discharge · Discharge');
+});

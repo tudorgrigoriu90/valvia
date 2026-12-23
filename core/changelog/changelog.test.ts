@@ -91,3 +91,9 @@ describe('contentChanges', () => {
     expect(contentChanges(parseGitLog(LOG), known, 1)).toHaveLength(1);
   });
 });
+it('retains model-only content edits by stable model identifier', () => {
+  const log = record('d'.repeat(40), '2026-12-23', 'Editor', 'Model observation edit', [
+    'content/prosthetics/aortic-mosaic.yaml',
+  ]);
+  expect(contentChanges(parseGitLog(log), new Set())[0]?.models).toEqual(['aortic-mosaic']);
+});

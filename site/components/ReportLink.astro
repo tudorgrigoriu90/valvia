@@ -40,9 +40,9 @@ const email = contactEmail(process.env);
     </>
   )}
   <details class="report-copy" hidden>
-    <summary>Copy report reference</summary>
-    <textarea readonly aria-label="Public report reference" rows="3"></textarea>
-    <button class="ux-button" type="button" data-report-copy>
+    <summary aria-label={`Copy report reference: ${section}`}>Copy report reference</summary>
+    <textarea readonly aria-label={`Public report reference: ${section}`} rows="3"></textarea>
+    <button class="ux-button" type="button" data-report-copy aria-label={`Copy reference: ${section}`}>
       Copy reference
     </button>
     <span role="status" data-report-status></span>

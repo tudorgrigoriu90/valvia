@@ -34,6 +34,7 @@ export interface ContentChange {
   topics: string[];
   sources: string[];
   parameters: string[];
+  models?: string[];
 }
 
 export function parseGitLog(output: string): Commit[] {
@@ -65,7 +66,8 @@ export function contentChanges(
     const topics = idsIn(commit.files, 'topics').filter((id) => knownTopics.has(id));
     const sources = idsIn(commit.files, 'sources');
     const parameters = idsIn(commit.files, 'parameters');
-    if (topics.length + sources.length + parameters.length === 0) continue;
+    const models = idsIn(commit.files, 'prosthetics');
+    if (topics.length + sources.length + parameters.length + models.length === 0) continue;
     const pr = PULL_REQUEST.exec(commit.subject);
     const number = pr?.[1] ?? pr?.[2];
     changes.push({
@@ -77,6 +79,7 @@ export function contentChanges(
       topics,
       sources,
       parameters,
+      ...(models.length ? { models } : {}),
     });
     if (changes.length === limit) break;
   }

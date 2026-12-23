@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { pathwayIndex } from '../lib/reference-index';
+import { withBase } from '../../core/site/base-path';
+const entries = pathwayIndex().sort((a, b) => a.title.localeCompare(b.title, 'en'));
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Algorithms" description="Find published Valvia reference pathways by name.">
+  <h1>Algorithms</h1>
+  <p>
+    Open a pathway to review its population, eligibility, exclusions and original source. No decision answers are
+    shared.
+  </p>
+  <ul class="topic-list">
+    {entries.map((entry) => (
+      <li>
+        <a href={withBase(base, entry.path)}>{entry.title}</a>
+        <p>
+          {entry.parent} ·{' '}
+          {entry.age === 'adult'
+            ? 'Adults only'
+            : entry.age === 'paediatric'
+              ? 'Children only'
+              : entry.age === 'both'
+                ? 'Adults and children'
+                : 'Population unconfirmed'}{' '}
+          · {entry.source}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Base>

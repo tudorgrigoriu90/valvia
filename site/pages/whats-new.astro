@@ -1,16 +1,55 @@
 ---
 /** What's new (TS-06.4.1): the latest content changes, generated from Git history at build time. */
+import { blockCitations } from '../../core/values/citations';
+import { topicValues } from '../../core/content/walk';
 import { contentChanges, parseGitLog } from '../../core/changelog/changelog';
 import { withBase } from '../../core/site/base-path';
 import { REPOSITORY } from '../../core/site/report';
 import Base from '../layouts/Base.astro';
+import { getCatalogue, cataloguePath } from '../lib/catalogue';
 import { getContent } from '../lib/content';
 import { contentGitLog } from '../lib/git-log';
 
 const { bundle, navigation } = getContent();
 const base = import.meta.env.BASE_URL;
+const catalogue = getCatalogue();
+const models = new Map(
+  catalogue?.pages.flatMap((page) =>
+    page.valve
+      ? [[page.valve.id, { name: page.valve.name, path: cataloguePath(catalogue, page.segments) }] as const]
+      : [],
+  ) ?? [],
+);
 const visible = new Set(navigation.visibleNodes().map((topic) => topic.id));
 const changes = contentChanges(parseGitLog(contentGitLog()), visible);
+const affected = (change: (typeof changes)[number]) => [
+  ...new Set([
+    ...change.topics,
+    ...navigation
+      .visibleNodes()
+      .filter(
+        (topic) =>
+          (topic.blocks ?? []).some((block) =>
+            blockCitations(block).some((cite) => change.sources.includes(cite.source)),
+          ) || topicValues(topic).some(({ value }) => change.parameters.includes(value.parameter)),
+      )
+      .map((topic) => topic.id),
+  ]),
+];
+const affectedModels = (change: (typeof changes)[number]) => [
+  ...new Set([
+    ...(change.models ?? []),
+    ...[...bundle.prosthetics.values()]
+      .filter((valve) =>
+        valve.sizes.some((size) =>
+          size.values.some(
+            (value) => change.sources.includes(value.citation.source) || change.parameters.includes(value.parameter),
+          ),
+        ),
+      )
+      .map((valve) => valve.id),
+  ]),
+];
 const titleOf = (id: string): string => bundle.topics.get(id)?.title ?? id;
 const plural = (count: number, word: string): string => `${String(count)} ${word}${count === 1 ? '' : 's'}`;
 ---
@@ -23,27 +62,48 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
   </p>
   {changes.length === 0 && <p class="gap">No content changes are recorded in this build.</p>}
   {changes.length > 0 && (
-    <div class="change-tools" data-change-tools hidden>
+    <div class="change-tools" data-change-tools>
       <label for="change-search">Find changes by topic</label>
-      <input id="change-search" type="search" data-change-search autocomplete="off" />
+      <input id="change-search" type="search" disabled data-change-search autocomplete="off" />
       <label for="change-category">Category</label>
-      <select id="change-category" data-change-category>
+      <select id="change-category" data-change-category disabled>
         <option value="">All categories</option>
         {navigation.visibleRoots().map((root) => (
           <option value={root.id}>{root.title}</option>
         ))}
       </select>
-      <p role="status" data-change-count></p>
+      <label>
+        <input type="checkbox" data-change-saved disabled /> Affects my saved references
+      </label>
+      <p>
+        Topic-level and exact model matches in the latest 50 changes, not a complete history. Source and parameter
+        matches use current citation relationships.
+      </p>
+      <p role="status" data-change-count>
+        {changes.length} of {changes.length} changes
+      </p>
     </div>
   )}
   <ol class="changes">
     {changes.map((change) => (
       <li
         class="change"
-        data-change-topics={change.topics.map(titleOf).join(' · ')}
-        data-change-categories={[...new Set(change.topics.map((id) => navigation.ancestors(id)[0]?.id ?? id))].join(
-          ' ',
-        )}
+        data-change-ids={affected(change)
+          .map((id) => 'topic:' + id)
+          .concat(affectedModels(change).map((id) => 'model:' + id))
+          .join(' ')}
+        data-change-topics={change.topics
+          .map(titleOf)
+          .concat(affectedModels(change).map((id) => models.get(id)?.name ?? id))
+          .join(' · ')}
+        data-change-categories={[
+          ...new Set([
+            ...affected(change).map((id) => navigation.ancestors(id)[0]?.id ?? id),
+            ...(affectedModels(change).length > 0 && catalogue
+              ? [navigation.ancestors(catalogue.topic.id)[0]?.id ?? catalogue.topic.id]
+              : []),
+          ]),
+        ].join(' ')}
       >
         {change.sha === 'a47302f' && (
           <p class="change__meta">
@@ -65,14 +125,31 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
             </a>
           )}
         </p>
+        <p data-change-saved-count hidden></p>
         <p class="change__subject">{change.subject}</p>
-        {change.topics.length > 0 && (
+        {affected(change).length > 0 && (
           <details>
-            <summary>{plural(change.topics.length, 'affected topic')}</summary>
+            <summary>{plural(affected(change).length, 'affected topic')}</summary>
             <ul class="change__topics">
-              {change.topics.map((id) => (
+              {affected(change).map((id) => (
                 <li>
                   <a href={withBase(base, navigation.urlPath(id))}>{titleOf(id)}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {affectedModels(change).length > 0 && (
+          <details>
+            <summary>{plural(affectedModels(change).length, 'affected valve model')}</summary>
+            <ul>
+              {affectedModels(change).map((id) => (
+                <li>
+                  {models.has(id) ? (
+                    <a href={withBase(base, models.get(id)?.path ?? '')}>{models.get(id)?.name}</a>
+                  ) : (
+                    id
+                  )}
                 </li>
               ))}
             </ul>
@@ -94,6 +171,8 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
 </Base>
 
 <script>
+  import { readSaved, SAVED_KEY } from '../scripts/saved';
+  const savedFilter = document.querySelector<HTMLInputElement>('[data-change-saved]');
   const tools = document.querySelector<HTMLElement>('[data-change-tools]');
   const search = document.querySelector<HTMLInputElement>('[data-change-search]');
   const category = document.querySelector<HTMLSelectElement>('[data-change-category]');
@@ -102,17 +181,42 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
   function filterChanges(): void {
     if (!search || !category || !status) return;
     const query = search.value.toLocaleLowerCase('en').trim();
+    let savedIds = new Set<string>();
+    try {
+      savedIds = new Set(readSaved(localStorage).map((entry) => entry.id));
+    } catch {
+      /* blocked storage */
+    }
     let count = 0;
     for (const change of changes) {
+      const matches = (change.dataset.changeIds ?? '').split(' ').filter((id) => savedIds.has(id));
+      const savedCount = change.querySelector<HTMLElement>('[data-change-saved-count]');
+      if (savedCount) {
+        savedCount.hidden = !savedFilter?.checked || matches.length === 0;
+        savedCount.textContent = String(matches.length) + ' affected saved references';
+      }
       change.hidden =
+        (savedFilter?.checked === true && matches.length === 0) ||
         !(change.dataset.changeTopics ?? '').toLocaleLowerCase('en').includes(query) ||
         (category.value !== '' && !(change.dataset.changeCategories ?? '').split(' ').includes(category.value));
       if (!change.hidden) ++count;
     }
-    status.textContent = `${String(count)} of ${String(changes.length)} changes`;
+    status.textContent =
+      savedFilter?.checked && count === 0
+        ? 'No matches in the latest 50 changes.'
+        : `${String(count)} of ${String(changes.length)} changes`;
   }
-  if (tools) tools.hidden = false;
+  if (tools) {
+    tools.hidden = false;
+    for (const field of tools.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select'))
+      field.disabled = false;
+  }
   search?.addEventListener('input', filterChanges);
   category?.addEventListener('change', filterChanges);
+  savedFilter?.addEventListener('change', filterChanges);
+  window.addEventListener('storage', (event) => {
+    if (event.key === SAVED_KEY || event.key === null) filterChanges();
+  });
+  window.addEventListener('pageshow', filterChanges);
   filterChanges();
 </script>

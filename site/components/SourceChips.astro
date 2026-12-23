@@ -2,6 +2,8 @@
 import type { LoadedBlock } from '../../core/content/types';
 import { blockCitations } from '../../core/values/citations';
 import { getContent } from '../lib/content';
+import { sourceUses } from '../lib/reference-index';
+import { withBase } from '../../core/site/base-path';
 import SocietyBadge from './SocietyBadge.astro';
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
 const { block } = Astro.props;
 const { bundle } = getContent();
 const citations = blockCitations(block);
+const uses = sourceUses();
 ---
 
 {citations.length > 0 && (
@@ -38,6 +41,13 @@ const citations = blockCitations(block);
                 </a>
               </p>
             )}
+            {(uses.get(id)?.length ?? 0) > 1 && (
+              <p>
+                <a data-source-use-link={id} href={withBase(import.meta.env.BASE_URL, 'sources-in-use/#' + id)}>
+                  Used elsewhere in Valvia
+                </a>
+              </p>
+            )}
             {source.status !== 'current' && <p>Status: {source.status}</p>}
           </div>
         </details>
@@ -45,3 +55,7 @@ const citations = blockCitations(block);
     })}
   </div>
 )}
+
+<script>
+  import '../scripts/source-return';
+</script>

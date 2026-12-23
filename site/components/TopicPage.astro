@@ -30,7 +30,8 @@ import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
 import { differingValues, leafView, pageComparisons } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
 import { SUBTOPIC_PARENTS } from '../lib/subtopic-icons';
-import { blockAgeApplicability } from '../../core/population/applicability';
+import { buildGradingTable, buildNormalRangeTable, buildThresholdList } from '../../core/values/table';
+import { ageApplicabilityOf, blockAgeApplicability } from '../../core/population/applicability';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
 
 interface Props {
@@ -77,6 +78,34 @@ const parameterLinks = [...anchors.keys()].flatMap((id) => {
         },
       ];
 });
+// Match exactly the same first rendered row as rowAnchors, not every row sharing its parameter.
+const rowAge = (parameter: string, blockId: string) => {
+  const block = blocks.find((b) => b.id === blockId);
+  if (!block) return 'unknown';
+  const scope = blockAgeApplicability(topic, block);
+  let rowScope;
+  if (block.type === 'threshold-list') {
+    rowScope =
+      buildThresholdList(block, bundle.parameters).items.find((item) => item.value.parameter === parameter)?.value
+        .population.ageGroup ?? 'unknown';
+  } else if (block.type === 'grading-table' || block.type === 'normal-range-table') {
+    const table =
+      block.type === 'grading-table'
+        ? buildGradingTable(block, bundle.parameters)
+        : buildNormalRangeTable(block, bundle.parameters);
+    const row = table.rows.find((row) => row.parameter.id === parameter);
+    rowScope = ageApplicabilityOf(row?.cells.flat().map((entry) => entry.value.population.ageGroup) ?? []);
+  } else return 'unknown';
+  if (scope === 'unknown' || rowScope === 'unknown') return 'unknown';
+  if (scope === 'both') return rowScope;
+  if (rowScope === 'both' || rowScope === scope) return scope;
+  return 'unknown';
+};
+const ageLinks = Object.fromEntries([
+  ...blocks.map((block) => [block.id, blockAgeApplicability(topic, block)]),
+  ...[...anchors].map(([parameter, blockId]) => [parameterAnchor(parameter), rowAge(parameter, blockId)]),
+  ['', topic.population],
+]);
 const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
 const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
 const missingCategories =
@@ -149,6 +178,11 @@ const reference = {
       </span>
       <h1 data-pagefind-meta="title">{topic.title}</h1>
     </div>
+    {indexed && (
+      <p hidden data-pagefind-meta="ageLinks" data-pagefind-ignore>
+        {JSON.stringify(ageLinks)}
+      </p>
+    )}
     {indexed && parameterLinks.length > 0 && (
       <p hidden data-pagefind-meta="parameterLinks" data-pagefind-ignore>
         {JSON.stringify(parameterLinks)}
@@ -299,7 +333,7 @@ const reference = {
           {comparisonPresentation === undefined && <Comparisons comparisons={comparisons} />}
           <PreviousRecommendations items={history} />
           <div class="section-utilities" data-pagefind-ignore>
-            <SaveLink id={`topic:${topic.id}`} anchor={block.id} label="section" />
+            <SaveLink id={`topic:${topic.id}`} anchor={block.id} label="section" title={heading} />
             <ReportLink
               topic={topic.title}
               section={heading}
@@ -314,7 +348,7 @@ const reference = {
               ].join('; ')}
             />
           </div>
-          {blocks.length > 8 && (
+          {blocks.length > 1 && (
             <p class="return-to-contents" data-pagefind-ignore>
               <a href="#on-this-page" data-return-section={block.id}>
                 Back to section menu

@@ -1,3 +1,4 @@
+import { clearFinderVisit, rememberFinderVisit, takeFinderReturn } from './finder-return';
 import { withBase } from '../../core/site/base-path';
 import { isAdultCatalogue, loadFinderIndex } from './finder-index';
 import {
@@ -14,8 +15,9 @@ const PAGE_SIZE = 12;
 
 /** History carries catalogue IDs/row anchors and structured filters, never the entered query. */
 interface SavedView {
+  version: string;
   filters: FinderFilters;
-  matches: { id: string; anchors: string[] }[];
+  matches: { id: string; anchors: string[]; requestedSize?: string | undefined; missingSize: boolean }[];
   focus: string;
   scroll: number;
   displayed: number;
@@ -24,8 +26,8 @@ interface SavedView {
 const historyView = (): SavedView | undefined => {
   const state: unknown = history.state;
   if (typeof state === 'object' && state !== null && 'valviaFinder' in state) {
-    const view = state.valviaFinder as SavedView;
-    if (Array.isArray(view.matches)) return view;
+    const view = state.valviaFinder as SavedView | null;
+    if (view && Array.isArray(view.matches)) return view;
   }
   return undefined;
 };
@@ -45,6 +47,10 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
     continue;
 
   form.hidden = false;
+  for (const control of form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
+    'input,select,button',
+  ))
+    control.disabled = false;
   let models: FinderModel[] | undefined;
   let matches: FinderMatch[] = [];
   let generation = 0;
@@ -136,20 +142,38 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
         type.value = saved.filters.type ?? '';
         size.value = saved.filters.size ?? '';
         displayed = saved.displayed;
-        matches = saved.matches.flatMap((entry) => {
-          const model = models?.find((m) => m.id === entry.id);
-          return model === undefined
-            ? []
-            : [
-                {
-                  model,
-                  rows: model.rows.filter((row) => entry.anchors.includes(row.anchor)),
-                  named: true,
-                  missingSize: false,
-                  conflict: false,
-                },
-              ];
-        });
+        const restored: FinderMatch[] = [];
+        for (const entry of saved.matches) {
+          const model = models.find((m) => m.id === entry.id);
+          const rows = model?.rows.filter((row) => entry.anchors.includes(row.anchor));
+          if (
+            !model ||
+            rows?.length !== entry.anchors.length ||
+            (entry.requestedSize !== undefined &&
+              (!/^\d+$/.test(entry.requestedSize) || rows.some((row) => row.indexedSizeMm !== entry.requestedSize))) ||
+            entry.missingSize !== (entry.requestedSize !== undefined && rows.length === 0) ||
+            (entry.missingSize && model.rows.some((row) => row.indexedSizeMm === entry.requestedSize))
+          )
+            break;
+          restored.push({
+            model,
+            rows,
+            requestedSize: entry.requestedSize,
+            named: true,
+            missingSize: entry.missingSize,
+            conflict: false,
+          });
+        }
+        if (
+          saved.version !== (document.documentElement.dataset.finderIndex ?? '') ||
+          restored.length !== saved.matches.length
+        ) {
+          matches = [];
+          status.textContent = 'Previous catalogue results cannot be verified. Start a fresh lookup.';
+          history.replaceState(null, '');
+          return;
+        }
+        matches = restored;
         show(matches, true);
         const focus = [...results.querySelectorAll<HTMLAnchorElement>('[data-finder-link]')].find(
           (a) => a.dataset.finderLink === saved.focus,
@@ -171,6 +195,8 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
 
   const schedule = (): void => {
     ++generation;
+    history.replaceState(null, '');
+    clearFinderVisit();
     clearTimeout(timer);
     displayed = PAGE_SIZE;
     matches = [];
@@ -204,24 +230,40 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
     input.focus();
   });
   root.addEventListener('toggle', () => {
-    if (root.open && isAdultCatalogue() && models === undefined) schedule();
+    if (root.open && isAdultCatalogue() && models === undefined && historyView() === undefined) schedule();
   });
   results.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('[data-finder-link]');
     if (!link || !isAdultCatalogue()) return;
     const saved: SavedView = {
+      version: document.documentElement.dataset.finderIndex ?? '',
       filters: filters(),
-      matches: matches.map(({ model, rows }) => ({ id: model.id, anchors: rows.map((row) => row.anchor) })),
+      matches: matches.map(({ model, rows, requestedSize, missingSize }) => ({
+        id: model.id,
+        anchors: rows.map((row) => row.anchor),
+        requestedSize,
+        missingSize,
+      })),
       focus: link.dataset.finderLink ?? '',
       scroll: window.scrollY,
       displayed,
     };
     history.replaceState({ ...(history.state as object | null), valviaFinder: saved }, '');
+    if (
+      event instanceof MouseEvent &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey &&
+      !event.altKey &&
+      event.button === 0
+    )
+      rememberFinderVisit(link.href, saved);
   });
   // An age switch cancels in-flight results and clears the text and prior clinical-context lookup.
   new MutationObserver(() => {
     if (!isAdultCatalogue()) {
       ++generation;
+      history.replaceState(null, '');
       clearTimeout(timer);
       input.value = '';
       results.replaceChildren();
@@ -232,6 +274,8 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
     }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
   const restore = (): void => {
+    const returned = takeFinderReturn();
+    if (returned !== undefined) history.replaceState({ valviaFinder: returned }, '');
     const saved = historyView();
     if (saved !== undefined && isAdultCatalogue()) {
       root.open = true;

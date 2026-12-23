@@ -169,6 +169,11 @@ const structuredData = isHome
     <main id="main">
       <div class="container">
         <PrintContext />
+        {!isHome && reference !== undefined && (
+          <p class="saved-shortcut" data-pagefind-ignore>
+            <a href={withBase(base, '/#saved-heading')}>All saved references</a>
+          </p>
+        )}
         <slot />
       </div>
     </main>

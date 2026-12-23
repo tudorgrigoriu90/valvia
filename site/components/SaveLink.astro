@@ -3,11 +3,12 @@ interface Props {
   id: string;
   anchor?: string;
   label: 'section' | 'model';
+  title?: string;
 }
-const { id, anchor, label } = Astro.props;
+const { id, anchor, label, title } = Astro.props;
 ---
 
-<span class="save-link" data-pagefind-ignore>
+<div class="save-link" data-pagefind-ignore>
   <button
     hidden
     class="ux-button"
@@ -16,11 +17,25 @@ const { id, anchor, label } = Astro.props;
     data-save-id={id}
     data-save-anchor={anchor}
     data-save-label={label}
+    data-save-title={title}
   >
     Save {label}
   </button>
+  {anchor && (
+    <details class="section-share" data-section-share={anchor}>
+      <summary class="ux-button" aria-label={`Share: ${title ?? label}`}>
+        Share
+      </summary>
+      <button class="ux-button" type="button" data-section-copy aria-label={`Copy section link: ${title ?? label}`}>
+        Copy section link
+      </button>
+      <p>Links open the current site; report references identify a build and source.</p>
+      <span role="status" data-section-copy-status></span>
+    </details>
+  )}
   <span role="status" data-save-status class="visually-hidden"></span>
-</span>
+</div>
 <script>
   import '../scripts/saved-ui';
+  import '../scripts/section-share';
 </script>

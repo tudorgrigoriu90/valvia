@@ -31,22 +31,29 @@ test('U13: glossary panel opens from row and closes back to its link', async ({ 
 test('U14: two saved model positions, reordered, cleared independently of history', async ({ page }) => {
   for (const position of ['aortic', 'mitral']) {
     await page.goto(BASE_CATALOGUE + position + '/bioprosthetic/medtronic/mosaic/');
-    await page.getByRole('button', { name: 'Save model', exact: true }).click();
+    await page.getByRole('button', { name: /^Save model:/ }).click();
   }
   await page.goto('./');
   const section = page.getByRole('region', { name: 'Saved references' });
   await expect(section.getByRole('link')).toHaveCount(2);
   await expect(section.getByRole('link').first()).toContainText('Aortic');
+  await section.getByRole('button', { name: /View all saved/ }).click();
   await section.getByRole('button', { name: /Up Mitral/ }).click();
   await expect(section.getByRole('link').first()).toContainText('Mitral');
   const records = await page.evaluate(() => JSON.parse(localStorage.getItem('valvia.saved') ?? '[]') as unknown[]);
   expect(records).toEqual([{ id: 'model:mitral-medtronic-mosaic' }, { id: 'model:aortic-medtronic-mosaic' }]);
-  await section.getByRole('button', { name: 'Clear saved' }).click();
+  await section.getByRole('button', { name: 'Clear saved', exact: true }).click();
+  await expect(section.getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await section.locator('[data-saved-confirm-clear]').click();
   await expect(section).toBeHidden();
 });
 test('U14: outdated saved section falls back to original topic', async ({ page }) => {
   await page.goto(MR);
-  await page.locator('section.block').first().getByRole('button', { name: 'Save section', exact: true }).click();
+  await page
+    .locator('section.block')
+    .first()
+    .getByRole('button', { name: /^Save section:/ })
+    .click();
   await page.evaluate(() => {
     const list = JSON.parse(localStorage.getItem('valvia.saved') ?? '[]') as { id: string; anchor: string }[];
     if (list[0]) list[0].anchor = 'retired-anchor';
@@ -68,7 +75,7 @@ test('U15: model row report includes only public route, build and source', async
   expect(url.searchParams.get('source')).toContain('Tsui');
   expect(url.searchParams.get('build')).toBeTruthy();
   await page.getByText('Copy report reference', { exact: true }).click();
-  await expect(page.getByRole('textbox', { name: 'Public report reference' })).toHaveValue(
+  await expect(page.getByRole('textbox', { name: /^Public report reference:/ })).toHaveValue(
     /size-23-tsui-2022-discharge/,
   );
 });

@@ -72,3 +72,10 @@ it('handles an absent count region without throwing', async () => {
   required(document.querySelector('[data-glossary-filter]')).dispatchEvent(new Event('input'));
   expect(required(document.querySelector<HTMLElement>('[data-glossary-tools]')).hidden).toBe(false);
 });
+it('ranks registered labels ahead of incidental substrings', async () => {
+  const { glossaryMatch } = await import('./glossary-filter');
+  expect(glossaryMatch('AR', 'AR', '', '')?.rank).toBe(5);
+  expect(glossaryMatch('AR', 'Other', '', 'AR')?.rank).toBe(4);
+  expect(glossaryMatch('AR', 'Cardiac', '', '')?.rank).toBe(1);
+  expect(glossaryMatch('AR', 'Other', '', '')).toBeUndefined();
+});

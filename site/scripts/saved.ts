@@ -11,7 +11,7 @@ export function isSavedLink(value: unknown): value is SavedLink {
   return (
     typeof id === 'string' &&
     ID.test(id) &&
-    (anchor === undefined || (typeof anchor === 'string' && ANCHOR.test(anchor)))
+    (anchor === undefined || (id.startsWith('topic:') && typeof anchor === 'string' && ANCHOR.test(anchor)))
   );
 }
 export function readSaved(storage: Storage | undefined): SavedLink[] {

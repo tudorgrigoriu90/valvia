@@ -1,3 +1,4 @@
+import { claimFinderVisit, returnToFinder } from './finder-return';
 import { isAdultCatalogue } from './finder-index';
 
 const utilities = document.querySelector<HTMLElement>('[data-row-utilities]');
@@ -8,6 +9,12 @@ const back = utilities?.querySelector<HTMLAnchorElement>('[data-row-back]');
 const status = utilities?.querySelector<HTMLElement>('[data-row-copy-status]');
 
 if (utilities && table && description && copy && back && status) {
+  const visit = claimFinderVisit(back.href);
+  const focusRow = utilities.querySelector<HTMLButtonElement>('[data-row-focus]');
+  if (visit) {
+    back.textContent = 'Back to results';
+    back.href = visit.from;
+  }
   let selected: HTMLTableRowElement | undefined;
   const rows = [...table.querySelectorAll<HTMLTableRowElement>('tr[id]')];
   const find = (id: string): HTMLTableRowElement | undefined => rows.find((row) => row.id === id);
@@ -23,7 +30,10 @@ if (utilities && table && description && copy && back && status) {
     selected?.removeAttribute('data-row-highlight');
     selected?.removeAttribute('tabindex');
     selected = isAdultCatalogue() ? find(id) : undefined;
-    utilities.hidden = selected === undefined;
+    utilities.hidden = !isAdultCatalogue() || (selected === undefined && visit === undefined);
+    copy.hidden = selected === undefined;
+    description.hidden = selected === undefined;
+    if (focusRow) focusRow.hidden = selected === undefined || table.closest('[data-selected-row-view]') !== null;
     status.replaceChildren();
     if (selected === undefined) return;
     selected.dataset.rowHighlight = '';
@@ -59,17 +69,19 @@ if (utilities && table && description && copy && back && status) {
     })();
   });
 
-  // When opened by a finder result, the previous page holds its structured view in history.state.
-  // Never send the entered query, arbitrary external referrers or clinical answers anywhere.
-  back.addEventListener('click', (event) => {
-    const referrer = document.referrer;
-    if (!referrer || history.length <= 1) return;
-    const previous = new URL(referrer);
-    const base = document.documentElement.dataset.base ?? '/';
-    if (previous.origin === location.origin && previous.pathname.startsWith(base)) {
-      event.preventDefault();
-      history.back();
-    }
+  // Ordinary browser Back remains untouched. The named control explicitly returns to the
+  // finder and hands off only the verified original public catalogue view, regardless of fragments.
+  back.addEventListener('click', () => {
+    if (visit && !returnToFinder(visit)) back.textContent = 'Open valve finder';
+  });
+  focusRow?.addEventListener('click', () => {
+    const select = table
+      .closest('[data-catalogue-row-view]')
+      ?.querySelector<HTMLSelectElement>('[data-row-view-select]');
+    if (!selected || !select || !isAdultCatalogue()) return;
+    select.value = selected.id;
+    select.dispatchEvent(new Event('change'));
+    select.focus();
   });
   const reroute = (): void => {
     update(targetHash(), true);

@@ -69,6 +69,6 @@ it('focuses and highlights exact rows, copies a canonical link, clears obsolete 
   back?.dispatchEvent(new MouseEvent('click', { cancelable: true }));
   expect(backSpy).not.toHaveBeenCalled();
   ref.mockReturnValue(location.origin + '/valvia/');
-  expect(back?.dispatchEvent(new MouseEvent('click', { cancelable: true }))).toBe(false);
-  expect(backSpy).toHaveBeenCalledOnce();
+  expect(back?.dispatchEvent(new MouseEvent('click', { cancelable: true }))).toBe(true);
+  expect(backSpy).not.toHaveBeenCalled();
 });

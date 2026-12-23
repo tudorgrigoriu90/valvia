@@ -47,7 +47,7 @@ test('filters whole sections by society and explains an empty page with a Show a
   await expect(page.locator('section#lap-algorithm')).toBeVisible();
   await filter.getByRole('button', { name: /ESC\/EACVI/ }).click();
   await expect(page.locator('section#lap-algorithm')).toBeHidden();
-  await expect(page.locator('.jump-menu a[href="#lap-algorithm"]')).toBeHidden();
+  for (const link of await page.locator('.jump-menu a[href="#lap-algorithm"]').all()) await expect(link).toBeHidden();
   const empty = page.locator('[data-society-empty="esc"]');
   await expect(empty).toBeVisible();
   await expect(empty).toContainText('No ESC/EACVI content on this page');

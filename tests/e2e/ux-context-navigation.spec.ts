@@ -71,7 +71,7 @@ test('U10 compact contents navigation expands, jumps and returns without changin
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(LONG);
   const menu = page.getByRole('navigation', { name: 'On this page' });
-  const details = menu.locator('details');
+  const details = menu.locator('[data-jump-contents]');
   await expect(details).not.toHaveAttribute('open', '');
   await expect(details.locator('summary')).toContainText('On this page (18)');
   await details.locator('summary').click();

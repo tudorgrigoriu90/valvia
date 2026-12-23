@@ -101,11 +101,12 @@ test('leaf pages with several sections have an "On this page" menu that jumps to
   await page.goto(LEAF);
   const menu = page.getByRole('navigation', { name: 'On this page' });
   // The compact mobile menu keeps the same original anchor links available on demand.
-  const disclosure = menu.locator('details');
+  const disclosure = menu.locator('[data-jump-contents]');
   if ((await disclosure.count()) > 0 && (await disclosure.getAttribute('open')) === null)
     await disclosure.locator('summary').click();
-  await expect(menu.locator('li a').first()).toHaveText('Quantitative grading of chronic MR');
-  const links = await menu.locator('li a').allTextContents();
+  const contents = (await disclosure.count()) ? disclosure : menu;
+  await expect(contents.locator('li a').first()).toHaveText('Quantitative grading of chronic MR');
+  const links = await contents.locator('li a').allTextContents();
   expect(links.slice(0, 5)).toEqual([
     'Quantitative grading of chronic MR',
     'CMR quantification of MR',
