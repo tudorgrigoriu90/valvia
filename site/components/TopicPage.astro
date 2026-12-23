@@ -14,6 +14,7 @@ import PreviousRecommendations from './PreviousRecommendations.astro';
 import ReportLink from './ReportLink.astro';
 import SaveLink from './SaveLink.astro';
 import SourceChips from './SourceChips.astro';
+import StructuredNote from './StructuredNote.astro';
 import ThresholdList from './ThresholdList.astro';
 import CategoryIcon from './CategoryIcon.astro';
 import TopicList from './TopicList.astro';
@@ -270,7 +271,7 @@ const reference = {
             <ThresholdList block={block} label={heading} differing={differing} anchors={anchors} />
           )}
           {block.type === 'criteria-checklist' && <CriteriaChecklist block={block} />}
-          {block.type === 'note' && <p class="note">{block.text}</p>}
+          {block.type === 'note' && <StructuredNote topicId={topic.id} blockId={block.id} text={block.text} />}
           {block.type === 'algorithm-reference' && <AlgorithmReference block={block} reviewed={review.reviewed} />}
           {block.type === 'parameter-glossary' && <ParameterGlossary />}
           {block.type === 'prosthetic-catalogue' && <ProstheticCatalogue />}

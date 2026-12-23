@@ -6,10 +6,16 @@ import { resolve } from 'node:path';
 import { hasErrors, loadContent } from '../../core/content/loader';
 import { formatGithubAnnotation, formatProblem } from '../../core/content/problem';
 import { detectDiscrepancies } from '../../core/discrepancy/discrepancy';
+import { noteLayoutProblems } from '../../site/lib/structured-notes';
 
 const root = resolve(import.meta.dirname, '../..');
 const { bundle, problems, fileCount } = loadContent(root);
 const github = process.env.GITHUB_ACTIONS === 'true';
+const layoutProblems = noteLayoutProblems(bundle);
+if (layoutProblems.length > 0) {
+  for (const problem of layoutProblems) console.error(problem);
+  process.exit(1);
+}
 
 for (const problem of problems) {
   console.error(github ? formatGithubAnnotation(problem) : formatProblem(problem));

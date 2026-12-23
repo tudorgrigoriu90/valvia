@@ -1,0 +1,61 @@
+---
+import { structuredNote } from '../lib/structured-notes';
+
+interface Props {
+  topicId: string;
+  blockId: string;
+  text: string;
+}
+
+const { topicId, blockId, text } = Astro.props;
+const groups = structuredNote(topicId, blockId, text);
+---
+
+{groups === undefined ? (
+  <p class="note">{text}</p>
+) : (
+  <div class="note structured-note">
+    {groups.map((group) =>
+      group.kind === 'list' ? (
+        <ul class="structured-note__list">
+          {group.pieces.map((piece) => (
+            <li data-note-fragment>
+              {piece.emphasis !== '' && <strong>{piece.emphasis}</strong>}
+              {piece.remainder}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        group.pieces.map((piece) => (
+          <p data-note-fragment class:list={[{ 'structured-note__qualification': group.kind === 'qualification' }]}>
+            {piece.emphasis !== '' && <strong>{piece.emphasis}</strong>}
+            {piece.remainder}
+          </p>
+        ))
+      ),
+    )}
+  </div>
+)}
+
+<style>
+  .structured-note {
+    display: grid;
+    gap: var(--space-3);
+    line-height: 1.5;
+  }
+  .structured-note__list {
+    margin: 0;
+    max-inline-size: 75ch;
+    padding-inline-start: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .structured-note p {
+    margin: 0;
+    max-inline-size: 75ch;
+  }
+  .structured-note__qualification {
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--color-border);
+  }
+</style>

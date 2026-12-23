@@ -637,8 +637,19 @@ main {
   border-radius: var(--radius);
 }
 
-.checklist li:not([class])::before {
-  content: '•';
+.checklist li[data-plain] {
+  display: grid;
+  grid-template-columns: 0.8em minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+
+.checklist li[data-plain] > :not(.checklist__marker) {
+  grid-column: 2;
+  min-inline-size: 0;
+}
+
+.checklist__marker {
+  grid-column: 1;
   color: var(--color-accent);
   font-weight: 700;
 }
