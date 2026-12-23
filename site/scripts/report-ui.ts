@@ -34,6 +34,8 @@ for (const node of document.querySelectorAll<HTMLElement>('[data-report-context]
         .join('\n');
   }
   update();
+  const copy = node.querySelector<HTMLElement>('.report-copy');
+  if (copy) copy.hidden = false;
   window.addEventListener('hashchange', update);
   window.addEventListener('pageshow', update);
   node.querySelector('[data-report-copy]')?.addEventListener('click', () => {

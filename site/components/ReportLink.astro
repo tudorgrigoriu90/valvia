@@ -15,7 +15,6 @@ const { topic, section, anchor, source, rows } = Astro.props;
 const pageUrl = new URL(`#${anchor}`, Astro.url).href;
 const build = contentVersion(process.env);
 const context: ReportContext = { pageUrl, topic, section, build, ...(source === undefined ? {} : { source }) };
-const copy = [pageUrl, `Build: ${build}`, source ? `Source: ${source}` : ''].filter(Boolean).join('\n');
 const email = contactEmail(process.env);
 ---
 
@@ -40,9 +39,9 @@ const email = contactEmail(process.env);
       </a>
     </>
   )}
-  <details class="report-copy">
+  <details class="report-copy" hidden>
     <summary>Copy report reference</summary>
-    <textarea readonly aria-label="Public report reference" rows="3">{copy}</textarea>
+    <textarea readonly aria-label="Public report reference" rows="3"></textarea>
     <button class="ux-button" type="button" data-report-copy>
       Copy reference
     </button>
