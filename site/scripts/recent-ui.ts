@@ -32,13 +32,15 @@ if (section && list) {
   const more = section.querySelector<HTMLButtonElement>('[data-recent-more]');
   if (more && entries.length > 3) {
     more.hidden = false;
-    function showAll(expanded: boolean): void {
-      for (const [index, item] of [...list!.children].entries()) (item as HTMLElement).hidden = index >= 3 && !expanded;
-      more!.textContent = expanded ? 'Show less' : 'Show all';
-      more!.setAttribute('aria-expanded', String(expanded));
-    }
+    const showAll = (expanded: boolean): void => {
+      for (const [index, item] of [...list.children].entries()) (item as HTMLElement).hidden = index >= 3 && !expanded;
+      more.textContent = expanded ? 'Show less' : 'Show all';
+      more.setAttribute('aria-expanded', String(expanded));
+    };
     showAll(false);
-    more.addEventListener('click', () => showAll(more.getAttribute('aria-expanded') !== 'true'));
+    more.addEventListener('click', () => {
+      showAll(more.getAttribute('aria-expanded') !== 'true');
+    });
   }
   section.querySelector('[data-recent-clear]')?.addEventListener('click', () => {
     clearRecent(storage);

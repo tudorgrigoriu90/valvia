@@ -14,7 +14,7 @@ function apply(): void {
     entry.hidden = !found;
     return found;
   });
-  status.textContent = `${matches.length} of ${entries.length} terms`;
+  status.textContent = `${String(matches.length)} of ${String(entries.length)} terms`;
   for (const letter of letters) {
     const target = matches.find((entry) => entry.dataset.glossaryGroup === letter.dataset.glossaryLetter);
     letter.hidden = target === undefined;

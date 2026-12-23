@@ -109,7 +109,7 @@ const plural = (count: number, word: string): string => `${String(count)} ${word
         (category.value !== '' && !(change.dataset.changeCategories ?? '').split(' ').includes(category.value));
       if (!change.hidden) ++count;
     }
-    status.textContent = `${count} of ${changes.length} changes`;
+    status.textContent = `${String(count)} of ${String(changes.length)} changes`;
   }
   if (tools) tools.hidden = false;
   search?.addEventListener('input', filterChanges);

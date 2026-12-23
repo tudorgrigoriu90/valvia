@@ -27,7 +27,9 @@ document.addEventListener('click', (event) => {
   close.type = 'button';
   close.textContent = 'Close glossary';
   close.className = 'ux-button';
-  close.addEventListener('click', () => dialog.close());
+  close.addEventListener('click', () => {
+    dialog.close();
+  });
   const status = document.createElement('p');
   status.role = 'status';
   status.textContent = 'Loading definition…';
@@ -57,7 +59,7 @@ document.addEventListener('click', (event) => {
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (generation !== active || !dialog.open) return;
       const entry = page.getElementById('g-' + (link.dataset.glossaryLink ?? ''));
-      if (!entry || !entry.matches('.glossary__entry')) throw new Error('Definition unavailable');
+      if (!entry?.matches('.glossary__entry')) throw new Error('Definition unavailable');
       // Text only: no imported scripts, IDs or remote markup. The local clinical row is unchanged.
       heading.textContent = entry.querySelector('dt')?.textContent ?? 'Glossary definition';
       const details = document.createElement('div');
