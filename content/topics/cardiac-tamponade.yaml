@@ -6,7 +6,8 @@ parent: pericardial-disease
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: doppler
     type: threshold-list
@@ -177,7 +178,7 @@ blocks:
           text: Score at the boundary where the figure and its legend differ
           detail: >-
             The figure box (≥6) and the legend (>6 from at least two categories) give different answers for this score.
-            Awaiting clinical review; read the source figure and its legend.
+            The source boundary remains unresolved; read the figure and its legend.
         - id: no-score
           kind: outcome
           stop: true
@@ -227,4 +228,4 @@ blocks:
         - >-
           Editorial cause and inflammation safety gates qualify the simplified Figure 12 route using ESC 2025
           Sections 11.5.2, 11.7.4 and 11.8.3. No score overrides an independent urgent indication. Never delay urgent
-          assessment to complete this questionnaire. All changed dispositions remain clinically unreviewed.
+          assessment to complete this questionnaire. These dispositions are not validated to direct individual care.

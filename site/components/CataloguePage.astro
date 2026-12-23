@@ -140,7 +140,13 @@ const reference = {
 };
 ---
 
-<Base title={title} description={description} reference={reference} populationBootstrap={page.kind === 'model'}>
+<Base
+  title={title}
+  description={description}
+  reference={reference}
+  clinicallyReviewedTopic={page.kind === 'model' && review.reviewed}
+  populationBootstrap={page.kind === 'model'}
+>
   <nav aria-label="Breadcrumb" class="breadcrumbs">
     <ol>
       <li>

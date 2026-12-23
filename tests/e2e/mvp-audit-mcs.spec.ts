@@ -4,7 +4,7 @@ const url = 'cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/
 
 test('C09 VA ECMO surveillance and safety stay visible from the predictor anchors', async ({ page }) => {
   await page.goto(url + '#ecmo-weaning');
-  await expect(page.locator('.review-banner')).toBeVisible();
+  await expect(page.locator('.review-banner')).toHaveCount(0);
   for (const id of ['tmcs-weaning', 'ecmo-weaning']) {
     await expect(page.locator('#' + id + ' h2')).toContainText('not clearance to wean');
     const rows = page.locator('#' + id + ' tbody tr');
@@ -49,5 +49,5 @@ test('C12 LVAD outflow Doppler alternative criteria retain strict comparators, m
   await expect(method).toContainText('Ratio 5.0 and acceleration 49 cm/s² meet neither strict comparison');
   await expect(method).toContainText('Neither criterion alone should direct pump adjustment');
   await expect(list).not.toContainText('unit not stored');
-  await expect(page.locator('.review-banner')).toBeVisible();
+  await expect(page.locator('.review-banner')).toHaveCount(0);
 });

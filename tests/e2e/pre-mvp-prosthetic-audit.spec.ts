@@ -19,7 +19,7 @@ for (const [valve, reg] of [
     const adequate = 'Yes, adequate and no unresolved discordance';
     const incomplete = 'Uncertain or incomplete assessment';
 
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
     await expect(path).toContainText('without unresolved internal or clinical discordance');
     await expect(button('Yes, mild')).toHaveCount(0);
 

@@ -17,7 +17,7 @@ test('C03: Table 19 is independent of organisms, other panels and neurological q
   await expect(results).toHaveCount(2);
   await expect(results.first()).toContainText('Early surgical PVE');
   await expect(results.first()).toContainText('Class I · Level C');
-  await expect(results.first()).toContainText('Not yet clinically reviewed');
+  await expect(results.first()).not.toContainText('Not yet clinically reviewed');
   await expect(results.first()).toContainText('timing not specified by Table 19');
   await expect(results.last()).toContainText('Class IIa');
   await organism.getByRole('button', { name: 'Non-HACEK Gram-negative organism', exact: true }).click();

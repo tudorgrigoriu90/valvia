@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-142: Fossil Collar logo; CH-140–141 SME approvals and independent clinical validation |
+| Last completed task | CH-143: SME clinical approval recorded for all populated content |
 | Next task | Product-owner decision PO-12 (release manifest, [proposal](docs/safety/audit-2026-12-20-disposition.md#proposal-for-decision-po-12-audit-21-product-owner)) and clinical-editor answers Q1–Q12; then the plan order |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -24,7 +24,7 @@ Outstanding human review and configuration decisions (details in [`docs/TASK_PLA
 
 - **SME comment handler:** the Claude scheduled task exists but is switched off because its model needs usage credits;
   turn it back on (or pick another model) under scheduled tasks in Claude ([runbook](docs/runbooks/sme-comments.md)).
-- **Clinical review:** 38 amended clinical topics need fresh SME review. The previous revision’s 14 outstanding SME issue approvals are recorded separately; eight unchanged topics retain clinical review, and approved Hancock II/homograft study observations remain separately labelled. See the [December 23 SME issue disposition](docs/safety/sme-issues-2026-12-23.md) and [independent validation implementation](docs/safety/independent-clinical-validation-b1925b8-disposition.md).
+- **Clinical review:** Ovi approved all content in release 0190e10 on 23 December 2026. All 114 populated topics and the current prosthetic observations are reviewed; unpopulated taxonomy entries are not reviewed. New substantive clinical changes must return to draft before further SME approval. See [clinical sign-off record](docs/safety/clinical-signoff-0190e10.md) and [independent validation implementation](docs/safety/independent-clinical-validation-b1925b8-disposition.md). Clinical content review does not establish regulatory clearance or validate decision pathways for individual care.
 - **Source PDFs** for remaining empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).

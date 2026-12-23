@@ -6,7 +6,8 @@ parent: infective-endocarditis
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: vegetation-size
     type: threshold-list
@@ -164,7 +165,7 @@ blocks:
           of Sections 8.1 and 8.2.2, not branches of the original figure. Figure 10 uses a broader resistant-organism
           shorthand than the formal Table 12 fungal/multiresistant indication, and its residual non-urgent Class I arm
           assumes an established indication; the interactive reading does not infer a class from an unexplained selection.
-          These adaptations require clinical review. Consult Recommendation Tables 12 (p. 3991), 17 (p. 3997) and 19 (p. 4000).
+          These are editorial adaptations, not validated to direct individual care. Consult Recommendation Tables 12 (p. 3991), 17 (p. 3997) and 19 (p. 4000).
         referenceLinks:
           - label: 'ESC 2023, Recommendation Table 12 (p. 3991) — main surgical indications'
             url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Recommendations%20for%20the%20main%20indications%20of%20surgery%20in%20infective%20endocarditis'
@@ -174,7 +175,7 @@ blocks:
             url: 'https://academic.oup.com/eurheartj/article/44/39/3948/7243107#:~:text=Timing%20of%20surgery%20after%20ischaemic%20and%20haemorrhagic%20stroke'
         qualifier:
           title: Neurological status — timing qualifier (independent of cardiac indication)
-          detail: 'ESC 2023, Sections 9.1.1 and 10.4, Figure 11 and Recommendation Table 17. This selection qualifies timing, not the underlying indication; distinguish isolated MRI cerebral microbleeds from overt haemorrhage. Known haemodynamic instability always needs emergency assessment. Clinical review pending.'
+          detail: 'ESC 2023, Sections 9.1.1 and 10.4, Figure 11 and Recommendation Table 17. This selection qualifies timing, not the underlying indication; distinguish isolated MRI cerebral microbleeds from overt haemorrhage. Known haemodynamic instability always needs emergency assessment. Verify the original guideline.'
           options:
             - label: Unknown or assessment pending
               detail: 'Neurological assessment is incomplete. Do not assign an unconditional operative deadline; obtain appropriate brain imaging and multidisciplinary neurological review if an event is suspected. If the imaging report does not distinguish isolated microbleeds from an overt haemorrhage, obtain neuroradiological clarification. An emergency cardiac indication still requires immediate escalation.'
@@ -281,7 +282,7 @@ blocks:
             - Only if the independent Table 19 check excludes early surgical PVE and there is no haemodynamic compromise or other current surgical indication, continue appropriate antimicrobial treatment with close clinical and echocardiographic monitoring. Initial treatment is intravenous.
             - Reassess promptly if symptoms, haemodynamics, imaging findings, infection control or embolic risk change. Surgery may become necessary.
             - After the infection has resolved, assess any residual valve dysfunction according to applicable valvular heart disease guidelines.
-          detail: 'Valvia adaptation based on the 2023 ESC Endocarditis Guidelines, Sections 8.1 and 8.2.2; clinical review pending.'
+          detail: 'Valvia adaptation based on the 2023 ESC Endocarditis Guidelines, Sections 8.1 and 8.2.2; verify the original guideline.'
         - id: shock
           kind: decision
           text: Refractory pulmonary oedema or cardiogenic shock due to severe acute regurgitation, obstruction or fistula?

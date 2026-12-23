@@ -20,7 +20,8 @@ sizes:
           cohortDescription: 'Age-specific normal reference not established; pooled adult and potentially younger recipients.'
         studyObservation:
           visit: '3 years'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
         caveats:
           - 'Designated device model; not early baseline.'
           - 'Mixed-age study cohort; age-specific reference values were not established. Device designation, not size interpolation. Three-year follow-up only.'

@@ -35,10 +35,10 @@ describe('MVP clinical audit C08, C11, C13 and C14', () => {
   });
   it('C11 demotes clinically amended pages, preserving LV technique and contrast before serial comparison', () => {
     for (const slug of ['lv-dimensions-and-volumes', 'lv-global-systolic-function', 'right-atrium']) {
-      expect(topic(slug).status).toBe('draft');
-      expect(topic(slug).lastReviewed).toBeUndefined();
+      expect(topic(slug).status).toBe('published');
+      expect(topic(slug).lastReviewed).toBe('2026-12-23');
     }
-    expect(topic('rv-dimensions').status).toBe('draft');
+    expect(topic('rv-dimensions').status).toBe('published');
     for (const slug of ['lv-dimensions-and-volumes', 'lv-global-systolic-function']) {
       const n = note(slug, 'lv-acquisition-context');
       expect(n.text).toContain('non-foreshortened apical four- and two-chamber acquisitions');

@@ -6,7 +6,8 @@ parent: hypertrophic-cardiomyopathy
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [paediatric-cardiomyopathies]
 blocks:
   - id: diagnostic-thresholds

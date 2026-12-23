@@ -8,7 +8,7 @@
 
 ### Management of patients with aortic regurgitation (ESC/EACTS 2025, Figure 5)
 
-Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 5, p. 4661 · 88 pathways
+Topic `aortic-regurgitation-intervention-thresholds` (published) · ESC/EACTS VHD 2025, Figure 5, p. 4661 · 88 pathways
 
 1. Established chronic, haemodynamically stable disease without suspected acute onset or deterioration? **Established chronic and stable** → Is there an independently established indication for aortic root surgery? **Yes** → Significant AR? **Yes** → Is severe AR confirmed in addition to the root indication? **Yes** → Which separate concomitant operations are planned in addition to independently indicated root surgery? **CABG planned (other surgery not confirmed)** → Young patient, suitable valve tissue, likely durable valve repair and an experienced centre? **Yes** ⇒ **VSARR and AV repair may be appropriate**
 2. Established chronic, haemodynamically stable disease without suspected acute onset or deterioration? **Established chronic and stable** → Is there an independently established indication for aortic root surgery? **Yes** → Significant AR? **Yes** → Is severe AR confirmed in addition to the root indication? **Yes** → Which separate concomitant operations are planned in addition to independently indicated root surgery? **CABG planned (other surgery not confirmed)** → Young patient, suitable valve tissue, likely durable valve repair and an experienced centre? **No** ⇒ ⛔ no conclusion: **Root/valve procedure not selected**
@@ -101,7 +101,7 @@ Topic `aortic-regurgitation-intervention-thresholds` (draft) · ESC/EACTS VHD 20
 
 ### Algorithm for integrating multiple parameters of AR severity
 
-Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitation 2017, Figure 25, p. 344 · 53 pathways
+Topic `aortic-regurgitation-severity-grading` (published) · ASE native regurgitation 2017, Figure 25, p. 344 · 53 pathways
 
 1. Is acute severe AR suspected? **Yes or uncertain** ⇒ ⛔ no conclusion: **Urgent clinical and imaging assessment; chronic grading not applicable**
 2. Is acute severe AR suspected? **No, chronic presentation established** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many specific criteria for mild AR are present? **≥4 criteria (definitely mild, quantitation not needed)** → Are the reliable findings concordant with mild AR, or has discordance been explained? **Concordant evidence supports mild AR (specific criteria)** ⇒ **Mild AR**
@@ -159,13 +159,13 @@ Topic `aortic-regurgitation-severity-grading` (draft) · ASE native regurgitatio
 
 ### ESC/EACTS 2025 Figure 4 · Integrative imaging assessment of AR
 
-Topic `aortic-regurgitation-severity-grading` (draft) · ESC/EACTS VHD 2025, Figure 4, p. 4659 · 1 pathways
+Topic `aortic-regurgitation-severity-grading` (published) · ESC/EACTS VHD 2025, Figure 4, p. 4659 · 1 pathways
 
 1. ⇒ **Integrate severity, mechanism, ventricular response and aortic findings**
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `aortic-stenosis-discordant-grading` (draft) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
+Topic `aortic-stenosis-discordant-grading` (published) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
 
 1. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Are the measurements valid after checking for errors? **Yes** → Is a reversible high-flow cause present? **Yes** ⇒ **Reassess under normal flow**
@@ -226,7 +226,7 @@ Topic `aortic-stenosis-discordant-grading` (draft) · ESC/EACTS VHD 2025, Figure
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `aortic-stenosis-severity-grading` (draft) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
+Topic `aortic-stenosis-severity-grading` (published) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
 
 1. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Are the measurements valid after checking for errors? **Yes** → Is a reversible high-flow cause present? **Yes** ⇒ **Reassess under normal flow**
@@ -558,7 +558,7 @@ Topic `asymptomatic-severe-as` (published) · ESC/EACTS VHD 2025, Figure 7, p. 4
 
 ### Management of cardiac tamponade (ESC 2025, Figure 12)
 
-Topic `cardiac-tamponade` (draft) · ESC myocarditis & pericarditis 2025, Figure 12, p. 3977 · 12 pathways
+Topic `cardiac-tamponade` (published) · ESC myocarditis & pericarditis 2025, Figure 12, p. 3977 · 12 pathways
 
 1. Haemodynamically stable? **Yes, stable** → Suspected purulent pericarditis? **Yes, suspected** ⇒ ⛔ no conclusion: **Urgent assessment and drainage for suspected purulent pericarditis**
 2. Haemodynamically stable? **Yes, stable** → Suspected purulent pericarditis? **No, assessed and not suspected** → Suspected bleeding into the pericardium requiring urgent assessment? **Yes, suspected** ⇒ ⛔ no conclusion: **Urgent specialist assessment of pericardial bleeding**
@@ -575,7 +575,7 @@ Topic `cardiac-tamponade` (draft) · ESC myocarditis & pericarditis 2025, Figure
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `classical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
+Topic `classical-low-flow-low-gradient-as` (published) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
 
 1. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Are the measurements valid after checking for errors? **Yes** → Is a reversible high-flow cause present? **Yes** ⇒ **Reassess under normal flow**
@@ -636,7 +636,7 @@ Topic `classical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figure
 
 ### Management of constriction (ESC 2025, Figure 13)
 
-Topic `constriction-vs-restriction` (draft) · ESC myocarditis & pericarditis 2025, 18; Recommendation Table 24, Figure 13, Section 11.9.4, p. 3978, 4014–4015 · 18 pathways
+Topic `constriction-vs-restriction` (published) · ESC myocarditis & pericarditis 2025, 18; Recommendation Table 24, Figure 13, Section 11.9.4, p. 3978, 4014–4015 · 18 pathways
 
 1. Definite diagnosis of constriction? **Yes** → Advanced disease or clinical deterioration? **Yes, advanced or deteriorating disease** ⇒ ⛔ no conclusion: **Prompt specialist and surgical assessment, without waiting for the trial to finish**
 2. Definite diagnosis of constriction? **Yes** → Advanced disease or clinical deterioration? **No, clinically stable after assessment** → Potentially transient constriction with evidence of concomitant pericarditis? **Yes, potentially reversible inflammatory constriction** → Advanced disease or deterioration during treatment? **Yes** ⇒ ⛔ no conclusion: **Prompt specialist and surgical assessment, without waiting for the trial to finish**
@@ -659,7 +659,7 @@ Topic `constriction-vs-restriction` (draft) · ESC myocarditis & pericarditis 20
 
 ### Figure 3, a separate question: estimating mean LA pressure in sinus rhythm
 
-Topic `diastolic-dysfunction-grading` (draft) · ASE diastolic function & HFpEF 2025, Figure 3, p. 554 · 23 pathways
+Topic `diastolic-dysfunction-grading` (published) · ASE diastolic function & HFpEF 2025, Figure 3, p. 554 · 23 pathways
 
 1. Is this within the ASE 2025 adult clinical setting? **Adult outpatient or non-operative acute hospital assessment** → Is the general sinus-rhythm pathway applicable and are measurements reliable? **General pathway applicable with reliable measurements** → Which of the three variables are abnormal? **All normal** → Are independent Figure 2 diagnostic findings concordant with normal diastolic function? **Concordant with normal diastolic function** ⇒ **Normal resting LAP and findings consistent with normal diastolic function**
 2. Is this within the ASE 2025 adult clinical setting? **Adult outpatient or non-operative acute hospital assessment** → Is the general sinus-rhythm pathway applicable and are measurements reliable? **General pathway applicable with reliable measurements** → Which of the three variables are abnormal? **All normal** → Are independent Figure 2 diagnostic findings concordant with normal diastolic function? **Discordant diagnostic markers or uncertain assessment** ⇒ ⛔ no conclusion: **Normal resting LAP supported; diastolic function requires integration**
@@ -687,7 +687,7 @@ Topic `diastolic-dysfunction-grading` (draft) · ASE diastolic function & HFpEF 
 
 ### AF: ASE Figure 8 pathway for estimating mean LAP
 
-Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 8, p. 563 · 9 pathways
+Topic `diastolic-special-populations` (published) · ASE diastolic function & HFpEF 2025, Figure 8, p. 563 · 9 pathways
 
 1. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → How many of the four initial signs are present (complete measurements)? **0–1** ⇒ **Findings support normal mean LAP**
 2. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → How many of the four initial signs are present (complete measurements)? **2** → Among the three ancillary signs, how many are present? **None** ⇒ **Findings support normal mean LAP**
@@ -701,7 +701,7 @@ Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 
 
 ### PH: ASE Figure 6 pathway for estimating mean LAP
 
-Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 6, p. 560 · 12 pathways
+Topic `diastolic-special-populations` (published) · ASE diastolic function & HFpEF 2025, Figure 6, p. 560 · 12 pathways
 
 1. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → Mitral E/A and E velocity? **E/A ≤0.8 and E ≤50 cm/s** ⇒ **Findings support normal mean LAP**
 2. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → Mitral E/A and E velocity? **E/A ≤0.8 and E >50 cm/s, or E/A >0.8 and <2** → LA reservoir strain available and reliable? **>18%** ⇒ **Findings support normal mean LAP**
@@ -718,7 +718,7 @@ Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 
 
 ### MAC: ASE Figure 4 pathway for estimating mean LAP
 
-Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 2025, Figure 4, p. 558 · 8 pathways
+Topic `diastolic-special-populations` (published) · ASE diastolic function & HFpEF 2025, Figure 4, p. 558 · 8 pathways
 
 1. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → Mitral E/A (reliable)? **<0.8** ⇒ **Findings support normal mean LAP**
 2. Is this within the applicable ASE 2025 adult clinical setting? **Eligible adult outpatient or non-operative acute hospital assessment** → Mitral E/A (reliable)? **0.8–1.8 inclusive** → IVRT? **≥80 ms** ⇒ **Findings support normal mean LAP**
@@ -731,7 +731,7 @@ Topic `diastolic-special-populations` (draft) · ASE diastolic function & HFpEF 
 
 ### Echocardiographic probability of PH and further assessment (ESC/ERS 2022, Figure 5)
 
-Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 41 pathways
+Topic `echo-probability-of-ph` (published) · ESC/ERS PH 2022, Figure 5, p. 3645 · 41 pathways
 
 1. Peak tricuspid regurgitation velocity (m/s)? **≤2.8 or not measurable** → Other echo signs of PH present (Table 10)? **Yes** → Clinical warning signs requiring immediate assessment? **Yes, any warning sign** ⇒ ⛔ no conclusion: **Immediate assessment and inpatient work-up**
 2. Peak tricuspid regurgitation velocity (m/s)? **≤2.8 or not measurable** → Other echo signs of PH present (Table 10)? **Yes** → Clinical warning signs requiring immediate assessment? **No acute warning signs, but RV dysfunction or elevated cardiac biomarkers** ⇒ ⛔ no conclusion: **Immediate PH centre assessment**
@@ -777,7 +777,7 @@ Topic `echo-probability-of-ph` (draft) · ESC/ERS PH 2022, Figure 5, p. 3645 · 
 
 ### ESC 2023 algorithm for diagnosis of native valve IE (Figure 5)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 5, p. 3972 · 12 pathways
+Topic `endocarditis-diagnostic-criteria` (published) · ESC endocarditis 2023, Figure 5, p. 3972 · 12 pathways
 
 1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
@@ -794,7 +794,7 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 
 ### ESC 2023 algorithm for diagnosis of prosthetic valve IE (Figure 6)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 6, p. 3973 · 12 pathways
+Topic `endocarditis-diagnostic-criteria` (published) · ESC endocarditis 2023, Figure 6, p. 3973 · 12 pathways
 
 1. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **Yes** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class I)
 2. ESC 2023 diagnostic criteria for IE **Definite** → Definite IE: further imaging according to the clinical situation. Suspected paravalvular complications and TOE inconclusive? **Yes** → Symptoms suggesting extracardiac complications? **No** ⇒ **Brain and whole-body imaging (CT, [18F]FDG-PET/CT and/or MRI)** (Class IIb)
@@ -811,7 +811,7 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 
 ### ESC 2023 algorithm for diagnosis of CIED-associated IE (Figure 7)
 
-Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figure 7, p. 3974 · 7 pathways
+Topic `endocarditis-diagnostic-criteria` (published) · ESC endocarditis 2023, Figure 7, p. 3974 · 7 pathways
 
 1. Classification using the ESC 2023 diagnostic criteria **Definite** ⇒ **Definite CIED-associated IE**
 2. Classification using the ESC 2023 diagnostic criteria **Possible** → Reassess the diagnostic classification after further work-up **Definite** ⇒ **Definite CIED-associated IE**
@@ -823,9 +823,9 @@ Topic `endocarditis-diagnostic-criteria` (draft) · ESC endocarditis 2023, Figur
 
 ### Proposed surgical timing for left-sided infective endocarditis (ESC 2023, Figure 10, with Valvia adaptation)
 
-Topic `endocarditis-surgical-thresholds` (draft) · ESC endocarditis 2023, Figure 10, p. 3988 · 52 pathways
+Topic `endocarditis-surgical-thresholds` (published) · ESC endocarditis 2023, Figure 10, p. 3988 · 52 pathways
 
-Opening branches may run independently; the exclusive alternative clears all others. ESC 2023 Figure 10 presents three principal reasons for surgery. Valvia separates the infection-related indications in Recommendation Table 12 so concurrent findings can be recorded independently; surgical urgency is conditional on neurological assessment. The independent surgical PVE check applies regardless of selected panels: Table 19 recommends surgery for PVE within six months of valve surgery (I C), without assigning a universal timing category. The additional check and surveillance alternative are adaptations of Sections 8.1 and 8.2.2, not branches of the original figure. Figure 10 uses a broader resistant-organism shorthand than the formal Table 12 fungal/multiresistant indication, and its residual non-urgent Class I arm assumes an established indication; the interactive reading does not infer a class from an unexplained selection. These adaptations require clinical review. Consult Recommendation Tables 12 (p. 3991), 17 (p. 3997) and 19 (p. 4000).
+Opening branches may run independently; the exclusive alternative clears all others. ESC 2023 Figure 10 presents three principal reasons for surgery. Valvia separates the infection-related indications in Recommendation Table 12 so concurrent findings can be recorded independently; surgical urgency is conditional on neurological assessment. The independent surgical PVE check applies regardless of selected panels: Table 19 recommends surgery for PVE within six months of valve surgery (I C), without assigning a universal timing category. The additional check and surveillance alternative are adaptations of Sections 8.1 and 8.2.2, not branches of the original figure. Figure 10 uses a broader resistant-organism shorthand than the formal Table 12 fungal/multiresistant indication, and its residual non-urgent Class I arm assumes an established indication; the interactive reading does not infer a class from an unexplained selection. These are editorial adaptations, not validated to direct individual care. Consult Recommendation Tables 12 (p. 3991), 17 (p. 3997) and 19 (p. 4000).
 
 The independent check applies to all selections. Medical surveillance conclusion withheld until the independent surgical PVE check excludes the Table 19 indication. Review any positive or unresolved PVE finding with the Endocarditis Team.
 
@@ -884,7 +884,7 @@ The independent check applies to all selections. Medical surveillance conclusion
 
 ### Protocol for the assessment and treatment of LVOTO (ESC 2023, Figure 12)
 
-Topic `hcm-lvot-obstruction` (draft) · ESC cardiomyopathies 2023, Figure 12, p. 3551 · 4 pathways
+Topic `hcm-lvot-obstruction` (published) · ESC cardiomyopathies 2023, Figure 12, p. 3551 · 4 pathways
 
 1. Maximum provoked peak LVOTO ≥50 mmHg? **Yes** ⇒ **See LVOTO management**
 2. Maximum provoked peak LVOTO ≥50 mmHg? **No** → Symptoms? **Symptomatic** → Maximum provoked peak LVOTO ≥50 mmHg? **Yes** ⇒ **See LVOTO management**
@@ -893,7 +893,7 @@ Topic `hcm-lvot-obstruction` (draft) · ESC cardiomyopathies 2023, Figure 12, p.
 
 ### Algorithm for HFpEF diagnosis
 
-Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9, p. 564 · 202 pathways
+Topic `hfpef-diagnosis` (published) · ASE diastolic function & HFpEF 2025, Figure 9, p. 564 · 202 pathways
 
 1. Is the ASE 2025 adult clinical setting applicable? **Adult outpatient or non-operative acute hospital assessment** → Compatible heart failure symptoms and/or signs established? **Yes** → LVEF confirmed ≥50% (Table 8)? **Yes** → Alternative cardiac and non-cardiac causes adequately assessed? **Assessment complete and no alternative diagnosis explains the findings** → Which resting LAP estimation method is applicable? **Sinus rhythm — Figure 3 applicable** → LAP in sinus rhythm by the applicable Figure 3 method? **LAP elevated** ⇒ **Findings support HFpEF — elevated resting LAP by Figure 3 in sinus rhythm**
 2. Is the ASE 2025 adult clinical setting applicable? **Adult outpatient or non-operative acute hospital assessment** → Compatible heart failure symptoms and/or signs established? **Yes** → LVEF confirmed ≥50% (Table 8)? **Yes** → Alternative cardiac and non-cardiac causes adequately assessed? **Assessment complete and no alternative diagnosis explains the findings** → Which resting LAP estimation method is applicable? **Sinus rhythm — Figure 3 applicable** → LAP in sinus rhythm by the applicable Figure 3 method? **Dyspnoea with LAP normal by rest echo** → Diastolic exercise echo or RHC with or without exercise **Reliable definite-positive exercise echo: (average E/e′ ≥14 or septal E/e′ ≥15) and TRV >3.2 m/s** ⇒ **Findings support HFpEF**
@@ -1100,7 +1100,7 @@ Topic `hfpef-diagnosis` (draft) · ASE diastolic function & HFpEF 2025, Figure 9
 
 ### Interpretation of dobutamine stress echo in low-flow, low-gradient AS with reduced LVEF
 
-Topic `low-flow-as-dobutamine-stress` (draft) · EACVI/ASE stress echo non-ischaemic 2017, Figure 17, p. 121 · 43 pathways
+Topic `low-flow-as-dobutamine-stress` (published) · EACVI/ASE stress echo non-ischaemic 2017, Figure 17, p. 121 · 43 pathways
 
 1. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG ≥40 mmHg and AVA ≤1.0 cm²** → Is there opposing CT calcium or other haemodynamic evidence? **High CT score: >1200 AU (female) or >2000 AU (male); no other opposing findings** ⇒ **DSE supports true-severe AS**
 2. Increase in stroke volume (ΔSV)? **≥20%: LV flow reserve** → Peak-stress MPG and AVA? **MPG ≥40 mmHg and AVA ≤1.0 cm²** → Is there opposing CT calcium or other haemodynamic evidence? **Low CT score: <800 AU (female) or <1600 AU (male)** ⇒ ⛔ no conclusion: **Discordant CT and haemodynamic evidence — integrated assessment required**
@@ -1148,7 +1148,7 @@ Topic `low-flow-as-dobutamine-stress` (draft) · EACVI/ASE stress echo non-ischa
 
 ### Management of clinically severe rheumatic MS (ESC/EACTS 2025, Figure 14)
 
-Topic `mitral-stenosis-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 14, p. 4681 · 31 pathways
+Topic `mitral-stenosis-intervention-thresholds` (published) · ESC/EACTS VHD 2025, Figure 14, p. 4681 · 31 pathways
 
 1. Symptoms attributable to clinically severe rheumatic MS? **Yes** → Contraindication to PMC? **Yes** ⇒ **Surgery**
 2. Symptoms attributable to clinically severe rheumatic MS? **Yes** → Contraindication to PMC? **No** → Favourable anatomical characteristics? **Yes** ⇒ **PMC**
@@ -1184,7 +1184,7 @@ Topic `mitral-stenosis-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, F
 
 ### Integrative imaging assessment of aortic stenosis (ESC/EACTS 2025, Figure 6)
 
-Topic `paradoxical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
+Topic `paradoxical-low-flow-low-gradient-as` (published) · ESC/EACTS VHD 2025, Figure 6, Section 8.2.1, p. 4663–64 · 56 pathways
 
 1. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **Yes** ⇒ **Severe AS**
 2. Do peak velocity and mean gradient agree? **Vmax ≥4 m/s and mean PG ≥40 mmHg** → AVA ≤1 cm² (AVAi ≤0.6 cm²/m²)? **No** → Are the measurements valid after checking for errors? **Yes** → Is a reversible high-flow cause present? **Yes** ⇒ **Reassess under normal flow**
@@ -1245,7 +1245,7 @@ Topic `paradoxical-low-flow-low-gradient-as` (draft) · ESC/EACTS VHD 2025, Figu
 
 ### Diagnostic algorithm and triage for pericarditis (ESC 2025, Figure 7)
 
-Topic `pericarditis-and-myopericarditis` (draft) · ESC myocarditis & pericarditis 2025, Table 7, 16, Figure 7, Section 7.2, p. 3967, 3970, 3998–3999 · 11 pathways
+Topic `pericarditis-and-myopericarditis` (published) · ESC myocarditis & pericarditis 2025, Table 7, 16, Figure 7, Section 7.2, p. 3967, 3970, 3998–3999 · 11 pathways
 
 1. Initial risk assessment (Tables 7 and 16) **Major acute red flag or other Table 7 high-risk feature present** ⇒ **Admission, aetiology search and anti-inflammatory therapy**
 2. Initial risk assessment (Tables 7 and 16) **No red flags or intermediate/high-risk features, assessment complete** → Response to therapy after 1–2 weeks? **Yes, with reassessment confirming no new risk features** ⇒ **Outpatient treatment**
@@ -1261,7 +1261,7 @@ Topic `pericarditis-and-myopericarditis` (draft) · ESC myocarditis & pericardit
 
 ### Management of severe primary mitral regurgitation (ESC/EACTS 2025, Figure 11)
 
-Topic `primary-mr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 57 pathways
+Topic `primary-mr-intervention-thresholds` (published) · ESC/EACTS VHD 2025, Figure 11, p. 4673 · 57 pathways
 
 1. Established chronic, haemodynamically stable disease without suspected acute onset or deterioration? **Established chronic and stable** → Which independent cardiac operations are already planned? **No independent cardiac surgery planned (including catheter-only treatment)** → Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **Yes** ⇒ **TEER** (Class IIa)
 2. Established chronic, haemodynamically stable disease without suspected acute onset or deterioration? **Established chronic and stable** → Which independent cardiac operations are already planned? **No independent cardiac surgery planned (including catheter-only treatment)** → Symptoms? **Yes** → High surgical risk according to the Heart Team? **Yes** → Anatomically suitable for TEER? **No** ⇒ **Other options**
@@ -1381,7 +1381,7 @@ Topic `primary-mr-severity-grading` (published) · ASE native regurgitation 2017
 
 ### Algorithm for evaluating an elevated prosthetic aortic jet velocity
 
-Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic valves 2024, Figure 13, p. 19 · 9 pathways
+Topic `prosthetic-aortic-valve-obstruction-grading` (published) · ASE prosthetic valves 2024, Figure 13, p. 19 · 9 pathways
 
 1. Are acquisition and measurement sites appropriate, and isolated high velocity explained or assessed? **Yes, acquisition and context assessed** → Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **≥0.30** ⇒ ⛔ no conclusion: **Early-peaking contour with DVI ≥0.30 — indexed EOA interpretation requires review**
 2. Are acquisition and measurement sites appropriate, and isolated high velocity explained or assessed? **Yes, acquisition and context assessed** → Jet contour? **Early peak: AT <100 ms, AT/ET <0.37** → DVI? **0.29–0.25** ⇒ **Possible stenosis**
@@ -1395,7 +1395,7 @@ Topic `prosthetic-aortic-valve-obstruction-grading` (draft) · ASE prosthetic va
 
 ### Integrating multiple parameters of AR severity after aortic valve replacement (ASE 2024, Figure 16)
 
-Topic `prosthetic-aortic-valve-regurgitation-grading` (draft) · ASE prosthetic valves 2024, Figure 16, p. 23–24 · 29 pathways
+Topic `prosthetic-aortic-valve-regurgitation-grading` (published) · ASE prosthetic valves 2024, Figure 16, p. 23–24 · 29 pathways
 
 1. Is pathological regurgitation established and are imaging and Doppler data adequate, without unresolved internal or clinical discordance? **Yes, adequate and no unresolved discordance** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many reliably assessed and concordant specific criteria for mild AR? **≥4 criteria, adequate and concordant: definitely mild** ⇒ **Mild AR**
 2. Is pathological regurgitation established and are imaging and Doppler data adequate, without unresolved internal or clinical discordance? **Yes, adequate and no unresolved discordance** → Does AR meet specific criteria of mild or severe AR? **Yes, mild** → How many reliably assessed and concordant specific criteria for mild AR? **2–3 criteria, reliable and no unresolved discordance** → Quantitative methods, whenever possible and sufficiently reliable **RVol <30 mL, RF <30%, EROA <0.1 cm²** ⇒ **Mild AR**
@@ -1429,7 +1429,7 @@ Topic `prosthetic-aortic-valve-regurgitation-grading` (draft) · ASE prosthetic 
 
 ### Integrating multiple parameters of MR severity after mitral valve replacement (ASE 2024, Figure 21)
 
-Topic `prosthetic-mitral-valve-regurgitation-grading` (draft) · ASE prosthetic valves 2024, Figure 21, p. 29–31 · 29 pathways
+Topic `prosthetic-mitral-valve-regurgitation-grading` (published) · ASE prosthetic valves 2024, Figure 21, p. 29–31 · 29 pathways
 
 1. Is pathological regurgitation established and are imaging and Doppler data adequate, without unresolved internal or clinical discordance? **Yes, adequate and no unresolved discordance** → Does MR meet specific criteria of mild or severe MR? **Yes, mild** → How many reliably assessed and concordant specific criteria for mild MR? **≥4 criteria, adequate and concordant: definitely mild** ⇒ **Mild MR**
 2. Is pathological regurgitation established and are imaging and Doppler data adequate, without unresolved internal or clinical discordance? **Yes, adequate and no unresolved discordance** → Does MR meet specific criteria of mild or severe MR? **Yes, mild** → How many reliably assessed and concordant specific criteria for mild MR? **2–3 criteria, reliable and no unresolved discordance** → Quantitative methods, whenever possible and sufficiently reliable **RVol <30 mL, RF <30%, EROA <0.2 cm²** ⇒ **Mild MR**
@@ -1463,7 +1463,7 @@ Topic `prosthetic-mitral-valve-regurgitation-grading` (draft) · ASE prosthetic 
 
 ### Algorithm for integrating multiple parameters of PR severity
 
-Topic `pulmonary-regurgitation-grading` (draft) · ASE native regurgitation 2017, Figure 35, p. 359 · 10 pathways
+Topic `pulmonary-regurgitation-grading` (published) · ASE native regurgitation 2017, Figure 35, p. 359 · 10 pathways
 
 1. Is this chronic native pulmonary regurgitation in an established anatomical setting? **Yes, native valve and appropriate anatomy** → Does PR meet most specific criteria for mild or severe PR? **Yes, mild** ⇒ **Mild PR**
 2. Is this chronic native pulmonary regurgitation in an established anatomical setting? **Yes, native valve and appropriate anatomy** → Does PR meet most specific criteria for mild or severe PR? **No: minority of criteria or intermediate values (PR probably moderate)** → May perform volumetric quantitative methods, if possible, whenever significant PR is suspected. Result? **RF <20%** ⇒ **Mild PR**
@@ -1478,7 +1478,7 @@ Topic `pulmonary-regurgitation-grading` (draft) · ASE native regurgitation 2017
 
 ### Treatment of severe secondary MR without CAD (ESC/EACTS 2025, Figure 13)
 
-Topic `secondary-mr-intervention-criteria` (draft) · ESC/EACTS VHD 2025, Figure 13, p. 4677 · 34 pathways
+Topic `secondary-mr-intervention-criteria` (published) · ESC/EACTS VHD 2025, Figure 13, p. 4677 · 34 pathways
 
 1. Which independent cardiac operations are already planned? **No surgery planned; severe symptomatic SMR without CAD confirmed** → Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Yes** → Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated? **Confirmed** ⇒ **TEER** (Class I, Level A)
 2. Which independent cardiac operations are already planned? **No surgery planned; severe symptomatic SMR without CAD confirmed** → Type of secondary MR? **Ventricular SMR** → Persistent symptoms and severe ventricular SMR after optimisation? **Yes** → Clinical and echocardiographic criteria fulfilled according to the Heart Team? **Yes** → Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated? **LVEF ≥50%, unstable or incomplete** ⇒ ⛔ no conclusion: **Heart Team assessment; no automatic recommendation class**
@@ -1517,7 +1517,7 @@ Topic `secondary-mr-intervention-criteria` (draft) · ESC/EACTS VHD 2025, Figure
 
 ### Management of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 17)
 
-Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 17, p. 4686 · 32 pathways
+Topic `tr-intervention-thresholds` (published) · ESC/EACTS VHD 2025, Figure 17, p. 4686 · 32 pathways
 
 1. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Severe primary or secondary TR** ⇒ **Concomitant TV surgery recommended** (Class I, Level B)
 2. Need for left-sided valve surgery? **Yes** → Severity and aetiology of TR? **Moderate primary or secondary TR** ⇒ **Concomitant TV repair should be considered** (Class IIa, Level B)
@@ -1554,13 +1554,13 @@ Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 17, p. 
 
 ### Stepwise evaluation of patients with tricuspid regurgitation (ESC/EACTS 2025, Figure 16)
 
-Topic `tr-intervention-thresholds` (draft) · ESC/EACTS VHD 2025, Figure 16, p. 4685 · 1 pathways
+Topic `tr-intervention-thresholds` (published) · ESC/EACTS VHD 2025, Figure 16, p. 4685 · 1 pathways
 
 1. ⇒ **Heart Team treatment recommendation** (Class I)
 
 ### Algorithm for integrating multiple parameters of TR severity
 
-Topic `tr-severity-grading` (draft) · ASE native regurgitation 2017, Figure 31, p. 352 · 7 pathways
+Topic `tr-severity-grading` (published) · ASE native regurgitation 2017, Figure 31, p. 352 · 7 pathways
 
 1. Does TR meet most specific criteria for mild or severe TR? **Yes, mild** ⇒ **Mild TR**
 2. Does TR meet most specific criteria for mild or severe TR? **No: minority of criteria or intermediate values (TR probably moderate)** → Perform VC measurement, and quantitative PISA method whenever possible. Result? **VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL** ⇒ **Mild TR**

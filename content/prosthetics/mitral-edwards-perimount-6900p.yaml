@@ -19,7 +19,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 24
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -39,7 +40,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 8
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -60,7 +62,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 16
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -80,7 +83,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -103,7 +107,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 35
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -123,7 +128,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 27
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -143,7 +149,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 27
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -163,7 +170,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 21
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -185,7 +193,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 83
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -205,7 +214,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 77
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -225,7 +235,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 63
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -245,7 +256,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 59
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -267,7 +279,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 42
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -287,7 +300,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 41
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -307,7 +321,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 34
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -327,7 +342,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 32
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -349,7 +365,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 16
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -369,7 +386,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 16
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -389,7 +407,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 15
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'
@@ -409,7 +428,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 15
         caveats:
           - 'Table 10 identifies 6900P, not source cover 7300TFX.'

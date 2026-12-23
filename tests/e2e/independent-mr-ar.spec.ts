@@ -76,7 +76,7 @@ test('V06 and V07: uncertain capacity and unconfirmed SPAP cannot lead to watchf
     .click();
   await steps(page, 'No', 'Yes — confirmed resting SPAP >50 mmHg');
   await expect(path(page).last()).toContainText('Class IIa');
-  await expect(path(page).last()).toContainText('Not yet clinically reviewed');
+  await expect(path(page).last()).not.toContainText('Not yet clinically reviewed');
 });
 
 test('V06 and V11: apparently asymptomatic severe AR has exercise assessment and separate aorta follow-up', async ({
@@ -126,7 +126,7 @@ test('V12: staged PCI is a distinct reassessment pathway; CABG remains separate'
 test('V13, V29, V30: notes are visible on the direct references', async ({ page }) => {
   await page.goto(MR_DIR + 'ventricular-secondary-mr-severity-grading/#pisa-timing');
   await expect(page.locator('#pisa-timing')).toContainText('whole-jet VTI');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await page.goto('reference-and-methodology/key-formulas/#pisa-limitations');
   await expect(page.locator('#pisa-limitations')).toContainText('21%');
   await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/#valvular-cut-offs');

@@ -36,7 +36,7 @@ describe('Pre-MVP audit: diastolic source conventions and special populations', 
     expect(note.text).toMatch(
       /population reference intervals, not diagnostic cut-offs.*Neither age stratum takes precedence/s,
     );
-    expect(topic('diastolic-parameters').status).toBe('draft');
+    expect(topic('diastolic-parameters').status).toBe('published');
   });
   it('Figure 2 artwork uses inclusive thresholds and preserves the strictly worded prose distinction', () => {
     const rows = block('diastolic-dysfunction-grading', 'reduced-relaxation');

@@ -19,7 +19,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -39,7 +40,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 1
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -62,7 +64,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 23
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -82,7 +85,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 17
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -104,7 +108,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 36
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -124,7 +129,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 22
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -146,7 +152,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 23
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -166,7 +173,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 25
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -188,7 +196,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'
@@ -209,7 +218,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 5
         caveats:
           - 'Table 9 includes mitral and double-valve replacement; source cover 7300TFX is not the measured model.'

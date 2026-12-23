@@ -131,8 +131,8 @@ describe('Independent clinical validation: right heart and congenital defects', 
     });
     expect([40, 41, 42].map((v) => v / 10)).toEqual([4, 4.1, 4.2]);
     expect(JSON.stringify(block('rv-dimensions', 'rv-standard-comparison'))).toContain('not interval dilatation');
-    expect(topic('rv-dimensions').status).toBe('draft');
-    expect(topic('rv-dimensions').lastReviewed).toBeUndefined();
+    expect(topic('rv-dimensions').status).toBe('published');
+    expect(topic('rv-dimensions').lastReviewed).toBe('2026-12-23');
   });
   it('V27: cyanotic CHD with absent TR jet retains congenital assessment and no-closure rule', () => {
     const n = block('eisenmenger-and-chd-associated-pah', 'adult-chd-assessment');

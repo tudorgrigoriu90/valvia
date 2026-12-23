@@ -6,7 +6,8 @@ parent: stress-echocardiography
 order: 3
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [diastolic-stress-echocardiography]
 blocks:
   - id: normal-test

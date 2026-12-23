@@ -6,7 +6,8 @@ parent: tricuspid-valve-disease
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: quantitative-grading
     type: grading-table
@@ -55,7 +56,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'The integration algorithm (Figure 31, p. 352) prints severe EROA as >0.4 cm² and moderate as 0.2–0.4 cm²: at exactly 0.40 cm² (40 mm²) the two differ. Do not grade from EROA alone at this boundary; awaiting clinical review.'
+          - 'The integration algorithm (Figure 31, p. 352) prints severe EROA as >0.4 cm² and moderate as 0.2–0.4 cm²: at exactly 0.40 cm² (40 mm²) the two differ. Do not grade from EROA alone at this boundary; verify the original source.'
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -362,7 +363,7 @@ blocks:
           detail: >-
             Clinical experience in quantitation of TR is much less than that with mitral and aortic regurgitation.
             Boundary: Table 14 (p. 350) grades EROA ≥0.40 cm² as severe, this figure >0.4 cm²; at exactly 0.40 cm² the
-            two differ, so do not grade from EROA alone (awaiting clinical review).
+            two differ, so do not grade from EROA alone (verify the original source).
           branches:
             - { label: 'VC width <0.3 cm, EROA <0.2 cm², RVol <30 mL', to: mild }
             - { label: 'VC width 0.3–0.69 cm, EROA 0.2–0.4 cm², RVol 30–44 mL', to: moderate }
@@ -384,8 +385,7 @@ blocks:
           right atrium; RV, right ventricle; RVol, regurgitant volume; VC, vena contracta.
         - >-
           VC width for severe TR is printed as ≥0.7 cm in the figure (its text layer reads >0.7 cm); the moderate range
-          ends at 0.69 cm. Severe EROA is printed as >0.4 cm² while the moderate range ends at 0.4 cm²; flagged for
-          clinical review against Table 14 (p. 350), the grading table on this page.
+          ends at 0.69 cm. Severe EROA is printed as >0.4 cm² while the moderate range ends at 0.4 cm²; compare against Table 14 (p. 350), the grading table on this page.
         - >-
           In the figure the indeterminate box stands beside the flow; Valvia offers it as an answer to the first question
           and to the quantitation step.

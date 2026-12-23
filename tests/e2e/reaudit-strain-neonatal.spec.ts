@@ -7,7 +7,7 @@ test('B10 quality gates remain visible at direct GLS and apical-sparing links, i
   await expect(page.locator('#lv-strain-quality')).toContainText(
     'Three failed segments do not automatically invalidate or validate',
   );
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('#lv-gls')).toBeVisible();
   await expect(page.locator('#lv-strain-quality')).toBeVisible();

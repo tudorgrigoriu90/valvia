@@ -10,7 +10,7 @@ function valve(id: string) {
   return found;
 }
 
-describe('V23 – clinically unreviewed but source-verified Mayr discharge cohort', () => {
+describe('V23 – SME-reviewed source-verified Mayr discharge cohort', () => {
   const magna = valve('aortic-edwards-magna-ease-3300tfx');
   const expected = [
     ['19', '1.08 ± 0.04', 2],
@@ -31,7 +31,7 @@ describe('V23 – clinically unreviewed but source-verified Mayr discharge cohor
     expect(eoa.citation.locator).toMatchObject({ table: '3', page: '4109' });
     expect(observations.every((entry) => entry.studyObservation?.groupN === n)).toBe(true);
     expect(observations.every((entry) => entry.studyObservation?.measurementN === undefined)).toBe(true);
-    expect(observations.every((entry) => entry.studyObservation?.reviewStatus === 'draft')).toBe(true);
+    expect(observations.every((entry) => entry.studyObservation?.reviewStatus === 'reviewed')).toBe(true);
     expect(eoa.studyObservation?.visit).toBe('Discharge');
     if (size === '29') expect(eoa.sd).toBeUndefined();
   });
@@ -79,7 +79,7 @@ describe('V24 – supplemental evidence preserves visit and statistic', () => {
 describe('V25 – context of pulmonary obstruction flags', () => {
   const topic = bundle.topics.get('prosthetic-tricuspid-and-pulmonary-valves');
   it('preserves Table 15 valve-specific boundaries and all qualitative/serial domains', () => {
-    expect(topic?.status).toBe('draft');
+    expect(topic?.status).toBe('published');
     const check = topic?.blocks?.find((block) => block.id === 'pulmonary-stenosis-assessment');
     if (check?.type !== 'criteria-checklist') throw new Error('Missing checklist');
     const texts = check.criteria.map((criterion) => criterion.text).join(' ');

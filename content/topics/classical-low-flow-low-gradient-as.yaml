@@ -6,7 +6,8 @@ parent: aortic-stenosis
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 comparisonPresentation:
   mode: overview
   explanation: >-
@@ -522,12 +523,12 @@ blocks:
         - { id: severe, kind: outcome, text: Severe AS }
       notes:
         - >-
-          Valvia editorial adaptation pending clinical review: the reduced-EF low-flow route records dobutamine stress
+          Valvia editorial adaptation: the reduced-EF low-flow route records dobutamine stress
           and CT evidence separately, withholds a grade when they conflict, and preserves missing/non-diagnostic results.
           A normal-flow less-likely-severe interpretation requires preserved EF and compatible supplemental evidence.
           The ESC/EACTS 2025 thresholds are retained; the EACVI/ASE 2017 source conventions are not silently substituted.
         - >-
-          Valvia editorial adaptation pending clinical review: Figure 6 uses a conjunction of Vmax and mean PG to select its high-gradient arm. Section 8.2.1 (p. 4663) separately defines discordant high-gradient AS by mean PG ≥40 mmHg and AVA >1 cm². The preview separates mixed velocity/gradient patterns, checks measurement validity and reversible high flow, and withholds a grading conclusion when those conditions are unresolved. The source figure and prose should be clinically adjudicated together.
+          Valvia editorial adaptation: Figure 6 uses a conjunction of Vmax and mean PG to select its high-gradient arm. Section 8.2.1 (p. 4663) separately defines discordant high-gradient AS by mean PG ≥40 mmHg and AVA >1 cm². The preview separates mixed velocity/gradient patterns, checks measurement validity and reversible high flow, and withholds a grading conclusion when those conditions are unresolved. The source figure and prose should be clinically adjudicated together.
         - >-
           AS, aortic stenosis; AU, Agatston units; AV, aortic valve; AVA, aortic valve area; AVAi, AVA indexed to body
           surface area; AVCS, aortic valve calcium score; CCT, cardiac computed tomography; DSE, dobutamine stress

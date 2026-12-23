@@ -112,7 +112,7 @@ describe('Clinical re-audit B07–B09', () => {
       expect(acquisition.text).toContain(phrase);
     expect(acquisition.citation?.locator.page).toBe('8');
   });
-  it('retains draft clinical status on the five touched topics', () => {
+  it('records clinical approval on the five touched topics', () => {
     for (const id of [
       'endocarditis-diagnostic-criteria',
       'endocarditis-surgical-thresholds',
@@ -120,6 +120,6 @@ describe('Clinical re-audit B07–B09', () => {
       'hfpef-diagnosis',
       'ischaemia-and-viability-criteria',
     ])
-      expect(topic(id).status).toBe('draft');
+      expect(topic(id).status).toBe('published');
   });
 });

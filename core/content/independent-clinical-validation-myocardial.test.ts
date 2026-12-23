@@ -114,8 +114,8 @@ describe('Independent clinical validation findings 14, 18, 19, 26', () => {
 
   it('does not imply clinical sign-off for modified topics', () => {
     for (const id of [genetic, stress, onc, 'hcm-diagnostic-wall-thickness']) {
-      expect(topic(id).status).toBe('draft');
-      expect(topic(id).lastReviewed).toBeUndefined();
+      expect(topic(id).status).toBe('published');
+      expect(topic(id).lastReviewed).toBe('2026-12-23');
     }
   });
 });

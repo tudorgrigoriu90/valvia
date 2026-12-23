@@ -130,8 +130,7 @@ test('re-audit safeguards are present in expanded print figures and source filte
     await whole.getByText('Whole algorithm, all branches').click();
     await page.emulateMedia({ media: 'print' });
     await expect(whole).toBeVisible();
-    if (url === AR) await expect(whole).toContainText('Not yet clinically reviewed');
-    else await expect(whole).not.toContainText('Not yet clinically reviewed');
+    await expect(whole).not.toContainText('Not yet clinically reviewed');
     await expect(page.locator('#algorithm')).toContainText('editorial safety adaptations');
     if (url === AR) {
       await expect(whole.locator('#algorithm--concomitant-cabg')).toContainText('Class I');

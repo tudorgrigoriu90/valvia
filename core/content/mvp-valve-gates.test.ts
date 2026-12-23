@@ -14,8 +14,8 @@ function figure(id: string): Flowchart {
     expect(topic.status).toBe('published');
     expect(topic.lastReviewed).toBe('2026-12-23');
   } else {
-    expect(topic.status).toBe('draft');
-    expect(topic.lastReviewed).toBeUndefined();
+    expect(topic.status).toBe('published');
+    expect(topic.lastReviewed).toBe('2026-12-23');
   }
   const block = topic.blocks?.find((b) => b.id === 'algorithm');
   if (block?.type !== 'algorithm-reference' || !block.flowchart) throw new Error('Missing algorithm');

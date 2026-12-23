@@ -33,7 +33,7 @@ describe('SME issues 33–37 (December 2026)', () => {
     expect(pressure?.values).toBeUndefined();
     expect(ph?.citation.source).toBe('ase-2025-diastolic-function');
     expect(pressure?.citation.source).toBe('ase-2025-diastolic-function');
-    expect(topic('hfpef-diagnosis').status).toBe('draft');
+    expect(topic('hfpef-diagnosis').status).toBe('published');
   });
 
   it('organises major and minor criteria before classification and all three imaging algorithms (issue 35)', () => {
@@ -77,7 +77,7 @@ describe('SME issues 33–37 (December 2026)', () => {
     expect(walkPath(cied.flowchart, [1, 2]).current.id).toBe('still-possible');
     expect(walkPath(cied.flowchart, [1, 3]).current.id).toBe('assessment-incomplete');
     expect(walkPath(cied.flowchart, [3]).current.id).toBe('assessment-incomplete');
-    expect(topic('endocarditis-diagnostic-criteria').status).toBe('draft');
+    expect(topic('endocarditis-diagnostic-criteria').status).toBe('published');
   });
 
   it('already supports a non-surgical alternative with explicit additional review (issue 36)', () => {
@@ -85,7 +85,7 @@ describe('SME issues 33–37 (December 2026)', () => {
     if (timing.type !== 'algorithm-reference' || timing.flowchart === undefined) throw new Error('No timing tree');
     expect(timing.flowchart.parallelStart?.exclusiveTarget).toBe('other-surgical-indication');
     expect(walkPath(timing.flowchart, [5, 1]).current.id).toBe('surveillance');
-    expect(topic('endocarditis-surgical-thresholds').status).toBe('draft');
+    expect(topic('endocarditis-surgical-thresholds').status).toBe('published');
   });
 
   it('renders the ESC echocardiography role as individual recommendations and retains SME-approved CIED details (issue 37)', () => {

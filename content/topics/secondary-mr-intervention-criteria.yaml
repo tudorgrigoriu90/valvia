@@ -6,7 +6,8 @@ parent: mitral-regurgitation
 order: 6
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: teer-outcome-criteria
     type: criteria-checklist
@@ -316,7 +317,7 @@ blocks:
         - id: formal-class-i
           kind: decision
           text: 'Formal Class I population confirmed: haemodynamically stable, LVEF <50%, persistent severe symptomatic ventricular SMR after optimised therapy and CRT if indicated?'
-          detail: Table 7 includes 50%; formal Recommendation Table 7 requires below 50%. Valvia clarification pending clinical review.
+          detail: Table 7 includes 50%; formal Recommendation Table 7 requires below 50%. Valvia clarification; verify the original guideline.
           branches:
             - label: Confirmed
               to: teer-class-i

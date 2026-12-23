@@ -4,7 +4,7 @@ test('A15 and A16 retain complications in the direct perioperative and arterial-
   await page.goto('cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#pre-implant');
   await expect(page.locator('#peri-implant-shunt')).toContainText('negative preimplantation study does not exclude');
   await expect(page.locator('#peri-implant-shunt')).toContainText('Unexplained hypoxaemia after LVAD activation');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await page.goto('congenital-heart-disease-paediatric-and-adult/transposition/#after-arterial-switch');
   await expect(page.locator('#after-arterial-switch')).toContainText(
     'Normal branch velocities alone do not exclude coronary',
@@ -46,5 +46,5 @@ test('A18 and A21 display iASD escalation and nonexclusive M-TEER source boundar
     'small, uncomplicated left-to-right shunt',
   );
   await expect(page.locator('#iatrogenic-atrial-septal-defect')).toContainText('especially with new hypoxaemia');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });

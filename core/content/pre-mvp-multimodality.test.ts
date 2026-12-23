@@ -120,7 +120,7 @@ describe('Pre-MVP multimodality safety and source boundaries', () => {
       expect(v.caveats?.join(' ')).toContain('exactly 10 mm fits neither printed band');
     }
   });
-  it('retains the draft clinical status of every amended topic', () => {
+  it('records the clinical approval of every amended topic', () => {
     for (const id of [
       'left-ventricular-assist-devices',
       'transposition',
@@ -129,8 +129,8 @@ describe('Pre-MVP multimodality safety and source boundaries', () => {
       'tee-after-transcatheter-interventions',
       'genetic-cardiomyopathies-multimodality',
     ]) {
-      expect(topic(id).status).toBe('draft');
-      expect(topic(id).lastReviewed).toBeUndefined();
+      expect(topic(id).status).toBe('published');
+      expect(topic(id).lastReviewed).toBe('2026-12-23');
     }
   });
 });

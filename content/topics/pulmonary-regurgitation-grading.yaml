@@ -6,7 +6,8 @@ parent: pulmonary-valve-disease
 order: 1
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [repaired-tetralogy-of-fallot, prosthetic-tricuspid-and-pulmonary-valves]
 blocks:
   - id: doppler-grading
@@ -240,7 +241,7 @@ blocks:
           detail: Consider CMR for quantitation, particularly when significant PR may be suspected.
       notes:
         - >-
-          Valvia draft applicability adaptation: establish valve type and RVOT anatomy before following the native
+          Valvia applicability adaptation: establish valve type and RVOT anatomy before following the native
           Figure 35 process. Native PR thresholds and prosthetic PR schemes are not interchangeable.
         - >-
           CW, continuous wave; PA, pulmonary artery; PHT, pressure half-time; PR, pulmonary regurgitation; RF, regurgitant fraction; RV, right ventricle.

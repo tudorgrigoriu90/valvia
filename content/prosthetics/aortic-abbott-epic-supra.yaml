@@ -18,7 +18,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Very sparse'
@@ -37,7 +38,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Very sparse'
@@ -58,7 +60,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 20
         caveats:
           - 'Cohort mean'
@@ -76,7 +79,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 20
         caveats:
           - 'Cohort mean'
@@ -96,7 +100,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 22
         caveats:
           - 'Cohort mean'
@@ -114,7 +119,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 22
         caveats:
           - 'Cohort mean'
@@ -134,7 +140,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         caveats:
           - 'Small group'
@@ -153,7 +160,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         caveats:
           - 'Small group'
@@ -174,7 +182,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 1
         caveats:
           - 'Single observation'
@@ -193,7 +202,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '6 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 1
         caveats:
           - 'Single observation'

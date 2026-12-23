@@ -10,7 +10,7 @@ const topic = (slug: string): TopicNode =>
 const block = (slug: string, id: string) => topic(slug).blocks?.find((b) => b.id === id);
 
 describe('SME issues #38–52', () => {
-  it('retains the review ribbon on topics with new or altered clinical content', () => {
+  it('records clinical approval on the formerly draft topics', () => {
     for (const slug of [
       'aortic-stenosis-severity-grading',
       'classical-low-flow-low-gradient-as',
@@ -20,10 +20,10 @@ describe('SME issues #38–52', () => {
       'primary-mr-intervention-thresholds',
       'secondary-mr-intervention-criteria',
     ]) {
-      expect(topic(slug).status).toBe('draft');
+      expect(topic(slug).status).toBe('published');
     }
   });
-  it('marks only explicitly reviewed topics without intervening clinical changes as published', () => {
+  it('records the new full SME approval of all populated topics', () => {
     for (const slug of [
       'asymptomatic-severe-as',
       'tavi-imaging',
@@ -33,8 +33,8 @@ describe('SME issues #38–52', () => {
       expect(topic(slug)).toMatchObject({ status: 'published', lastReviewed: '2026-12-23' });
     }
     for (const slug of ['tavi-for-aortic-regurgitation', 'ventricular-secondary-mr-severity-grading']) {
-      expect(topic(slug).status).toBe('draft');
-      expect(topic(slug).lastReviewed).toBeUndefined();
+      expect(topic(slug).status).toBe('published');
+      expect(topic(slug).lastReviewed).toBe('2026-12-23');
     }
   });
   it('preserves endpoint context on the discordant AS page', () => {

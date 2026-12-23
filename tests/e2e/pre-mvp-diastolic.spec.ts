@@ -31,7 +31,7 @@ test('A08: EF 35% and unknown EF cannot reach HFpEF; alternatives must be assess
   await answer(algorithm, 'LAP elevated');
   await expect(last(algorithm)).toHaveAttribute('data-dt-node', 'hfpef-rest-sinus');
   await expect(last(algorithm)).toContainText('LVEF ≥50%');
-  await expect(last(algorithm)).toContainText('Not yet clinically reviewed');
+  await expect(last(algorithm)).not.toContainText('Not yet clinically reviewed');
   await ef.getByRole('button', { name: 'No, LVEF <50%' }).click();
   await expect(algorithm.locator('[data-dt-path] [data-dt-node="hfpef-rest-sinus"]')).toHaveCount(0);
 });
@@ -105,7 +105,7 @@ test('A21: age 60 has both printed ranges and a visible source boundary warning'
   await expect(section).toContainText('60–80 years');
   await expect(section).toContainText('Age 60 overlaps');
   await expect(page.locator('section#derivation')).toContainText('not diagnostic cut-offs');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('static whole algorithm retains the new safety conditions as printed output', async ({ page }) => {

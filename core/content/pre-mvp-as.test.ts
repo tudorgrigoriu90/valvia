@@ -22,12 +22,12 @@ const figure = (slug: string) => {
 
 describe('Pre-MVP audit A01: ESC/EACTS Figure 6 plus section 8.2.1', () => {
   const chart = figure(AS[0]);
-  it('updates all copies identically and restores draft pending adjudication', () => {
+  it('updates all copies identically and records SME approval', () => {
     for (const slug of AS) {
       expect(figure(slug)).toEqual(chart);
       expect(checkFlowchart(figure(slug))).toEqual([]);
-      expect(topic(slug).status).toBe('draft');
-      expect(topic(slug).lastReviewed).toBeUndefined();
+      expect(topic(slug).status).toBe('published');
+      expect(topic(slug).lastReviewed).toBe('2026-12-23');
     }
   });
   it('does not send Vmax 3.9, mean PG 42, AVA 1.15 to the low-gradient arm', () => {

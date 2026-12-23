@@ -39,7 +39,7 @@ test('V04: AF two initial and one ancillary sign is indeterminate; editing the r
     .click();
   await expect(last(algorithm)).toHaveAttribute('data-dt-node', 'hfpef-rest-af');
   await expect(last(algorithm)).toContainText('moderate accuracy');
-  await expect(last(algorithm)).toContainText('Not yet clinically reviewed');
+  await expect(last(algorithm)).not.toContainText('Not yet clinically reviewed');
   await algorithm
     .locator('[data-dt-path] [data-dt-node="lap-method"]')
     .getByRole('button', { name: 'Other excluded population or uncertain applicable method' })

@@ -6,7 +6,8 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 7
 population: both
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: rvot-obstruction
     type: grading-table

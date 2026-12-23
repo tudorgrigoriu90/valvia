@@ -6,7 +6,8 @@ parent: prosthetic-aortic-valve
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [bioprosthetic-valve-dysfunction]
 blocks:
   - id: all-aortic-prostheses
@@ -135,7 +136,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Flow dependent; valid with normal stroke volume (50–90 mL) and flow rate (200–300 mL/s).
-          - Table 5 prints 3–4 m/s and ≥4 m/s in adjacent grades. At exactly 4.00 m/s the boundary is ambiguous; no single grade is assigned here pending clinical review.
+          - Table 5 prints 3–4 m/s and ≥4 m/s in adjacent grades. At exactly 4.00 m/s the boundary is ambiguous; no single grade is assigned here because the source boundary remains ambiguous.
         citation:
           source: ase-2024-prosthetic-valves
           locator:

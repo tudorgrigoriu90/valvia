@@ -39,8 +39,8 @@ describe('Clinical re-audit B10, B17 and B18 source reliability and boundary saf
       ['restrictive-cardiomyopathy-and-amyloidosis', 'apical-sparing', 'apical-pattern-quality'],
       ['ctrcd-definitions', 'strain-surveillance', 'serial-strain-quality'],
     ] as const) {
-      expect(topic(id).status).toBe('draft');
-      expect(topic(id).lastReviewed).toBeUndefined();
+      expect(topic(id).status).toBe('published');
+      expect(topic(id).lastReviewed).toBe('2026-12-23');
       for (const v of block(id, key).values ?? []) {
         expect(v.caveats?.join(' ')).toMatch(/more than three.*uninterpretable/i);
       }

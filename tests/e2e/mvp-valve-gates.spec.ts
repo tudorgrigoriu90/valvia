@@ -25,7 +25,7 @@ test('C02 independently planned mitral surgery in severe AR and CABG together re
   );
   await expect(card(page, 'concomitant-cabg-valve')).toContainText('Class I');
   await expect(card(page, 'concomitant-cabg-valve')).toContainText('Level C');
-  await expect(card(page, 'concomitant-cabg-valve')).toContainText('Not yet clinically reviewed');
+  await expect(card(page, 'concomitant-cabg-valve')).not.toContainText('Not yet clinically reviewed');
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'concomitant-review');
   await card(page, 'concomitant-surgery')
     .getByRole('button', { name: 'None of the three operations planned (including catheter-only)', exact: true })
@@ -105,7 +105,7 @@ test('C05 moderate TR with and without independently planned left-sided surgery'
   await card(page, 'left-sided').getByRole('button', { name: 'Yes', exact: true }).click();
   await select(page, 'Moderate primary or secondary TR');
   await expect(path(page).last()).toContainText('Class IIa');
-  await expect(path(page).last()).toContainText('Not yet clinically reviewed');
+  await expect(path(page).last()).not.toContainText('Not yet clinically reviewed');
   await card(page, 'left-sided').getByRole('button', { name: 'No', exact: true }).click();
   await select(page, 'Severe secondary TR', 'No', 'No', 'Yes', 'No');
   await expect(

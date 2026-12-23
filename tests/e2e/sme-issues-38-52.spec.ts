@@ -8,8 +8,8 @@ test('approved topic hides page/site draft ribbon but retains review date and si
   await expect(page.locator('.review-banner')).toHaveCount(0);
   await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await page.goto(`${arPath}tavi-for-aortic-regurgitation/`);
-  await expect(page.locator('.review-banner')).toBeVisible();
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-banner')).toHaveCount(0);
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('source discrepancies appear once at the top and retain row markers', async ({ page }) => {
@@ -36,7 +36,7 @@ test('SMR context does not show a false discrepancy and retains single-predictor
   await page.goto(`${mrPath}secondary-mr-intervention-criteria/`);
   await expect(page.locator('#teer-outcome-criteria li')).toHaveCount(11);
   await expect(page.locator('#other-table-7-criteria')).toContainText('without a weighted score');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('ESC AR Figure 4 includes modality-specific values and remains a reference overview', async ({ page }) => {

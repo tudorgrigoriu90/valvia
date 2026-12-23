@@ -7,7 +7,7 @@ test('V23: all six Mayr EOA discharge observations carry correct group counts, d
   page,
 }) => {
   await page.goto(`${CATALOGUE}aortic/bioprosthetic/edwards/magna-ease-3300tfx/`);
-  await expect(page.getByText('Not yet clinically reviewed', { exact: true })).toBeVisible();
+  await expect(page.getByText('Supplemental study observations reviewed by SME', { exact: true })).toBeVisible();
   await expect(page.getByText(/Participant-level overlap is unknown/)).toBeVisible();
   for (const [size, value, n] of [
     [19, '1.08 ± 0.04', 2],

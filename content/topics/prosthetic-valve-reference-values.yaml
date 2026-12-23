@@ -6,7 +6,8 @@ parent: prosthetic-valves-and-valve-interventions
 order: 0
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: catalogue
     type: prosthetic-catalogue

@@ -29,7 +29,7 @@ const SUMMARY =
 const RULES = [
   'When you quote a value, name its source as Valvia shows it: society, document, year and table or figure.',
   'Separately labelled supplemental prosthetic catalogue studies and manufacturer instructions are study observations with individual review status, not society-endorsed normal reference limits or thresholds. Cite exact model, cohort, visit, statistic, limitations and original source; do not infer patient-prosthesis mismatch.',
-  'Some content is still a draft, not yet clinically reviewed by the subject-matter expert. Check each topic’s review status and tell the user to verify every value against the original guideline.',
+  'Check each topic’s review status: content marked not yet clinically reviewed is a draft. Newly amended clinical material requires renewed SME review. Always tell the user to verify every value against the original guideline.',
   'Values normally use units exactly as published; for an explicitly labelled equivalent, preserve the original and displayed units, conversion, and source. Do not convert silently.',
   'Where societies disagree, both values are shown: report both rather than picking one.',
   'Valvia is an educational reference aid, not validated to direct individual care. Interactive pathways display source-based grades and recommendation classes; do not present any output as a patient-specific diagnosis or treatment advice.',

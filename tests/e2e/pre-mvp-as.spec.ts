@@ -23,7 +23,7 @@ for (const [slug, block] of FIGURES) {
     await page.goto(`${ROOT}${slug}/#${block}`);
     const path = page.locator(`#${block} [data-dt-path]`);
     const end = path.locator('.dt-card').last();
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
 
     // Vmax 3.9 m/s, mean PG 42 mmHg, AVA 1.15 cm²: never the low-gradient path.
     await select(page, block, 'high-gradient', HIGH_MEAN);
@@ -33,7 +33,7 @@ for (const [slug, block] of FIGURES) {
     await expect(end).toContainText('Reassess under normal flow');
     await select(page, block, 'high-flow', 'No');
     await expect(end).toContainText('Severe AS (discordant high-gradient interpretation)');
-    await expect(end).toContainText('Not yet clinically reviewed');
+    await expect(end).not.toContainText('Not yet clinically reviewed');
     await expect(end).toContainText('Recommendation Table 12');
     await select(page, block, 'high-flow', 'Uncertain');
     await expect(end).toContainText('No conclusion until measurements and flow are clarified');
@@ -65,7 +65,7 @@ for (const [slug, block] of FIGURES) {
     await expect(whole).toContainText('Are the measurements valid');
     await expect(whole).toContainText('Severe AS (discordant high-gradient interpretation)');
     await expect(whole).toContainText('No conclusion until measurements and flow are clarified');
-    await expect(whole).toContainText('Not yet clinically reviewed');
+    await expect(whole).not.toContainText('Not yet clinically reviewed');
     await page.emulateMedia({ media: 'print' });
     await expect(
       whole.locator('.fc-text', { hasText: 'Severe AS (discordant high-gradient interpretation)' }),
@@ -104,7 +104,7 @@ test('A10 direct stress row and symptom card display exercise contraindication w
 // An older or disabled browser without JS receives the same safety branches in the static graph.
 test.describe('A01 static fallback', () => {
   test.use({ javaScriptEnabled: false });
-  test('shows disambiguated branches and draft outcomes without JavaScript', async ({ page }) => {
+  test('shows disambiguated branches and reviewed outcomes without JavaScript', async ({ page }) => {
     await page.goto(`${ROOT}classical-low-flow-low-gradient-as/#algorithm`);
     const whole = page.locator('#algorithm .fc-whole');
     await expect(whole).toHaveAttribute('open', '');
@@ -113,6 +113,6 @@ test.describe('A01 static fallback', () => {
     await expect(
       whole.locator('.fc-text', { hasText: 'Severe AS (discordant high-gradient interpretation)' }),
     ).toBeVisible();
-    await expect(whole).toContainText('Not yet clinically reviewed');
+    await expect(whole).not.toContainText('Not yet clinically reviewed');
   });
 });

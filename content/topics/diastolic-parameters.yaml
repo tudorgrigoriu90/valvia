@@ -6,7 +6,8 @@ parent: diastolic-function-and-filling-pressures
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: ase-scope
     type: note

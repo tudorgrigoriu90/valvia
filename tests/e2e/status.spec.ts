@@ -15,5 +15,6 @@ test('the content status page lists every root category with coverage and review
     await expect(table.getByRole('row', { name: new RegExp(root.replace(/[()&]/g, '\\$&')) })).toHaveCount(1);
   }
   await expect(table.getByRole('row', { name: /Valvular heart disease/ })).toContainText(/W1\s*\d+ \/ \d+/);
-  await expect(page.locator('.lead')).toContainText(/\d+ of \d+ topics have content/);
+  await expect(page.locator('.lead')).toContainText(/114 of \d+ topics have content/);
+  await expect(page.locator('.lead')).toContainText('114 reviewed, 0 in review, 0 draft.');
 });

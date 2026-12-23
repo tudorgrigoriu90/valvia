@@ -84,6 +84,6 @@ test('C10: equal invasive exercise mPAP/CO slopes with different PAWP/CO slopes 
     await expect(
       page.locator(topic === 'exercise-echo-in-ph' ? '#exercise-ase-phenotype' : '#exercise-ase-context'),
     ).toContainText('3.0–3.5 mmHg·min/L');
-    await expect(page.locator('.review-banner')).toContainText('Not yet clinically reviewed');
+    await expect(page.locator('.review-banner')).toHaveCount(0);
   }
 });

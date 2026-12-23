@@ -6,7 +6,8 @@ parent: diastolic-function-and-filling-pressures
 order: 4
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [diastolic-stress-test]
 blocks:
   - id: ase-scope

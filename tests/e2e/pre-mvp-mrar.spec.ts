@@ -24,7 +24,7 @@ async function end(page: Page, node: string, clinicalClass?: string) {
   await expect(card).toHaveAttribute('data-dt-state', 'end');
   if (clinicalClass) {
     await expect(card.locator('.dt-badge:not(.dt-badge--draft)')).toHaveText(clinicalClass);
-    await expect(card.locator('.dt-badge--draft')).toHaveText('Not yet clinically reviewed');
+    await expect(card.locator('.dt-badge--draft')).toHaveCount(0);
   } else {
     await expect(card.locator('.dt-badge:not(.dt-badge--draft)')).toHaveCount(0);
   }
@@ -137,7 +137,7 @@ test('A06: ESC source filtering and print display preserve the conditional TAVI 
   await expect(result).toBeVisible();
   await expect(result).toContainText('surgical ineligibility established by the Heart Team');
   await expect(result).toContainText('suitable anatomy');
-  await expect(result).toContainText('Not yet clinically reviewed');
+  await expect(result).not.toContainText('Not yet clinically reviewed');
 });
 
 test.describe('A05–A07: same safety conditions in the no-JavaScript static figures', () => {
@@ -155,7 +155,7 @@ test.describe('A05–A07: same safety conditions in the no-JavaScript static fig
     await expect(card).toBeVisible();
     await expect(card).toContainText('AF attributable to MR');
     await expect(card).toContainText('Class IIa');
-    await expect(card).toContainText('Not yet clinically reviewed');
+    await expect(card).not.toContainText('Not yet clinically reviewed');
   });
 
   test('AR static figure qualifies the TAVI and root preservation outcomes', async ({ page }) => {
@@ -167,12 +167,12 @@ test.describe('A05–A07: same safety conditions in the no-JavaScript static fig
     });
     await expect(vsarr).toBeVisible();
     await expect(vsarr).toContainText('durable preservation expected');
-    await expect(vsarr).toContainText('Not yet clinically reviewed');
+    await expect(vsarr).not.toContainText('Not yet clinically reviewed');
     await expect(whole(page).locator('#algorithm--tavi-anatomy')).toContainText('anatomy established to be suitable');
     const tavi = whole(page).locator('.fc-outcome', { has: page.getByText('TAVI may be considered', { exact: true }) });
     await expect(tavi).toBeVisible();
     await expect(tavi).toContainText('surgical ineligibility established by the Heart Team');
     await expect(tavi).toContainText('suitable anatomy');
-    await expect(tavi).toContainText('Not yet clinically reviewed');
+    await expect(tavi).not.toContainText('Not yet clinically reviewed');
   });
 });

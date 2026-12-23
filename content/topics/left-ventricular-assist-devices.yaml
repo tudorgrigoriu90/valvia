@@ -6,7 +6,8 @@ parent: cardiomyopathies-and-heart-failure
 order: 9
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: pre-implant
     type: threshold-list

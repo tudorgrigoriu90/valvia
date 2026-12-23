@@ -21,7 +21,7 @@ const end = (page: Page, block: string) => path(page, block).locator('.dt-card')
 for (const [slug, block] of cases) {
   test(`V02/V05 ${slug}: DSE/CT discordance and EF-dependent normal flow`, async ({ page }) => {
     await page.goto(`${asRoot}${slug}/#${block}`);
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
     await lowGradient(page, block);
 
     // Low-gradient AS with SVi 29, EF 35%, DSE peak AVA 1.15, SV +30%, CT 2400 AU (man).

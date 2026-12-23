@@ -48,11 +48,11 @@ const normal = [...rest, 'No, SVi >35 mL/m²'];
 
 describe.each(cases)('Independent validation V02/V05 (%s)', (slug, block) => {
   const flow = graph(slug, block);
-  it('keeps every copy equivalent and the altered topic draft', () => {
+  it('keeps every copy equivalent and the altered topic reviewed', () => {
     expect(flow).toEqual(graph(...cases[0]));
     expect(checkFlowchart(flow)).toEqual([]);
-    expect(topic(slug).status).toBe('draft');
-    expect(topic(slug).lastReviewed).toBeUndefined();
+    expect(topic(slug).status).toBe('published');
+    expect(topic(slug).lastReviewed).toBe('2026-12-23');
   });
 
   it('routes DSE AVA 1.15, gradient 31, SV +30%, male CT 2400 to discordance; reverse conflict also stops', () => {

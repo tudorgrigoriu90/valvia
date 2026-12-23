@@ -89,9 +89,9 @@ describe('B02 – PH probability never establishes urgency alone', () => {
     expect(revised.current.id).toBe('urgent-assessment');
     expect(revised.steps.some((step) => step.node.id === 'echo-follow-up')).toBe(false);
   });
-  it('cites warning signs and V/Q work-up and remains draft', () => {
+  it('cites warning signs and V/Q work-up and has recorded clinical review', () => {
     const p = topic('echo-probability-of-ph');
-    expect(p.status).toBe('draft');
+    expect(p.status).toBe('published');
     const vq = p.blocks?.find((block) => block.id === 'cteph-workup');
     expect(vq).toMatchObject({
       type: 'note',
@@ -140,7 +140,7 @@ describe('B11 – regional low-pressure tamponade caveats', () => {
     'records limitations and urgent additional imaging on %s',
     (slug) => {
       const p = topic(slug);
-      expect(p.status).toBe('draft');
+      expect(p.status).toBe('published');
       const note = p.blocks?.find((block) => ['atypical-signs', 'regional-compression'].includes(block.id));
       if (note?.type !== 'note') throw new Error('Missing atypical tamponade safety note');
       expect(note.text).toContain('low-pressure tamponade');

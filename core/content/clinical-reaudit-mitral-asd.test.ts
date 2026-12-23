@@ -29,9 +29,9 @@ const suitable = 'No — confirmed suitable and contraindications excluded';
 const noRisk = 'No — AF absent and no other qualifying risk factor';
 
 describe('B06: preserve asymptomatic rheumatic MS risk and PMC suitability', () => {
-  it('distinguishes Table 8 from Figure 14 and retains draft state', () => {
-    expect(ms.status).toBe('draft');
-    expect(ms.lastReviewed).toBeUndefined();
+  it('distinguishes Table 8 from Figure 14 and records clinical review', () => {
+    expect(ms.status).toBe('published');
+    expect(ms.lastReviewed).toBe('2026-12-23');
     expect(checkFlowchart(flow)).toEqual([]);
     expect(flow.notes?.join(' ')).toContain('Recommendation Table 8 (p. 4682)');
   });
@@ -122,7 +122,7 @@ describe('B15/B16: mixed valve disease and ASD anatomy boundaries', () => {
       expect(b.text).toContain('moderate MR');
       expect(b.text).toContain('more than mild MR');
       expect(b.citation?.locator.section).toContain('13.3.3');
-      expect(t.status).toBe('draft');
+      expect(t.status).toBe('published');
     }
     const mixed = topic('multiple-and-mixed-valve-disease').blocks?.find((b) => b.id === 'mixed-ms-mr');
     if (mixed?.type !== 'note') throw new Error('Missing mixed disease note');
@@ -153,7 +153,7 @@ describe('B15/B16: mixed valve disease and ASD anatomy boundaries', () => {
         expect(row.caveats?.join(' ')).toContain('normal pulmonary venous connections');
         expect(row.value).toBe(5);
       }
-      expect(t.status).toBe('draft');
+      expect(t.status).toBe('published');
     }
   });
 });

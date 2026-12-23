@@ -56,9 +56,10 @@ test('robots.txt admits every crawler and points to a sitemap of absolute page U
   for (const loc of locs.slice(0, 5)) expect((await request.get(`${baseURL ?? ''}${local(loc)}`)).status()).toBe(200);
 });
 
-test('the site banner states that content is not yet clinically reviewed', async ({ page }) => {
+test('the reviewed release omits the draft banner and retains the disclaimer', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('status')).toContainText('Not yet clinically reviewed');
+  await expect(page.locator('.review-banner')).toHaveCount(0);
+  await expect(page.getByRole('contentinfo')).toContainText('not validated to direct individual care');
 });
 
 test('follows the system dark mode', async ({ page }) => {

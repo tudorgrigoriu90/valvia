@@ -16,8 +16,8 @@ describe.each(['aortic', 'mitral'])('A11 prosthetic %s regurgitation', (valve) =
   const chart = block.flowchart;
   const end = (answers: number[]) => walkPath(chart, answers).current.id;
 
-  it('requires an adequate study before a grade is available, and retains draft status', () => {
-    expect(page.status).toBe('draft');
+  it('requires an adequate study before a grade is available, and has recorded clinical approval', () => {
+    expect(page.status).toBe('published');
     expect(checkFlowchart(chart)).toEqual([]);
     const traversals = explorePaths(chart);
     expect(traversals.deadEnds).toEqual([]);
@@ -66,7 +66,7 @@ describe('A14 and A21 source scope and boundaries', () => {
       if (block?.type !== 'threshold-list') throw new Error('Missing threshold list');
       return block.values;
     };
-    expect(page.status).toBe('draft');
+    expect(page.status).toBe('published');
     const bio = getValues('tricuspid-stenosis-bioprosthetic').find(
       (value) => value.parameter === 'tricuspid-mean-gradient',
     );
@@ -87,7 +87,7 @@ describe('A14 and A21 source scope and boundaries', () => {
     const page = topic('prosthetic-mitral-valve-obstruction-grading');
     const grading = page.blocks?.find((entry) => entry.id === 'stenosis-grading');
     if (grading?.type !== 'grading-table') throw new Error('Missing grading table');
-    expect(page.status).toBe('draft');
+    expect(page.status).toBe('published');
     expect(grading.values.filter((value) => value.parameter === 'mitral-peak-velocity')).toMatchObject([
       { operator: '<', value: 1.9 },
       { operator: 'range', min: 1.9, max: 2.5 },

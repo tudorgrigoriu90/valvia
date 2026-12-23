@@ -45,7 +45,7 @@ const AF_NOT_QUALIFYING = 'No: AF absent or unrelated to MR, resting SPAP ≤50 
 
 describe('pre-MVP A05 – AF attribution in primary MR', () => {
   it('uses the Table 6 scope on the isolated Class IIa route, not on the three-marker Class I rule', () => {
-    expect(MR.status).toBe('draft');
+    expect(MR.status).toBe('published');
     expect(checkFlowchart(MR_FLOW)).toEqual([]);
     const af = MR_FLOW.nodes.find((node) => node.id === 'af-spap');
     expect(af?.text).toBe('AF secondary to MR or SPAP at rest >50 mmHg?');
@@ -84,7 +84,7 @@ describe('pre-MVP A05 – AF attribution in primary MR', () => {
 
 describe('pre-MVP A06 – TAVI eligibility in severe AR', () => {
   it('requires confirmed Heart Team ineligibility and anatomy on every TAVI path', () => {
-    expect(AR.status).toBe('draft');
+    expect(AR.status).toBe('published');
     expect(checkFlowchart(AR_FLOW)).toEqual([]);
     const paths = everyPath(AR_FLOW).filter(({ end }) => end === 'tavi');
     expect(paths).toHaveLength(2); // symptoms at rest or unmasked with exercise

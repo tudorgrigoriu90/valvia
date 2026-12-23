@@ -20,7 +20,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 24
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -40,7 +41,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 24
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -60,7 +62,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 24
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -80,7 +83,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 24
         caveats:
           - 'Source term: dimensionless index (local VR); peak-velocity versus VTI method not specified in the source.'
@@ -101,7 +105,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 24
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -123,7 +128,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 66
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -143,7 +149,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 66
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -163,7 +170,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 66
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -183,7 +191,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 66
         caveats:
           - 'Source term: dimensionless index (local VR); peak-velocity versus VTI method not specified in the source.'
@@ -204,7 +213,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 66
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -226,7 +236,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 25
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -246,7 +257,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 25
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -266,7 +278,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 25
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -286,7 +299,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 25
         caveats:
           - 'Source term: dimensionless index (local VR); peak-velocity versus VTI method not specified in the source.'
@@ -307,7 +321,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 25
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -329,7 +344,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -350,7 +366,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -371,7 +388,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'
@@ -392,7 +410,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Source term: dimensionless index (local VR); peak-velocity versus VTI method not specified in the source.'
@@ -414,7 +433,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Study investigated haemolysis; selected transfemoral TAVR cohort imaged at discharge, not a fixed 30-day observation or a normal reference population.'

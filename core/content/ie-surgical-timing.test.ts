@@ -13,7 +13,7 @@ const graph = block.flowchart;
 
 describe('IE surgical timing adaptation (issue #36 and audit A02–A04/A09)', () => {
   it('keeps the ESC paths and only offers the adaptation after explicit None + No', () => {
-    expect(topic?.status).toBe('draft');
+    expect(topic?.status).toBe('published');
     const end = everyPath(graph).filter((path) => path.end === 'surveillance');
     expect(end).toEqual([{ answers: [5, 1], end: 'surveillance' }]);
     expect(walkPath(graph, [5]).complete).toBe(false);

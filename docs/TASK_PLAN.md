@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-142: Fossil Collar mark following CH-140–141 clinical engineering changes (clinical sign-off pending) |
+| Last completed | CH-143: SME approval recorded for clinical content revision 0190e10; future edits remain subject to review |
 | Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
@@ -119,22 +119,22 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 |---|---|---|---|---|
 | TS-03.0.1 | Content YAML templates + content guide (modelling, citing, units, history, modality, paediatric values) | 2 | done |  |
 | TS-03.0.2 | Content status page (per node: draft / in review / published; wave) | 2 | done |  |
-| FT-03.1 | 1 Chamber size & function (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME review pending; 1.1.4, 1.5, 1.8 need ESC/EACVI documents |
-| FT-03.2 | 2 Diastolic function & filling pressures (W1) | 5 | in progress | 5/5 leaves seeded as draft, SME review pending |
+| FT-03.1 | 1 Chamber size & function (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME approved current populated content; 1.1.4, 1.5, 1.8 need ESC/EACVI documents |
+| FT-03.2 | 2 Diastolic function & filling pressures (W1) | 5 | in progress | 5/5 leaves seeded as draft, SME approved current populated content |
 | FT-03.3 | 3.1 VHD: aortic valve (incl. TAVI considerations, AR TAVI) (W1) | 10 | in progress | AR and AS grading done (ASE/EACVI); AS 3.1.1.2–3.1.1.6 from ESC/EACTS 2025 done; AR intervention thresholds and TAVI for AR (ESC/EACTS 2025) done; 3.1.3 BAV pending |
 | FT-03.4 | 3.2 VHD: mitral valve (primary/secondary MR, TEER feasibility, repair likelihood, MS, MAC) (W1) | 10 | in progress | Primary MR (ASE 2017) done; MR 3.2.1 from ESC/EACTS 2025 done (TEER feasibility needs Supplementary Table S2, not supplied); MS and MAC (ESC/EACTS 2025) done |
 | FT-03.5 | 3.3–3.5 VHD: tricuspid, pulmonary, multiple & mixed (W1) | 5 | in progress | TR, PR, TS, PS done (ASE); TR criteria, mechanism, intervention and transcatheter notes (ESC/EACTS 2025) done; 3.5 multiple/mixed pending |
 | FT-03.6 | 3.6 VHD: infective endocarditis (W1) | 3 | done | ESC 2023 endocarditis (supplied PDF) |
-| FT-03.7 | 4.2–4.6 Prosthetic valves & valve interventions (grading, PPM, post-repair, BVD) (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME review pending; 4.2.4, 4.5.3, 4.6 need ESC/EACVI documents |
-| FT-03.8 | 4.1 Prosthetic valve reference values by model and size (W2) | 8 | in progress | Catalogue seeded as draft from ASE 2024 Tables A1–A9 (103 entries, CH-79 to CH-89, PO-9); SME questions in issue #13 |
+| FT-03.7 | 4.2–4.6 Prosthetic valves & valve interventions (grading, PPM, post-repair, BVD) (W1) | 8 | in progress | 9/12 leaves seeded as draft, SME approved current populated content; 4.2.4, 4.5.3, 4.6 need ESC/EACVI documents |
+| FT-03.8 | 4.1 Prosthetic valve reference values by model and size (W2) | 8 | in progress | Catalogue and supplemental observations reviewed; issue #13 closed; additions require fresh review |
 | FT-03.9 | 5 Pulmonary hypertension & right heart (W1) | 6 | in progress | Right heart (ASE 2025) done; PH definitions, echo probability, RV–PA coupling and exercise notes (ESC/ERS 2022) done; acute PE (ESC 2019 PDF not supplied) and paediatric PH pending |
 | FT-03.10 | 6 Cardiomyopathies & heart failure (W1) | 8 | in progress | HCM (ASE 2022) done; ESC 2023 HCM additions, DCM/NDLVC, ARVC, RCM, hypertrabeculation done; amyloidosis red flags, HF LVEF categories (ESC 2026 HF, not yet registered) pending |
 | FT-03.11 | 7 Pericardial disease (W1) | 3 | done | Pericardial (ASE 2013): 7.1-7.3 done; ESC 2025 effusion size, 7.4 pericarditis criteria and algorithms done |
-| FT-03.12 | 8 Congenital heart disease, paediatric & adult (W2) | 10 | in progress | 5/15 leaves seeded as draft, SME review pending; ten leaves need ESC/ASE CHD documents not yet obtained |
-| FT-03.13 | 15 Paediatric echocardiography (normal values, function, PH, cardiomyopathies) (W2) | 8 | in progress | 3/6 leaves seeded as draft, SME review pending; 15.2–15.4 need cited z-score datasets or ESC documents |
-| FT-03.14 | 9 Stress echocardiography (W2) | 5 | in progress | 6/6 leaves seeded as draft, SME review pending |
-| FT-03.15 | 10 Aortic disease (W2) | 3 | in progress | 2/3 leaves seeded as draft, SME review pending; 10.2 needs an ESC document |
-| FT-03.16 | 11 Cardio-oncology (W2) | 3 | in progress | 2/2 leaves seeded as draft, SME review pending |
+| FT-03.12 | 8 Congenital heart disease, paediatric & adult (W2) | 10 | in progress | 5/15 leaves seeded as draft, SME approved current populated content; ten leaves need ESC/ASE CHD documents not yet obtained |
+| FT-03.13 | 15 Paediatric echocardiography (normal values, function, PH, cardiomyopathies) (W2) | 8 | in progress | 3/6 leaves seeded as draft, SME approved current populated content; 15.2–15.4 need cited z-score datasets or ESC documents |
+| FT-03.14 | 9 Stress echocardiography (W2) | 5 | in progress | 6/6 leaves seeded as draft, SME approved current populated content |
+| FT-03.15 | 10 Aortic disease (W2) | 3 | in progress | 2/3 leaves seeded as draft, SME approved current populated content; 10.2 needs an ESC document |
+| FT-03.16 | 11 Cardio-oncology (W2) | 3 | in progress | 2/2 leaves seeded as draft, SME approved current populated content |
 | FT-03.17 | 12 Cardiac masses & embolic sources (W2) | 3 | done | EACVI 2021 embolic sources (supplied PDF) |
 | FT-03.18 | 13 Special populations (W2) | 3 | todo | 0/3 leaves with own values; 13.2 Athletes points to 6.8 (pointer page, CH-67); 13.1 pregnancy needs the ESC 2025 pregnancy PDF; 13.3 points to 1.8, which is still empty |
 | FT-03.19 | 14 Reference & methodology (glossary, units, DuBois BSA, formulas) (W1) | 2 | done | CH-60 to CH-64; BSA convention open as SME question F8 |
@@ -716,3 +716,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-140 | Record 14 outstanding SME issue approvals; source-scoped review status for approved prosthetic observations; retain draft where changed again | `CH-140: record SME approvals and prosthetic source policy` |
 | 2026-12-23 | CH-141 | Independent clinical validation V01–V30: 4 release gates, 26 further corrections; 38 substantively amended topics remain draft; source-led disposition | `CH-141: independent clinical validation` |
 | 2026-12-23 | CH-142 | Selected Fossil Collar nummulite-inspired rim replaces logo in header, app icon and social preview; established colours and valve preserved | `CH-142: adopt Fossil Collar brand mark` |
+
+| 2026-12-23 | CH-143 | Record the clinical owner’s full approval of revision 0190e10: all 114 populated topics and current prosthetic observations reviewed; conditional future draft ribbons and educational-use disclaimer retained | `CH-143: record full SME clinical approval` |

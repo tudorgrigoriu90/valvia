@@ -20,20 +20,22 @@ test('C08 HCM model eligibility and non-exercise gradient caveat at direct URLs'
   await expect(page.locator('#scd-model-eligibility')).toContainText('16-year-old uses HCM Risk-SCD');
 });
 
-test('C11 LV serial comparison caveats and RA method labels appear in draft reference pages', async ({ page }) => {
+test('C11 LV serial comparison caveats and RA method labels appear in clinically reviewed reference pages', async ({
+  page,
+}) => {
   for (const [slug, anchor] of [
     ['lv-dimensions-and-volumes', 'normal-values-2d'],
     ['lv-global-systolic-function', 'lvef-grading'],
   ] as const) {
     await page.goto(`chamber-size-and-function/left-ventricle/${slug}/#${anchor}`);
-    await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
     await expect(page.locator('#lv-acquisition-context')).toContainText('enhanced, complete views');
     await expect(page.locator('#lv-acquisition-context')).toContainText('establish comparability');
     await expect(page.locator(`#${anchor}`)).toContainText('unenhanced reference datasets');
     await expect(page.getByRole('link', { name: /Contrast echocardiography/ }).last()).toBeVisible();
   }
   await page.goto('chamber-size-and-function/right-atrium/#ra-size-grading');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await expect(page.locator('#ra-acquisition-context')).toContainText(
     '31 mL/m² is mildly enlarged by the disk method but normal by the area-length method',
   );

@@ -196,7 +196,7 @@ describe('B05: indication and mode classes are independent', () => {
         .current,
     ).toMatchObject({ id: 'mode-review', stop: true });
   });
-  it('all amended pages remain draft with valid graphs', () => {
+  it('all amended pages have recorded clinical review and valid graphs', () => {
     expect(checkFlowchart(ar)).toEqual([]);
     expect(checkFlowchart(as)).toEqual([]);
     for (const id of ['asymptomatic-severe-as', 'tavi-imaging']) {
@@ -204,8 +204,8 @@ describe('B05: indication and mode classes are independent', () => {
       expect(topic(id).lastReviewed).toBe('2026-12-23');
     }
     for (const id of ['aortic-regurgitation-intervention-thresholds', 'paradoxical-low-flow-low-gradient-as']) {
-      expect(topic(id).status).toBe('draft');
-      expect(topic(id).lastReviewed).toBeUndefined();
+      expect(topic(id).status).toBe('published');
+      expect(topic(id).lastReviewed).toBe('2026-12-23');
     }
   });
 });

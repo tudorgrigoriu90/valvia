@@ -96,7 +96,7 @@ describe('MVP audit C09 and C12: VA ECMO / continuous-flow LVAD safety', () => {
     expect(method.text).toMatch(/Integrate with valve imaging, other Doppler findings and haemodynamics/);
     expect(method.text).toMatch(/Neither criterion alone should direct pump adjustment/);
     expect(method.citation).toMatchObject({ source: 'ase-2024-lvad-tmcs', locator: { figure: '30' } });
-    expect(topic.status).toBe('draft');
-    expect(topic.lastReviewed).toBeUndefined();
+    expect(topic.status).toBe('published');
+    expect(topic.lastReviewed).toBe('2026-12-23');
   });
 });

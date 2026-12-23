@@ -179,7 +179,7 @@ describe('Independent audit V01, V06–07, V11–13, V29–30', () => {
     );
   });
 
-  it('revised previously reviewed content is draft', () => {
+  it('revised previously reviewed content has renewed SME approval', () => {
     for (const slug of [
       MR,
       AR,
@@ -190,8 +190,8 @@ describe('Independent audit V01, V06–07, V11–13, V29–30', () => {
       'exercise-echo-in-mr',
       'exercise-echo-in-valvular-disease',
     ]) {
-      expect(topic(slug).status).toBe('draft');
-      expect(topic(slug).lastReviewed).toBeUndefined();
+      expect(topic(slug).status).toBe('published');
+      expect(topic(slug).lastReviewed).toBe('2026-12-23');
     }
   });
 });

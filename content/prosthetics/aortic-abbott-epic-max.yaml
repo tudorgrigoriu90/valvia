@@ -17,7 +17,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early post-implant sample mean'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           implantedN: 5
         caveats:
           - 'Raw sample mean for 19 mm due to small subgroup; not a model estimate (Methods).'
@@ -39,7 +40,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early post-implant estimate'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           implantedN: 36
         caveats:
           - 'Regression-model estimate, not a raw observed group mean.'
@@ -61,7 +63,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early post-implant estimate'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           implantedN: 88
         caveats:
           - 'Regression-model estimate, not a raw observed group mean.'
@@ -83,7 +86,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Early post-implant estimate'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           implantedN: 68
         caveats:
           - 'Regression-model estimate, not a raw observed group mean.'

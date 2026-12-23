@@ -89,7 +89,7 @@ describe.each(['aortic', 'mitral'])('B14 prosthetic %s jet origin', (valve) => {
   const slug = `prosthetic-${valve}-valve-regurgitation-grading`;
   const chart = graph(slug, 'integration-algorithm');
   it('separates normal model-specific jets and PVL with haemolysis from grading', () => {
-    expect(topic(slug).status).toBe('draft');
+    expect(topic(slug).status).toBe('published');
     expect(checkFlowchart(chart)).toEqual([]);
     expect(walkPath(chart, [3]).current).toMatchObject({ id: 'physiological-jets', stop: true });
     expect(walkPath(chart, [4]).current).toMatchObject({ id: 'pvl-evaluation', stop: true });

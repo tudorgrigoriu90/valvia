@@ -19,7 +19,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 10
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -38,7 +39,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 10
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -59,7 +61,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 18
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -78,7 +81,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 18
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -99,7 +103,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 45
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -118,7 +123,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 44
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -139,7 +145,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 37
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -158,7 +165,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 36
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -179,7 +187,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 12
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -198,7 +207,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 12
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -219,7 +229,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 2
         caveats:
           - 'Exact subgroup; combined cohort overlaps'
@@ -239,7 +250,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 2
         caveats:
           - 'Exact subgroup; combined cohort overlaps'

@@ -29,7 +29,7 @@ test('category pages only list children that have content', async ({ page }) => 
   await expect(page.getByRole('link', { name: /Mitral valve disease/ })).toBeVisible();
   await page.getByRole('link', { name: /Multiple & mixed valve disease/ }).click();
   await expect(page.locator('#mixed-as-ar')).toBeVisible();
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('nodes without content have no page', async ({ request }) => {

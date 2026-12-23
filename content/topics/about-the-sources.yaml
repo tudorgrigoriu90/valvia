@@ -6,14 +6,15 @@ parent: reference-and-methodology
 order: 3
 population: both
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: sources
     type: note
     ageApplicability: both
     tag: METH
     title: Which documents are used
-    text: 'Guideline content uses ESC/EACVI and ASE documents, plus cited paediatric reference datasets. The separately labelled draft prosthetic catalogue also contains independently checked primary studies and manufacturer instructions; these observations are not society-endorsed reference limits or cutoffs. Each value identifies its source, year, and available table, figure, section or page locator.'
+    text: 'Guideline content uses ESC/EACVI and ASE documents, plus cited paediatric reference datasets. The separately labelled supplemental prosthetic catalogue also contains independently checked primary studies and manufacturer instructions; these observations are not society-endorsed reference limits or cutoffs. Each value identifies its source, year, and available table, figure, section or page locator.'
   - id: disagreements
     type: note
     ageApplicability: both
@@ -31,4 +32,4 @@ blocks:
     ageApplicability: both
     tag: METH
     title: Review status and corrections
-    text: 'Pages marked "Not yet clinically reviewed" were transcribed but not yet checked by the clinical reviewer. New documents and published corrections of the cited documents are checked for every week, and draft changes may be published before clinical review; clinically reviewed labels apply to the specific reviewed revision. Always verify against the original source before clinical use.'
+    text: 'Pages marked "Not yet clinically reviewed" contain draft material that has not yet been checked by the clinical reviewer. Content revision 0190e10 was approved on 23 December 2026; new substantive clinical changes require renewed review. New documents and published corrections of the cited documents are checked for every week, and draft changes may be published before clinical review; clinically reviewed labels apply to the specific reviewed revision. Always verify against the original source before clinical use.'

@@ -6,7 +6,8 @@ parent: diastolic-function-and-filling-pressures
 order: 3
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [diastolic-dysfunction-grading, diastolic-special-populations, exercise-echo-in-ph]
 blocks:
   - id: ase-scope
@@ -171,7 +172,7 @@ blocks:
     title: 'H2FPEF score: boundary at a total of 2'
     text: >-
       As printed (p. 565), a total of 2 falls in both the low (0–2) and the intermediate (2–5) band. Valvia gives no
-      single reading for a total of 2 until clinical review; check the original H2FPEF publication cited by the
+      single reading for a total of 2 because the published bands overlap; check the original H2FPEF publication cited by the
       guideline.
     citation:
       source: ase-2025-diastolic-function
@@ -369,7 +370,7 @@ blocks:
           detail: >-
             Answer by modality. The text names diastolic exercise echocardiography as the next step; if it is inconclusive,
             the next step should be right heart catheterization (p. 566). Diastolic exercise testing is also indicated with
-            indeterminate LV filling pressure at rest (p. 556). For exercise echo, record mitral E, e′ and peak TR velocity at rest and during exercise or 1–2 minutes afterwards when E and A are separable (where applicable). Only choose definite-positive or normal when the respective pair is confirmed with reliable measurements and an adequately performed study. Section 13C uses TRV >3.2 m/s, whereas Key Point 3 uses ≥3.2 m/s; at exactly 3.20 m/s with the raised E/e′ criterion, the source boundary is unresolved. Fused waves, unreliable or unavailable TR velocity, or any intermediate/discordant pattern require further assessment, not a negative classification. Clinical review pending (Valvia editorial adaptation).
+            indeterminate LV filling pressure at rest (p. 556). For exercise echo, record mitral E, e′ and peak TR velocity at rest and during exercise or 1–2 minutes afterwards when E and A are separable (where applicable). Only choose definite-positive or normal when the respective pair is confirmed with reliable measurements and an adequately performed study. Section 13C uses TRV >3.2 m/s, whereas Key Point 3 uses ≥3.2 m/s; at exactly 3.20 m/s with the raised E/e′ criterion, the source boundary is unresolved. Fused waves, unreliable or unavailable TR velocity, or any intermediate/discordant pattern require further assessment, not a negative classification. Valvia editorial adaptation; verify the cited guideline.
           branches:
             - {
                 label: 'Reliable definite-positive exercise echo: (average E/e′ ≥14 or septal E/e′ ≥15) and TRV >3.2 m/s',
@@ -466,7 +467,7 @@ blocks:
             specific cause; if symptoms remain unexplained, reassess and investigate other possibilities. If clinical suspicion of HFpEF persists after a negative exercise echo, consider invasive assessment with exercise (p. 556).
       notes:
         - >-
-          Valvia editorial adaptation (not yet clinically reviewed) of Figure 9, Table 8, Figure 8 (p. 563), Section 16B
+          Valvia editorial adaptation of Figure 9, Table 8, Figure 8 (p. 563), Section 16B
           (p. 565), Table 1 (p. 539) and Section 16F (p. 566); ESC/ERS 2022 Section 5.1.12.3 supplies complementary
           pressure–flow context. Explicit setting, rhythm, uncertainty and exercise/rest-only routes prevent inference outside
           the source population. No patient-specific diagnosis is calculated.

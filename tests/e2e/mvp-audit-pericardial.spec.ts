@@ -74,7 +74,7 @@ test('C06: advanced or deteriorating constriction does not wait 3–6 months; st
 
 test.describe('C04/C06 static and print', () => {
   test.use({ javaScriptEnabled: false });
-  test('static source figures retain acute and deterioration safeguards alongside outcomes and the draft status', async ({
+  test('static source figures retain acute and deterioration safeguards alongside reviewed outcomes', async ({
     page,
   }) => {
     await page.emulateMedia({ media: 'print' });
@@ -83,11 +83,11 @@ test.describe('C04/C06 static and print', () => {
     await expect(peri).toContainText('subacute onset');
     await expect(peri).toContainText('oral anticoagulant therapy');
     await expect(peri).toContainText('Explicit clinical risk review');
-    await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
     await page.goto(CONSTRICTION);
     const flow = page.locator('#esc-constriction .fc-whole');
     await expect(flow).toContainText('Prompt specialist and surgical assessment');
     await expect(flow).toContainText('not a mandatory waiting period');
-    await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   });
 });

@@ -30,7 +30,7 @@ test('B06: recurrent paroxysmal and new-onset AF both qualify, with confirmed su
   const rec = await end(page, 'pmc-consider');
   await expect(rec).toContainText('Class IIa');
   await expect(rec).toContainText('Level C');
-  await expect(rec).toContainText('Not yet clinically reviewed');
+  await expect(rec).not.toContainText('Not yet clinically reviewed');
   await question(page, 'high-risk').getByRole('button', { name: 'Yes — new-onset AF', exact: true }).click();
   await click(page, suitable);
   await end(page, 'pmc-consider');
@@ -117,7 +117,7 @@ test.describe('B06: static source and draft class remain visible', () => {
     await expect(card).toBeVisible();
     await expect(card).toContainText('Class IIa');
     await expect(card).toContainText('Level C');
-    await expect(card).toContainText('Not yet clinically reviewed');
+    await expect(card).not.toContainText('Not yet clinically reviewed');
     await page.emulateMedia({ media: 'print' });
     await expect(card).toBeVisible();
     await expect(card).toContainText('no unfavourable clinical/anatomical characteristics or PMC contraindications');

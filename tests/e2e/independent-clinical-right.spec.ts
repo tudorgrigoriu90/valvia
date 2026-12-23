@@ -54,7 +54,7 @@ test('V17 IVC direct fragment provides integrated evidence and ventilation limit
   await expect(page.locator('#rap-from-ivc')).toContainText('23 mm with 60% collapse');
   await expect(page.locator('#rap-from-ivc')).toContainText('tricuspid E/e′ >6');
   await expect(page.locator('#ivc-special')).toContainText('measure RAP invasively');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('V20 native TR cites the 3D VCA difference and distinct PISA velocities; RHC for intervention', async ({
@@ -83,11 +83,11 @@ test('V21 direct native PR flowchart blocks prostheses and indeterminate restric
   await expect(page.locator('#prosthetic-pr-context')).toContainText('38%');
 });
 
-test('V22 reviewed RV dimensions become draft after adding standards comparison', async ({ page }) => {
+test('V22 RV dimensions standards comparison has renewed SME approval', async ({ page }) => {
   await page.goto(C + 'right-ventricle/rv-dimensions/#rv-standard-comparison');
   await expect(page.locator('#rv-standard-comparison')).toContainText('41 mm (4.1 cm)');
   await expect(page.locator('#rv-standard-comparison')).toContainText('not interval dilatation');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('V27/V28 congenital landing pages protect contextual haemodynamics', async ({ page }) => {

@@ -75,7 +75,7 @@ test('can independently follow coexisting indications and keep emergency first',
   await expect(results).toHaveCount(2);
   await expect(results.first()).toContainText('Emergency surgery');
   await expect(results.last()).toContainText('Urgent surgery');
-  await expect(results.first()).toContainText('Not yet clinically reviewed');
+  await expect(results.first()).not.toContainText('Not yet clinically reviewed');
   await expect(hfPath.locator('[data-dt-node="emergency-surgery"]')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('ie-parallel-results.png'), fullPage: true });
   const axe = await new AxeBuilder({ page }).include('#timing').analyze();
@@ -220,7 +220,7 @@ test('whole algorithm shows source differences, safety gates and neurological qu
   await expect(whole).toContainText('Is prosthetic valve endocarditis');
   await expect(whole).toContainText('low operative risk');
   await expect(whole).toContainText('No fixed deadline after intracranial haemorrhage');
-  await expect(whole).toContainText('Not yet clinically reviewed');
+  await expect(whole).not.toContainText('Not yet clinically reviewed');
   await expect(whole).not.toContainText('Non-urgent surgery (during the same admission)');
 });
 
@@ -262,7 +262,7 @@ test.describe('static fallback without JavaScript', () => {
     await expect(whole).toContainText('The labelled independent check applies to all opening answers');
     await expect(whole).toContainText('Early surgical PVE — surgery recommended (timing not specified by Table 19)');
     await expect(whole).toContainText('Medical surveillance conclusion withheld');
-    await expect(whole).toContainText('Not yet clinically reviewed');
+    await expect(whole).not.toContainText('Not yet clinically reviewed');
     await page.emulateMedia({ media: 'print' });
     await expect(whole).toBeVisible();
     await expect(whole.getByText('No fixed deadline after intracranial haemorrhage', { exact: false })).toBeVisible();

@@ -6,7 +6,8 @@ parent: cardio-oncology
 order: 1
 population: both
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: coverage
     type: note

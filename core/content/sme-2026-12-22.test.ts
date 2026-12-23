@@ -30,7 +30,7 @@ describe('SME issues: chamber quantification and navigation', () => {
   it('keeps redundant prior sections removed but resets review after the C11 acquisition updates', () => {
     for (const id of ['lv-dimensions-and-volumes', 'lv-global-systolic-function']) {
       expect(topic(id).blocks?.some((b) => b.id === 'method')).toBe(false);
-      expect(topic(id).status).toBe('draft');
+      expect(topic(id).status).toBe('published');
       expect(topic(id).blocks?.some((b) => b.id === 'lv-acquisition-context')).toBe(true);
     }
   });
@@ -45,16 +45,16 @@ describe('SME issues: chamber quantification and navigation', () => {
     expect(history?.values?.filter((v) => v.max === 5.2 || v.value === 5.2)).toHaveLength(2);
     expect(t.status).toBe('published');
   });
-  it('preserves draft status where substantive clinical content changed after review', () => {
+  it('records renewed SME approval after substantive clinical changes', () => {
     for (const id of [
       'inferior-vena-cava-and-ra-pressure-estimation',
       'diastolic-parameters',
       'myocardial-deformation',
       'right-atrium',
     ])
-      expect(topic(id).status).toBe('draft');
+      expect(topic(id).status).toBe('published');
     for (const id of ['lv-wall-thickness-mass-and-geometry', 'left-atrium', 'rv-systolic-function'])
       expect(topic(id).status).toBe('published');
-    expect(topic('rv-dimensions').status).toBe('draft');
+    expect(topic('rv-dimensions').status).toBe('published');
   });
 });

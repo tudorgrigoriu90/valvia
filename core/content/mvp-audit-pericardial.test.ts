@@ -10,7 +10,7 @@ const getGraph = (topic: string, id: string): Flowchart => {
     status: string;
     blocks: { id: string; flowchart?: Flowchart }[];
   };
-  expect(data.status).toBe('draft');
+  expect(data.status).toBe('published');
   const graph = data.blocks.find((block) => block.id === id)?.flowchart;
   if (!graph) throw new Error('Missing audit flowchart: ' + id);
   return graph;

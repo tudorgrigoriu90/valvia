@@ -74,7 +74,7 @@ const description = topicDescription({
   context: ancestors.map((node) => node.title),
   sources,
   children: children.map((child) => child.title),
-  reviewed: review.reviewed,
+  reviewed: blocks.length === 0 || review.reviewed,
 });
 /** Society groups per block (audit 16): the filter hides whole sections; uncited blocks always stay. */
 const blockSocieties = new Map(

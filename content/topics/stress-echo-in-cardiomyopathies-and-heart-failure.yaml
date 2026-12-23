@@ -6,7 +6,8 @@ parent: stress-echocardiography
 order: 5
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [hcm-lvot-obstruction, hcm-sudden-death-risk-markers]
 blocks:
   - id: cut-offs

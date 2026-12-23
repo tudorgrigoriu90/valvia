@@ -6,7 +6,8 @@ parent: reference-and-methodology
 order: 1
 population: both
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: as-published
     type: note

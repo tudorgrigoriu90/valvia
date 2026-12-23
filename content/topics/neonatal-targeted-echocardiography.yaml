@@ -6,7 +6,8 @@ parent: paediatric-echocardiography
 order: 5
 population: paediatric
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: normal-values
     type: normal-range-table

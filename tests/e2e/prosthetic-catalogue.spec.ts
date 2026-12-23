@@ -131,11 +131,11 @@ test('shows tricuspid prostheses: surgical by model and size, transcatheter ViV/
   ]);
 });
 
-test('draft supplemental model clearly distinguishes study and visit, denominators, and original source', async ({
+test('SME-reviewed supplemental model clearly distinguishes study and visit, denominators, and original source', async ({
   page,
 }) => {
   await page.goto(`${CATALOGUE}aortic/bioprosthetic/edwards/magna-ease-3300tfx/`);
-  await expect(page.getByText('Not yet clinically reviewed', { exact: true })).toBeVisible();
+  await expect(page.getByText('Supplemental study observations reviewed by SME', { exact: true })).toBeVisible();
   await expect(page.getByText(/Supplemental study observations, not society-endorsed normal values/)).toBeVisible();
   const year = page.getByRole('row', { name: /23 mm.*Tsui 2022: 1 year/ });
   await expect(year).toContainText('12.2 ± 5.00 (measurement n=90)');

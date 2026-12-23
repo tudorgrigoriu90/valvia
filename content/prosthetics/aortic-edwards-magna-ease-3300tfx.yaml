@@ -19,7 +19,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 9
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -39,7 +40,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 9
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -59,7 +61,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 8
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -79,7 +82,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 7
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -99,7 +103,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -120,7 +125,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 2
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -144,7 +150,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 36
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -163,7 +170,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 34
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -182,7 +190,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 30
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -201,7 +210,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 28
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -220,7 +230,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 6
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -241,7 +252,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 6
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -265,7 +277,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 91
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -284,7 +297,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 87
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -303,7 +317,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 90
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -322,7 +337,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 82
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -341,7 +357,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 17
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -361,7 +378,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 17
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -384,7 +402,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 66
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -403,7 +422,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 66
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -422,7 +442,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 62
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -441,7 +462,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 59
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -460,7 +482,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 27
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -480,7 +503,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 27
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -503,7 +527,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 19
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -522,7 +547,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 19
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -541,7 +567,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 21
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -560,7 +587,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 19
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -579,7 +607,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 4
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -600,7 +629,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 4
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -624,7 +654,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 11
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -643,7 +674,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 10
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -662,7 +694,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 10
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -681,7 +714,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '1 year'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 10
         caveats:
           - 'Prospective all recipients, not a reference population of verified normally functioning implants; small n for 19 mm.'
@@ -699,7 +733,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 1
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
@@ -719,7 +754,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Discharge'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 1
         caveats:
           - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'

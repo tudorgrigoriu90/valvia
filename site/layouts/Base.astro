@@ -3,7 +3,8 @@ import '../styles/global.css';
 import { withBase } from '../../core/site/base-path';
 import Logo from '../components/Logo.astro';
 import ReviewBanner from '../components/ReviewBanner.astro';
-import { contentVersion } from '../../core/site/version';
+import { contentVersion, hasUnreviewedContent } from '../../core/site/version';
+import { getContent } from '../lib/content';
 import { CATEGORIES } from '../../core/population/category';
 import { analyticsConfig, contentSecurityPolicy } from '../../core/site/analytics';
 import { jsonLd, medicalWebPage, website, type MedicalWebPageInput } from '../../core/site/structured-data';
@@ -34,6 +35,7 @@ const {
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const version = contentVersion(process.env);
+const showReviewBanner = !clinicallyReviewedTopic && hasUnreviewedContent(getContent().bundle);
 const builtOn = new Date().toISOString().slice(0, 10);
 const analytics = analyticsConfig(process.env);
 const csp = contentSecurityPolicy(analytics);
@@ -117,7 +119,7 @@ const structuredData = isHome
       <p data-current-age="paediatric">Population: Children. TEE and Stress echo do not enable adult criteria.</p>
       <p data-current-age="unknown">Population not confirmed. Select Adults or Children first.</p>
     </div>
-    {!clinicallyReviewedTopic && <ReviewBanner />}
+    {showReviewBanner && <ReviewBanner />}
     <p class="offline-indicator" role="status" data-offline-indicator hidden>
       <span class="container">Offline: showing saved content.</span>
     </p>

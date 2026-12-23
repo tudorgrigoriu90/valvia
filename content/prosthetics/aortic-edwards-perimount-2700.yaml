@@ -19,7 +19,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 12
           groupN: 12
           meanFollowupMonths: 28.6
@@ -40,7 +41,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 12
           groupN: 12
           meanFollowupMonths: 28.6
@@ -63,7 +65,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 21
           groupN: 22
           meanFollowupMonths: 34.9
@@ -84,7 +87,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 21
           groupN: 22
           meanFollowupMonths: 34.9
@@ -107,7 +111,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 15
           groupN: 15
           meanFollowupMonths: 36.9
@@ -128,7 +133,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 15
           groupN: 15
           meanFollowupMonths: 36.9
@@ -151,7 +157,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 7
           groupN: 8
           meanFollowupMonths: 39.9
@@ -173,7 +180,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 7
           groupN: 8
           meanFollowupMonths: 39.9
@@ -197,7 +205,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
           groupN: 3
           meanFollowupMonths: 31.4
@@ -219,7 +228,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
           groupN: 3
           meanFollowupMonths: 31.4
@@ -243,7 +253,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
           groupN: 3
           meanFollowupMonths: 15.3
@@ -265,7 +276,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Variable follow-up'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           measurementN: 3
           groupN: 3
           meanFollowupMonths: 15.3

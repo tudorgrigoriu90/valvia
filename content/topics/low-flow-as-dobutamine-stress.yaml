@@ -6,7 +6,8 @@ parent: stress-echocardiography
 order: 1
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 seeAlso: [classical-low-flow-low-gradient-as, aortic-stenosis-discordant-grading]
 blocks:
   - id: flow-reserve
@@ -262,7 +263,7 @@ blocks:
               to: indeterminate
       notes:
         - >-
-          Valvia editorial adaptation pending clinical review: the 2017 DSE findings are kept distinct from overall AS
+          Valvia editorial adaptation: the 2017 DSE findings are kept distinct from overall AS
           severity, with a check for opposing available CT data using ESC/EACTS 2025 section 8.2.1, pp. 4663–64.
           The 2017 stress thresholds and flow-rate requirement are preserved.
         - >-

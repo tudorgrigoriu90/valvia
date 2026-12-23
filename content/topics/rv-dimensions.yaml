@@ -6,7 +6,8 @@ parent: right-ventricle
 order: 0
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: method
     type: criteria-checklist

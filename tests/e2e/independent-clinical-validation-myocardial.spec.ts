@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('V14 and V19 genetic summary does not conflate diagnostic imaging, genotype or VUS', async ({ page }) => {
   const genotype = 'cardiomyopathies-and-heart-failure/genetic-cardiomyopathies-multimodality/';
   await page.goto(genotype + '#attrv');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await expect(page.locator('#attrv')).toContainText('grade 2–3 myocardial bone-tracer uptake');
   await expect(page.locator('#attrv')).toContainText('confirmed by SPECT');
   await expect(page.locator('#attrv-examples')).toContainText('grade 2 uptake without SPECT does not establish ATTR');
@@ -46,7 +46,7 @@ test('V26 separate current adult CTRCD classification, legacy EF and strain guid
   page,
 }) => {
   await page.goto('cardio-oncology/ctrcd-definitions/#coverage');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await expect(page.locator('#esc-ctrcd-asymptomatic')).toContainText('LVEF falls by ≥10 percentage points');
   await expect(page.locator('#esc-ctrcd-biomarkers')).toContainText('BNP ≥35 pg/mL, NT-proBNP ≥125 pg/mL');
   await expect(page.locator('#esc-ctrcd-symptomatic')).toContainText('not EF alone');

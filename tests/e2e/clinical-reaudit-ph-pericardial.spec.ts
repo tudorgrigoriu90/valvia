@@ -58,7 +58,7 @@ test('B02: unmeasurable TRV and prior PE never establish reassuring follow-up', 
   await expect(card(algorithm, 'echo-follow-up')).toHaveCount(0);
   await expect(page.locator('#cteph-workup')).toContainText('newly diagnosed PH');
   await expect(page.locator('#urgency-independent-of-probability')).toContainText('Do not wait');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('B03: purulent disease and bleeding override low-score deferral; unknown causes do not reach score', async ({
@@ -121,13 +121,13 @@ test.describe('B02/B03 static and print', () => {
     await expect(phWhole).toContainText('Clinical warning signs requiring immediate assessment?');
     await expect(phWhole).toContainText('Immediate assessment and inpatient work-up');
     await expect(phWhole).toContainText('PH centre assessment');
-    await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
     await page.goto(TAMPONADE);
     const whole = page.locator('#esc-management .fc-whole');
     await expect(whole).toContainText('Suspected purulent pericarditis?');
     await expect(whole).toContainText('Urgent specialist assessment of pericardial bleeding');
     await expect(whole).toContainText('no default anti-inflammatory therapy');
     await expect(whole).not.toContainText('Postpone pericardiocentesis; empiric anti-inflammatory therapy');
-    await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   });
 });
