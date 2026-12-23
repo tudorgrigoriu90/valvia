@@ -58,6 +58,8 @@ document.addEventListener('click', (event) => {
       if (!response.ok) throw new Error('Glossary unavailable');
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (generation !== active || !dialog.open) return;
+      if (page.documentElement.dataset.build !== document.documentElement.dataset.build)
+        throw new Error('Glossary version mismatch');
       const entry = page.getElementById('g-' + (link.dataset.glossaryLink ?? ''));
       if (!entry?.matches('.glossary__entry')) throw new Error('Definition unavailable');
       // Text only: no imported scripts, IDs or remote markup. The local clinical row is unchanged.
