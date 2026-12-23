@@ -307,6 +307,41 @@ main {
   line-height: 1;
 }
 
+/* CH-146: small decorative leading glyphs, only in a complete opted-in directory. */
+.topic-card--illustrated {
+  padding-inline-start: 2.5rem;
+  padding-inline-end: 1.5rem;
+}
+.topic-card--illustrated::after {
+  right: 0.5rem;
+}
+.topic-card__glyph {
+  position: absolute;
+  inset-inline-start: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+.topic-card__glyph .ci-soft {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+@media print {
+  .topic-card__glyph {
+    display: none;
+  }
+  .topic-card--illustrated::after {
+    right: var(--space-4);
+  }
+  .topic-card--illustrated {
+    padding-inline-start: var(--space-4);
+    padding-inline-end: calc(var(--space-4) + 1.25rem);
+  }
+}
+
 .topic-list__title {
   overflow-wrap: anywhere;
   font-weight: 600;

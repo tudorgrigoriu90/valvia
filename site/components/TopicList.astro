@@ -3,6 +3,7 @@ import type { LoadedTopic } from '../../core/content/types';
 import { withBase } from '../../core/site/base-path';
 import { getContent } from '../lib/content';
 import { previewTitles } from '../lib/preview';
+import { SUBTOPIC_ART, shouldIllustrateSubtopics } from '../lib/subtopic-icons';
 import { CATEGORIES } from '../../core/population/category';
 
 interface Props {
@@ -14,8 +15,11 @@ interface Props {
    * the categories its values are for instead.
    */
   crossCategory?: boolean;
+  /** Opt-in only for a complete direct-child sibling set (CH-146). */
+  illustrate?: boolean;
 }
-const { topics, idPrefix = 'tl', crossCategory = false } = Astro.props;
+const { topics, idPrefix = 'tl', crossCategory = false, illustrate = false } = Astro.props;
+const illustrated = shouldIllustrateSubtopics(topics, illustrate, crossCategory);
 const { navigation } = getContent();
 const base = import.meta.env.BASE_URL;
 
@@ -44,14 +48,29 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
     const count = navigation.visibleLeafCount(topic.id);
     const isGroup = !navigation.hasContent(topic.id) && navigation.children(topic.id).length > 0;
     const summary = isGroup ? preview(topic.id) : '';
+    const art = illustrated ? SUBTOPIC_ART.get(topic.id) : undefined;
     return (
       <li data-categories={crossCategory ? undefined : navigation.categories(topic.id).join(' ')}>
         <a
-          class:list={['topic-card', { 'topic-card--group': isGroup }]}
+          class:list={['topic-card', { 'topic-card--group': isGroup, 'topic-card--illustrated': art !== undefined }]}
           href={withBase(base, navigation.urlPath(topic.id))}
           aria-labelledby={`${idPrefix}-${topic.id}${crossCategory ? ` ${idPrefix}-${topic.id}-population` : ''}`}
           aria-describedby={summary === '' ? undefined : `${idPrefix}-${topic.id}-preview`}
         >
+          {art !== undefined && (
+            <svg
+              class="topic-card__glyph"
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+              set:html={art}
+            />
+          )}
           <span class="topic-list__title" id={`${idPrefix}-${topic.id}`}>
             {topic.title}
           </span>
