@@ -15,21 +15,26 @@ describe('SME issues #38–52', () => {
       'aortic-stenosis-severity-grading',
       'classical-low-flow-low-gradient-as',
       'paradoxical-low-flow-low-gradient-as',
-      'asymptomatic-severe-as',
-      'tavi-imaging',
       'aortic-regurgitation-severity-grading',
       'aortic-regurgitation-intervention-thresholds',
-      'primary-mr-severity-grading',
       'primary-mr-intervention-thresholds',
-      'atrial-secondary-mr',
       'secondary-mr-intervention-criteria',
     ]) {
       expect(topic(slug).status).toBe('draft');
     }
   });
   it('marks only explicitly reviewed topics without intervening clinical changes as published', () => {
+    for (const slug of [
+      'asymptomatic-severe-as',
+      'tavi-imaging',
+      'primary-mr-severity-grading',
+      'atrial-secondary-mr',
+    ]) {
+      expect(topic(slug)).toMatchObject({ status: 'published', lastReviewed: '2026-12-23' });
+    }
     for (const slug of ['tavi-for-aortic-regurgitation', 'ventricular-secondary-mr-severity-grading']) {
-      expect(topic(slug)).toMatchObject({ status: 'published', lastReviewed: '2026-12-22' });
+      expect(topic(slug).status).toBe('draft');
+      expect(topic(slug).lastReviewed).toBeUndefined();
     }
   });
   it('preserves endpoint context on the discordant AS page', () => {

@@ -376,3 +376,27 @@ it('keeps individual citations attached to populated cells of a mixed-source mod
   );
   expect(table.rows[0]?.cells.map((cell) => cell?.citation?.source)).toEqual(['study', 'ase']);
 });
+
+it('distinguishes confirmed SME review from a mixed reviewed and draft study row', () => {
+  const reviewed = value({
+    setting: 'Within 30 days',
+    studyObservation: { reviewStatus: 'reviewed', lastReviewed: '2026-12-23', visit: 'Within 30 days' },
+  });
+  const draft = value({
+    parameter: 'aortic-mean-gradient',
+    setting: 'Within 30 days',
+    studyObservation: { reviewStatus: 'draft', visit: 'Within 30 days' },
+  });
+  const table = modelTable(
+    valve({
+      sizes: [
+        { size: '23', values: [reviewed] },
+        { size: '25', values: [reviewed, draft] },
+      ],
+    }),
+    PARAMETERS,
+  );
+  expect(table.rows[0]).toMatchObject({ studyEvidence: true, studyReviewed: true });
+  expect(table.rows[1]).toMatchObject({ studyEvidence: true });
+  expect(table.rows[1]?.studyReviewed).toBeUndefined();
+});

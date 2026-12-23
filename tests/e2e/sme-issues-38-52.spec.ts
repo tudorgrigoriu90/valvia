@@ -4,11 +4,10 @@ const arPath = 'valvular-heart-disease/aortic-valve-disease/aortic-regurgitation
 const mrPath = 'valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/';
 
 test('approved topic hides page/site draft ribbon but retains review date and site disclaimer', async ({ page }) => {
-  await page.goto(`${arPath}tavi-for-aortic-regurgitation/`);
-  await expect(page.locator('.review-banner')).toHaveCount(0);
-  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-22');
-  await expect(page.locator('#tavi-ar .checklist li')).toHaveCount(4);
   await page.goto(`${asPath}asymptomatic-severe-as/`);
+  await expect(page.locator('.review-banner')).toHaveCount(0);
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
+  await page.goto(`${arPath}tavi-for-aortic-regurgitation/`);
   await expect(page.locator('.review-banner')).toBeVisible();
   await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
 });

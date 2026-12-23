@@ -68,7 +68,7 @@ export interface CatalogueDescriptionInput {
 export function catalogueDescription(input: CatalogueDescriptionInput): string {
   const from = sourceLabel(input.sources);
   if (input.supplemental === true) {
-    return `${subject(input.title, input.context)}: prosthetic valve Doppler study observations from ${from}. Supplemental evidence not yet clinically reviewed; not normal reference limits. Verify the original sources.`;
+    return `${subject(input.title, input.context)}: prosthetic valve Doppler study observations from ${from}. ${input.reviewed ? 'Supplemental observations SME reviewed' : 'Supplemental evidence not yet clinically reviewed'}; not normal reference limits. Verify the original sources.`;
   }
   const lead = input.model
     ? `${subject(input.title, input.context)}: normal prosthetic valve Doppler values by size (${items(input.items)}) from ${from}.`

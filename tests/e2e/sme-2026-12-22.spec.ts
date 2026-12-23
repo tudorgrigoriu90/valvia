@@ -21,7 +21,7 @@ test('SME #25 separates current PLAX reference ranges from historical severity b
   await expect(historical).toContainText('Moderately abnormal · Male');
   await expect(historical).toContainText('5.2 cm');
   await expect(historical).toContainText('overlaps at exactly');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });
 
 test('SME prior approvals are not retained after the C11 clinical acquisition updates', async ({ page }) => {
@@ -30,5 +30,5 @@ test('SME prior approvals are not retained after the C11 clinical acquisition up
   await expect(page.locator('#lv-acquisition-context')).toBeVisible();
   await expect(page.locator('#method')).toHaveCount(0);
   await page.goto('chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/');
-  await expect(page.locator('.review-status')).toContainText('not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
 });

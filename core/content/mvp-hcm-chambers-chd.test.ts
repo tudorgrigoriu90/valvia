@@ -38,7 +38,7 @@ describe('MVP clinical audit C08, C11, C13 and C14', () => {
       expect(topic(slug).status).toBe('draft');
       expect(topic(slug).lastReviewed).toBeUndefined();
     }
-    expect(topic('rv-dimensions').status).toBe('published');
+    expect(topic('rv-dimensions').status).toBe('draft');
     for (const slug of ['lv-dimensions-and-volumes', 'lv-global-systolic-function']) {
       const n = note(slug, 'lv-acquisition-context');
       expect(n.text).toContain('non-foreshortened apical four- and two-chamber acquisitions');

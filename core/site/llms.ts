@@ -23,7 +23,7 @@ export interface LlmsInput {
 
 const SUMMARY =
   'Echocardiography reference and cut-off values for adults, children, TEE and stress echo, drawn from ESC ' +
-  '(incl. EACVI) and ASE guidance, plus separately labelled draft prosthetic studies/IFUs and cited paediatric datasets. Every value is shown with its source; disagreements between societies are shown ' +
+  '(incl. EACVI) and ASE guidance, plus separately labelled prosthetic studies/IFUs and cited paediatric datasets. Every value is shown with its source; disagreements between societies are shown ' +
   'side by side and superseded values as history.';
 
 const RULES = [

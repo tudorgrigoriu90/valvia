@@ -23,7 +23,8 @@ test('a topic description names its sources and its review status', async ({ pag
   const description = (await page.locator(meta('name="description"')).getAttribute('content')) ?? '';
   expect(description).toMatch(/^Primary MR: severity grading/);
   expect(description).toMatch(/ASE|ESC/);
-  expect(description).toContain('Not yet clinically reviewed: verify every value against the original guideline.');
+  expect(description).toContain('Verify every value against the original guideline.');
+  expect(description).not.toContain('Not yet clinically reviewed');
   await expect(page.locator(meta('property="og:description"'))).toHaveAttribute('content', description);
 });
 
@@ -71,7 +72,7 @@ test('a topic page is a MedicalWebPage for clinicians that cites its documents, 
     url: canonical,
     audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
   });
-  expect(webPage).not.toHaveProperty('lastReviewed');
+  expect(webPage).toHaveProperty('lastReviewed', '2026-12-23');
   const citations = webPage?.citation as { url?: string }[];
   expect(citations.length).toBeGreaterThan(0);
   expect(citations.some((c) => c.url?.startsWith('https://doi.org/'))).toBe(true);

@@ -198,12 +198,11 @@ describe('B05: indication and mode classes are independent', () => {
   it('all amended pages remain draft with valid graphs', () => {
     expect(checkFlowchart(ar)).toEqual([]);
     expect(checkFlowchart(as)).toEqual([]);
-    for (const id of [
-      'aortic-regurgitation-intervention-thresholds',
-      'asymptomatic-severe-as',
-      'paradoxical-low-flow-low-gradient-as',
-      'tavi-imaging',
-    ]) {
+    for (const id of ['asymptomatic-severe-as', 'tavi-imaging']) {
+      expect(topic(id).status).toBe('published');
+      expect(topic(id).lastReviewed).toBe('2026-12-23');
+    }
+    for (const id of ['aortic-regurgitation-intervention-thresholds', 'paradoxical-low-flow-low-gradient-as']) {
       expect(topic(id).status).toBe('draft');
       expect(topic(id).lastReviewed).toBeUndefined();
     }

@@ -90,15 +90,32 @@ blocks:
         population: { ageGroup: adult }
         caveats:
           [
-            'Right-sided IE: large residual tricuspid vegetation after recurrent septic pulmonary emboli; surgery recommended.',
+            'Right-sided IE during appropriate antibiotic therapy: large residual tricuspid vegetation after recurrent septic pulmonary emboli (Class I C). Size alone is not a surgical indication; see the independent right-sided indications below.',
           ]
         citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
   - id: other-indications
     type: note
     tag: CRIT
-    title: 'Other imaging-related indications (ESC 2023)'
+    title: 'Other left-sided imaging-related indications (ESC 2023)'
     text: 'Emergency surgery (within 24 h): severe acute regurgitation, obstruction or fistula causing refractory pulmonary oedema or cardiogenic shock. Urgent surgery (3–5 days): severe acute regurgitation or obstruction with HF symptoms or echo signs of poor haemodynamic tolerance (raised LV end-diastolic or LA pressure, moderate or severe pulmonary hypertension); locally uncontrolled infection (abscess, false aneurysm, fistula, enlarging vegetation, prosthetic dehiscence, new AV block). Confirm perivalvular extension by TOE; cardiac CT is an accurate alternative. These are the usual cardiac-indication timing categories; after a neurological event, qualify timing using ESC 2023 Section 10.4 and Recommendation Table 17.'
     citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 12', page: '3991' } }
+  - id: right-sided-indications
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Right-sided infective endocarditis: independent surgical indications (ESC 2023)'
+    criteria:
+      - text: 'During appropriate antibiotic therapy, surgery is recommended when acute severe TR causes RV dysfunction despite diuretic treatment (Class I, level B). Vegetation size is not a prerequisite.'
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+      - text: 'Persistent vegetation with respiratory failure needing ventilatory support after repeated pulmonary emboli is a separate surgical indication (Class I, level B).'
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+      - text: 'A residual tricuspid vegetation >20 mm after recurrent septic pulmonary emboli is a surgical indication (Class I, level C).'
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+      - text: 'Concurrent infection involving left-heart structures is an independent surgical indication (Class I, level C).'
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+      - text: 'Consider surgery when bacteraemia or sepsis persists despite at least 1 week of appropriate antibiotics (Class IIa, level C). Do not defer independently indicated surgery to complete this interval.'
+        citation: { source: esc-2023-endocarditis, locator: { table: 'Recommendation Table 21', page: '4007' } }
+      - text: 'The Endocarditis Team should review each indication individually. An isolated vegetation, even >20 mm, is not itself an indication. The left-sided Figure 10 timing pathway below does not classify right-sided IE; concurrent left-heart infection requires its own assessment.'
+        citation: { source: esc-2023-endocarditis, locator: { section: '12.6.3.2', page: '4006–4007' } }
   - id: timing
     type: algorithm-reference
     ageApplicability: adult
@@ -111,7 +128,7 @@ blocks:
       appliesTo:
         - Left-sided native or prosthetic valve infective endocarditis (IE).
       exclusions:
-        - Right-sided IE, which has separate surgical criteria.
+        - Right-sided IE — consult the separate right-sided surgical indications on this page; the left-sided timing tool is not applicable.
       parallelStart:
         exclusiveTarget: other-surgical-indication
         independentCheck:

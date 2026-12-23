@@ -162,10 +162,10 @@ test.describe('audit 05: HFpEF inconclusive exercise study', () => {
   });
 });
 
-test.describe('audit 21: a draft algorithm never shows a recommendation class as if it were approved', () => {
+test.describe('SME #42: reviewed AS content retains recommendation classes without stale draft labels', () => {
   const url = 'valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/';
 
-  test('a recommendation card on a draft page says it is not yet clinically reviewed', async ({ page }) => {
+  test('reviewed recommendation retains class but no stale draft ribbon', async ({ page }) => {
     await page.goto(url);
     const algorithm = tree(page, 'algorithm');
     await answer(algorithm, 'No surgery planned (including catheter-only); severe AS confirmed');
@@ -175,15 +175,16 @@ test.describe('audit 21: a draft algorithm never shows a recommendation class as
     await answer(algorithm, 'Age <70 years and low surgical risk');
     const outcome = algorithm.locator('[data-dt-path] > .dt-card').last();
     await expect(outcome.locator('.dt-badge', { hasText: /^Class / })).toBeVisible();
-    await expect(outcome.locator('.dt-badge--draft')).toHaveText('Not yet clinically reviewed');
+    await expect(outcome.locator('.dt-badge--draft')).toHaveCount(0);
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   });
 
-  test('every class in the whole algorithm carries the same label', async ({ page }) => {
+  test('whole reviewed algorithm omits stale draft labels', async ({ page }) => {
     await page.goto(url);
     const whole = page.locator('section#algorithm .fc-whole');
     const classes = whole.locator('.fc-class');
     await expect(classes).not.toHaveCount(0);
-    await expect(whole.locator('.fc-outcome:not(:has(.fc-draft))')).toHaveCount(0);
+    await expect(whole.locator('.fc-draft')).toHaveCount(0);
   });
 });
 

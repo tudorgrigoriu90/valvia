@@ -43,19 +43,18 @@ describe('SME issues: chamber quantification and navigation', () => {
     ]);
     const history = t.blocks?.find((b) => b.id === 'la-ap-diameter-historical-grading');
     expect(history?.values?.filter((v) => v.max === 5.2 || v.value === 5.2)).toHaveLength(2);
-    expect(t.status).toBe('draft');
+    expect(t.status).toBe('published');
   });
   it('preserves draft status where substantive clinical content changed after review', () => {
     for (const id of [
-      'lv-wall-thickness-mass-and-geometry',
-      'left-atrium',
-      'rv-systolic-function',
       'inferior-vena-cava-and-ra-pressure-estimation',
       'diastolic-parameters',
       'myocardial-deformation',
       'right-atrium',
     ])
       expect(topic(id).status).toBe('draft');
-    expect(topic('rv-dimensions').status).toBe('published');
+    for (const id of ['lv-wall-thickness-mass-and-geometry', 'left-atrium', 'rv-systolic-function'])
+      expect(topic(id).status).toBe('published');
+    expect(topic('rv-dimensions').status).toBe('draft');
   });
 });

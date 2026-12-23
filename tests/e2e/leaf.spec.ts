@@ -119,7 +119,7 @@ test('leaf pages with several sections have an "On this page" menu that jumps to
 
 test('leaf pages state their review status and the footer shows the content version', async ({ page }) => {
   await page.goto(LEAF);
-  await expect(page.locator('.review-status')).toHaveText('Draft: not yet clinically reviewed');
+  await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-23');
   await expect(page.getByRole('contentinfo')).toContainText(/Content version \S+ · built \d{4}-\d{2}-\d{2}/);
 });
 
