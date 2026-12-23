@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { requestedSize, resultCountLabel, toResultItems, withoutSize, matchesExcerpt } from './search-model';
+import { requestedSize, resultCountLabel, toResultItems, withoutSize, matchesExcerpt, rankItems } from './search-model';
 
 describe('toResultItems (TS-04.4.2)', () => {
   it('maps Pagefind data to title, context and url, with a fallback title', () => {
@@ -163,5 +163,61 @@ describe('audit U09 section destinations', () => {
         'Other indications',
       )[0]?.section,
     ).toBeUndefined();
+  });
+});
+
+describe('search result ranking and defensive metadata handling', () => {
+  it('only accepts a unique, valid parameter anchor and falls back on invalid metadata', () => {
+    const aliases = [{ id: 'p-e', label: 'E', terms: ['E'] }];
+    const data = (parameterLinks: string) => ({ url: '/valvia/a/', meta: { parameterLinks } });
+    expect(toResultItems([data('invalid JSON')], 'E')[0]?.section).toBeUndefined();
+    expect(toResultItems([data(JSON.stringify(aliases))], '')[0]?.section).toBeUndefined();
+    expect(toResultItems([data(JSON.stringify([...aliases, ...aliases]))], 'E')[0]?.section).toBeUndefined();
+    expect(toResultItems([data(JSON.stringify([{ ...aliases[0], id: '#invalid' }]))], 'E')[0]?.section).toBeUndefined();
+    expect(
+      toResultItems([{ ...data(JSON.stringify(aliases)), excerpt: '<mark>other</mark>' }], 'E')[0]?.section?.url,
+    ).toBe('/valvia/a/#p-e');
+    expect(toResultItems([{ ...data('[]'), excerpt: '<mark>other</mark>' }], 'Z')).toHaveLength(0);
+  });
+  it('ignores malformed and unrelated section anchors; retains an exact multiword title within a heading', () => {
+    const url = '/valvia/a/';
+    const data = {
+      url,
+      meta: { title: 'Topic' },
+      sub_results: [
+        { url: '#missing-title-heading' },
+        { title: 'Unrelated', url: `${url}#unrelated-heading` },
+        { title: 'Exact phrase', url: 'https://other.invalid/valvia/a/#external-heading' },
+        { title: 'Exact phrase', url: `${url}#not-a-section` },
+        { title: 'The exact phrase heading', url: `${url}#canonical-heading` },
+      ],
+    };
+    expect(toResultItems([data], 'Exact phrase')[0]?.section).toEqual({
+      title: 'The exact phrase heading',
+      url: `${url}#canonical`,
+    });
+    expect(toResultItems([data], 'phrase')[0]?.section).toBeUndefined();
+  });
+  it('ranks exact titles, title words and explicit sections above incidental mentions in stable order', () => {
+    const items = toResultItems(
+      [
+        { url: '/mention/', meta: { title: 'Unrelated' } },
+        {
+          url: '/section/',
+          meta: { title: 'Other' },
+          sub_results: [{ title: 'RV measures', url: '/section/#rv-heading' }],
+        },
+        { url: '/phrase/', meta: { title: 'Normal RV measures' } },
+        { url: '/exact/', meta: { title: 'RV measures' } },
+      ],
+      'RV measures',
+    );
+    expect(rankItems([...items], 'RV measures').map((item) => item.url)).toEqual([
+      '/exact/',
+      '/phrase/',
+      '/section/',
+      '/mention/',
+    ]);
+    expect(rankItems([...items], '').map((item) => item.url)).toEqual(items.map((item) => item.url));
   });
 });
