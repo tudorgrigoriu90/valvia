@@ -510,9 +510,12 @@ const reference = {
               row.id,
               [
                 ...new Set(
-                  row.cells.flatMap((cell) =>
-                    cell?.citation === undefined ? [] : [cellProvenance(cell.citation, cell.studyObservation)],
-                  ),
+                  row.cells.flatMap((cell, index) => {
+                    if (cell === undefined) return [];
+                    if (cell.citation !== undefined) return [cellProvenance(cell.citation, cell.studyObservation)];
+                    const compactSource = compactSources.get(`${row.id}-${index}`);
+                    return compactSource === undefined ? [] : [compactSource];
+                  }),
                 ),
               ].join('; '),
             ]),
