@@ -7,7 +7,7 @@ order: 3
 population: adult
 wave: W1
 status: draft
-seeAlso: [prosthetic-valve-reference-values]
+seeAlso: [prosthetic-valve-reference-values, pulmonary-regurgitation-grading]
 blocks:
   - id: pulmonary-stenosis-assessment
     type: criteria-checklist
@@ -269,6 +269,7 @@ blocks:
           ageGroup: adult
         caveats:
           - 'CMR phase contrast; other investigators consider more than 40% severe.'
+          - 'Identify valve type before grading: a synthetic RF of 38% falls in the severe band of the cited prosthetic CMR scheme (>35%), but the alternate >40% definition does not establish severe PR. The native-valve ASE 2017 Figure 35 20–40% band is moderate. Do not mix or override one framework with the other; interpret method, morphology, RV size/function and uncertainty together.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:

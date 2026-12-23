@@ -64,3 +64,13 @@ for (const [model, fragment, example] of [
     await expect(page).toHaveURL(new RegExp(`/${model}/$`));
   });
 }
+
+test('V21 companion: prosthetic PR direct link keeps CMR schemes distinct from native PR', async ({ page }) => {
+  await page.goto(`${ROOT}prosthetic-tricuspid-and-pulmonary-valves/#pulmonary-regurgitation`);
+  const section = page.locator('#pulmonary-regurgitation');
+  await expect(section).toContainText('synthetic RF of 38% falls in the severe band');
+  await expect(section).toContainText('alternate >40% definition does not establish severe PR');
+  await expect(section).toContainText('20–40% band is moderate');
+  await section.getByRole('link', { name: /native PR grading/ }).click();
+  await expect(page).toHaveURL(/pulmonary-regurgitation-grading\/$/);
+});

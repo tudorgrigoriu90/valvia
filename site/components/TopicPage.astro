@@ -252,6 +252,15 @@ const reference = {
               </p>
             )}
 
+          {topic.id === 'prosthetic-tricuspid-and-pulmonary-valves' && block.id === 'pulmonary-regurgitation' && (
+            <p class="note" data-age-content="adult">
+              Native valve and prosthesis regurgitant fraction schemes are distinct. See
+              <a href={withBase(base, navigation.urlPath('pulmonary-regurgitation-grading'))}>
+                native PR grading (ASE 2017)
+              </a>
+              .
+            </p>
+          )}
           {noCurrentValue && <p class="gap">No current society-endorsed value.</p>}
           {!noCurrentValue && (block.type === 'grading-table' || block.type === 'normal-range-table') && (
             <GradingTable block={block} label={heading} differing={differing} anchors={anchors} />
