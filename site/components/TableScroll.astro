@@ -1,0 +1,20 @@
+---
+/** A native horizontal scroll region with an overflow hint measured from the rendered table. */
+interface Props {
+  label: string;
+  id: string;
+}
+const { label, id } = Astro.props;
+---
+
+<div class="table-frame" data-table-frame>
+  <div class="table-scroll" role="region" aria-label={`${label} (scrollable table)`} tabindex="0">
+    <slot />
+  </div>
+  <p class="table-scroll-hint" id={`${id}-scroll-hint`} data-table-scroll-hint hidden data-pagefind-ignore>
+    More columns to the right. Swipe or scroll horizontally; the first column stays in view.
+  </p>
+</div>
+<script>
+  import '../scripts/table-scroll';
+</script>

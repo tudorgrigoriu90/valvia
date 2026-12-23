@@ -1,0 +1,27 @@
+---
+import type { ModelRow } from '../../core/prosthetics/catalogue';
+interface Props {
+  rows: ModelRow[];
+}
+const { rows } = Astro.props;
+---
+
+<div class="catalogue-row-controls" data-row-view-controls data-pagefind-ignore hidden>
+  <label for="catalogue-row-select">Selected row</label>
+  <select id="catalogue-row-select" data-row-view-select>
+    <option value="">All sizes and settings</option>
+    {rows.map((row) => (
+      <option value={row.id}>
+        {row.size}
+        {row.setting !== undefined ? ` · ${row.setting}` : ''}
+      </option>
+    ))}
+  </select>
+  <button type="button" data-row-view-all hidden>
+    Show all sizes
+  </button>
+  <span data-row-view-status role="status" class="visually-hidden"></span>
+</div>
+<script>
+  import '../scripts/catalogue-row-view';
+</script>

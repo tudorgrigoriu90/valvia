@@ -6,6 +6,7 @@ import type { ValueTable } from '../../core/values/table';
 import Footnotes from './Footnotes.astro';
 import GlossaryLink from './GlossaryLink.astro';
 import ValueText from './ValueText.astro';
+import TableScroll from './TableScroll.astro';
 
 interface Props {
   table: ValueTable;
@@ -22,8 +23,8 @@ const rowIds = rowAnchors(
 );
 ---
 
-<div class="table-scroll" role="region" aria-label={`${label} (scrollable table)`} tabindex="0">
-  <table class="grading-table" aria-label={label}>
+<TableScroll label={label} id={blockId}>
+  <table class="grading-table" aria-label={label} data-print-stacked={table.columns.length >= 6 ? '' : undefined}>
     <thead>
       <tr>
         <th scope="col">Parameter</th>
@@ -44,8 +45,8 @@ const rowIds = rowAnchors(
             {row.population !== '' && <span class="population">{row.population}</span>}
             {row.unit !== undefined && <span class="unit">{row.unit}</span>}
           </th>
-          {row.cells.map((cell) => (
-            <td>
+          {row.cells.map((cell, cellIndex) => (
+            <td data-print-column={table.columns[cellIndex]}>
               {cell.length === 0 ? (
                 <span aria-label="No value">–</span>
               ) : (
@@ -57,7 +58,7 @@ const rowIds = rowAnchors(
       ))}
     </tbody>
   </table>
-</div>
+</TableScroll>
 <Footnotes
   entries={table.rows.flatMap((row) => row.cells.flat())}
   notes={table.footnotes}

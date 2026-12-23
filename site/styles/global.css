@@ -2132,3 +2132,420 @@ html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-
     display: none !important;
   }
 }
+
+/* CH-145 U08: keep the original native table and provide a live overflow cue. */
+.table-frame {
+  min-width: 0;
+  position: relative;
+}
+
+.table-frame[data-table-overflow-end]::after {
+  content: '';
+  position: absolute;
+  inset: 1px 1px auto auto;
+  /* A narrow cue, not a mask over data or controls. */
+  width: 0.6rem;
+  height: 2rem;
+  border-radius: 0 var(--radius) 0 0;
+  background: linear-gradient(90deg, transparent, var(--color-border));
+  pointer-events: none;
+}
+
+.table-scroll-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+/* Model pages do not need to constrain wide tabular data to a prose measure. */
+@media screen and (min-width: 80rem) {
+  main .container:has([data-catalogue-row-view]) {
+    max-width: 76rem;
+  }
+  [data-catalogue-row-view] ~ :is(.note, .catalogue__meta, .footnotes) {
+    max-width: 75ch;
+  }
+}
+
+.catalogue-row-controls {
+  margin-block: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.catalogue-row-controls label {
+  font-weight: 700;
+}
+
+.catalogue-row-controls select,
+.catalogue-row-controls button {
+  min-height: var(--touch-target);
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+}
+
+.catalogue-row-controls select {
+  flex: 1 1 14rem;
+  width: 100%;
+}
+
+.catalogue-row-controls[hidden],
+.catalogue-row-controls button[hidden],
+.table-scroll-hint[hidden],
+[data-row-view-hidden] {
+  display: none !important;
+}
+
+/* Selected record: reuse the table's one canonical DOM. Explicit row/column roles and the visually
+ * hidden header preserve its table relationships when the layout changes. */
+[data-selected-row-view] .catalogue-table {
+  display: block;
+  width: 100%;
+}
+
+[data-selected-row-view] .catalogue-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[data-selected-row-view] .catalogue-table tbody {
+  display: block;
+}
+
+[data-selected-row-view] .catalogue-table tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  width: 100%;
+}
+
+[data-selected-row-view] .catalogue-table th {
+  grid-column: 1 / -1;
+  position: static;
+  z-index: auto;
+  border-right: 0;
+}
+
+[data-selected-row-view] .catalogue-table td {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-selected-row-view] .catalogue-table td::before {
+  content: attr(data-record-label);
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+[data-selected-row-view] td[data-record-source]::after {
+  content: attr(data-record-source);
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+[data-selected-row-view] [data-provenance-label]::before {
+  content: attr(data-provenance-label);
+}
+
+[data-selected-row-view] [data-provenance-ref] [data-cell-provenance] {
+  display: none;
+}
+
+/* CH-145 U03: print the actual visible population, source filter and active path. */
+.print-context,
+.print-context p {
+  display: none;
+}
+
+@page {
+  size: auto;
+  margin: 12mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: white;
+    --color-surface: white;
+    --color-text: black;
+    --color-text-muted: #222;
+    --color-border: #888;
+    --color-warning-bg: white;
+    --color-warning-text: black;
+    --color-warning-border: #555;
+    --color-accent: black;
+    --color-accent-contrast: white;
+    --color-accent-soft: white;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    background: white;
+    font-size: 10pt;
+    color: black;
+    overflow-wrap: anywhere;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .site-header,
+  .skip-link,
+  .modality-population,
+  .society-filter,
+  .jump-menu,
+  .offline-indicator,
+  .update-prompt,
+  .catalogue-row-controls,
+  .valve-finder,
+  .row-utilities,
+  .table-scroll-hint,
+  .table-frame::after,
+  .dt-bar,
+  [data-parallel-continue],
+  .category-notice button {
+    display: none !important;
+  }
+
+  .print-context {
+    display: block;
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 9pt;
+  }
+
+  .print-context strong {
+    margin-right: var(--space-3);
+  }
+
+  .print-context p {
+    margin: 0 var(--space-3) var(--space-1) 0;
+  }
+
+  html:is([data-age-group='adult'], :has(#age-no-js)) [data-print-population='adult'],
+  html[data-age-group='paediatric'] [data-print-population='paediatric'],
+  html[data-age-group='unknown']:not(:has(#age-no-js)) [data-print-population='unknown'],
+  html:not([data-category='TEE'], [data-category='stress']) [data-print-modality='standard'],
+  html[data-category='TEE'] [data-print-modality='TEE'],
+  html[data-category='stress'] [data-print-modality='stress'],
+  html:not([data-society='esc'], [data-society='ase']) [data-print-society='all'],
+  html[data-society='esc'] [data-print-society='esc'],
+  html[data-society='ase'] [data-print-society='ase'] {
+    display: inline-block;
+  }
+
+  .table-scroll {
+    overflow: visible;
+    border: 0;
+  }
+
+  .grading-table {
+    table-layout: fixed;
+    min-width: 0;
+    width: 100%;
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+  .grading-table thead {
+    display: table-header-group;
+  }
+
+  .grading-table tr {
+    break-inside: avoid;
+  }
+
+  .grading-table th,
+  .grading-table td {
+    position: static;
+    white-space: normal;
+    padding: 3pt 5pt;
+  }
+
+  .grading-table th[scope='row'],
+  .grading-table thead th:first-child {
+    position: static;
+    z-index: auto;
+  }
+
+  .grading-table .value {
+    white-space: normal;
+  }
+
+  .grading-table .population,
+  .grading-table .unit,
+  .grading-table thead th {
+    font-size: 8pt;
+  }
+
+  /* Wide general tables repeat every column label within the original row, preserving exact
+   * parameter identity, units, age gates, evidence badges and note markers. */
+  .grading-table[data-print-stacked],
+  .grading-table[data-print-stacked] tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .grading-table[data-print-stacked] thead {
+    display: none;
+  }
+
+  .grading-table[data-print-stacked] tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--color-border);
+    margin-bottom: 4pt;
+  }
+
+  .grading-table[data-print-stacked] th[scope='row'] {
+    grid-column: 1 / -1;
+    position: static;
+    border-right: 0;
+  }
+
+  .grading-table[data-print-stacked] td::before {
+    content: attr(data-print-column);
+    display: block;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+
+  /* Very wide model tables become compact two-column records. Every printed record carries
+   * model/position/size, its own cohort and each cell's header, units and full source attribution. */
+  .grading-table.catalogue-table,
+  .grading-table.catalogue-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .grading-table.catalogue-table thead {
+    display: none;
+  }
+
+  .grading-table.catalogue-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 4pt;
+    border: 1px solid var(--color-border);
+  }
+
+  .catalogue-table tr th {
+    grid-column: 1 / -1;
+    position: static;
+    border-right: 0;
+  }
+
+  .catalogue-table [data-record-model]::before {
+    content: attr(data-record-model);
+    display: block;
+    font-size: 8pt;
+  }
+
+  .catalogue-table [data-record-setting]::after {
+    content: attr(data-record-setting);
+    display: block;
+    font-size: 8pt;
+  }
+
+  .catalogue-table td::before {
+    content: attr(data-record-label);
+    display: block;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  .catalogue-table td {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .catalogue-table td[data-record-source]::after {
+    content: attr(data-record-source);
+    display: block;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  [data-selected-row-view] [data-provenance-label]::before {
+    content: none;
+  }
+
+  [data-selected-row-view] [data-provenance-ref] [data-cell-provenance] {
+    display: block;
+  }
+
+  /* Preserve all citations but do not open closed algorithm branches. */
+  details.source-chip::details-content {
+    content-visibility: visible;
+  }
+
+  .source-chip,
+  .dt-card {
+    break-inside: avoid;
+  }
+
+  .source-chip summary,
+  .source-chip__body,
+  .dt-option {
+    color: black;
+    background: white;
+    border-color: #888;
+  }
+
+  .dt-path {
+    display: block;
+  }
+
+  .dt-path > .dt-card + .dt-card {
+    margin-top: var(--space-2);
+  }
+
+  .dt-path > .dt-card + .dt-card::before,
+  details[data-dt-whole]:not([open]),
+  .dt-card[data-dt-state='active'] .dt-options > button,
+  .dt-card[data-dt-state='done'] .dt-option[aria-pressed='false'] {
+    display: none;
+  }
+
+  .dt-option[aria-pressed='true'] {
+    color: black;
+    background: white;
+    border-color: #555;
+  }
+
+  .dt-card[data-dt-state='active'] .dt-options::before {
+    content: 'Unanswered question';
+    display: block;
+    width: 100%;
+    font-weight: 700;
+  }
+
+  h1,
+  h2,
+  h3,
+  .catalogue-section {
+    break-after: avoid;
+  }
+}

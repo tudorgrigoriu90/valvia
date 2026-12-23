@@ -1,6 +1,6 @@
 ---
 /** A prosthetic valve catalogue page (CH-80): position, group, manufacturer or model (size table). */
-import type { CataloguePage, ModelCell } from '../../core/prosthetics/catalogue';
+import type { CataloguePage, ModelCell, ModelRow } from '../../core/prosthetics/catalogue';
 import { modelTable, sizeIndex, tableSections } from '../../core/prosthetics/catalogue';
 import { isProstheticEvidence } from '../../core/sources/registry-rules';
 import { withBase } from '../../core/site/base-path';
@@ -15,6 +15,8 @@ import SaveLink from './SaveLink.astro';
 import ReportLink from './ReportLink.astro';
 import ValveFinder from './ValveFinder.astro';
 import RowNavigation from './RowNavigation.astro';
+import TableScroll from './TableScroll.astro';
+import CatalogueRowView from './CatalogueRowView.astro';
 
 interface Props {
   page: CataloguePage;
@@ -90,6 +92,65 @@ const cellProvenance = (
         : ' · Draft';
   return `${kind}${review} · ${source.shortTitle ?? source.title} · ${String(source.year)} · ${describeLocator(citation.locator)}`;
 };
+const columnLabel = (index: number): string => {
+  const column = table?.columns[index];
+  if (column === undefined) return '';
+  const unit = column.unit === '1' ? '' : ` · ${column.unit}`;
+  const extra =
+    valve?.id === 'aortic-sapien-3-ultra-resilia' && column.parameter === 'av-velocity-ratio'
+      ? ' · Dimensionless index (source)'
+      : '';
+  return `${column.label}${extra}${unit}`;
+};
+// Only truly identical full provenance tuples may share an attribution in the compact row view.
+// Differing observation denominators, footnote sets or source locators are never merged.
+const provenanceGroups = new Map<string, { first: number; members: number[] }>();
+for (const row of table?.rows ?? []) {
+  const groups = new Map<string, number[]>();
+  row.cells.forEach((cell, index) => {
+    if (cell?.citation === undefined) return;
+    const tuple = JSON.stringify([cell.citation, cell.studyObservation, cell.footnotes]);
+    const members = groups.get(tuple) ?? [];
+    members.push(index);
+    groups.set(tuple, members);
+  });
+  for (const members of groups.values()) {
+    const first = members[0];
+    if (first === undefined || members.length < 2) continue;
+    for (const index of members) provenanceGroups.set(`${row.id}-${index}`, { first, members });
+  }
+}
+const provenanceId = (row: ModelRow, index: number): string => `source-${row.id}-${index}`;
+const provenanceRef = (row: ModelRow, index: number): string | undefined => {
+  const group = provenanceGroups.get(`${row.id}-${index}`);
+  return group !== undefined && group.first !== index ? provenanceId(row, group.first) : undefined;
+};
+const provenanceLabel = (row: ModelRow, index: number): string | undefined => {
+  const group = provenanceGroups.get(`${row.id}-${index}`);
+  return group !== undefined && group.first === index
+    ? `Source for ${group.members.map((i) => table?.columns[i]?.label ?? '').join(', ')}: `
+    : undefined;
+};
+// Single-source models traditionally show citation chips once for the page; the printed and compact
+// records also need the exact locator next to the cell. Derive it from the same raw row order as modelTable.
+const rawRows = (valve?.sizes ?? []).flatMap((size) =>
+  [...new Set(size.values.map((value) => value.setting))].map((setting) => ({ size, setting })),
+);
+const compactSources = new Map<string, string>();
+for (const [rowIndex, row] of (table?.rows ?? []).entries()) {
+  const raw = rawRows[rowIndex];
+  if (raw?.size.size !== row.rawSize || raw.setting !== row.setting)
+    throw new Error(`Catalogue record source mismatch: ${valve?.id ?? ''}/${row.id}`);
+  row.cells.forEach((cell, index) => {
+    if (cell === undefined || cell.citation !== undefined) return;
+    const parameter = table?.columns[index]?.parameter;
+    const value = raw.size.values.find(
+      (candidate) => candidate.parameter === parameter && candidate.setting === row.setting,
+    );
+    if (value === undefined) throw new Error(`Catalogue cell source mismatch: ${valve?.id ?? ''}/${row.id}`);
+    compactSources.set(`${row.id}-${index}`, cellProvenance(value.citation, value.studyObservation));
+  });
+}
 const cohorts = table === undefined ? undefined : tableSections(table.rows);
 const sectioned = cohorts !== undefined;
 const sections = cohorts ?? [{ setting: undefined, rows: table?.rows ?? [] }];
@@ -291,76 +352,97 @@ const reference = {
           {[position.label, group?.label, valve.typeLabel].filter((part) => part !== undefined).join(' · ')}
           {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
         </p>
-        <RowNavigation />
-        <div class="table-scroll" role="region" aria-label={`${valve.name} by size (scrollable table)`} tabindex="0">
-          <table
-            class="grading-table catalogue-table"
-            aria-label={`${valve.name}: ${studyPage ? 'supplemental study observations' : 'normal values'} by size`}
-          >
-            <thead>
-              <tr>
-                <th scope="col">Size</th>
-                {table.columns.map((column) => (
-                  <th scope="col">
-                    <abbr title={column.name}>{column.label}</abbr>
-                    {valve.id === 'aortic-sapien-3-ultra-resilia' && column.parameter === 'av-velocity-ratio' && (
-                      <span class="unit">Dimensionless index (source)</span>
-                    )}
-                    <span class="unit">{column.unit === '1' ? '' : column.unit}</span>
+        <div data-catalogue-row-view>
+          <CatalogueRowView rows={table.rows} />
+          <RowNavigation />
+          <TableScroll label={`${valve.name} by size`} id="catalogue">
+            <table
+              class="grading-table catalogue-table"
+              role="table"
+              aria-label={`${valve.name}: ${studyPage ? 'supplemental study observations' : 'normal values'} by size`}
+            >
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">
+                    Size
                   </th>
-                ))}
-              </tr>
-            </thead>
-            {sections.map((section) => (
-              <tbody>
-                {sectioned && (
-                  <tr class="catalogue-section">
-                    <th scope="colgroup" colspan={table.columns.length + 1}>
-                      {section.setting === undefined ? 'Setting not specified' : sentence(section.setting)}
-                    </th>
-                  </tr>
-                )}
-                {section.rows.map((row) => (
-                  <tr id={row.id}>
-                    <th scope="row">
-                      {row.size}
-                      {row.studyEvidence && (
-                        <span class="population">
-                          {row.studyReviewed
-                            ? 'SME reviewed · Study observation'
-                            : 'Draft · Not yet clinically reviewed'}
-                        </span>
+                  {table.columns.map((column) => (
+                    <th scope="col" role="columnheader">
+                      <abbr title={column.name}>{column.label}</abbr>
+                      {valve.id === 'aortic-sapien-3-ultra-resilia' && column.parameter === 'av-velocity-ratio' && (
+                        <span class="unit">Dimensionless index (source)</span>
                       )}
-                      {!sectioned && row.setting !== undefined && <span class="population">{row.setting}</span>}
+                      <span class="unit">{column.unit === '1' ? '' : column.unit}</span>
                     </th>
-                    {row.cells.map((cell) =>
-                      cell === undefined ? (
-                        <td>
-                          <span aria-label="Not reported">–</span>
-                        </td>
-                      ) : (
-                        <td>
-                          {cell.text}
-                          {cell.citation !== undefined && (
-                            <span class="population" data-cell-provenance>
-                              {cellProvenance(cell.citation, cell.studyObservation)}
-                            </span>
-                          )}
-                          {cell.footnotes.map((n) => (
-                            <sup>
-                              <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>
-                                {n}
-                              </a>
-                            </sup>
-                          ))}
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
+                  ))}
+                </tr>
+              </thead>
+              {sections.map((section) => (
+                <tbody role="rowgroup">
+                  {sectioned && (
+                    <tr class="catalogue-section" role="row">
+                      <th scope="colgroup" role="columnheader" colspan={table.columns.length + 1}>
+                        {section.setting === undefined ? 'Setting not specified' : sentence(section.setting)}
+                      </th>
+                    </tr>
+                  )}
+                  {section.rows.map((row) => (
+                    <tr id={row.id} role="row">
+                      <th
+                        scope="row"
+                        role="rowheader"
+                        data-record-model={`${valve.name} · ${position.label} · ${group?.label ?? ''}`}
+                        data-record-setting={sectioned ? sentence(row.setting ?? 'Setting not specified') : undefined}
+                      >
+                        {row.size}
+                        {row.studyEvidence && (
+                          <span class="population">
+                            {row.studyReviewed
+                              ? 'SME reviewed · Study observation'
+                              : 'Draft · Not yet clinically reviewed'}
+                          </span>
+                        )}
+                        {!sectioned && row.setting !== undefined && <span class="population">{row.setting}</span>}
+                      </th>
+                      {row.cells.map((cell, index) =>
+                        cell === undefined ? (
+                          <td role="cell" data-record-label={columnLabel(index)}>
+                            <span aria-label="Not reported">–</span>
+                          </td>
+                        ) : (
+                          <td
+                            role="cell"
+                            data-record-label={columnLabel(index)}
+                            data-provenance-ref={provenanceRef(row, index)}
+                            data-record-source={compactSources.get(`${row.id}-${index}`)}
+                          >
+                            {cell.text}
+                            {cell.citation !== undefined && (
+                              <span
+                                class="population"
+                                data-cell-provenance
+                                id={provenanceId(row, index)}
+                                data-provenance-label={provenanceLabel(row, index)}
+                              >
+                                {cellProvenance(cell.citation, cell.studyObservation)}
+                              </span>
+                            )}
+                            {cell.footnotes.map((n) => (
+                              <sup>
+                                <a href={`#catalogue-fn-${String(n)}`} aria-label={`Note ${String(n)}`}>
+                                  {n}
+                                </a>
+                              </sup>
+                            ))}
+                          </td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </TableScroll>
         </div>
         {table.footnotes.length > 0 && (
           <ol class="footnotes" aria-label="Notes">

@@ -1,6 +1,7 @@
 ---
 import { contentStatus } from '../../core/view/status';
 import Base from '../layouts/Base.astro';
+import TableScroll from '../components/TableScroll.astro';
 import { getContent } from '../lib/content';
 
 const { navigation } = getContent();
@@ -15,7 +16,7 @@ const percent = (part: number, whole: number): string =>
     {totals.populated} of {totals.leaves} topics have content ({percent(totals.populated, totals.leaves)}).
     {totals.published} reviewed, {totals.inReview} in review, {totals.draft} draft.
   </p>
-  <div class="table-scroll" role="region" aria-label="Content status by category (scrollable table)" tabindex="0">
+  <TableScroll label="Content status by category" id="status">
     <table class="grading-table" aria-label="Content status by category">
       <thead>
         <tr>
@@ -42,5 +43,5 @@ const percent = (part: number, whole: number): string =>
         ))}
       </tbody>
     </table>
-  </div>
+  </TableScroll>
 </Base>

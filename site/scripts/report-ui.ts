@@ -37,6 +37,7 @@ for (const node of document.querySelectorAll<HTMLElement>('[data-report-context]
   const copy = node.querySelector<HTMLElement>('.report-copy');
   if (copy) copy.hidden = false;
   window.addEventListener('hashchange', update);
+  document.addEventListener('valvia:row-selection', update);
   window.addEventListener('pageshow', update);
   node.querySelector('[data-report-copy]')?.addEventListener('click', () => {
     if (!input || !status) return;
