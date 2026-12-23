@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-143: SME approval recorded for clinical content revision 0190e10; future edits remain subject to review |
+| Last completed | CH-144: header mark +25%; CH-143: SME approval of revision 0190e10; future edits remain subject to review |
 | Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
@@ -718,3 +718,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-142 | Selected Fossil Collar nummulite-inspired rim replaces logo in header, app icon and social preview; established colours and valve preserved | `CH-142: adopt Fossil Collar brand mark` |
 
 | 2026-12-23 | CH-143 | Record the clinical owner’s full approval of revision 0190e10: all 114 populated topics and current prosthetic observations reviewed; conditional future draft ribbons and educational-use disclaimer retained | `CH-143: record full SME clinical approval` |
+
+| 2026-12-23 | CH-144 | Increase nummulite-inspired header mark from 32 to 40 CSS pixels square (+25%); retain exact SVG geometry, wordmark, app icon and social preview | `CH-144: enlarge header logo by 25 percent` |

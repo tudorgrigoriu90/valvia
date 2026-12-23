@@ -49,5 +49,18 @@ test('the selected nummulite chamber geometry is consistent in header and app ic
   expect(iconPath?.replace(/\s+/g, ' ').trim()).toBe(path?.replace(/\s+/g, ' ').trim());
   await page.emulateMedia({ colorScheme: 'dark' });
   expect(await chamber.evaluate((el) => getComputedStyle(el).stroke)).toBe(TURQUOISE);
-  await expect(page.locator('.wordmark svg')).toHaveCSS('width', '32px');
+  await expect(page.locator('.wordmark svg')).toHaveCSS('width', '40px');
+});
+
+test('header fossil mark is exactly 25 percent larger without changing the wordmark size', async ({ page }) => {
+  for (const width of [320, 360, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('./');
+    const mark = page.locator('.wordmark svg');
+    await expect(mark).toHaveCSS('width', '40px');
+    await expect(mark).toHaveCSS('height', '40px');
+    await expect(page.locator('.wordmark span')).toHaveCSS('font-size', '20px');
+    await expect(page.getByRole('group', { name: 'Category' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
 });
