@@ -2054,6 +2054,13 @@ html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-
 }
 
 /* Search is available without leaving the current reference page; one instance per document. */
+/* Reserve the controls before their module initializes; no-JS users still see the native fallback. */
+html:not(:has(#age-no-js)) .site-search-trigger[hidden],
+html:not(:has(.search__noscript)) .search[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
 .site-search-trigger,
 .search__action {
   min-height: var(--touch-target);
