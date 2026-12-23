@@ -55,10 +55,10 @@ const clinical = `
 
 let callbacks: FrameRequestCallback[] = [];
 const scroll = vi.fn();
-let listeners: {
-  win: ReturnType<typeof vi.spyOn<typeof window, 'addEventListener'>>;
-  doc: ReturnType<typeof vi.spyOn<typeof document, 'addEventListener'>>;
-};
+function recordListeners() {
+  return { win: vi.spyOn(window, 'addEventListener'), doc: vi.spyOn(document, 'addEventListener') };
+}
+let listeners: ReturnType<typeof recordListeners>;
 const get = (selector: string): HTMLElement => {
   const match = document.querySelector<HTMLElement>(selector);
   if (match === null) throw new Error('Missing fixture ' + selector);
@@ -108,13 +108,13 @@ beforeEach(() => {
   // jsdom has no layout engine. Mock geometry only, not the tested classification or persistence logic.
   vi.spyOn(Element.prototype, 'getClientRects').mockImplementation(function (this: Element) {
     const rects = this.hasAttribute('data-no-rect') ? [] : [new DOMRect(0, 0, 100, 25)];
-    return Object.assign(rects, { item: (i: number) => rects[i] ?? null }) as unknown as DOMRectList;
+    return Object.assign(rects, { item: (i: number) => rects[i] ?? null });
   });
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
     return new DOMRect(0, Number(this.getAttribute('data-top') ?? '0'), 100, 25);
   });
   Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scroll });
-  listeners = { win: vi.spyOn(window, 'addEventListener'), doc: vi.spyOn(document, 'addEventListener') };
+  listeners = recordListeners();
 });
 afterEach(() => {
   for (const args of listeners.win.mock.calls) window.removeEventListener(...args);

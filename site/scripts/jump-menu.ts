@@ -72,3 +72,6 @@ if (menu !== null && disclosure !== null && disclosure !== undefined) {
   document.addEventListener('valvia:contextchange', highlight);
   highlight();
 }
+
+// An explicit module boundary also makes the browser entry point importable in DOM unit tests.
+export {};
