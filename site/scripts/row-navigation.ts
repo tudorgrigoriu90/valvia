@@ -28,7 +28,11 @@ if (utilities && table && description && copy && back && status) {
     if (selected === undefined) return;
     selected.dataset.rowHighlight = '';
     selected.tabIndex = -1;
-    const label = selected.querySelector('th[scope="row"]')?.textContent.trim().replace(/\s+/g, ' ') ?? '';
+    const header = selected.querySelector('th[scope="row"]');
+    const label = [...(header?.childNodes ?? [])]
+      .map((node) => (node.textContent ?? '').trim().replace(/\s+/g, ' '))
+      .filter(Boolean)
+      .join(' · ');
     const cohort = selected.closest('tbody')?.querySelector('.catalogue-section th')?.textContent.trim() ?? '';
     description.textContent = `Selected row: ${label}${cohort ? ` · ${cohort}` : ''}. Consult the full evidence and notes on this page.`;
     if (focus && selected.getClientRects().length > 0) {

@@ -131,12 +131,13 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
     border: 1px solid currentColor;
     border-radius: 0.3rem;
     padding: 0.55rem;
+    min-height: var(--touch-target);
     width: 100%;
     min-width: 0;
   }
   .finder-filters {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     gap: 0.65rem;
     margin-block: 0.65rem;
   }
