@@ -1,6 +1,7 @@
 ---
 /** Catalogue block (CH-80): the four valve positions, each linking into the prosthetic valve catalogue. */
 import { withBase } from '../../core/site/base-path';
+import ValveFinder from './ValveFinder.astro';
 import { cataloguePath, getCatalogue } from '../lib/catalogue';
 
 const catalogue = getCatalogue();
@@ -10,6 +11,7 @@ const plural = (n: number): string => `${String(n)} ${n === 1 ? 'model' : 'model
 
 {catalogue !== null && (
   <>
+    <ValveFinder />
     <ul class="topic-list">
       {catalogue.positions.map((position) =>
         position.count > 0 ? (

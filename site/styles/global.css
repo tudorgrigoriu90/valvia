@@ -2043,3 +2043,12 @@ html[data-age-group='paediatric']
 html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-age-scope='both']) > [data-age-notice] {
   display: block;
 }
+
+/* Exact catalogue row destinations (CH-145). Use a non-colour outline as well as a status label. */
+.catalogue-table tr[data-row-highlight] > * {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.catalogue-table tr[data-row-highlight] {
+  scroll-margin-block: 4rem;
+}

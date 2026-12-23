@@ -13,6 +13,8 @@ import { getContent } from '../lib/content';
 import SocietyBadge from './SocietyBadge.astro';
 import SaveLink from './SaveLink.astro';
 import ReportLink from './ReportLink.astro';
+import ValveFinder from './ValveFinder.astro';
+import RowNavigation from './RowNavigation.astro';
 
 interface Props {
   page: CataloguePage;
@@ -147,7 +149,7 @@ const reference = {
   description={description}
   reference={reference}
   clinicallyReviewedTopic={page.kind === 'model' && review.reviewed}
-  populationBootstrap={page.kind === 'model'}
+  populationBootstrap
 >
   <nav aria-label="Breadcrumb" class="breadcrumbs">
     <ol>
@@ -168,6 +170,12 @@ const reference = {
   >
     <h1 data-pagefind-meta="title">{title}</h1>
     {valve !== undefined && <SaveLink id={`model:${valve.id}`} label="model" />}
+    <ValveFinder
+      position={position.id}
+      type={group?.id}
+      manufacturer={manufacturer?.label}
+      compact={page.kind === 'model'}
+    />
     {page.kind === 'position' && position.groups.length === 0 && (
       <p class="gap">The ASE 2024 appendix gives no model-specific values for this position.</p>
     )}
@@ -283,6 +291,7 @@ const reference = {
           {[position.label, group?.label, valve.typeLabel].filter((part) => part !== undefined).join(' · ')}
           {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
         </p>
+        <RowNavigation />
         <div class="table-scroll" role="region" aria-label={`${valve.name} by size (scrollable table)`} tabindex="0">
           <table
             class="grading-table catalogue-table"

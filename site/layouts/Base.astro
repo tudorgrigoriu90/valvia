@@ -6,6 +6,7 @@ import Logo from '../components/Logo.astro';
 import ReviewBanner from '../components/ReviewBanner.astro';
 import { contentVersion, hasUnreviewedContent } from '../../core/site/version';
 import { getContent } from '../lib/content';
+import { finderIndexPath } from '../lib/finder';
 import { CATEGORIES } from '../../core/population/category';
 import { analyticsConfig, contentSecurityPolicy } from '../../core/site/analytics';
 import { jsonLd, medicalWebPage, website, type MedicalWebPageInput } from '../../core/site/structured-data';
@@ -60,7 +61,14 @@ const structuredData = isHome
 ---
 
 <!doctype html>
-<html lang="en" data-base={base} data-build={version} data-category="adult" data-age-group="unknown">
+<html
+  lang="en"
+  data-base={base}
+  data-build={version}
+  data-finder-index={withBase(base, finderIndexPath())}
+  data-category="adult"
+  data-age-group="unknown"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

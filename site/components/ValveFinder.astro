@@ -1,0 +1,165 @@
+---
+import { withBase } from '../../core/site/base-path';
+import { getCatalogue } from '../lib/catalogue';
+import { getFinderIndex } from '../lib/finder';
+
+interface Props {
+  position?: string | undefined;
+  type?: string | undefined;
+  manufacturer?: string | undefined;
+  compact?: boolean;
+}
+const { position = '', type = '', manufacturer = '', compact = false } = Astro.props;
+const catalogue = getCatalogue();
+const base = import.meta.env.BASE_URL;
+const models = getFinderIndex().models;
+const manufacturers = [...new Set(models.map((model) => model.manufacturer))].sort((a, b) => a.localeCompare(b, 'en'));
+const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => row.indexedSizeMm ?? [])))].sort(
+  (a, b) => Number(a) - Number(b),
+);
+---
+
+{catalogue !== null && (
+  <section class="valve-finder" data-age-scope="adult" data-pagefind-ignore>
+    <p class="category-notice age-notice" data-age-notice>
+      Model-specific catalogue observations are not validated paediatric reference limits.
+      <button type="button" class="category-notice__action" data-category-switch="adult">
+        Switch to Adults
+      </button>
+    </p>
+    <details data-finder-root open={!compact}>
+      <summary>{compact ? 'Find another valve' : 'Find a prosthetic valve'}</summary>
+      <form data-finder-form hidden autocomplete="off">
+        <label>
+          Model or code (e.g. Magna Ease 23)
+          <input type="search" data-finder-query placeholder="Model, code or size" maxlength="256" autocomplete="off" />
+        </label>
+        <div class="finder-filters">
+          <label>
+            Position
+            <select data-finder-position>
+              <option value="">All positions</option>
+              {catalogue.positions.map((p) => (
+                <option value={p.id} selected={p.id === position}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Type
+            <select data-finder-type>
+              <option value="">All types</option>
+              {['bioprosthetic', 'mechanical', 'transcatheter'].map((t) => (
+                <option value={t} selected={t === type}>
+                  {t[0]?.toUpperCase() + t.slice(1)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Manufacturer
+            <select data-finder-manufacturer>
+              <option value="">All manufacturers</option>
+              {manufacturers.map((m) => (
+                <option value={m} selected={m === manufacturer}>
+                  {m}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Exact size
+            <select data-finder-size>
+              <option value="">All size labels</option>
+              {sizes.map((s) => (
+                <option value={s}>{s} mm</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <button type="button" data-finder-clear>
+          Clear filters
+        </button>
+        <p data-finder-status role="status" aria-live="polite"></p>
+        <button type="button" data-finder-retry hidden>
+          Retry
+        </button>
+        <ul class="finder-results" data-finder-results></ul>
+        <button type="button" data-finder-more hidden>
+          Show more models
+        </button>
+      </form>
+      <noscript>Interactive lookup requires JavaScript. Browse the catalogue by position below.</noscript>
+      <p>
+        <a href={withBase(base, catalogue.basePath)}>Browse the full catalogue by position</a>
+      </p>
+    </details>
+  </section>
+)}
+<script>
+  import '../scripts/finder-ui';
+</script>
+<style>
+  .valve-finder {
+    border: 1px solid currentColor;
+    border-radius: 0.6rem;
+    padding: 0.75rem;
+    margin-block: 0.8rem;
+  }
+  .valve-finder summary {
+    cursor: pointer;
+    font-weight: 650;
+  }
+  [data-finder-form] label {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  [data-finder-form] input,
+  [data-finder-form] select {
+    font: inherit;
+    color: inherit;
+    background: var(--color-surface);
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+    padding: 0.55rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .finder-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.65rem;
+    margin-block: 0.65rem;
+  }
+  [data-finder-form] button {
+    color: inherit;
+    background: var(--color-surface);
+    font: inherit;
+    cursor: pointer;
+    padding: 0.4rem 0.65rem;
+    min-height: var(--touch-target);
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+  }
+  .finder-results {
+    list-style: none;
+    padding: 0;
+    margin-block: 0.5rem;
+  }
+  .finder-results :global(li) {
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .finder-results :global(.finder-row-links) {
+    margin-block: 0.4rem;
+    padding-inline-start: 1.15rem;
+    list-style: disc;
+  }
+  .finder-results :global(.finder-context) {
+    display: block;
+    font-size: 0.85em;
+  }
+</style>

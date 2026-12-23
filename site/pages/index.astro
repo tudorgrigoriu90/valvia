@@ -5,11 +5,13 @@ import CategoryIcon from '../components/CategoryIcon.astro';
 import Search from '../components/Search.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
+import { getCatalogue } from '../lib/catalogue';
 import { hasUnreviewedContent } from '../../core/site/version';
 import { previewTitles } from '../lib/preview';
 
 const { navigation, bundle } = getContent();
 const base = import.meta.env.BASE_URL;
+const catalogue = getCatalogue();
 const visible = navigation.visibleRoots();
 const upcoming = navigation.roots().filter((root) => !navigation.isVisible(root.id));
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
@@ -28,6 +30,11 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
       disagree, both values are shown.
     </p>
     <Search />
+    {catalogue !== null && (
+      <p>
+        <a href={withBase(base, catalogue.basePath)}>Find a prosthetic valve</a>
+      </p>
+    )}
   </section>
 
   <section class="recent" data-recent hidden aria-labelledby="recent-heading">
