@@ -2,7 +2,8 @@
 export interface PagefindData {
   url: string;
   excerpt?: string;
-  meta: { title?: string; context?: string; sources?: string; sizes?: string };
+  meta: { title?: string; context?: string; sources?: string; sizes?: string; parameterLinks?: string };
+  sub_results?: { title?: string; url: string }[];
 }
 
 export interface ResultItem {
@@ -13,6 +14,7 @@ export interface ResultItem {
   url: string;
   /** Requested prosthesis size (audit 20): '26 mm row', a 'No … row' notice, or '' when none was asked for. */
   size: string;
+  section?: { url: string; title: string };
 }
 
 const words = (text: string): string[] =>
@@ -72,15 +74,74 @@ function sized(d: PagefindData, query: string): { url: string; size: string } {
   return { url: `${d.url}#${anchor}`, size: `${requested} mm row` };
 }
 
+/** Match punctuation variants without changing the displayed approved label. */
+const normal = (text: string): string => words(text).join(' ');
+
+function exactParameterLink(data: PagefindData, query: string): ResultItem['section'] {
+  if (data.meta.parameterLinks === undefined || query.trim() === '') return undefined;
+  try {
+    const links = JSON.parse(data.meta.parameterLinks) as { id: string; label: string; terms: string[] }[];
+    const matches = links.filter((link) => link.terms.some((term) => normal(term) === normal(query)));
+    const link = matches.length === 1 ? matches[0] : undefined;
+    if (link !== undefined && /^p-[a-z0-9-]+$/.test(link.id)) {
+      return { title: link.label, url: `${data.url}#${link.id}` };
+    }
+  } catch {
+    // Metadata is an optional presentation enhancement; the canonical topic link remains available.
+  }
+  return undefined;
+}
+
+function exactHeadingLink(data: PagefindData, query: string): ResultItem['section'] {
+  const q = normal(query);
+  if (q.length < 3) return undefined;
+  const own = new URL(data.url, 'https://valvia.invalid');
+  for (const result of data.sub_results ?? []) {
+    if (result.title === undefined) continue;
+    const title = normal(result.title);
+    if (title !== q && (!q.includes(' ') || !` ${title} `.includes(` ${q} `))) continue;
+    const target = new URL(result.url, 'https://valvia.invalid');
+    if (target.origin !== own.origin || target.pathname !== own.pathname || !/^#[a-z0-9-]+-heading$/.test(target.hash))
+      continue;
+    // The section owns this canonical anchor and the population/society gate (rather than the heading alone).
+    return { title: result.title, url: `${data.url}${target.hash.slice(0, -'-heading'.length)}` };
+  }
+  return undefined;
+}
+
+const sectionLink = (d: PagefindData, query: string): ResultItem['section'] =>
+  exactParameterLink(d, query) ?? exactHeadingLink(d, query);
+
 export const toResultItems = (data: readonly PagefindData[], query = ''): ResultItem[] =>
   data
-    .filter((d) => matchesExcerpt(query, d.excerpt))
-    .map((d) => ({
-      title: d.meta.title ?? d.url,
-      context: d.meta.context ?? '',
-      sources: d.meta.sources ?? '',
-      ...sized(d, query),
-    }));
+    .filter((d) => matchesExcerpt(query, d.excerpt) || sectionLink(d, query) !== undefined)
+    .map((d) => {
+      const section = sectionLink(d, query);
+      return {
+        title: d.meta.title ?? d.url,
+        context: d.meta.context ?? '',
+        sources: d.meta.sources ?? '',
+        ...sized(d, query),
+        ...(section === undefined ? {} : { section }),
+      };
+    });
+
+/** Within each candidate batch, prefer a precise topic/section/parameter label over a passing mention. */
+export function rankItems(items: ResultItem[], query: string): ResultItem[] {
+  const q = normal(query);
+  const rank = (item: ResultItem): number => {
+    if (q === '') return 0;
+    const title = normal(item.title);
+    if (title === q) return 4;
+    if (` ${title} `.includes(` ${q} `)) return 3;
+    if (item.section !== undefined) return 2;
+    return 0;
+  };
+  return items.sort((a, b) => rank(b) - rank(a));
+}
+
+export const isModelResult = (item: ResultItem): boolean =>
+  /\/prosthetic-valve-reference-values\/(?:aortic|mitral|tricuspid|pulmonary)\/[^/#]+\/[^/#]+\/[^/#]+\//.test(item.url);
 
 export const resultCountLabel = (count: number): string =>
   count === 0 ? 'No results' : `${String(count)} ${count === 1 ? 'result' : 'results'}`;

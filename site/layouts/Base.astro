@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/convenience.css';
 import { withBase } from '../../core/site/base-path';
 import Logo from '../components/Logo.astro';
+import Search from '../components/Search.astro';
 import ReviewBanner from '../components/ReviewBanner.astro';
 import { contentVersion, hasUnreviewedContent } from '../../core/site/version';
 import { getContent } from '../lib/content';
@@ -108,6 +109,11 @@ const structuredData = isHome
           <Logo />
           <span>Valvia</span>
         </a>
+        {!isHome && (
+          <button class="site-search-trigger" type="button" data-search-open hidden>
+            Search
+          </button>
+        )}
         <div class="category-switch" role="group" aria-label="Category">
           {CATEGORIES.map(({ id, label }) => (
             <button type="button" data-category-choice={id} aria-pressed={id === 'adult' ? 'true' : 'false'}>
@@ -117,6 +123,17 @@ const structuredData = isHome
         </div>
       </div>
     </header>
+    {!isHome && (
+      <dialog class="site-search-dialog" aria-labelledby="site-search-title" data-search-dialog>
+        <div class="site-search-dialog__head">
+          <h2 id="site-search-title">Find a topic or valve</h2>
+          <button type="button" class="search__action" data-search-close>
+            Cancel
+          </button>
+        </div>
+        <Search />
+      </dialog>
+    )}
     <noscript>
       <p class="container note" id="age-no-js">
         JavaScript is off. The static reference uses Adults; enable JavaScript to switch age groups. Adult criteria must

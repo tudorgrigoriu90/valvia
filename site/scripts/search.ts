@@ -1,99 +1,290 @@
-/**
- * Instant search (TS-04.4.2, ADR 0004). Loads the Pagefind index on first use and renders results as you type.
- * Progressive enhancement: without JavaScript the search box is hidden behind a notice.
- */
-import { resultCountLabel, toResultItems, withoutSize, type PagefindData, type ResultItem } from './search-model';
-
-interface PagefindResult {
-  id: string;
-  data: () => Promise<PagefindData>;
-}
-interface Pagefind {
-  search: (query: string) => Promise<{ results: PagefindResult[] }>;
-}
-
-/** Results for the query, then for the query without a trailing size (audit 20), without duplicates. */
-async function searchWithSize(pf: Pagefind, query: string): Promise<PagefindResult[]> {
-  const stripped = withoutSize(query);
-  const [full, model] = await Promise.all([
-    pf.search(query),
-    stripped === undefined ? Promise.resolve({ results: [] }) : pf.search(stripped),
-  ]);
-  const seen = new Set(full.results.map((r) => r.id));
-  return [...full.results, ...model.results.filter((r) => !seen.has(r.id))];
-}
+/** Lazy, generation-bound search. Query text is transient: no URL, storage, analytics or logging. */
+import { isModelResult, rankItems, resultCountLabel, toResultItems, type ResultItem } from './search-model';
+import type { SearchRequest, SearchResponse } from './search-worker';
 
 const MAX_RESULTS = 10;
-let pagefind: Promise<Pagefind> | undefined;
+const SEARCH_TIMEOUT = 30_000;
 
-function loadPagefind(): Promise<Pagefind> {
-  const base = document.documentElement.dataset.base ?? '/';
-  pagefind ??= import(/* @vite-ignore */ `${base}pagefind/pagefind.js`) as Promise<Pagefind>;
-  return pagefind;
+function renderItem(item: ResultItem): HTMLElement {
+  const li = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = item.url;
+  for (const [className, value] of [
+    ['title', item.title],
+    ['context', item.context],
+    ['size', item.size],
+    ['sources', item.sources],
+  ] as const) {
+    if (value === '') continue;
+    const span = document.createElement('span');
+    span.className = `search-results__${className}`;
+    span.textContent = value;
+    link.append(span);
+  }
+  li.append(link);
+  if (item.section !== undefined) {
+    const section = document.createElement('a');
+    section.className = 'search-results__section';
+    section.href = item.section.url;
+    section.textContent = `Go to: ${item.section.title}`;
+    li.append(section);
+  }
+  return li;
 }
 
-function render(list: HTMLElement, status: HTMLElement, items: ResultItem[]): void {
-  list.replaceChildren(
-    ...items.map((item) => {
-      const li = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = item.url;
-      const title = document.createElement('span');
-      title.className = 'search-results__title';
-      title.textContent = item.title;
-      link.append(title);
-      if (item.context !== '') {
-        const context = document.createElement('span');
-        context.className = 'search-results__context';
-        context.textContent = item.context;
-        link.append(context);
-      }
-      if (item.size !== '') {
-        const size = document.createElement('span');
-        size.className = 'search-results__size';
-        size.textContent = item.size;
-        link.append(size);
-      }
-      if (item.sources !== '') {
-        const sources = document.createElement('span');
-        sources.className = 'search-results__sources';
-        sources.textContent = item.sources;
-        link.append(sources);
-      }
-      li.append(link);
-      return li;
-    }),
-  );
-  status.textContent = resultCountLabel(items.length);
+/** A generation may interrupt an in-flight call. Terminating it also cancels a stale index load and permits retry. */
+class SearchWorker {
+  private worker: Worker | undefined;
+  private pending: ((error: Error) => void) | undefined;
+
+  cancel(): void {
+    if (this.pending !== undefined) this.reset();
+  }
+
+  reset(): void {
+    this.pending?.(new Error('Search interrupted'));
+    this.pending = undefined;
+    this.worker?.terminate();
+    this.worker = undefined;
+  }
+
+  async request(message: SearchRequest): Promise<Extract<SearchResponse, { kind: 'page' }>> {
+    this.worker ??= new Worker(new URL('./search-worker.ts', import.meta.url), { type: 'module' });
+    const worker = this.worker;
+    return new Promise((resolve, reject) => {
+      const cleanup = (): void => {
+        clearTimeout(timeout);
+        worker.removeEventListener('message', onMessage);
+        worker.removeEventListener('error', onError);
+        this.pending = undefined;
+      };
+      const fail = (error: Error): void => {
+        cleanup();
+        reject(error);
+      };
+      const onMessage = (event: MessageEvent<SearchResponse>): void => {
+        if (event.data.ticket !== message.ticket) return;
+        cleanup();
+        if (event.data.kind === 'error') reject(new Error('Search unavailable'));
+        else resolve(event.data);
+      };
+      const onError = (): void => {
+        fail(new Error('Search worker unavailable'));
+      };
+      const timeout = setTimeout(onError, SEARCH_TIMEOUT);
+      this.pending = fail;
+      worker.addEventListener('message', onMessage);
+      worker.addEventListener('error', onError);
+      worker.postMessage(message);
+    });
+  }
 }
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) {
   const input = form.querySelector<HTMLInputElement>('input[type="search"]');
   const list = form.querySelector<HTMLElement>('[data-search-results]');
   const status = form.querySelector<HTMLElement>('[data-search-status]');
-  if (input === null || list === null || status === null) continue;
+  const models = form.querySelector<HTMLElement>('[data-search-models]');
+  const modelList = form.querySelector<HTMLElement>('[data-search-model-results]');
+  const topicHeading = form.querySelector<HTMLElement>('[data-search-topic-heading]');
+  const more = form.querySelector<HTMLButtonElement>('[data-search-more]');
+  const errorPanel = form.querySelector<HTMLElement>('[data-search-error]');
+  const retry = form.querySelector<HTMLButtonElement>('[data-search-retry]');
+  if (
+    input === null ||
+    list === null ||
+    status === null ||
+    models === null ||
+    modelList === null ||
+    topicHeading === null ||
+    more === null ||
+    retry === null ||
+    errorPanel === null
+  )
+    continue;
+  const worker = new SearchWorker();
+  const base = document.documentElement.dataset.base ?? '/';
+  let latest = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let buffer: ResultItem[] = [];
+  let shown = 0;
+  let exhausted = false;
+  let finderItems: ResultItem[] = [];
+  let finderFailed = false;
+  let seen = new Set<string>();
+  let lastLink: HTMLAnchorElement | null = null;
+
   form.hidden = false;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
   });
-  let latest = 0;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      const query = input.value.trim();
-      const ticket = ++latest;
-      if (query === '') {
-        list.replaceChildren();
-        status.textContent = '';
-        return;
+
+  const renderPage = (): void => {
+    for (const item of buffer.splice(0, MAX_RESULTS)) {
+      const model = isModelResult(item);
+      (model ? modelList : list).append(renderItem(item));
+      shown++;
+    }
+    models.hidden = modelList.childElementCount === 0;
+    topicHeading.hidden = models.hidden || list.childElementCount === 0;
+    const remaining = !exhausted || buffer.length > 0;
+    more.hidden = !remaining;
+    more.disabled = false;
+    const count = remaining ? `Showing ${String(shown)} results` : resultCountLabel(shown);
+    status.textContent = finderFailed
+      ? `${shown === 0 ? 'No topics found' : count}. Valve finder unavailable; results may be incomplete.`
+      : count;
+    errorPanel.hidden = !finderFailed;
+  };
+
+  const failed = (): void => {
+    worker.reset();
+    // Finder results are independent; never imply that they represent the full general index.
+    buffer = [];
+    list.replaceChildren();
+    modelList.replaceChildren(...finderItems.map(renderItem));
+    shown = finderItems.length;
+    models.hidden = shown === 0;
+    topicHeading.hidden = true;
+    more.hidden = true;
+    more.disabled = false;
+    errorPanel.hidden = false;
+    status.textContent =
+      shown === 0
+        ? 'Search unavailable. Try again or browse by category.'
+        : 'General search unavailable. Showing valve finder matches only.';
+  };
+
+  const accept = (data: ResultItem[]): void => {
+    for (const item of data) {
+      // A strong finder match uses the exact labelled row(s), not the Pagefind approximation.
+      if (finderItems.length > 0 && isModelResult(item)) continue;
+      if (seen.has(item.url)) continue;
+      seen.add(item.url);
+      if (isModelResult(item) && document.documentElement.dataset.ageGroup !== 'adult') {
+        buffer.push({ ...item, size: 'Adult reference: select Adults at the destination.' });
+      } else {
+        buffer.push(item);
       }
-      void loadPagefind()
-        .then((pf) => searchWithSize(pf, query))
-        .then((results) => Promise.all(results.slice(0, MAX_RESULTS).map((r) => r.data())))
-        .then((data) => {
-          if (ticket === latest) render(list, status, toResultItems(data, query));
-        });
-    }, 120);
+    }
+  };
+
+  const retrieve = async (ticket: number, query: string, initial: boolean): Promise<void> => {
+    try {
+      if (initial) {
+        // Independent local static finder is available even if Pagefind fails. Both promises settle before rendering.
+        const finder = import('./finder-search')
+          .then((module) => module.findCatalogueSearchItems(query))
+          .then((items) => {
+            if (ticket === latest) finderItems = items;
+          })
+          .catch(() => {
+            if (ticket === latest) finderFailed = true;
+          });
+        const general = await Promise.allSettled([worker.request({ kind: 'search', ticket, query, base }), finder]);
+        if (ticket !== latest) return;
+        for (const item of finderItems) {
+          if (seen.has(item.url)) continue;
+          seen.add(item.url);
+          buffer.push(item);
+        }
+        const first = general[0];
+        if (first.status === 'rejected') throw new Error('Search unavailable');
+        exhausted = first.value.exhausted;
+        accept(rankItems(toResultItems(first.value.data, query), query));
+      }
+      while (buffer.length < MAX_RESULTS && !exhausted) {
+        const result = await worker.request({ kind: 'more', ticket });
+        if (ticket !== latest) return;
+        exhausted = result.exhausted;
+        accept(rankItems(toResultItems(result.data, query), query));
+      }
+      if (ticket === latest) renderPage();
+    } catch {
+      if (ticket === latest) failed();
+    }
+  };
+
+  const begin = (delay: number): void => {
+    // Invalidate immediately on input, not after debounce. Even an old successful response cannot repaint.
+    const ticket = ++latest;
+    clearTimeout(timer);
+    worker.cancel();
+    list.replaceChildren();
+    modelList.replaceChildren();
+    buffer = [];
+    seen = new Set();
+    shown = 0;
+    exhausted = false;
+    finderItems = [];
+    finderFailed = false;
+    lastLink = null;
+    models.hidden = true;
+    topicHeading.hidden = true;
+    more.hidden = true;
+    errorPanel.hidden = true;
+    const query = input.value.trim();
+    status.textContent = query === '' ? '' : 'Searching…';
+    if (query === '') return;
+    timer = setTimeout(() => void retrieve(ticket, query, true), delay);
+  };
+  input.addEventListener('input', () => {
+    begin(120);
+  });
+  retry.addEventListener('click', () => {
+    begin(0);
+  });
+  more.addEventListener('click', () => {
+    more.disabled = true;
+    status.textContent = 'Loading more results…';
+    void retrieve(latest, input.value.trim(), false);
+  });
+  form.addEventListener('click', (event) => {
+    if (event.target instanceof Element) lastLink = event.target.closest('a');
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && lastLink?.isConnected === true) lastLink.focus();
+  });
+  // The finder is age-dependent; rerun against the selected population, never retain a previous adult finder view.
+  const ageObserver = new MutationObserver(() => {
+    if (input.value.trim() !== '') begin(0);
+  });
+  ageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
+}
+
+const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+const trigger = document.querySelector<HTMLButtonElement>('[data-search-open]');
+const close = document.querySelector<HTMLButtonElement>('[data-search-close]');
+const searchInput = document.querySelector<HTMLInputElement>('[data-search] input[type="search"]');
+if (searchInput !== null) {
+  const open = (): void => {
+    if (dialog !== null && !dialog.open) dialog.showModal();
+    searchInput.focus();
+  };
+  if (dialog !== null && trigger !== null && close !== null) {
+    trigger.hidden = false;
+    trigger.addEventListener('click', open);
+    close.addEventListener('click', () => {
+      dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      trigger.focus();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dialog?.open === true) {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    const target = event.target;
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    if (
+      target instanceof HTMLElement &&
+      (target.isContentEditable || target.closest('input,textarea,select,button') !== null)
+    )
+      return;
+    event.preventDefault();
+    open();
   });
 }

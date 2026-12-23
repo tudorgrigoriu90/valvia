@@ -117,3 +117,38 @@ describe('Pagefind relevance safeguard', () => {
     expect(matchesExcerpt('EROA', undefined)).toBe(true);
   });
 });
+
+describe('audit U09 section destinations', () => {
+  it('uses the existing canonical parameter anchor, keeping the topic link', () => {
+    const result = toResultItems(
+      [
+        {
+          url: '/valvia/rv/',
+          meta: {
+            title: 'RV function',
+            parameterLinks: JSON.stringify([{ id: 'p-tapse', label: 'TAPSE', terms: ['TAPSE'] }]),
+          },
+        },
+      ],
+      'tapse',
+    );
+    expect(result[0]).toMatchObject({ url: '/valvia/rv/', section: { title: 'TAPSE', url: '/valvia/rv/#p-tapse' } });
+  });
+  it('only links heading matches on the same canonical topic to a section', () => {
+    const data = {
+      url: '/valvia/ie/',
+      meta: { title: 'Endocarditis' },
+      sub_results: [{ title: 'Other indications', url: '/valvia/ie/#other-indications-heading' }],
+    };
+    expect(toResultItems([data], 'Other indications')[0]?.section).toEqual({
+      title: 'Other indications',
+      url: '/valvia/ie/#other-indications',
+    });
+    expect(
+      toResultItems(
+        [{ ...data, sub_results: [{ title: 'Other indications', url: '/valvia/other/#other-indications-heading' }] }],
+        'Other indications',
+      )[0]?.section,
+    ).toBeUndefined();
+  });
+});

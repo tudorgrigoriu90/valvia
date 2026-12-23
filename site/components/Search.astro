@@ -1,5 +1,7 @@
 ---
 /** Search box (TS-04.4.2). Hidden until the script runs; a notice explains that search needs JavaScript. */
+import { withBase } from '../../core/site/base-path';
+const browse = withBase(import.meta.env.BASE_URL, '/#categories-heading');
 ---
 
 <form class="search" role="search" aria-label="Search topics and parameters" data-search hidden>
@@ -17,10 +19,26 @@
     enterkeyhint="search"
   />
   <p class="search__status" data-search-status aria-live="polite"></p>
+  <div data-search-error hidden>
+    <button type="button" class="search__action" data-search-retry>
+      Retry
+    </button>
+    <a href={browse}>Browse by category</a>
+  </div>
+  <div data-search-models hidden>
+    <p class="search-results__group">Prosthetic valve models</p>
+    <ul class="search-results" data-search-model-results></ul>
+  </div>
+  <p class="search-results__group" data-search-topic-heading hidden>
+    Topics and parameters
+  </p>
   <ul class="search-results" data-search-results></ul>
+  <button type="button" class="search__action" data-search-more hidden>
+    Show more
+  </button>
 </form>
 <noscript>
-  <p class="search__noscript">Search needs JavaScript; browse the categories below.</p>
+  <p class="search__noscript">Search needs JavaScript; browse the categories from Home.</p>
 </noscript>
 
 <script>

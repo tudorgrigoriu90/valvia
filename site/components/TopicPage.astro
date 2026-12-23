@@ -20,7 +20,7 @@ import CategoryIcon from './CategoryIcon.astro';
 import TopicList from './TopicList.astro';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../../core/site/base-path';
-import { parameterAnchorBlocks } from '../../core/navigation/anchors';
+import { parameterAnchor, parameterAnchorBlocks } from '../../core/navigation/anchors';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { searchTerms } from '../../core/navigation/search-terms';
 import { topicDescription } from '../../core/site/seo';
@@ -59,6 +59,23 @@ const sections = leafView(topic, bundle);
 const comparisonPresentation = topic.comparisonPresentation;
 const overviewComparisons = comparisonPresentation?.mode === 'overview' ? pageComparisons(sections) : [];
 const anchors = parameterAnchorBlocks(sections.filter((s) => !s.noCurrentValue).map((s) => s.block));
+// Only parameters with actual stable anchors are advertised; no values are copied into search metadata.
+const parameterLinks = [...anchors.keys()].flatMap((id) => {
+  const parameter = bundle.parameters.get(id);
+  return parameter === undefined
+    ? []
+    : [
+        {
+          id: parameterAnchor(id),
+          label: parameter.abbreviation ?? parameter.name,
+          terms: [
+            parameter.name,
+            ...(parameter.abbreviation === undefined ? [] : [parameter.abbreviation]),
+            ...(parameter.synonyms ?? []),
+          ],
+        },
+      ];
+});
 const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
 const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
 const missingCategories =
@@ -133,6 +150,11 @@ const reference = {
       </span>
       <h1 data-pagefind-meta="title">{topic.title}</h1>
     </div>
+    {indexed && parameterLinks.length > 0 && (
+      <p hidden data-pagefind-meta="parameterLinks" data-pagefind-ignore>
+        {JSON.stringify(parameterLinks)}
+      </p>
+    )}
     {indexed && sourceLabels !== '' && (
       <p class="visually-hidden" aria-hidden="true" data-pagefind-meta="sources" data-pagefind-ignore>
         {sourceLabels}
