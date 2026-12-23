@@ -8,4 +8,4 @@ journal: 'Journal of Thoracic Disease'
 doi: '10.21037/jtd-21-481'
 url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8339775/'
 status: current
-limitations: 'Single-center retrospective cohort with annual echocardiography. Discharge cohort has sparse 19/29 mm observations; no SD for one observation.'
+limitations: 'Single-center retrospective cohort with annual echocardiography. Discharge cohort has sparse 19/29 mm observations; no SD for one observation. The Mayr 2021 and Tsui 2022 papers both identify trial NCT01171625; participant overlap is unknown. Do not combine counts or interpret the series as independent replications.'

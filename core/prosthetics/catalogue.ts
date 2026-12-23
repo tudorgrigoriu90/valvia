@@ -92,8 +92,11 @@ export function formatExpected(value: LoadedExpectedValue): string {
   switch (value.statistic) {
     case 'mean-sd':
       return `${n('mean')} ± ${n('sd')}`;
-    case 'mean':
-      return n('mean');
+    case 'mean': {
+      const observation = value.studyObservation;
+      if (observation?.measurementN === 1 || observation?.groupN === 1) return `Single observation: ${n('mean')}`;
+      return observation === undefined ? n('mean') : `Sample mean: ${n('mean')}`;
+    }
     case 'median-iqr':
       return `${n('median')} (${n('q1')}–${n('q3')})`;
     case 'model-estimate':

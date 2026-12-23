@@ -219,6 +219,45 @@ const reference = {
             patient–prosthesis mismatch.
           </p>
         )}
+
+        {valve.id === 'aortic-edwards-magna-ease-3300tfx' && (
+          <p class="note">
+            The Mayr 2021 and Tsui 2022 papers both identify trial NCT01171625. Participant-level overlap is unknown: do
+            not pool their denominators or regard them as independent replications. Discharge and later visits are
+            distinct.
+          </p>
+        )}
+        {(valve.id === 'pulmonary-bioprosthetic-valves' || valve.id === 'pulmonary-homograft') && (
+          <p class="note">
+            ASE 2024 Appendix A7 reference observations are not the criteria for diagnosing obstruction.
+            {valve.id === 'pulmonary-bioprosthetic-valves' ? (
+              <>
+                Worked example: peak velocity 2.7 m/s and mean gradient 17 mmHg exceed the unspecified bioprosthesis
+                Appendix A7 observations (&lt;2.2 m/s and &lt;15 mmHg), but meet neither Table 15 quantitative flag
+                (≥3.2 m/s and ≥20 mmHg, respectively). This neither diagnoses nor excludes dysfunction.
+              </>
+            ) : (
+              <>
+                Worked example: peak velocity 2.7 m/s and mean gradient 17 mmHg meet both Table 15 homograft
+                possible-obstruction quantitative flags (≥2.5 m/s and ≥15 mmHg), unlike the bioprosthesis branch. This
+                does not establish a diagnosis alone.
+              </>
+            )}
+            Confirm the exact valve type, flow, morphology and serial changes from baseline.
+            <a
+              href={withBase(
+                base,
+                navigation.urlPath('prosthetic-tricuspid-and-pulmonary-valves') +
+                  (valve.id === 'pulmonary-bioprosthetic-valves'
+                    ? '#pulmonary-stenosis-bioprosthesis'
+                    : '#pulmonary-stenosis-homograft'),
+              )}
+            >
+              Integrated prosthetic pulmonary obstruction assessment (ASE Table 15, p. 33)
+            </a>
+            .
+          </p>
+        )}
         <p data-pagefind-meta="sizes" hidden data-pagefind-ignore>
           {sizeIndex(table.rows)}
         </p>
@@ -237,6 +276,9 @@ const reference = {
                 {table.columns.map((column) => (
                   <th scope="col">
                     <abbr title={column.name}>{column.label}</abbr>
+                    {valve.id === 'aortic-sapien-3-ultra-resilia' && column.parameter === 'av-velocity-ratio' && (
+                      <span class="unit">Dimensionless index (source)</span>
+                    )}
                     <span class="unit">{column.unit === '1' ? '' : column.unit}</span>
                   </th>
                 ))}
@@ -302,7 +344,7 @@ const reference = {
         )}
         <p class="catalogue__meta">
           {studyPage
-            ? 'Study observations as reported: mean ± SD, median (interquartile range), mean only, or explicitly labelled model estimate; – not reported. Counts are labelled by denominator; absence of a count means it was not verified. These are not approved reference limits.'
+            ? 'Study observations as reported: mean ± SD, median (interquartile range), sample mean or single observation without SD, or explicitly labelled model estimate; – not reported. Counts are labelled by denominator; absence of a count means it was not verified. These are not approved reference limits.'
             : 'Values as published (mean ± SD, median (interquartile range) or limit); – not reported. Manufacturer and model as printed in the source.'}
         </p>
         <div class="source-chips">

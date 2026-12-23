@@ -8,4 +8,4 @@ journal: 'JACC: Asia'
 doi: '10.1016/j.jacasi.2025.11.008'
 url: 'https://doi.org/10.1016/j.jacasi.2025.11.008'
 status: current
-limitations: 'Consecutive transfemoral TAVR cohort studied for haemolysis. Post-TAVR results are medians with quartiles, not mean/SD; 29 mm n=2. Do not extrapolate to other valve generations or treat as diagnostic limits.'
+limitations: 'Selected transfemoral TAVR cohort (30-day LDH measurement required) studied for haemolysis; echocardiography at discharge, as specified in Methods. Post-TAVR results are medians with quartiles, not mean/SD; 29 mm n=2. Do not extrapolate to other valve generations or treat as diagnostic limits.'

@@ -12,15 +12,16 @@ sizes:
         mean: 13.3
         unit: 'mmHg'
         modality: Echo
-        setting: 'Diz Ferre 2026: Early post-implant estimate'
+        setting: 'Diz Ferre 2026: Early post-implant sample mean'
         population:
           ageGroup: adult
         studyObservation:
-          visit: 'Early post-implant estimate'
+          visit: 'Early post-implant sample mean'
           reviewStatus: draft
           implantedN: 5
         caveats:
-          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+          - 'Raw sample mean for 19 mm due to small subgroup; not a model estimate (Methods).'
+          - 'Study: 197 implanted patients; 189 patients contributed 393 echo recordings. Implant n by size is not the available echo denominator. No measured EOA and no fixed 30-day observation.'
         citation:
           source: prosthetic-diz-ferre-2026
           locator:
@@ -41,7 +42,8 @@ sizes:
           reviewStatus: draft
           implantedN: 36
         caveats:
-          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+          - 'Regression-model estimate, not a raw observed group mean.'
+          - 'Study: 197 implanted patients; 189 patients contributed 393 echo recordings. Implant n by size is not the available echo denominator. No measured EOA and no fixed 30-day observation.'
         citation:
           source: prosthetic-diz-ferre-2026
           locator:
@@ -62,7 +64,8 @@ sizes:
           reviewStatus: draft
           implantedN: 88
         caveats:
-          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+          - 'Regression-model estimate, not a raw observed group mean.'
+          - 'Study: 197 implanted patients; 189 patients contributed 393 echo recordings. Implant n by size is not the available echo denominator. No measured EOA and no fixed 30-day observation.'
         citation:
           source: prosthetic-diz-ferre-2026
           locator:
@@ -83,7 +86,8 @@ sizes:
           reviewStatus: draft
           implantedN: 68
         caveats:
-          - 'Implants, not echo denominator; no measured EOA. Not a fixed 30-day observation.'
+          - 'Regression-model estimate, not a raw observed group mean.'
+          - 'Study: 197 implanted patients; 189 patients contributed 393 echo recordings. Implant n by size is not the available echo denominator. No measured EOA and no fixed 30-day observation.'
         citation:
           source: prosthetic-diz-ferre-2026
           locator:

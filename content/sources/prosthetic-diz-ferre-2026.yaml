@@ -8,4 +8,4 @@ journal: 'Journal of Heart Valve Disease'
 doi: '10.61336/jhvd/26-03-02'
 url: 'https://www.icr-heart.com/article/the-latest-porcine-aortic-bioprosthesis-valve-early-hemodynamic-profiles--2752/'
 status: current
-limitations: 'Single-center early longitudinal analysis. 19 mm is a raw sample mean; other sizes are model estimates rather than a fixed visit. Implant count does not equal echo denominator; EOA supplied by manufacturer for PPM, not measured EOA.'
+limitations: 'Single-center early longitudinal analysis. 19 mm is a raw sample mean; other sizes are model estimates rather than a fixed visit. 197 implanted patients; 189 patients contributed 393 echo recordings. Size-specific implant count does not equal echo denominator; EOA supplied by manufacturer for PPM, not measured EOA.'

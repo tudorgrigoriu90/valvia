@@ -233,6 +233,25 @@ const reference = {
             </p>
           )}
           <SourceChips block={block} />
+          {topic.id === 'prosthetic-tricuspid-and-pulmonary-valves' &&
+            (block.id === 'pulmonary-stenosis-bioprosthesis' || block.id === 'pulmonary-stenosis-homograft') && (
+              <p class="note" data-age-content="adult">
+                <a href="#pulmonary-stenosis-assessment">Integrated anatomical and serial assessment (ASE Table 15)</a>.
+                Compare with the
+                <a
+                  href={withBase(
+                    base,
+                    navigation.urlPath('prosthetic-valve-reference-values') +
+                      'pulmonary/bioprosthetic/other/' +
+                      (block.id === 'pulmonary-stenosis-bioprosthesis' ? 'bioprosthetic-valves/' : 'homograft/'),
+                  )}
+                >
+                  Appendix A7 catalogue reference
+                </a>
+                ; those observations are not obstruction criteria.
+              </p>
+            )}
+
           {noCurrentValue && <p class="gap">No current society-endorsed value.</p>}
           {!noCurrentValue && (block.type === 'grading-table' || block.type === 'normal-range-table') && (
             <GradingTable block={block} label={heading} differing={differing} anchors={anchors} />

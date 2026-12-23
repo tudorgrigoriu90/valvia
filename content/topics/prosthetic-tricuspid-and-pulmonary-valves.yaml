@@ -7,7 +7,21 @@ order: 3
 population: adult
 wave: W1
 status: draft
+seeAlso: [prosthetic-valve-reference-values]
 blocks:
+  - id: pulmonary-stenosis-assessment
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Assess prosthetic pulmonary obstruction: integrate anatomy and serial haemodynamics'
+    criteria:
+      - text: 'Identify the implanted valve type and size, check flow (the numerical thresholds assume normal RV stroke volume), and compare with a matched postoperative baseline. Acquire CW from multiple windows, including off-axis parasternal and suprasternal when needed.'
+        citation: { source: ase-2024-prosthetic-valves, locator: { table: '15', page: '31–33' } }
+      - text: 'Support for unobstructed flow: preserved valve morphology and excursion, less disturbed colour flow, stable Doppler velocity and gradients, RV systolic pressure, RV dimensions/function and Doppler velocity index (DVI) on comparable serial examinations.'
+        citation: { source: ase-2024-prosthetic-valves, locator: { table: '15', page: '31–33' } }
+      - text: 'Features concerning for obstruction: new leaflet abnormality or restriction, a narrower or more turbulent jet, rising velocities and gradients or RV pressure, falling DVI, or RV enlargement with impaired systolic function. Track anatomy and haemodynamics together; localise acceleration with PW Doppler from the RV outflow tract through the prosthesis and along the conduit or pulmonary arteries.'
+        citation: { source: ase-2024-prosthetic-valves, locator: { table: '15', page: '31–33' } }
+      - text: 'New restriction and deteriorating RV indices warrant evaluation even below an isolated quantitative flag. Additional imaging may clarify valve, conduit or pulmonary arterial narrowing if TTE is inadequate. The RV systolic pressure estimated from TR is not pulmonary artery systolic pressure when there is RV outflow obstruction.'
+        citation: { source: ase-2024-prosthetic-valves, locator: { table: '15', page: '31–33' } }
   - id: pulmonary-stenosis-bioprosthesis
     type: grading-table
     tag: GRADE
@@ -25,6 +39,8 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
+          - 'Worked example: peak velocity 2.7 m/s and mean gradient 17 mmHg exceed the unspecified bioprosthesis Appendix A7 values (<2.2 m/s and <15 mmHg) but meet neither quantitative flag for possible bioprosthetic obstruction in Table 15. Neither dysfunction nor reassurance follows from this comparison alone. The same measurements exceed the homograft flags.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -41,6 +57,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -57,6 +74,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -73,6 +91,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -95,6 +114,8 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
+          - 'Worked example: peak velocity 2.7 m/s and mean gradient 17 mmHg both meet the homograft possible-obstruction quantitative flags. This differs from a pulmonary bioprosthesis. Confirm valve type, flow, morphology and serial changes before classifying function.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -111,6 +132,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -127,6 +149,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:
@@ -143,6 +166,7 @@ blocks:
           ageGroup: adult
         caveats:
           - Assumes normal RV stroke volume; use off-axis parasternal and suprasternal views.
+          - 'Integrate morphology, flow, Doppler localisation, serial gradients and DVI, RV pressure, size and function. Isolated thresholds do not exclude obstruction.'
         citation:
           source: ase-2024-prosthetic-valves
           locator:

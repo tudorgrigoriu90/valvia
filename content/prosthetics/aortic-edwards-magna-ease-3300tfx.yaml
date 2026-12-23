@@ -100,15 +100,37 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 2
+          groupN: 2
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
           - 'Sparse study observations: small reported denominator, not a reference interval.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.08
+        sd: 0.04
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 2
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
   - size: '21'
     values:
       - parameter: aortic-mean-gradient
@@ -199,15 +221,37 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 6
+          groupN: 6
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
           - 'Sparse study observations: small reported denominator, not a reference interval.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.37
+        sd: 0.38
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 6
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
   - size: '23'
     values:
       - parameter: aortic-mean-gradient
@@ -298,14 +342,35 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 17
+          groupN: 17
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.76
+        sd: 0.32
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 17
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
   - size: '25'
     values:
       - parameter: aortic-mean-gradient
@@ -396,14 +461,35 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 27
+          groupN: 27
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 1.81
+        sd: 0.40
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 27
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
   - size: '27'
     values:
       - parameter: aortic-mean-gradient
@@ -494,15 +580,37 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 4
+          groupN: 4
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
           - 'Sparse study observations: small reported denominator, not a reference interval.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean-sd
+        mean: 2.11
+        sd: 0.51
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 4
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
   - size: '29'
     values:
       - parameter: aortic-mean-gradient
@@ -592,12 +700,34 @@ sizes:
         studyObservation:
           visit: 'Discharge'
           reviewStatus: draft
-          measurementN: 1
+          groupN: 1
         caveats:
-          - 'Discharge cohort, 57 imaged overall; size-specific n reported.'
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
           - 'Study acquisition: TTE Doppler.'
           - 'Sparse study observations: small reported denominator, not a reference interval.'
         citation:
           source: prosthetic-mayr-2021
           locator:
             table: '3'
+      - parameter: prosthetic-eoa
+        statistic: mean
+        mean: 2.15
+        unit: 'cm²'
+        modality: Echo
+        setting: 'Mayr 2021: Discharge'
+        population:
+          ageGroup: adult
+        studyObservation:
+          visit: 'Discharge'
+          reviewStatus: draft
+          groupN: 1
+        caveats:
+          - 'Discharge cohort, 57 imaged overall; size-specific group n reported, not a metric-specific count.'
+          - 'Continuity-equation EOA; not a diagnostic limit.'
+          - 'Sparse study observations: small reported denominator, not a reference interval.'
+          - 'Single observation; SD is not reported.'
+        citation:
+          source: prosthetic-mayr-2021
+          locator:
+            table: '3'
+            page: '4109'
