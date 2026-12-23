@@ -49,3 +49,22 @@ footnote links), 40 decision-tree node pools (node IDs, complete text, next/guar
 generated clinical graph/schema files also compare byte-for-byte unchanged against 471cd12.
 All 114 populated topics retain their exact prior review date and status; no draft ribbon is
 suppressed by a blanket style rule.
+
+### Integrated browser and release checks
+
+- Full desktop and 360px mobile Chromium suite: 744 passed, 18 existing skips; 1,122 unit tests
+  passed, including safety-critical coverage gates. Typecheck, content validation and internal
+  links passed (557 content files, zero errors, ten previously documented overlap warnings).
+- All 344 sitemap destinations checked at 320, 360, 390, 768 and 1440 CSS pixels: 1,720 checks,
+  zero document overflow or navigation errors. Selected light/dark screenshots inspected.
+- Eight actual PDFs (A4 and Letter for Magna Ease, Homograft, SAPIEN 3 and normal aortic
+  dimensions) generated and extracted with population, society and relevant source locators intact;
+  browser tests verify visible rightmost cells, exact row provenance, markers and print scope.
+- Updated from the actual cached 471cd12 build: new worker activated, old cache was removed,
+  saved ASE preference was retained, shared ESC link recovered with explicit consent and the three
+  exact Magna Ease 23 visit links worked offline. An already-open legacy tab may lose its fragment
+  during the existing mandatory service-worker refresh; re-entering the shared URL after update
+  restores the intended target. This does not disable automatic refresh of stale clinical content.
+- Lighthouse identified a mobile first-paint layout shift from an expanded server-rendered contents
+  menu that subsequently collapsed. The menu now starts collapsed, with desktop enhancement and
+  native no-JavaScript disclosure intact; search controls reserve their space before initialization.
