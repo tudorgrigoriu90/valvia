@@ -121,3 +121,29 @@ describe('validateContentFile(prosthetic) (TS-02.2.8)', () => {
     expect(validate(VALID, 'content/prosthetics/other.yaml').problems.map((p) => p.rule)).toContain('file-name');
   });
 });
+
+describe('SME-reviewed supplemental observation metadata', () => {
+  const withObservation = (metadata: string) =>
+    VALID.replace(
+      '        setting: native aortic stenosis\n',
+      '        setting: native aortic stenosis\n        studyObservation: ' + metadata + '\n',
+    );
+
+  it('requires a valid exact review date for reviewed observations', () => {
+    expect(
+      messages(withObservation("{visit: 'Discharge', reviewStatus: reviewed, lastReviewed: '2026-12-23'}")),
+    ).toEqual([]);
+    expect(messages(withObservation("{visit: 'Discharge', reviewStatus: reviewed}")).join('\n')).toContain(
+      'lastReviewed',
+    );
+    expect(
+      messages(withObservation("{visit: 'Discharge', reviewStatus: reviewed, lastReviewed: 'not-a-date'}")).join('\n'),
+    ).toContain('lastReviewed');
+  });
+  it('forbids stale review dates on draft observations', () => {
+    expect(messages(withObservation("{visit: 'Discharge', reviewStatus: draft}"))).toEqual([]);
+    expect(
+      messages(withObservation("{visit: 'Discharge', reviewStatus: draft, lastReviewed: '2026-12-23'}")).join('\n'),
+    ).toContain('lastReviewed');
+  });
+});

@@ -29,7 +29,21 @@ blocks:
     type: note
     tag: CRIT
     title: 'Hypertrophic cardiomyopathy'
-    text: 'In adults, unexplained maximal LV wall thickness of at least 15 mm supports HCM; 13–14 mm may be diagnostic in the context of affected relatives or a positive genetic test. TTE establishes morphology and obstruction; assess LVOT gradients at rest and with provocation (obstruction at ≥30 mmHg), mitral valve systolic anterior motion and MR. CMR identifies scar and better defines segments difficult to assess by echo. Severe hypertrophy, impaired EF, apical aneurysm and substantial scar are important risk markers, not standalone device indications.'
+    text: >-
+      In adults, maximal LV wall thickness of ≥15 mm supports HCM when loading conditions do not account for it.
+      At 13–14 mm, interpret thickness in the context of loading (including hypertension), ECG, phenotype, pedigree
+      and a disease-relevant pathogenic or likely pathogenic variant. A variant of uncertain significance (VUS) is
+      not a diagnostic upgrade. The separate adult family criterion is otherwise unexplained LV thickness ≥13 mm
+      in a first-degree relative of someone with unequivocal HCM, not just a nonspecific family history.
+      For example, 14 mm with hypertension, no affected relative and only a VUS remains unresolved; 13 mm of
+      otherwise unexplained thickening in an appropriate adult first-degree relative meets the family thickness
+      criterion. These are adult cut-offs, not criteria for children.
+    citation: { source: esc-2023-cardiomyopathies, locator: { page: '3529, 3549', section: '6.8 and 7.1.1.1' } }
+  - id: hcm-imaging
+    type: note
+    tag: METH
+    title: 'HCM: multimodality assessment'
+    text: 'TTE establishes morphology and obstruction; assess LVOT gradients at rest and with physiological provocation (obstruction at ≥30 mmHg), mitral valve systolic anterior motion and MR. CMR identifies scar and better defines segments difficult to assess by echo. Severe hypertrophy, impaired EF, apical aneurysm and substantial scar are important risk markers, not standalone device indications.'
     citation: { source: ase-2026-genetic-cardiomyopathies, locator: { page: '1114–1115', section: 'HCM key points' } }
   - id: fabry
     type: note
@@ -75,7 +89,34 @@ blocks:
     type: note
     tag: CRIT
     title: 'Hereditary transthyretin amyloidosis'
-    text: 'Increased LV and RV wall thickness, valvular or interatrial septal thickening, restrictive filling, low tissue Doppler velocities, relative apical strain sparing and effusion raise suspicion but are not diagnostic. Exclude a monoclonal process with serum free light chains and serum and urine immunofixation before attributing positive bone-tracer scintigraphy to ATTR; use multimodality imaging and TTR genetic testing in the appropriate diagnostic pathway.'
+    text: >-
+      In a compatible echo/CMR phenotype, non-biopsy ATTR diagnosis requires grade 2–3 myocardial bone-tracer
+      uptake (PYP, DPD or HMDP), confirmed by SPECT, together with exclusion of a clonal process using all three:
+      serum free light chain assay, serum protein electrophoresis with immunofixation and urine protein
+      electrophoresis with immunofixation. A planar hotspot without tomographic
+      confirmation, blood pool activity, grade 1 uptake or a monoclonal abnormality does not satisfy this pathway.
+      Recent myocardial infarction can confound uptake. Promptly investigate possible AL amyloidosis and arrange
+      specialist assessment and tissue typing when indicated. A strongly suggestive phenotype with non-diagnostic
+      scintigraphy still warrants evaluation, including consideration of false negatives in some TTR variants.
+      Even grade 3 myocardial uptake with negative monoclonal studies establishes no genotype; separate TTR genetic
+      testing is required to distinguish hereditary ATTR from wild-type ATTR.
+    citation: { source: esc-2023-cardiomyopathies, locator: { page: '3579–3581', section: '7.7.2', figure: '22' } }
+  - id: attrv-examples
+    type: note
+    tag: METH
+    title: 'ATTR: worked examples'
+    text: >-
+      A planar scan apparently showing grade 2 uptake without SPECT does not establish ATTR. SPECT-confirmed
+      myocardial grade 2 uptake with a monoclonal band requires assessment for AL and tissue typing as indicated;
+      it does not meet the non-biopsy ATTR rule. If grade 3 uptake is confirmed in the myocardium with compatible
+      cardiac imaging and all three negative monoclonal studies, ATTR may be established without biopsy,
+      but it cannot yet be labelled hereditary ATTR when genotype is unknown.
+    citation: { source: esc-2023-cardiomyopathies, locator: { page: '3579–3581', section: '7.7.2', figure: '22' } }
+  - id: attrv-imaging
+    type: note
+    tag: METH
+    title: 'ATTR imaging red flags'
+    text: 'Increased LV and RV wall thickness, valvular or interatrial septal thickening, restrictive filling, low tissue Doppler velocities, relative apical strain sparing and effusion raise suspicion but are not diagnostic. Integrate with the subtype assessment above and see the separate restrictive cardiomyopathy and amyloidosis topic.'
     citation:
       {
         source: ase-2026-genetic-cardiomyopathies,

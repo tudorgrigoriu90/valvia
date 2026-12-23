@@ -8,6 +8,71 @@ population: both
 wave: W2
 status: draft
 blocks:
+  - id: coverage
+    type: note
+    ageApplicability: both
+    tag: METH
+    title: 'Scope: current adult classification and separate paediatric surveillance'
+    text: >-
+      The adult ESC 2022 classification below (Table 3) is distinct from the ASE/EACVI 2025 strain surveillance
+      treatment signal and the historical 2014 ASE/EACVI definition. Use the adult classification only after
+      clinical and technical confirmation, including a valid baseline and comparable serial studies. The
+      paediatric surveillance framework is separate. Neither an isolated measurement nor this reference
+      determines whether to interrupt cancer treatment.
+    citation: { source: esc-2022-cardio-oncology, locator: { table: '3' } }
+  - id: esc-ctrcd-asymptomatic
+    type: note
+    ageApplicability: adult
+    tag: CRIT
+    title: 'Adult asymptomatic CTRCD severity (ESC 2022, Table 3)'
+    text: >-
+      Severe: newly decreased LVEF <40%.
+      Moderate: LVEF falls by ≥10 percentage points into the 40–49% band, or decreases by <10 percentage
+      points into that band with a new relative GLS deterioration >15% or a new cardiac biomarker rise (or both).
+      Mild: LVEF ≥50%, with a new relative GLS deterioration >15% or a new cardiac biomarker rise (or both).
+      These composite criteria require attributable treatment-related dysfunction; they are not independent
+      thresholds. Distinguish relative GLS change from the absolute change in LVEF measured in percentage points.
+      The published 40–49% interval should be retained; if measurement precision puts a value between 49% and
+      50%, do not round into a grade. Resolve the boundary and measurement variability with the cardio-oncology team.
+    citation: { source: esc-2022-cardio-oncology, locator: { table: '3' } }
+  - id: esc-ctrcd-biomarkers
+    type: note
+    ageApplicability: adult
+    tag: CRIT
+    title: 'Cardiac biomarker rise (ESC 2022, Table 3, footnote c)'
+    text: >-
+      Interpret cardiac troponin I or T above the assay's 99th percentile, BNP ≥35 pg/mL, NT-proBNP ≥125 pg/mL,
+      or a clinically significant new increase from baseline exceeding the assay's analytical and biological
+      variation. Consider the clinical context and other causes for abnormal biomarkers; a previously raised
+      biomarker does not alone establish new injury.
+    citation: { source: esc-2022-cardio-oncology, locator: { table: '3', section: 'Footnote c' } }
+  - id: esc-ctrcd-symptomatic
+    type: note
+    ageApplicability: adult
+    tag: CRIT
+    title: 'Adult symptomatic CTRCD: clinical HF severity (ESC 2022, Table 3)'
+    text: >-
+      Mild: mild heart failure symptoms without escalation of treatment.
+      Moderate: outpatient escalation of diuretics and heart failure treatment is required.
+      Severe: hospital admission for heart failure.
+      Very severe: need for inotropic or mechanical circulatory support, or consideration of heart transplantation.
+      Determine symptomatic severity from the clinical heart failure syndrome and support required, not EF alone;
+      use the applicable HF diagnostic criteria and consider alternative causes.
+    citation: { source: esc-2022-cardio-oncology, locator: { table: '3', section: 'Footnotes a and b' } }
+  - id: esc-ctrcd-boundaries
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: 'Worked examples: classification is not the strain treatment signal'
+    text: >-
+      Synthetic examples in asymptomatic adults, assuming technically comparable studies and clinical confirmation:
+      LVEF 58% to 48% is exactly 10 percentage points and meets ESC 2022 moderate CTRCD; it does not meet the
+      older 2014 strict >10 percentage point EF-change criterion. With stable LVEF 55% and no new biomarker rise,
+      GLS −20% to −17.4% is a 13% relative deterioration, exceeding the ASE/EACVI 2025 >12% surveillance signal
+      but not the ESC >15% mild CTRCD threshold. With the same EF and GLS −20% to −16.8%, the 16% relative
+      deterioration meets that ESC mild criterion. Exactly 15% relative deterioration alone does not meet
+      the strict >15% cut-off. These examples do not establish an indication to interrupt cancer therapy.
+    citation: { source: esc-2022-cardio-oncology, locator: { table: '3' } }
   - id: strain-surveillance
     type: threshold-list
     tag: INTV
@@ -46,14 +111,6 @@ blocks:
       locator:
         table: '2'
         page: '990'
-  - id: coverage
-    type: note
-    ageApplicability: both
-    tag: METH
-    title: Not covered yet
-    text: >-
-      The ESC 2022 cardio-oncology classification of CTRCD (Table 3: symptomatic and asymptomatic, by severity) is not
-      entered in Valvia yet. This page holds the ASE 2025 strain surveillance signal and the 2014 ASE/EACVI definition.
   - id: surveillance-note
     type: note
     ageApplicability: adult
@@ -200,7 +257,7 @@ blocks:
   - id: ctrcd-2014
     type: threshold-list
     tag: CRIT
-    title: 'Adults: CTRCD definition and GLS change (2014 consensus)'
+    title: 'Adults: historical CTRCD definition and GLS change (2014 consensus)'
     values:
       - parameter: lvef-decrease-from-baseline
         context: diagnostic-criterion

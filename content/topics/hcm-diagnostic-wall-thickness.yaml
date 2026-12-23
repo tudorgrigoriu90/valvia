@@ -37,7 +37,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - End-diastolic; with a family history of HCM or a known disease-causing variant.
+          - End-diastolic; with a family history of HCM or a known disease-causing variant. A VUS does not establish a disease-causing variant; see the ESC qualification below.
         citation:
           source: ase-2022-hcm
           locator:
@@ -46,5 +46,12 @@ blocks:
     type: note
     tag: CRIT
     title: 'Diagnostic criteria (ESC 2023)'
-    text: 'Adults: LV wall thickness of 15 mm or more in any segment, not explained solely by loading conditions; 13–14 mm needs evaluation of family history, genetic findings and ECG. Adult first-degree relatives of patients with unequivocal HCM: 13 mm or more. Children: wall thickness z-score above 2; in child relatives with z-scores below 2, other morphological or ECG abnormalities raise suspicion but are not diagnostic alone. These thresholds match the ASE values above.'
-    citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.1.1', page: '3549' } }
+    text: >-
+      Adults: maximal LV wall thickness ≥15 mm where loading conditions do not fully explain the finding.
+      Borderline thickness of 13–14 mm needs integration of loading, ECG, phenotype, family history and genetic
+      findings. A relevant pathogenic or likely pathogenic variant supports the assessment; a variant of uncertain
+      significance (VUS) cannot establish a genetic diagnosis. The adult first-degree relative of a patient with
+      unequivocal HCM has a separate threshold of ≥13 mm, not applicable to nonspecific family history.
+      Children: use a wall thickness z-score >2, not adult mm limits; in child relatives below z-score 2, additional
+      ECG or morphological abnormalities raise suspicion but are not diagnostic on their own.
+    citation: { source: esc-2023-cardiomyopathies, locator: { section: '6.8 and 7.1.1.1', page: '3529, 3549' } }
