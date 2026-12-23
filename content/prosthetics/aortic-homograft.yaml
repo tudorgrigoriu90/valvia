@@ -17,7 +17,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '7 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 16
         citation:
           source: prosthetic-eriksson-1998
@@ -83,7 +84,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '7 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 22
         citation:
           source: prosthetic-eriksson-1998
@@ -196,7 +198,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '7 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 12
         citation:
           source: prosthetic-eriksson-1998
@@ -262,7 +265,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: '7 months'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 7
         citation:
           source: prosthetic-eriksson-1998

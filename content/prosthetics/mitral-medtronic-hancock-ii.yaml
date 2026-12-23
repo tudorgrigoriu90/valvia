@@ -18,7 +18,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 3
         citation:
           source: prosthetic-blauwet-2010
@@ -35,7 +36,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 3
         citation:
           source: prosthetic-blauwet-2010
@@ -52,7 +54,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 3
         citation:
           source: prosthetic-blauwet-2010
@@ -69,7 +72,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 3
         citation:
           source: prosthetic-blauwet-2010
@@ -86,7 +90,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 3
         citation:
           source: prosthetic-blauwet-2010
@@ -105,7 +110,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 10
         citation:
           source: prosthetic-blauwet-2010
@@ -122,7 +128,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 10
         citation:
           source: prosthetic-blauwet-2010
@@ -139,7 +146,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 10
         citation:
           source: prosthetic-blauwet-2010
@@ -156,7 +164,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 10
         citation:
           source: prosthetic-blauwet-2010
@@ -173,7 +182,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 10
         citation:
           source: prosthetic-blauwet-2010
@@ -192,7 +202,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 18
         citation:
           source: prosthetic-blauwet-2010
@@ -209,7 +220,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 18
         citation:
           source: prosthetic-blauwet-2010
@@ -226,7 +238,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 18
         citation:
           source: prosthetic-blauwet-2010
@@ -243,7 +256,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 18
         citation:
           source: prosthetic-blauwet-2010
@@ -260,7 +274,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 18
         citation:
           source: prosthetic-blauwet-2010
@@ -279,7 +294,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         citation:
           source: prosthetic-blauwet-2010
@@ -296,7 +312,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         citation:
           source: prosthetic-blauwet-2010
@@ -313,7 +330,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         citation:
           source: prosthetic-blauwet-2010
@@ -330,7 +348,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         citation:
           source: prosthetic-blauwet-2010
@@ -347,7 +366,8 @@ sizes:
           ageGroup: adult
         studyObservation:
           visit: 'Within 30 days'
-          reviewStatus: draft
+          reviewStatus: reviewed
+          lastReviewed: '2026-12-23'
           groupN: 5
         citation:
           source: prosthetic-blauwet-2010

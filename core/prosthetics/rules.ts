@@ -66,7 +66,7 @@ export function checkProsthetic(
           add(
             ['citation', 'source'],
             'citation-reference',
-            'supplemental prosthetic evidence requires a draft study observation and cohort setting, never a threshold',
+            'supplemental prosthetic evidence requires a labelled study observation and cohort setting, never a threshold',
           );
         }
       } else if (value.studyObservation !== undefined || value.statistic === 'model-estimate') {

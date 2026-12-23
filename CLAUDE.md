@@ -260,7 +260,7 @@ Applies to every content PR and every piece of code that handles content.
 
 - **Sources:** only ESC (incl. EACVI; other ESC associations pending SME F3) and ASE documents.
   Exception: paediatric z-score datasets cited by a registered ESC/ASE document, registered with `citedBy`.
-  No manufacturer charts or other societies for guideline content. Product-owner exception (2026-12-22): independently source-verified prosthetic primary studies and manufacturer IFUs may be cited only for explicitly draft supplemental catalogue observations; never for clinical thresholds, expected reference limits, PPM calculation, supersession, or other topics. The source type, link, limitation, exact model, cohort and visit must be explicit. CI rejects other uses.
+  No manufacturer charts or other societies for guideline content. Product-owner exception (2026-12-22): independently source-verified prosthetic primary studies and manufacturer IFUs may be cited only for explicitly labelled supplemental catalogue observations with individual SME review status (confirmed in issue #13 on 2026-12-23); never for clinical thresholds, expected reference limits, PPM calculation, supersession, or other topics. The source type, link, limitation, exact model, cohort and visit must be explicit. CI rejects other uses.
 - **Citation:** every value cites a source ID plus a locator (table / figure / section / page).
   No orphan numbers.
 - **Categories (decision PO-5):** the site has four main categories, Adults, Children, TEE and Stress echo. Transthoracic

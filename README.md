@@ -3,7 +3,7 @@
 Quick lookup of echocardiography reference and cut-off values (adult and paediatric) from
 **ESC (incl. EACVI)** and **ASE** documents. Every value is cited, disagreements between societies
 are shown side by side, and superseded values stay visible as "Previous recommendations".
-Mobile first, works offline, static site on GitHub Pages. Supplemental prosthetic study observations are separately labelled as draft, not society-endorsed reference limits.
+Mobile first, works offline, static site on GitHub Pages. Supplemental prosthetic study observations are separately labelled with individual review status, not society-endorsed reference limits.
 
 Live site: <https://valvia-echo.se/>
 

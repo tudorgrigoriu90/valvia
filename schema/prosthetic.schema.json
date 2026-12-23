@@ -159,16 +159,23 @@
           "$ref": "common.schema.json#/$defs/citation"
         },
         "studyObservation": {
-          "description": "Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.",
+          "description": "Supplemental observed study cohort; not a society expected value or patient-specific prediction.",
           "type": "object",
           "additionalProperties": false,
           "required": ["visit", "reviewStatus"],
+          "if": { "properties": { "reviewStatus": { "const": "reviewed" } } },
+          "then": { "required": ["lastReviewed"], "properties": { "lastReviewed": true } },
+          "else": { "properties": { "lastReviewed": false } },
           "properties": {
             "visit": {
               "$ref": "common.schema.json#/$defs/text"
             },
             "reviewStatus": {
-              "const": "draft"
+              "enum": ["draft", "reviewed"]
+            },
+            "lastReviewed": {
+              "type": "string",
+              "format": "date"
             },
             "measurementN": {
               "type": "integer",

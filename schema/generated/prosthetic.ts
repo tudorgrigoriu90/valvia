@@ -88,14 +88,15 @@ export type ExpectedValue = {
   caveats?: string[];
   citation: Citation;
   /**
-   * Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.
+   * Supplemental observed study cohort; not a society expected value or patient-specific prediction.
    */
   studyObservation?: {
     /**
      * Non-empty single-line text.
      */
     visit: string;
-    reviewStatus: 'draft';
+    reviewStatus: 'draft' | 'reviewed';
+    lastReviewed?: string;
     measurementN?: number;
     groupN?: number;
     implantedN?: number;
@@ -183,14 +184,15 @@ export type ExpectedValue = {
   caveats?: string[];
   citation: Citation;
   /**
-   * Draft supplemental observed study cohort; not a society expected value or patient-specific prediction.
+   * Supplemental observed study cohort; not a society expected value or patient-specific prediction.
    */
   studyObservation?: {
     /**
      * Non-empty single-line text.
      */
     visit: string;
-    reviewStatus: 'draft';
+    reviewStatus: 'draft' | 'reviewed';
+    lastReviewed?: string;
     measurementN?: number;
     groupN?: number;
     implantedN?: number;

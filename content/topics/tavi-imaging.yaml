@@ -6,7 +6,8 @@ parent: aortic-stenosis
 order: 5
 population: adult
 wave: W1
-status: draft
+status: published
+lastReviewed: '2026-12-23'
 blocks:
   - id: anatomical-factors
     type: criteria-checklist

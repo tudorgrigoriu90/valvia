@@ -71,9 +71,9 @@ const cellProvenance = (citation: NonNullable<ModelCell['citation']>): string =>
   if (source === undefined) return `${citation.source} · ${describeLocator(citation.locator)}`;
   const kind =
     source.type === 'prosthetic-primary-study'
-      ? 'Primary study · Draft'
+      ? 'Primary study'
       : source.type === 'prosthetic-manufacturer-ifu'
-        ? 'Manufacturer IFU · Draft'
+        ? 'Manufacturer IFU'
         : 'Society reference';
   return `${kind} · ${source.shortTitle ?? source.title} · ${String(source.year)} · ${describeLocator(citation.locator)}`;
 };
@@ -83,7 +83,18 @@ const sections = cohorts ?? [{ setting: undefined, rows: table?.rows ?? [] }];
 const sentence = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const studyPage =
   valve?.sizes.some((size) => size.values.some((value) => value.studyObservation !== undefined)) ?? false;
-const review = studyPage ? { reviewed: false, label: 'Not yet clinically reviewed' } : reviewStatus(catalogue.topic);
+const allStudiesReviewed =
+  studyPage &&
+  valve?.sizes
+    .flatMap((size) => size.values)
+    .filter((value) => value.studyObservation !== undefined)
+    .every((value) => value.studyObservation?.reviewStatus === 'reviewed');
+const review = studyPage
+  ? {
+      reviewed: Boolean(allStudiesReviewed),
+      label: allStudiesReviewed ? 'Supplemental study observations reviewed by SME' : 'Not yet clinically reviewed',
+    }
+  : reviewStatus(catalogue.topic);
 const context = crumbs.map((c) => c.label).join(' › ');
 const listed =
   page.kind === 'position'
@@ -174,7 +185,15 @@ const reference = {
               <span class="topic-list__title">{m.name}</span>
               {m.typeLabel !== undefined && <span class="topic-list__meta">{m.typeLabel}</span>}
               {m.sizes.some((size) => size.values.some((value) => value.studyObservation !== undefined)) && (
-                <span class="topic-list__meta">Supplemental studies · Not yet clinically reviewed</span>
+                <span class="topic-list__meta">
+                  Supplemental studies ·{' '}
+                  {m.sizes
+                    .flatMap((size) => size.values)
+                    .filter((value) => value.studyObservation !== undefined)
+                    .every((value) => value.studyObservation?.reviewStatus === 'reviewed')
+                    ? 'SME reviewed'
+                    : 'Not yet clinically reviewed'}
+                </span>
               )}
             </a>
           </li>
@@ -236,7 +255,13 @@ const reference = {
                   <tr id={row.id}>
                     <th scope="row">
                       {row.size}
-                      {row.studyEvidence && <span class="population">Draft · Not yet clinically reviewed</span>}
+                      {row.studyEvidence && (
+                        <span class="population">
+                          {row.studyReviewed
+                            ? 'SME reviewed · Study observation'
+                            : 'Draft · Not yet clinically reviewed'}
+                        </span>
+                      )}
                       {!sectioned && row.setting !== undefined && <span class="population">{row.setting}</span>}
                     </th>
                     {row.cells.map((cell) =>

@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ site }) => {
       : [
           {
             heading:
-              'Prosthetic valve catalogue (ASE 2024 appendix and separately draft-labelled study observations by exact model, size and cohort)',
+              'Prosthetic valve catalogue (ASE 2024 appendix and separately labelled study observations by exact model, size and cohort)',
             links: catalogue.pages
               .filter((page) => page.kind === 'position')
               .map((page) => ({

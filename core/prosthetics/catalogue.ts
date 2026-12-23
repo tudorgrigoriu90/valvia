@@ -128,6 +128,7 @@ export interface ModelRow {
   setting: string | undefined;
   cells: (ModelCell | undefined)[];
   studyEvidence?: true;
+  studyReviewed?: true;
 }
 export interface ModelTable {
   columns: ModelColumn[];
@@ -210,6 +211,11 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
       const studyEvidence = size.values.some(
         (value) => value.setting === setting && value.studyObservation !== undefined,
       );
+      const studyReviewed =
+        studyEvidence &&
+        size.values
+          .filter((value) => value.setting === setting && value.studyObservation !== undefined)
+          .every((value) => value.studyObservation?.reviewStatus === 'reviewed');
       rows.push({
         id: '',
         rawSize: size.size,
@@ -217,6 +223,7 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
         setting,
         cells,
         ...(studyEvidence ? { studyEvidence: true as const } : {}),
+        ...(studyReviewed ? { studyReviewed: true as const } : {}),
       });
     }
   }

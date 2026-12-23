@@ -19,7 +19,7 @@ export const ALLOWED_ISSUERS: ReadonlySet<string> = new Set(['ESC', 'EACVI', 'AS
 /** ESC associations other than EACVI: allowed with a warning until SME question F3 is answered. */
 export const ESC_ASSOCIATIONS: ReadonlySet<string> = new Set(['EAPCI', 'HFA', 'EHRA', 'EAPC', 'ACVC', 'ACNAP']);
 
-/** Supplemental evidence is permitted only for draft prosthetic catalogue observations, never society recommendations. */
+/** Supplemental evidence is permitted only for labelled prosthetic catalogue observations, never society recommendations. */
 export const isProstheticEvidence = (source: SourceDocument): boolean =>
   source.type === 'prosthetic-primary-study' || source.type === 'prosthetic-manufacturer-ifu';
 
