@@ -5,7 +5,8 @@ import { expect, test } from '@playwright/test';
 
 test('shows root categories with content as cards that open the category', async ({ page }) => {
   await page.goto('./');
-  const categories = page.getByRole('region', { name: 'Browse by category' });
+  const categories = page.locator('[data-home-section=references]');
+  await categories.locator('summary').click();
   const card = categories.getByRole('link', { name: /Valvular heart disease/ });
   await expect(card).toBeVisible();
   await expect(card).toContainText(/\d+ topics?/);
@@ -19,7 +20,8 @@ test('shows root categories with content as cards that open the category', async
 test('shows a category whose only page is a cross-link pointer as a card (CH-67)', async ({ page }) => {
   await page.goto('./');
   // Special populations has no values of its own; its Athletes leaf points to 6.8, so the category has a page.
-  const categories = page.getByRole('region', { name: 'Browse by category' });
+  const categories = page.locator('[data-home-section=references]');
+  await categories.locator('summary').click();
   await expect(categories.getByRole('link', { name: /Special populations/ })).toBeVisible();
   // Every root has at least one page since 2026-11-13, so nothing is listed as in preparation.
   await expect(page.getByRole('region', { name: 'In preparation' })).toHaveCount(0);
@@ -27,6 +29,7 @@ test('shows a category whose only page is a cross-link pointer as a card (CH-67)
 
 test('reaches a leaf in 3 taps or fewer from home for the populated tree', async ({ page }) => {
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   await page.getByRole('link', { name: /Valvular heart disease/ }).click();
   await page.getByRole('link', { name: /Mitral valve disease/ }).click();
   await page.getByRole('link', { name: /Mitral regurgitation/ }).click();
@@ -40,27 +43,16 @@ test('home has no detectable accessibility violations', async ({ page }) => {
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
 
-test('lists recently viewed topics on the home page, newest first, and can clear them (TS-04.6.1)', async ({
-  page,
-}) => {
+test('Home removes the recent list and preserves history without recording new visits', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toBeHidden();
+  const recent = [{ path: 'chamber-size-and-function/left-atrium/', title: 'Left atrium' }];
+  await page.evaluate((data) => {
+    localStorage.setItem('valvia.recent', JSON.stringify(data));
+  }, recent);
   await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/');
-  await page.goto('chamber-size-and-function/left-atrium/');
   await page.goto('./');
-  const recent = page.getByRole('region', { name: 'Recently viewed' });
-  await expect(recent.getByRole('link')).toHaveText([
-    'Left atrium',
-    'Primary MR: severity grading (incl. CMR quantification)',
-  ]);
-  expect(
-    (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations,
-  ).toEqual([]);
-  await recent.getByRole('link', { name: 'Left atrium' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Left atrium');
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(recent).toBeHidden();
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toBeHidden();
+  await expect(page.locator('[data-recent]')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valvia.recent') ?? '[]') as unknown)).toEqual(
+    recent,
+  );
 });

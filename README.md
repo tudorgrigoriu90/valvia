@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-149: standalone Measurement Atlas, exact initial drafts as yellow-ribbon educational previews; reference content unchanged |
+| Last completed task | CH-150: compact Home with independent References and Measurement Atlas disclosures; saved links managed separately |
 | Next task | Independent SME review and content PRs for the three unvalidated Atlas pilot previews; see [review workflow](docs/safety/measurement-atlas.md). Other product-owner decisions remain in the task plan. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 

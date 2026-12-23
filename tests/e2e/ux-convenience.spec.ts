@@ -33,7 +33,7 @@ test('U14: two saved model positions, reordered, cleared independently of histor
     await page.goto(BASE_CATALOGUE + position + '/bioprosthetic/medtronic/mosaic/');
     await page.getByRole('button', { name: /^Save model:/ }).click();
   }
-  await page.goto('./');
+  await page.goto('saved/');
   const section = page.getByRole('region', { name: 'Saved references' });
   await expect(section.getByRole('link')).toHaveCount(2);
   await expect(section.getByRole('link').first()).toContainText('Aortic');
@@ -45,7 +45,7 @@ test('U14: two saved model positions, reordered, cleared independently of histor
   await section.getByRole('button', { name: 'Clear saved', exact: true }).click();
   await expect(section.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await section.locator('[data-saved-confirm-clear]').click();
-  await expect(section).toBeHidden();
+  await expect(section).toContainText('Saved references cleared.');
 });
 test('U14: outdated saved section falls back to original topic', async ({ page }) => {
   await page.goto(MR);
@@ -59,7 +59,7 @@ test('U14: outdated saved section falls back to original topic', async ({ page }
     if (list[0]) list[0].anchor = 'retired-anchor';
     localStorage.setItem('valvia.saved', JSON.stringify(list));
   });
-  await page.goto('./');
+  await page.goto('saved/');
   const section = page.getByRole('region', { name: 'Saved references' });
   await expect(section).toContainText('Original section no longer exists');
   await expect(section.getByRole('link')).toHaveAttribute('href', new RegExp(MR + '$'));

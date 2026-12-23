@@ -1,81 +1,56 @@
 ---
+import HomeSection from './HomeSection.astro';
 import AtlasIcon from './AtlasIcon.astro';
-import { atlasPath } from '../lib/measurements';
+import { atlasPath, atlasLabel, atlasViews, atlasCardId } from '../lib/measurements';
+import type { LoadedMethod } from '../../core/measurements/atlas';
 interface Props {
-  count: number;
-  pending: boolean;
+  entries: LoadedMethod[];
 }
-const { count, pending } = Astro.props;
-const privatePreview = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
+const { entries } = Astro.props;
+const pending = entries.some(({ method }) => method.review.status === 'draft');
+const base = import.meta.env.BASE_URL;
 ---
 
-{count > 0 && (
-  <section
-    data-atlas-home
-    data-categories="adult"
-    data-age-content="adult"
-    data-pagefind-ignore="all"
-    aria-labelledby="acquisition-heading"
+{entries.length > 0 && (
+  <HomeSection
+    kind="atlas"
+    title="Measurement Atlas"
+    description="Illustrated echocardiographic measurement techniques"
+    counts={{ adult: entries.length, paediatric: 0, TEE: 0, stress: 0 }}
+    pending={pending}
   >
-    <h2 class="section-heading" id="acquisition-heading">
-      Measurement &amp; Acquisition
-    </h2>
-    <ul class="atlas-home-grid">
-      <li>
-        <a
-          class="category-card"
-          href={atlasPath(import.meta.env.BASE_URL)}
-          aria-labelledby="atlas-home-title"
-          aria-describedby={pending ? 'atlas-home-preview atlas-home-review' : 'atlas-home-preview'}
-        >
-          <span class="category-card__icon">
-            <AtlasIcon />
-          </span>
-          <span class="category-card__body">
-            <span class="category-card__title" id="atlas-home-title">
-              Measurement Atlas
+    <ul class="category-grid atlas-home-grid">
+      {entries.map((entry) => (
+        <li>
+          <a
+            class="category-card"
+            id={atlasCardId(entry.method.id)}
+            href={atlasPath(base, entry.method.id)}
+            aria-labelledby={`home-method-${entry.method.id}`}
+            aria-describedby={
+              `home-view-${entry.method.id}` +
+              (entry.method.review.status === 'draft' ? ` home-review-${entry.method.id}` : '')
+            }
+          >
+            <span class="category-card__icon">
+              <AtlasIcon kind={entry.method.id} />
             </span>
-            <span class="category-card__preview" id="atlas-home-preview">
-              Illustrated guidance for acquiring and measuring echocardiographic parameters.
-            </span>
-            <span class="category-card__meta">
-              {count} {count === 1 ? 'method' : 'methods'}
-              {privatePreview ? ' · Private review preview' : ''}
-            </span>
-            {pending && (
-              <span id="atlas-home-review" class="atlas-home-warning">
-                Not yet clinically reviewed · Preview only
+            <span class="category-card__body">
+              <span class="category-card__title" id={`home-method-${entry.method.id}`}>
+                {atlasLabel(entry)}
               </span>
-            )}
-          </span>
-        </a>
-      </li>
+              <span class="category-card__preview" id={`home-view-${entry.method.id}`}>
+                {atlasViews(entry)}
+              </span>
+              {entry.method.review.status === 'draft' && (
+                <span class="home-review" id={`home-review-${entry.method.id}`}>
+                  Not yet clinically reviewed
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
-  </section>
+  </HomeSection>
 )}
-<style>
-  .atlas-home-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  }
-  .atlas-home-warning {
-    display: block;
-    margin-block-start: var(--space-2);
-    padding: var(--space-2);
-    background: var(--color-warning-bg);
-    color: var(--color-warning-text);
-    border: 1px solid var(--color-warning-border);
-    border-radius: var(--radius);
-    font-weight: 600;
-  }
-  .atlas-home-grid .category-card__preview {
-    display: block;
-    overflow: visible;
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
-  }
-</style>

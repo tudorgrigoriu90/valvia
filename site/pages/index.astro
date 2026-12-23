@@ -1,24 +1,29 @@
 ---
+import '../styles/home.css';
 import { withBase } from '../../core/site/base-path';
 import { CATEGORIES } from '../../core/population/category';
 import AtlasHome from '../components/AtlasHome.astro';
 import { atlasEntries } from '../lib/measurements';
 import CategoryIcon from '../components/CategoryIcon.astro';
-import Search from '../components/Search.astro';
+import HomeSection from '../components/HomeSection.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
-import { getCatalogue } from '../lib/catalogue';
 import { hasUnreviewedContent } from '../../core/site/version';
 import { previewTitles } from '../lib/preview';
 
 const { navigation, bundle } = getContent();
 const base = import.meta.env.BASE_URL;
-const catalogue = getCatalogue();
 const visible = navigation.visibleRoots();
 const measurements = atlasEntries();
 const atlasPending = measurements.some(({ method }) => method.review.status === 'draft');
-const upcoming = navigation.roots().filter((root) => !navigation.isVisible(root.id));
+
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
+const counts = {
+  adult: visible.filter((root) => navigation.categories(root.id).includes('adult')).length,
+  paediatric: visible.filter((root) => navigation.categories(root.id).includes('paediatric')).length,
+  TEE: visible.filter((root) => navigation.categories(root.id).includes('TEE')).length,
+  stress: visible.filter((root) => navigation.categories(root.id).includes('stress')).length,
+};
 const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation.categories(root.id).includes(id)));
 ---
 
@@ -28,77 +33,20 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
   populationBootstrap={measurements.length > 0}
   description={`Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. ${hasUnreviewedContent(bundle) ? 'Some content remains draft. ' : 'Current reference values clinically reviewed. '}${atlasPending ? 'Measurement Atlas is an unreviewed educational preview. ' : ''}Verify every value against the original guideline.`}
 >
-  <section class="hero" aria-labelledby="hero-heading">
-    <h1 id="hero-heading">Echo reference values</h1>
-    <p class="lead">
-      Cut-off and reference values from ESC (incl. EACVI) and ASE documents, each with its source. Where societies
-      disagree, both values are shown.
-    </p>
-    <Search />
-    <p>
-      <a href="#categories-heading">Browse categories</a> · <a href="#saved-heading">Saved references</a> ·{' '}
-      <a href={withBase(base, 'algorithms/')}>Algorithms</a>
-    </p>
-    {catalogue !== null && (
-      <p>
-        <a href={withBase(base, catalogue.basePath)}>Find a prosthetic valve</a>
-      </p>
-    )}
-  </section>
-
-  <section class="recent" data-recent hidden aria-labelledby="recent-heading">
-    <div class="recent__header">
-      <h2 id="recent-heading">Recently viewed</h2>
-      <button type="button" class="recent__clear" data-recent-clear>
-        Clear
-      </button>
-    </div>
-    <ol></ol>
-    <button type="button" data-recent-more class="ux-button" hidden aria-expanded="false">
-      Show all
-    </button>
-    <p class="recent__note">Stored on this device only.</p>
-  </section>
-
-  <p role="status" data-saved-announcement class="visually-hidden"></p>
-  <section data-saved-links class="saved-links recent" hidden aria-labelledby="saved-heading">
-    <div class="recent__header">
-      <h2 id="saved-heading" tabindex="-1">
-        Saved references
-      </h2>
-      <button type="button" class="recent__clear" data-saved-clear>
-        Clear saved
-      </button>
-    </div>
-    <p role="status" data-saved-status></p>
-    <div data-saved-confirm hidden role="group" aria-labelledby="saved-confirm-text">
-      <p id="saved-confirm-text" data-saved-confirm-text></p>
-      <button type="button" class="ux-button" data-saved-cancel>
-        Cancel
-      </button>
-      <button type="button" class="ux-button" data-saved-confirm-clear>
-        Clear saved
-      </button>
-    </div>
-    <input type="search" data-saved-filter aria-label="Search saved references" hidden autocomplete="off" />
-    <ol></ol>
-    <button type="button" class="ux-button" data-saved-more aria-expanded="false" hidden>
-      View all saved
-    </button>
-  </section>
-  <script>
-    import '../scripts/saved-ui';
-  </script>
-  <section aria-labelledby="categories-heading">
-    <h2 id="categories-heading" tabindex="-1" class="section-heading">
-      Browse by category
-    </h2>
+  <h1 class="visually-hidden">Valvia</h1>
+  <HomeSection
+    kind="references"
+    title="References"
+    description="Reference values, grading criteria and clinical algorithms"
+    counts={counts}
+  >
     <ul class="category-grid">
       {visible.map((root) => {
         return (
           <li data-categories={navigation.categories(root.id).join(' ')}>
             <a
               class="category-card"
+              id={`home-root-${root.id}`}
               href={withBase(base, navigation.urlPath(root.id))}
               aria-labelledby={`card-${root.id}`}
               aria-describedby={preview(root.id) === '' ? undefined : `card-${root.id}-preview`}
@@ -136,18 +84,9 @@ const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation
         No {label} values yet; this category is in preparation.
       </p>
     ))}
-  </section>
-
-  {measurements.length > 0 && <AtlasHome count={measurements.length} pending={atlasPending} />}
-
-  {upcoming.length > 0 && (
-    <section aria-labelledby="upcoming-heading" class="upcoming">
-      <h2 id="upcoming-heading">In preparation</h2>
-      <ul>
-        {upcoming.map((root) => (
-          <li>{root.title}</li>
-        ))}
-      </ul>
-    </section>
-  )}
+  </HomeSection>
+  <AtlasHome entries={measurements} />
+  <script>
+    import '../scripts/home-sections';
+  </script>
 </Base>

@@ -28,6 +28,7 @@ test('the choice persists across pages and reloads', async ({ page }) => {
   await page.goto(LEAF);
   await page.getByRole('button', { name: 'TEE', exact: true }).click();
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   await expect(page.getByRole('button', { name: 'TEE', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await page.goto(LEAF);
@@ -36,9 +37,10 @@ test('the choice persists across pages and reloads', async ({ page }) => {
 
 test('the home page shows, for every category, its topics or an "in preparation" notice', async ({ page }) => {
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   for (const label of ['Adults', 'Children', 'TEE', 'Stress echo']) {
     await page.getByRole('button', { name: label, exact: true }).click();
-    const cards = page.locator('.category-grid > li:visible');
+    const cards = page.locator('[data-home-section=references] .category-grid > li:visible');
     const notice = page.locator('[data-category-notice]:visible');
     expect((await cards.count()) + (await notice.count())).toBeGreaterThan(0);
     for (const meta of await cards.locator('.category-card__meta:visible').all()) {
@@ -50,6 +52,7 @@ test('the home page shows, for every category, its topics or an "in preparation"
 test('the switch fits a 360 px screen without horizontal scrolling and passes axe', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const results = await new AxeBuilder({ page })
@@ -66,12 +69,14 @@ test('stress echo values appear under Stress echo only (CH-24 content)', async (
   await page.getByRole('button', { name: 'Stress echo', exact: true }).click();
   await expect(page.getByRole('table', { name: 'Segmental wall motion score by systolic thickening' })).toBeVisible();
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   await expect(page.getByRole('link', { name: /Stress echocardiography/ })).toBeVisible();
   await page.getByRole('button', { name: 'Adults', exact: true }).click();
 });
 
 test('TEE values appear under TEE only (CH-26 content)', async ({ page }) => {
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   await page.getByRole('button', { name: 'TEE', exact: true }).click();
   await page.getByRole('link', { name: /Transoesophageal echocardiography \(TEE\)/ }).click();
   await page.getByRole('link', { name: /interatrial septum/ }).click();
@@ -82,6 +87,7 @@ test('TEE values appear under TEE only (CH-26 content)', async ({ page }) => {
 
 test('children see paediatric values, e.g. rheumatic carditis criteria (CH-33 content)', async ({ page }) => {
   await page.goto('./');
+  await page.locator('#categories-heading').click();
   await page.getByRole('button', { name: 'Children', exact: true }).click();
   await page.getByRole('link', { name: /Valvular heart disease/ }).click();
   await page.getByRole('link', { name: /Rheumatic heart disease/ }).click();

@@ -40,7 +40,7 @@ test('Q3 Q4 Q5 Q6: open tabs reconcile saves, collapse collection, confirm clear
   const home = await context.newPage();
   await model.goto(MAGNA);
   await topic.goto(IE);
-  await home.goto('./');
+  await home.goto('saved/');
   await model.getByRole('button', { name: /^Save model:/ }).click();
   const button = topic.locator('#other-indications [data-save-id]');
   await expect(button).toHaveAccessibleName(/Save section: Other/);
@@ -54,7 +54,7 @@ test('Q3 Q4 Q5 Q6: open tabs reconcile saves, collapse collection, confirm clear
   await expect(saved.locator('ol a')).toHaveCount(2);
   await saved.locator('[data-saved-clear]').click();
   await saved.locator('[data-saved-confirm-clear]').click();
-  await expect(saved).toBeHidden();
+  await expect(saved).toContainText('Saved references cleared.');
   await expect(button).toHaveAttribute('aria-pressed', 'false');
   await expect(model.locator('[data-save-id]')).toHaveAttribute('aria-pressed', 'false');
 });
@@ -111,7 +111,7 @@ test('F4: saved-only filter is explicit and bounded', async ({ page }) => {
 });
 
 test('Q4: 5, 10, 25 and 100 saved references remain a bounded preview and permit search', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('saved/');
   const heights: number[] = [];
   for (const count of [5, 10, 25, 100]) {
     await page.evaluate(async (count) => {
@@ -126,7 +126,7 @@ test('Q4: 5, 10, 25 and 100 saved references remain a bounded preview and permit
     await page.reload();
     await expect(page.locator('[data-saved-links] ol a')).toHaveCount(3);
     await expect(page.locator('[data-saved-more]')).toHaveText('View all saved (' + String(count) + ')');
-    const box = await page.locator('#categories-heading').boundingBox();
+    const box = await page.locator('#saved-heading').boundingBox();
     if (!box) throw new Error('Missing category heading');
     heights.push(box.y);
   }

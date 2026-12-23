@@ -25,7 +25,7 @@ While content is unreviewed, every page carries the review banner. Pages are ind
 
 ## Layout (CH-110)
 
-- **Home:** a lead section with the search box, then "Browse by category": one card per top-level category with its
+- **Home:** a compact header search and two independent collapsed disclosures, References and eligible Measurement Atlas methods; one card per top-level reference category with its
   pictogram, the first three subtopic titles and the topic count. On phones (< 30rem) the cards become two-column
   tiles without the preview.
 - **Category pages:** the title sits next to the pictogram of its top-level category; subtopics are cards in a grid,

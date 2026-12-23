@@ -31,6 +31,7 @@ const cancel = confirmation?.querySelector<HTMLButtonElement>('[data-saved-cance
 const confirm = confirmation?.querySelector<HTMLButtonElement>('[data-saved-confirm-clear]');
 const confirmText = confirmation?.querySelector<HTMLElement>('[data-saved-confirm-text]');
 let confirming: SavedLink[] | undefined;
+const managementPage = section?.hasAttribute('data-saved-page') === true;
 let expanded = toggle === null || toggle === undefined || location.hash === '#saved-heading';
 const titleFor = (button: HTMLButtonElement): string =>
   button.dataset.saveTitle ?? button.dataset.saveLabel ?? 'reference';
@@ -108,7 +109,7 @@ syncButtons();
 const base = document.documentElement.dataset.base ?? '/';
 function render(focusIndex?: number, focusAction?: string): void {
   if (!section || !list || !status) return;
-  section.hidden = saved.length === 0 && location.hash !== '#saved-heading';
+  section.hidden = !managementPage && saved.length === 0 && location.hash !== '#saved-heading';
   if (saved.length === 0 && !section.hidden) status.textContent = 'No saved references on this device.';
   list.replaceChildren();
   if (toggle) {
@@ -173,7 +174,7 @@ function render(focusIndex?: number, focusAction?: string): void {
           if (update(next, status)) {
             status.textContent = action === 'Remove' ? 'Saved link removed.' : 'Saved link moved.';
             render(target, action);
-            if (saved.length === 0) document.querySelector<HTMLElement>('#categories-heading')?.focus();
+            if (saved.length === 0) document.querySelector<HTMLElement>('#saved-heading')?.focus();
           }
         });
       });
@@ -239,7 +240,7 @@ confirm?.addEventListener('click', () => {
     if (update([], status ?? null)) {
       closeConfirmation();
       render();
-      const stable = document.querySelector<HTMLElement>('#categories-heading');
+      const stable = document.querySelector<HTMLElement>('#saved-heading');
       stable?.focus();
       if (status) status.textContent = 'Saved references cleared.';
       const announcement = document.querySelector<HTMLElement>('[data-saved-announcement]');

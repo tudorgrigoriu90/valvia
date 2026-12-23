@@ -65,14 +65,10 @@ for (const { method } of visible) {
     await page.goto('./');
     const home = page.locator('[data-atlas-home]');
     await expect(home).toBeVisible();
-    await expect(home.locator('a')).toHaveCount(1);
-    await expect(
-      home.getByText('Illustrated guidance for acquiring and measuring echocardiographic parameters.'),
-    ).toBeVisible();
-    await home.getByRole('link', { name: 'Measurement Atlas' }).click();
-    await expect(page).toHaveURL(new RegExp('/measurement-atlas/$'));
-    await expect(page.locator('.topic-list a[id^="atlas-card-"]')).toHaveCount(visible.length);
-    const card = page.locator('#atlas-card-' + method.id);
+    await expect(home.locator('a')).toHaveCount(visible.length);
+    await expect(home.getByText('Illustrated echocardiographic measurement techniques')).toBeVisible();
+    await home.locator('summary').click();
+    const card = home.locator('#atlas-card-' + method.id);
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp('/' + path + '$'));

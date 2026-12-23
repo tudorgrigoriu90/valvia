@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../../core/site/base-path';
+---
+
+<Base title="Saved references" description="References saved on this device." noindex>
+  <p>
+    <a href={withBase(import.meta.env.BASE_URL, '/')}>Back to Home</a>
+  </p>
+  <noscript>
+    <p>JavaScript is required to manage saved references on this device.</p>
+  </noscript>
+  <p role="status" data-saved-announcement class="visually-hidden"></p>
+  <section data-saved-links data-saved-page class="saved-links recent" aria-labelledby="saved-heading">
+    <div class="recent__header">
+      <h1 id="saved-heading" tabindex="-1">
+        Saved references
+      </h1>
+      <button type="button" class="recent__clear" data-saved-clear hidden>
+        Clear saved
+      </button>
+    </div>
+    <p role="status" data-saved-status></p>
+    <div data-saved-confirm hidden role="group" aria-labelledby="saved-confirm-text">
+      <p id="saved-confirm-text" data-saved-confirm-text></p>
+      <button type="button" class="ux-button" data-saved-cancel>
+        Cancel
+      </button>
+      <button type="button" class="ux-button" data-saved-confirm-clear>
+        Clear saved
+      </button>
+    </div>
+    <input type="search" data-saved-filter aria-label="Search saved references" hidden autocomplete="off" />
+    <ol></ol>
+    <button type="button" class="ux-button" data-saved-more aria-expanded="false" hidden>
+      View all saved
+    </button>
+  </section>
+  <script>
+    import '../scripts/saved-ui';
+  </script>
+</Base>

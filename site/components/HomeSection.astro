@@ -1,0 +1,78 @@
+---
+import NummulitesMarker from './NummulitesMarker.astro';
+import { CATEGORIES, type Category } from '../../core/population/category';
+interface Props {
+  kind: 'references' | 'atlas';
+  title: string;
+  description: string;
+  counts: Record<Category, number>;
+  pending?: boolean;
+}
+const { kind, title, description, counts, pending = false } = Astro.props;
+const heading = kind === 'references' ? 'categories-heading' : 'acquisition-heading';
+const titleId = kind + '-home-title';
+const descId = kind + '-home-description';
+const countId = kind + '-home-count';
+---
+
+<details
+  class:list={['home-section', kind === 'atlas' && 'home-section--atlas']}
+  data-home-section={kind}
+  data-atlas-home={kind === 'atlas' ? '' : undefined}
+  data-age-content={kind === 'atlas' ? 'adult' : undefined}
+  data-categories={kind === 'atlas' ? 'adult' : undefined}
+  data-pagefind-ignore="all"
+>
+  <!-- Native text is the title-first accessible name. Including all visible descriptive
+       text (once) also supports speech input and avoids WCAG label/name mismatch. -->
+  <summary id={heading}>
+    <h2 class="home-section__heading">
+      <span class="home-section__marker">
+        <NummulitesMarker />
+      </span>
+      <span class="home-section__title" id={titleId}>
+        {title}
+      </span>
+      <span class="home-section__description" id={descId}>
+        {description}
+      </span>
+      <span class="home-section__count" id={countId}>
+        {CATEGORIES.map(({ id }) => (
+          <span data-categories={id}>
+            {counts[id]}{' '}
+            {kind === 'references'
+              ? counts[id] === 1
+                ? 'category'
+                : 'categories'
+              : counts[id] === 1
+                ? 'method'
+                : 'methods'}
+          </span>
+        ))}
+      </span>
+      <svg
+        class="home-section__chevron"
+        aria-hidden="true"
+        focusable="false"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+      {pending && (
+        <span id="atlas-home-review" class="home-review">
+          Not yet clinically reviewed · Preview only
+        </span>
+      )}
+    </h2>
+  </summary>
+  <div class="home-section__panel" id={kind + '-home-panel'}>
+    <slot />
+  </div>
+</details>

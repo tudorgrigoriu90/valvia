@@ -1,53 +1,66 @@
 ---
 /** Search box (TS-04.4.2). Hidden until the script runs; a notice explains that search needs JavaScript. */
 import { withBase } from '../../core/site/base-path';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 const browse = withBase(import.meta.env.BASE_URL, '/#categories-heading');
 ---
 
-<form class="search" role="search" aria-label="Search topics and parameters" data-search hidden>
-  <label for="search-input" class="search__label">
+<form
+  class="search"
+  role="search"
+  aria-label="Search topics and parameters"
+  data-search
+  data-search-compact={compact ? '' : undefined}
+  hidden
+>
+  <label for="search-input" class:list={['search__label', compact && 'visually-hidden']}>
     Search
   </label>
   <input
     id="search-input"
     type="search"
     name="q"
-    placeholder="EROA, PISA, TAPSE…"
+    placeholder={compact ? 'Search Valvia…' : 'EROA, PISA, TAPSE…'}
     autocomplete="off"
     autocapitalize="off"
     spellcheck="false"
     enterkeyhint="search"
   />
-  <p class="search__status" data-search-status aria-live="polite"></p>
-  <div data-search-error hidden>
-    <button type="button" class="search__action" data-search-retry>
-      Retry
+  <div class="search__panel" data-search-panel hidden={compact}>
+    <p class="search__status" data-search-status aria-live="polite"></p>
+    <div data-search-error hidden>
+      <button type="button" class="search__action" data-search-retry>
+        Retry
+      </button>
+      <a href={browse}>Browse by category</a>
+    </div>
+    <div data-search-models hidden>
+      <p class="search-results__group" data-search-model-heading>
+        Prosthetic valve models
+      </p>
+      <ul class="search-results" data-search-model-results></ul>
+    </div>
+    <div data-search-algorithms hidden>
+      <p class="search-results__group">Algorithms</p>
+      <ul class="search-results" data-search-algorithm-results></ul>
+    </div>
+    <div data-search-topics>
+      <p class="search-results__group" data-search-topic-heading hidden>
+        Topics and parameters
+      </p>
+      <ul class="search-results" data-search-results></ul>
+    </div>
+    <div data-search-other hidden>
+      <p class="search-results__group">Other populations · check applicability</p>
+      <ul class="search-results" data-search-other-results></ul>
+    </div>
+    <button type="button" class="search__action" data-search-more hidden>
+      Show more
     </button>
-    <a href={browse}>Browse by category</a>
   </div>
-  <div data-search-models hidden>
-    <p class="search-results__group" data-search-model-heading>
-      Prosthetic valve models
-    </p>
-    <ul class="search-results" data-search-model-results></ul>
-  </div>
-  <div data-search-algorithms hidden>
-    <p class="search-results__group">Algorithms</p>
-    <ul class="search-results" data-search-algorithm-results></ul>
-  </div>
-  <div data-search-topics>
-    <p class="search-results__group" data-search-topic-heading hidden>
-      Topics and parameters
-    </p>
-    <ul class="search-results" data-search-results></ul>
-  </div>
-  <div data-search-other hidden>
-    <p class="search-results__group">Other populations · check applicability</p>
-    <ul class="search-results" data-search-other-results></ul>
-  </div>
-  <button type="button" class="search__action" data-search-more hidden>
-    Show more
-  </button>
 </form>
 <noscript>
   <p class="search__noscript">Search needs JavaScript; browse the categories from Home.</p>

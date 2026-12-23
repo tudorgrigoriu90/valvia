@@ -159,6 +159,12 @@ function resolve(focus: boolean): void {
     return;
   }
   const target = document.getElementById(id);
+  // Home owns its disclosure and legacy saved-link navigation; do not generate clinical recovery or focus twice.
+  if (
+    document.documentElement.hasAttribute('data-home') &&
+    (id === 'saved-heading' || target?.closest('[data-home-section]'))
+  )
+    return;
   if (target === null) {
     notice(
       'This link’s exact section or row is no longer available. Open the page contents; no replacement has been assumed.',

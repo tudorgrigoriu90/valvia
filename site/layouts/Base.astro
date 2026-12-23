@@ -70,6 +70,7 @@ const structuredData = privateAtlas
 <!doctype html>
 <html
   lang="en"
+  data-home={isHome ? '' : undefined}
   data-base={base}
   data-build={version}
   data-private-atlas-preview={privateAtlas ? 'true' : undefined}
@@ -110,7 +111,7 @@ const structuredData = privateAtlas
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <header class="site-header">
+    <header class:list={['site-header', isHome && 'site-header--home']}>
       <div class="container">
         <a class="wordmark" href={withBase(base, '/')} aria-label="Valvia home">
           <Logo />
@@ -120,6 +121,11 @@ const structuredData = privateAtlas
           <button class="site-search-trigger" type="button" data-search-open hidden>
             Search
           </button>
+        )}
+        {isHome && (
+          <div class="home-search">
+            <Search compact />
+          </div>
         )}
         <div class="population-view-controls">
           <div class="population-header" data-pagefind-ignore>
@@ -176,7 +182,7 @@ const structuredData = privateAtlas
         <PrintContext />
         {!isHome && reference !== undefined && (
           <p class="saved-shortcut" data-pagefind-ignore>
-            <a href={withBase(base, '/#saved-heading')}>All saved references</a>
+            <a href={withBase(base, 'saved/#saved-heading')}>All saved references</a>
           </p>
         )}
         <slot />
@@ -204,7 +210,6 @@ const structuredData = privateAtlas
       import '../scripts/offline-indicator';
       import '../scripts/category-switch';
       import '../scripts/anchor-recovery';
-      import '../scripts/recent-ui';
     </script>
   </body>
 </html>

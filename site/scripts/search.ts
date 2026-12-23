@@ -123,6 +123,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     errorPanel === null
   )
     continue;
+  const compact = form.hasAttribute('data-search-compact');
+  const panel = form.querySelector<HTMLElement>('[data-search-panel]');
   const algorithms = form.querySelector<HTMLElement>('[data-search-algorithms]');
   const algorithmList = algorithms?.querySelector<HTMLElement>('[data-search-algorithm-results]');
   const other = form.querySelector<HTMLElement>('[data-search-other]');
@@ -176,7 +178,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     status.textContent = finderFailed
       ? `${shown === 0 ? 'No topics found' : count}. Valve finder unavailable; results may be incomplete.`
       : count;
-    if (algorithmFailed) status.textContent += '. Algorithm index unavailable; browse Algorithms from Home.';
+    if (algorithmFailed) status.textContent += '. Algorithm index unavailable; browse the reference categories.';
     errorPanel.hidden = !finderFailed && !algorithmFailed;
     if (focusAfterMore) (nextLink ?? input).focus();
     focusAfterMore = false;
@@ -187,6 +189,10 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     // Finder results are independent; never imply that they represent the full general index.
     buffer = [];
     list.replaceChildren();
+    algorithmList?.replaceChildren();
+    otherList?.replaceChildren();
+    if (algorithms) algorithms.hidden = true;
+    if (other) other.hidden = true;
     modelList.replaceChildren(...finderItems.map(renderItem));
     shown = finderItems.length;
     models.hidden = shown === 0;
@@ -291,10 +297,42 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     more.hidden = true;
     errorPanel.hidden = true;
     const query = input.value.trim();
+    if (compact && panel) panel.hidden = query === '';
     status.textContent = query === '' ? '' : 'Searching…';
     if (query === '') return;
     timer = setTimeout(() => void retrieve(ticket, query, true), delay);
   };
+  if (compact) {
+    const dismiss = (): void => {
+      input.value = '';
+      begin(0);
+    };
+    form.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel?.hidden === false) {
+        event.preventDefault();
+        dismiss();
+        input.focus();
+      }
+    });
+    errorPanel.querySelector('a')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      dismiss();
+      document.dispatchEvent(new Event('valvia:home-browse'));
+    });
+    const dismissOutside = (event: Event): void => {
+      if (
+        panel?.hidden === false &&
+        event.target instanceof Element &&
+        !form.contains(event.target) &&
+        !event.target.closest('.population-view-controls')
+      )
+        dismiss();
+    };
+    document.addEventListener('click', dismissOutside);
+    // A keyboard user tabbing beyond search and population controls must not
+    // have the next Home target covered by the non-modal results panel.
+    document.addEventListener('focusin', dismissOutside);
+  }
   input.addEventListener('input', () => {
     begin(120);
   });
