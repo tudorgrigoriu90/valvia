@@ -1,0 +1,158 @@
+/* UX audit: linked context, visible retained population, and compact/rail section navigation. */
+.population-view-controls {
+  min-width: 0;
+  max-width: 100%;
+}
+.population-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: baseline;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+/* The age indicator shares the same safe, bootstrapped age attribute as the clinical gates. */
+.population-header [data-current-age] {
+  display: none;
+}
+html:is([data-age-group='adult'], :has(#age-no-js)) .population-header [data-current-age='adult'],
+html[data-age-group='paediatric'] .population-header [data-current-age='paediatric'],
+html[data-age-group='unknown']:not(:has(#age-no-js)) .population-header [data-current-age='unknown'] {
+  display: inline;
+}
+.population-view-controls .category-switch {
+  max-width: 100%;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+}
+.population-view-controls .category-switch button {
+  flex: 1 1 auto;
+  padding-inline: var(--space-2);
+}
+.anchor-recovery {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+.anchor-recovery p {
+  margin: 0;
+}
+.anchor-recovery__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.anchor-recovery__actions button,
+.anchor-recovery__actions a {
+  min-height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid currentColor;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+[data-shared-link-target] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  scroll-margin-top: var(--space-3);
+}
+.jump-menu--long summary {
+  cursor: pointer;
+  min-height: var(--touch-target);
+  padding-block: var(--space-2);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.jump-menu--long ul {
+  display: grid;
+  gap: 0;
+}
+.jump-menu--long li a,
+.jump-menu .jump-menu__algorithm,
+.return-to-contents a {
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+}
+.jump-menu__algorithm {
+  font-weight: 600;
+}
+.jump-menu__algorithm[hidden] {
+  display: none;
+}
+.jump-menu a[aria-current='location'] {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+.return-to-contents {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+}
+.return-to-contents a {
+  display: inline-flex;
+  align-items: center;
+}
+@media screen and (min-width: 84rem) {
+  main > .container:has(> article > .jump-menu--long) {
+    max-width: 82rem;
+  }
+  article:has(> .jump-menu--long) {
+    display: grid;
+    grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+    gap: 0 var(--space-5);
+  }
+  article:has(> .jump-menu--long) > :not(.jump-menu--long) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  article:has(> .jump-menu--long) > .review-status {
+    justify-self: start;
+  }
+  article > .jump-menu--long {
+    position: sticky;
+    top: var(--space-3);
+    grid-column: 1;
+    grid-row: 1 / span 64;
+    align-self: start;
+    max-height: calc(100dvh - 2 * var(--space-3));
+    overflow: auto;
+  }
+  article:has(> .jump-menu--long) .return-to-contents {
+    display: none;
+  }
+}
+@media print {
+  .population-view-controls,
+  .anchor-recovery,
+  .return-to-contents,
+  .jump-menu {
+    display: none;
+  }
+  [data-shared-link-target] {
+    outline: none;
+  }
+}
+
+/* At enlarged text sizes, keep the heading, source link and compact branch labels within their own box. */
+.page-head h1,
+.block h2,
+.block h3,
+.jump-menu a,
+.source-chip__body,
+.source-chip summary > span,
+.fc-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fc-label {
+  max-width: 100%;
+}

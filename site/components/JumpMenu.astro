@@ -8,16 +8,51 @@ interface Props {
   societies?: (blockId: string) => string | undefined;
 }
 const { blocks, societies = () => undefined } = Astro.props;
+const algorithms = blocks.filter((block) => block.type === 'algorithm-reference');
+const long = blocks.length > 8;
 ---
 
 {blocks.length > 1 && (
-  <nav class="jump-menu" aria-label="On this page">
-    <ul>
-      {blocks.map((block) => (
-        <li data-societies={societies(block.id)}>
-          <a href={`#${block.id}`}>{blockHeading(block)}</a>
-        </li>
-      ))}
-    </ul>
+  <nav
+    class:list={['jump-menu', { 'jump-menu--long': long }]}
+    id="on-this-page"
+    aria-label="On this page"
+    data-pagefind-ignore
+  >
+    {long ? (
+      <>
+        {algorithms.length > 0 && (
+          <a class="jump-menu__algorithm" data-jump-shortcut href={`#${algorithms[0]?.id ?? ''}`}>
+            Algorithms ({algorithms.length})
+          </a>
+        )}
+        <details open>
+          <summary>
+            On this page (<span data-jump-count>{blocks.length}</span>)
+          </summary>
+          <ul>
+            {blocks.map((block) => (
+              <li
+                data-societies={societies(block.id)}
+                data-jump-algorithm={block.type === 'algorithm-reference' ? '' : undefined}
+              >
+                <a href={`#${block.id}`}>{blockHeading(block)}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </>
+    ) : (
+      <ul>
+        {blocks.map((block) => (
+          <li data-societies={societies(block.id)}>
+            <a href={`#${block.id}`}>{blockHeading(block)}</a>
+          </li>
+        ))}
+      </ul>
+    )}
   </nav>
 )}
+<script>
+  import '../scripts/jump-menu';
+</script>

@@ -100,9 +100,12 @@ test('each block shows its sources; tapping a chip reveals the full citation and
 test('leaf pages with several sections have an "On this page" menu that jumps to each section', async ({ page }) => {
   await page.goto(LEAF);
   const menu = page.getByRole('navigation', { name: 'On this page' });
-  // Leading sections only: later sections come and go with content.
-  await expect(menu.getByRole('link').first()).toHaveText('Quantitative grading of chronic MR');
-  const links = await menu.getByRole('link').allTextContents();
+  // The compact mobile menu keeps the same original anchor links available on demand.
+  const disclosure = menu.locator('details');
+  if ((await disclosure.count()) > 0 && (await disclosure.getAttribute('open')) === null)
+    await disclosure.locator('summary').click();
+  await expect(menu.locator('li a').first()).toHaveText('Quantitative grading of chronic MR');
+  const links = await menu.locator('li a').allTextContents();
   expect(links.slice(0, 5)).toEqual([
     'Quantitative grading of chronic MR',
     'CMR quantification of MR',

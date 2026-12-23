@@ -112,9 +112,7 @@ const shownUnder = (group: SocietyGroup): number =>
     const groups = blockSocieties.get(block.id) ?? [];
     return groups.length === 0 || groups.includes(group);
   }).length;
-const emptyUnder = (['esc', 'ase'] as const).filter(
-  (group) => blocks.length > 0 && blocks.every((block) => !(blockSocieties.get(block.id) ?? []).includes(group)),
-);
+const emptyUnder = (['esc', 'ase'] as const).filter((group) => blocks.length > 0 && shownUnder(group) === 0);
 /** Society and year of each cited document, for search results (audit 12). */
 const sourceLabels = [
   ...new Set(sources.map((source) => source.shortTitle ?? `${source.issuers.join('/')} ${String(source.year)}`)),
@@ -194,7 +192,7 @@ const reference = {
         ))}
       </p>
     ))}
-    {blocks.length > 0 && (
+    {blocks.length > 0 && !blocks.every((block) => block.type === 'prosthetic-catalogue') && (
       <SocietyFilter counts={{ all: blocks.length, esc: shownUnder('esc'), ase: shownUnder('ase') }} />
     )}
     {emptyUnder.map((group) => (
@@ -206,6 +204,7 @@ const reference = {
         </button>
       </p>
     ))}
+    <JumpMenu blocks={blocks} societies={societiesAttr} />
     {comparisonPresentation?.mode === 'overview' && (
       <Comparisons
         ageScope={topic.population}
@@ -219,7 +218,6 @@ const reference = {
         {comparisonPresentation.explanation}
       </p>
     )}
-    <JumpMenu blocks={blocks} societies={societiesAttr} />
     {sections.map((section) => {
       const { block, history, noCurrentValue, categories, comparisons } = section;
       const differing = comparisonPresentation?.mode === 'contextual' ? new Set<never>() : differingValues(section);
@@ -315,6 +313,13 @@ const reference = {
               ].join('; ')}
             />
           </div>
+          {blocks.length > 8 && (
+            <p class="return-to-contents" data-pagefind-ignore>
+              <a href="#on-this-page" data-return-section={block.id}>
+                Back to section menu
+              </a>
+            </p>
+          )}
         </section>
       );
     })}

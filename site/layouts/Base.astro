@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/convenience.css';
+import '../styles/context-navigation.css';
 import { withBase } from '../../core/site/base-path';
 import Logo from '../components/Logo.astro';
 import Search from '../components/Search.astro';
@@ -115,12 +116,21 @@ const structuredData = isHome
             Search
           </button>
         )}
-        <div class="category-switch" role="group" aria-label="Category">
-          {CATEGORIES.map(({ id, label }) => (
-            <button type="button" data-category-choice={id} aria-pressed={id === 'adult' ? 'true' : 'false'}>
-              {label}
-            </button>
-          ))}
+        <div class="population-view-controls">
+          <div class="population-header" data-pagefind-ignore>
+            <span data-current-age="adult">Population: Adults</span>
+            <span data-current-age="paediatric">Population: Children</span>
+            <span data-current-age="unknown">Population: not confirmed</span>
+            <span aria-hidden="true"> · </span>
+            <span>View:</span>
+          </div>
+          <div class="category-switch" role="group" aria-label="Category">
+            {CATEGORIES.map(({ id, label }) => (
+              <button type="button" data-category-choice={id} aria-pressed={id === 'adult' ? 'true' : 'false'}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </header>
@@ -183,6 +193,7 @@ const structuredData = isHome
       import '../scripts/register-sw';
       import '../scripts/offline-indicator';
       import '../scripts/category-switch';
+      import '../scripts/anchor-recovery';
       import '../scripts/recent-ui';
     </script>
   </body>

@@ -8,6 +8,7 @@ interface Props {
   counts: { all: number; esc: number; ase: number };
 }
 const { counts } = Astro.props;
+const unavailable = [counts.esc === 0 ? 'ESC/EACVI' : '', counts.ase === 0 ? 'ASE' : ''].filter(Boolean);
 ---
 
 <div class="society-filter" role="group" aria-label="Show values from">
@@ -25,8 +26,6 @@ const { counts } = Astro.props;
   </button>
   <p class="society-filter__scope">
     Applies to whole sections; numbers in sections citing both societies are filtered.
+    {unavailable.length > 0 && ` No sections from ${unavailable.join(' or ')} on this page.`}
   </p>
 </div>
-<script>
-  import '../scripts/society-filter';
-</script>

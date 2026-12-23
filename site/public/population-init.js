@@ -14,6 +14,6 @@ try {
   document.documentElement.dataset.category = category;
   document.documentElement.dataset.ageGroup = age;
 } catch {
-  // If storage is blocked, the visible default is Adults; the user can still switch for this page.
-  document.documentElement.dataset.ageGroup = 'adult';
+  // A blocked preference may have been Children. Fail closed until an explicit selection on this page.
+  document.documentElement.dataset.ageGroup = 'unknown';
 }

@@ -20,9 +20,13 @@ export function readCategory(storage: Storage | undefined): Category {
 }
 
 export function readAgeGroup(storage: Storage | undefined, category: Category): Exclude<AgeApplicability, 'both'> {
-  if (category === 'adult' || category === 'paediatric') return category;
+  // A fresh, readable preference can use the site's Adults default; an inaccessible preference
+  // is genuinely unknown (e.g. Children may have been stored before storage was denied).
+  if (storage === undefined) return 'unknown';
   try {
-    const age = storage?.getItem(AGE_KEY) ?? storage?.getItem(LEGACY_POPULATION_KEY);
+    storage.getItem(CATEGORY_KEY);
+    if (category === 'adult' || category === 'paediatric') return category;
+    const age = storage.getItem(AGE_KEY) ?? storage.getItem(LEGACY_POPULATION_KEY);
     return age === 'adult' || age === 'paediatric' ? age : 'unknown';
   } catch {
     return 'unknown';

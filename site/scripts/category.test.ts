@@ -42,6 +42,8 @@ describe('category preference (PO-5, replaces the TS-04.7.1 population preferenc
     } as unknown as Storage;
     expect(readCategory(throwing)).toBe('adult');
     expect(readCategory(undefined)).toBe('adult');
+    expect(readAgeGroup(throwing, 'adult')).toBe('unknown');
+    expect(readAgeGroup(undefined, 'adult')).toBe('unknown');
     expect(() => {
       writeCategory(throwing, 'stress');
     }).not.toThrow();
