@@ -29,7 +29,7 @@ import { blockCitations } from '../../core/values/citations';
 import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
 import { differingValues, leafView, pageComparisons } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
-import { SUBTOPIC_PILOT_PARENT } from '../lib/subtopic-icons';
+import { SUBTOPIC_PARENTS } from '../lib/subtopic-icons';
 import { blockAgeApplicability } from '../../core/population/applicability';
 import { CATEGORIES, sortCategories } from '../../core/population/category';
 
@@ -169,7 +169,7 @@ const reference = {
         {terms.join(' · ')}
       </p>
     )}
-    {children.length > 0 && <TopicList topics={children} illustrate={topic.id === SUBTOPIC_PILOT_PARENT} />}
+    {children.length > 0 && <TopicList topics={children} illustrate={SUBTOPIC_PARENTS.has(topic.id)} />}
     {pointers.length > 0 && (
       <section class="pointer" aria-labelledby="pointer-heading">
         <h2 id="pointer-heading">Covered under</h2>

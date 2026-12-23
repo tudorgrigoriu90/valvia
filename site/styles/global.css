@@ -362,6 +362,11 @@ main {
   overflow: hidden;
 }
 
+/* The leading glyph reduces available line width at large text sizes; keep long preview words wrappable. */
+.topic-card--illustrated .topic-list__preview {
+  overflow-wrap: anywhere;
+}
+
 .topic-list__meta {
   align-self: flex-start;
   margin-top: var(--space-1);

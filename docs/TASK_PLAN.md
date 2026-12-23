@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-146: decorative three-card subtopic pictogram pilot; clinical content and SME approval unchanged |
+| Last completed | CH-147: decorative subtopic pictograms in all 31 primary directories; clinical content and SME approval unchanged |
 | Next up | Remaining work needs the product owner (README, Waiting on the product owner) |
 
 ## Next up: R0 sequence
@@ -724,3 +724,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-145 | Implement U01–U15: source-context link recovery, fault-safe global search, print and row views, structured notes, exact prosthetic finder, navigation and population controls, reversible decision paths, glossary, saved destinations and issue context; approved clinical data unchanged. See [disposition](safety/ux-audit-471cd12-disposition.md). | `CH-145: implement UX audit` |
 
 | 2026-12-23 | CH-146 | Pilot three decorative subtopic pictograms in Infective endocarditis only; complete-set fallback and visual/accessibility tests, unchanged clinical content. See [disposition](safety/subtopic-pictograms-65727c7-disposition.md). | `CH-146: subtopic pictograms` |
+
+| 2026-12-23 | CH-147 | Expand the approved pilot to 130 direct navigation destinations across 31 directories, retain complete-set fallback and all clinical content. See [disposition](safety/subtopic-pictograms-deb28df-disposition.md). | `CH-147: expand subtopic pictograms` |
