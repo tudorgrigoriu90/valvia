@@ -39,7 +39,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - A resting peak TRV of 2.9 or 2.8 m/s or more with at least two adjunctive echocardiographic signs suggests PH.
+          - Resting peak TRV ≥2.9 m/s, or ≥2.8 m/s with at least two adjunctive echocardiographic signs, suggests PH (ASE 2025). The ESC probability framework separately requires signs from at least two categories to upgrade probability.
         citation:
           source: ase-2025-right-heart
           locator:

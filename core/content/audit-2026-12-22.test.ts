@@ -9,6 +9,7 @@ interface Block {
   id: string;
   text?: string;
   title?: string;
+  criteria?: { text: string }[];
   flowchart?: Flowchart;
 }
 const blocks = (id: string) =>
@@ -40,7 +41,7 @@ describe('December 22 clinical review safeguards (draft, SME approval pending)',
     );
   });
   it('V04 excludes Eisenmenger physiology from the adult ASD closure pathway', () => {
-    expect(block('atrial-septal-defect', 'asd-operability').text).toMatch(/Eisenmenger.*contraindicat/);
+    expect(block('atrial-septal-defect', 'asd-operability').criteria?.[0]?.text).toMatch(/Eisenmenger.*contraindicat/);
   });
   for (const key of ['nve-algorithm', 'pve-algorithm']) {
     it('V06 can retain possible or incomplete IE after further tests: ' + key, () => {

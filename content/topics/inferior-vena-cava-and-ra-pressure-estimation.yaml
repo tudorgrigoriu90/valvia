@@ -6,8 +6,7 @@ parent: chamber-size-and-function
 order: 5
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-23'
+status: draft
 blocks:
   - id: rap-from-ivc
     type: criteria-checklist
@@ -47,12 +46,20 @@ blocks:
               locator:
                 table: '4'
                 page: '161'
-      - text: 'RAP 8 mmHg (range 5–10): IVC ≤ 21 mm with < 50% collapse, or IVC > 21 mm with ≥ 50% collapse (indeterminate; integrate secondary indices).'
+      - text: 'RAP 8 mmHg (range 5–10): IVC ≤ 21 mm with < 50% collapse, or IVC > 21 mm with ≥ 50% collapse (indeterminate; integrate secondary indices below).'
         citation:
           source: ase-2025-right-heart
           locator:
             table: '4'
             page: '161'
+      - text: >-
+          In a spontaneously breathing patient with discordant IVC findings (for example 23 mm with 60% collapse),
+          look for RA enlargement, sustained interatrial septal bowing towards the LA, restrictive right-sided diastolic
+          filling, tricuspid E/e′ >6, and reduced hepatic vein systolic filling fraction <55% (systolic velocity divided
+          by systolic plus diastolic velocity). Interpret together with rhythm, TR severity, breathing effort and signal
+          quality. Supportive secondary evidence may justify an estimated RAP of 15 mmHg; reliably absent secondary
+          signs may support 3 mmHg; unresolved uncertainty supports 8 mmHg. Do not count individual signs as votes.
+        citation: { source: ase-2025-right-heart, locator: { figure: '3', page: '160–161' } }
       - text: 'RAP 15 mmHg (range 10–20): IVC > 21 mm and < 50% collapse.'
         citation:
           source: ase-2025-right-heart
@@ -110,11 +117,12 @@ blocks:
     type: note
     tag: METH
     title: IVC measurement and loading
-    text: Subcostal end-expiratory IVC measurement about 0.5–3 cm from the RA ostium; assess true calibre change during sniff and quiet breathing, including effort and image quality. Athletic adaptation and pregnancy can enlarge the IVC. Integrate secondary signs when uncertain.
+    text: >-
+      Subcostal end-expiratory IVC measurement about 0.5–3 cm from the RA ostium; assess true calibre change during sniff and quiet breathing, including effort and image quality. Athletic adaptation and pregnancy can enlarge the IVC. Integrate secondary signs when uncertain. A synthetic example illustrates uncertainty: for TRV 2.8 m/s, estimated RVSP is about 34 mmHg with RAP 3 mmHg and about 46 mmHg with RAP 15 mmHg. Do not equate an estimated value with invasive pressure.
     citation:
       source: ase-2025-right-heart
       locator:
-        page: 152, 157
+        page: 152, 157, 160–161
   - id: ivc-special
     type: threshold-list
     tag: CRIT
@@ -129,7 +137,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Positive-pressure ventilation: collapse cannot be used; an IVC ≤ 2.1 cm in an intubated patient accurately identifies RAP < 10 mmHg. Report a specific RAP value; if uncertain, use 8 mmHg.'
+          - 'Positive-pressure ventilation: the usual IVC collapse inference is unreliable; IVC ≤ 21 mm (2.1 cm) in an intubated patient supports RAP <10 mmHg, not an exact measurement. Assess secondary signs; if uncertain, report an estimated 8 mmHg. If clinically consequential and feasible, measure RAP invasively.'
         citation:
           source: ase-2025-right-heart
           locator:

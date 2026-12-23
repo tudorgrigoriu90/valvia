@@ -140,17 +140,39 @@ blocks:
           locator:
             page: '942'
   - id: asd-operability
-    type: note
+    type: criteria-checklist
     ageApplicability: adult
-    tag: METH
+    tag: CRIT
     title: 'Adult ASD: operability before closure'
-    text: Eisenmenger physiology contraindicates defect closure. When PAH is suspected, expert CHD/PH assessment includes shunt direction, oxygen saturation (including exertion), Qp/Qs and invasive PVR. For Qp/Qs >1.5, ASD closure is recommended with PVR <3 WU, considered at 3–5 WU, and may be considered if PVR initially >5 WU falls below 5 WU on PAH treatment. Persistent PVR >5 WU despite treatment does not support closure. Numbers alone cannot establish operability; these adult strata do not apply automatically to children.
-    citation:
-      source: esc-ers-2022-pulmonary-hypertension
-      locator:
-        table: Recommendation Table 18
-        section: 7.5.2
-        page: 3678–3680
+    criteria:
+      - text: >-
+          In adult CHD-associated PAH, established Eisenmenger physiology contraindicates defect closure. Exercise
+          desaturation on a six-minute walk test or cardiopulmonary exercise test, or secondary erythrocytosis suggesting
+          dynamic shunt reversal, are circumstances in which shunt closure is not indicated: a favourable resting Qp/Qs and PVR do not override these
+          findings. Investigate unexplained exercise desaturation rather than assume its cause.
+        citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '7.5.2', page: '3679' } }
+      - text: >-
+          Assess LV systolic and diastolic function separately. An ASD can unload a high-pressure left atrium. Closure
+          may raise left-sided filling pressure and worsen heart failure. Specialist haemodynamic reassessment with
+          temporary balloon occlusion may help choose between complete, fenestrated or no closure when LV disease is present.
+        citation: { source: esc-2020-achd, locator: { section: '4.1.4', figure: '2' } }
+      - text: >-
+          Only after anatomy, shunt direction, oxygenation and LV tolerance have been assessed, consider the ESC/ERS
+          2022 adult PVR bands for a substantial left-to-right shunt (Qp/Qs >1.5). Invasive PVR assessment is required
+          when PH is suspected. Closure is recommended at PVR <3 WU, considered at 3–5 WU, and may be considered
+          if PVR initially >5 WU falls below 5 WU on PAH treatment. Persistent PVR >5 WU despite treatment does not
+          support closure. Numbers alone cannot establish operability; these adult strata do not apply automatically to children.
+        citation:
+          {
+            source: esc-ers-2022-pulmonary-hypertension,
+            locator: { table: 'Recommendation Table 18', section: '7.5.2', page: '3679–3680' },
+          }
+      - text: >-
+          Exactly 5 WU is within the ESC/ERS 2022 consideration band, but ESC ACHD 2020 cautions against complete
+          closure at PVR ≥5 WU. If PVR is initially ≥5 WU, treat PAH and reassess; consider selected fenestrated closure
+          only if PVR subsequently falls below 5 WU with a substantial left-to-right shunt. Refer such borderline or
+          discordant cases to a specialist ACHD/PH team.
+        citation: { source: esc-2020-achd, locator: { section: '4.1.4', figure: '2' } }
   - id: tte-vs-tee
     type: note
     ageApplicability: both

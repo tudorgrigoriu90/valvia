@@ -8,6 +8,13 @@ population: adult
 wave: W1
 status: draft
 blocks:
+  - id: grading-scope
+    type: note
+    tag: METH
+    title: Conditions for interpreting pulmonary stenosis Doppler grades
+    text: >-
+      Peak-gradient grades apply to discrete stenosis, normal RV systolic function and normal transvalvular flow. A low gradient with poor RV output and restricted valve opening cannot establish mild obstruction (e.g. peak Vmax 2.8 m/s, estimated peak instantaneous gradient about 31 mmHg). In a discrete lesion at normal flow, Vmax 3.5 m/s fits the moderate band. Do not equate Doppler peak instantaneous gradient with catheter peak-to-peak gradient. For long or serial stenoses Doppler may overestimate the gradient; localise with colour and pulsed-wave, integrate RV function and TR-derived RV pressure, and use CMR or CT to assess multilevel, conduit or branch PA disease.
+    citation: { source: esc-2020-achd, locator: { section: '4.8.3' } }
   - id: severity-grading
     type: grading-table
     tag: GRADE
@@ -23,6 +30,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:
@@ -38,6 +47,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:
@@ -52,6 +63,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:
@@ -66,6 +79,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:
@@ -81,6 +96,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:
@@ -95,6 +112,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - Discrete lesion with normal RV systolic function and normal transvalvular flow; low-flow obstruction cannot be graded by this threshold alone. See the grading scope above (ESC ACHD 2020 §4.8.3).
         citation:
           source: eae-ase-2009-valve-stenosis
           locator:

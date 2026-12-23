@@ -16,22 +16,21 @@ test('a pointer to a Stress echo page stays visible in Adults and names its cate
   await expect(link).toContainText('Values for: Stress echo');
 });
 
-for (const slug of ['eisenmenger-and-chd-associated-pah', 'pulmonary-valve-rvot-lesions']) {
-  test(`${slug}: in Children, the destination stays visible and the missing coverage is stated`, async ({ page }) => {
-    await page.goto(`congenital-heart-disease-paediatric-and-adult/${slug}/`);
+for (const [slug, block] of [
+  ['eisenmenger-and-chd-associated-pah', 'adult-chd-assessment'],
+  ['pulmonary-valve-rvot-lesions', 'rvot-grading-context'],
+] as const) {
+  test(`${slug}: new adult-only content is gated in Children, and adults can navigate to the related topics`, async ({
+    page,
+  }) => {
+    await page.goto(`congenital-heart-disease-paediatric-and-adult/${slug}/#${block}`);
+    const section = page.locator(`#${block}`);
     await choose(page, 'Children');
-    await expect(pointer(page).getByRole('link').first()).toBeVisible();
-    await expect(pointer(page).locator('[data-category-notice="paediatric"]')).toContainText(
-      'No Children values for this topic',
-    );
-    await pointer(page).getByRole('link').first().click();
-    const action = page.getByRole('button', { name: 'Show Adults topics' });
-    await expect(action).toBeVisible();
-    await action.click();
-    await expect(page.locator('.topic-list li:visible').first()).toBeVisible();
-    await page.goBack();
-    await choose(page, 'Children');
-    await expect(pointer(page)).toBeVisible();
+    await expect(section.locator('.note')).toBeHidden();
+    await expect(section.locator('[data-age-notice]')).toBeVisible();
+    await section.getByRole('button', { name: 'Switch to Adults' }).click();
+    await expect(section.locator('.note')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'See also' }).getByRole('link').first()).toBeVisible();
   });
 }
 

@@ -6,8 +6,7 @@ parent: right-ventricle
 order: 0
 population: adult
 wave: W1
-status: published
-lastReviewed: '2026-12-19'
+status: draft
 blocks:
   - id: method
     type: criteria-checklist
@@ -36,6 +35,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE/EACVI 2015 range. Compare serial studies using the same measurement and source standard.
         citation:
           source: ase-eacvi-2015-chamber-quantification
           locator:
@@ -50,6 +51,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE/EACVI 2015 range. Compare serial studies using the same measurement and source standard.
         citation:
           source: ase-eacvi-2015-chamber-quantification
           locator:
@@ -249,6 +252,13 @@ blocks:
           locator:
             table: '8'
             page: '20'
+  - id: rv-standard-comparison
+    type: note
+    tag: METH
+    title: Different reference standards, not interval progression
+    text: >-
+      A basal RV diameter of 41 mm (4.1 cm) is included in the ASE/EACVI 2015 Table 8 normal range but lies at the start of mild enlargement in ASE 2025 Table 1. Similarly, 35 mm (3.5 cm) at mid cavity is included in the older normal range but starts the 2025 mild band. The 2015 reference ranges and 2025 abnormality partitions serve distinct purposes. Use the same RV-focused view and standard across serial studies; a changed reporting standard without a changed measurement is not interval dilatation. Keep sex-specific RV volume reference data separate.
+    citation: { source: ase-2025-right-heart, locator: { table: '1', page: '145' } }
   - id: ase-2025-grading
     type: grading-table
     tag: GRADE
@@ -264,6 +274,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -279,6 +291,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -295,6 +309,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -309,6 +325,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -382,6 +400,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -397,6 +417,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -413,6 +435,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -427,6 +451,8 @@ blocks:
         modality: Echo
         population:
           ageGroup: adult
+        caveats:
+          - RV-focused end-diastolic diameter; ASE 2025 partition. Compare with the same method and source standard, not with a different guideline category alone.
         citation:
           source: ase-2025-right-heart
           locator:

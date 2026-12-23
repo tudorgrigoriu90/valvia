@@ -198,6 +198,14 @@ blocks:
           source: ase-2014-repaired-tetralogy
           locator:
             page: '115'
+  - id: pr-context
+    type: note
+    ageApplicability: both
+    tag: METH
+    title: Pulmonary regurgitation after RVOT repair
+    text: >-
+      Establish whether the RVOT is patched, contains a conduit or has a prosthetic valve. Short PR duration can reflect restrictive RV physiology or rapid pressure equalisation rather than severe PR alone. Integrate branch PA diastolic reversal, jet width, RV size and function, other lesions and CMR when needed; do not automatically apply native-valve RF grading to a prosthesis.
+    citation: { source: ase-2014-repaired-tetralogy, locator: { page: '115–116' } }
   - id: severe-pr
     type: threshold-list
     tag: CRIT

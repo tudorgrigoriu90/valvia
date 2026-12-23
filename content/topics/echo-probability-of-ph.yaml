@@ -22,7 +22,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Abnormal RVSP: peak TR velocity ≥ 2.9 m/s, or ≥ 2.8 m/s with two adjunctive echo signs.'
+          - 'Abnormal RVSP: peak TR velocity ≥ 2.9 m/s, or ≥ 2.8 m/s with at least two adjunctive echo signs.'
         citation:
           source: ase-2025-right-heart
           locator:
@@ -37,7 +37,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - Abnormal only with two adjunctive echo signs of PH.
+          - At least two adjunctive echo signs of PH are required for the ≥2.8 m/s criterion; this is distinct from the ESC two-category rule.
         citation:
           source: ase-2025-right-heart
           locator:
@@ -221,7 +221,7 @@ blocks:
         population: { ageGroup: adult }
         caveats:
           [
-            'Or not measurable. Becomes intermediate if other echo PH signs from at least two Table 10 categories are present.',
+            'Or not measurable. Becomes intermediate with signs from at least two Table 10 categories. Unrounded values >2.8 and <2.9 m/s fall between displayed bands; retain measured precision and review rather than silently round.',
           ]
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
       - parameter: tr-velocity
@@ -233,7 +233,10 @@ blocks:
         unit: 'm/s'
         modality: Echo
         population: { ageGroup: adult }
-        caveats: ['Intermediate without other echo PH signs; high with signs from at least two Table 10 categories.']
+        caveats:
+          [
+            'Intermediate without other echo PH signs; high with signs from at least two Table 10 categories. Unrounded values >2.8 and <2.9 m/s require measurement review; do not silently round.',
+          ]
         citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { figure: '5', page: '3645' } }
       - parameter: tr-velocity
         context: grading
@@ -381,15 +384,24 @@ blocks:
           text: Peak tricuspid regurgitation velocity (m/s)?
           detail: >-
             Figure 5 estimates echo probability, not urgency. If warning signs are present, follow the immediate assessment
-            route in Figure 6 (Section 5.2); do not delay care to complete this questionnaire.
+            route in Figure 6 (Section 5.2); do not delay care to complete this questionnaire. Retain the measured
+            precision. A measurable TRV between 2.8 and 2.9 m/s is not an absent jet: Figure 5 has no explicit
+            unrounded interval here. Do not silently round. Seek measurement review and use the urgency route.
           branches:
             - { label: ≤2.8 or not measurable, to: signs-low-trv }
             - { label: 2.9–3.4, to: signs-mid-trv }
             - { label: '>3.4', to: high }
+            - { label: '>2.8 and <2.9 (unrounded)', to: precision-review }
+            - { label: 'Warning signs present — immediate assessment', to: urgent-assessment }
+        - id: precision-review
+          kind: step
+          text: TR velocity falls between displayed ESC categories
+          detail: Retain the raw measurement (e.g. 2.85 m/s), review acquisition and additional signs. No probability grade is assigned by this adaptation; a local rounding rule requires clinical approval.
+          next: urgency-unresolved
         - id: signs-low-trv
           kind: decision
           text: Other echo signs of PH present (Table 10)?
-          detail: Signs from at least two categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level.
+          detail: Signs from at least two separate categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level; two signs in one category do not qualify.
           branches:
             - { label: 'Yes', to: intermediate }
             - { label: 'No', to: low }
@@ -397,7 +409,7 @@ blocks:
         - id: signs-mid-trv
           kind: decision
           text: Other echo signs of PH present (Table 10)?
-          detail: Signs from at least two categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level.
+          detail: Signs from at least two separate categories (ventricles, pulmonary artery, IVC and RA) are needed to change the probability level; two signs in one category do not qualify.
           branches:
             - { label: 'Yes', to: high }
             - { label: 'No', to: intermediate }
@@ -509,7 +521,7 @@ blocks:
           kind: outcome
           stop: true
           text: Echo probability remains unresolved
-          detail: Reassess the missing echocardiographic data and clinical suspicion; no routine disposition from incomplete measurements.
+          detail: Review missing or boundary echocardiographic measurements and clinical suspicion; no routine disposition from incomplete or unresolved evidence.
         - id: risk-factors-low
           kind: decision
           text: Risk factors or associated conditions for PAH or CTEPH?

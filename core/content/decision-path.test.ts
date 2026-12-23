@@ -761,14 +761,18 @@ describe('ASE 2017 native regurgitation integration algorithms, checked against 
     const other = 'No: minority of criteria or intermediate values (PR probably moderate)';
     const poor = 'Poor TTE quality or parameters discordant with clinical data';
     expect(checkFlowchart(figure)).toEqual([]);
+    const native = 'Yes, native valve and appropriate anatomy';
     expect(pathwayTable(figure)).toEqual([
-      ['Yes, mild', 'mild'],
-      [`${other} / RF <20%`, 'mild'],
-      [`${other} / RF 20–40%`, 'moderate'],
-      [`${other} / RF >40%`, 'severe'],
-      [`${other} / ${poor}`, 'indeterminate'],
-      ['Yes, severe', 'severe'],
-      [poor, 'indeterminate'],
+      [`${native} / Yes, mild`, 'mild'],
+      [`${native} / ${other} / RF <20%`, 'mild'],
+      [`${native} / ${other} / RF 20–40%`, 'moderate'],
+      [`${native} / ${other} / RF >40%`, 'severe'],
+      [`${native} / ${other} / ${poor}`, 'indeterminate'],
+      [`${native} / Yes, severe`, 'severe'],
+      [`${native} / Short PHT or early termination with uncertain corroboration`, 'indeterminate'],
+      [`${native} / ${poor}`, 'indeterminate'],
+      ['Prosthetic valve', 'prosthetic-context'],
+      ['Repaired RVOT or uncertain valve/anatomy', 'congenital-context'],
     ]);
   });
 });

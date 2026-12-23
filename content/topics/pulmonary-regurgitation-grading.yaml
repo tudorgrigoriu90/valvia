@@ -7,6 +7,7 @@ order: 1
 population: adult
 wave: W1
 status: draft
+seeAlso: [repaired-tetralogy-of-fallot, prosthetic-tricuspid-and-pulmonary-valves]
 blocks:
   - id: doppler-grading
     type: grading-table
@@ -73,7 +74,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - 'Identifies a CMR-derived PR fraction of 40% or more.'
+          - 'Identifies a CMR-derived PR fraction of 40% or more. Table 16 uses >0.7; Figure 35 uses ≥70%. Exactly 0.70 (70%) is a source-boundary difference, not definitive evidence by itself.'
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -137,7 +138,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - PR jet. Not reliable with high RV end-diastolic pressure.
+          - PR jet. Not reliable with high RV end-diastolic pressure; short PHT and early jet termination both reflect rapid pressure equalisation and are not independent severe criteria.
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -153,6 +154,13 @@ blocks:
       locator:
         figure: '35'
         page: '359'
+  - id: prosthetic-pr-context
+    type: note
+    tag: METH
+    title: Do not transfer native PR thresholds to a prosthesis
+    text: >-
+      For example, CMR regurgitant fraction 38% lies within the native 20–40% moderate band (ASE 2017 Table 16), but ASE 2024 prosthetic PR guidance identifies >35% as severe, noting alternative >40% criteria in the literature. Use the actual valve type, acquisition method and its source-specific criteria, not a universal RF cutoff. See Prosthetic tricuspid and pulmonary valves.
+    citation: { source: ase-2024-prosthetic-valves, locator: { table: '16', page: '34–36' } }
   - id: cmr-pr-method
     type: note
     tag: METH
@@ -175,13 +183,36 @@ blocks:
         page: '359'
     url: 'https://doi.org/10.1016/j.echo.2017.01.007'
     flowchart:
-      start: specific
+      start: valve-context
       appliesTo:
-        - Chronic PR assessed by colour Doppler, with good-quality imaging and complete data acquisition.
+        - Adult chronic native PR assessed by colour Doppler, with good-quality imaging and complete data acquisition.
       nodes:
+        - id: valve-context
+          kind: decision
+          text: Is this chronic native pulmonary regurgitation in an established anatomical setting?
+          detail: Distinguish a prosthetic valve, a repaired RVOT (e.g. Fallot) and uncertain anatomy before using native Fig. 35. A prosthetic CMR regurgitant fraction of 38% is not graded by the native 20–40% band.
+          branches:
+            - { label: 'Yes, native valve and appropriate anatomy', to: specific }
+            - { label: 'Prosthetic valve', to: prosthetic-context }
+            - { label: 'Repaired RVOT or uncertain valve/anatomy', to: congenital-context }
+        - id: prosthetic-context
+          kind: outcome
+          stop: true
+          text: Use the prosthetic pulmonary valve reference
+          detail: ASE 2024 prosthetic criteria differ from native PR criteria. Review exact valve type, flow and baseline, and integrate imaging; see Prosthetic tricuspid and pulmonary valves.
+        - id: congenital-context
+          kind: outcome
+          stop: true
+          text: Clarify RVOT anatomy and use congenital-specific assessment
+          detail: For repaired Fallot and other modified RVOT anatomy assess the repair and branch pulmonary arteries, RV size/function and appropriate CMR before grading; see Repaired tetralogy of Fallot.
         - id: specific
           kind: decision
           text: Does PR meet most specific criteria for mild or severe PR?
+          detail: >-
+            Short PHT and early jet termination may reflect the same rapid diastolic pressure equalisation,
+            particularly with restrictive RV physiology and high RV end-diastolic pressure. Do not count them as
+            independent evidence for severe PR. If supporting signs are insufficient, choose indeterminate and
+            consider CMR. Table 16 uses width/annulus >0.7, while Figure 35 prints ≥70%; do not grade on that boundary alone.
           items:
             - 'Mild: small jet, with narrow width; soft or faint CW jet; slow deceleration time; normal RV size'
             - 'Severe: jet width/annulus ≥70%; dense jet, PHT <100 ms; early termination of PR flow; diastolic flow reversal in PA branches; dilated RV with normal function'
@@ -189,6 +220,7 @@ blocks:
             - { label: 'Yes, mild', to: mild }
             - { label: 'No: minority of criteria or intermediate values (PR probably moderate)', to: quantitate }
             - { label: 'Yes, severe', to: severe }
+            - { label: 'Short PHT or early termination with uncertain corroboration', to: indeterminate }
             - { label: 'Poor TTE quality or parameters discordant with clinical data', to: indeterminate }
         - id: quantitate
           kind: decision
@@ -207,6 +239,9 @@ blocks:
           text: Indeterminate PR
           detail: Consider CMR for quantitation, particularly when significant PR may be suspected.
       notes:
+        - >-
+          Valvia draft applicability adaptation: establish valve type and RVOT anatomy before following the native
+          Figure 35 process. Native PR thresholds and prosthetic PR schemes are not interchangeable.
         - >-
           CW, continuous wave; PA, pulmonary artery; PHT, pressure half-time; PR, pulmonary regurgitation; RF, regurgitant fraction; RV, right ventricle.
         - >-

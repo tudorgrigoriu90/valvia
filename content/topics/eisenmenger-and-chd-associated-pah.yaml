@@ -8,3 +8,21 @@ population: both
 wave: W2
 status: draft
 seeAlso: [pulmonary-hypertension-and-right-heart]
+blocks:
+  - id: adult-chd-assessment
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: Adult congenital heart disease and pulmonary vascular disease
+    text: >-
+      Generic adult echocardiographic PH probability criteria may not apply in complex congenital anatomy. Establish the shunt anatomy and direction, oxygenation (at rest and as appropriate during exercise), RV response and clinical context. A cyanotic adult with a large VSD, bidirectional flow and an unmeasurable TR jet requires specialist ACHD/PH assessment; a generic low echo probability cannot exclude pulmonary vascular disease. To confirm PAH and guide interventions, specialist right heart catheterisation with compartmental oximetry and Qp/Qs is required. Calculate PVR using pulmonary blood flow in the presence of a shunt; avoid thermodilution with intracardiac shunting and prefer direct Fick. Interpret invasively measured haemodynamics with imaging, exercise and laboratory findings (erythrocytosis can affect PVR). This is not a requirement for serial catheterisation in every stable patient.
+    citation: { source: esc-ers-2022-pulmonary-hypertension, locator: { section: '7.5.1', page: '3678–3679' } }
+  - id: eisenmenger-closure
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: 'Established Eisenmenger physiology: no defect closure'
+    text: >-
+      A large defect with severe pulmonary vascular disease and reversed or bidirectional shunting may sustain cardiac output despite cyanosis. Defect closure is contraindicated in established Eisenmenger syndrome; decisions about other shunts must consider anatomy, shunt direction, exercise oxygenation and specialist haemodynamics rather than PVR alone.
+    citation:
+      { source: esc-ers-2022-pulmonary-hypertension, locator: { table: '21', section: '7.5.2', page: '3678–3679' } }

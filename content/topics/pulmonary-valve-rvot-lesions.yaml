@@ -8,3 +8,12 @@ population: both
 wave: W2
 status: draft
 seeAlso: [pulmonary-valve-disease]
+blocks:
+  - id: rvot-grading-context
+    type: note
+    ageApplicability: adult
+    tag: METH
+    title: Before using a Doppler gradient to grade RVOT obstruction
+    text: >-
+      Adult discrete isolated pulmonary valve stenosis can be graded from peak Doppler velocity and gradient when RV systolic function and transvalvular flow are normal. A low gradient with low flow or impaired RV systolic function does not establish mild obstruction. Conversely, long narrowing or serial stenoses may overestimate individual gradients. Localise acceleration with colour and pulsed-wave Doppler, integrate RV function and TR-derived RV systolic pressure, and use CMR or CT as appropriate for multilevel anatomy, conduit or branch PA lesions; this scope is not a substitute for paediatric or repaired-congenital assessment.
+    citation: { source: esc-2020-achd, locator: { section: '4.8.3' } }

@@ -1,7 +1,7 @@
 id: tr-severity-grading
 ref: '3.3.2'
 slug: tr-severity-grading
-title: 'TR severity grading, incl. extended grades (massive / torrential)'
+title: 'TR severity grading (mild to severe)'
 parent: tricuspid-valve-disease
 order: 1
 population: adult
@@ -176,7 +176,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - With a baseline Nyquist limit shift of 28 cm/s.
+          - With a baseline Nyquist limit shift of 28 cm/s (ASE Table 14); Figure 31 uses 30–40 cm/s and ESC Figure 15 uses 20–30 cm/s. A PISA radius without its acquisition setting is not comparable across these sources.
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -193,7 +193,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - With a baseline Nyquist limit shift of 28 cm/s.
+          - With a baseline Nyquist limit shift of 28 cm/s (ASE Table 14); Figure 31 uses 30–40 cm/s and ESC Figure 15 uses 20–30 cm/s. A PISA radius without its acquisition setting is not comparable across these sources.
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -209,7 +209,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - With a baseline Nyquist limit shift of 28 cm/s.
+          - With a baseline Nyquist limit shift of 28 cm/s (ASE Table 14); Figure 31 uses 30–40 cm/s and ESC Figure 15 uses 20–30 cm/s. A PISA radius without its acquisition setting is not comparable across these sources.
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -242,7 +242,7 @@ blocks:
         population:
           ageGroup: adult
         caveats:
-          - '3D colour Doppler; a reasonable cut-off from current data.'
+          - '3D colour Doppler; provisional ASE 2017 >0.4 cm² criterion. ESC/EACTS 2025 Figure 15 uses ≥75 mm² (0.75 cm²); 0.60 cm² (60 mm²) exceeds the former but not the latter. Neither measurement alone establishes severe TR; 3D VCA is not 2D PISA EROA.'
         citation:
           source: ase-2017-native-regurgitation
           locator:
@@ -342,6 +342,9 @@ blocks:
         - id: specific
           kind: decision
           text: Does TR meet most specific criteria for mild or severe TR?
+          detail: >-
+            These PISA radii are for the figure-specific aliasing setting of 30–40 cm/s; verify the setting and do not
+            substitute radii acquired at different velocities. The 3D vena contracta area and 2D PISA EROA are distinct.
           items:
             - 'Mild: thin, small central colour jet; VC width <0.3 cm; PISA radius <0.4 cm at Nyquist 30–40 cm/s; incomplete or faint CW jet; systolic dominant hepatic vein flow; tricuspid A-wave dominant inflow; normal RV/RA'
             - 'Severe: dilated annulus with no valve coaptation or flail leaflet; large central jet >50% of RA; VC width ≥0.7 cm; PISA radius >0.9 cm at Nyquist 30–40 cm/s; dense, triangular CW jet or sine wave pattern; systolic reversal of hepatic vein flow; dilated RV with preserved function'
@@ -398,7 +401,10 @@ blocks:
         unit: 'mm'
         modality: Echo
         population: { ageGroup: adult }
-        caveats: ['At a Nyquist limit of 20–30 cm/s.']
+        caveats:
+          [
+            'At a Nyquist limit of 20–30 cm/s. ASE Table 14 uses 28 cm/s and Figure 31 uses 30–40 cm/s; radius alone without its aliasing setting is not interchangeable.',
+          ]
         citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
       - parameter: vena-contracta-width
         context: diagnostic-criterion
@@ -440,7 +446,10 @@ blocks:
         unit: 'mm²'
         modality: Echo
         population: { ageGroup: adult }
-        caveats: ['3D vena contracta area.']
+        caveats:
+          [
+            '3D vena contracta area (≥75 mm² = ≥0.75 cm²); ASE 2017 provisional criterion is >0.4 cm². At 60 mm² (0.60 cm²) the criteria disagree. Do not substitute 2D PISA EROA or grade TR on VCA alone.',
+          ]
         citation: { source: esc-eacts-2025-vhd, locator: { figure: '15', page: '4684' } }
   - id: esc-qualitative
     type: note
