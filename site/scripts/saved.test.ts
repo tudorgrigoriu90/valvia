@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSavedLink, readSaved, resolveSaved, writeSaved } from './saved';
+import { isSavedLink, readSaved, resolveSaved, savedEqual, writeSaved } from './saved';
 
 describe('saved references', () => {
   it('accepts only canonical IDs and anchors', () => {
@@ -16,6 +16,21 @@ describe('saved references', () => {
     ).toEqual([{ id: 'topic:primary-mr' }]);
     expect(readSaved(undefined)).toEqual([]);
     expect(writeSaved(undefined, [])).toBe(false);
+    expect(
+      writeSaved(
+        {
+          setItem: () => {
+            throw new Error('blocked');
+          },
+        } as unknown as Storage,
+        [],
+      ),
+    ).toBe(false);
+    expect(writeSaved({ setItem: () => undefined } as unknown as Storage, [{ id: 'topic:a' }])).toBe(true);
+    expect(readSaved({ getItem: () => '{' } as unknown as Storage)).toEqual([]);
+    expect(readSaved({ getItem: () => '{}' } as unknown as Storage)).toEqual([]);
+    expect(savedEqual({ id: 'topic:a' }, { id: 'topic:a' })).toBe(true);
+    expect(savedEqual({ id: 'topic:a', anchor: 'old' }, { id: 'topic:a' })).toBe(false);
   });
   it('falls back to the topic with a visible outdated-anchor flag', () => {
     const destinations = [
@@ -32,5 +47,10 @@ describe('saved references', () => {
       outdated: false,
     });
     expect(resolveSaved({ id: 'model:missing' }, destinations)).toBeUndefined();
+    expect(
+      resolveSaved({ id: 'topic:primary-mr' }, [
+        { ...{ id: 'topic:primary-mr', title: 'Primary MR', sections: {} }, path: 'https://example.com/' },
+      ]),
+    ).toBeUndefined();
   });
 });
