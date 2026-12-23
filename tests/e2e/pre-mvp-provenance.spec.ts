@@ -17,14 +17,14 @@ test('A20 keeps different PH measurement phases and purposes separate', async ({
 test('A22 supplemental and society provenance stay with the data in mixed catalogue and print', async ({ page }) => {
   await page.goto(homograft);
   await expect(
-    page.locator('td [data-cell-provenance]').filter({ hasText: 'Primary study · Draft' }).first(),
+    page.locator('td [data-cell-provenance]').filter({ hasText: 'Primary study · SME reviewed 2026-12-23' }).first(),
   ).toBeVisible();
   await expect(
     page.locator('td [data-cell-provenance]').filter({ hasText: 'Society reference' }).first(),
   ).toBeVisible();
   await page.emulateMedia({ media: 'print' });
   await expect(
-    page.locator('td [data-cell-provenance]').filter({ hasText: 'Primary study · Draft' }).first(),
+    page.locator('td [data-cell-provenance]').filter({ hasText: 'Primary study · SME reviewed 2026-12-23' }).first(),
   ).toBeVisible();
   await expect(
     page.locator('td [data-cell-provenance]').filter({ hasText: 'Society reference' }).first(),

@@ -121,6 +121,7 @@ export interface ModelCell {
   footnotes: number[];
   /** Keep original citation attached to cells on multi-source models (including copied or printed rows). */
   citation?: LoadedExpectedValue['citation'];
+  studyObservation?: LoadedExpectedValue['studyObservation'];
 }
 export interface ModelRow {
   /** Stable row anchor, e.g. 'size-26' (audit 20); a size printed in several rows adds the setting. */
@@ -209,6 +210,7 @@ export function modelTable(valve: LoadedProsthetic, parameters: ReadonlyMap<stri
           text: `${formatExpected(value)}${unit}${countLabel}`,
           footnotes: notes,
           ...(mixedSources ? { citation: value.citation } : {}),
+          ...(observation === undefined ? {} : { studyObservation: observation }),
         };
       });
       const studyEvidence = size.values.some(
