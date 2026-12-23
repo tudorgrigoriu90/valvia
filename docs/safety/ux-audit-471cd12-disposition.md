@@ -37,3 +37,15 @@ source caveats, age and modality restrictions and future draft controls remain.
   require human/device sessions and remain acceptance follow-ups. No actual patient inputs were used.
 - Keep the remaining structured-note layout review queue separate from medical rewriting. Any change
   in semantics, qualifiers, numbers, source, cohort or logic is a clinical change, not visual formatting.
+
+### Clinical preservation comparison
+
+The previous actual build and the integrated UX build were rendered and compared on all 346
+HTML index routes (344 sitemap routes plus generated redirect/non-indexed routes). After
+whitespace-only normalization and excluding new UI-only controls, comparison found zero
+differences in 295 note blocks, 182 tables (ordered cells, row IDs, applicability and individual
+footnote links), 40 decision-tree node pools (node IDs, complete text, next/guard/choice attributes),
+53 checklists, 671 citation summaries and 505 footnote records. The clinical source files and
+generated clinical graph/schema files also compare byte-for-byte unchanged against 471cd12.
+All 114 populated topics retain their exact prior review date and status; no draft ribbon is
+suppressed by a blanket style rule.
