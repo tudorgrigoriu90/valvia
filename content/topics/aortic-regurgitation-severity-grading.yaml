@@ -7,6 +7,7 @@ order: 0
 population: adult
 wave: W1
 status: draft
+seeAlso: [exercise-echo-in-valvular-disease]
 blocks:
   - id: quantitative-grading
     type: grading-table
@@ -443,6 +444,19 @@ blocks:
       locator:
         figure: '25'
         page: '344'
+  - id: ar-stress-limitations
+    type: note
+    tag: METH
+    title: Stress echo does not regrade AR severity
+    text: >-
+      In symptomatic AR, neither exercise nor dobutamine stress echo should be used to regrade regurgitation severity:
+      the rise in heart rate shortens diastole and limits quantification. A smaller stress colour jet alone is not evidence
+      for downgrading AR. Reassess resting echo technique, loading, mechanism and multiparametric findings; use CMR when
+      appropriate to clarify discordance. Exercise symptom provocation in eligible apparently asymptomatic patients and
+      contractile reserve are separate questions.
+    citation:
+      source: eacvi-ase-2017-stress-echo-non-ischaemic
+      locator: { section: Aortic regurgitation, page: '117–118' }
   - id: acute-regurgitation
     type: note
     tag: METH

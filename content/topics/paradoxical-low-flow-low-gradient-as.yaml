@@ -385,54 +385,192 @@ blocks:
             - { label: Uncertain, to: measurement-unresolved }
         - id: low-flow
           kind: decision
-          text: SVi ≤35 mL/m²?
+          text: SVi ≤35 mL/m² (ESC/EACTS 2025)?
+          detail: >-
+            This is the 2025 ESC framework: SVi exactly 35 mL/m² is classified as low flow. EACVI/ASE 2017 instead
+            uses SVi <35 mL/m² for low flow and ≥35 mL/m² for normal flow (p. 387). Do not interchange the source
+            conventions. Verify flow; a normal stroke-volume index can coexist with a low mean transvalvular flow rate.
           branches:
-            - { label: 'Yes', to: lvef }
-            - { label: 'No', to: normal-flow-low-gradient }
+            - { label: 'Yes, SVi ≤35 mL/m²', to: lvef }
+            - { label: 'No, SVi >35 mL/m²', to: normal-flow-ef }
+            - { label: SVi uncertain or unavailable, to: measurement-unresolved }
+        - id: normal-flow-ef
+          kind: decision
+          text: Is LVEF ≥50% with SVi >35 mL/m²?
+          detail: >-
+            The less-likely-severe normal-flow low-gradient category explicitly requires preserved EF. Reduced or unknown
+            EF with SVi >35 mL/m² does not establish that category.
+          branches:
+            - { label: 'Yes, LVEF ≥50%', to: normal-flow-review }
+            - { label: 'No, LVEF <50%', to: normal-flow-unresolved }
+            - { label: LVEF uncertain or unavailable, to: normal-flow-unresolved }
+        - id: normal-flow-review
+          kind: decision
+          text: Is a reassuring normal-flow interpretation consistent with all available evidence?
+          detail: >-
+            Consider symptoms, valve morphology, high flow, blood pressure, heart rate and prolonged ejection time
+            (which can lower flow rate even with normal stroke volume), and any additional CT or haemodynamic findings.
+            Do not conclude that AS is less likely severe when reliable supplementary findings oppose that interpretation.
+          branches:
+            - { label: Yes — no unexplained opposing evidence, to: normal-flow-low-gradient }
+            - { label: Opposing evidence or uncertainty remains, to: integrated }
+        - id: normal-flow-unresolved
+          kind: outcome
+          stop: true
+          text: Integrated assessment — EF reduced or unknown despite SVi >35 mL/m²
+          detail: >-
+            The preserved-EF normal-flow category is not established. Recheck EF, stroke volume, LVOT measurements,
+            multiwindow CW Doppler, heart rate, blood pressure, ejection time and mean flow rate; integrate symptoms and
+            valve anatomy, CT calcium score or other imaging or invasive assessment when appropriate.
         - id: normal-flow-low-gradient
           kind: outcome
-          text: Normal-flow, low-gradient AS (severe AS less likely)
+          text: Normal-flow, low-gradient AS with preserved EF (severe AS less likely)
           detail: >-
-            Available evidence refers to patients with preserved LVEF. Check for bradycardia or uncontrolled hypertension,
-            which may prolong ejection time and reduce flow rate. Depending on symptoms, integrated assessment complemented
-            by CCT aortic valve calcium scoring may be pursued.
+            This is a source-specific category, not an absolute exclusion of severe AS. Review symptoms and follow up
+            clinically and echocardiographically; additional multimodality evidence may change the conclusion.
         - id: lvef
           kind: decision
           text: LVEF ≥50%?
           branches:
-            - { label: 'Yes', to: calcium }
-            - { label: 'No', to: dse-severe }
+            - { label: 'Yes, LVEF ≥50%', to: calcium }
+            - { label: 'No, LVEF <50%', to: dse-result }
+            - { label: LVEF uncertain or unavailable, to: measurement-unresolved }
         - id: calcium
           kind: decision
-          text: AVCS >1200 AU (female) or >2000 AU (male)?
-          branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: integrated }
-        - id: dse-severe
-          kind: decision
-          text: DSE with flow reserve and AVA ≤1 cm², and/or AVCS >1200 AU (female) or >2000 AU (male)?
+          text: What does the CT aortic valve calcium score show?
           detail: >-
-            Flow reserve: ≥20% increase in stroke volume with low-dose dobutamine; if stroke volume changes by 10–20%,
-            calculate the projected AVA. If one test is not conclusive, complement diagnostics with the other test.
+            Interpret the CT aortic valve calcium score (AVCS, Agatston units) using the sex-specific ESC/EACTS 2025
+            thresholds and a technically valid valve calcium acquisition. Low scores do not exclude severe stenosis in bicuspid
+            valves, amyloidosis or predominantly fibrotic valves (post-rheumatic, radiation-induced or inflammatory).
+            Record unavailable studies as missing rather than negative; do not dismiss conflicting haemodynamic findings.
           branches:
-            - { label: 'Yes', to: severe }
-            - { label: 'No', to: dse-pseudo }
-        - id: dse-pseudo
+            - { label: 'High: >1200 AU (female) or >2000 AU (male)', to: calcium-other-evidence }
+            - { label: 'Low: <800 AU (female) or <1600 AU (male)', to: integrated }
+            - { label: Between or at the stated limits, to: integrated }
+            - { label: Technically limited or uncertain, to: integrated }
+            - { label: Unavailable or not performed, to: integrated }
+        - id: calcium-other-evidence
           kind: decision
-          text: DSE with flow reserve and AVA >1 cm²?
+          text: Are the high CT score and other available clinical and imaging evidence compatible?
+          detail: >-
+            A persuasive, technically adequate study may be informative without another test; do not require DSE in
+            every patient. If other available findings (including any valid stress study) oppose the CT result,
+            reconcile before grading.
           branches:
-            - { label: 'Yes', to: pseudo-severe }
-            - { label: 'No', to: integrated }
-        - { id: pseudo-severe, kind: outcome, text: Pseudo-severe AS }
+            - { label: No unexplained competing findings, to: severe-supported }
+            - { label: Opposing findings or uncertainty, to: dse-ct-discordance }
+        - id: dse-result
+          kind: decision
+          text: What does low-dose DSE show?
+          detail: >-
+            Identify the stress interpretation separately from CT. Figure 6 uses flow reserve (≥20% increase in SV)
+            and stress AVA ≤1 cm² to support severe AS or AVA >1 cm² to support pseudo-severe AS; consider projected
+            AVA if SV rises 10–20%. Review the measured gradient, flow response and ejection time; the EACVI/ASE 2017
+            stress document discusses gradient/velocity and AVA together and reliable projected AVA only with an adequate
+            increase in mean flow rate (not simply stroke volume). If the stress findings themselves conflict or remain
+            inconclusive, choose the non-diagnostic option. No stress value is calculated here.
+          branches:
+            - {
+                label: Adequate DSE supports severe AS (stress AVA ≤1 cm²; compatible flow and gradient),
+                to: ct-after-severe-dse,
+              }
+            - {
+                label: Adequate DSE supports pseudo-severe AS (stress AVA >1 cm²; compatible gradient),
+                to: ct-after-pseudo-dse,
+              }
+            - { label: Non-diagnostic or technically limited DSE, to: ct-without-dse-conclusion }
+            - { label: DSE unavailable or not performed, to: ct-without-dse-conclusion }
+        - id: ct-after-severe-dse
+          kind: decision
+          text: What does the separate CT calcium score show?
+          detail: >-
+            Interpret the CT aortic valve calcium score (AVCS, Agatston units) using the sex-specific ESC/EACTS 2025
+            thresholds and a technically valid valve calcium acquisition. Low scores do not exclude severe stenosis in bicuspid
+            valves, amyloidosis or predominantly fibrotic valves (post-rheumatic, radiation-induced or inflammatory).
+            Record unavailable studies as missing rather than negative; do not dismiss conflicting haemodynamic findings.
+          branches:
+            - { label: 'High: >1200 AU (female) or >2000 AU (male); no other opposing findings', to: severe-supported }
+            - { label: 'Low: <800 AU (female) or <1600 AU (male)', to: dse-ct-discordance }
+            - { label: Between or at the stated limits; no other opposing findings, to: severe-dse-only }
+            - { label: Technically limited or non-diagnostic; no other opposing findings, to: severe-dse-only }
+            - { label: Unavailable or not performed; no other opposing findings, to: severe-dse-only }
+            - { label: Other opposing findings or uncertain compatibility, to: dse-ct-discordance }
+        - id: ct-after-pseudo-dse
+          kind: decision
+          text: What does the separate CT calcium score show?
+          detail: >-
+            Interpret the CT aortic valve calcium score (AVCS, Agatston units) using the sex-specific ESC/EACTS 2025
+            thresholds and a technically valid valve calcium acquisition. Low scores do not exclude severe stenosis in bicuspid
+            valves, amyloidosis or predominantly fibrotic valves (post-rheumatic, radiation-induced or inflammatory).
+            Record unavailable studies as missing rather than negative; do not dismiss conflicting haemodynamic findings.
+          branches:
+            - { label: 'High: >1200 AU (female) or >2000 AU (male)', to: dse-ct-discordance }
+            - { label: 'Low: <800 AU (female) or <1600 AU (male); no other opposing findings', to: pseudo-severe }
+            - { label: Between or at the stated limits; no other opposing findings, to: pseudo-severe }
+            - { label: Technically limited or non-diagnostic; no other opposing findings, to: pseudo-severe }
+            - { label: Unavailable or not performed; no other opposing findings, to: pseudo-severe }
+            - { label: Other opposing findings or uncertain compatibility, to: dse-ct-discordance }
+        - id: ct-without-dse-conclusion
+          kind: decision
+          text: What does the separate CT calcium score show?
+          detail: >-
+            Interpret the CT aortic valve calcium score (AVCS, Agatston units) using the sex-specific ESC/EACTS 2025
+            thresholds and a technically valid valve calcium acquisition. Low scores do not exclude severe stenosis in bicuspid
+            valves, amyloidosis or predominantly fibrotic valves (post-rheumatic, radiation-induced or inflammatory).
+            Record unavailable studies as missing rather than negative; do not dismiss conflicting haemodynamic findings.
+          branches:
+            - { label: 'High: >1200 AU (female) or >2000 AU (male)', to: calcium-other-evidence }
+            - { label: 'Low: <800 AU (female) or <1600 AU (male)', to: integrated }
+            - { label: Between or at the stated limits, to: integrated }
+            - { label: Technically limited or uncertain, to: integrated }
+            - { label: Unavailable or not performed, to: integrated }
+        - id: severe-supported
+          kind: outcome
+          text: Findings support severe AS
+          detail: >-
+            An adequate high CT score without opposing reliable evidence (including concordant DSE if performed) supports
+            severe AS. Integrate the clinical and morphologic setting; this is not a standalone intervention recommendation.
+        - id: severe-dse-only
+          kind: outcome
+          text: Adequate DSE supports severe AS
+          detail: >-
+            A non-diagnostic or missing CT study does not negate an adequate persuasive stress result; document the missing
+            or limited information. Do not ignore other reliable opposing findings. Integrate symptoms, valve morphology
+            and measurement quality before clinical decisions.
+        - id: pseudo-severe
+          kind: outcome
+          text: Adequate DSE supports pseudo-severe AS
+          detail: >-
+            The available CT result is not opposed to this stress interpretation, or is missing or inconclusive. A low
+            calcium score alone cannot exclude severe disease (especially bicuspid, amyloid or fibrotic stenosis). Integrate
+            the clinical setting and reassess if there is other evidence of severe AS.
+        - id: dse-ct-discordance
+          kind: outcome
+          stop: true
+          text: Discordant CT and haemodynamic evidence — integrated assessment required
+          detail: >-
+            Do not assign a grade from opposing stress and calcium results. Reassess LVOT diameter and sampling, multiwindow
+            CW acquisition and tracing, flow response and ejection time, blood pressure and loading, valve morphology,
+            CT acquisition and calcium distribution, and symptoms. A fibrotic or bicuspid valve or amyloidosis may produce
+            a low calcium score despite severe stenosis. Complement with TTE or TOE, CT or CMR valve planimetry (Figure 6
+            cut-off 1.2 cm²), or invasive assessment as appropriate, and document why evidence is concordant before grading.
         - id: integrated
           kind: outcome
+          stop: true
           text: Integrated assessment
           detail: >-
-            Based on clinical judgement (typical symptoms without other explanation), morphological valve changes, LV
-            hypertrophy (without coexistent hypertension) and consistent findings by different modes of assessment (TTE
-            and TOE, invasive assessment, AV planimetry by CT or MRI with a cut-off of 1.2 cm²).
+            Severity is unresolved by the current findings. Review symptoms, valve morphology, LV hypertrophy (without
+            coexistent hypertension), resting LVOT and multiwindow Doppler measurement quality, flow response and loading.
+            Complement uncertain findings with TTE or TOE, CT or CMR valve planimetry (Figure 6 cut-off 1.2 cm²), or
+            invasive assessment as appropriate. Do not interpret low calcium alone as non-severe disease, particularly
+            with bicuspid or fibrotic valves or amyloidosis.
         - { id: severe, kind: outcome, text: Severe AS }
       notes:
+        - >-
+          Valvia editorial adaptation pending clinical review: the reduced-EF low-flow route records dobutamine stress
+          and CT evidence separately, withholds a grade when they conflict, and preserves missing/non-diagnostic results.
+          A normal-flow less-likely-severe interpretation requires preserved EF and compatible supplemental evidence.
+          The ESC/EACTS 2025 thresholds are retained; the EACVI/ASE 2017 source conventions are not silently substituted.
         - >-
           Valvia editorial adaptation pending clinical review: Figure 6 uses a conjunction of Vmax and mean PG to select its high-gradient arm. Section 8.2.1 (p. 4663) separately defines discordant high-gradient AS by mean PG ≥40 mmHg and AVA >1 cm². The preview separates mixed velocity/gradient patterns, checks measurement validity and reversible high flow, and withholds a grading conclusion when those conditions are unresolved. The source figure and prose should be clinically adjudicated together.
         - >-

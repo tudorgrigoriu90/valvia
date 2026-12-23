@@ -7,7 +7,7 @@ order: 1
 population: adult
 wave: W2
 status: draft
-seeAlso: [classical-low-flow-low-gradient-as]
+seeAlso: [classical-low-flow-low-gradient-as, aortic-stenosis-discordant-grading]
 blocks:
   - id: flow-reserve
     type: threshold-list
@@ -122,6 +122,20 @@ blocks:
       locator:
         figure: '17'
         page: '121'
+  - id: ct-dse-interpretation
+    type: note
+    tag: METH
+    title: Integrate available stress and CT findings before grading
+    text: >-
+      The 2017 stress criteria below describe DSE findings. The complementary CT score is a separate ESC/EACTS 2025
+      reference: AVCS >2000 AU (men) or >1200 AU (women) supports severe AS, while <1600 AU (men) or <800 AU (women)
+      makes severe AS unlikely in the appropriate setting. A low score does not exclude severe AS in some bicuspid,
+      amyloid-associated or predominantly fibrotic valves. Reconcile conflicting tests rather than allowing a high score
+      to override an adequate pseudo-severe stress pattern or a low score to override an adequate severe stress pattern.
+      An adequate persuasive study may support the assessment without both tests being required.
+    citation:
+      source: esc-eacts-2025-vhd
+      locator: { figure: '6', section: '8.2.1', page: '4663–64' }
   - id: lflg-algorithm
     type: algorithm-reference
     ageApplicability: adult
@@ -157,11 +171,11 @@ blocks:
           text: Peak-stress MPG and AVA?
           branches:
             - label: MPG ≥40 mmHg and AVA ≤1.0 cm²
-              to: true-severe
+              to: ct-after-true-severe
             - label: MPG ≥40 mmHg with AVA >1.0 cm² or uncertain
               to: indeterminate
             - label: MPG <40 mmHg and AVA >1.0 cm²
-              to: pseudo-severe
+              to: ct-after-pseudo-severe
             - label: MPG <40 mmHg and AVA ≤1.0 cm²
               to: flow-rate-check
             - label: Other or uncertain
@@ -172,17 +186,71 @@ blocks:
           detail: 'Figure 17 and narrative differ at exactly 1.0 cm²: retain the ambiguity and obtain integrated assessment.'
           branches:
             - label: '>1.0 cm²'
-              to: pseudo-severe
+              to: ct-after-pseudo-severe
             - label: <1.0 cm²
-              to: true-severe
+              to: ct-after-true-severe
             - label: Exactly 1.0 cm², unavailable or unreliable
               to: indeterminate
-        - { id: true-severe, kind: outcome, text: True-severe AS }
-        - { id: pseudo-severe, kind: outcome, text: Pseudo-severe AS }
+        - id: ct-after-true-severe
+          kind: decision
+          text: Is there opposing CT calcium or other haemodynamic evidence?
+          detail: >-
+            Figure 17 stress interpretation supports true-severe AS. If technically adequate CT evidence is available,
+            compare it with stress results before assigning overall severity. ESC/EACTS 2025 section 8.2.1: high AVCS
+            >2000 AU in men or >1200 AU in women supports severe AS; <1600 AU in men or <800 AU in women makes severe
+            calcific AS unlikely but does not exclude severe fibrotic, bicuspid or amyloid-associated valve disease.
+          branches:
+            - {
+                label: 'High CT score: >1200 AU (female) or >2000 AU (male); no other opposing findings',
+                to: true-severe,
+              }
+            - { label: 'Low CT score: <800 AU (female) or <1600 AU (male)', to: ct-dse-discordance }
+            - { label: Intermediate CT score; no other opposing findings, to: true-severe }
+            - { label: Technically limited CT; no other opposing findings, to: true-severe }
+            - { label: CT unavailable or not performed; no other opposing findings, to: true-severe }
+            - { label: Other opposing findings or uncertainty, to: ct-dse-discordance }
+        - id: ct-after-pseudo-severe
+          kind: decision
+          text: Is there opposing CT calcium or other haemodynamic evidence?
+          detail: >-
+            Figure 17 stress interpretation supports pseudo-severe AS. Compare separate CT evidence if available.
+            ESC/EACTS 2025 section 8.2.1: high AVCS >2000 AU in men or >1200 AU in women opposes this interpretation.
+            Low scores do not exclude severe fibrotic, bicuspid or amyloid-associated valve stenosis.
+          branches:
+            - { label: 'High CT score: >1200 AU (female) or >2000 AU (male)', to: ct-dse-discordance }
+            - {
+                label: 'Low CT score: <800 AU (female) or <1600 AU (male); no other opposing findings',
+                to: pseudo-severe,
+              }
+            - { label: Intermediate CT score; no other opposing findings, to: pseudo-severe }
+            - { label: Technically limited CT; no other opposing findings, to: pseudo-severe }
+            - { label: CT unavailable or not performed; no other opposing findings, to: pseudo-severe }
+            - { label: Other opposing findings or uncertainty, to: ct-dse-discordance }
+        - id: true-severe
+          kind: outcome
+          text: DSE supports true-severe AS
+          detail: >-
+            This is a stress interpretation. A missing or inconclusive CT study does not negate an adequate DSE result.
+            Integrate the clinical and morphologic setting and do not use this as a standalone intervention recommendation.
+        - id: pseudo-severe
+          kind: outcome
+          text: DSE supports pseudo-severe AS
+          detail: >-
+            This is a stress interpretation, not a CT-based exclusion. Reassess if other clinical or imaging evidence
+            suggests severe disease.
+        - id: ct-dse-discordance
+          kind: outcome
+          stop: true
+          text: Discordant CT and haemodynamic evidence — integrated assessment required
+          detail: >-
+            Do not assign severity from conflicting tests. Review LVOT and Doppler measurements, stress flow response and
+            ejection time, blood pressure and loading, valve morphology, CT calcium method and symptoms. A low CT score
+            can occur despite severe bicuspid or fibrotic stenosis or amyloidosis. Complement with integrated multimodality
+            or invasive assessment when appropriate.
         - id: indeterminate
           kind: outcome
           text: Indeterminate AS
-          detail: Check discordance or measurement reliability; consider CT aortic valve calcium scoring and integrated multimodality assessment.
+          detail: A non-diagnostic DSE does not settle overall severity. Check the flow response and measurement reliability; consider separate CT aortic valve calcium scoring (or other multimodality assessment) and reconcile the available evidence. A persuasive adequate CT study may still support severe AS.
         - id: flow-rate-check
           kind: decision
           text: Reliable rise in mean flow rate Q (SV / LV ejection time) ≥20%?
@@ -193,5 +261,9 @@ blocks:
             - label: No or unavailable
               to: indeterminate
       notes:
+        - >-
+          Valvia editorial adaptation pending clinical review: the 2017 DSE findings are kept distinct from overall AS
+          severity, with a check for opposing available CT data using ESC/EACTS 2025 section 8.2.1, pp. 4663–64.
+          The 2017 stress thresholds and flow-rate requirement are preserved.
         - >-
           AS, aortic stenosis; AVA, aortic valve area; LVEF, left ventricular ejection fraction; MDCT, multidetector computed tomography; MPG, mean pressure gradient; SV, stroke volume.

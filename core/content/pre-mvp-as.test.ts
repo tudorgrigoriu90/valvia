@@ -51,7 +51,7 @@ describe('Pre-MVP audit A01: ESC/EACTS Figure 6 plus section 8.2.1', () => {
     expect(walkPath(chart, [0, 0]).current.id).toBe('severe');
     expect(walkPath(chart, [1, 1]).current.id).toBe('non-severe');
     expect(walkPath(chart, [0, 1, 0, 1]).current.id).toBe('severe-discordant');
-    expect(walkPath(chart, [1, 0, 0, 0, 1, 0]).current.id).toBe('severe');
+    expect(walkPath(chart, [1, 0, 0, 0, 1, 0, 0]).current.id).toBe('severe-supported');
   });
   it('clears the previous interpretation after changing the opening answer', () => {
     const changed = choose(chart, [2, 0, 0, 1], 'high-gradient', 3);

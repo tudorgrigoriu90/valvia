@@ -63,6 +63,35 @@ blocks:
           locator:
             table: '11'
             page: '149–150'
+  - id: pau
+    type: criteria-checklist
+    tag: CRIT
+    title: 'Penetrating atherosclerotic ulcer (PAU)'
+    criteria:
+      - text: 'An ulcer of an atherosclerotic lesion extends through the internal elastic lamina into the aortic media. Imaging suggests penetration when there is a focal, often jagged outpouching beyond the luminal contour amid prominent atheroma, frequently in the mid or distal descending thoracic aorta. Associated intramural haematoma (IMH) may be localised or extensive.'
+        citation:
+          source: ase-eacvi-2015-thoracic-aorta
+          locator: { figure: '43–45', page: '150–152' }
+      - text: 'Distinguish PAU from nonpenetrating irregular plaque or mural thrombus and from an ulcer-like projection (ULP) that develops within IMH. A ULP can reflect focal dissection. The elastic lamina itself is not resolved by imaging, so incidental ulcer-like defects may need cross-sectional clarification.'
+        citation:
+          source: ase-eacvi-2015-thoracic-aorta
+          locator: { section: 'III.D.2', page: '151–152' }
+  - id: pau-urgent-imaging
+    type: note
+    tag: METH
+    title: 'Suspected PAU: urgent definitive imaging'
+    text: >-
+      Acute aortic-type symptoms with a suspicious outpouching require urgent aortic evaluation. Absence of a mobile flap
+      or a negative or limited TTE does not exclude PAU or other acute aortic syndromes. CTA is the first-line diagnostic
+      modality for PAU, including small ulcers, extent and extra-aortic complications. Report lesion site and dimensions,
+      local aortic diameter, extent of any IMH, false lumen and extraluminal findings. MRI can be complementary or second
+      line when feasible and helps distinguish mural blood, plaque and thrombus. TOE can contribute bedside assessment when
+      transport is unsafe and differential information, including PAU versus ULP; it has limited aortic coverage and can
+      miss small ulcers. Persistent clinical suspicion requires definitive imaging even with a negative or incomplete
+      echo study.
+    citation:
+      source: ase-eacvi-2015-thoracic-aorta
+      locator: { table: '13–14', section: 'III.D.3–4', page: '151–153' }
   - id: tte-tee
     type: note
     tag: METH
