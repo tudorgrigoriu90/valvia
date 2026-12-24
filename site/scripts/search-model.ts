@@ -129,8 +129,20 @@ function exactHeadingLink(data: PagefindData, query: string): ResultItem['sectio
   return undefined;
 }
 
+function paediatricMeasurementLink(data: PagefindData, query: string): ResultItem['section'] {
+  const path = new URL(data.url, 'https://valvia.invalid').pathname;
+  if (!path.endsWith('/paediatric-echocardiography/lv-dimensions-and-z-scores/')) return undefined;
+  if (
+    !/^(?:(?:child|children|paediatric|pediatric) )?(?:lvedd|lvidd|lv end diastolic diameter|lv internal diameter diastole)$/.test(
+      normal(query),
+    )
+  )
+    return undefined;
+  return { title: 'Children · LV dimensions and z-scores', url: data.url + '#lvedd-method' };
+}
+
 const sectionLink = (d: PagefindData, query: string): ResultItem['section'] =>
-  exactParameterLink(d, query) ?? exactHeadingLink(d, query);
+  paediatricMeasurementLink(d, query) ?? exactParameterLink(d, query) ?? exactHeadingLink(d, query);
 
 function scopedLinks(d: PagefindData, query: string): NonNullable<ResultItem['variants']> {
   try {
@@ -186,6 +198,7 @@ export const toResultItems = (data: readonly PagefindData[], query = ''): Result
         context: d.meta.context ?? '',
         sources: d.meta.sources ?? '',
         ...sized(d, query),
+        ...(paediatricMeasurementLink(d, query) ? { url: d.url + '#lvedd-method' } : {}),
         ...(age === undefined ? {} : { age }),
         ...(variants.length ? { variants } : {}),
         ...(section === undefined

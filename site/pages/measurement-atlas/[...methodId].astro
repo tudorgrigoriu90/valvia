@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
+import PaediatricLvLink from '../../components/PaediatricLvLink.astro';
 import AtlasIcon from '../../components/AtlasIcon.astro';
 import MeasurementMethod from '../../components/MeasurementMethod.astro';
 import { atlasEntries, atlasPath, atlasCardId, atlasLabel, atlasViews } from '../../lib/measurements';
@@ -44,6 +45,11 @@ const pending =
 >
   <article data-pagefind-ignore="all" data-atlas-page>
     {pending && <ReviewBanner scope="atlas" />}
+    {entry?.method.id === 'lvedd-2d-plax-adult' && (
+      <p>
+        <PaediatricLvLink />
+      </p>
+    )}
     <nav aria-label="Breadcrumb" class="breadcrumbs">
       <ol>
         <li>

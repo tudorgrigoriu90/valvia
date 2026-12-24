@@ -1,0 +1,15 @@
+id: phn-2017-echo-z-scores
+title: Lopez et al. Pediatric Heart Network echocardiography z scores, 2017
+shortTitle: Lopez et al. Pediatric Heart Network echocardiography z scores, 2017
+issuers:
+  - PHN
+type: z-score-dataset
+year: 2017
+status: current
+url: https://doi.org/10.1161/CIRCIMAGING.117.006979
+limitations:
+  Healthy paediatric cohort, 2D reference; match exact acquisition and Haycock BSA. Not a universal diagnostic
+  rule.
+doi: 10.1161/CIRCIMAGING.117.006979
+citedBy:
+  - ase-2024-paediatric-tte

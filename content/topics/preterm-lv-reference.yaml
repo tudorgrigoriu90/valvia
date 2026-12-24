@@ -1,0 +1,27 @@
+id: preterm-lv-reference
+ref: '15.9'
+slug: preterm-lv-reference
+title: Preterm M-mode LV · Choudhry 2017
+parent: paediatric-echocardiography
+order: 8
+population: paediatric
+wave: W2
+status: draft
+seeAlso:
+  - paediatric-normal-dimensions
+blocks:
+  - id: preterm-mmode-lvedd
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Preterm LVEDD · exact scan weight
+    context: Preterm M-mode, exact weight at echo in g, not birth weight; sex-specific rows.
+    text: Choose exact source scan-weight and sex stratum, not nearest weight or inferred sex. No interpolation or
+      derived mass calculation. Do not use for term/older children or other planes.
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'

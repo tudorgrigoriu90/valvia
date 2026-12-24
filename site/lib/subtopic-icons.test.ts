@@ -16,8 +16,8 @@ describe('subtopic pictogram rollout (CH-147)', () => {
     expect(directories).toHaveLength(31);
     expect([...SUBTOPIC_PARENTS].sort()).toEqual(directories.map(({ parent }) => parent.id).sort());
     const childIds = directories.flatMap(({ children }) => children.map(({ id }) => id));
-    expect(childIds).toHaveLength(130);
-    expect(new Set(childIds).size).toBe(130);
+    expect(childIds).toHaveLength(134);
+    expect(new Set(childIds).size).toBe(134);
     expect([...SUBTOPIC_ART.keys()].sort()).toEqual(childIds.sort());
     expect(new Set(SUBTOPIC_ART.values()).size).toBe(74);
   });

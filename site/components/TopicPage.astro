@@ -36,6 +36,8 @@ import { sortCategories } from '../../core/population/category';
 import { localPair, scopeLabel } from '../../core/population/local-scope';
 import LocalAgeControl from './LocalAgeControl.astro';
 import ReferenceEvidence from './ReferenceEvidence.astro';
+import PaediatricLvLink from './PaediatricLvLink.astro';
+import PaediatricLvChooser from './PaediatricLvChooser.astro';
 
 interface Props {
   topic: LoadedTopic;
@@ -295,6 +297,11 @@ const reference = {
         {comparisonPresentation.explanation}
       </p>
     )}
+    {topic.id === 'lv-dimensions-and-volumes' && (
+      <p data-paediatric-lv-recovery hidden>
+        Paediatric LVEDD requires a matched method. <PaediatricLvLink />
+      </p>
+    )}
     {sections.map((section) => {
       const { block, history, noCurrentValue, categories, comparisons } = section;
       const differing = comparisonPresentation?.mode === 'contextual' ? new Set<never>() : differingValues(section);
@@ -326,6 +333,12 @@ const reference = {
             {categories.includes('TEE') && ' · TEE content'}
             {categories.includes('stress') && ' · Stress echo content'}
           </p>
+          {topic.id === 'paediatric-normal-dimensions' && block.id === 'lvedd-method' && <PaediatricLvChooser />}
+          {topic.id === 'lv-dimensions-and-volumes' && block.id === 'lv-acquisition-context' && (
+            <p>
+              <PaediatricLvLink />
+            </p>
+          )}
           {paired && <LocalAgeControl group={block.id} />}
           {topic.id === 'patent-foramen-ovale' && block.id === 'asa' && (
             <div data-retired-scope-context data-pagefind-ignore>

@@ -1,0 +1,31 @@
+---
+import { withBase } from '../../core/site/base-path';
+const path = (slug: string, anchor: string) =>
+  withBase(import.meta.env.BASE_URL, 'paediatric-echocardiography/' + slug + '/') + '#' + anchor;
+---
+
+<nav aria-label="Choose paediatric LV measurement method">
+  <ul>
+    <li>
+      <a href={path('phn-2017-paediatric-reference', 'phn-lvedd')}>2D PSAX · PHN 2017</a> — end diastole, native cm,
+      Haycock; not M-mode or PLAX.
+    </li>
+    <li>
+      <a href={path('cantinotti-2014-paediatric-reference', 'italian-mmode-lvidd')}>M-mode · Cantinotti 2014</a> —
+      LVIDd, native mm, Haycock; not LVIDs.
+    </li>
+    <li>
+      <a href={path('preterm-lv-reference', 'preterm-mmode-lvedd')}>Preterm M-mode · Choudhry 2017</a> — weight at echo,
+      not birth weight; sex-specific strata.
+    </li>
+    <li>Unknown method: use acquisition context before selecting a model.</li>
+  </ul>
+  <a
+    href={
+      withBase(import.meta.env.BASE_URL, 'chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/') +
+      '#p-lvedd'
+    }
+  >
+    Return to adult LVEDD
+  </a>
+</nav>

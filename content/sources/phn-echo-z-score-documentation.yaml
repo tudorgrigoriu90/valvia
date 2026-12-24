@@ -1,0 +1,11 @@
+id: phn-echo-z-score-documentation
+title: Pediatric Heart Network echo z-score coefficient documentation
+shortTitle: Pediatric Heart Network echo z-score coefficient documentation
+issuers:
+  - PHN
+type: technical-method
+year: 2017
+status: current
+url: https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/
+limitations: First coefficient table only, not raw fits.
+reviewStatus: draft

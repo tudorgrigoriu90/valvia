@@ -153,6 +153,21 @@ function resolve(focus: boolean): void {
   }
 
   if (!revealLocalTarget(target)) {
+    const childRecovery = document.querySelector<HTMLElement>('[data-paediatric-lv-recovery]:not([hidden])');
+    const exactLink = childRecovery?.querySelector<HTMLAnchorElement>('[data-paediatric-lv-link]');
+    if (exactLink) {
+      notice('Paediatric LVEDD requires a matched measurement method. The adult table remains hidden.');
+      const link = document.createElement('a');
+      link.href = exactLink.href;
+      link.textContent = 'Children · LV dimensions and z-scores';
+      buttons?.append(link);
+      if (focus) {
+        panel?.scrollIntoView({ block: 'start' });
+        status?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
     notice(
       'The requested population or section is unavailable or conflicts with the exact row. No alternative population has been assumed.',
     );

@@ -221,3 +221,14 @@ describe('search result ranking and defensive metadata handling', () => {
     expect(rankItems([...items], '').map((item) => item.url)).toEqual(items.map((item) => item.url));
   });
 });
+it('recognizes child LVEDD aliases without selecting a method, while LVESD remains distinct', () => {
+  const data = [
+    {
+      url: '/valvia/paediatric-echocardiography/lv-dimensions-and-z-scores/',
+      meta: { title: 'LV dimensions and z-scores' },
+    },
+  ];
+  for (const query of ['LVEDD', 'LVIDd', 'Children LVEDD', 'LV end-diastolic diameter'])
+    expect(toResultItems(data, query)[0]?.url).toMatch(/#lvedd-method$/);
+  expect(toResultItems(data, 'LVIDs')[0]?.url).not.toContain('#');
+});

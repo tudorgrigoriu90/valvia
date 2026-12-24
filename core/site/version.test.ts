@@ -30,7 +30,7 @@ describe('hasUnreviewedContent', () => {
   it('recognises the renewed draft and preserves unaffected review status', () => {
     expect(hasUnreviewedContent(bundle)).toBe(true);
     expect(bundle.topics.get('transposition')?.status).toBe('draft');
-    expect([...bundle.topics.values()].filter((topic) => (topic.blocks?.length ?? 0) > 0)).toHaveLength(114);
+    expect([...bundle.topics.values()].filter((topic) => (topic.blocks?.length ?? 0) > 0)).toHaveLength(118);
     expect(
       [...bundle.topics.values()]
         .filter((topic) => (topic.blocks?.length ?? 0) === 0)

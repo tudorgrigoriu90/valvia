@@ -8,6 +8,7 @@ import GlossaryLink from './GlossaryLink.astro';
 import ParameterMeasureLink from './ParameterMeasureLink.astro';
 import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
+import PaediatricLvLink from './PaediatricLvLink.astro';
 import TableScroll from './TableScroll.astro';
 
 interface Props {
@@ -58,6 +59,14 @@ const rowIds = rowAnchors(
               anchor={rowId(blockId, row.parameter.id, index, rowIds[index])}
               label={row.label}
             />
+            {topic === 'lv-dimensions-and-volumes' &&
+              blockId === 'normal-values-2d' &&
+              row.parameter.id === 'lvedd' &&
+              rowIds[index] === 'p-lvedd' && (
+                <p>
+                  <PaediatricLvLink />
+                </p>
+              )}
             {row.population !== '' && <span class="population">{row.population}</span>}
             {row.unit !== undefined && <span class="unit">{row.unit}</span>}
           </th>

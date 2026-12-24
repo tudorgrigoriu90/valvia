@@ -1,9 +1,40 @@
 id: paediatric-normal-dimensions
 ref: '15.2'
-slug: paediatric-normal-dimensions
-title: Normal cardiac dimensions in children
+slug: lv-dimensions-and-z-scores
+formerSlugs: [paediatric-normal-dimensions]
+title: LV dimensions and z-scores
 parent: paediatric-echocardiography
 order: 1
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - Children LVEDD
+  - LV end-diastolic diameter
+  - LVIDd
+  - LV internal diameter diastole
+  - Paediatric LV size
+seeAlso:
+  - paediatric-quantification-methods
+  - lv-dimensions-and-volumes
+  - phn-2017-paediatric-reference
+  - cantinotti-2014-paediatric-reference
+  - preterm-lv-reference
+blocks:
+  - id: lvedd-method
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Choose the LVEDD measurement method
+    context: Children · use the actual imaging plane and phase, not a preselected model.
+    text:
+      Match 2D PSAX end diastole to PHN, M-mode to the 2014 Italian chamber model, and preterm M-mode to the scan-weight/sex-specific
+      Choudhry model. If the method is unknown, establish the plane, landmark and phase before selecting a reference.
+      Adult PLAX and M-mode values are not interchangeable with 2D PSAX.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          table: '12'
+      - source: phn-2017-echo-z-scores
+        locator:
+          table: '2'

@@ -65,6 +65,8 @@ export function revealLocalTarget(target: HTMLElement | null): boolean {
   const exactAge = target ? ageOf(target) : undefined;
   const explicitForTarget = !target || !sectionArgs.length || sectionArgs[0] === group?.id;
   // Do not reinterpret a malformed or unavailable explicit scope as adult values.
+  const recovery = document.querySelector<HTMLElement>('[data-paediatric-lv-recovery]');
+  if (recovery) recovery.hidden = !(sectionArgs[0] === 'normal-values-2d' && explicitAge === 'paediatric');
   const malformed =
     hasScope && (sectionArgs.length !== 1 || ageArgs.length !== 1 || !explicitAge || !groups.has(sectionArgs[0] ?? ''));
   const mismatched = hasScope && (!explicitForTarget || (exactAge !== undefined && explicitAge !== exactAge));

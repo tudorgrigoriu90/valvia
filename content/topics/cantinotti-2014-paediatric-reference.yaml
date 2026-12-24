@@ -1,0 +1,24 @@
+id: cantinotti-2014-paediatric-reference
+ref: '15.8'
+slug: cantinotti-2014-paediatric-reference
+title: Cantinotti 2014 · chamber reference
+parent: paediatric-echocardiography
+order: 7
+population: paediatric
+wave: W2
+status: draft
+seeAlso:
+  - paediatric-normal-dimensions
+blocks:
+  - id: italian-mmode-lvidd
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: M-mode LVIDd
+    context: Native mm, Haycock BSA, chamber model 2014; separate from 2017 arterial model.
+    text: Select the end-diastolic M-mode cavity diameter only. Do not substitute systolic size, 2D PSAX or adult
+      PLAX. Exact eligible source rows will appear with their method and dispersion; no calculation enabled.
+    citations:
+      - source: cantinotti-2014-chamber-nomograms
+        locator:
+          table: '4'

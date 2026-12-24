@@ -188,6 +188,10 @@ const directories: readonly (readonly [string, readonly (readonly [string, Glyph
   [
     'paediatric-echocardiography',
     [
+      ['paediatric-normal-dimensions', 'ruler'],
+      ['phn-2017-paediatric-reference', 'sources'],
+      ['cantinotti-2014-paediatric-reference', 'bands'],
+      ['preterm-lv-reference', 'fit'],
       ['paediatric-quantification-methods', 'dimensions'],
       ['paediatric-cardiomyopathies', 'heart'],
       ['neonatal-targeted-echocardiography', 'cradle'],
