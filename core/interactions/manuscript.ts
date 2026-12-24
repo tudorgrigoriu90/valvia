@@ -87,3 +87,29 @@ export function parseComparison(diagram: string, table: string) {
   });
   return { origin, paths };
 }
+
+/** Private typed intake. Source text remains private; only independently reviewed claims can be published later. */
+export interface DraftInteractionCard {
+  id: string;
+  key: string;
+  heading: string;
+  title: string;
+  comparison: ReturnType<typeof parseComparison>;
+  extraDiagrams: Diagram[];
+  details: string[][][];
+  directions: { modifier: string; target: string; qualification: string; text: string; review: 'draft' }[];
+  body: string;
+  sourceLines: [number, number];
+  review: 'draft';
+  publication: 'withheld';
+}
+export interface InteractionDraft {
+  schemaVersion: 2;
+  sourceDigest: string;
+  review: 'draft';
+  publication: 'withheld';
+  records: DraftInteractionCard[];
+  fixtures: { id: string; scenario: string; expected: string }[];
+  sharedSections: { heading: string; text: string }[];
+  counts: { pairs: number; directions: number; diagrams: number; fixtures: number };
+}

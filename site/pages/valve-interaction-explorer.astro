@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ValveExplorer from '../components/ValveExplorer.astro';
+import PrivateValveExplorer from '../components/PrivateValveExplorer.astro';
+import { isPrivateImaging } from '../lib/private-imaging';
 import { withBase } from '../../core/site/base-path';
 ---
 
@@ -15,6 +17,6 @@ import { withBase } from '../../core/site/base-path';
     </nav>
     <h1>Valve Interaction Explorer</h1>
     <p class="lead">How does one valve lesion affect the assessment of another?</p>
-    <ValveExplorer instance="page" />
+    {isPrivateImaging() ? <PrivateValveExplorer /> : <ValveExplorer instance="page" />}
   </article>
 </Base>

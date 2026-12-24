@@ -5,6 +5,8 @@ import { measurementLinks } from '../lib/measurement-links';
 import { withBase } from '../../core/site/base-path';
 import { getContent } from '../lib/content';
 import SocietyBadge from './SocietyBadge.astro';
+import { isPrivateImaging } from '../lib/private-imaging';
+import { candidateFramesForMethod } from '../../core/imaging/legacy-bindings';
 
 interface Props {
   entry: LoadedMethod;
@@ -30,6 +32,30 @@ const base = import.meta.env.BASE_URL;
   aria-label="Measurement technique"
 >
   <div class="atlas-body">
+    {isPrivateImaging() && (
+      <section>
+        <h2>Candidate acquisition frames (private review)</h2>
+        <p>
+          Unlabelled anatomical artwork approved. Measurement placement and replacement technique remain unreviewed.
+        </p>
+        <ul>
+          {candidateFramesForMethod(method.id).map((group) => (
+            <li>
+              {group.map((frame) => (
+                <a
+                  href={withBase(base, 'echo-by-view/tte/' + frame.slice(0, 2) + '/?frame=' + frame + '&mode=measure')}
+                >
+                  {frame} · Open view{' '}
+                </a>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <p data-private-view-return data-private-method={method.id} hidden>
+          <a data-private-view-return-link>Return to originating view</a>
+        </p>
+      </section>
+    )}
     {draft && <p class="atlas-review">Not yet clinically reviewed · Educational preview only · Not for clinical use</p>}
     <p class="atlas-scope">
       Adult TTE · {method.technique} · {atlasViews(entry)} · {method.phase}
@@ -117,6 +143,7 @@ const base = import.meta.env.BASE_URL;
 <script>
   import '../scripts/atlas-share';
   import '../scripts/measurement-return';
+  import '../scripts/imaging-return';
 </script>
 <style>
   .measurement-atlas {

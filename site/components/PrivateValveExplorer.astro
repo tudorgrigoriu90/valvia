@@ -1,0 +1,321 @@
+---
+import ReviewBanner from './ReviewBanner.astro';
+import { LESIONS } from '../../core/interactions/model';
+import { privateInteractionDraft } from '../lib/private-imaging';
+import { withBase } from '../../core/site/base-path';
+import { createHash } from 'node:crypto';
+const draft = privateInteractionDraft();
+const base = import.meta.env.BASE_URL;
+const relation = withBase(base, 'valvular-heart-disease/multiple-and-mixed-valve-disease/');
+if (!draft) throw new Error('Private explorer cannot render in production');
+const digest = (card: unknown) =>
+  createHash('sha256')
+    .update(JSON.stringify([draft.sourceDigest, card]))
+    .digest('hex');
+---
+
+<section data-private-explorer data-pagefind-ignore="all">
+  <ReviewBanner scope="atlas" />
+  <p>
+    Private clinical draft. Adult native disease in a stable haemodynamic setting. A selected lesion is a topic of
+    interest, not evidence of severity. Do not apply these worked comparisons to a patient.
+  </p>
+  <p>
+    Acute deterioration, prostheses, repair, congenital anatomy, shunts and serial or dynamic obstruction require
+    dedicated evaluation. <a href={relation}>Related multiple and mixed valve disease references</a>.
+  </p>
+  <fieldset class="lesions">
+    <legend>Choose two or more valve lesions</legend>
+    {LESIONS.map(([id, name]) => (
+      <label>
+        <input type="checkbox" data-lesion={id} value={id} /> {id} · {name}
+      </label>
+    ))}
+  </fieldset>
+  <p role="status" data-pair-status></p>
+  <div data-pair-options aria-label="Selected pairs" class="pair-options"></div>
+  <button type="button" class="ux-button" data-pair-reset>
+    Reset selection
+  </button>
+  {draft.records.map((card) => (
+    <article data-pair-card={card.key} data-pair-id={card.id} hidden={card.id !== 'VI05'}>
+      <h2>
+        {card.heading} · {card.id}
+      </h2>
+      <p data-demo-label hidden={card.id !== 'VI05'}>
+        Teaching demonstration · fixed hypothetical comparison
+      </p>
+      <h3>{card.title}</h3>
+      <div class="branch-controls" aria-label="Comparison focus">
+        <button data-path="both" aria-pressed="true">
+          Both paths
+        </button>
+        <button data-path="A" aria-pressed="false">
+          Path A
+        </button>
+        <button data-path="B" aria-pressed="false">
+          Path B
+        </button>
+      </div>
+      <div class="comparison" aria-label="Worked comparison schematic" aria-hidden="true">
+        <div class="origin">{card.comparison.origin}</div>
+        <svg viewBox="0 0 100 18" preserveAspectRatio="none" width="100%" height="24" aria-hidden="true">
+          <path d="M50 0V6H25V18 M50 6H75V18" fill="none" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <div class="paths">
+          {card.comparison.paths.map((p) => (
+            <div data-branch={p.id} class="path-node">
+              <strong>Path {p.id}</strong>
+              <p>{p.step}</p>
+              <p aria-hidden="true">↓</p>
+              <p>{p.result}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <table>
+        <caption>Both paths — {card.comparison.origin}</caption>
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>Condition</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {card.comparison.paths.map((p) => (
+            <tr data-branch={p.id}>
+              <th>{p.id}</th>
+              <td>{p.step}</td>
+              <td>{p.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {card.details.map((rows) => (
+        <table>
+          <caption>Detailed fixed comparison</caption>
+          <thead>
+            <tr>
+              {rows[0]?.map((cell) => (
+                <th>{cell}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(1).map((row) => (
+              <tr>
+                {row.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+      {card.extraDiagrams.map((diagram) => (
+        <section>
+          <h3>Additional mechanism</h3>
+          <ul>
+            {diagram.edges.map((edge) => (
+              <li>
+                {diagram.nodes.find((n) => n.id === edge.from)?.label} →{' '}
+                {diagram.nodes.find((n) => n.id === edge.to)?.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <h3>Assess each lesion</h3>
+      <div class="branch-controls" aria-label="Directional focus">
+        {card.directions.map((d) => (
+          <button type="button" data-target={d.target} aria-pressed="false">
+            Assess {d.target}
+          </button>
+        ))}
+      </div>
+      {card.directions.map((d) => (
+        <section data-direction={d.target}>
+          <h4>
+            {d.modifier} → {d.target} {d.qualification}
+          </h4>
+          <p>{d.text}</p>
+        </section>
+      ))}
+      <details open>
+        <summary>Source manuscript context and limitations (private review)</summary>
+        <pre>{card.body}</pre>
+      </details>
+      <section class="review" data-review-id={card.id} data-review-digest={digest(card)}>
+        <h3>Independent clinical review</h3>
+        <p>Record direction-specific decisions. A decision is not publication approval.</p>
+        <div>
+          {card.directions.map((d) => (
+            <label>
+              {d.modifier} → {d.target}
+              <select data-review-direction={d.target}>
+                <option value="unreviewed">Unreviewed</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="changes">Changes requested</option>
+                <option value="held">Held</option>
+              </select>
+            </label>
+          ))}
+        </div>
+        <label>
+          Review comments<textarea data-review-comment rows="3"></textarea>
+        </label>
+      </section>
+    </article>
+  ))}
+  <details>
+    <summary>Shared clinical assessment, method limits, guideline context and exact source register</summary>
+    {draft.sharedSections
+      .filter((s) => !s.heading.startsWith('3.'))
+      .map((s) => (
+        <section>
+          <h3>{s.heading}</h3>
+          <pre>{s.text}</pre>
+        </section>
+      ))}
+  </details>
+  <section>
+    <h2>Portable review decisions</h2>
+    <p>
+      Enter your name and date, then export or copy the text. Do not mistake browser-only state for a saved review file.
+    </p>
+    <label>
+      Reviewer
+      <input data-reviewer type="text" />
+    </label>
+    <label>
+      Review date
+      <input data-review-date type="date" />
+    </label>
+    <button type="button" data-review-export>
+      Prepare review export
+    </button>
+    <textarea data-review-output rows="8" readonly aria-label="Copy review decisions"></textarea>
+  </section>
+</section>
+<script>
+  import '../scripts/private-valve-explorer';
+</script>
+<style>
+  .lesions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.5rem;
+  }
+  .lesions label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pair-options,
+  .branch-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.6rem;
+  }
+  .pair-options button,
+  .branch-controls button {
+    min-height: 44px;
+    font: inherit;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.65rem;
+  }
+  .pair-options button[aria-pressed='true'],
+  .branch-controls button[aria-pressed='true'] {
+    border: 2px solid var(--color-accent);
+    font-weight: bold;
+  }
+  .comparison {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-block: 0.75rem;
+  }
+  .origin,
+  .path-node {
+    padding: 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .origin {
+    max-width: 22rem;
+    margin: auto;
+  }
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .path-node p {
+    margin-block: 0.4rem;
+  }
+  [data-highlight='true'] {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    font-weight: 650;
+  }
+  [data-branch] {
+    transition: none;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-block: 0.75rem;
+  }
+  th,
+  td {
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.4rem;
+    text-align: left;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    line-height: 1.55;
+  }
+  .review label {
+    display: block;
+    margin-block: 0.5rem;
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+  }
+  article[hidden] {
+    display: none;
+  }
+  @media (max-width: 350px) {
+    .paths {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .lesions,
+    .pair-options,
+    .branch-controls,
+    .review,
+    [data-pair-reset],
+    [data-review-export] {
+      display: none;
+    }
+    [data-highlight='true'] {
+      outline: 0;
+      font-weight: normal;
+    }
+  }
+</style>

@@ -1,0 +1,320 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewBanner from '../../components/ReviewBanner.astro';
+import { privateManifest } from '../../lib/private-imaging';
+import { defaultFrame, WINDOWS, type ImagingManifest, type ImagingView } from '../../../core/imaging/views';
+import { withBase } from '../../../core/site/base-path';
+import { candidateMethodsForView } from '../../../core/imaging/legacy-bindings';
+export function getStaticPaths() {
+  const manifest = privateManifest();
+  if (!manifest) return [];
+  return [
+    { params: { view: undefined }, props: { manifest, view: undefined } },
+    ...manifest.views.map((view) => ({ params: { view: 'tte/' + view.id }, props: { manifest, view } })),
+  ];
+}
+interface Props {
+  manifest: ImagingManifest;
+  view?: ImagingView;
+}
+const { manifest, view } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = (id?: string) => withBase(base, 'echo-by-view/' + (id ? 'tte/' + id + '/' : ''));
+const asset = (name: string) => withBase(base, 'imaging-artwork/' + name);
+const frame = view ? defaultFrame(view) : undefined;
+const index = view ? manifest.views.findIndex((v) => v.id === view.id) : -1;
+const previous = index > 0 ? manifest.views[index - 1] : undefined;
+const next = index >= 0 ? manifest.views[index + 1] : undefined;
+const methods = view ? candidateMethodsForView(view.id) : [];
+---
+
+<Base title={view ? view.title + ' · Echo by View' : 'Echo by View'} noindex ownReviewBanner>
+  <article data-pagefind-ignore="all" data-private-echo-view>
+    <ReviewBanner scope="atlas" />
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={withBase(base, '/')}>Home</a> › <a href={path()}>Echo by View</a>
+      {view && ` › ${view.id}`}
+    </nav>
+    <h1>{view ? `${view.id} · ${view.title}` : 'Echo by View'}</h1>
+    <p class="lead">
+      Private review · 46 views, 90 anatomically approved still frames. Labels, acquisition guidance, measurement
+      overlays and practice require separate clinical review.
+    </p>
+    {view && frame ? (
+      <section data-viewer data-view-id={view.id} data-default-frame={frame.id}>
+        <nav class="view-nav" aria-label="View navigation">
+          {previous && (
+            <a class="ux-button" href={path(previous.id)}>
+              Previous view
+            </a>
+          )}
+          <a class="ux-button" href={path()}>
+            All views
+          </a>
+          {next && (
+            <a class="ux-button" href={path(next.id)}>
+              Next view
+            </a>
+          )}
+        </nav>
+        <div class="viewer-toolbar" aria-label="Viewer mode">
+          <button type="button" data-mode="explore" aria-pressed="true">
+            Explore
+          </button>
+          <button type="button" data-mode="measure" aria-pressed="false">
+            Measure
+          </button>
+          <button type="button" data-mode="practice" aria-pressed="false">
+            Practice
+          </button>
+        </div>
+        <fieldset class="viewer-frames">
+          <legend>Illustrated phase or plane</legend>
+          {view.frames.map((f) => (
+            <button
+              type="button"
+              data-frame={f.id}
+              data-asset={asset(f.asset)}
+              data-alt={`${f.title}, ${f.state}${f.variant ? ' · ' + f.variant : ''}`}
+              aria-pressed={f.id === frame.id ? 'true' : 'false'}
+            >
+              {f.state}
+              {f.variant && ` · ${f.variant}`}
+            </button>
+          ))}
+        </fieldset>
+        <p data-view-status role="status">
+          {frame.id} · {frame.state}
+          {frame.variant && ` · ${frame.variant}`}
+        </p>
+        <div class="viewer-toolbar" aria-label="Image controls">
+          <button type="button" data-zoom="in">
+            Zoom in
+          </button>
+          <button type="button" data-zoom="out">
+            Zoom out
+          </button>
+          <button type="button" data-zoom="reset">
+            Fit / reset
+          </button>
+          <button type="button" data-fullscreen>
+            Fullscreen
+          </button>
+        </div>
+        <div class="art-stage" data-art-stage tabindex="0" aria-label="Scrollable anatomy illustration">
+          <img
+            data-frame-image
+            width={frame.viewBox[2]}
+            height={frame.viewBox[3]}
+            src={asset(frame.asset)}
+            alt={`${frame.title}, ${frame.state}${frame.variant ? ' · ' + frame.variant : ''}`}
+          />
+        </div>
+        <section data-panel="explore">
+          <h2>Explore anatomy</h2>
+          <p>
+            Unlabelled anatomical artwork approved. Interactive regions and acquisition instructions are held until
+            exact frame-specific anatomy labels, source locators and guidance receive independent review.
+          </p>
+        </section>
+        <section data-panel="measure" hidden>
+          <h2>Measurement Atlas</h2>
+          {methods.length ? (
+            <>
+              <p>
+                Existing pilot preview links, not validated replacements or overlay approvals. The target frame must be
+                selected explicitly.
+              </p>
+              <ul>
+                {methods.map((m) => {
+                  const frameCodes = m.groups.flat().filter((code) => code.startsWith(view.id));
+                  return (
+                    <li>
+                      <a
+                        data-method-frames={frameCodes.join(',')}
+                        data-method-url={withBase(base, 'measurement-atlas/' + m.method + '/')}
+                        href={withBase(base, 'measurement-atlas/' + m.method + '/?fromview=' + frameCodes[0])}
+                      >
+                        {m.title}
+                      </a>
+                      <p data-method-hold={frameCodes.join(',')}>
+                        Select {frameCodes.join(' or ')} for this candidate method.
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          ) : view.id === '46' ? (
+            <p>
+              Paediatric PSAX view only.{' '}
+              <a href={withBase(base, 'paediatric-echocardiography/')}>Paediatric reference categories</a>.
+              Method-specific review required; no adult fallback.
+            </p>
+          ) : (
+            <p>Exact method mapping and overlay review pending. No inferred measurement placement.</p>
+          )}
+        </section>
+        <section data-panel="practice" hidden>
+          <h2>Practice</h2>
+          <p>
+            No independently reviewed quiz targets are available for this view. A blank drawing does not establish a
+            correct clinical answer.
+          </p>
+        </section>
+        <noscript>
+          <p>Frame files for private review:</p>
+          <ul>
+            {view.frames.map((f) => (
+              <li>
+                <a href={asset(f.asset)}>
+                  {f.id} · {f.state} {f.variant}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </noscript>
+      </section>
+    ) : (
+      <section aria-label="Browse views">
+        <p>
+          Browse by acoustic window, or show all views. Browse by anatomical structure is withheld until exact, reviewed
+          visibility records exist.
+        </p>
+        <nav class="window-nav" aria-label="Browse windows">
+          {WINDOWS.map((window) => (
+            <a href={'#window-' + window.toLowerCase()}>{window}</a>
+          ))}
+        </nav>
+        {WINDOWS.map((window) => (
+          <section id={'window-' + window.toLowerCase()}>
+            <h2>{window === 'Additional' ? 'Additional windows' : window}</h2>
+            <div class="view-grid">
+              {manifest.views
+                .filter((v) => v.window === window)
+                .map((v) => {
+                  const f = defaultFrame(v);
+                  return (
+                    f && (
+                      <a class="view-card" href={path(v.id)}>
+                        <span class="thumb">
+                          <img src={asset(f.asset)} alt="" width={f.viewBox[2]} height={f.viewBox[3]} loading="lazy" />
+                        </span>
+                        <span>
+                          {v.id} · {v.title}
+                        </span>
+                        <small>
+                          {v.frames.length} frame{v.frames.length !== 1 ? 's' : ''}
+                        </small>
+                      </a>
+                    )
+                  );
+                })}
+            </div>
+          </section>
+        ))}
+        <p>
+          <a href={withBase(base, 'measurement-atlas/')}>Measurement Atlas</a>
+        </p>
+      </section>
+    )}
+  </article>
+</Base>
+<script>
+  import '../../scripts/imaging-viewer';
+</script>
+<style>
+  .view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (min-width: 650px) {
+    .view-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .view-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .view-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+  }
+  .thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4/3;
+    background: #15202b;
+    border-radius: 0.35rem;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .window-nav,
+  .viewer-toolbar,
+  .view-nav,
+  .viewer-frames {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-block: 0.6rem;
+  }
+  .viewer-toolbar button,
+  .viewer-frames button {
+    font: inherit;
+    min-height: 44px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.6rem;
+  }
+  button[aria-pressed='true'] {
+    border: 2px solid var(--color-accent);
+    font-weight: 650;
+  }
+  .art-stage {
+    overflow: auto;
+    max-height: 75vh;
+    background: #15202b;
+    padding: 0.5rem;
+    display: block;
+  }
+  .art-stage img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    display: block;
+  }
+  .art-stage:fullscreen {
+    height: 100vh;
+    max-height: none;
+  }
+  .art-stage img[hidden] {
+    display: none;
+  }
+  @media print {
+    .viewer-toolbar,
+    .viewer-frames,
+    .view-nav {
+      display: none;
+    }
+    .art-stage {
+      max-height: none;
+      overflow: visible;
+    }
+    .art-stage img {
+      width: 100% !important;
+    }
+  }
+</style>
