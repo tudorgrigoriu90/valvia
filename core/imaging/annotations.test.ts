@@ -59,7 +59,9 @@ describe('exact synthetic region eligibility and ambiguity', () => {
       { ...region, tolerance: -1 },
       { ...region, visibility: 'absent' },
     ])
-      expect(() => { validateRegion(wrong as RegionRecord, frame, ids); }).toThrow();
+      expect(() => {
+        validateRegion(wrong as RegionRecord, frame, ids);
+      }).toThrow();
     validateRegion(
       {
         ...region,

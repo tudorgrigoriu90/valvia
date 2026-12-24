@@ -49,6 +49,7 @@ if (viewer) {
   function mode(id: string, write: boolean) {
     const selected = modes.find((b) => b.dataset.mode === id);
     if (!selected) return;
+    viewer?.dispatchEvent(new CustomEvent('imagingmodechange', { detail: { mode: id } }));
     modes.forEach((b) => {
       b.setAttribute('aria-pressed', String(b === selected));
     });

@@ -56,7 +56,19 @@ function createDraft(
 export function methodIntake(
   briefPath: string,
   manifest: ImagingManifest,
-  checkedFields?: { fields: Record<string, Fact[]> },
+  checkedFields?: {
+    fields: Record<string, Fact[]>;
+    acquisitions?: {
+      view: string;
+      text: string;
+      source: string;
+      edition: string;
+      locator: string;
+      url: string;
+      state: string;
+      hold: string;
+    }[];
+  },
 ) {
   const brief = readFileSync(briefPath);
   if (createHash('sha256').update(brief).digest('hex') !== expected) throw new Error('Unexpected handoff revision');
@@ -216,12 +228,31 @@ export function methodIntake(
           ),
         );
     }
+  const notes = checkedFields?.acquisitions ?? [];
+  const knownViews = new Set(manifest.views.map((v) => v.id));
+  const seenNotes = new Set<string>();
+  for (const note of notes) {
+    if (
+      !knownViews.has(note.view) ||
+      seenNotes.has(note.view) ||
+      note.url !== 'https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf' ||
+      note.edition !== '2019' ||
+      note.source !== 'ASE comprehensive adult TTE' ||
+      note.state !== 'source-checked-draft' ||
+      !note.text.trim() ||
+      !note.locator.trim() ||
+      !note.hold.trim()
+    )
+      throw new Error('Invalid source-checked acquisition note');
+    seenNotes.add(note.view);
+  }
   const context = { manifest, parameters: new Set(bundle.parameters.keys()), editions, occurrences: join.occurrences };
   const validated = methods.map((m) => parseMethodDraft(m, context));
   return {
     methods: validated,
     inventory,
     viewHolds: manifest.views.map((v) => ({
+      sourceNotes: checkedFields?.acquisitions?.filter((note) => note.view === v.id) ?? [],
       view: v.id,
       title: v.title,
       frames: v.frames.map((f) => f.id),
@@ -235,7 +266,19 @@ if (process.argv[2]) {
     readFileSync('.valvia-reports/private-imaging/artwork/manifest.json', 'utf8'),
   ) as ImagingManifest;
   const checked = process.argv[3]
-    ? (JSON.parse(readFileSync(process.argv[3], 'utf8')) as { fields: Record<string, Fact[]> })
+    ? (JSON.parse(readFileSync(process.argv[3], 'utf8')) as {
+        fields: Record<string, Fact[]>;
+        acquisitions?: {
+          view: string;
+          text: string;
+          source: string;
+          edition: string;
+          locator: string;
+          url: string;
+          state: string;
+          hold: string;
+        }[];
+      })
     : undefined;
   const result = methodIntake(process.argv[2], manifest, checked);
   mkdirSync('.valvia-reports/private-imaging', { recursive: true });

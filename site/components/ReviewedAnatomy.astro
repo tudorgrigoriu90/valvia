@@ -1,0 +1,162 @@
+---
+import type { ImagingView } from '../../core/imaging/views';
+import type { AnnotationCatalogue } from '../../core/imaging/annotation-catalogue';
+import { withBase } from '../../core/site/base-path';
+interface Props {
+  view: ImagingView;
+  catalogue: AnnotationCatalogue;
+}
+const { view, catalogue } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const currentRegions = catalogue.regions.filter((r) => r.frame.startsWith(view.id));
+const currentQuizzes = catalogue.quizzes.filter((q) => q.frame.startsWith(view.id));
+const name = (id: string) => catalogue.structures.find((s) => s.id === id)?.term ?? id;
+---
+
+<section data-reviewed-anatomy>
+  {currentRegions.length === 0 ? (
+    <p>
+      No independently reviewed regions exist for this view. The approved artwork remains clean; use the private
+      proposal editor to author a region.
+    </p>
+  ) : (
+    <>
+      <h3>Reviewed labels</h3>
+      <label>
+        Labels{' '}
+        <select data-label-level>
+          <option value="essential">Essential</option>
+          <option value="off">Off</option>
+          <option value="detail">Detailed</option>
+          <option value="custom">Custom selection</option>
+        </select>
+      </label>
+      <button type="button" data-clear-structure>
+        Clear selection
+      </button>
+      {view.frames.map((f) => (
+        <div data-label-frame={f.id} hidden>
+          <svg role="img" aria-label="Reviewed anatomy regions" viewBox={f.viewBox.join(' ')} width="100%">
+            <image
+              href={withBase(base, 'imaging-artwork/' + f.asset)}
+              x={f.viewBox[0]}
+              y={f.viewBox[1]}
+              width={f.viewBox[2]}
+              height={f.viewBox[3]}
+            />
+            {currentRegions
+              .filter((r) => r.frame === f.id)
+              .map((r) => (
+                <g
+                  data-region={r.id}
+                  data-structure={r.structure}
+                  data-level={r.level}
+                  tabindex="0"
+                  role="button"
+                  aria-label={name(r.structure)}
+                >
+                  <polygon
+                    points={r.polygon.map((p) => `${p.x},${p.y}`).join(' ')}
+                    fill="#45F5DC"
+                    fill-opacity="0.13"
+                    stroke="#45F5DC"
+                    vector-effect="non-scaling-stroke"
+                    stroke-width="2"
+                  />
+                  <title>{name(r.structure)}</title>
+                  {r.anchor && r.leader && (
+                    <line
+                      x1={r.anchor.x}
+                      y1={r.anchor.y}
+                      x2={r.leader.x}
+                      y2={r.leader.y}
+                      stroke="#45F5DC"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  )}
+                </g>
+              ))}
+          </svg>
+          <ul aria-label="Reviewed visible structures">
+            {currentRegions
+              .filter((r) => r.frame === f.id)
+              .map((r) => (
+                <li>
+                  <button type="button" data-select-region={r.id}>
+                    {name(r.structure)}
+                    {r.visibility === 'partial' ? ' (partial)' : ''}
+                  </button>
+                  <span>
+                    {' '}
+                    Other exact frames:{' '}
+                    {catalogue.regions
+                      .filter((other) => other.structure === r.structure && other.frame !== f.id)
+                      .map((other) => (
+                        <a
+                          href={withBase(
+                            base,
+                            'echo-by-view/tte/' + other.frame.slice(0, 2) + '/?frame=' + other.frame,
+                          )}
+                        >
+                          {other.frame}{' '}
+                        </a>
+                      ))}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+      <p data-structure-status role="status">
+        No structure selected.
+      </p>
+    </>
+  )}
+</section>
+<section data-reviewed-practice hidden>
+  {currentQuizzes.length === 0 ? (
+    <p>No independently reviewed quiz targets exist for this view. No answers or placement scoring are inferred.</p>
+  ) : (
+    <>
+      {currentQuizzes.map((q) => (
+        <section data-quiz-frame={q.frame} hidden>
+          <p>{q.question}</p>
+          <button type="button" data-quiz-reveal>
+            Reveal answer
+          </button>
+          <div data-quiz-answer hidden>
+            <p>{q.answer}</p>
+            <p>{q.explanation}</p>
+          </div>
+          <button type="button" data-quiz-retry>
+            Retry
+          </button>
+        </section>
+      ))}
+    </>
+  )}
+</section>
+<script>
+  import '../scripts/reviewed-anatomy';
+</script>
+<style>
+  [data-region][data-selected='true'] polygon {
+    fill-opacity: 0.4;
+    stroke-width: 3;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #15202b;
+  }
+  svg [hidden] {
+    display: none;
+  }
+  button {
+    min-height: 44px;
+  }
+  [hidden] {
+    display: none;
+  }
+</style>

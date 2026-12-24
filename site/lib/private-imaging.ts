@@ -1,6 +1,12 @@
 /** Build-time access only. Ordinary builds must never read or emit private data. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import {
+  buildAnnotationCatalogue,
+  emptyCatalogue,
+  type AnnotationInput,
+  type AnnotationCatalogue,
+} from '../../core/imaging/annotation-catalogue';
 import { join } from 'node:path';
 import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
@@ -70,4 +76,11 @@ export function privateAuthoring(): Intake | undefined {
   )
     throw new Error('Invalid private authoring data');
   return raw as Intake;
+}
+
+export function privateAnnotations(manifest: ImagingManifest): AnnotationCatalogue {
+  if (!isPrivateImaging()) return emptyCatalogue();
+  const path = join(process.cwd(), '.valvia-reports/private-imaging/annotations.json');
+  if (!existsSync(path)) return emptyCatalogue();
+  return buildAnnotationCatalogue(JSON.parse(readFileSync(path, 'utf8')) as AnnotationInput, manifest);
 }

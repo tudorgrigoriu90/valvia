@@ -109,4 +109,24 @@ describe('shared private authoring graph', () => {
       result.items.find((i) => i.id === 'parameter:synthetic')?.digest,
     );
   });
+  it('binds source-checked draft acquisition notes to a stable source and exact frame', () => {
+    const sourceNotes = [
+      {
+        view: '01',
+        text: 'Synthetic acquisition note',
+        source: 'ASE comprehensive adult TTE',
+        edition: '2019',
+        locator: 'Test locator',
+        url: 'https://example.test',
+        state: 'source-checked-draft',
+        hold: 'Clinical review pending',
+      },
+    ];
+    const candidate: Intake = { ...intake, viewHolds: [{ ...intake.viewHolds[0], sourceNotes }] };
+    const result = buildReviewQueue(manifest, candidate);
+    const acquisition = result.nodes.find((n) => n.id === 'acquisition:01');
+    expect(acquisition?.dependencies).toEqual(['frame:01A', 'source:ase-2019-comprehensive-tte-2019']);
+    expect(acquisition?.status).toBe('held');
+    expect(result.nodes.find((n) => n.id === 'source:ase-2019-comprehensive-tte-2019')?.status).toBe('held');
+  });
 });

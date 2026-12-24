@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
-import { privateManifest } from '../../lib/private-imaging';
+import { privateManifest, privateAuthoring, privateAnnotations } from '../../lib/private-imaging';
+import ReviewedAnatomy from '../../components/ReviewedAnatomy.astro';
 import { defaultFrame, WINDOWS, type ImagingManifest, type ImagingView } from '../../../core/imaging/views';
 import { withBase } from '../../../core/site/base-path';
 import { candidateMethodsForView } from '../../../core/imaging/legacy-bindings';
@@ -18,6 +19,7 @@ interface Props {
   view?: ImagingView;
 }
 const { manifest, view } = Astro.props;
+const catalogue = privateAnnotations(manifest);
 const base = import.meta.env.BASE_URL;
 const path = (id?: string) => withBase(base, 'echo-by-view/' + (id ? 'tte/' + id + '/' : ''));
 const asset = (name: string) => withBase(base, 'imaging-artwork/' + name);
@@ -26,6 +28,9 @@ const index = view ? manifest.views.findIndex((v) => v.id === view.id) : -1;
 const previous = index > 0 ? manifest.views[index - 1] : undefined;
 const next = index >= 0 ? manifest.views[index + 1] : undefined;
 const methods = view ? candidateMethodsForView(view.id) : [];
+const intake = view ? privateAuthoring() : undefined;
+const authoring = view ? (intake?.methods.filter((m) => m.candidateViews.includes(view.id)) ?? []) : [];
+const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.id)?.sourceNotes ?? []) : [];
 ---
 
 <Base title={view ? view.title + ' · Echo by View' : 'Echo by View'} noindex ownReviewBanner>
@@ -178,16 +183,55 @@ const methods = view ? candidateMethodsForView(view.id) : [];
         </details>
         <section data-panel="explore">
           <h2>Explore anatomy</h2>
-          <p>
-            Unlabelled anatomical artwork approved. Interactive regions and acquisition instructions are held until
-            exact frame-specific anatomy labels, source locators and guidance receive independent review.
-          </p>
+          {acquisitionNotes.length > 0 && (
+            <section aria-label="Source-checked candidate acquisition notes">
+              <h3>Draft acquisition guidance · not clinically reviewed</h3>
+              {acquisitionNotes.map((note) => (
+                <p>
+                  {note.text}{' '}
+                  <a href={note.url} target="_blank" rel="noopener noreferrer">
+                    {note.source} {note.edition}, {note.locator}
+                  </a>
+                  . {note.hold}
+                </p>
+              ))}
+            </section>
+          )}
+          <p>Acquisition guidance remains held until the exact view and source locators are clinically reviewed.</p>
         </section>
         <section data-panel="measure" hidden>
           <h2>Measurement Atlas</h2>
           <p>
             <a href={withBase(base, 'imaging-review/')}>Private method and anatomy authoring queue</a>
           </p>
+          {authoring.length > 0 && (
+            <section aria-label="Draft method authoring candidates">
+              <h3>Draft method authoring candidates</h3>
+              <p>
+                These are view-specific authoring tasks, not validated measurement links. No placement or interpretation
+                inferred.
+              </p>
+              <ul>
+                {authoring.map((m) => {
+                  const required = m.requiredFrames.flatMap((g) => g.alternatives).filter((f) => f.startsWith(view.id));
+                  const from = required.length ? required : view.frames.map((f) => f.id);
+                  const href = withBase(base, 'imaging-review/' + m.id + '/');
+                  return (
+                    <li>
+                      <a
+                        data-method-frames={from.join(',')}
+                        data-method-url={href}
+                        href={href + '?fromview=' + from[0]}
+                      >
+                        {m.title} · {m.lifecycle}
+                      </a>
+                      <p data-method-hold={from.join(',')}>Select a candidate frame: {from.join(', ')}.</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
           {methods.length ? (
             <>
               <p>
@@ -224,13 +268,7 @@ const methods = view ? candidateMethodsForView(view.id) : [];
             <p>Exact method mapping and overlay review pending. No inferred measurement placement.</p>
           )}
         </section>
-        <section data-panel="practice" hidden>
-          <h2>Practice</h2>
-          <p>
-            No independently reviewed quiz targets are available for this view. A blank drawing does not establish a
-            correct clinical answer.
-          </p>
-        </section>
+        <ReviewedAnatomy view={view} catalogue={catalogue} />
         <noscript>
           <p>Frame files for private review:</p>
           <ul>
@@ -247,9 +285,32 @@ const methods = view ? candidateMethodsForView(view.id) : [];
     ) : (
       <section aria-label="Browse views">
         <p>
-          Browse by acoustic window, or show all views. Browse by anatomical structure is withheld until exact, reviewed
-          visibility records exist.
+          Browse by acoustic window, or show all views. Structure browsing includes only exact reviewed visibility
+          records.
         </p>
+        {catalogue.regions.length ? (
+          <details>
+            <summary>Browse by reviewed structure</summary>
+            <ul>
+              {catalogue.structures.map((s) => (
+                <li>
+                  {s.term} {s.abbreviation ?? ''}
+                  <ul>
+                    {catalogue.regions
+                      .filter((r) => r.structure === s.id)
+                      .map((r) => (
+                        <li>
+                          <a href={path(r.frame.slice(0, 2)) + '?frame=' + r.frame}>{r.frame}</a>
+                        </li>
+                      ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <p>Structure browsing is held: no independently reviewed visibility records available.</p>
+        )}
         <nav class="window-nav" aria-label="Browse windows">
           {WINDOWS.map((window) => (
             <a href={'#window-' + window.toLowerCase()}>{window}</a>

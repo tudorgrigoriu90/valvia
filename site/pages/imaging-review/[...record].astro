@@ -5,6 +5,7 @@ import { privateAuthoring, privateManifest } from '../../lib/private-imaging';
 import { buildReviewQueue, type QueueItem, type Intake } from '../../../core/imaging/review-queue';
 import type { ImagingManifest } from '../../../core/imaging/views';
 import { withBase } from '../../../core/site/base-path';
+import { getContent } from '../../lib/content';
 export function getStaticPaths() {
   const intake = privateAuthoring();
   const manifest = privateManifest();
@@ -29,6 +30,13 @@ const method = intake.methods.find((m) => m.id === methodId);
 const base = import.meta.env.BASE_URL;
 const path = (id?: string) => withBase(base, 'imaging-review/' + (id ? id + '/' : ''));
 const frameMap = new Map(manifest.views.flatMap((v) => v.frames.map((f) => [f.id, f] as const)));
+const candidateFrames = method
+  ? method.candidateViews.flatMap((id) => {
+      const required = method.requiredFrames.flatMap((g) => g.alternatives).filter((f) => f.startsWith(id));
+      return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
+    })
+  : [];
+const { bundle } = getContent();
 ---
 
 <Base
@@ -49,6 +57,11 @@ const frameMap = new Map(manifest.views.flatMap((v) => v.frames.map((f) => [f.id
     <>
       <p>
         {method.population} · {method.modality} · {method.route} · {method.technique} · {method.lifecycle}
+      </p>
+      <p>
+        <a data-authoring-return data-allowed-frames={candidateFrames.join(',')} hidden>
+          Return to exact authoring view
+        </a>
       </p>
       <h2>Acquire</h2>
       <p>Candidate views: {method.candidateViews.join(', ') || 'No exact acquisition artwork identified.'}</p>
@@ -97,16 +110,26 @@ const frameMap = new Map(manifest.views.flatMap((v) => v.frames.map((f) => [f.id
               <tr>
                 <th>{f.field}</th>
                 <td>
-                  {f.text}
+                  {f.text} {f.unit ? `(${f.unit})` : ''}
                   <br />
                   {f.condition}
                 </td>
                 <td>
-                  {f.evidence.map((e) => (
-                    <p>
-                      {e.source} · {e.edition} · {e.locator} · {e.role} · {e.state} · Rights {e.rights}
-                    </p>
-                  ))}
+                  {f.evidence.map((e) => {
+                    const source = bundle.sources.get(e.source);
+                    return (
+                      <p>
+                        {source?.url && String(source.year) === e.edition ? (
+                          <a href={source.url} target="_blank" rel="noopener noreferrer">
+                            {source.shortTitle ?? source.title}
+                          </a>
+                        ) : (
+                          e.source
+                        )}{' '}
+                        · {e.edition} · {e.locator} · {e.role} · {e.state} · Rights {e.rights}
+                      </p>
+                    );
+                  })}
                 </td>
               </tr>
             ))}
@@ -258,6 +281,7 @@ const frameMap = new Map(manifest.views.flatMap((v) => v.frames.map((f) => [f.id
 </Base>
 <script>
   import '../../scripts/imaging-review-queue';
+  import '../../scripts/authoring-return';
 </script>
 <style>
   .candidate-frames {
