@@ -100,21 +100,21 @@
         "%",
         "mm",
         "cm",
-        "mm/m²",
-        "cm/m²",
-        "mm²",
-        "cm²",
-        "cm²/m²",
+        "mm/m\u00b2",
+        "cm/m\u00b2",
+        "mm\u00b2",
+        "cm\u00b2",
+        "cm\u00b2/m\u00b2",
         "mL",
-        "mL/m²",
+        "mL/m\u00b2",
         "g",
-        "g/m²",
+        "g/m\u00b2",
         "g/m^2.7",
         "g/m",
         "m/s",
         "cm/s",
-        "m/s²",
-        "cm/s²",
+        "m/s\u00b2",
+        "cm/s\u00b2",
         "mmHg",
         "ms",
         "s",
@@ -122,7 +122,7 @@
         "mL/s",
         "mL/min/kg",
         "AU",
-        "°",
+        "\u00b0",
         "years",
         "mm/mmHg",
         "WU",
@@ -210,13 +210,13 @@
               "enum": ["days", "months", "years"]
             },
             "label": {
-              "description": "Band label as printed in the source, e.g. '40–59 years'.",
+              "description": "Band label as printed in the source, e.g. '40\u201359 years'.",
               "$ref": "#/$defs/text"
             }
           }
         },
         "bsaBand": {
-          "description": "Body surface area range in m² (DuBois), min inclusive, max exclusive.",
+          "description": "Body surface area range in m\u00b2 (DuBois), min inclusive, max exclusive.",
           "type": "object",
           "additionalProperties": false,
           "anyOf": [
@@ -235,12 +235,12 @@
           ],
           "properties": {
             "min": {
-              "description": "Lower bound in m² (inclusive).",
+              "description": "Lower bound in m\u00b2 (inclusive).",
               "type": "number",
               "minimum": 0
             },
             "max": {
-              "description": "Upper bound in m² (exclusive).",
+              "description": "Upper bound in m\u00b2 (exclusive).",
               "type": "number",
               "minimum": 0
             },
@@ -302,7 +302,7 @@
           "type": "number"
         },
         "rangeOperator": {
-          "description": "Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '≥ 10–13 mm²', audit 06); the operator is shown before the range. Not a bounded interval.",
+          "description": "Range only: the source prints a directional threshold as a range of proposed cut-offs (e.g. '\u2265 10\u201313 mm\u00b2', audit 06); the operator is shown before the range. Not a bounded interval.",
           "enum": ["<", "<=", ">", ">="]
         },
         "minExclusive": {
@@ -337,7 +337,7 @@
           }
         },
         "setting": {
-          "description": "Threshold lists only: the clinical setting and protocol the value applies to, from the same source row (e.g. 'Mitral stenosis · exercise (ESE)'); shown in a Context column beside the value (audit 19).",
+          "description": "Threshold lists only: the clinical setting and protocol the value applies to, from the same source row (e.g. 'Mitral stenosis \u00b7 exercise (ESE)'); shown in a Context column beside the value (audit 19).",
           "$ref": "#/$defs/text"
         },
         "interpretation": {
@@ -727,7 +727,9 @@
             "note",
             "algorithm-reference",
             "parameter-glossary",
-            "prosthetic-catalogue"
+            "prosthetic-catalogue",
+            "reference-note",
+            "reference-table"
           ]
         }
       },
@@ -758,6 +760,12 @@
         },
         {
           "$ref": "#/$defs/prostheticCatalogueBlock"
+        },
+        {
+          "$ref": "#/$defs/referenceNoteBlock"
+        },
+        {
+          "$ref": "#/$defs/referenceTableBlock"
         }
       ]
     },
@@ -787,15 +795,23 @@
               "additionalProperties": false,
               "required": ["target", "gate"],
               "properties": {
-                "target": { "$ref": "#/$defs/id" },
+                "target": {
+                  "$ref": "#/$defs/id"
+                },
                 "gate": {
                   "type": "object",
                   "additionalProperties": false,
                   "required": ["outcome", "requires", "detail"],
                   "properties": {
-                    "outcome": { "$ref": "#/$defs/id" },
-                    "requires": { "$ref": "#/$defs/id" },
-                    "detail": { "$ref": "#/$defs/longText" }
+                    "outcome": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "requires": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "detail": {
+                      "$ref": "#/$defs/longText"
+                    }
                   }
                 }
               }
@@ -822,8 +838,14 @@
                 "additionalProperties": false,
                 "required": ["label", "url"],
                 "properties": {
-                  "label": { "$ref": "#/$defs/text" },
-                  "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+                  "label": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  }
                 }
               }
             },
@@ -833,8 +855,12 @@
               "additionalProperties": false,
               "required": ["title", "detail", "options"],
               "properties": {
-                "title": { "$ref": "#/$defs/text" },
-                "detail": { "$ref": "#/$defs/longText" },
+                "title": {
+                  "$ref": "#/$defs/text"
+                },
+                "detail": {
+                  "$ref": "#/$defs/longText"
+                },
                 "options": {
                   "type": "array",
                   "minItems": 2,
@@ -843,8 +869,12 @@
                     "additionalProperties": false,
                     "required": ["label", "detail"],
                     "properties": {
-                      "label": { "$ref": "#/$defs/text" },
-                      "detail": { "$ref": "#/$defs/longText" }
+                      "label": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "detail": {
+                        "$ref": "#/$defs/longText"
+                      }
                     }
                   }
                 }
@@ -1087,6 +1117,148 @@
           "$ref": "#/$defs/flowchartOutcome"
         }
       ]
+    },
+    "referenceNoteBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "tag", "title", "ageApplicability", "context", "citations", "text"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "tag": {
+          "enum": ["METH", "CRIT"]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "ageApplicability": {
+          "enum": ["adult", "paediatric", "both"]
+        },
+        "context": {
+          "$ref": "#/$defs/longText"
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "type": {
+          "const": "reference-note"
+        },
+        "text": {
+          "$ref": "#/$defs/longText"
+        }
+      }
+    },
+    "referenceTableBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "tag", "title", "ageApplicability", "context", "citations", "columns", "rows"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "tag": {
+          "enum": ["METH", "CRIT"]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "ageApplicability": {
+          "enum": ["adult", "paediatric", "both"]
+        },
+        "context": {
+          "$ref": "#/$defs/longText"
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "type": {
+          "const": "reference-table"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "cells", "citations", "ageGroup", "evidenceType", "scope"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "cells": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "citations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/citation"
+                }
+              },
+              "ageGroup": {
+                "enum": ["adult", "paediatric"]
+              },
+              "evidenceType": {
+                "enum": ["reported", "derived"]
+              },
+              "scope": {
+                "$ref": "#/$defs/longText"
+              }
+            }
+          }
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "edition", "bsaMethod", "transform", "dispersion", "precision", "calculationEnabled"],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "edition": {
+              "$ref": "#/$defs/text"
+            },
+            "bsaMethod": {
+              "$ref": "#/$defs/longText"
+            },
+            "transform": {
+              "$ref": "#/$defs/longText"
+            },
+            "dispersion": {
+              "$ref": "#/$defs/longText"
+            },
+            "precision": {
+              "$ref": "#/$defs/longText"
+            },
+            "calculationEnabled": {
+              "const": false
+            },
+            "zScoreReference": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      }
     }
   }
 }

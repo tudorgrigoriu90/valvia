@@ -6,14 +6,14 @@ parent: valvular-heart-disease
 order: 6
 population: both
 wave: W1
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 seeAlso: [rheumatic-ms-severity-grading]
 blocks:
   - id: carditis
     type: threshold-list
     tag: CRIT
-    title: Pathological regurgitation suggesting rheumatic carditis
+    title: ASE pathological regurgitation suggesting rheumatic carditis
     values:
       - parameter: mr-peak-velocity
         context: diagnostic-criterion
@@ -88,7 +88,7 @@ blocks:
   - id: pathological-mr
     type: threshold-list
     tag: CRIT
-    title: Pathological mitral regurgitation
+    title: ASE pathological mitral regurgitation
     values:
       - parameter: mr-jet-length
         context: diagnostic-criterion

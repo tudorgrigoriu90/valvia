@@ -44,13 +44,19 @@
         "standardized-definitions",
         "z-score-dataset",
         "prosthetic-primary-study",
-        "prosthetic-manufacturer-ifu"
+        "prosthetic-manufacturer-ifu",
+        "reference-study",
+        "observational-study",
+        "external-guidance",
+        "technical-method",
+        "historical-reference",
+        "correction"
       ]
     },
     "year": {
       "description": "Publication year.",
       "type": "integer",
-      "minimum": 1990,
+      "minimum": 1900,
       "maximum": 2100
     },
     "journal": {
@@ -94,6 +100,12 @@
     "limitations": {
       "description": "Evidence-specific limitations, displayed for supplemental prosthetic studies; not society recommendations.",
       "$ref": "common.schema.json#/$defs/longText"
+    },
+    "reviewStatus": {
+      "enum": ["draft"]
+    },
+    "corrects": {
+      "$ref": "common.schema.json#/$defs/id"
     }
   },
   "allOf": [
@@ -146,6 +158,77 @@
           },
           "url": true,
           "limitations": true
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "reference-study",
+              "observational-study",
+              "external-guidance",
+              "technical-method",
+              "historical-reference",
+              "correction"
+            ]
+          }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["url", "limitations", "reviewStatus"],
+        "properties": {
+          "status": {
+            "const": "current"
+          },
+          "url": true,
+          "limitations": true,
+          "reviewStatus": true
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "correction"
+          }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["corrects"],
+        "properties": {
+          "corrects": true
+        }
+      },
+      "else": {
+        "not": {
+          "required": ["corrects"],
+          "properties": {
+            "corrects": true
+          }
+        },
+        "properties": {}
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "maximum": 1989
+          }
+        },
+        "required": ["year"]
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "const": "historical-reference"
+          }
         }
       }
     }

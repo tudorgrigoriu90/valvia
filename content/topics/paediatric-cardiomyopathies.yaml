@@ -6,7 +6,7 @@ parent: paediatric-echocardiography
 order: 4
 population: paediatric
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 seeAlso: [hcm-sudden-death-risk-markers]
 blocks:
@@ -24,7 +24,7 @@ blocks:
         population:
           ageGroup: paediatric
         caveats:
-          - 'Because of somatic growth no single cut-off applies across ages and sizes; hypertrophy is diagnosed at a z score > 2.'
+          - 'Because of somatic growth no single cut-off applies across ages and sizes; ESC 2023 uses a strict z score > 2 with appropriate age and measurement model; integrate family history, phenotype and alternative causes rather than diagnose from one measurement.'
         citation:
           source: ase-2022-hcm
           locator:

@@ -153,7 +153,7 @@ flowchart:
 
   it('names the allowed types for an unknown block type', () => {
     expect(messages('id: x\ntype: chart\ntag: NORM\n')).toEqual([
-      "2: type must be one of: grading-table, normal-range-table, threshold-list, criteria-checklist, note, algorithm-reference, parameter-glossary, prosthetic-catalogue (got 'chart')",
+      "2: type must be one of: grading-table, normal-range-table, threshold-list, criteria-checklist, note, algorithm-reference, parameter-glossary, prosthetic-catalogue, reference-note, reference-table (got 'chart')",
     ]);
   });
 

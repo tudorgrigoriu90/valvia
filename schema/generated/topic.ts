@@ -18,7 +18,9 @@ export type Block = {
     | 'note'
     | 'algorithm-reference'
     | 'parameter-glossary'
-    | 'prosthetic-catalogue';
+    | 'prosthetic-catalogue'
+    | 'reference-note'
+    | 'reference-table';
 } & (
   | GradingTableBlock
   | NormalRangeTableBlock
@@ -28,6 +30,8 @@ export type Block = {
   | AlgorithmReferenceBlock
   | ParameterGlossaryBlock
   | ProstheticCatalogueBlock
+  | ReferenceNoteBlock
+  | ReferenceTableBlock
 );
 /**
  * One published number (or range) for a parameter, with who it applies to and where it comes from (TS-02.2.2). Stored exactly as published.
@@ -1635,4 +1639,136 @@ export interface ProstheticCatalogueBlock {
    * Non-empty single-line text.
    */
   title?: string;
+}
+export interface ReferenceNoteBlock {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  tag: 'METH' | 'CRIT';
+  /**
+   * Non-empty single-line text.
+   */
+  title: string;
+  ageApplicability: 'adult' | 'paediatric' | 'both';
+  /**
+   * Non-empty text that may span lines (notes, caveats).
+   */
+  context: string;
+  /**
+   * @minItems 1
+   */
+  citations: [Citation, ...Citation[]];
+  type: 'reference-note';
+  /**
+   * Non-empty text that may span lines (notes, caveats).
+   */
+  text: string;
+}
+export interface ReferenceTableBlock {
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  id: string;
+  tag: 'METH' | 'CRIT';
+  /**
+   * Non-empty single-line text.
+   */
+  title: string;
+  ageApplicability: 'adult' | 'paediatric' | 'both';
+  /**
+   * Non-empty text that may span lines (notes, caveats).
+   */
+  context: string;
+  /**
+   * @minItems 1
+   */
+  citations: [Citation, ...Citation[]];
+  type: 'reference-table';
+  /**
+   * @minItems 2
+   *
+   * Items: Non-empty single-line text.
+   */
+  columns: [string, string, ...string[]];
+  /**
+   * @minItems 1
+   */
+  rows: [
+    {
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      id: string;
+      /**
+       * @minItems 2
+       *
+       * Items: Non-empty single-line text.
+       */
+      cells: [string, string, ...string[]];
+      /**
+       * @minItems 1
+       */
+      citations: [Citation, ...Citation[]];
+      ageGroup: 'adult' | 'paediatric';
+      evidenceType: 'reported' | 'derived';
+      /**
+       * Non-empty text that may span lines (notes, caveats).
+       */
+      scope: string;
+    },
+    ...{
+      /**
+       * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+       */
+      id: string;
+      /**
+       * @minItems 2
+       *
+       * Items: Non-empty single-line text.
+       */
+      cells: [string, string, ...string[]];
+      /**
+       * @minItems 1
+       */
+      citations: [Citation, ...Citation[]];
+      ageGroup: 'adult' | 'paediatric';
+      evidenceType: 'reported' | 'derived';
+      /**
+       * Non-empty text that may span lines (notes, caveats).
+       */
+      scope: string;
+    }[],
+  ];
+  model?: {
+    /**
+     * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+     */
+    id: string;
+    /**
+     * Non-empty single-line text.
+     */
+    edition: string;
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    bsaMethod: string;
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    transform: string;
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    dispersion: string;
+    /**
+     * Non-empty text that may span lines (notes, caveats).
+     */
+    precision: string;
+    calculationEnabled: false;
+    /**
+     * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+     */
+    zScoreReference?: string;
+  };
 }

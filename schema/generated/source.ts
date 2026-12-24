@@ -37,7 +37,13 @@ export type SourceDocument = {
     | 'standardized-definitions'
     | 'z-score-dataset'
     | 'prosthetic-primary-study'
-    | 'prosthetic-manufacturer-ifu';
+    | 'prosthetic-manufacturer-ifu'
+    | 'reference-study'
+    | 'observational-study'
+    | 'external-guidance'
+    | 'technical-method'
+    | 'historical-reference'
+    | 'correction';
   /**
    * Publication year.
    */
@@ -78,4 +84,9 @@ export type SourceDocument = {
    * Evidence-specific limitations, displayed for supplemental prosthetic studies; not society recommendations.
    */
   limitations?: string;
+  reviewStatus?: 'draft';
+  /**
+   * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
+   */
+  corrects?: string;
 };

@@ -23,13 +23,31 @@ export const ESC_ASSOCIATIONS: ReadonlySet<string> = new Set(['EAPCI', 'HFA', 'E
 export const isProstheticEvidence = (source: SourceDocument): boolean =>
   source.type === 'prosthetic-primary-study' || source.type === 'prosthetic-manufacturer-ifu';
 
+/** Draft external evidence is only permitted in static reference blocks. */
+export const isReferenceEvidence = (source: SourceDocument): boolean =>
+  [
+    'reference-study',
+    'observational-study',
+    'external-guidance',
+    'technical-method',
+    'historical-reference',
+    'correction',
+  ].includes(source.type);
+
 const isAllowedDocument = (source: SourceDocument): boolean =>
   source.type !== 'z-score-dataset' &&
   !isProstheticEvidence(source) &&
+  !isReferenceEvidence(source) &&
   source.issuers.some((issuer) => ALLOWED_ISSUERS.has(issuer));
 
 function checkIssuers(source: SourceDocument): SourceFinding[] {
-  if (source.type === 'z-score-dataset' || isProstheticEvidence(source) || isAllowedDocument(source)) return [];
+  if (
+    source.type === 'z-score-dataset' ||
+    isProstheticEvidence(source) ||
+    isReferenceEvidence(source) ||
+    isAllowedDocument(source)
+  )
+    return [];
   const associations = source.issuers.filter((issuer) => ESC_ASSOCIATIONS.has(issuer));
   if (associations.length > 0) {
     return [
@@ -109,7 +127,7 @@ function checkSupersession(source: SourceDocument, byId: ReadonlyMap<string, Sou
   const successor = byId.get(supersededBy);
   if (successor === undefined)
     return finding('source-reference', `supersededBy refers to unknown source '${supersededBy}'`);
-  if (isProstheticEvidence(successor)) {
+  if (isProstheticEvidence(successor) || isReferenceEvidence(successor)) {
     return finding('source-supersession', 'supplemental prosthetic evidence cannot supersede a society document');
   }
   if (successor.year < source.year) {
@@ -162,7 +180,29 @@ export function checkSourceRegistry(sources: readonly SourceDocument[]): SourceF
       byId.set(source.id, source);
     }
   }
+  const doi = new Map<string, string>();
   for (const source of sources) {
+    if (source.doi) {
+      const key = source.doi.toLowerCase();
+      const existing = doi.get(key);
+      if (existing && existing !== source.id)
+        findings.push({
+          sourceId: source.id,
+          path: ['doi'],
+          severity: 'error',
+          rule: 'duplicate-id',
+          message: 'Duplicate source DOI: ' + existing,
+        });
+      doi.set(key, source.id);
+    }
+    if (source.corrects && (source.corrects === source.id || !byId.has(source.corrects)))
+      findings.push({
+        sourceId: source.id,
+        path: ['corrects'],
+        severity: 'error',
+        rule: 'source-reference',
+        message: 'Correction must identify an existing different source',
+      });
     findings.push(...checkIssuers(source), ...checkCitedBy(source, byId), ...checkSupersession(source, byId));
   }
   return [...findings, ...checkCycles(sources, byId)];

@@ -1,0 +1,13 @@
+id: ase-2024-neonatal-correction
+title: Correction to Guidelines and Recommendations for Targeted Neonatal Echocardiography and Cardiac Point-of-Care Ultrasound in the Neonatal Intensive Care Unit
+shortTitle: ASE neonatal echo correction, 2024
+issuers: [ASE]
+type: correction
+year: 2024
+status: current
+url: https://doi.org/10.1016/j.echo.2024.04.006
+doi: 10.1016/j.echo.2024.04.006
+journal: JASE
+reviewStatus: draft
+limitations: Correction to the neonatal document; use the corrected acquisition wording and Doppler time ratios, not generic adult normal values.
+corrects: ase-2024-targeted-neonatal-echo

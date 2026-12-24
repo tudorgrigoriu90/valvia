@@ -6,7 +6,7 @@ parent: paediatric-echocardiography
 order: 5
 population: paediatric
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 blocks:
   - id: normal-values
@@ -217,3 +217,15 @@ blocks:
       source: ase-2024-targeted-neonatal-echo
       locator:
         page: 177, 183, 188
+  - id: corrected-neonatal-conventions
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Corrected neonatal acquisition and ratio conventions
+    context: 2024 ASE guideline and official correction; distinct from adult methods and invasive pulmonary resistance.
+    text: For neonatal Simpson tracing include papillary muscles within the cavity; for RV fractional area change include trabeculations in the cavity. Corrected dimensionless Doppler ratio reference boundaries are RVET/PAAT ≤4.0 and PAAT/RVET ≥0.25. Neither is invasive indexed resistance or an isolated diagnosis of pulmonary hypertension.
+    citations:
+      - source: ase-2024-targeted-neonatal-echo
+        locator: { table: '3', figure: '17' }
+      - source: ase-2024-neonatal-correction
+        locator: { page: '722' }

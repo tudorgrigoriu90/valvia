@@ -9,7 +9,6 @@ import { blockAgeApplicability, type AgeApplicability, type AgeGroup } from './a
 const PAIRS = new Set([
   'atrial-septal-defect/rims',
   'atrial-septal-defect/small-asd',
-  'patent-foramen-ovale/asa',
   'repaired-tetralogy-of-fallot/cmr-surveillance',
   'repaired-tetralogy-of-fallot/rvot-obstruction',
   'repaired-tetralogy-of-fallot/severe-pr',

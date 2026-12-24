@@ -109,13 +109,15 @@ function resolve(focus: boolean): void {
     lastTarget = undefined;
   }
   const target = id === '' ? null : document.getElementById(id);
-  const retired = document.querySelector<HTMLElement>('#systemic-rv [data-retired-scope-context]');
+  const retired = document.querySelector<HTMLElement>('[data-retired-scope-context]');
   const adultEvidence = retired?.querySelector<HTMLDetailsElement>('[data-retired-adult-evidence]');
   const query = new URL(location.href).searchParams;
   if (
     retired &&
     adultEvidence &&
-    (id === 'systemic-rv' || target?.closest('[data-retired-scope-context]') || query.get('section') === 'systemic-rv')
+    (id === retired.closest('section')?.id ||
+      target?.closest('[data-retired-scope-context]') ||
+      query.get('section') === retired.closest('section')?.id)
   ) {
     const explicitAdult =
       query.getAll('section').length === 1 &&
@@ -135,7 +137,7 @@ function resolve(focus: boolean): void {
       const url = new URL(location.href);
       url.searchParams.delete('section');
       url.searchParams.delete('age');
-      url.hash = 'atrial-switch-baffles';
+      url.hash = retired.closest('section')?.id === 'asa' ? 'pfo-shunt' : 'atrial-switch-baffles';
       history.pushState(history.state, '', url);
       schedule(true);
     });

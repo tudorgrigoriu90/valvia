@@ -41,6 +41,13 @@ const uses = sourceUses();
                 </a>
               </p>
             )}
+            {source.doi === undefined && source.url !== undefined && (
+              <p>
+                <a href={source.url} rel="noopener noreferrer" target="_blank">
+                  Original source<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </p>
+            )}
             {(uses.get(id)?.length ?? 0) > 1 && (
               <p>
                 <a data-source-use-link={id} href={withBase(import.meta.env.BASE_URL, 'sources-in-use/#' + id)}>
@@ -49,6 +56,11 @@ const uses = sourceUses();
               </p>
             )}
             {source.status !== 'current' && <p>Status: {source.status}</p>}
+            {source.reviewStatus === 'draft' && (
+              <p>
+                Draft reference evidence · {source.type}. {source.limitations}
+              </p>
+            )}
           </div>
         </details>
       );

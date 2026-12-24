@@ -5,7 +5,7 @@ import type { ContentBundle } from '../content/types';
 import { loadedValuesOf } from '../content/walk';
 import { blockAgeApplicability } from '../population/applicability';
 import { valueCategory } from '../population/category';
-import { ALLOWED_ISSUERS, isProstheticEvidence } from '../sources/registry-rules';
+import { ALLOWED_ISSUERS, isProstheticEvidence, isReferenceEvidence } from '../sources/registry-rules';
 
 export interface LoadedMethod {
   method: MeasurementMethod;
@@ -235,6 +235,7 @@ export function checkMethod(method: MeasurementMethod, svg: string | undefined, 
       source?.status !== 'current' ||
       source.type === 'z-score-dataset' ||
       isProstheticEvidence(source) ||
+      isReferenceEvidence(source) ||
       !source.issuers.some((issuer) => ALLOWED_ISSUERS.has(issuer)) ||
       (source.doi === undefined && source.url === undefined)
     ) {

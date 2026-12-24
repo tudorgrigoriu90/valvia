@@ -15,7 +15,17 @@ export const GET: APIRoute = () => {
       title: topic.title,
       path: navigation.urlPath(topic.id),
       paired: (topic.blocks ?? []).filter((block) => localPair(topic, block)).map((block) => block.id),
-      sections: Object.fromEntries((topic.blocks ?? []).map((block) => [block.id, blockHeading(block)])),
+      sections: Object.fromEntries<string>(
+        (topic.blocks ?? []).flatMap<[string, string]>((block) => [
+          [block.id, blockHeading(block)],
+          ...(block.type === 'reference-table'
+            ? block.rows.map<[string, string]>((row) => [
+                block.id + '--' + row.id,
+                blockHeading(block) + ' · ' + row.cells.slice(0, 2).join(' · '),
+              ])
+            : []),
+        ]),
+      ),
     }));
   const catalogue = getCatalogue();
   const models =

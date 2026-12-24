@@ -20,6 +20,10 @@ function citationsOf(block: LoadedBlock): Citation[] {
         criterion.citation,
         ...(criterion.values ?? []).map((value) => value.citation),
       ]);
+    case 'reference-note':
+      return block.citations;
+    case 'reference-table':
+      return [...block.citations, ...block.rows.flatMap((row) => row.citations)];
     case 'note':
       return block.citation === undefined ? [] : [block.citation];
     case 'algorithm-reference':

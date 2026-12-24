@@ -1,0 +1,131 @@
+---
+import type { LoadedBlock } from '../../core/content/types';
+import SaveLink from './SaveLink.astro';
+import TableScroll from './TableScroll.astro';
+import { getContent } from '../lib/content';
+import { describeLocator } from '../../core/values/criteria';
+interface Props {
+  topic: string;
+  block: Extract<LoadedBlock, { type: 'reference-note' | 'reference-table' }>;
+}
+const { block, topic } = Astro.props;
+const { bundle } = getContent();
+---
+
+<p class="note">
+  <strong>Educational reference · no patient-specific calculation.</strong> {block.context}
+</p>
+{block.type === 'reference-table' && block.model && (
+  <dl class="reference-model">
+    <dt>Model</dt>
+    <dd>
+      {block.model.edition} · {block.model.id}
+    </dd>
+    <dt>Body size</dt>
+    <dd>{block.model.bsaMethod}</dd>
+    <dt>Transformation</dt>
+    <dd>{block.model.transform}</dd>
+    <dt>Dispersion</dt>
+    <dd>{block.model.dispersion}</dd>
+    <dt>Precision and limitations</dt>
+    <dd>{block.model.precision}</dd>
+  </dl>
+)}
+{block.type === 'reference-note' ? (
+  <p class="note">{block.text}</p>
+) : (
+  <div data-reference-row-view>
+    <div data-reference-row-controls hidden data-pagefind-ignore>
+      <label for={block.id + '-row-select'}>Select reference row</label>
+      <select id={block.id + '-row-select'} data-reference-row-select>
+        <option value="">All reference rows</option>
+        {block.rows.map((row) => (
+          <option value={block.id + '--' + row.id}>{row.cells.slice(0, 2).join(' · ')}</option>
+        ))}
+      </select>
+      <button type="button" data-reference-row-all hidden>
+        Show all rows
+      </button>
+    </div>
+    <TableScroll label={block.title} id={block.id}>
+      <table class="reference-evidence-table">
+        <caption>
+          {block.title}. {block.context}
+        </caption>
+        <thead>
+          <tr>
+            {block.columns.map((col) => (
+              <th scope="col">{col}</th>
+            ))}
+            <th scope="col">Scope and provenance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row) => (
+            <tr id={block.id + '--' + row.id} data-reference-row data-age-content={row.ageGroup}>
+              {row.cells.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+              <td>
+                {row.ageGroup === 'adult' ? 'Adults' : 'Paediatric'} · {row.evidenceType}
+                <br />
+                {row.scope}
+                <br />
+                <SaveLink
+                  id={'topic:' + topic}
+                  anchor={block.id + '--' + row.id}
+                  label="section"
+                  title={block.title + ' · ' + row.cells.slice(0, 2).join(' · ')}
+                />
+                {row.citations.map((c) => {
+                  const source = bundle.sources.get(c.source);
+                  return source ? (
+                    <p>
+                      {source.shortTitle ?? source.title} · {describeLocator(c.locator)}{' '}
+                      {source.url && (
+                        <a href={source.url} rel="noopener noreferrer" target="_blank">
+                          Original source
+                        </a>
+                      )}
+                    </p>
+                  ) : null;
+                })}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  </div>
+)}
+<script>
+  import '../scripts/reference-row-view';
+</script>
+<style>
+  [data-reference-row-hidden] {
+    display: none;
+  }
+  [data-reference-row-controls] select {
+    max-width: 100%;
+  }
+  @media print {
+    [data-reference-row-controls] {
+      display: none;
+    }
+  }
+  .table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .reference-evidence-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  .reference-evidence-table th,
+  .reference-evidence-table td {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    vertical-align: top;
+    min-width: 5rem;
+    overflow-wrap: anywhere;
+  }
+</style>

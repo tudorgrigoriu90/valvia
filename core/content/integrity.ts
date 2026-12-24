@@ -4,7 +4,7 @@ import type { SourceDocument } from '../../schema/generated/source';
 import type { TopicNode } from '../../schema/generated/topic';
 import { valuesOf, type Block } from '../values/topic-rules';
 import { checkFlowchart } from './flowchart';
-import { isProstheticEvidence } from '../sources/registry-rules';
+import { isProstheticEvidence, isReferenceEvidence } from '../sources/registry-rules';
 import type { PathSegment } from './yaml';
 
 export interface IntegrityFinding {
@@ -41,6 +41,16 @@ function citationPaths(block: Block, blockIndex: number): { source: string; path
       ];
     case 'algorithm-reference':
       return [{ source: block.citation.source, path: [...base, 'citation', 'source'] }];
+    case 'reference-note':
+    case 'reference-table':
+      return [
+        ...block.citations.map((c, index) => ({ source: c.source, path: [...base, 'citations', index, 'source'] })),
+        ...(block.type === 'reference-table'
+          ? block.rows.flatMap((row, i) =>
+              row.citations.map((c, j) => ({ source: c.source, path: [...base, 'rows', i, 'citations', j, 'source'] })),
+            )
+          : []),
+      ];
     case 'note':
       return block.citation === undefined
         ? []
@@ -206,6 +216,49 @@ export function checkIntegrity(
         }
       }
 
+      const reference = block.type === 'reference-note' || block.type === 'reference-table';
+      if (reference && topic.status === 'published')
+        findings.push({
+          topicId: topic.id,
+          path: ['status'],
+          rule: 'citation-reference',
+          message: 'Reference blocks require fresh clinical review; only draft presentation permitted',
+        });
+      if (block.type === 'reference-table') {
+        if (block.model?.zScoreReference && sources.get(block.model.zScoreReference)?.type !== 'z-score-dataset') {
+          findings.push({
+            topicId: topic.id,
+            path: ['blocks', blockIndex, 'model', 'zScoreReference'],
+            rule: 'value-reference',
+            message: 'Reference model zScoreReference must identify an eligible registered dataset',
+          });
+        }
+
+        const ids = new Set<string>();
+        for (const [i, row] of block.rows.entries()) {
+          if (
+            ids.has(row.id) ||
+            row.cells.length !== block.columns.length ||
+            (block.ageApplicability !== 'both' && row.ageGroup !== block.ageApplicability)
+          )
+            findings.push({
+              topicId: topic.id,
+              path: ['blocks', blockIndex, 'rows', i],
+              rule: 'value-reference',
+              message: 'Reference row ID, cell count or age scope mismatch',
+            });
+          ids.add(row.id);
+          for (const [j, c] of row.citations.entries())
+            for (const correction of sources.values())
+              if (correction.corrects === c.source && !row.citations.some((x) => x.source === correction.id))
+                findings.push({
+                  topicId: topic.id,
+                  path: ['blocks', blockIndex, 'rows', i, 'citations', j],
+                  rule: 'citation-reference',
+                  message: 'Reference row omits registered correction ' + correction.id,
+                });
+        }
+      }
       for (const citation of citationPaths(block, blockIndex)) {
         if (!sources.has(citation.source) && !invalid.sources.has(citation.source)) {
           findings.push({
@@ -216,6 +269,25 @@ export function checkIntegrity(
           });
         }
         const source = sources.get(citation.source);
+        if (source && isReferenceEvidence(source) && !reference)
+          findings.push({
+            topicId: topic.id,
+            path: citation.path,
+            rule: 'citation-reference',
+            message: 'Draft reference evidence is not permitted in clinical rules',
+          });
+        if (reference && source)
+          for (const correction of sources.values())
+            if (
+              correction.corrects === source.id &&
+              !citationPaths(block, blockIndex).some((c) => c.source === correction.id)
+            )
+              findings.push({
+                topicId: topic.id,
+                path: citation.path,
+                rule: 'citation-reference',
+                message: 'Reference omits registered correction ' + correction.id,
+              });
         if (source !== undefined && isProstheticEvidence(source)) {
           findings.push({
             topicId: topic.id,

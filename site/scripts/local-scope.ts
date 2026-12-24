@@ -45,7 +45,7 @@ export function revealLocalTarget(target: HTMLElement | null): boolean {
   const sectionArgs = url.searchParams.getAll('section');
   const ageArgs = url.searchParams.getAll('age');
   // A retired diagnostic row is a neutral contextual destination, not a population selection.
-  const retired = document.querySelector<HTMLElement>('#systemic-rv [data-retired-scope-context]');
+  const retired = document.querySelector<HTMLElement>('[data-retired-scope-context]');
   if (
     retired &&
     (sectionArgs[0] === 'systemic-rv' ||

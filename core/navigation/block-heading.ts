@@ -7,6 +7,8 @@ const DEFAULTS: Readonly<Record<LoadedBlock['type'], string>> = {
   'threshold-list': 'Thresholds',
   'criteria-checklist': 'Criteria',
   note: 'Note',
+  'reference-note': 'Reference context',
+  'reference-table': 'Reference data',
   'algorithm-reference': 'Algorithm',
   'parameter-glossary': 'Parameters and abbreviations',
   'prosthetic-catalogue': 'Prosthetic valves by model and size',

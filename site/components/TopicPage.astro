@@ -35,6 +35,7 @@ import { ageApplicabilityOf, blockAgeApplicability } from '../../core/population
 import { sortCategories } from '../../core/population/category';
 import { localPair, scopeLabel } from '../../core/population/local-scope';
 import LocalAgeControl from './LocalAgeControl.astro';
+import ReferenceEvidence from './ReferenceEvidence.astro';
 
 interface Props {
   topic: LoadedTopic;
@@ -180,12 +181,15 @@ const blockSocieties = new Map(
   ]),
 );
 const societiesAttr = (id: string): string | undefined => {
+  const block = blocks.find((candidate) => candidate.id === id);
+  if (block?.type === 'reference-note' || block?.type === 'reference-table') return 'reference';
   const groups = blockSocieties.get(id) ?? [];
   return groups.length === 0 ? undefined : groups.join(' ');
 };
 const SOCIETY_LABELS: Record<SocietyGroup, string> = { esc: 'ESC/EACVI', ase: 'ASE' };
 const shownUnder = (group: SocietyGroup): number =>
   blocks.filter((block) => {
+    if (block.type === 'reference-note' || block.type === 'reference-table') return false;
     const groups = blockSocieties.get(block.id) ?? [];
     return groups.length === 0 || groups.includes(group);
   }).length;
@@ -268,8 +272,10 @@ const reference = {
     )}
     {emptyUnder.map((group) => (
       <p class="society-empty" data-society-empty={group}>
-        No {SOCIETY_LABELS[group]} content on this page: its sections cite {group === 'esc' ? 'ASE' : 'ESC/EACVI'}{' '}
-        documents only.{' '}
+        No {SOCIETY_LABELS[group]} content on this page.{' '}
+        {blocks.some((b) => b.type === 'reference-note' || b.type === 'reference-table')
+          ? 'Draft reference sections are available under All sources.'
+          : 'Choose All to see other source sections.'}{' '}
         <button type="button" data-society-choice="all">
           Show all
         </button>
@@ -301,7 +307,9 @@ const reference = {
           id={block.id}
           aria-labelledby={`${block.id}-heading`}
           data-categories={categories.length > 0 ? categories.join(' ') : undefined}
-          data-societies={societiesAttr(block.id)}
+          data-societies={
+            block.type === 'reference-note' || block.type === 'reference-table' ? 'reference' : societiesAttr(block.id)
+          }
           data-age-scope={age}
           data-local-age-group={paired ? block.id : undefined}
         >
@@ -314,11 +322,32 @@ const reference = {
             {heading}
           </h2>
           <p class="scope-label" data-scope-label data-pagefind-ignore>
-            {paired ? 'Separate adult and paediatric datasets' : scopeLabel(age)}
+            {paired ? 'Select population for this section' : scopeLabel(age)}
             {categories.includes('TEE') && ' · TEE content'}
             {categories.includes('stress') && ' · Stress echo content'}
           </p>
           {paired && <LocalAgeControl group={block.id} />}
+          {topic.id === 'patent-foramen-ovale' && block.id === 'asa' && (
+            <div data-retired-scope-context data-pagefind-ignore>
+              {[
+                'p-atrial-septal-excursion',
+                'p-atrial-septal-total-excursion',
+                'asa--atrial-septal-excursion--2',
+                'asa--atrial-septal-total-excursion--4',
+              ].map((id) => (
+                <span id={id}></span>
+              ))}
+              <a href="#pfo-shunt">View repair anatomy</a>
+              <details id="asa-adult-evidence" data-retired-adult-evidence>
+                <summary>View adult evidence</summary>
+                <p class="note">
+                  ASE 2015 p. 917 describes one-sided excursion &gt;10 mm or total excursion &gt;15 mm. The narrative
+                  and illustration use different inclusive wording; at exactly 10 or 15 mm do not silently decide the
+                  definition. Adult morphology only, not a closure criterion.
+                </p>
+              </details>
+            </div>
+          )}
           {topic.id === 'transposition' && block.id === 'systemic-rv' && (
             <div data-retired-scope-context data-pagefind-ignore>
               {[
@@ -387,6 +416,9 @@ const reference = {
             <ThresholdList topic={topic.id} block={block} label={heading} differing={differing} anchors={anchors} />
           )}
           {block.type === 'criteria-checklist' && <CriteriaChecklist block={block} />}
+          {(block.type === 'reference-note' || block.type === 'reference-table') && (
+            <ReferenceEvidence block={block} topic={topic.id} />
+          )}
           {block.type === 'note' && <StructuredNote topicId={topic.id} blockId={block.id} text={block.text} />}
           {block.type === 'algorithm-reference' && <AlgorithmReference block={block} reviewed={review.reviewed} />}
           {block.type === 'parameter-glossary' && <ParameterGlossary />}

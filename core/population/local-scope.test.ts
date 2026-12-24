@@ -12,7 +12,6 @@ describe('contextual population scopes', () => {
     expect(pairs.sort()).toEqual([
       'atrial-septal-defect/rims',
       'atrial-septal-defect/small-asd',
-      'patent-foramen-ovale/asa',
       'repaired-tetralogy-of-fallot/cmr-surveillance',
       'repaired-tetralogy-of-fallot/rvot-obstruction',
       'repaired-tetralogy-of-fallot/severe-pr',

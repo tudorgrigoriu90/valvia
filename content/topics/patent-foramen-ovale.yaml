@@ -6,76 +6,25 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 3
 population: both
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 blocks:
   - id: asa
-    type: threshold-list
-    tag: CRIT
+    type: note
+    ageApplicability: both
+    tag: METH
     title: Atrial septal aneurysm
-    values:
-      - parameter: atrial-septal-excursion
-        context: diagnostic-criterion
-        operator: '>'
-        value: 10
-        unit: mm
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - 'Excursion of septal tissue from the plane of the atrial septum into one atrium; or a total excursion > 15 mm.'
-        citation:
-          source: ase-2015-asd-pfo
-          locator:
-            page: '917'
-      - parameter: atrial-septal-excursion
-        context: diagnostic-criterion
-        operator: '>'
-        value: 10
-        unit: mm
-        modality: Echo
-        population:
-          ageGroup: paediatric
-        caveats:
-          - 'Excursion of septal tissue from the plane of the atrial septum into one atrium; or a total excursion > 15 mm.'
-        citation:
-          source: ase-2015-asd-pfo
-          locator:
-            page: '917'
-      - parameter: atrial-septal-total-excursion
-        context: diagnostic-criterion
-        operator: '>'
-        value: 15
-        unit: mm
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - Total excursion (right and left).
-        citation:
-          source: ase-2015-asd-pfo
-          locator:
-            page: '917'
-      - parameter: atrial-septal-total-excursion
-        context: diagnostic-criterion
-        operator: '>'
-        value: 15
-        unit: mm
-        modality: Echo
-        population:
-          ageGroup: paediatric
-        caveats:
-          - Total excursion (right and left).
-        citation:
-          source: ase-2015-asd-pfo
-          locator:
-            page: '917'
+    text: Paediatric numerical criteria are unavailable. Assess septal morphology and mobility with appropriate views; adult descriptive excursion definitions are not validated paediatric closure criteria.
+    citation:
+      source: ase-2015-asd-pfo
+      locator:
+        page: '917'
   - id: pfo-shunt
     type: note
     ageApplicability: both
     tag: METH
     title: PFO communication and shunt assessment
-    text: A PFO is a flap/tunnel communication; an atrial septal aneurysm is a distinct associated finding. Ensure dense RA opacification and effective Valsalva release with leftward septal shift. Record whether bubbles traverse the septum or arrive through pulmonary veins; early passage within three cycles supports intracardiac transit, whereas delayed opacification may reflect intrapulmonary passage. Poor filling or provocation does not exclude a shunt. Distinguish one-sided displacement >10 mm from total excursion >15 mm.
+    text: A PFO is a flap/tunnel communication; an atrial septal aneurysm is a distinct associated finding. Ensure dense RA opacification and effective Valsalva release with leftward septal shift. Record whether bubbles traverse the septum or arrive through pulmonary veins; early passage within three cycles supports intracardiac transit, whereas delayed opacification may reflect intrapulmonary passage. Poor filling or provocation does not exclude a shunt. Assess one-sided displacement separately from total excursion. Do not extrapolate adult measurements to children.
     citation:
       source: ase-2015-asd-pfo
       locator:

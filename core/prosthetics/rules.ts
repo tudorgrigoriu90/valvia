@@ -7,7 +7,7 @@ import type { Parameter } from '../../schema/generated/parameter';
 import type { ProstheticValve } from '../../schema/generated/prosthetic';
 import type { SourceDocument } from '../../schema/generated/source';
 import type { PathSegment } from '../content/yaml';
-import { isProstheticEvidence } from '../sources/registry-rules';
+import { isProstheticEvidence, isReferenceEvidence } from '../sources/registry-rules';
 import { allowedUnits, isUnitAllowed } from '../units/units';
 import { checkValueModality } from '../values/modality';
 import { CAN_BE_NEGATIVE } from '../values/topic-rules';
@@ -61,6 +61,12 @@ export function checkProsthetic(
         add(['citation', 'source'], 'citation-reference', `unknown source '${source}'`);
       }
       const registered = sources.get(source);
+      if (registered !== undefined && isReferenceEvidence(registered))
+        add(
+          ['citation', 'source'],
+          'citation-reference',
+          'Draft reference evidence is not a prosthetic catalogue source',
+        );
       if (registered !== undefined && isProstheticEvidence(registered)) {
         if (value.studyObservation === undefined || value.setting === undefined || value.statistic === 'threshold') {
           add(

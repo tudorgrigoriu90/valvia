@@ -67,15 +67,24 @@ describe('validateContentFile(source)', () => {
       'url: http://www.escardio.org',
       "url must be an https URL (got 'http://www.escardio.org')",
     ],
-    ['year: 2025', 'year: 1890', 'year must be >= 1990'],
     ['issuers: [ESC, EACTS]', 'issuers: []', 'issuers must NOT have fewer than 1 items'],
     ['issuers: [ESC, EACTS]', 'issuers: [esc]', "issuers[0] must be an upper-case acronym such as ESC (got 'esc')"],
     [
       'type: guideline',
       'type: blog',
-      "type must be one of: guideline, recommendation, consensus-statement, position-statement, focused-update, standardized-definitions, z-score-dataset, prosthetic-primary-study, prosthetic-manufacturer-ifu (got 'blog')",
+      "type must be one of: guideline, recommendation, consensus-statement, position-statement, focused-update, standardized-definitions, z-score-dataset, prosthetic-primary-study, prosthetic-manufacturer-ifu, reference-study, observational-study, external-guidance, technical-method, historical-reference, correction (got 'blog')",
     ],
   ])('rejects %s replaced by %s', (from, to, message) => {
     expect(validate(VALID_SOURCE.replace(from, to)).problems).toEqual([expect.objectContaining({ message })]);
   });
+});
+
+it('rejects pre-1900 sources and limits older source records to historical references', () => {
+  expect(validate(VALID_SOURCE.replace('year: 2025', 'year: 1890')).problems.map((p) => p.message)).toEqual([
+    "type must be 'historical-reference' (got 'guideline')",
+    'year must be >= 1900',
+  ]);
+  expect(validate(VALID_SOURCE.replace('year: 2025', 'year: 1978')).problems.map((p) => p.message)).toContain(
+    "type must be 'historical-reference' (got 'guideline')",
+  );
 });

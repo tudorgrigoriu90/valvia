@@ -193,3 +193,37 @@ describe('prosthetic source exception', () => {
     );
   });
 });
+
+describe('draft reference sources are separate from society guidance', () => {
+  it('permits a scoped draft reference but not as a society citedBy or replacement', () => {
+    const ex = source({ id: 'ex', type: 'external-guidance', issuers: ['ASE'], reviewStatus: 'draft' });
+    expect(checkSourceRegistry([ex])).toEqual([]);
+    expect(
+      checkSourceRegistry([ex, source({ id: 'z', type: 'z-score-dataset', citedBy: ['ex'] })]).some(
+        (f) => f.rule === 'source-allowlist',
+      ),
+    ).toBe(true);
+    expect(
+      checkSourceRegistry([ex, source({ id: 'old', status: 'superseded', supersededBy: 'ex' })]).some(
+        (f) => f.rule === 'source-supersession',
+      ),
+    ).toBe(true);
+  });
+  it('rejects duplicate DOI across editions and orphan/self corrections', () => {
+    const a = source({ id: 'a', doi: '10.1234/abc' });
+    const b = source({ id: 'b', doi: '10.1234/ABC' });
+    expect(checkSourceRegistry([a, b]).some((f) => f.rule === 'duplicate-id')).toBe(true);
+    expect(checkSourceRegistry([a, a]).some((f) => f.rule === 'duplicate-id')).toBe(true);
+    expect(
+      checkSourceRegistry([source({ id: 'c', type: 'correction', corrects: 'c' })]).some(
+        (f) => f.rule === 'source-reference',
+      ),
+    ).toBe(true);
+    expect(
+      checkSourceRegistry([source({ id: 'c', type: 'correction', corrects: 'missing' })]).some(
+        (f) => f.rule === 'source-reference',
+      ),
+    ).toBe(true);
+    expect(checkSourceRegistry([a, source({ id: 'c', type: 'correction', corrects: 'a' })])).toEqual([]);
+  });
+});
