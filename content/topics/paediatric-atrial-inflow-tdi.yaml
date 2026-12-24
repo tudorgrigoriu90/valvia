@@ -7,6 +7,11 @@ order: 9
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric atrial size
+  - LAA atrial area
+  - tissue Doppler imaging
+  - TDI
 blocks:
   - id: atrial-inflow-acquisition
     type: reference-note

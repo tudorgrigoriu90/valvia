@@ -7,8 +7,18 @@ order: 9
 population: both
 wave: W2
 status: draft
+synonyms:
+  - TGA
+  - ASO arterial switch
+  - arterial switch operation
+  - Jatene
+  - Mustard
+  - Senning
+  - ccTGA
+  - double discordance
+  - Rastelli
 lastReviewed: '2026-12-23'
-seeAlso: [congenital-residual-lesions]
+seeAlso: [congenital-residual-lesions, achd-systemic-right-ventricle, achd-arterial-switch-rastelli]
 blocks:
   - id: after-arterial-switch
     type: threshold-list

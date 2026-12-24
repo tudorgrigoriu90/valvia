@@ -7,6 +7,10 @@ order: 25
 population: both
 wave: W2
 status: draft
+synonyms:
+  - LCA
+  - left coronary artery
+  - anomalous coronary origin
 seeAlso:
   - congenital-residual-lesions
 blocks:

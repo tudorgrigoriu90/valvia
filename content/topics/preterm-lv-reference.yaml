@@ -7,6 +7,15 @@ order: 8
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - preterm M-mode
+  - LVEDD
+  - LVESD
+  - IVSd
+  - LVST
+  - PWT
+  - LVPWd
+  - scan weight
 seeAlso:
   - paediatric-normal-dimensions
 blocks:

@@ -7,6 +7,11 @@ order: 10
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric aortopathy
+  - aortic root
+  - SoV
+  - sinus of Valsalva
 blocks:
   - id: aortic-age-boundary
     type: reference-note

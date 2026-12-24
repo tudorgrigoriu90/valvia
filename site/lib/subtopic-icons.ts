@@ -404,6 +404,25 @@ const directories: readonly (readonly [string, readonly (readonly [string, Glyph
       ['tricuspid-stenosis-grading', 'narrow'],
     ],
   ],
+  [
+    'adult-congenital-heart-disease',
+    [
+      ['achd-circulation-and-stage', 'grades'],
+      ['achd-shunts-and-pulmonary-vascular-disease', 'gauge'],
+      ['achd-asd-papvc', 'septum'],
+      ['achd-vsd-pda-avsd', 'pair'],
+      ['achd-bav-left-heart-obstruction', 'valve'],
+      ['achd-coarctation', 'aorta'],
+      ['achd-pulmonary-valve-and-ebstein', 'outlet'],
+      ['achd-repaired-tof-conduits', 'patch'],
+      ['achd-systemic-right-ventricle', 'rv'],
+      ['achd-arterial-switch-rastelli', 'crossing'],
+      ['achd-fontan', 'returnFlow'],
+      ['achd-coronaries-cyanosis-eisenmenger', 'vessel'],
+      ['achd-transition-rhythm-infection-pregnancy', 'rhythm'],
+      ['achd-surveillance', 'calendar'],
+    ],
+  ],
 ];
 
 const enabled = new Set<string>();

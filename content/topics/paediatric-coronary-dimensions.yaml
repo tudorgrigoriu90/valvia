@@ -7,6 +7,10 @@ order: 11
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric coronary dimensions
+  - LCA
+  - left coronary artery
 blocks:
   - id: coronary-anatomy
     type: reference-note

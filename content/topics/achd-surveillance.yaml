@@ -1,0 +1,533 @@
+id: achd-surveillance
+ref: '17.14'
+slug: achd-surveillance
+title: Surveillance by lesion, modality and source
+parent: adult-congenital-heart-disease
+order: 13
+population: adult
+wave: W2
+status: draft
+seeAlso:
+  - achd-circulation-and-stage
+blocks:
+  - id: us-stage-surveillance
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Surveillance by lesion, modality and source
+    context: US physiological stages and exact lesion table, stable outpatient context
+      only.
+    text: Source N/A does not mean discharge. Stage A following complex repair or stage
+      C with Eisenmenger requires reconciliation (classification lists Eisenmenger stage
+      D). Symptoms, new arrhythmia, cyanosis, heart failure, infection or incomplete
+      anatomy override stable timing. ESC source-specific intervals remain distinct
+      from US; repaired TOF and complex repairs generally need specialist continuing
+      review. No patient input or calculated interval.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: Tables 4–5, lesion tables
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.1–4.16
+  - id: us-stage-source-intervals
+    type: reference-table
+    tag: METH
+    ageApplicability: adult
+    title: US 2025 adult routine surveillance
+    context: 'Each cell: clinician / ECG / TTE in months. N/A means source stage not
+      applicable, never discharge. No automated timing.'
+    columns:
+      - US table · lesion
+      - Stage A
+      - Stage B
+      - Stage C
+      - Stage D
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: Lesion-specific tables
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+    rows:
+      - id: us-table-12
+        cells:
+          - 12 · ASD
+          - 36–60 / 36–60 / 36–60
+          - 12–24 / 12–24 / 12–24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '12'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-14
+        cells:
+          - 14 · VSD
+          - 36–60 / 36–60 / 36–60
+          - 12–60 / 12–60 / 12–60
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '14'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Selected stage A spontaneous/infant
+          closure without sequelae may be discharged or as-needed; stable insignificant
+          B with normal dimensions and no PH may permit 36–60 months.
+      - id: us-table-15
+        cells:
+          - 15 · AVSD
+          - 24–36 / 24–36 / 24–36
+          - 12–24 / 12–24 / 12–24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '15'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-17
+        cells:
+          - 17 · Anomalous PV connection
+          - 36–60 / 36–60 / 36–60
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '17'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-18
+        cells:
+          - 18 · PDA
+          - 36–60 / 36–60 / 36–60
+          - 12–60 / 12–60 / 12–60
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '18'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Selected stage A spontaneous/infant
+          closure without sequelae may be discharged or as-needed; stable insignificant
+          B with normal dimensions and no PH may permit 36–60 months.
+      - id: us-table-19
+        cells:
+          - 19 · Cor triatriatum sinister
+          - 36–60 / 36–60 / 36–60
+          - 12–24 / 12–24 / 12–24
+          - 6–12 / 6–12 / 12
+          - 3–6 / 3–6 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '19'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-20
+        cells:
+          - 20 · Congenital MS
+          - 36–60 / 36–60 / 36–60
+          - 12–24 / 12–24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '20'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-21
+        cells:
+          - 21 · Subaortic stenosis
+          - 36 / 36 / 36
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '21'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-23
+        cells:
+          - 23 · Supravalvar AS
+          - 24 / 24 / 24
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '23'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Selected echo may be deferred
+          if covered by CMR for the same clinical question; no blanket substitution.
+      - id: us-table-24
+        cells:
+          - 24 · Coarctation
+          - 24 / 24 / 24
+          - 24 / 24 / 24
+          - 12 / 12 / 12
+          - 6 / 6 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '24'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-26
+        cells:
+          - 26 · Ebstein anomaly
+          - 12–24 / 12–24 / 12–24
+          - 12 / 12 / 12–24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '26'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Selected echo may be deferred
+          if covered by CMR for the same clinical question; no blanket substitution.
+      - id: us-table-28
+        cells:
+          - 28 · Valvar PS
+          - 36–60 / 36–60 / 36–60
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '28'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-29
+        cells:
+          - 29 · Isolated PR after treated PS
+          - 36–60 / 36–60 / 36–60
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '29'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-30
+        cells:
+          - 30 · DCRV
+          - 24–36 / 24–36 / 24–36
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '30'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-31
+        cells:
+          - 31 · Isolated branch stenosis
+          - 24–36 / 24–36 / 24–36
+          - 24 / 24 / 24
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '31'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-34
+        cells:
+          - 34 · Repaired TOF
+          - 12–24 / 24 / 24
+          - 12–24 / 12–24 / 12–24
+          - 12 / 12 / 12
+          - 3–6 / 12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '34'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-35
+        cells:
+          - 35 · RV–PA conduit
+          - N/A
+          - 12 / 12 / 12
+          - 6–12 / 12 / 12
+          - 3–6 / 12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '35'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-36
+        cells:
+          - 36 · d-TGA atrial switch
+          - N/A
+          - 12–24 / 12–24 / 12–24
+          - 12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '36'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-37
+        cells:
+          - 37 · d-TGA arterial switch
+          - 12–24 / 12–24 / 12–24
+          - 12 / 12–24 / 12–24
+          - 6–12 / 12 / 12
+          - 3–6 / 6 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '37'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Selected echo may be deferred
+          if covered by CMR for the same clinical question; no blanket substitution.
+      - id: us-table-38
+        cells:
+          - 38 · d-TGA Rastelli
+          - N/A
+          - 12–24 / 12–24 / 12–24
+          - 12 / 12 / 12
+          - 3–6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '38'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-39
+        cells:
+          - 39 · ccTGA
+          - N/A
+          - 12 / 12 / 12
+          - 12 / 12 / 12
+          - 6 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '39'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-40
+        cells:
+          - 40 · Common trunk
+          - N/A
+          - 12 / 12 / 12
+          - 3–6 / 6–12 / 6–12
+          - 3–6 / 6–12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '40'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-42
+        cells:
+          - 42 · Fontan
+          - N/A
+          - 12 / 12 / 12
+          - 6–12 / 6–12 / 12
+          - 3–6 / 6–12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '42'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+      - id: us-table-44
+        cells:
+          - 44 · Eisenmenger
+          - N/A
+          - N/A
+          - 6–12 / 6–12 / 12
+          - 3–6 / 6–12 / 6–12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '44'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals. Source Table 44 lists
+          C and D; classification lists Eisenmenger stage D, reconcile before selecting.
+      - id: us-table-45
+        cells:
+          - 45 · AAOCA
+          - 24–36 / 24–36 / 24–36
+          - 12 / 12 / 24
+          - 12 / 12 / 12
+          - 12 / 12 / 12
+        citations:
+          - source: acc-aha-2025-achd
+            locator:
+              table: '45'
+          - source: acc-aha-2026-achd-correction
+            locator:
+              section: Correction
+        ageGroup: adult
+        evidenceType: reported
+        scope: Adult stable outpatient follow-up, exact repair and physiological stage.
+          Symptoms and new findings override routine intervals.
+  - id: operation-specific-cross-sectional
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Operation-specific cross-sectional surveillance
+    context: Source context only; not a scheduling calculator.
+    text: TOF CMR 3–5 years normal function/at most mild PR, 2–3 with dysfunction/moderate
+      PR. Atrial switch CMR/CPET 3–5 years normal/mild systemic RV and no important
+      lesion, otherwise 1–3. Arterial switch <5 cm and ≤mild branch disease 3–5, >5
+      or ≥moderate branch stenosis 1–2; exact 5 requires review. Rastelli without important
+      conduit lesion 3–5 otherwise 1–3. ccTGA less than moderate dysfunction/TR 3–5
+      otherwise 1–3. Urgent or progressive findings override timing.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.3.5, 4.4.1–4.4.2
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction

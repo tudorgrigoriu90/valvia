@@ -1,0 +1,38 @@
+id: achd-circulation-and-stage
+ref: '17.1'
+slug: achd-circulation-and-stage
+title: Establish the circulation and physiological stage
+parent: adult-congenital-heart-disease
+order: 0
+population: adult
+wave: W2
+status: draft
+seeAlso:
+  - segmental-approach-and-nomenclature
+  - achd-surveillance
+blocks:
+  - id: physiological-stage
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Establish the circulation and physiological stage
+    context: Anatomical complexity I–III and physiological stage A–D are independent.
+    text:
+      Document original anatomy, operation(s), actual ventricular role, venous pathways, residual shunts and valve/conduit
+      details. Assess symptoms and CPET trend, saturation, pressures, rhythm, ventricular function and haemodynamic
+      residua. Unknown stage or complex repair discrepancy requires specialist assessment. New cyanosis, instability,
+      syncope, acute chest pain, sustained arrhythmia or suspected infection requires urgent assessment, not routine
+      surveillance.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: Tables 4–5
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 3.2–3.5
+      - source: eacvi-2018-achd-multimodality
+        locator:
+          section: General imaging

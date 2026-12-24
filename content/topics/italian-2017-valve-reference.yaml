@@ -13,7 +13,7 @@ blocks:
     tag: METH
     ageApplicability: paediatric
     title: 2017 Italian permitted coefficients
-    context: Native mm, residual SD on log scale; three landmarks held, no computation.
+    context: Native mm with log-scale residual SD. Cohort described as age 0–17 years (printed label; exact upper age boundary not inferred), 1,151 children, Haycock BSA 0.12–2.12 m². Only seven below 0.15 m²; not independent replication of the earlier Italian cohort. Three landmark mappings held; no computation.
     columns:
       - Source ID
       - Measurement
@@ -268,7 +268,7 @@ blocks:
     model:
       id: italian-2017
       edition: Cantinotti 2017 Table 4
-      bsaMethod: Source-specific BSA, native mm
+      bsaMethod: Haycock; observed cohort 0.12–2.12 m²; raw native mm
       transform: Natural log of raw measure and BSA
       dispersion: Residual SD on log scale
       precision: Three landmark mappings held, no computation

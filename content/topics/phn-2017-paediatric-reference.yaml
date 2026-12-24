@@ -7,6 +7,17 @@ order: 6
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric heart network
+  - PHN
+  - LVEDD
+  - 2D PSAX
+  - IVSd
+  - LVST
+  - PWT
+  - LVPWd
+  - SoV
+  - sinus of Valsalva
 seeAlso:
   - paediatric-normal-dimensions
 blocks:
@@ -264,8 +275,7 @@ blocks:
     tag: METH
     ageApplicability: paediatric
     title: PHN 2017 source coefficients
-    context: Healthy cohort; indexed mean and SD after BSA power, native raw unit. No
-      clinical calculation or extrapolation. Match exact view/site and phase.
+    context: Healthy paediatric 2D reference through age 18 (3,215 analysable studies); observed Haycock BSA 0.16–2.67 m² is a whole-cohort bound, not a row eligibility guarantee. Available % denotes each measurement fraction. No extrapolation or clinical calculation.
     columns:
       - Source ID
       - Site or derivation
@@ -300,9 +310,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: mvlat
         cells:
           - MVLAT
@@ -321,9 +329,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: mva
         cells:
           - MVA
@@ -342,9 +348,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm². AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: tvap
         cells:
           - TVAP
@@ -363,9 +367,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: tvlat
         cells:
           - TVLAT
@@ -384,9 +386,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: tva
         cells:
           - TVA
@@ -405,9 +405,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm². AV annulus at maximal diastolic leaflet excursion, hinge to hinge; area is annulus geometry, not stenotic orifice. No reconstructed anatomy or extrapolated model claim.
       - id: ann
         cells:
           - ANN
@@ -426,9 +424,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. PLAX perpendicular maximal systolic expansion; annulus at leaflet insertion and sinuses/STJ/ascending inner edges are distinct. No reconstructed anatomy or extrapolated model claim.
       - id: root
         cells:
           - ROOT
@@ -447,9 +443,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. PLAX perpendicular maximal systolic expansion; annulus at leaflet insertion and sinuses/STJ/ascending inner edges are distinct. No reconstructed anatomy or extrapolated model claim.
       - id: stj
         cells:
           - STJ
@@ -468,9 +462,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. PLAX perpendicular maximal systolic expansion; annulus at leaflet insertion and sinuses/STJ/ascending inner edges are distinct. No reconstructed anatomy or extrapolated model claim.
       - id: aao
         cells:
           - AAO
@@ -489,9 +481,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. PLAX perpendicular maximal systolic expansion; annulus at leaflet insertion and sinuses/STJ/ascending inner edges are distinct. No reconstructed anatomy or extrapolated model claim.
       - id: archprox
         cells:
           - ARCHPROX
@@ -510,9 +500,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Suprasternal long axis, maximal systolic inner diameter; preserve named arch segment and branching variants. No reconstructed anatomy or extrapolated model claim.
       - id: archdist
         cells:
           - ARCHDIST
@@ -531,9 +519,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Suprasternal long axis, maximal systolic inner diameter; preserve named arch segment and branching variants. No reconstructed anatomy or extrapolated model claim.
       - id: isth
         cells:
           - ISTH
@@ -552,9 +538,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Suprasternal long axis, maximal systolic inner diameter; preserve named arch segment and branching variants. No reconstructed anatomy or extrapolated model claim.
       - id: lmca
         cells:
           - LMCA
@@ -573,9 +557,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw mm. PSAX targeted proximal internal coronary lumen, record phase; avoid ostial flare or branch point. No reconstructed anatomy or extrapolated model claim.
       - id: lad
         cells:
           - LAD
@@ -594,9 +576,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw mm. PSAX targeted proximal internal coronary lumen, record phase; avoid ostial flare or branch point. No reconstructed anatomy or extrapolated model claim.
       - id: rca
         cells:
           - RCA
@@ -615,9 +595,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw mm. PSAX targeted proximal internal coronary lumen, record phase; avoid ostial flare or branch point. No reconstructed anatomy or extrapolated model claim.
       - id: pvsax
         cells:
           - PVSAX
@@ -636,9 +614,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Maximal systolic diameter; annulus hinge to hinge, arterial lumen inner to inner; named view and segment required. No reconstructed anatomy or extrapolated model claim.
       - id: pvlax
         cells:
           - PVLAX
@@ -657,9 +633,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Maximal systolic diameter; annulus hinge to hinge, arterial lumen inner to inner; named view and segment required. No reconstructed anatomy or extrapolated model claim.
       - id: mpa
         cells:
           - MPA
@@ -678,9 +652,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Maximal systolic diameter; annulus hinge to hinge, arterial lumen inner to inner; named view and segment required. No reconstructed anatomy or extrapolated model claim.
       - id: rpa
         cells:
           - RPA
@@ -699,9 +671,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Maximal systolic diameter; annulus hinge to hinge, arterial lumen inner to inner; named view and segment required. No reconstructed anatomy or extrapolated model claim.
       - id: lpa
         cells:
           - LPA
@@ -720,9 +690,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. Maximal systolic diameter; annulus hinge to hinge, arterial lumen inner to inner; named view and segment required. No reconstructed anatomy or extrapolated model claim.
       - id: lvedd
         cells:
           - LVEDD
@@ -741,9 +709,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvpwt
         cells:
           - LVPWT
@@ -762,9 +728,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvst
         cells:
           - LVST
@@ -783,9 +747,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvedl
         cells:
           - LVEDL
@@ -804,9 +766,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvedlepi
         cells:
           - LVEDLEPI
@@ -825,9 +785,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lveda
         cells:
           - LVEDA
@@ -846,9 +804,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm². LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvedaepi
         cells:
           - LVEDAEPI
@@ -867,9 +823,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw cm². LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvedv
         cells:
           - LVEDV
@@ -888,9 +842,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw mL. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvedvepi
         cells:
           - LVEDVEPI
@@ -909,9 +861,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw mL. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvm
         cells:
           - LVM
@@ -930,9 +880,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw g. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvmtv
         cells:
           - LVMTV
@@ -951,9 +899,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw g/mL. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvttd
         cells:
           - LVTTD
@@ -972,9 +918,7 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw 1. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
       - id: lvsi
         cells:
           - LVSI
@@ -993,15 +937,13 @@ blocks:
               section: First coefficient table
         ageGroup: paediatric
         evidenceType: reported
-        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
-          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
-          coronary internal proximal lumen in mm. Haycock BSA.
+        scope: PHN 2017, healthy paediatric 2D cohort; Haycock BSA 0.16–2.67 m² whole-cohort only; raw 1. LV end diastole; matching 2D PSAX dimension/area and A4C length where relevant; separate endocardial and epicardial contours. No reconstructed anatomy or extrapolated model claim.
     model:
       id: phn-2017
       edition: PHN 2017 Table 2
-      bsaMethod: Haycock; cm, kg
+      bsaMethod: Haycock; height cm, weight kg; observed cohort 0.16–2.67 m²
       transform: Raw value / BSA^exponent
       dispersion: Indexed SD; raw native unit
-      precision: Exact printed parameters, no interpolation
+      precision: Exact printed parameters; cohort bounds do not establish segment coverage; no interpolation
       calculationEnabled: false
       zScoreReference: phn-2017-echo-z-scores

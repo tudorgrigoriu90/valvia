@@ -1,0 +1,43 @@
+id: achd-arterial-switch-rastelli
+ref: '17.10'
+slug: achd-arterial-switch-rastelli
+title: Arterial switch, Rastelli, DORV and common trunk
+parent: adult-congenital-heart-disease
+order: 9
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - TGA
+  - ASO arterial switch
+  - arterial switch operation
+  - Jatene
+  - Rastelli
+  - DORV
+  - common arterial trunk
+  - truncus
+seeAlso:
+  - transposition
+  - double-outlet-and-common-trunk
+  - congenital-residual-lesions
+blocks:
+  - id: operation-specific
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Arterial switch, Rastelli, DORV and common trunk
+    context: Actual repair determines surveillance.
+    text: 'Arterial switch has systemic LV, transferred coronaries, neoaortic valve/root and branch PAs after Lecompte.
+      Rastelli: intracardiac tunnel and RV–PA conduit. DORV and common trunk: repair-specific tunnel, residual shunt
+      and valve/conduit. New regional dysfunction, arrhythmia, symptoms or poor depiction requires additional imaging;
+      do not apply systemic RV framework.'
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.4.1.2–4.4.1.3
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: '4.12'

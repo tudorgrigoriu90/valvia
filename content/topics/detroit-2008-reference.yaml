@@ -7,6 +7,16 @@ order: 21
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - Detroit M-mode
+  - LVIDd
+  - LVIDs
+  - LVEDD
+  - LVESD
+  - IVSd
+  - LVST
+  - PWT
+  - LVPWd
 blocks:
   - id: detroit-historical-coefficients
     type: reference-table

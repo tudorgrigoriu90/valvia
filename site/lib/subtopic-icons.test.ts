@@ -13,11 +13,11 @@ const pilot = navigation.visibleChildren('infective-endocarditis');
 
 describe('subtopic pictogram rollout (CH-147)', () => {
   it('covers exactly every primary directory and direct destination including all populations', () => {
-    expect(directories).toHaveLength(31);
+    expect(directories).toHaveLength(32);
     expect([...SUBTOPIC_PARENTS].sort()).toEqual(directories.map(({ parent }) => parent.id).sort());
     const childIds = directories.flatMap(({ children }) => children.map(({ id }) => id));
-    expect(childIds).toHaveLength(165);
-    expect(new Set(childIds).size).toBe(165);
+    expect(childIds).toHaveLength(179);
+    expect(new Set(childIds).size).toBe(179);
     expect([...SUBTOPIC_ART.keys()].sort()).toEqual(childIds.sort());
     expect(new Set(SUBTOPIC_ART.values()).size).toBe(74);
   });

@@ -1,0 +1,44 @@
+id: achd-systemic-right-ventricle
+ref: '17.9'
+slug: achd-systemic-right-ventricle
+title: Systemic RV, atrial switch and ccTGA
+parent: adult-congenital-heart-disease
+order: 8
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - TGA
+  - Mustard
+  - Senning
+  - ccTGA
+  - double discordance
+  - atrial switch
+seeAlso:
+  - transposition
+blocks:
+  - id: systemic-rv-role
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Systemic RV, atrial switch and ccTGA
+    context: Adult actual systemic RV only, not arterial or double switch systemic LV.
+    text: After Mustard/Senning assess both baffle limbs, pulmonary venous baffle, obstruction, leaks, collaterals
+      and leads. Negative arm injection can miss inferior baffle leak; qualified lower-body contrast assessment when
+      exclusion matters. CMR adds flows and volumes but can miss a small leak. Adult FAC <33% was associated with
+      CMR RVEF <50% in 37 adults; specificity limited. Not a diagnostic criterion or general RV reference. GLS performance
+      claim withheld. Severe systemic TR warrants timely specialist review; ESC >40% and ≤40% RVEF distinguish settings,
+      US uses normal/mildly impaired function wording. Double switch changes actual ventricular role.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.4.1–4.4.2
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.12–4.13
+      - source: khattab-2013-atrial-switch-rv
+        locator:
+          section: Abstract

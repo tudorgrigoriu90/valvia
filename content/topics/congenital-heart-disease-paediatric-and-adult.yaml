@@ -7,3 +7,7 @@ order: 7
 population: both
 wave: W2
 status: draft
+synonyms:
+  - CHD
+  - pediatric congenital heart disease
+seeAlso: [adult-congenital-heart-disease]

@@ -15,7 +15,7 @@ blocks:
     title: Dijkema correction and hold
     context: Original and corrected source records; all four polynomial models held.
     text:
-      Use exact segment anatomy and birth-weight strata. The official correction to Table 3 requires visual verification
+      Use exact segment anatomy and birth-weight strata, day-2 maximal systolic suprasternal long-axis diameters in mm. Observed birth-weight span 530–2,750 g; cohort gestation 24.3–31.9 weeks. The correction to Table 3 requires visual verification
       of full precision before any computation. Descriptive observations remain distinct.
     citations:
       - source: dijkema-2017-preterm-arch

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { abbreviationContext } from '../lib/search-abbreviations';
 import { requestedSize, resultCountLabel, toResultItems, withoutSize, matchesExcerpt, rankItems } from './search-model';
 
 describe('toResultItems (TS-04.4.2)', () => {
@@ -231,4 +232,13 @@ it('recognizes child LVEDD aliases without selecting a method, while LVESD remai
   for (const query of ['LVEDD', 'LVIDd', 'Children LVEDD', 'LV end-diastolic diameter'])
     expect(toResultItems(data, query)[0]?.url).toMatch(/#lvedd-method$/);
   expect(toResultItems(data, 'LVIDs')[0]?.url).not.toContain('#');
+});
+
+it('explains ambiguous congenital abbreviations without choosing a reference', () => {
+  expect(abbreviationContext['data-abbr-pvr']).toContain('pulmonary valve replacement');
+  expect(abbreviationContext['data-abbr-aso']).toContain('atrial septal occluder');
+  expect(abbreviationContext['data-abbr-laa']).toContain('left atrial area');
+  expect(abbreviationContext['data-abbr-lca']).toContain('left carotid artery');
+  expect(abbreviationContext['data-abbr-rvot']).toContain('branch pulmonary artery');
+  expect(Object.hasOwn(abbreviationContext, 'data-abbr-lvedd')).toBe(false);
 });

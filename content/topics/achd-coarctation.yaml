@@ -1,0 +1,38 @@
+id: achd-coarctation
+ref: '17.6'
+slug: achd-coarctation
+title: Native and repaired coarctation
+parent: adult-congenital-heart-disease
+order: 5
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - CoA
+  - recoarctation
+seeAlso:
+  - coarctation-of-the-aorta
+blocks:
+  - id: coa-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Native and repaired coarctation
+    context: Cuff, mean Doppler, peak instantaneous and invasive peak-to-peak are distinct.
+    text: Record both arms and a leg, repair type, LV response, branch anatomy, collaterals, aneurysm, BAV and ascending
+      aorta; CMR/CT inspect full repair. ESC 2020 uses invasive peak-to-peak ≥20 mmHg and specified ≥50% narrowing
+      relative to descending aorta; ESC 2024 uses >20 and >50 in specified settings. At equality preserve source discrepancy.
+      US anatomical support criteria not European recommendation classes; low output and collaterals can reduce gradients.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.2.6
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: '4.6'
+      - source: esc-2024-aortic-diseases
+        locator:
+          table: '69'

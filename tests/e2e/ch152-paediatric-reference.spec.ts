@@ -56,3 +56,19 @@ test('preterm LMS cohort has exact sex and scan weight strata, no clinical input
   await expect(page.locator('article input')).toHaveCount(0);
   await expect(page.locator('#preterm-2017-lvm')).toContainText('derived mass remains held');
 });
+
+test('index lists nine distinct reference destinations with exact method context', async ({ page }) => {
+  await page.goto(root);
+  const index = page.getByRole('navigation', { name: 'Reference models by structure and method' });
+  const links = index.getByRole('link');
+  await expect(links).toHaveCount(9);
+  const hrefs = await links.evaluateAll((items) => items.map((item) => item.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(9);
+  for (const href of hrefs) {
+    if (!href) throw new Error('Missing reference link');
+    const response = await page.goto(href);
+    expect(response?.ok()).toBe(true);
+    await expect(page.locator('#' + (href.split('#')[1] ?? 'missing'))).toBeVisible();
+    await expect(page.locator('.review-banner')).toBeVisible();
+  }
+});

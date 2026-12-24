@@ -1,0 +1,13 @@
+id: esc-2026-pregnancy-correction
+title: ESC cardiovascular disease and pregnancy guideline correction
+shortTitle: ESC cardiovascular disease and pregnancy guideline correction
+issuers:
+  - ESC
+type: correction
+year: 2026
+status: current
+url: https://doi.org/10.1093/eurheartj/ehaf1011
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1093/eurheartj/ehaf1011
+reviewStatus: draft
+corrects: esc-2025-pregnancy

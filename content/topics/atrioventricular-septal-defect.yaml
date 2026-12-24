@@ -7,6 +7,11 @@ order: 13
 population: both
 wave: W2
 status: draft
+synonyms:
+  - AV canal
+  - AVSD
+  - CAVC
+  - complete atrioventricular canal
 
 seeAlso: [congenital-residual-lesions]
 blocks:

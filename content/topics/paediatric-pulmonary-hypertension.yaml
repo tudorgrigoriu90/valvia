@@ -7,6 +7,11 @@ order: 3
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric pulmonary hypertension
+  - PVR
+  - pulmonary vascular resistance
+  - PVRI
 
 blocks:
   - id: paediatric-pvri-source-boundaries

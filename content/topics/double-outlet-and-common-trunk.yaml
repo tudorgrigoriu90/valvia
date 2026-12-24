@@ -7,6 +7,11 @@ order: 24
 population: both
 wave: W2
 status: draft
+synonyms:
+  - DORV
+  - common arterial trunk
+  - truncus
+  - truncus arteriosus
 seeAlso:
   - congenital-residual-lesions
 blocks:

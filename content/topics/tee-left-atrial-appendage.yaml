@@ -7,6 +7,9 @@ order: 0
 population: adult
 wave: W2
 status: published
+synonyms:
+  - LAA
+  - left atrial appendage
 lastReviewed: '2026-12-23'
 seeAlso: [la-laa-thrombus]
 blocks:

@@ -7,6 +7,13 @@ order: 23
 population: both
 wave: W2
 status: draft
+synonyms:
+  - RVOT
+  - RVOTO
+  - branch pulmonary artery stenosis
+  - PI
+  - PR
+  - pulmonary insufficiency
 seeAlso:
   - congenital-residual-lesions
 blocks:

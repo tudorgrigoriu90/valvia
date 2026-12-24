@@ -1,0 +1,43 @@
+id: achd-repaired-tof-conduits
+ref: '17.8'
+slug: achd-repaired-tof-conduits
+title: Repaired tetralogy and RV–PA conduits
+parent: adult-congenital-heart-disease
+order: 7
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - TOF
+  - Fallot
+  - PR
+  - PI
+  - PVR
+  - pulmonary valve replacement
+  - RVOT
+  - RVOTO
+seeAlso:
+  - repaired-tetralogy-of-fallot
+blocks:
+  - id: tof-esc-us-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Repaired tetralogy and RV–PA conduits
+    context: Actual repair and prerequisite severe PR/RVOTO or moderate US valve dysfunction; static source comparison.
+    text: 'ESC 2020 considers progressive enlargement with RVESVi ≥80 mL/m² or RVEDVi ≥160 mL/m² in specified severe
+      PR/RVOT context. US 2025 at least moderate valve dysfunction and two of five findings: RVESVi >80, RVEDV ≥2
+      × LVEDV, RVEF ≤46%, LVEF ≤50%, or progressive exercise decline. Exactly 80 differs; isolated 160 is not a US
+      five-item finding, missing LVEDV or trend cannot establish second item. US Figure 6 RF ≥25% or RVSP >2/3 systemic
+      from RVOTO; footnote discrepancy at 25% remains unresolved. No automatic valve replacement. Unexpected conduit
+      change warrants infection/thrombosis/structural review; assess coronary compression and arrhythmia separately.'
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.3.5, Fig. 6
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.10.4

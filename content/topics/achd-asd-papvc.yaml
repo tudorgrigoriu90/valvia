@@ -1,0 +1,39 @@
+id: achd-asd-papvc
+ref: '17.3'
+slug: achd-asd-papvc
+title: ASD and partial anomalous pulmonary venous connection
+parent: adult-congenital-heart-disease
+order: 2
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - ASD
+  - PAPVC
+  - PAPVR
+  - partial anomalous pulmonary venous return
+seeAlso:
+  - atrial-septal-defect
+  - anomalous-pulmonary-veins
+blocks:
+  - id: us-asd-framework
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: ASD and partial anomalous pulmonary venous connection
+    context: Adult unrepaired ASD with net left-to-right shunt and RV dilation; suitability and haemodynamics distinct.
+    text: US 2025 Qp/Qs ≥1.5 and PVR ≤2 WU without PAH, no significant LV disease; chronic LA pressure ≥15 mmHg is
+      significant LV disease. PVR >2 to <5 is a separate consideration. Initially 5–8 falling below 5 on therapy differs
+      from persistent 5–8 where benefit uncertain. Eisenmenger closure harmful; elevated LA pressure, exertional reversal
+      or unknown direction requires ACHD/PH assessment. CMR/CT defines anomalous veins and after rerouting assess
+      pulmonary venous/SVC obstruction.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.1.1, 4.1.4
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.1.4

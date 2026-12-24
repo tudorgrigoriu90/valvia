@@ -1,0 +1,44 @@
+id: achd-fontan
+ref: '17.11'
+slug: achd-fontan
+title: Fontan circulation and univentricular pathways
+parent: adult-congenital-heart-disease
+order: 10
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - TCPC
+  - total cavopulmonary connection
+  - Glenn
+  - BDG
+seeAlso:
+  - fontan-circulation
+  - single-ventricle-palliation-before-fontan
+blocks:
+  - id: fontan-urgent-deterioration
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Fontan circulation and univentricular pathways
+    context: Actual Fontan pathway; urgent deterioration overrides routine surveillance.
+    text:
+      Identify upper/lower venous connections, fenestration, thrombus, branch PAs, pulmonary venous path, collaterals,
+      AV valve and systemic ventricular function. New severe/progressive hypoxaemia or hypotension prompts urgent
+      advanced imaging for pulmonary/pathway thromboembolism and obstruction. Early CT defects may reflect incomplete
+      caval contrast mixing; use Fontan-specific protocol. New arrhythmia, oedema, ascites or protein loss requires
+      specialist review; deterioration can occur despite preserved EF. US guidance specifies at least yearly hepatic
+      imaging and laboratories for FALD and hepatocellular carcinoma.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.4.5
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: '4.16'
+      - source: kumar-2021-fontan-ct
+        locator:
+          section: Acquisition and pitfalls

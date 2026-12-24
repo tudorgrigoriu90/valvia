@@ -1,0 +1,61 @@
+---
+import { withBase } from '../../core/site/base-path';
+import { getContent } from '../lib/content';
+const { bundle, navigation } = getContent();
+const base = import.meta.env.BASE_URL;
+// Exact, static destinations: never match by row label or infer a model from anatomy alone.
+const references = [
+  [
+    'LV, valves, great vessels and proximal coronaries · PHN 2017, 2D (Z01)',
+    'phn-2017-paediatric-reference',
+    'phn-reference-coefficients',
+  ],
+  [
+    'LV M-mode, RV and atrial geometry · Cantinotti 2014 (Z02)',
+    'cantinotti-2014-paediatric-reference',
+    'italian-chamber-coefficients',
+  ],
+  ['Preterm LV · Choudhry 2017, M-mode and scan weight (Z03)', 'preterm-lv-reference', 'preterm-mmode-lvedd'],
+  ['Mitral annular Doppler by age · Fibbi 2015 research (Z04)', 'paediatric-mitral-tdi-research', 'fibbi-2015-models'],
+  ['Preterm valve annuli · birth weight (Z05)', 'preterm-valve-reference', 'preterm-valve-coefficients'],
+  [
+    'Preterm aortic arch · descriptive observations; model held (Z06)',
+    'preterm-arch-reference',
+    'preterm-arch-observations',
+  ],
+  [
+    'Reference selection · limited-access extensions held (Z07)',
+    'paediatric-reference-model-selection',
+    'model-disagreement',
+  ],
+  [
+    'Valve, arch, arterial and caval dimensions · Cantinotti 2017 (Z08)',
+    'italian-2017-valve-reference',
+    'italian-2017-coefficients',
+  ],
+  [
+    'Historical M-mode and 2D comparison · Detroit 2008 (Z09)',
+    'detroit-2008-reference',
+    'detroit-historical-coefficients',
+  ],
+] as const;
+---
+
+<nav class="see-also" aria-label="Reference models by structure and method">
+  <h2>Reference models by structure and method</h2>
+  <p>
+    These are draft, read-only sources. Match anatomy, view, population and edition. No automatic score or model
+    selection.
+  </p>
+  <ul>
+    {references.map(([label, topicId, anchor]) => {
+      const target = bundle.topics.get(topicId);
+      if (!target?.blocks?.some((block) => block.id === anchor)) return <li>{label} · not yet available</li>;
+      return (
+        <li>
+          <a href={withBase(base, navigation.urlPath(topicId)) + '#' + anchor}>{label}</a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

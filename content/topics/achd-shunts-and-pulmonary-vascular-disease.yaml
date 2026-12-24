@@ -1,0 +1,38 @@
+id: achd-shunts-and-pulmonary-vascular-disease
+ref: '17.2'
+slug: achd-shunts-and-pulmonary-vascular-disease
+title: Shunt assessment and pulmonary vascular disease
+parent: adult-congenital-heart-disease
+order: 1
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - PVR
+  - pulmonary vascular resistance
+  - Qp/Qs
+seeAlso:
+  - shunt-quantification
+  - paediatric-pulmonary-hypertension
+blocks:
+  - id: adult-shunt-context
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Shunt assessment and pulmonary vascular disease
+    context: Adult PVR unindexed WU; paediatric PVRI not interchangeable.
+    text:
+      ESC 2020 significant flow context Qp/Qs >1.5, PVR <3 WU, 3–5 WU intermediate, in its lesion-specific circumstances.
+      ASD with PVR at or above 5 requires specialist assessment; persistent high resistance or right-to-left flow
+      excludes routine closure. US 2025 uses ≥1.5 with lesion-specific criteria. Missing flow/direction or elevated
+      left-sided pressure cannot establish suitability. Invasive expert assessment, no closure decision.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: '4.1'
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.1–4.4

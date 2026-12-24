@@ -13,7 +13,7 @@ blocks:
     tag: METH
     ageApplicability: paediatric
     title: Van Ark 2018 raw coefficients
-    context: Birth kg, first postnatal week; raw annular diameter mm. No computation.
+    context: Birth weight in kg, early neonatal days 2, 4 and 6; observed birth weight 0.53–2.00 kg and gestation 24.3–31.9 weeks. Raw hinge-to-hinge annular diameter mm; no inference for term infants or subsequent growth. No computation.
     columns:
       - ID
       - Valve/view

@@ -7,7 +7,15 @@ order: 21
 population: both
 wave: W2
 status: draft
+synonyms:
+  - TAPVC
+  - TAPVR
+  - PAPVC
+  - PAPVR
+  - total anomalous pulmonary venous return
+  - partial anomalous pulmonary venous return
 seeAlso:
+  - achd-asd-papvc
   - congenital-residual-lesions
 blocks:
   - id: pulmonary-vein-anatomy

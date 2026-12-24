@@ -1,0 +1,40 @@
+id: achd-transition-rhythm-infection-pregnancy
+ref: '17.13'
+slug: achd-transition-rhythm-infection-pregnancy
+title: Transition, rhythm, infection and pregnancy
+parent: adult-congenital-heart-disease
+order: 12
+population: adult
+wave: W2
+status: draft
+seeAlso:
+  - achd-circulation-and-stage
+  - achd-fontan
+blocks:
+  - id: maternal-and-transition
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Transition, rhythm, infection and pregnancy
+    context: Adult maternal not fetal assessment.
+    text: Transfer anatomy, surgery/device, residual lesions, rhythm, oxygenation, pressure, baseline image methods
+      and prior events. Fever with new dysfunction, embolic event or deteriorating conduit requires urgent endocarditis
+      evaluation. Preconception Pregnancy Heart Team assessment includes modified WHO framework, ventricular and valvar
+      function, aorta, oxygenation and PAH. Eisenmenger/PAH very high risk; Fontan/systemic RV require distinct postpartum
+      surveillance. No automated scheduling.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: Transition and care delivery
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: '3.5'
+      - source: esc-2025-pregnancy
+        locator:
+          table: '12'
+      - source: esc-2026-pregnancy-correction
+        locator:
+          section: Item 5

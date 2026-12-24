@@ -7,8 +7,17 @@ order: 7
 population: both
 wave: W2
 status: draft
+synonyms:
+  - TOF
+  - Fallot
+  - PR
+  - PI
+  - PVR
+  - pulmonary valve replacement
+  - RVOT
+  - RVOTO
 lastReviewed: '2026-12-23'
-seeAlso: [congenital-residual-lesions]
+seeAlso: [congenital-residual-lesions, achd-repaired-tof-conduits]
 blocks:
   - id: rvot-obstruction
     type: grading-table

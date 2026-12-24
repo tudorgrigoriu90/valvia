@@ -82,6 +82,8 @@ export const CATEGORY_ICONS: Readonly<Record<string, string>> = {
     '<circle cx="24" cy="13" r="8"/>' +
     '<path class="ci-soft" d="M12 45c0-11 5-17 12-17s12 6 12 17Z"/>' +
     '<path d="M24 41c-4-2.5-5.5-5-4-7 1-1.4 3-1.4 4 .4 1-1.8 3-1.8 4-.4 1.5 2 0 4.5-4 7Z" fill="currentColor"/>',
+  'adult-congenital-heart-disease':
+    '<path class="ci-soft" d="M24 42C8 32 3 22 7 14c3-6 12-6 17 0 5-6 14-6 17 0 4 8-1 18-17 28Z"/><path d="M15 22h7l5-8 4 15h6"/>',
 };
 
 /** Fallback for a category added later without its own pictogram: a heart. */

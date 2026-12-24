@@ -7,8 +7,11 @@ order: 6
 population: both
 wave: W2
 status: draft
+synonyms:
+  - CoA
+  - recoarctation
 lastReviewed: '2026-12-23'
-seeAlso: [congenital-residual-lesions]
+seeAlso: [congenital-residual-lesions, achd-coarctation]
 blocks:
   - id: coarctation-points
     type: criteria-checklist

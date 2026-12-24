@@ -225,6 +225,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       ? `${shown === 0 ? 'No topics found' : count}. Valve finder unavailable; results may be incomplete.`
       : count;
     if (algorithmFailed) status.textContent += '. Algorithm index unavailable; browse the reference categories.';
+    const context = form.getAttribute('data-abbr-' + input.value.trim().toLowerCase());
+    if (context) status.textContent += '. ' + context;
     errorPanel.hidden = !finderFailed && !algorithmFailed;
     if (focusAfterMore) (nextLink ?? input).focus();
     focusAfterMore = false;

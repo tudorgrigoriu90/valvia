@@ -14,6 +14,12 @@ synonyms:
   - LVIDd
   - LV internal diameter diastole
   - Paediatric LV size
+  - pediatric LV size
+  - LVEDD
+  - IVSd
+  - LVST
+  - PWT
+  - LVPWd
 seeAlso:
   - paediatric-quantification-methods
   - lv-dimensions-and-volumes

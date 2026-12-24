@@ -1,0 +1,39 @@
+id: achd-pulmonary-valve-and-ebstein
+ref: '17.7'
+slug: achd-pulmonary-valve-and-ebstein
+title: Pulmonary valve, RV outflow, branches and Ebstein anomaly
+parent: adult-congenital-heart-disease
+order: 6
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - PR
+  - PI
+  - pulmonary insufficiency
+  - RVOT
+  - branch pulmonary artery stenosis
+seeAlso:
+  - congenital-pulmonary-obstruction
+  - ebstein-anomaly
+blocks:
+  - id: isolated-pr-cmr-bands
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Pulmonary valve, RV outflow, branches and Ebstein anomaly
+    context: Isolated PR after treated pulmonary stenosis, not repaired TOF.
+    text: Identify level of obstruction, ventricular response and associated lesions. For adult isolated PR, US CMR
+      bands below 20% mild, 20–40 moderate, above 40 severe. At 25% general band moderate. Integrate symptoms, RV
+      function, progression and TR; do not apply TOF volume thresholds. Ebstein assessment includes leaflet displacement,
+      atrialised and functional RV, TR, shunt and rhythm.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.3.2.1, 4.3.1
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.8–4.9

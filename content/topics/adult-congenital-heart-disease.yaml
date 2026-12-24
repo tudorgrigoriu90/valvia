@@ -1,0 +1,14 @@
+id: adult-congenital-heart-disease
+ref: '17'
+slug: adult-congenital-heart-disease
+title: Adult congenital heart disease (ACHD)
+parent: null
+order: 16
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - ACHD
+  - adult congenital echo
+seeAlso:
+  - congenital-heart-disease-paediatric-and-adult

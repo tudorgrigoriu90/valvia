@@ -7,8 +7,12 @@ order: 2
 population: both
 wave: W2
 status: draft
+synonyms:
+  - ASD
+  - ASO atrial septal occluder
+  - atrial septal occluder
 lastReviewed: '2026-12-23'
-seeAlso: [congenital-residual-lesions]
+seeAlso: [congenital-residual-lesions, achd-asd-papvc]
 blocks:
   - id: anatomy-before-rims
     type: note

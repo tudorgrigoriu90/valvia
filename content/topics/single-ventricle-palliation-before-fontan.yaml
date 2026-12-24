@@ -7,8 +7,15 @@ order: 14
 population: both
 wave: W2
 status: draft
+synonyms:
+  - TCPC
+  - Fontan
+  - Glenn
+  - BDG
+  - bidirectional Glenn
+  - HLHS
 
-seeAlso: [congenital-residual-lesions]
+seeAlso: [congenital-residual-lesions, achd-fontan]
 blocks:
   - id: palliation-stage
     type: reference-note

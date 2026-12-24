@@ -13,9 +13,10 @@ for (const legacy of ['adult', 'paediatric', 'TEE', 'stress', 'invalid']) {
     await page.goto('./');
     await expect(page.locator('[data-category-choice]')).toHaveCount(0);
     await page.locator('#categories-heading').click();
-    await expect(page.locator('[data-home-section=references] .category-card:visible')).toHaveCount(16);
+    await expect(page.locator('[data-home-section=references] .category-card:visible')).toHaveCount(17);
     for (const name of [/Paediatric echocardiography/, /Transoesophageal echocardiography/, /Stress echocardiography/])
       await expect(page.getByRole('link', { name }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Adult congenital heart disease/ }).first()).toBeVisible();
     await page.goto(MR);
     await expect(page.getByRole('table', { name: 'Quantitative grading of chronic MR' })).toBeVisible();
     await expect(page.locator('#quantitative-grading [data-scope-label]')).toHaveText('Adults');

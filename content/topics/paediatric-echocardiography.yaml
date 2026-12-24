@@ -7,3 +7,6 @@ order: 14
 population: paediatric
 wave: W2
 status: draft
+synonyms:
+  - pediatric echocardiography
+  - children echo

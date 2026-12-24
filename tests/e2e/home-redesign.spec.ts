@@ -71,8 +71,8 @@ test('direct card, history entry, keyboard focus and eligible counts are preserv
   await expect(refs).toHaveAttribute('open', '');
   await expect(page.locator('#' + (id ?? 'missing'))).toBeFocused();
   const count = await refs.locator('.category-card:visible').count();
-  expect(count).toBe(16);
-  await expect(refs.locator('.home-section__count')).toHaveText(/^16 categories$/);
+  expect(count).toBe(17);
+  await expect(refs.locator('.home-section__count')).toHaveText(/^17 categories$/);
   if (methods.length) await expect(page.locator(ATLAS)).toBeVisible();
 });
 

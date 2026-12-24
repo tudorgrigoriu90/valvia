@@ -7,6 +7,10 @@ order: 4
 population: both
 wave: W2
 status: draft
+synonyms:
+  - VSD
+  - DCRV
+  - double-chambered right ventricle
 
 seeAlso: [congenital-residual-lesions]
 blocks:

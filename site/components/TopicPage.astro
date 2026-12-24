@@ -38,6 +38,7 @@ import LocalAgeControl from './LocalAgeControl.astro';
 import ReferenceEvidence from './ReferenceEvidence.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
 import PaediatricLvChooser from './PaediatricLvChooser.astro';
+import PaediatricReferenceIndex from './PaediatricReferenceIndex.astro';
 
 interface Props {
   topic: LoadedTopic;
@@ -261,6 +262,7 @@ const reference = {
       </p>
     )}
     {children.length > 0 && <TopicList topics={children} illustrate={SUBTOPIC_PARENTS.has(topic.id)} />}
+    {topic.id === 'paediatric-echocardiography' && <PaediatricReferenceIndex />}
     {topic.id === 'paediatric-echocardiography' && (
       <nav class="see-also" aria-label="Paediatric references elsewhere">
         <h2>Paediatric references elsewhere</h2>

@@ -7,6 +7,11 @@ order: 10
 population: both
 wave: W2
 status: draft
+synonyms:
+  - TCPC
+  - total cavopulmonary connection
+  - Glenn
+  - BDG
 seeAlso: [congenital-residual-lesions]
 blocks:
   - id: fontan-pathway

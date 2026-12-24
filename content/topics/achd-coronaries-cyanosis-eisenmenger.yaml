@@ -1,0 +1,37 @@
+id: achd-coronaries-cyanosis-eisenmenger
+ref: '17.12'
+slug: achd-coronaries-cyanosis-eisenmenger
+title: Coronary anomalies, cyanosis and Eisenmenger
+parent: adult-congenital-heart-disease
+order: 11
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - LCA
+  - left coronary artery
+  - PVR pulmonary vascular resistance
+seeAlso:
+  - congenital-coronary-anomalies
+  - eisenmenger-and-chd-associated-pah
+blocks:
+  - id: eisenmenger-context
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: Coronary anomalies, cyanosis and Eisenmenger
+    context: Adult congenital anatomy and physiology; no isolated referral decision.
+    text: Define coronary ostium/course, prior transfer or abnormal origin, regional function and ischemic symptoms.
+      Unvisualised anatomy warrants appropriate cross-sectional imaging. Assess oxygenation at rest/exertion, shunt
+      direction, ventricular function, PH and end-organ findings. Eisenmenger physiology requires expert assessment;
+      do not close a pressure-relief communication routinely.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.4.6
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.11, 4.17

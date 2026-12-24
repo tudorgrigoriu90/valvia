@@ -1,0 +1,42 @@
+id: achd-vsd-pda-avsd
+ref: '17.4'
+slug: achd-vsd-pda-avsd
+title: VSD, PDA and AVSD
+parent: adult-congenital-heart-disease
+order: 3
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - VSD
+  - DCRV
+  - PDA
+  - AV canal
+  - AVSD
+  - CAVC
+seeAlso:
+  - ventricular-septal-defect
+  - patent-ductus-arteriosus
+  - atrioventricular-septal-defect
+blocks:
+  - id: shunt-source-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: VSD, PDA and AVSD
+    context: Adult lesion-specific contexts; no procedural recommendation.
+    text: 'VSD: LV volume loading, cusp prolapse/AR, DCRV, subaortic obstruction and conduction after repair. US Qp/Qs
+      ≥1.5, PVR >2 to <5 specialist assessment; 5–8 without hypoxaemia even after lowering below 5 leaves benefit
+      uncertain. PDA: 2–5 and 5–8 WU are separately described in net left-to-right flow; right-to-left flow or PVR
+      >10 is harm. PDA sampling location confounds PVR. AVSD: Qp/Qs ≥1.5 and/or progressive enlargement with PVR ≤2,
+      assess AV valve and LVOT separately. Eisenmenger never routine closure.'
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.1.2–4.1.5
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2020-achd
+        locator:
+          section: 4.2–4.4

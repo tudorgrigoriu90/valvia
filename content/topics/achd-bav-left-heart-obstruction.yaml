@@ -1,0 +1,41 @@
+id: achd-bav-left-heart-obstruction
+ref: '17.5'
+slug: achd-bav-left-heart-obstruction
+title: BAV and multilevel left-heart obstruction
+parent: adult-congenital-heart-disease
+order: 4
+population: adult
+wave: W2
+status: draft
+synonyms:
+  - BAV
+  - aortic root
+  - SoV
+seeAlso:
+  - congenital-left-heart-obstruction
+  - bicuspid-aortic-valve-and-associated-aortopathy
+blocks:
+  - id: adult-bav-aorta
+    type: reference-note
+    tag: METH
+    ageApplicability: adult
+    title: BAV and multilevel left-heart obstruction
+    context: Actual phenotype and measurement convention, distinct sources.
+    text: Distinguish cor triatriatum, supramitral obstruction, congenital mitral abnormality, subvalvar, valvar and
+      supravalvar AS. A single CW envelope cannot allocate serial obstruction. Measure root vs tubular aorta, maximal
+      size, growth, coarctation and family history; CCT/CMR for incomplete coverage. Adult BAV aortic criteria are
+      not paediatric z-score criteria; separate primary aortic surgery from concomitant valve surgery. No automated
+      timing.
+    citations:
+      - source: acc-aha-2025-achd
+        locator:
+          section: 4.2.1–6
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction
+      - source: esc-2024-aortic-diseases
+        locator:
+          table: '68'
+      - source: esc-2020-achd
+        locator:
+          section: '4.5'
