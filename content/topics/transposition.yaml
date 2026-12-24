@@ -8,6 +8,7 @@ population: both
 wave: W2
 status: draft
 lastReviewed: '2026-12-23'
+seeAlso: [congenital-residual-lesions]
 blocks:
   - id: after-arterial-switch
     type: threshold-list
@@ -94,3 +95,20 @@ blocks:
       source: ase-2016-transposition
       locator:
         page: '595'
+  - id: repair-specific-anatomy
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Transposition and congenitally corrected transposition
+    context: Actual ventricular role determined by operation.
+    text: 'd-TGA has AV concordance and VA discordance; demonstrate mixing, VSD, duct, LVOT and arch, coronary origin.
+      Restrictive mixing with cyanosis urgent. Arterial switch: systemic LV, transferred coronaries, neoaorta, branch
+      PAs. Mustard/Senning: systemic RV and both baffles. ccTGA double switch changes ventricular role. Rastelli:
+      intracardiac tunnel and RV–PA conduit. No adult FAC or GLS diagnostic cutoff in children.'
+    citations:
+      - source: ase-2016-transposition
+        locator:
+          section: Repair-specific imaging
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: TGA

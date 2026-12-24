@@ -1,0 +1,12 @@
+id: acc-aha-2025-achd
+title: Gurvitz et al. 2025 ACC/AHA/HRS/ISACHD/SCAI ACHD guideline
+shortTitle: Gurvitz et al. 2025 ACC/AHA/HRS/ISACHD/SCAI ACHD guideline
+issuers:
+  - ACC
+type: external-guidance
+year: 2025
+status: current
+url: https://doi.org/10.1161/CIR.0000000000001402
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1161/CIR.0000000000001402
+reviewStatus: draft

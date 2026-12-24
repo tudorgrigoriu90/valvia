@@ -8,7 +8,7 @@ population: both
 wave: W2
 status: published
 lastReviewed: '2026-12-23'
-seeAlso: [pulmonary-hypertension-and-right-heart]
+seeAlso: [pulmonary-hypertension-and-right-heart, congenital-residual-lesions]
 blocks:
   - id: adult-chd-assessment
     type: note

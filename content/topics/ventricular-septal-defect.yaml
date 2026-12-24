@@ -7,3 +7,26 @@ order: 4
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: vsd-morphology
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: VSD anatomy and obstructive complications
+    context: Shared imaging anatomy.
+    text: Identify muscular, perimembranous, outlet and inlet location, multiplicity, relation to aortic and AV valves,
+      restriction and shunt direction. Assess aortic cusp prolapse, AR, subaortic ridge, double-chambered RV and LV
+      loading. Low gradient may reflect elevated RV pressure rather than a small shunt. After closure look for residual
+      shunt and conduction or obstruction.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: acc-2026-paediatric-shunts
+        locator:
+          section: VSD
+      - source: indian-2019-congenital-intervention-consensus
+        locator:
+          section: VSD

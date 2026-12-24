@@ -6,8 +6,9 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 2
 population: both
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
+seeAlso: [congenital-residual-lesions]
 blocks:
   - id: anatomy-before-rims
     type: note
@@ -184,3 +185,22 @@ blocks:
       source: ase-2015-asd-pfo
       locator:
         page: '917, 939'
+  - id: septal-anatomy-review
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: ASD, PFO and sinus venosus anatomy
+    context: Distinguish device feasibility from haemodynamic indication.
+    text: Confirm defect type, number, maximal dimensions and morphology, rims to adjacent structures and pulmonary
+      venous connections. Sinus venosus defects need evaluation of anomalous veins. Assess RV loading and PH; TEE
+      or cross-sectional imaging if anatomy incomplete. Never treat a PFO as an ASD or infer closure from rims alone.
+    citations:
+      - source: ase-2015-asd-pfo
+        locator:
+          section: ASD anatomy
+      - source: eacvi-esc-2021-simple-shunts
+        locator:
+          section: ASD
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

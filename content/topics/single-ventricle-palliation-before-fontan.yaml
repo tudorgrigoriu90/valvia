@@ -7,3 +7,26 @@ order: 14
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: palliation-stage
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Single ventricle and hypoplastic left heart syndrome
+    context: Stage-specific actual ventricular anatomy, no universal normal range.
+    text: Define systemic ventricle, AV valve, atrial communication, pulmonary/systemic outflow, arch and collaterals.
+      After Norwood/Glenn identify source of pulmonary flow, reconstruction, shunt/conduit, branch stenosis and unobstructed
+      venous connection. After hybrid palliation map duct stent, retrograde arch, atrial restriction and PA bands.
+      Interstage cyanosis, instability or low output requires urgent congenital evaluation.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: khalil-2019-newborn-critical-chd
+        locator:
+          section: Single ventricle
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: Single ventricle

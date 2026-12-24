@@ -7,3 +7,19 @@ order: 10
 population: both
 wave: W2
 status: draft
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: fontan-pathway
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Identify the Fontan pathway and associated physiology
+    context: Actual palliative circulation, not a normal biventricular model.
+    text: Map superior and inferior cavopulmonary pathways, fenestration, branch PA flow, pulmonary venous return, collaterals, systemic ventricular and AV valve function, and outflow obstruction. Low velocities alone do not rule out obstruction. Compare saturation and clinical change; new cyanosis or deteriorating function requires specialist review, not routine interval.
+    citations:
+      - source: scmr-2022-paediatric-cmr
+        locator: { section: Fontan }
+      - source: acc-aha-2025-achd
+        locator: { section: '4.4.5' }
+      - source: acc-aha-2026-achd-correction
+        locator: { section: Correction }

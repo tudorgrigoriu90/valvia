@@ -1,0 +1,29 @@
+id: congenital-pulmonary-obstruction
+ref: '8.23'
+slug: congenital-pulmonary-obstruction
+title: Pulmonary stenosis, regurgitation and branch obstruction
+parent: congenital-heart-disease-paediatric-and-adult
+order: 23
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: paediatric-isolated-ps-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Isolated PS Doppler source bands
+    context: Usual-flow isolated valvar PS; not critical neonate or serial obstruction.
+    text: Locate subvalvar, valvar and supravalvar narrowing separately. ACC article mild peak velocity <3 m/s, moderate
+      3–4, severe >4 (peak gradients <36, 36–64, >64 mmHg). Exact 3 and 4 are moderate; chart endpoints overlap at
+      36/64. Critical low-output neonate requires urgent review regardless of gradient. After intervention assess
+      PR and RV physiology separately; no TOF thresholds imported.
+    citations:
+      - source: acc-2023-paediatric-pulmonary-stenosis
+        locator:
+          section: Severity and algorithm
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

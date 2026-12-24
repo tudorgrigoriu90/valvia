@@ -1,0 +1,12 @@
+id: ase-2023-fetal-echo
+title: Moon-Grady et al. ASE fetal echo, 2023
+shortTitle: Moon-Grady et al. ASE fetal echo, 2023
+issuers:
+  - ASE
+type: external-guidance
+year: 2023
+status: current
+url: https://doi.org/10.1016/j.echo.2023.04.014
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1016/j.echo.2023.04.014
+reviewStatus: draft

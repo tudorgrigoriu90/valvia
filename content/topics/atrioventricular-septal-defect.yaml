@@ -7,3 +7,25 @@ order: 13
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: av-junction
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Common AV junction and ventricular balance
+    context: Anatomy may have common or separate valve orifices; research indices are not repair eligibility.
+    text:
+      Describe bridging leaflets, atrial and ventricular components, attachments, AV valve regurgitation/obstruction,
+      ventricular imbalance, elongated LVOT, arch and venous connections. CHSS AVVI uses left AV valve area / total
+      AV valve area. The infant retrospective study (356 infants, 315 measured) defined right-dominant imbalance at
+      ≤0.40 and left-dominant at ≥0.60, not a repair decision. After repair distinguish residual shunt from left AV
+      valve regurgitation.
+    citations:
+      - source: jegatheeswaran-2010-avsd-balance
+        locator:
+          section: Methods and Results
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

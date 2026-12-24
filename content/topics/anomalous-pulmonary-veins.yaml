@@ -1,0 +1,35 @@
+id: anomalous-pulmonary-veins
+ref: '8.21'
+slug: anomalous-pulmonary-veins
+title: Anomalous pulmonary veins, pulmonary vein stenosis and cor triatriatum
+parent: congenital-heart-disease-paediatric-and-adult
+order: 21
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: pulmonary-vein-anatomy
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Pulmonary venous connection and obstruction
+    context: TTE not sufficient where veins or post-repair sites incompletely assessed.
+    text: Follow each vein to actual drainage, map common confluence and vertical channels, assess colour direction
+      and Doppler pulsatility/gradient. Redistribution can mask severe obstruction in one segment; absolute gradient
+      alone is inadequate. Consider CMR/CT and congenital assessment; evaluate repaired pathways for recurrent narrowing.
+      Cor triatriatum requires membrane anatomy, orifice(s) and associated lesions.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: callahan-2022-paediatric-pulmonary-vein-stenosis
+        locator:
+          section: Imaging
+      - source: white-2019-tapvc-obstruction
+        locator:
+          section: Results
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: Pulmonary venous return

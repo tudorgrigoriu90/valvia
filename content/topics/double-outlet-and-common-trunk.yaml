@@ -1,0 +1,29 @@
+id: double-outlet-and-common-trunk
+ref: '8.24'
+slug: double-outlet-and-common-trunk
+title: Double-outlet right ventricle and common arterial trunk
+parent: congenital-heart-disease-paediatric-and-adult
+order: 24
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: conotruncal-anatomy
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: DORV and common trunk
+    context: Identify actual conotruncal anatomy and surgical pathway.
+    text: Map VSD relationship to both outlets, override, great artery orientation and RVOT obstruction. A common
+      arterial trunk supplies systemic, pulmonary and coronary flow; describe truncal valve, PA origins, arch and
+      coronaries. CT clarifies branch anatomy, collaterals and airway relationships. After repair assess tunnel, residual
+      VSD, conduit and systemic valve.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: kumar-2022-conotruncal-ct
+        locator:
+          section: DORV and common trunk

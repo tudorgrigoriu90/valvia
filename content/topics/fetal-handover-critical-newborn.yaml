@@ -1,0 +1,32 @@
+id: fetal-handover-critical-newborn
+ref: '8.20'
+slug: fetal-handover-critical-newborn
+title: Fetal handover and the critically unwell newborn
+parent: congenital-heart-disease-paediatric-and-adult
+order: 20
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: fetal-handover
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Fetal and newborn structural handover
+    context: Gestation-specific imaging and urgent clinical context; no fetal score supplied.
+    text: Comprehensive ASE fetal transabdominal examination is normally 18–22 weeks; selected high-risk studies at
+      12–14 weeks require later examination. Record atrial restriction, venous return, outflows and arch, ventricular
+      function, rhythm and delivery plan. Shock, severe cyanosis or possible duct-dependent circulation requires immediate
+      congenital specialist assessment; do not wait for a z score.
+    citations:
+      - source: ase-2023-fetal-echo
+        locator:
+          section: III.A
+      - source: khalil-2019-newborn-critical-chd
+        locator:
+          section: Critical neonatal physiology
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

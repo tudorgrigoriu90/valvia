@@ -8,7 +8,7 @@ population: both
 wave: W2
 status: published
 lastReviewed: '2026-12-23'
-seeAlso: [pulmonary-valve-disease]
+seeAlso: [pulmonary-valve-disease, congenital-residual-lesions]
 blocks:
   - id: rvot-grading-context
     type: note

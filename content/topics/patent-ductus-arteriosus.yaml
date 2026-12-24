@@ -7,3 +7,26 @@ order: 5
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: ductal-anatomy
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Ductal anatomy and haemodynamic significance
+    context: Neonatal duct dependence distinct from isolated outpatient PDA.
+    text:
+      Map duct origin, insertion, direction, diameter and Doppler, LV/LA load and systemic diastolic flow. Distinguish
+      aortopulmonary window from PDA and common trunk by valve and vessel origins. After closure inspect LPA and arch.
+      Duct-dependent systemic or pulmonary flow requires urgent congenital care; do not apply isolated-PDA pathways.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: acc-2026-paediatric-shunts
+        locator:
+          section: PDA
+      - source: khalil-2019-newborn-critical-chd
+        locator:
+          section: Duct dependence

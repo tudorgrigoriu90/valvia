@@ -7,3 +7,22 @@ order: 8
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: ebstein-neonatal
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Ebstein anomaly and neonatal physiology
+    context: Cyanotic neonatal valve disease differs from adult chronic assessment.
+    text: Identify septal leaflet displacement, atrialised RV, functional RV, TR, communicating atrium and pulmonary
+      flow. Severe TR and pulmonary regurgitation with ductal flow can create circular shunting; urgent specialist
+      evaluation if unstable. Distinguish functional from anatomical pulmonary atresia and assess actual forward flow.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: khalil-2019-newborn-critical-chd
+        locator:
+          section: Neonatal critical physiology

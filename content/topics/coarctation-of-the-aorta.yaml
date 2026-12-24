@@ -6,8 +6,9 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 6
 population: both
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
+seeAlso: [congenital-residual-lesions]
 blocks:
   - id: coarctation-points
     type: criteria-checklist
@@ -70,3 +71,24 @@ blocks:
       residual disease and congenital specialist assessment; the mild unrepaired schedule is not a universal
       postoperative interval.
     citation: { source: ase-eacvi-2015-thoracic-aorta, locator: { section: 'VI.B', page: '164' } }
+  - id: isolated-repaired-paediatric-coa
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Arch anatomy and repaired coarctation source boundaries
+    context: Isolated repaired outpatient source; pressure methods not interchangeable.
+    text: Demonstrate arch segments, isthmus, duct, branch origins, descending waveform and obstruction or diastolic
+      continuation; correlate arm/leg pressures, femoral pulses, function and collaterals. ACC 2023 article uses cuff
+      difference/arch mean systolic Doppler ≥20 mmHg; diagrams >20. At equality flag the difference, not automatic
+      intervention. Distinguish peak instantaneous and invasive peak-to-peak. Suspected critical arch or airway compression
+      requires specialist imaging.
+    citations:
+      - source: acc-2023-repaired-coarctation
+        locator:
+          section: Article and figures
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: Coarctation

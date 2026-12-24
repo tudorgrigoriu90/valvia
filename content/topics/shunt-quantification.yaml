@@ -7,3 +7,26 @@ order: 1
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: shunt-method
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Shunt assessment and flow limitations
+    context: Separate flow ratio from pressure and resistance.
+    text: Specify exact lesion, direction, volume load and ventricular role. Match sample site, diameter and VTI in
+      the same flow path; squared diameter amplifies error. Regurgitation, multiple shunts and irregular rhythm limit
+      Doppler estimates. CMR adds flow quantification and invasive assessment determines resistance where needed.
+      No closure clearance from a single ratio.
+    citations:
+      - source: eacvi-esc-2021-simple-shunts
+        locator:
+          section: Shunt quantification
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: Shunts
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

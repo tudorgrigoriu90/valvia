@@ -1,0 +1,28 @@
+id: heterotaxy-systemic-venous-anomalies
+ref: '8.26'
+slug: heterotaxy-systemic-venous-anomalies
+title: Heterotaxy and systemic venous anomalies
+parent: congenital-heart-disease-paediatric-and-adult
+order: 26
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: venous-sequence
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Heterotaxy and systemic veins
+    context: Anatomy must be demonstrated, not assigned from situs alone.
+    text: Document organ arrangement, venous return, interrupted IVC/azygos continuation, bilateral cava, hepatic
+      drainage, pulmonary veins and atrial arrangement. Assess AV connections, ventricular balance, outflows and rhythm.
+      Cross-sectional imaging clarifies incomplete drainage maps, particularly pre-Glenn/Fontan.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: bse-2022-congenital-tte
+        locator:
+          section: Sequential segmental analysis

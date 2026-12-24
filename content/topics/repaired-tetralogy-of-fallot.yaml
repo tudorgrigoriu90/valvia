@@ -6,8 +6,9 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 7
 population: both
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
+seeAlso: [congenital-residual-lesions]
 blocks:
   - id: rvot-obstruction
     type: grading-table
@@ -512,3 +513,24 @@ blocks:
       if CMR cannot provide this information.
     citation:
       { source: ase-2014-repaired-tetralogy, locator: { section: '8.e and 10', table: '6', page: '132, 135–136' } }
+  - id: native-and-repaired-tof
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: TOF and sources of pulmonary blood flow
+    context: Actual repair type and physiology; no paediatric intervention threshold.
+    text: Map outlet VSD, override, RVOT, annulus/branches, confluence, arch, crossing coronaries, duct and MAPCA
+      supply. Pulmonary atresia with VSD may have segmental dual supply; use cross-sectional/invasive definition,
+      not PA dimension alone. With intact septum assess RV development, TV and ventriculocoronary connections; fistulae
+      alone do not prove RV-dependent coronary flow. Identify patch, valve-sparing or conduit; assess PR, all obstruction
+      sites, biventricular function, TR and aorta.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: ase-2020-congenital-coronary-anomalies
+        locator:
+          section: Pulmonary atresia
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: TOF

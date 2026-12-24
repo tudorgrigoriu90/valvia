@@ -1,0 +1,29 @@
+id: congenital-coronary-anomalies
+ref: '8.25'
+slug: congenital-coronary-anomalies
+title: Coronary anomalies, myocardial perfusion and fistulae
+parent: congenital-heart-disease-paediatric-and-adult
+order: 25
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: coronary-anomaly
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Coronary origin and proximal course
+    context: Normal calibre or nonvisualised origin does not exclude anomaly.
+    text: Demonstrate ostium, proximal course, relationship to great arteries, intramural/interarterial suspicion
+      and flow direction. Evaluate anomalous pulmonary origin, regional function, MR and collateral flow; fistula
+      origin/drainage and volume load. CT/CMR where relevant; after arterial switch evaluate transferred coronaries,
+      especially new regional dysfunction.
+    citations:
+      - source: ase-2020-congenital-coronary-anomalies
+        locator:
+          section: Coronary anomalies
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment

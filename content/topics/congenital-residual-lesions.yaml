@@ -1,0 +1,33 @@
+id: congenital-residual-lesions
+ref: '8.27'
+slug: congenital-residual-lesions
+title: Residual lesions after intervention
+parent: congenital-heart-disease-paediatric-and-adult
+order: 27
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: post-repair-checks
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Operation-specific residual lesions
+    context: Use operative report and source images.
+    text: After septal closure assess residual communication, valve/device relationship and venous pathways. After
+      TOF/PA conduit assess obstruction, regurgitation, branch flow and biventricular size/function. After TGA identify
+      the switch, tunnel or baffle, coronary transfers where present. After arch repair assess narrowing, aneurysm,
+      aorta and BP. After Glenn/Fontan review pathway obstruction, collaterals, fenestration, thrombosis, ventricular
+      and AV valve function. New symptoms override routine surveillance.
+    citations:
+      - source: scmr-2022-paediatric-cmr
+        locator:
+          section: Lesion-specific recommendations
+      - source: acc-aha-2025-achd
+        locator:
+          section: Lesion-specific assessment
+      - source: acc-aha-2026-achd-correction
+        locator:
+          section: Correction

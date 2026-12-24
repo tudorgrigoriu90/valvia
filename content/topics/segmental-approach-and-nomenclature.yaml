@@ -7,3 +7,22 @@ order: 0
 population: both
 wave: W2
 status: draft
+
+seeAlso: [congenital-residual-lesions]
+blocks:
+  - id: segmental-sequence
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: Sequential connections and ventricular morphology
+    context: Shared segmental anatomy, not age-specific normal ranges.
+    text: Start with situs, systemic and pulmonary veins, atrial arrangement, AV connections, ventricular morphology,
+      ventriculoarterial connections and great arteries. Use actual morphologic ventricular identity, never position
+      alone. Confirm operative anatomy and report any incompletely visualised segment.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
+      - source: bse-2022-congenital-tte
+        locator:
+          section: Sequential segmental approach

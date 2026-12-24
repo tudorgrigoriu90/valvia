@@ -1,0 +1,33 @@
+id: congenital-left-heart-obstruction
+ref: '8.22'
+slug: congenital-left-heart-obstruction
+title: Congenital left-heart inflow and outflow obstruction
+parent: congenital-heart-disease-paediatric-and-adult
+order: 22
+population: both
+wave: W2
+status: draft
+seeAlso:
+  - congenital-residual-lesions
+blocks:
+  - id: isolated-infant-as-source
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Isolated congenital AS in infancy and multilevel obstruction
+    context:
+      ACC 2026 outpatient isolated valvar AS; critical low-output, multilevel, prior intervention and genetic/familial
+      aortopathy excluded.
+    text: Distinguish supramitral and valvar MS, subvalvar, valvar and supravalvar LVOTO; a CW envelope cannot allocate
+      serial obstruction. Infant mean Doppler <20 mild, 20–39 moderate, ≥40 severe; stable eligible age <3 months
+      with severe gradient and no escalation finding has source reference 1–2 week follow-up. Critical AS/low output
+      requires urgent review regardless of gradient. Mean ≥50 and EF <55% are separate escalation features; chart
+      states 10% EF decrease, text >10%, so equality requires review. For AR do not import an adult absolute diameter
+      threshold into childhood.
+    citations:
+      - source: acc-2026-paediatric-aortic-valve
+        locator:
+          section: Infant algorithm and article
+      - source: ase-2024-paediatric-tte
+        locator:
+          section: Segmental assessment
