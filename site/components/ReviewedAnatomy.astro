@@ -36,53 +36,12 @@ const name = (id: string) => catalogue.structures.find((s) => s.id === id)?.term
       </button>
       {view.frames.map((f) => (
         <div data-label-frame={f.id} hidden>
-          <svg role="img" aria-label="Reviewed anatomy regions" viewBox={f.viewBox.join(' ')} width="100%">
-            <image
-              href={withBase(base, 'imaging-artwork/' + f.asset)}
-              x={f.viewBox[0]}
-              y={f.viewBox[1]}
-              width={f.viewBox[2]}
-              height={f.viewBox[3]}
-            />
-            {currentRegions
-              .filter((r) => r.frame === f.id)
-              .map((r) => (
-                <g
-                  data-region={r.id}
-                  data-structure={r.structure}
-                  data-level={r.level}
-                  tabindex="0"
-                  role="button"
-                  aria-label={name(r.structure)}
-                >
-                  <polygon
-                    points={r.polygon.map((p) => `${p.x},${p.y}`).join(' ')}
-                    fill="#45F5DC"
-                    fill-opacity="0.13"
-                    stroke="#45F5DC"
-                    vector-effect="non-scaling-stroke"
-                    stroke-width="2"
-                  />
-                  <title>{name(r.structure)}</title>
-                  {r.anchor && r.leader && (
-                    <line
-                      x1={r.anchor.x}
-                      y1={r.anchor.y}
-                      x2={r.leader.x}
-                      y2={r.leader.y}
-                      stroke="#45F5DC"
-                      vector-effect="non-scaling-stroke"
-                    />
-                  )}
-                </g>
-              ))}
-          </svg>
           <ul aria-label="Reviewed visible structures">
             {currentRegions
               .filter((r) => r.frame === f.id)
               .map((r) => (
                 <li>
-                  <button type="button" data-select-region={r.id}>
+                  <button type="button" data-select-region={r.id} aria-pressed="false">
                     {name(r.structure)}
                     {r.visibility === 'partial' ? ' (partial)' : ''}
                   </button>
@@ -118,21 +77,50 @@ const name = (id: string) => catalogue.structures.find((s) => s.id === id)?.term
     <p>No independently reviewed quiz targets exist for this view. No answers or placement scoring are inferred.</p>
   ) : (
     <>
+      <p data-practice-count role="status"></p>
       {currentQuizzes.map((q) => (
-        <section data-quiz-frame={q.frame} hidden>
+        <section
+          data-quiz-frame={q.frame}
+          data-quiz-id={q.id}
+          data-quiz-task={q.task ?? 'manual'}
+          data-quiz-region={q.region}
+          hidden
+        >
           <p>{q.question}</p>
+          {q.task === 'name-highlighted' && q.distractors.length > 0 && (
+            <fieldset>
+              <legend>Choose an answer</legend>
+              {[q.answer, ...q.distractors]
+                .sort((a, b) => a.localeCompare(b))
+                .map((choice) => (
+                  <button type="button" data-quiz-choice={choice}>
+                    {choice}
+                  </button>
+                ))}
+            </fieldset>
+          )}
+          <p data-quiz-feedback role="status"></p>
           <button type="button" data-quiz-reveal>
             Reveal answer
           </button>
           <div data-quiz-answer hidden>
-            <p>{q.answer}</p>
+            <p data-quiz-expected>{q.answer}</p>
             <p>{q.explanation}</p>
           </div>
           <button type="button" data-quiz-retry>
-            Retry
+            Retry this question
+          </button>
+          <button type="button" data-quiz-again>
+            Mark for another attempt
+          </button>
+          <button type="button" data-quiz-next>
+            Next question
           </button>
         </section>
       ))}
+      <button type="button" data-quiz-retry-marked>
+        Retry marked questions
+      </button>
     </>
   )}
 </section>
@@ -140,19 +128,6 @@ const name = (id: string) => catalogue.structures.find((s) => s.id === id)?.term
   import '../scripts/reviewed-anatomy';
 </script>
 <style>
-  [data-region][data-selected='true'] polygon {
-    fill-opacity: 0.4;
-    stroke-width: 3;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    background: #15202b;
-  }
-  svg [hidden] {
-    display: none;
-  }
   button {
     min-height: 44px;
   }

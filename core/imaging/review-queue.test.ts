@@ -71,6 +71,9 @@ const intake: Intake = {
       {
         id: 'synthetic',
         name: 'Synthetic',
+        unit: 'mm',
+        quantity: 'length',
+        registryMethodNote: '',
         modalities: ['Echo'],
         disposition: 'held',
         reason: 'held',
@@ -82,6 +85,7 @@ const intake: Intake = {
     ],
     cells: [],
     referenceOccurrences: [],
+    occurrenceDetails: [],
     linkedOccurrenceKeys: [],
     unclassifiedParameters: [],
     invalidEdges: [],
@@ -113,6 +117,7 @@ describe('shared private authoring graph', () => {
     const sourceNotes = [
       {
         view: '01',
+        population: 'adult' as const,
         text: 'Synthetic acquisition note',
         source: 'ASE comprehensive adult TTE',
         edition: '2019',

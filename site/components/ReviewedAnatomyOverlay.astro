@@ -1,0 +1,75 @@
+---
+import type { ImagingView } from '../../core/imaging/views';
+import type { AnnotationCatalogue } from '../../core/imaging/annotation-catalogue';
+interface Props {
+  view: ImagingView;
+  catalogue: AnnotationCatalogue;
+}
+const { view, catalogue } = Astro.props;
+const name = (id: string) => catalogue.structures.find((s) => s.id === id)?.term ?? id;
+---
+
+{view.frames.map((f) => (
+  <g data-overlay-frame={f.id} data-hidden="">
+    {catalogue.regions
+      .filter((r) => r.frame === f.id)
+      .map((r) => (
+        <g
+          data-region={r.id}
+          data-structure={r.structure}
+          data-level={r.level}
+          data-visibility={r.visibility}
+          data-confidence={r.confidence}
+          tabindex="0"
+          role="button"
+          aria-label={name(r.structure)}
+          aria-pressed="false"
+        >
+          <polygon
+            points={r.polygon.map((p) => `${p.x},${p.y}`).join(' ')}
+            fill="#45F5DC"
+            fill-opacity="0.13"
+            stroke="#45F5DC"
+            vector-effect="non-scaling-stroke"
+            stroke-width="2"
+          />
+          {r.anchor && r.leader && (
+            <line
+              x1={r.anchor.x}
+              y1={r.anchor.y}
+              x2={r.leader.x}
+              y2={r.leader.y}
+              stroke="#45F5DC"
+              vector-effect="non-scaling-stroke"
+            />
+          )}
+          <title>{name(r.structure)}</title>
+        </g>
+      ))}
+  </g>
+))}
+<polygon
+  data-practice-highlight
+  data-hidden=""
+  aria-hidden="true"
+  fill="#45F5DC"
+  fill-opacity="0.14"
+  stroke="#45F5DC"
+  stroke-width="2"
+  vector-effect="non-scaling-stroke"
+/>
+<style>
+  [data-overlay-frame][data-hidden],
+  [data-region][data-hidden],
+  [data-practice-highlight][data-hidden] {
+    display: none;
+  }
+  [data-region][data-selected='true'] polygon {
+    fill-opacity: 0.4;
+    stroke-width: 3;
+  }
+  [data-region]:focus-visible polygon {
+    stroke: white;
+    stroke-width: 4;
+  }
+</style>

@@ -25,7 +25,10 @@ function dateValid(value: unknown): value is string {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 /** Validate exported comments against exact current queue. It never mutates review or publication state. */
-export function validateReviewExport(input: unknown, queue: readonly QueueItem[]): ReviewExport {
+export function validateReviewExport(
+  input: unknown,
+  queue: readonly Pick<QueueItem, 'id' | 'digest' | 'frame'>[],
+): ReviewExport {
   if (
     !object(input) ||
     !exactKeys(input, ['schemaVersion', 'reviewer', 'date', 'signoff', 'decisions']) ||

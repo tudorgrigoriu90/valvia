@@ -4,19 +4,20 @@ if (viewer) {
   const buttons = [...viewer.querySelectorAll<HTMLButtonElement>('[data-frame]')];
   const modes = [...viewer.querySelectorAll<HTMLButtonElement>('[data-mode]')];
   const panels = [...viewer.querySelectorAll<HTMLElement>('[data-panel]')];
-  const image = viewer.querySelector<HTMLImageElement>('[data-frame-image]');
+  const image = viewer.querySelector<SVGImageElement>('[data-frame-image]');
+  const canvas = viewer.querySelector<SVGSVGElement>('[data-art-canvas]');
   const message = viewer.querySelector<HTMLElement>('[data-view-status]');
   const stage = viewer.querySelector<HTMLElement>('[data-art-stage]');
   let zoom = 1;
   const updateZoom = () => {
-    if (image) image.style.width = `${String(zoom * 100)}%`;
+    if (canvas) canvas.style.width = `${String(zoom * 100)}%`;
   };
   function frame(id: string | undefined, write: boolean) {
     const selected = buttons.find((b) => b.dataset.frame === id);
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
-    viewer?.dispatchEvent(new CustomEvent('imagingframechange', { detail: { id: selected?.dataset.frame } }));
     if (!selected || !image) {
-      if (image) image.hidden = true;
+      if (canvas) canvas.setAttribute('hidden', '');
+      viewer?.dispatchEvent(new CustomEvent('imagingframechange', { detail: { id: undefined } }));
       viewer?.querySelectorAll<HTMLAnchorElement>('[data-method-frames]').forEach((link) => {
         link.hidden = true;
       });
@@ -26,9 +27,25 @@ if (viewer) {
       if (message) message.textContent = 'Requested frame unavailable. Choose a listed frame.';
       return;
     }
-    image.hidden = false;
-    image.src = selected.dataset.asset ?? '';
-    image.alt = selected.dataset.alt ?? '';
+    const box = selected.dataset.viewBox?.split(' ').map(Number) ?? [];
+    if (
+      !canvas ||
+      box.length !== 4 ||
+      box.some((n) => !Number.isFinite(n)) ||
+      (box[2] ?? 0) <= 0 ||
+      (box[3] ?? 0) <= 0
+    ) {
+      canvas?.setAttribute('hidden', '');
+      viewer?.dispatchEvent(new CustomEvent('imagingframechange', { detail: { id: undefined } }));
+      if (message) message.textContent = 'Requested frame coordinates unavailable.';
+      return;
+    }
+    canvas.removeAttribute('hidden');
+    canvas.setAttribute('viewBox', box.join(' '));
+    canvas.setAttribute('aria-label', selected.dataset.alt ?? 'Illustrated anatomy frame');
+    image.setAttribute('href', selected.dataset.asset ?? '');
+    for (const [i, name] of ['x', 'y', 'width', 'height'].entries()) image.setAttribute(name, String(box[i]));
+    viewer?.dispatchEvent(new CustomEvent('imagingframechange', { detail: { id: selected.dataset.frame } }));
     if (message) message.textContent = String(id) + ' · ' + selected.textContent.trim();
     zoom = 1;
     updateZoom();

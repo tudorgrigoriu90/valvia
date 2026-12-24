@@ -3,16 +3,8 @@ import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { buildCoverageInventory } from './coverage';
 import { digestRecord, indexReview, type ReviewNode } from './review';
-export interface AcquisitionNote {
-  view: string;
-  text: string;
-  source: string;
-  edition: string;
-  locator: string;
-  url: string;
-  state: string;
-  hold: string;
-}
+import { acquisitionSourceKey, type AcquisitionNote } from './acquisition';
+export type { AcquisitionNote } from './acquisition';
 export interface Intake {
   methods: ImagingMethodV2[];
   inventory: ReturnType<typeof buildCoverageInventory>;
@@ -92,7 +84,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
           ...new Set(
             view.frames
               .map((f) => 'frame:' + f)
-              .concat((view.sourceNotes ?? []).map((e) => 'source:ase-2019-comprehensive-tte-' + e.edition)),
+              .concat((view.sourceNotes ?? []).map((e) => 'source:' + acquisitionSourceKey(e))),
           ),
         ],
         status: 'held',
@@ -106,7 +98,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
       for (const e of fact.evidence) evidence.set(e.source + '-' + e.edition, { source: e.source, edition: e.edition });
   for (const view of intake.viewHolds)
     for (const e of view.sourceNotes ?? [])
-      evidence.set('ase-2019-comprehensive-tte-' + e.edition, { source: e.source, edition: e.edition });
+      evidence.set(acquisitionSourceKey(e), { source: e.source, edition: e.edition });
   for (const [key, e] of evidence)
     add(
       { id: 'source:' + key, kind: 'source', payload: e, dependencies: [], status: 'held' },

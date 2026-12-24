@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
+import { excludePrivateAssets } from './pipeline/build/private-exclusion.mjs';
 
 /**
  * Valvia site configuration (ADR 0001, ADR 0002).
@@ -20,6 +22,19 @@ export default defineConfig({
   publicDir: './site/public',
   outDir: privateAtlas ? './.atlas-private-preview' : './dist',
   trailingSlash: 'always',
+  integrations: privateAtlas
+    ? []
+    : [
+        {
+          name: 'valvia-private-exclusion',
+          hooks: {
+            'astro:build:done': ({ dir, logger }) => {
+              const removed = excludePrivateAssets(fileURLToPath(dir));
+              logger.info(`Excluded ${String(removed.length)} private-only bundles before production indexing`);
+            },
+          },
+        },
+      ],
   // The dev toolbar injects inline scripts that the CSP forbids; keep dev and production alike.
   devToolbar: { enabled: false },
   build: {

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import { privateManifest, privateAuthoring, privateAnnotations } from '../../lib/private-imaging';
 import ReviewedAnatomy from '../../components/ReviewedAnatomy.astro';
+import ReviewedAnatomyOverlay from '../../components/ReviewedAnatomyOverlay.astro';
 import { defaultFrame, WINDOWS, type ImagingManifest, type ImagingView } from '../../../core/imaging/views';
 import { withBase } from '../../../core/site/base-path';
 import { candidateMethodsForView } from '../../../core/imaging/legacy-bindings';
@@ -109,14 +110,74 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
           </button>
         </div>
         <div class="art-stage" data-art-stage tabindex="0" aria-label="Scrollable anatomy illustration">
-          <img
-            data-frame-image
-            width={frame.viewBox[2]}
-            height={frame.viewBox[3]}
-            src={asset(frame.asset)}
-            alt={`${frame.title}, ${frame.state}${frame.variant ? ' · ' + frame.variant : ''}`}
-          />
+          <svg
+            data-art-canvas
+            viewBox={frame.viewBox.join(' ')}
+            preserveAspectRatio="xMidYMid meet"
+            role="group"
+            aria-label={`${frame.title}, ${frame.state}${frame.variant ? ' · ' + frame.variant : ''}`}
+          >
+            <image
+              data-frame-image
+              href={asset(frame.asset)}
+              x={frame.viewBox[0]}
+              y={frame.viewBox[1]}
+              width={frame.viewBox[2]}
+              height={frame.viewBox[3]}
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            />
+            <ReviewedAnatomyOverlay view={view} catalogue={catalogue} />
+          </svg>
         </div>
+        <details data-view-comparison>
+          <summary>Compare two approved unlabelled frames</summary>
+          <p>Each panel is independently selected. No shared phase, scale or clinical equivalence is inferred.</p>
+          <label>
+            Second view and frame
+            <select data-compare-frame>
+              <option value="">Choose a frame</option>
+              {manifest.views.map((v) => (
+                <optgroup label={v.id + ' · ' + v.title}>
+                  {v.frames.map((f) => (
+                    <option
+                      value={f.id}
+                      data-asset={asset(f.asset)}
+                      data-alt={`${f.title}, ${f.state} ${f.variant}`}
+                      data-view={v.id}
+                    >
+                      {f.id} · {f.state} {f.variant}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <div class="comparison-grid">
+            <figure>
+              <img data-compare-current alt="" hidden />
+              <figcaption data-compare-current-caption>Current view</figcaption>
+            </figure>
+            <figure>
+              <img data-compare-other alt="" hidden />
+              <figcaption data-compare-other-caption>Choose a second frame.</figcaption>
+              <a data-compare-other-link hidden>
+                Open the selected frame separately
+              </a>
+            </figure>
+          </div>
+          <p role="status" data-compare-status></p>
+        </details>
+        {view.id === '18' && (
+          <p>
+            <a href={path('35')}>Related alternate transhepatic IVC window (35)</a>
+          </p>
+        )}
+        {view.id === '35' && (
+          <p>
+            <a href={path('18')}>Related subcostal long-axis IVC window (18)</a>
+          </p>
+        )}
         <details data-geometry-editor>
           <summary>Propose anatomy region coordinates (private review only)</summary>
           <p>
@@ -125,8 +186,51 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
             proposal.
           </p>
           <label>
-            Proposed structure ID or term <input data-geometry-structure maxlength="120" />
+            Proposed stable structure ID (lowercase slug for a complete record){' '}
+            <input data-geometry-structure maxlength="100" />
           </label>
+          <label>
+            Preferred anatomical term <input data-geometry-term maxlength="120" />
+          </label>
+          <div class="viewer-toolbar">
+            <label>
+              Visibility{' '}
+              <select data-geometry-visibility>
+                <option value="visible">Visible</option>
+                <option value="partial">Partial</option>
+                <option value="absent">Absent</option>
+              </select>
+            </label>
+            <label>
+              Coordinate target{' '}
+              <select data-coordinate-target>
+                <option value="polygon">Region outline point</option>
+                <option value="anchor">Label anchor</option>
+                <option value="leader">Leader endpoint</option>
+              </select>
+            </label>
+            <label>
+              Label level{' '}
+              <select data-geometry-level>
+                <option value="essential">Essential</option>
+                <option value="detail">Detailed</option>
+              </select>
+            </label>
+            <label>
+              Priority <input data-geometry-priority type="number" value="0" min="0" max="100" step="1" />
+            </label>
+            <label>
+              Proposed hit tolerance (SVG coordinate units, not mm){' '}
+              <input data-geometry-tolerance type="number" value="0" min="0" />
+            </label>
+            <label>
+              Confidence{' '}
+              <select data-geometry-confidence>
+                <option value="uncertain">Uncertain</option>
+                <option value="high">High (proposal only)</option>
+              </select>
+            </label>
+          </div>
           <svg
             data-geometry-svg
             viewBox={frame.viewBox.join(' ')}
@@ -152,6 +256,13 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
               vector-effect="non-scaling-stroke"
               points=""
             />
+            <line
+              data-geometry-leader
+              data-hidden
+              stroke="#45F5DC"
+              stroke-width="2"
+              vector-effect="non-scaling-stroke"
+            />
           </svg>
           <div class="viewer-toolbar">
             <label>
@@ -175,7 +286,10 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
           </p>
           <ol data-geometry-list></ol>
           <button type="button" data-geometry-export>
-            Prepare proposal
+            Prepare polygon proposal
+          </button>
+          <button type="button" data-geometry-export-complete>
+            Prepare complete region proposal
           </button>
           <label>
             Copy this draft geometry JSON <textarea data-geometry-output readonly rows="5"></textarea>
@@ -188,6 +302,7 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
               <h3>Draft acquisition guidance · not clinically reviewed</h3>
               {acquisitionNotes.map((note) => (
                 <p>
+                  <strong>{note.population === 'adult' ? 'Adult source' : 'Paediatric source only'}:</strong>{' '}
                   {note.text}{' '}
                   <a href={note.url} target="_blank" rel="noopener noreferrer">
                     {note.source} {note.edition}, {note.locator}
@@ -291,9 +406,13 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
         {catalogue.regions.length ? (
           <details>
             <summary>Browse by reviewed structure</summary>
+            <label>
+              Find reviewed structure (including synonyms) <input data-structure-search type="search" />
+            </label>
+            <p data-structure-search-count role="status"></p>
             <ul>
               {catalogue.structures.map((s) => (
-                <li>
+                <li data-structure-entry data-terms={[s.term, s.abbreviation ?? '', ...s.synonyms].join(' ')}>
                   {s.term} {s.abbreviation ?? ''}
                   <ul>
                     {catalogue.regions
@@ -312,13 +431,26 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
           <p>Structure browsing is held: no independently reviewed visibility records available.</p>
         )}
         <nav class="window-nav" aria-label="Browse windows">
+          <a href="#all-views">Show all 46</a>
           {WINDOWS.map((window) => (
             <a href={'#window-' + window.toLowerCase()}>{window}</a>
           ))}
         </nav>
+        <div id="all-views"></div>
         {WINDOWS.map((window) => (
           <section id={'window-' + window.toLowerCase()}>
             <h2>{window === 'Additional' ? 'Additional windows' : window}</h2>
+            {window === 'Parasternal' && (
+              <p>
+                Additional related windows: <a href={path('24')}>24</a>, <a href={path('44')}>44</a>,{' '}
+                <a href={path('45')}>45</a>.
+              </p>
+            )}
+            {window === 'Subcostal' && (
+              <p>
+                Alternate IVC approach: <a href={path('35')}>35 · right lateral transhepatic</a>.
+              </p>
+            )}
             <div class="view-grid">
               {manifest.views
                 .filter((v) => v.window === window)
@@ -353,8 +485,32 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
 <script>
   import '../../scripts/imaging-viewer';
   import '../../scripts/geometry-editor';
+  import '../../scripts/view-comparison';
 </script>
 <style>
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .comparison-grid figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .comparison-grid img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #15202b;
+  }
+  .comparison-grid [hidden] {
+    display: none;
+  }
+  @media (max-width: 500px) {
+    .comparison-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   .view-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -421,11 +577,17 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
     padding: 0.5rem;
     display: block;
   }
-  .art-stage img {
+  .art-stage [data-art-canvas] {
     width: 100%;
     height: auto;
     max-width: none;
     display: block;
+  }
+  [data-geometry-leader][data-hidden] {
+    display: none;
+  }
+  .art-stage [hidden] {
+    display: none;
   }
   .art-stage:fullscreen {
     height: 100vh;
@@ -444,7 +606,7 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
       max-height: none;
       overflow: visible;
     }
-    .art-stage img {
+    .art-stage [data-art-canvas] {
       width: 100% !important;
     }
   }

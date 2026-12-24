@@ -8,6 +8,7 @@ import { buildCoverageInventory } from '../../core/imaging/coverage';
 import type { ImagingManifest } from '../../core/imaging/views';
 import { indexDraftMethods, parseMethodDraft } from '../../core/imaging/method-authoring';
 import { legacyViewBindings } from '../../core/imaging/legacy-bindings';
+import { validateAcquisitionNotes, type AcquisitionNote } from '../../core/imaging/acquisition';
 const expected = '84d50e659c53679206927a8a83c7c109d06834d1e88c000852e999ce0d041865';
 const hold = (field: string, reason: string, owner: Hold['owner'] = 'echo-sme'): Hold => ({
   field,
@@ -58,16 +59,7 @@ export function methodIntake(
   manifest: ImagingManifest,
   checkedFields?: {
     fields: Record<string, Fact[]>;
-    acquisitions?: {
-      view: string;
-      text: string;
-      source: string;
-      edition: string;
-      locator: string;
-      url: string;
-      state: string;
-      hold: string;
-    }[];
+    acquisitions?: AcquisitionNote[];
   },
 ) {
   const brief = readFileSync(briefPath);
@@ -230,22 +222,7 @@ export function methodIntake(
     }
   const notes = checkedFields?.acquisitions ?? [];
   const knownViews = new Set(manifest.views.map((v) => v.id));
-  const seenNotes = new Set<string>();
-  for (const note of notes) {
-    if (
-      !knownViews.has(note.view) ||
-      seenNotes.has(note.view) ||
-      note.url !== 'https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf' ||
-      note.edition !== '2019' ||
-      note.source !== 'ASE comprehensive adult TTE' ||
-      note.state !== 'source-checked-draft' ||
-      !note.text.trim() ||
-      !note.locator.trim() ||
-      !note.hold.trim()
-    )
-      throw new Error('Invalid source-checked acquisition note');
-    seenNotes.add(note.view);
-  }
+  validateAcquisitionNotes(notes, knownViews);
   const context = { manifest, parameters: new Set(bundle.parameters.keys()), editions, occurrences: join.occurrences };
   const validated = methods.map((m) => parseMethodDraft(m, context));
   return {
@@ -256,7 +233,10 @@ export function methodIntake(
       view: v.id,
       title: v.title,
       frames: v.frames.map((f) => f.id),
-      hold: 'No independently reviewed acquisition notes, exact structure regions or quiz records supplied.',
+      hold:
+        v.id === '46'
+          ? 'Paediatric method, exact geometry and age/technique-specific evidence review required; no adult transfer.'
+          : 'Source candidate notes, exact structure regions and quiz records require independent clinical review for this precise plane and population.',
       owner: 'echo-sme',
     })),
   };
@@ -268,16 +248,7 @@ if (process.argv[2]) {
   const checked = process.argv[3]
     ? (JSON.parse(readFileSync(process.argv[3], 'utf8')) as {
         fields: Record<string, Fact[]>;
-        acquisitions?: {
-          view: string;
-          text: string;
-          source: string;
-          edition: string;
-          locator: string;
-          url: string;
-          state: string;
-          hold: string;
-        }[];
+        acquisitions?: AcquisitionNote[];
       })
     : undefined;
   const result = methodIntake(process.argv[2], manifest, checked);

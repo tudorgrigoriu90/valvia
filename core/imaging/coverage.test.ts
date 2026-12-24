@@ -10,7 +10,11 @@ describe('complete imaging coverage inventory', () => {
     const report = buildCoverageInventory(bundle, join);
     expect(report.parameters.map((p) => p.id)).toEqual([...bundle.parameters.keys()].sort());
     expect(report.parameters.every((p) => p.disposition && p.reason)).toBe(true);
+    expect(report.parameters.filter((p) => p.registryMethodNote).length).toBe(
+      [...bundle.parameters.values()].filter((p) => p.method).length,
+    );
     expect(report.referenceOccurrences).toEqual(join.occurrences.map((o) => o.key).sort());
+    expect(report.occurrenceDetails.map((o) => o.key)).toEqual(report.referenceOccurrences);
     expect(report.linkedOccurrenceKeys).toEqual([...join.forward.keys()].sort());
     expect(report.cells.length).toBeGreaterThan(report.referenceOccurrences.length);
     expect(report.cells.some((c) => c.kind === 'prosthetic')).toBe(true);

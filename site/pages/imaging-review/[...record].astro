@@ -37,6 +37,7 @@ const candidateFrames = method
     })
   : [];
 const { bundle } = getContent();
+const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o.key, o]));
 ---
 
 <Base
@@ -141,11 +142,19 @@ const { bundle } = getContent();
       <h2>Interpret</h2>
       {method.candidates.length > 0 ? (
         <ul>
-          {method.candidates.map((c) => (
-            <li>
-              {c.occurrence} · {c.source} {c.edition} — candidate only; existing exact pilot link remains separate.
-            </li>
-          ))}
+          {method.candidates.map((c) => {
+            const row = occurrenceByKey.get(c.occurrence);
+            return (
+              <li>
+                {row?.labelled && row.anchor === c.returnAnchor ? (
+                  <a href={withBase(base, row.path) + '#' + row.anchor}>Open exact existing reference row</a>
+                ) : (
+                  <span>Exact row unavailable; no substitute.</span>
+                )}{' '}
+                {c.occurrence} · {c.source} {c.edition} — candidate only; existing exact pilot link remains separate.
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p>No verified exact reference edge. Do not link unrelated thresholds.</p>
@@ -200,13 +209,48 @@ const { bundle } = getContent();
             {intake.inventory.parameters.map((p) => (
               <tr>
                 <th>
-                  {p.name} <small>{p.id}</small>
+                  {p.name}{' '}
+                  <small>
+                    {p.id} · {p.unit} · {p.quantity}
+                  </small>
+                  {p.registryMethodNote && (
+                    <details>
+                      <summary>Existing registry method note (unmapped)</summary>
+                      <p>{p.registryMethodNote}</p>
+                      <p>
+                        Not a source-specific acquisition record; check population, modality, technique and evidence
+                        independently.
+                      </p>
+                    </details>
+                  )}
                 </th>
                 <td>
                   {p.disposition} · {p.reason}
                 </td>
                 <td>
                   {p.cellCount} / {p.referenceOccurrenceCount} / {p.linkedOccurrenceCount}
+                  {p.referenceOccurrenceCount > 0 && (
+                    <details>
+                      <summary>Exact reference contexts ({p.referenceOccurrenceCount})</summary>
+                      <ul>
+                        {intake.inventory.occurrenceDetails
+                          .filter((o) => o.parameter === p.id)
+                          .map((o) => (
+                            <li>
+                              <a href={withBase(base, o.path) + (o.labelled ? '#' + o.anchor : '')}>
+                                {o.title} · {o.heading} · {o.label}
+                              </a>{' '}
+                              · {o.ages.join(', ')} · {o.modalities.join(', ')} · {o.techniques.join(', ')} ·{' '}
+                              {o.sources.join(', ')} ·{' '}
+                              {intake.inventory.linkedOccurrenceKeys.includes(o.key)
+                                ? 'Existing pilot link'
+                                : 'Authoring hold; no inferred link'}
+                              {!o.labelled && ' · topic link only, no verified row anchor'}
+                            </li>
+                          ))}
+                      </ul>
+                    </details>
+                  )}
                 </td>
               </tr>
             ))}
@@ -226,6 +270,15 @@ const { bundle } = getContent();
     <label>
       Filter by view, frame, modality, method, or structure task <input data-review-filter type="search" />
     </label>
+    <label>
+      Record category
+      <select data-review-kind>
+        <option value="">All categories</option>
+        {[...new Set(items.map((item) => item.kind))].sort().map((kind) => (
+          <option value={kind}>{kind}</option>
+        ))}
+      </select>
+    </label>
     <p data-review-count role="status">
       {items.length} records
     </p>
@@ -233,6 +286,8 @@ const { bundle } = getContent();
       <details
         data-review-item={item.id}
         data-digest={item.digest}
+        data-kind={item.kind}
+        data-title={item.title}
         data-frame={item.frame}
         data-search={`${item.title} ${item.kind} ${item.reason} ${item.id} ${item.owner} Echo TTE`}
       >
@@ -276,6 +331,25 @@ const { bundle } = getContent();
     <a data-review-download hidden download="valvia-imaging-review.json">
       Download review JSON
     </a>
+    <label>
+      Readable change list<textarea data-review-summary readonly rows="6"></textarea>
+    </label>
+    <details>
+      <summary>Resume previously exported review notes</summary>
+      <p>
+        Paste a saved review JSON for this exact queue revision. All records must match their current digests. Nothing
+        is sent to a server.
+      </p>
+      <label>
+        Previously saved JSON <textarea data-review-import rows="6"></textarea>
+      </label>
+      <label>
+        <input type="checkbox" data-review-replace /> Replace any unsaved review notes in this page.
+      </label>
+      <button type="button" data-review-import-button>
+        Load and validate notes
+      </button>
+    </details>
     <p data-export-status role="status"></p>
   </section>
 </Base>

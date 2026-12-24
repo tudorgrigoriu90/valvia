@@ -19,7 +19,7 @@ afterEach(() => {
 });
 describe('private review UI controls (DOM simulation, not visual browser verification)', () => {
   it('exports one portable digest-bound note, including after filtering', async () => {
-    const html = `<section data-authoring-queue><input data-reviewer><input data-review-date type=date><input data-review-filter><p data-review-count></p><p data-export-status></p><input type=checkbox data-review-signoff><details data-review-item="label:01A" data-digest="abc" data-search="PLAX"><select data-review-decision><option value="">No decision</option><option value="changes-requested">Changes</option></select><textarea data-review-comment></textarea><textarea data-review-coordinates></textarea></details><details data-review-item="label:02A" data-digest="def" data-search="A4C"><select data-review-decision><option value="">No decision</option></select></details><button data-review-export>Export</button><textarea data-review-output></textarea><a data-review-download hidden></a></section>`;
+    const html = `<section data-authoring-queue><input data-reviewer><input data-review-date type=date><input data-review-filter><p data-review-count></p><p data-export-status></p><input type=checkbox data-review-signoff><details data-review-item="label:01A" data-digest="abc" data-frame="01A" data-search="PLAX"><select data-review-decision><option value="">No decision</option><option value="changes-requested">Changes</option></select><textarea data-review-comment></textarea><textarea data-review-coordinates></textarea></details><details data-review-item="label:02A" data-digest="def" data-search="A4C"><select data-review-decision><option value="">No decision</option></select></details><button data-review-export>Export</button><textarea data-review-output></textarea><a data-review-download hidden></a></section>`;
     set(html);
     await import('./imaging-review-queue');
     el('[data-review-export]').click();
@@ -63,15 +63,16 @@ describe('private review UI controls (DOM simulation, not visual browser verific
   });
   it('retains explicit frame association, invalid deep link clears prior method, and rejects invalid mode', async () => {
     set(
-      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-asset="/01A.svg" data-alt="Frame A">Frame A</button><button data-frame="01B" data-asset="/01B.svg" data-alt="Frame B">Frame B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><section data-panel="explore"></section><section data-panel="measure"></section><p data-view-status></p><div data-art-stage><img data-frame-image></div><a data-method-frames="01B" data-method-url="/method/">Candidate</a><p data-method-hold="01B">Held</p><button data-zoom="in">+</button><button data-zoom="out">−</button><button data-zoom="reset">Reset</button><button data-fullscreen>Fullscreen</button></section>`,
+      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-view-box="0 0 100 80" data-asset="/01A.svg" data-alt="Frame A">Frame A</button><button data-frame="01B" data-view-box="-20 5 80 100" data-asset="/01B.svg" data-alt="Frame B">Frame B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><section data-panel="explore"></section><section data-panel="measure"></section><p data-view-status></p><div data-art-stage><svg data-art-canvas><image data-frame-image /></svg></div><a data-method-frames="01B" data-method-url="/method/">Candidate</a><p data-method-hold="01B">Held</p><button data-zoom="in">+</button><button data-zoom="out">−</button><button data-zoom="reset">Reset</button><button data-fullscreen>Fullscreen</button></section>`,
       '?frame=01B&mode=measure',
     );
     await import('./imaging-viewer');
-    expect((el('[data-frame-image]') as HTMLImageElement).alt).toBe('Frame B');
+    expect(el('[data-art-canvas]').getAttribute('aria-label')).toBe('Frame B');
+    expect(el('[data-art-canvas]').getAttribute('viewBox')).toBe('-20 5 80 100');
     expect(el('[data-method-frames]').hidden).toBe(false);
     expect(el('[data-panel="measure"]').hidden).toBe(false);
     el('[data-zoom="in"]').click();
-    expect((el('[data-frame-image]') as HTMLImageElement).style.width).toBe('125%');
+    expect(el('[data-art-canvas]').style.width).toBe('125%');
     el('[data-zoom="out"]').click();
     el('[data-zoom="reset"]').click();
     el('[data-frame="01A"]').click();
@@ -80,7 +81,7 @@ describe('private review UI controls (DOM simulation, not visual browser verific
     expect((el('[data-method-frames]') as HTMLAnchorElement).href).toContain('fromview=01B');
     history.replaceState(null, '', '/?frame=01B&frame=01A&mode=unknown');
     window.dispatchEvent(new PopStateEvent('popstate'));
-    expect(el('[data-frame-image]').hidden).toBe(true);
+    expect(el('[data-art-canvas]').hasAttribute('hidden')).toBe(true);
     expect(el('[data-method-frames]').hidden).toBe(true);
     expect(el('[data-panel="explore"]').hidden).toBe(false);
   });

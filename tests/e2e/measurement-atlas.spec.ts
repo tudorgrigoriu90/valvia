@@ -169,5 +169,9 @@ test('private review routes, assets, search and caches are absent from productio
     expect(body).not.toContain('data-review-item');
     expect(body).not.toContain('imaging-artwork/');
     expect(body).not.toContain('source-checked-draft');
+    expect(body).not.toContain('PrivateValveExplorer.astro');
+    expect(body).not.toContain('ReviewedAnatomy.astro');
+    expect(body).not.toContain('_...record_.astro');
+    expect(body).not.toContain('_...view_.astro');
   }
 });

@@ -1,6 +1,7 @@
 /** Anatomical regions are exact frame/revision claims. No regions are inferred from frame titles. */
 import type { ImagingFrame } from './views';
-import type { Point } from './geometry';
+import { pointInPolygon, type Point } from './geometry';
+export { pointInPolygon } from './geometry';
 import type { ReviewNode } from './review';
 import { isReviewed } from './review';
 export interface StructureRecord {
@@ -52,27 +53,6 @@ export function validateRegion(region: RegionRecord, frame: ImagingFrame, struct
     throw new Error('Incomplete or out-of-frame region geometry');
   if (region.quizEligible && (region.visibility !== 'visible' || region.confidence !== 'high'))
     throw new Error('Partial or uncertain structure cannot be a scored quiz target');
-}
-function onSegment(p: Point, a: Point, b: Point) {
-  const cross = (p.y - a.y) * (b.x - a.x) - (p.x - a.x) * (b.y - a.y);
-  return (
-    Math.abs(cross) < 1e-8 &&
-    p.x >= Math.min(a.x, b.x) &&
-    p.x <= Math.max(a.x, b.x) &&
-    p.y >= Math.min(a.y, b.y) &&
-    p.y <= Math.max(a.y, b.y)
-  );
-}
-export function pointInPolygon(p: Point, polygon: readonly Point[]): boolean {
-  let inside = false;
-  for (let i = 0; i < polygon.length; i++) {
-    const a = polygon[i],
-      b = polygon[(i + 1) % polygon.length];
-    if (!a || !b) continue;
-    if (onSegment(p, a, b)) return true;
-    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
-  }
-  return inside;
 }
 export function reviewedRegions(
   frame: ImagingFrame,

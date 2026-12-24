@@ -4,6 +4,7 @@ import { validateRegion, type RegionRecord, type StructureRecord } from './annot
 import { indexReview, isReviewed, type ReviewNode } from './review';
 export interface QuizRecord {
   id: string;
+  task?: 'find-structure' | 'name-highlighted' | 'manual';
   frame: string;
   region: string;
   question: string;
@@ -66,6 +67,7 @@ export function buildAnnotationCatalogue(input: AnnotationInput, manifest: Imagi
   const seen = new Set<string>();
   const quizzes = input.quizzes.filter((q) => {
     if (
+      (q.task !== undefined && !['find-structure', 'name-highlighted', 'manual'].includes(q.task)) ||
       !q.id.trim() ||
       seen.has(q.id) ||
       !q.question.trim() ||

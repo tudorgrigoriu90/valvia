@@ -1,5 +1,6 @@
 import { applyMatrix, inverseMatrix, type Matrix, type Point } from '../../core/imaging/geometry';
 import type { ViewBox } from '../../core/imaging/artwork';
+import { createRegionProposal, type RegionProposal } from '../../core/imaging/region-proposal';
 export interface GeometryProposal {
   schemaVersion: 1;
   frame: string;
@@ -28,7 +29,7 @@ export function proposal(
 ): GeometryProposal {
   if (
     !/^\d{2}[A-H]$/.test(frame) ||
-    !/^\w{64}$/.test(renderSha256) ||
+    !/^[a-f0-9]{64}$/.test(renderSha256) ||
     !structure.trim() ||
     points.length < 3 ||
     points.some((p) => !pointInBounds(p, bounds))
@@ -57,6 +58,9 @@ export function initGeometryEditor(viewer: HTMLElement) {
     sha = '',
     bounds: ViewBox = [0, 0, 1, 1],
     points: Point[] = [];
+  let anchor: Point | undefined, leader: Point | undefined;
+  const input = (selector: string) => editor.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
+  const target = () => input('[data-coordinate-target]')?.value ?? 'polygon';
   const render = () => {
     polygon?.setAttribute('points', points.map((p) => `${String(p.x)},${String(p.y)}`).join(' '));
     if (list) {
@@ -65,6 +69,25 @@ export function initGeometryEditor(viewer: HTMLElement) {
         const li = document.createElement('li');
         li.textContent = `${p.x.toFixed(2)}, ${p.y.toFixed(2)}`;
         list.append(li);
+      }
+      for (const [label, p] of [
+        ['Anchor', anchor],
+        ['Leader', leader],
+      ] as const) {
+        if (!p) continue;
+        const li = document.createElement('li');
+        li.textContent = label + ': ' + p.x.toFixed(2) + ', ' + p.y.toFixed(2);
+        list.append(li);
+      }
+      const line = editor.querySelector<SVGLineElement>('[data-geometry-leader]');
+      if (line) {
+        line.toggleAttribute('data-hidden', !anchor || !leader);
+        if (anchor && leader) {
+          line.setAttribute('x1', String(anchor.x));
+          line.setAttribute('y1', String(anchor.y));
+          line.setAttribute('x2', String(leader.x));
+          line.setAttribute('y2', String(leader.y));
+        }
       }
     }
     if (status)
@@ -78,7 +101,22 @@ export function initGeometryEditor(viewer: HTMLElement) {
     frame = selected?.dataset.frame ?? '';
     sha = selected?.dataset.frameSha ?? '';
     points = [];
+    anchor = undefined;
+    leader = undefined;
+    for (const [selector, value] of [
+      ['[data-coordinate-target]', 'polygon'],
+      ['[data-geometry-visibility]', 'visible'],
+      ['[data-geometry-level]', 'essential'],
+      ['[data-geometry-priority]', '0'],
+      ['[data-geometry-tolerance]', '0'],
+      ['[data-geometry-confidence]', 'uncertain'],
+    ]) {
+      const field = input(selector ?? '');
+      if (field) field.value = value ?? '';
+    }
     if (term) term.value = '';
+    const display = input('[data-geometry-term]');
+    if (display) display.value = '';
     if (!selected) {
       editor.hidden = true;
       render();
@@ -105,7 +143,9 @@ export function initGeometryEditor(viewer: HTMLElement) {
       if (status) status.textContent = 'Proposed coordinate is outside the current frame.';
       return;
     }
-    points.push(p);
+    if (target() === 'anchor') anchor = p;
+    else if (target() === 'leader') leader = p;
+    else points.push(p);
     render();
   };
   svg?.addEventListener('click', (event) => {
@@ -128,11 +168,15 @@ export function initGeometryEditor(viewer: HTMLElement) {
     add({ x: Number(x), y: Number(y) });
   });
   editor.querySelector('[data-coordinate-undo]')?.addEventListener('click', () => {
-    points.pop();
+    if (target() === 'anchor') anchor = undefined;
+    else if (target() === 'leader') leader = undefined;
+    else points.pop();
     render();
   });
   editor.querySelector('[data-coordinate-clear]')?.addEventListener('click', () => {
     points = [];
+    anchor = undefined;
+    leader = undefined;
     render();
   });
   editor.querySelector('[data-geometry-export]')?.addEventListener('click', () => {
@@ -142,6 +186,32 @@ export function initGeometryEditor(viewer: HTMLElement) {
       if (status) status.textContent = 'Proposal prepared. Copy JSON for independent review.';
     } catch {
       if (status) status.textContent = 'Supply a structure and at least three valid points on the current frame.';
+    }
+  });
+  editor.querySelector('[data-geometry-export-complete]')?.addEventListener('click', () => {
+    try {
+      const result = createRegionProposal(
+        {
+          frame,
+          renderSha256: sha,
+          structure: term?.value ?? '',
+          term: input('[data-geometry-term]')?.value ?? '',
+          visibility: (input('[data-geometry-visibility]')?.value ?? 'visible') as RegionProposal['visibility'],
+          polygon: points,
+          ...(anchor ? { anchor } : {}),
+          ...(leader ? { leader } : {}),
+          level: (input('[data-geometry-level]')?.value ?? 'essential') as RegionProposal['level'],
+          priority: Number(input('[data-geometry-priority]')?.value ?? ''),
+          tolerance: Number(input('[data-geometry-tolerance]')?.value ?? ''),
+          confidence: (input('[data-geometry-confidence]')?.value ?? 'uncertain') as RegionProposal['confidence'],
+        },
+        bounds,
+      );
+      if (output) output.value = JSON.stringify(result, null, 2);
+      if (status)
+        status.textContent = 'Complete region proposal prepared; clinical review and quiz approval remain separate.';
+    } catch (error) {
+      if (status) status.textContent = error instanceof Error ? error.message : 'Invalid region proposal.';
     }
   });
   viewer.addEventListener('imagingframechange', (event) => {

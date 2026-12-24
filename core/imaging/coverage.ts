@@ -96,6 +96,9 @@ export function buildCoverageInventory(
       return {
         id: parameter.id,
         name: parameter.name,
+        unit: parameter.unit,
+        quantity: parameter.quantity,
+        registryMethodNote: parameter.method ?? '',
         modalities: parameter.modalities,
         disposition,
         reason,
@@ -111,6 +114,7 @@ export function buildCoverageInventory(
     parameters,
     cells: cells.sort((a, b) => a.key.localeCompare(b.key)),
     referenceOccurrences,
+    occurrenceDetails: [...join.occurrences].sort((a, b) => a.key.localeCompare(b.key)),
     linkedOccurrenceKeys,
     unclassifiedParameters: [...observed].filter((id) => !bundle.parameters.has(id)).sort(),
     invalidEdges,
