@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
+import type { Intake } from '../../core/imaging/review-queue';
 import { validateArtwork } from '../../core/imaging/artwork';
 export function isPrivateImaging(env: NodeJS.ProcessEnv = process.env) {
   return env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' && env.GITHUB_ACTIONS !== 'true';
@@ -51,4 +52,22 @@ export function privateInteractionDraft(): InteractionDraft | undefined {
   )
     throw new Error('Invalid interaction draft');
   return result;
+}
+
+export function privateAuthoring(): Intake | undefined {
+  if (!isPrivateImaging()) return undefined;
+  const raw: unknown = JSON.parse(
+    readFileSync(join(process.cwd(), '.valvia-reports/private-imaging/method-authoring.json'), 'utf8'),
+  );
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    !('methods' in raw) ||
+    !Array.isArray(raw.methods) ||
+    raw.methods.length !== 12 ||
+    !('inventory' in raw) ||
+    !('viewHolds' in raw)
+  )
+    throw new Error('Invalid private authoring data');
+  return raw as Intake;
 }

@@ -1,0 +1,80 @@
+---
+import type { Drawing } from '../../core/imaging/geometry';
+import type { ViewBox } from '../../core/imaging/artwork';
+interface Props {
+  drawing: Drawing;
+  bounds: ViewBox;
+  description: string;
+}
+const { drawing, bounds, description } = Astro.props;
+const [x, y, w, h] = bounds;
+const points = (values: readonly { x: number; y: number }[]) => values.map((p) => `${p.x},${p.y}`).join(' ');
+---
+
+<svg
+  role="img"
+  aria-label={description}
+  class="drawing-overlay"
+  viewBox={`${x} ${y} ${w} ${h}`}
+  preserveAspectRatio="xMidYMid meet"
+  data-style={drawing.style}
+>
+  <title>{description}</title>
+  {drawing.polylines.map((poly) =>
+    poly.closed ? (
+      <polygon
+        points={points(poly.points)}
+        stroke={drawing.colour}
+        stroke-width="1.5"
+        fill={poly.fillOpacity ? drawing.colour : 'none'}
+        fill-opacity={poly.fillOpacity}
+        stroke-dasharray={poly.dashed ? '4 3' : undefined}
+      />
+    ) : (
+      <polyline
+        points={points(poly.points)}
+        stroke={drawing.colour}
+        stroke-width="1.5"
+        fill="none"
+        stroke-dasharray={poly.dashed ? '4 3' : undefined}
+      />
+    ),
+  )}
+  {drawing.lines.map((line) => (
+    <g>
+      {line.contrast && <line {...line.points} stroke="#101828" stroke-width="3.5" />}
+      <line
+        {...line.points}
+        stroke={drawing.colour}
+        stroke-width="1.5"
+        stroke-dasharray={line.dashed ? '4 3' : undefined}
+      />
+    </g>
+  ))}
+  {drawing.crosses.map((p) => (
+    <g stroke={drawing.colour} stroke-width="1.5" data-cross-centre={`${p.x},${p.y}`}>
+      <line x1={p.x - 3} y1={p.y} x2={p.x + 3} y2={p.y} />
+      <line x1={p.x} y1={p.y - 3} x2={p.x} y2={p.y + 3} />
+    </g>
+  ))}
+  {drawing.rings.map((r) => (
+    <circle cx={r.point.x} cy={r.point.y} r={r.radius} stroke={drawing.colour} stroke-width="1.5" fill="none" />
+  ))}
+  {drawing.label && (
+    <text x={x + 3} y={y + h - 4} fill={drawing.colour} font-size="6">
+      {drawing.label}
+    </text>
+  )}
+</svg>
+<style>
+  .drawing-overlay {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    background: #172333;
+  }
+  svg {
+    overflow: visible;
+  }
+</style>

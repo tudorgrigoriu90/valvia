@@ -76,6 +76,8 @@ const methods = view ? candidateMethodsForView(view.id) : [];
               data-frame={f.id}
               data-asset={asset(f.asset)}
               data-alt={`${f.title}, ${f.state}${f.variant ? ' · ' + f.variant : ''}`}
+              data-view-box={f.viewBox.join(' ')}
+              data-frame-sha={f.renderSha256}
               aria-pressed={f.id === frame.id ? 'true' : 'false'}
             >
               {f.state}
@@ -110,6 +112,70 @@ const methods = view ? candidateMethodsForView(view.id) : [];
             alt={`${frame.title}, ${frame.state}${frame.variant ? ' · ' + frame.variant : ''}`}
           />
         </div>
+        <details data-geometry-editor>
+          <summary>Propose anatomy region coordinates (private review only)</summary>
+          <p>
+            Click three or more points on the exact current frame, or enter X/Y in its original SVG coordinate system.
+            These are unreviewed region proposals, not clinical measurements. Switching frame clears an unfinished
+            proposal.
+          </p>
+          <label>
+            Proposed structure ID or term <input data-geometry-structure maxlength="120" />
+          </label>
+          <svg
+            data-geometry-svg
+            viewBox={frame.viewBox.join(' ')}
+            role="img"
+            aria-label="Current approved anatomy with proposed unreviewed polygon"
+            width="100%"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <image
+              data-geometry-image
+              href={asset(frame.asset)}
+              x={frame.viewBox[0]}
+              y={frame.viewBox[1]}
+              width={frame.viewBox[2]}
+              height={frame.viewBox[3]}
+            />
+            <polygon
+              data-geometry-polygon
+              fill="#45F5DC"
+              fill-opacity="0.13"
+              stroke="#45F5DC"
+              stroke-width="2"
+              vector-effect="non-scaling-stroke"
+              points=""
+            />
+          </svg>
+          <div class="viewer-toolbar">
+            <label>
+              X <input data-coordinate-x inputmode="decimal" />
+            </label>
+            <label>
+              Y <input data-coordinate-y inputmode="decimal" />
+            </label>
+            <button type="button" data-coordinate-add>
+              Add point
+            </button>
+            <button type="button" data-coordinate-undo>
+              Undo point
+            </button>
+            <button type="button" data-coordinate-clear>
+              Clear
+            </button>
+          </div>
+          <p role="status" data-geometry-status>
+            No points yet.
+          </p>
+          <ol data-geometry-list></ol>
+          <button type="button" data-geometry-export>
+            Prepare proposal
+          </button>
+          <label>
+            Copy this draft geometry JSON <textarea data-geometry-output readonly rows="5"></textarea>
+          </label>
+        </details>
         <section data-panel="explore">
           <h2>Explore anatomy</h2>
           <p>
@@ -119,6 +185,9 @@ const methods = view ? candidateMethodsForView(view.id) : [];
         </section>
         <section data-panel="measure" hidden>
           <h2>Measurement Atlas</h2>
+          <p>
+            <a href={withBase(base, 'imaging-review/')}>Private method and anatomy authoring queue</a>
+          </p>
           {methods.length ? (
             <>
               <p>
@@ -222,6 +291,7 @@ const methods = view ? candidateMethodsForView(view.id) : [];
 </Base>
 <script>
   import '../../scripts/imaging-viewer';
+  import '../../scripts/geometry-editor';
 </script>
 <style>
   .view-grid {

@@ -7,6 +7,7 @@ import MeasurementMethod from '../../components/MeasurementMethod.astro';
 import { atlasEntries, atlasPath, atlasCardId, atlasLabel, atlasViews } from '../../lib/measurements';
 import { atlasRoutes } from '../../../core/measurements/atlas';
 import { withBase } from '../../../core/site/base-path';
+import { isPrivateImaging } from '../../lib/private-imaging';
 import type { LoadedMethod } from '../../../core/measurements/atlas';
 
 // A rest route permits a conditional directory root. Zero approved records means no public route, not an empty page.
@@ -76,6 +77,13 @@ const pending =
       </h1>
     </div>
     <p class="lead">Adult TTE · Illustrated measurement and acquisition guidance</p>
+    {isPrivateImaging() && (
+      <p>
+        <a class="ux-button" href={withBase(base, 'imaging-review/')}>
+          Private method authoring queue and coverage
+        </a>
+      </p>
+    )}
     {entry === undefined ? (
       <section data-age-content="adult" data-categories="adult" aria-label="Measurement methods">
         <p>Choose an acquisition method. This independent Atlas does not duplicate clinical reference values.</p>

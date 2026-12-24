@@ -1,0 +1,87 @@
+---
+import { inlineText, textBlocks } from '../../core/interactions/private-text';
+interface Props {
+  body: string;
+  cardOnly?: boolean;
+}
+const { body, cardOnly = false } = Astro.props;
+const blocks = textBlocks(body, cardOnly);
+---
+
+<div class="private-clinical-text" data-private-clinical-text>
+  {blocks.map((block) =>
+    block.kind === 'table' ? (
+      <table>
+        <thead>
+          <tr>
+            {block.rows[0]?.map((cell) => (
+              <th>
+                {inlineText(cell).map((i) =>
+                  i.href ? (
+                    <a href={i.href} rel="noopener noreferrer" target="_blank">
+                      {i.text}
+                    </a>
+                  ) : (
+                    i.text
+                  ),
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.slice(1).map((row) => (
+            <tr>
+              {row.map((cell) => (
+                <td>
+                  {inlineText(cell).map((i) =>
+                    i.href ? (
+                      <a href={i.href} rel="noopener noreferrer" target="_blank">
+                        {i.text}
+                      </a>
+                    ) : (
+                      i.text
+                    ),
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : block.kind === 'heading' ? (
+      <h4>{inlineText(block.text).map((i) => i.text)}</h4>
+    ) : (
+      <p>
+        {block.kind === 'item' ? '• ' : ''}
+        {inlineText(block.text).map((i) =>
+          i.href ? (
+            <a href={i.href} rel="noopener noreferrer" target="_blank">
+              {i.text}
+            </a>
+          ) : (
+            i.text
+          ),
+        )}
+      </p>
+    ),
+  )}
+</div>
+<style>
+  .private-clinical-text {
+    overflow-wrap: anywhere;
+  }
+  .private-clinical-text table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  td,
+  th {
+    padding: 0.35rem;
+    border-bottom: 1px solid currentColor;
+  }
+  .private-clinical-text p {
+    margin-block: 0.65rem;
+  }
+</style>

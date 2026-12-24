@@ -14,8 +14,15 @@ if (viewer) {
   function frame(id: string | undefined, write: boolean) {
     const selected = buttons.find((b) => b.dataset.frame === id);
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
+    viewer?.dispatchEvent(new CustomEvent('imagingframechange', { detail: { id: selected?.dataset.frame } }));
     if (!selected || !image) {
       if (image) image.hidden = true;
+      viewer?.querySelectorAll<HTMLAnchorElement>('[data-method-frames]').forEach((link) => {
+        link.hidden = true;
+      });
+      viewer?.querySelectorAll<HTMLElement>('[data-method-hold]').forEach((hold) => {
+        hold.hidden = false;
+      });
       if (message) message.textContent = 'Requested frame unavailable. Choose a listed frame.';
       return;
     }
@@ -59,7 +66,8 @@ if (viewer) {
     const requested = query.getAll('frame');
     frame(requested.length > 1 ? 'invalid' : (requested[0] ?? viewer?.dataset.defaultFrame), false);
     const modeRequested = query.getAll('mode');
-    mode(modeRequested.length === 1 ? (modeRequested[0] ?? 'explore') : 'explore', false);
+    const requestedMode = modeRequested.length === 1 ? modeRequested[0] : undefined;
+    mode(modes.some((b) => b.dataset.mode === requestedMode) ? (requestedMode ?? 'explore') : 'explore', false);
   }
   for (const b of buttons)
     b.addEventListener('click', () => {
@@ -86,3 +94,5 @@ if (viewer) {
   addEventListener('popstate', restore);
   restore();
 }
+
+export {};

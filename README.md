@@ -124,3 +124,5 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 ## License
 
 [Apache License 2.0](LICENSE)
+
+Private imaging authoring and review is gated by `VALVIA_ATLAS_PRIVATE_PREVIEW=1` for the local private build only. Do not copy private source packages or generated review artifacts into the public build. See `docs/safety/ch153-imaging-interactions.md`.

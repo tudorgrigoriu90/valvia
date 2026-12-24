@@ -1,0 +1,106 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { validateReviewExport } from '../../core/imaging/review-export';
+import type { QueueItem } from '../../core/imaging/review-queue';
+function set(html: string, search = '') {
+  document.body.innerHTML = html;
+  history.replaceState(null, '', '/' + search);
+  document.documentElement.dataset.privateAtlasPreview = 'true';
+}
+function el(selector: string): HTMLElement {
+  const found = document.querySelector<HTMLElement>(selector);
+  if (!found) throw new Error('test fixture missing ' + selector);
+  return found;
+}
+afterEach(() => {
+  vi.resetModules();
+  document.body.innerHTML = '';
+  delete document.documentElement.dataset.privateAtlasPreview;
+});
+describe('private review UI controls (DOM simulation, not visual browser verification)', () => {
+  it('exports one portable digest-bound note, including after filtering', async () => {
+    const html = `<section data-authoring-queue><input data-reviewer><input data-review-date type=date><input data-review-filter><p data-review-count></p><p data-export-status></p><input type=checkbox data-review-signoff><details data-review-item="label:01A" data-digest="abc" data-search="PLAX"><select data-review-decision><option value="">No decision</option><option value="changes-requested">Changes</option></select><textarea data-review-comment></textarea><textarea data-review-coordinates></textarea></details><details data-review-item="label:02A" data-digest="def" data-search="A4C"><select data-review-decision><option value="">No decision</option></select></details><button data-review-export>Export</button><textarea data-review-output></textarea><a data-review-download hidden></a></section>`;
+    set(html);
+    await import('./imaging-review-queue');
+    el('[data-review-export]').click();
+    expect(el('[data-export-status]').textContent).toContain('required');
+    (el('[data-reviewer]') as HTMLInputElement).value = 'Synthetic reviewer';
+    (el('[data-review-date]') as HTMLInputElement).value = '2026-12-25';
+    (el('[data-review-signoff]') as HTMLInputElement).checked = true;
+    el('[data-review-export]').click();
+    expect(el('[data-export-status]').textContent).toContain('No decisions');
+    (el('[data-review-decision]') as HTMLSelectElement).value = 'changes-requested';
+    (el('[data-review-comment]') as HTMLTextAreaElement).value = 'Proposed synthetic change';
+    (el('[data-review-coordinates]') as HTMLTextAreaElement).value = 'x=1 y=2';
+    (el('[data-review-filter]') as HTMLInputElement).value = 'A4C';
+    el('[data-review-filter]').dispatchEvent(new Event('input'));
+    expect(el('[data-review-item="label:01A"]').hidden).toBe(true);
+    expect(el('[data-review-count]').textContent).toContain('1 records');
+    const create = vi.fn(() => 'blob:synthetic');
+    const revoke = vi.fn();
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke }));
+    el('[data-review-export]').click();
+    const output = (el('[data-review-output]') as HTMLTextAreaElement).value;
+    const queue: QueueItem[] = [
+      {
+        id: 'label:01A',
+        kind: 'label',
+        title: 'synthetic',
+        state: 'held',
+        reason: 'unreviewed',
+        owner: 'echo-sme',
+        digest: 'abc',
+        frame: '01A',
+      },
+    ];
+    const result = validateReviewExport(JSON.parse(output) as unknown, queue);
+    expect(result.decisions).toHaveLength(1);
+    expect(el('[data-review-download]').hidden).toBe(false);
+    expect(create).toHaveBeenCalled();
+    el('[data-review-export]').click();
+    expect(revoke).toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+  it('retains explicit frame association, invalid deep link clears prior method, and rejects invalid mode', async () => {
+    set(
+      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-asset="/01A.svg" data-alt="Frame A">Frame A</button><button data-frame="01B" data-asset="/01B.svg" data-alt="Frame B">Frame B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><section data-panel="explore"></section><section data-panel="measure"></section><p data-view-status></p><div data-art-stage><img data-frame-image></div><a data-method-frames="01B" data-method-url="/method/">Candidate</a><p data-method-hold="01B">Held</p><button data-zoom="in">+</button><button data-zoom="out">−</button><button data-zoom="reset">Reset</button><button data-fullscreen>Fullscreen</button></section>`,
+      '?frame=01B&mode=measure',
+    );
+    await import('./imaging-viewer');
+    expect((el('[data-frame-image]') as HTMLImageElement).alt).toBe('Frame B');
+    expect(el('[data-method-frames]').hidden).toBe(false);
+    expect(el('[data-panel="measure"]').hidden).toBe(false);
+    el('[data-zoom="in"]').click();
+    expect((el('[data-frame-image]') as HTMLImageElement).style.width).toBe('125%');
+    el('[data-zoom="out"]').click();
+    el('[data-zoom="reset"]').click();
+    el('[data-frame="01A"]').click();
+    expect(el('[data-method-frames]').hidden).toBe(true);
+    el('[data-frame="01B"]').click();
+    expect((el('[data-method-frames]') as HTMLAnchorElement).href).toContain('fromview=01B');
+    history.replaceState(null, '', '/?frame=01B&frame=01A&mode=unknown');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(el('[data-frame-image]').hidden).toBe(true);
+    expect(el('[data-method-frames]').hidden).toBe(true);
+    expect(el('[data-panel="explore"]').hidden).toBe(false);
+  });
+  it('only enables exact allowlisted return links in private review', async () => {
+    set(
+      '<p data-private-view-return data-private-method="lavi-biplane-adult" hidden><a data-private-view-return-link>Return</a></p>',
+      '?fromview=15B',
+    );
+    document.documentElement.dataset.base = '/valvia/';
+    await import('./imaging-return');
+    expect(el('[data-private-view-return]').hidden).toBe(false);
+    expect((el('[data-private-view-return-link]') as HTMLAnchorElement).href).toContain(
+      '/valvia/echo-by-view/tte/15/?frame=15B&mode=measure',
+    );
+    vi.resetModules();
+    set(
+      '<p data-private-view-return data-private-method="lavi-biplane-adult" hidden><a data-private-view-return-link>Return</a></p>',
+      '?fromview=15B&fromview=16B',
+    );
+    await import('./imaging-return');
+    expect(el('[data-private-view-return]').hidden).toBe(true);
+  });
+});

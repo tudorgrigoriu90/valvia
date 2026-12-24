@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import DrawingOverlay from '../../components/DrawingOverlay.astro';
+import ReviewBanner from '../../components/ReviewBanner.astro';
+import { isPrivateImaging } from '../../lib/private-imaging';
+import { syntheticBounds, syntheticMarks } from '../../../core/imaging/visual-fixtures';
+import { drawing } from '../../../core/imaging/geometry';
+export function getStaticPaths() {
+  return isPrivateImaging() ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<Base title="Private visual standard review" noindex ownReviewBanner>
+  <ReviewBanner scope="atlas" />
+  <h1>Shared mark renderer · synthetic checks</h1>
+  <p>
+    These 14 unitless synthetic figures demonstrate rendering only. They are not echo recordings, clinical landmarks,
+    placement approval, or measurement inputs.
+  </p>
+  <div class="fixture-grid">
+    {syntheticMarks.map((f) => (
+      <figure>
+        <DrawingOverlay
+          drawing={drawing(f.mark, syntheticBounds)}
+          bounds={syntheticBounds}
+          description={`${f.title}, schematic geometry only`}
+        />
+        <figcaption>{f.title}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Base>
+<style>
+  .fixture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
+  }
+  .fixture-grid figure {
+    margin: 0;
+  }
+  figcaption {
+    text-align: center;
+  }
+</style>

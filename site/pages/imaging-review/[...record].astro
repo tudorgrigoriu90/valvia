@@ -1,0 +1,316 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReviewBanner from '../../components/ReviewBanner.astro';
+import { privateAuthoring, privateManifest } from '../../lib/private-imaging';
+import { buildReviewQueue, type QueueItem, type Intake } from '../../../core/imaging/review-queue';
+import type { ImagingManifest } from '../../../core/imaging/views';
+import { withBase } from '../../../core/site/base-path';
+export function getStaticPaths() {
+  const intake = privateAuthoring();
+  const manifest = privateManifest();
+  if (!intake || !manifest) return [];
+  const queue = buildReviewQueue(manifest, intake);
+  return [
+    { params: { record: undefined }, props: { intake, manifest, items: queue.items, methodId: undefined } },
+    ...intake.methods.map((m) => ({
+      params: { record: m.id },
+      props: { intake, manifest, items: queue.items.filter((item) => item.method === m.id), methodId: m.id },
+    })),
+  ];
+}
+interface Props {
+  intake: Intake;
+  manifest: ImagingManifest;
+  items: QueueItem[];
+  methodId?: string;
+}
+const { intake, manifest, items, methodId } = Astro.props;
+const method = intake.methods.find((m) => m.id === methodId);
+const base = import.meta.env.BASE_URL;
+const path = (id?: string) => withBase(base, 'imaging-review/' + (id ? id + '/' : ''));
+const frameMap = new Map(manifest.views.flatMap((v) => v.frames.map((f) => [f.id, f] as const)));
+---
+
+<Base
+  title={method ? method.title + ' · Private authoring' : 'Private imaging authoring queue'}
+  noindex
+  ownReviewBanner
+>
+  <ReviewBanner scope="atlas" />
+  <nav aria-label="Breadcrumb">
+    <a href={withBase(base, '/')}>Home</a> › <a href={path()}>Private imaging review</a>
+  </nav>
+  <h1>{method ? method.title : 'Private imaging authoring queue'}</h1>
+  <p>
+    No clinical or publication approval is implied by these engineering records. Do not enter patient details. A held
+    field cannot be automatically promoted by submitting a note.
+  </p>
+  {method ? (
+    <>
+      <p>
+        {method.population} · {method.modality} · {method.route} · {method.technique} · {method.lifecycle}
+      </p>
+      <h2>Acquire</h2>
+      <p>Candidate views: {method.candidateViews.join(', ') || 'No exact acquisition artwork identified.'}</p>
+      {method.requiredFrames.map((group) => (
+        <section>
+          <h3>{group.role}</h3>
+          <p>One alternative from this group is required; all groups must be satisfied.</p>
+          <div class="candidate-frames">
+            {group.alternatives.map((id) => {
+              const frame = frameMap.get(id);
+              return (
+                frame && (
+                  <a href={withBase(base, 'echo-by-view/tte/' + frame.view + '/?frame=' + frame.id + '&mode=measure')}>
+                    <img
+                      alt={`${frame.title} · ${frame.state} — unlabelled anatomy only`}
+                      src={withBase(base, 'imaging-artwork/' + frame.asset)}
+                      loading="lazy"
+                      width="300"
+                    />
+                    {frame.id} · {frame.state}
+                  </a>
+                )
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      <h2>Measure</h2>
+      <p>
+        {method.analysisRequired
+          ? 'An independent analysis trace is required and not yet reviewed.'
+          : 'Exact measurement placement remains unreviewed.'}{' '}
+        No calculation from schematic pixels.
+      </p>
+      {method.facts.length > 0 ? (
+        <table>
+          <thead>
+            <tr>
+              <th>Draft field</th>
+              <th>Content and conditions</th>
+              <th>Source / evidence state</th>
+            </tr>
+          </thead>
+          <tbody>
+            {method.facts.map((f) => (
+              <tr>
+                <th>{f.field}</th>
+                <td>
+                  {f.text}
+                  <br />
+                  {f.condition}
+                </td>
+                <td>
+                  {f.evidence.map((e) => (
+                    <p>
+                      {e.source} · {e.edition} · {e.locator} · {e.role} · {e.state} · Rights {e.rights}
+                    </p>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p>No independently sourced method instructions supplied.</p>
+      )}
+      <h2>Interpret</h2>
+      {method.candidates.length > 0 ? (
+        <ul>
+          {method.candidates.map((c) => (
+            <li>
+              {c.occurrence} · {c.source} {c.edition} — candidate only; existing exact pilot link remains separate.
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No verified exact reference edge. Do not link unrelated thresholds.</p>
+      )}
+      {method.unmappedVariables.map((variable) => (
+        <p>{variable}</p>
+      ))}
+      <h2>Held fields</h2>
+      <ul>
+        {method.holds.map((h) => (
+          <li>
+            <strong>{h.field}</strong> · {h.reason} ({h.owner}) — {h.nextAction}
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : (
+    <>
+      <p>
+        {intake.inventory.registeredParameters} registered parameters · {intake.inventory.distinctObservedParameters}{' '}
+        observed · {intake.inventory.cells.length} structured value occurrences ·{' '}
+        {intake.inventory.referenceOccurrences.length} rendered occurrences ·{' '}
+        {intake.inventory.linkedOccurrenceKeys.length} existing pilot edges.
+      </p>
+      <p>
+        <a href={withBase(base, 'visual-standard-review/')}>Review all 14 synthetic drawing marks</a>
+      </p>
+      <h2>Internal method checkpoints</h2>
+      <ul>
+        {intake.methods.map((m) => (
+          <li>
+            <a href={path(m.id)}>{m.title}</a> · {m.lifecycle}
+          </li>
+        ))}
+      </ul>
+      <p>
+        All {manifest.counts.views} views and {manifest.counts.frames} frame codes are represented in this queue. There
+        are {intake.inventory.manualMappings.length} narrative/manual mapping entries that still require explicit
+        review.
+      </p>
+      <details>
+        <summary>Full parameter disposition ({intake.inventory.parameters.length})</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Disposition</th>
+              <th>Cells / rendered / linked</th>
+            </tr>
+          </thead>
+          <tbody>
+            {intake.inventory.parameters.map((p) => (
+              <tr>
+                <th>
+                  {p.name} <small>{p.id}</small>
+                </th>
+                <td>
+                  {p.disposition} · {p.reason}
+                </td>
+                <td>
+                  {p.cellCount} / {p.referenceOccurrenceCount} / {p.linkedOccurrenceCount}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </>
+  )}
+  <section data-authoring-queue>
+    <h2>Review notes and proposed changes</h2>
+    <label>
+      Reviewer <input data-reviewer maxlength="120" autocomplete="off" />
+    </label>
+    <label>
+      Date <input data-review-date type="date" />
+    </label>
+    <label>
+      Filter by view, frame, modality, method, or structure task <input data-review-filter type="search" />
+    </label>
+    <p data-review-count role="status">
+      {items.length} records
+    </p>
+    {items.map((item) => (
+      <details
+        data-review-item={item.id}
+        data-digest={item.digest}
+        data-frame={item.frame}
+        data-search={`${item.title} ${item.kind} ${item.reason} ${item.id} ${item.owner} Echo TTE`}
+      >
+        <summary>
+          {item.title} · {item.kind} · {item.state}
+        </summary>
+        <p>
+          {item.reason} · Owner: {item.owner}
+        </p>
+        <label>
+          Decision{' '}
+          <select data-review-decision>
+            <option value="">No decision</option>
+            <option value="held">Held</option>
+            <option value="changes-requested">Changes requested</option>
+          </select>
+        </label>
+        <label>
+          Comment or proposed correction <textarea data-review-comment rows="2" maxlength="4000"></textarea>
+        </label>
+        {item.frame && (
+          <label>
+            Optional proposed coordinate notes in original SVG viewBox (not validated placement){' '}
+            <textarea data-review-coordinates rows="2" maxlength="2000"></textarea>
+          </label>
+        )}
+      </details>
+    ))}
+    <p>
+      <label>
+        <input type="checkbox" data-review-signoff /> I confirm these are my review notes and proposed changes, not
+        publication approval.
+      </label>
+    </p>
+    <button type="button" data-review-export>
+      Export review decisions
+    </button>
+    <label>
+      Portable review JSON (copy or download)<textarea data-review-output readonly rows="8"></textarea>
+    </label>
+    <a data-review-download hidden download="valvia-imaging-review.json">
+      Download review JSON
+    </a>
+    <p data-export-status role="status"></p>
+  </section>
+</Base>
+<script>
+  import '../../scripts/imaging-review-queue';
+</script>
+<style>
+  .candidate-frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .candidate-frames a {
+    flex: 1 1 200px;
+    max-width: 330px;
+  }
+  .candidate-frames img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #111;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    border-bottom: 1px solid currentColor;
+    text-align: left;
+    padding: 0.4rem;
+  }
+  label {
+    display: block;
+    margin: 0.5rem 0;
+  }
+  textarea,
+  input[type='search'],
+  input:not([type]),
+  select {
+    max-width: 100%;
+    width: 100%;
+    font: inherit;
+  }
+  details {
+    margin: 0.5rem 0;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 44px;
+  }
+  button {
+    min-height: 44px;
+  }
+  details[hidden],
+  a[hidden] {
+    display: none;
+  }
+</style>

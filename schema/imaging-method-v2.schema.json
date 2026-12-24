@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://valvia.invalid/schema/imaging-method-v2.schema.json",
+  "title": "ImagingMethodV2",
+  "description": "Private imaging method authoring contract. Candidate records never imply clinical or publication approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "frame": {
+      "type": "string",
+      "pattern": "^(0[1-9]|[1-3][0-9]|4[0-6])[A-H]$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "guideline-prescription",
+            "starting-point",
+            "machine-dependent",
+            "sme-tip",
+            "derived",
+            "observation",
+            "review"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": ["candidate", "held"]
+        },
+        "rights": {
+          "type": "string",
+          "enum": ["not-checked", "permitted-for-review", "held"]
+        }
+      },
+      "required": ["source", "edition", "locator", "role", "state", "rights"]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["field", "text", "condition", "evidence"]
+    },
+    "hold": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "owner": {
+          "type": "string",
+          "enum": ["echo-sme", "source-reviewer", "cmr-reviewer", "achd-reviewer", "engineering"]
+        },
+        "nextAction": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": ["field", "reason", "owner", "nextAction"]
+    },
+    "frameRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frame"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["role", "alternatives"]
+    },
+    "edgeCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "occurrence": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "parameter": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "population": {
+          "type": "string",
+          "enum": ["adult", "paediatric", "neonate", "preterm"]
+        },
+        "technique": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "returnAnchor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": ["occurrence", "source", "edition", "parameter", "population", "technique", "returnAnchor"]
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "parameterIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "unmappedVariables": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "population": {
+      "type": "string",
+      "enum": ["adult", "paediatric", "neonate", "preterm", "unresolved"]
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "modality": {
+      "const": "Echo"
+    },
+    "route": {
+      "const": "TTE"
+    },
+    "technique": {
+      "type": "string",
+      "enum": ["2D", "M-mode", "PW", "TDI", "CW", "colour", "3D", "strain", "derived", "qualitative", "unresolved"]
+    },
+    "requiredFrames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frameRole"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "candidateViews": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(0[1-9]|[1-3][0-9]|4[0-6])$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "analysisRequired": {
+      "type": "boolean"
+    },
+    "nativeUnit": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "convention": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edgeCandidate"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "holds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hold"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": ["draft", "held"]
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["handoff", "legacy-pilot", "authoring"]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "parameterIds",
+    "unmappedVariables",
+    "population",
+    "exclusions",
+    "modality",
+    "route",
+    "technique",
+    "requiredFrames",
+    "candidateViews",
+    "analysisRequired",
+    "facts",
+    "candidates",
+    "holds",
+    "lifecycle",
+    "origin"
+  ]
+}

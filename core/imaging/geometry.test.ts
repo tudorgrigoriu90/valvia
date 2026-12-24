@@ -86,3 +86,37 @@ describe('binding imaging visual conventions', () => {
     expect(() => inverseMatrix([0, 0, 0, 0, 0, 0])).toThrow();
   });
 });
+
+describe('reject invalid synthetic mark geometry without clipping', () => {
+  it('checks size, coordinates, points, span, fit and viewport', () => {
+    const p0 = p(20, 20),
+      p1 = p(30, 40);
+    expect(() => drawing({ kind: 'linear', start: p0, end: p0, bar: 8 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'linear', start: p0, end: p1, bar: 0 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'linear', start: p(NaN, 0), end: p1, bar: 8 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'peak', point: p(1000, 0), baselineY: 80 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'peak', point: p(0, NaN), baselineY: 80 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'peak', point: p(-1000, 0), baselineY: 80 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'peak', point: p(0, -1000), baselineY: 80 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'peak', point: p(0, 1000), baselineY: 80 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'contour', points: [p0, p1] }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'segment', points: [p0, p1, p(20, 60)], label: '' }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'time-interval', start: p0, end: p(20, 60), spanY: 90 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'deceleration', start: p0, fit: p(20, 60), baselineY: 100 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'deceleration', start: p0, fit: p1, baselineY: 0 }, bounds)).toThrow();
+    expect(() => drawing({ kind: 'cw', start: p0, end: p1, focus: p0, radius: Infinity }, bounds)).toThrow();
+    for (const b of [
+      [0, 0, 0, 100],
+      [0, 0, 100, 0],
+      [0, NaN, 100, 100],
+    ] as const)
+      expect(() => drawing({ kind: 'peak', point: p0, baselineY: 80 }, b)).toThrow();
+    for (const viewport of [
+      { width: 0, height: 100 },
+      { width: 100, height: 0 },
+      { width: NaN, height: 100 },
+      { width: 100, height: NaN },
+    ])
+      expect(() => fitMatrix(bounds, viewport)).toThrow();
+  });
+});
