@@ -122,7 +122,7 @@ describe('shared private authoring graph', () => {
         hold: 'Clinical review pending',
       },
     ];
-    const candidate: Intake = { ...intake, viewHolds: [{ ...intake.viewHolds[0], sourceNotes }] };
+    const candidate: Intake = { ...intake, viewHolds: intake.viewHolds.map((v) => ({ ...v, sourceNotes })) };
     const result = buildReviewQueue(manifest, candidate);
     const acquisition = result.nodes.find((n) => n.id === 'acquisition:01');
     expect(acquisition?.dependencies).toEqual(['frame:01A', 'source:ase-2019-comprehensive-tte-2019']);

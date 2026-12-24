@@ -152,3 +152,22 @@ for (const { method } of visible) {
     }
   });
 }
+
+test('private review routes, assets, search and caches are absent from production', async ({ request }) => {
+  for (const path of [
+    'echo-by-view/tte/29/',
+    'imaging-review/',
+    'imaging-review/pulmonary-venous-flow-adult/',
+    'visual-standard-review/',
+    'imaging-artwork/',
+  ]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  for (const path of ['./', 'valve-interaction-explorer/', 'measurement-atlas/', 'sw.js', 'sitemap.xml']) {
+    const body = await (await request.get(path)).text();
+    expect(body).not.toContain('Draft acquisition guidance');
+    expect(body).not.toContain('data-review-item');
+    expect(body).not.toContain('imaging-artwork/');
+    expect(body).not.toContain('source-checked-draft');
+  }
+});

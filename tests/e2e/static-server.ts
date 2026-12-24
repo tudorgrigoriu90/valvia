@@ -7,7 +7,9 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const root = resolve(import.meta.dirname, '../../dist');
+const privateReview = process.env.VALVIA_PRIVATE_REVIEW_SERVER === '1';
+if (privateReview && process.env.GITHUB_ACTIONS === 'true') throw new Error('Private review server is forbidden in CI');
+const root = resolve(import.meta.dirname, privateReview ? '../../.atlas-private-preview' : '../../dist');
 const base = process.env.VALVIA_BASE ?? '/valvia/';
 const port = Number(process.env.PORT ?? '4322');
 
@@ -44,6 +46,6 @@ createServer((request, response) => {
     'content-type': TYPES[extname(target)] ?? 'application/octet-stream',
   });
   createReadStream(target).pipe(response);
-}).listen(port, () => {
+}).listen(port, privateReview ? '127.0.0.1' : undefined, () => {
   process.stdout.write(`serving ${root} at http://localhost:${String(port)}${base}\n`);
 });
