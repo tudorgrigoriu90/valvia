@@ -1,0 +1,11 @@
+id: roberson-2007-paediatric-tdi
+title: Annular and Septal Doppler Tissue Imaging in Children - Normal z-Score Tables and Effects of Age, Heart Rate, and Body Surface Area
+shortTitle: Roberson et al. paediatric tissue Doppler, 2007
+issuers: [Study]
+type: reference-study
+year: 2007
+status: current
+url: https://doi.org/10.1016/j.echo.2007.02.023
+doi: 10.1016/j.echo.2007.02.023
+reviewStatus: draft
+limitations: Site-specific reference functions held pending full source tables, predictors, units, interpolation and worked examples.

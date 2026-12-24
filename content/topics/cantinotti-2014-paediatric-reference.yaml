@@ -15,10 +15,383 @@ blocks:
     tag: METH
     ageApplicability: paediatric
     title: M-mode LVIDd
-    context: Native mm, Haycock BSA, chamber model 2014; separate from 2017 arterial model.
-    text: Select the end-diastolic M-mode cavity diameter only. Do not substitute systolic size, 2D PSAX or adult
-      PLAX. Exact eligible source rows will appear with their method and dispersion; no calculation enabled.
+    context: Native mm, Haycock BSA, chamber model 2014; separate from 2017 arterial
+      model.
+    text: Select the end-diastolic M-mode cavity diameter only. Do not substitute systolic
+      size, 2D PSAX or adult PLAX. Exact eligible source rows will appear with their
+      method and dispersion; no calculation enabled.
     citations:
       - source: cantinotti-2014-chamber-nomograms
         locator:
           table: '4'
+  - id: italian-chamber-coefficients
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Cantinotti 2014 chamber coefficients
+    context: Haycock BSA, both raw X and BSA transformed as stated; SEE used as printed.
+      Four atrial AP/LL mappings held. No clinical calculation.
+    columns:
+      - Source ID
+      - Measurement
+      - n
+      - Native unit
+      - Transform
+      - Intercept
+      - Slope
+      - SEE
+    citations:
+      - source: cantinotti-2014-chamber-nomograms
+        locator:
+          table: '4'
+    rows:
+      - id: lvidd
+        cells:
+          - LVIDd
+          - LVED M-mode
+          - '1003'
+          - mm
+          - ln
+          - '3.634'
+          - '0.464'
+          - '0.091'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lvids
+        cells:
+          - LVIDs
+          - LVES M-mode
+          - '1003'
+          - mm
+          - ln
+          - '3.134'
+          - '0.459'
+          - '0.137'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lvl4-d
+        cells:
+          - LVL4_D
+          - LVED 4c length
+          - '917'
+          - mm
+          - ln
+          - '4.099'
+          - '0.469'
+          - '0.077'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lvl4-s
+        cells:
+          - LVL4_S
+          - LVES 4c length
+          - '912'
+          - mm
+          - ln
+          - '3.778'
+          - '0.506'
+          - '0.106'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lva4-d
+        cells:
+          - LVA4_D
+          - LVED 4c area
+          - '921'
+          - cm²
+          - ln
+          - '2.924'
+          - '0.946'
+          - '0.132'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lva4-s
+        cells:
+          - LVA4_S
+          - LVES 4c area
+          - '914'
+          - cm²
+          - ln
+          - '2.220'
+          - '0.975'
+          - '0.183'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lvl2-d
+        cells:
+          - LVL2_D
+          - LVED 2c length
+          - '609'
+          - mm
+          - ln
+          - '4.097'
+          - '0.474'
+          - '0.077'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lvl2-s
+        cells:
+          - LVL2_S
+          - LVES 2c length
+          - '608'
+          - mm
+          - ln
+          - '3.781'
+          - '0.504'
+          - '0.106'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lva2-d
+        cells:
+          - LVA2_D
+          - LVED 2c area
+          - '608'
+          - cm²
+          - ln
+          - '2.923'
+          - '0.934'
+          - '0.128'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: lva2-s
+        cells:
+          - LVA2_S
+          - LVES 2c area
+          - '607'
+          - cm²
+          - ln
+          - '2.211'
+          - '0.983'
+          - '0.179'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rvl-d
+        cells:
+          - RVL_D
+          - RVED length (RV3)
+          - '741'
+          - mm
+          - ln
+          - '3.934'
+          - '0.484'
+          - '0.098'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rveda
+        cells:
+          - RVEDA
+          - RVED area
+          - '740'
+          - cm²
+          - ln
+          - '2.443'
+          - '0.955'
+          - '0.171'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rvesa
+        cells:
+          - RVESA
+          - RVES area
+          - '733'
+          - cm²
+          - ln
+          - '1.542'
+          - '1.019'
+          - '0.241'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rv1
+        cells:
+          - RV1
+          - RVED basal diameter (RV1)
+          - '824'
+          - mm
+          - ln
+          - '3.445'
+          - '0.499'
+          - '0.113'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rv2
+        cells:
+          - RV2
+          - RVED midcavity diameter (RV2)
+          - '824'
+          - mm
+          - ln
+          - '3.048'
+          - '0.461'
+          - '0.137'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: rvl-s
+        cells:
+          - RVL_S
+          - RVES length
+          - '733'
+          - mm
+          - sqrt
+          - '2.374'
+          - '3.307'
+          - '0.341'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: laa
+        cells:
+          - LAA
+          - LA 4c area
+          - '443'
+          - cm²
+          - ln
+          - '2.191'
+          - '0.894'
+          - '0.165'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+      - id: raa
+        cells:
+          - RAA
+          - RA 4c area
+          - '558'
+          - cm²
+          - ln
+          - '2.235'
+          - '0.911'
+          - '0.178'
+        citations:
+          - source: cantinotti-2014-chamber-nomograms
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy children 0–17; M-mode for LVIDd/LVIDs, RV A4C, source apical views
+          and phases for lengths and areas. Observed Haycock BSA 0.12–1.80 m²; not systemic
+          RV or reconstructed anatomy.
+    model:
+      id: cantinotti-2014
+      edition: Cantinotti 2014 Table 4
+      bsaMethod: Haycock; observed cohort 0.12–1.80 m²
+      transform: Same natural log for X and BSA, RV ES length uses square root
+      dispersion: SEE = √MSE; source value as printed
+      precision: Four atrial axes held, no computation
+      calculationEnabled: false

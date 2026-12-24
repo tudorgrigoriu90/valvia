@@ -1,0 +1,13 @@
+id: aha-2025-kawasaki-correction
+title: AHA Kawasaki update correction, 2025
+shortTitle: AHA Kawasaki update correction, 2025
+issuers:
+  - AHA
+type: correction
+year: 2025
+status: current
+url: https://doi.org/10.1161/CIR.0000000000001313
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1161/CIR.0000000000001313
+reviewStatus: draft
+corrects: aha-2024-kawasaki

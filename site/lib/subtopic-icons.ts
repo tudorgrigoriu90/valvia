@@ -188,6 +188,20 @@ const directories: readonly (readonly [string, readonly (readonly [string, Glyph
   [
     'paediatric-echocardiography',
     [
+      ['paediatric-ventricular-function', 'contract'],
+      ['paediatric-pulmonary-hypertension', 'gauge'],
+      ['paediatric-atrial-inflow-tdi', 'wave'],
+      ['paediatric-aortopathy', 'aorta'],
+      ['paediatric-coronary-dimensions', 'vessel'],
+      ['paediatric-kawasaki-disease', 'spark'],
+      ['paediatric-multimodality', 'sector'],
+      ['paediatric-platform-strain', 'strain'],
+      ['paediatric-mitral-tdi-research', 'hinge'],
+      ['preterm-valve-reference', 'valve'],
+      ['preterm-arch-reference', 'narrow'],
+      ['paediatric-reference-model-selection', 'lookup'],
+      ['italian-2017-valve-reference', 'ringA'],
+      ['detroit-2008-reference', 'book'],
       ['paediatric-normal-dimensions', 'ruler'],
       ['phn-2017-paediatric-reference', 'sources'],
       ['cantinotti-2014-paediatric-reference', 'bands'],
@@ -243,6 +257,7 @@ const directories: readonly (readonly [string, readonly (readonly [string, Glyph
   [
     'pulmonary-hypertension-and-right-heart',
     [
+      ['paediatric-ph', 'cradle'],
       ['haemodynamic-definitions-of-ph', 'book'],
       ['echo-probability-of-ph', 'sector'],
       ['rv-pa-coupling', 'coupling'],

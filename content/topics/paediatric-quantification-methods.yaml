@@ -6,7 +6,7 @@ parent: paediatric-echocardiography
 order: 0
 population: paediatric
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 blocks:
   - id: z-score-limits
@@ -39,3 +39,23 @@ blocks:
       locator:
         table: '12'
         page: '127, 145'
+  - id: choose-reference
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Choose the reference and document the circulation
+    context: No postnatal model supplies fetal centiles, no echo volume model supplies CMR norms.
+    text: Record gestation, study age, exact measured height or length, weight at scan, sex when required, heart rate,
+      rhythm, loading, respiratory support and actual anatomy. Preserve matching raw measurement and model edition
+      across follow-up; if technique or reference unknown, report raw measure and uncertainty. A numerical score alone
+      cannot establish disease.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          table: '12'
+      - source: phn-2017-echo-z-scores
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'

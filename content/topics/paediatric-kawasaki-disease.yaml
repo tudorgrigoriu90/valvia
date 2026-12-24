@@ -1,0 +1,27 @@
+id: paediatric-kawasaki-disease
+ref: '15.13'
+slug: paediatric-kawasaki-disease
+title: Kawasaki disease and coronary follow-up
+parent: paediatric-echocardiography
+order: 12
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: kawasaki-size-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Coronary size boundaries and source conflict
+    context: AHA 2024 Figure 2 and corrected 2025 Table 2; retain previous maximum involved segment.
+    text: No involvement z <2 throughout; dilation z ≥2 to <2.5; small ≥2.5 to <5; medium ≥5 to <10 and diameter <8
+      mm; large/giant z ≥10 or diameter ≥8 mm in figure. Corrected Table 2 heading prints >8 mm; exactly 8 requires
+      specialist review, never assign lower class. A reassuring early echo does not exclude subsequent aneurysm; imaging
+      should not delay therapy.
+    citations:
+      - source: aha-2024-kawasaki
+        locator:
+          table: '1'
+      - source: aha-2025-kawasaki-correction
+        locator:
+          table: '2'

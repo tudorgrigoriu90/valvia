@@ -1,0 +1,13 @@
+id: van-der-ven-2021-cmr-correction
+title: Correction to paediatric CMR reference
+shortTitle: Correction to paediatric CMR reference
+issuers:
+  - Study
+type: correction
+year: 2021
+status: current
+url: https://doi.org/10.1093/ehjci/jeaa320
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1093/ehjci/jeaa320
+reviewStatus: draft
+corrects: van-der-ven-2020-paediatric-cmr

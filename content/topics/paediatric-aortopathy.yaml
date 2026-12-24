@@ -1,0 +1,26 @@
+id: paediatric-aortopathy
+ref: '15.11'
+slug: paediatric-aortopathy
+title: Aortic root, arch and inherited aortopathy
+parent: paediatric-echocardiography
+order: 10
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: aortic-age-boundary
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: AHA 2024 aortopathy framework
+    context: Paediatric disease-specific context, not an intervention rule.
+    text: 'Before age 16: z <2 none; ≥2 to <3.5 mild; ≥3.5 to <5 moderate; ≥5 severe. From age 16: diameter cm <3.5
+      none; ≥3.5 to <4 mild; ≥4 to <4.5 moderate; ≥4.5 severe. At age sixteen metric changes; Turner syndrome follows
+      distinct guidance, no automatic routing. Measure actual segment and plane, compare raw serial values.'
+    citations:
+      - source: aha-2024-paediatric-aortopathy
+        locator:
+          table: '2'
+      - source: aarhus-2024-turner-syndrome
+        locator:
+          section: R4.14–4.18

@@ -261,6 +261,31 @@ const reference = {
       </p>
     )}
     {children.length > 0 && <TopicList topics={children} illustrate={SUBTOPIC_PARENTS.has(topic.id)} />}
+    {topic.id === 'paediatric-echocardiography' && (
+      <nav class="see-also" aria-label="Paediatric references elsewhere">
+        <h2>Paediatric references elsewhere</h2>
+        <ul>
+          {[
+            ['baseline-and-surveillance-echo-parameters', 'children-la-volume'],
+            ['ctrcd-definitions', 'children-lv-function'],
+          ].map(([topicId, anchor]) => {
+            if (!topicId || !anchor) return null;
+            const destination = bundle.topics.get(topicId);
+            const block = destination?.blocks?.find((candidate) => candidate.id === anchor);
+            return destination?.status === 'published' &&
+              block &&
+              blockAgeApplicability(destination, block) === 'paediatric' ? (
+              <li>
+                <a href={withBase(base, navigation.urlPath(topicId)) + '#' + anchor}>
+                  {destination.title} · {blockHeading(block)}
+                </a>
+              </li>
+            ) : null;
+          })}
+        </ul>
+      </nav>
+    )}
+
     {pointers.length > 0 && (
       <section class="pointer" aria-labelledby="pointer-heading">
         <h2 id="pointer-heading">Covered under</h2>

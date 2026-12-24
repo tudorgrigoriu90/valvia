@@ -1,0 +1,117 @@
+id: paediatric-atrial-inflow-tdi
+ref: '15.10'
+slug: paediatric-atrial-inflow-tdi
+title: Atrial size, inflow and tissue Doppler
+parent: paediatric-echocardiography
+order: 9
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: atrial-inflow-acquisition
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Atrial, inflow and tissue sample sites
+    context: Paediatric TTE; different planes, age and programme matter.
+    text: Measure atrial size at maximum ventricular end systole, avoid foreshortening and exclude appendage and venous
+      ostia. Inflow PW sample at leaflet tips; tissue Doppler septal and lateral sites distinct. LAV source breakpoint
+      at BSA 1.0 m² requires full acquisition and equation verification; no output, no adult substitute.
+    citations:
+      - source: ase-2024-paediatric-tte
+        locator:
+          table: '12'
+      - source: cantinotti-2022-paediatric-inflow
+        locator:
+          table: '3'
+  - id: atrial-size-held-models
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Atrial-volume and site-specific TDI source holds
+    context: Evidence visible, numerical use held.
+    text: >-
+      Bhatla et al. describe a biplane area-length LA model with a body-size breakpoint at BSA 1.0 m². At exactly 1.0 the source-defined piecewise conditions must be checked with the original contour, BSA model and residual distribution before using either branch. No numerical output or continuous adult index substituted. Roberson et al. report site-specific paediatric tissue Doppler reference data, but full source tables, predictors, unit and interpolation are not yet verified. Do not use pooled mitral annular averages as a substitute for RV annular S′ or e′, or infer a score from an unknown programme.
+    citations:
+      - source: bhatla-2012-paediatric-lav
+        locator: { section: Methods and Results }
+      - source: roberson-2007-paediatric-tdi
+        locator: { section: Methods }
+  - id: inflow-percentiles
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Cantinotti 2022 observed inflow percentiles
+    context: 5th–95th; E/A dimensionless, EDT milliseconds. Printed age bins overlap; infant bin excludes first month.
+      Absolute velocities held.
+    columns:
+      - Group
+      - Mitral E/A
+      - Tricuspid E/A
+      - Mitral EDT ms
+      - Tricuspid EDT ms
+    citations:
+      - source: cantinotti-2022-paediatric-inflow
+        locator:
+          table: '3'
+    rows:
+      - id: row-1
+        cells:
+          - 1–24 months
+          - 0.84–1.94
+          - 0.65–1.82
+          - 67.7–144.3
+          - 60.7–156.0
+        citations:
+          - source: cantinotti-2022-paediatric-inflow
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Quiet cooperative children, exclusions premature/low-weight neonates; A4C PW at leaflet tips, identify
+          E/A and E deceleration. No classification if fused or A absent.
+      - id: row-2
+        cells:
+          - 2–5 years
+          - 1.25–2.45
+          - 0.89–2.25
+          - 76.3–182.0
+          - 78.7–208.0
+        citations:
+          - source: cantinotti-2022-paediatric-inflow
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Quiet cooperative children, exclusions premature/low-weight neonates; A4C PW at leaflet tips, identify
+          E/A and E deceleration. No classification if fused or A absent.
+      - id: row-3
+        cells:
+          - 5–11 years
+          - 1.29–2.66
+          - 0.99–2.43
+          - 83.7–180.3
+          - 83.7–221.0
+        citations:
+          - source: cantinotti-2022-paediatric-inflow
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Quiet cooperative children, exclusions premature/low-weight neonates; A4C PW at leaflet tips, identify
+          E/A and E deceleration. No classification if fused or A absent.
+      - id: row-4
+        cells:
+          - 11–18 years
+          - 1.31–2.56
+          - 0.87–2.35
+          - 96.1–204.3
+          - 71.0–251.0
+        citations:
+          - source: cantinotti-2022-paediatric-inflow
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Quiet cooperative children, exclusions premature/low-weight neonates; A4C PW at leaflet tips, identify
+          E/A and E deceleration. No classification if fused or A absent.

@@ -1,0 +1,395 @@
+id: detroit-2008-reference
+ref: '15.22'
+slug: detroit-2008-reference
+title: Detroit 2008 · historical comparator
+parent: paediatric-echocardiography
+order: 21
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: detroit-historical-coefficients
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Detroit 2008 historical comparator
+    context: Native cm, MSE; BSA selection and clinical computation held. Do not merge
+      with 2017 Italian annulus.
+    columns:
+      - Source ID
+      - Measurement
+      - Intercept
+      - BSA coefficient
+      - BSA² coefficient
+      - BSA³ coefficient
+      - MSE
+    citations:
+      - source: pettersen-2008-detroit-z-scores
+        locator:
+          table: '2'
+    rows:
+      - id: rvdd
+        cells:
+          - RVDd
+          - RVDd
+          - '-0.317'
+          - '1.850'
+          - '-1.274'
+          - '0.335'
+          - '0.058'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: ivsd
+        cells:
+          - IVSd
+          - IVSd
+          - '-1.242'
+          - '1.272'
+          - '-0.762'
+          - '0.208'
+          - '0.046'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: ivss
+        cells:
+          - IVSs
+          - IVSs
+          - '-1.048'
+          - '1.751'
+          - '-1.177'
+          - '0.318'
+          - '0.034'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: lvidd
+        cells:
+          - LVIDd
+          - LVIDd
+          - '0.105'
+          - '2.859'
+          - '-2.119'
+          - '0.552'
+          - '0.010'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: lvids
+        cells:
+          - LVIDs
+          - LVIDs
+          - '-0.371'
+          - '2.833'
+          - '-2.081'
+          - '0.538'
+          - '0.016'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: lvpwd
+        cells:
+          - LVPWd
+          - LVPWd
+          - '-1.586'
+          - '1.849'
+          - '-1.188'
+          - '0.313'
+          - '0.037'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: lvpws
+        cells:
+          - LVPWs
+          - LVPWs
+          - '-0.947'
+          - '1.907'
+          - '-1.259'
+          - '0.330'
+          - '0.023'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: av
+        cells:
+          - AV
+          - Aortic valve annulus
+          - '-0.874'
+          - '2.708'
+          - '-1.841'
+          - '0.452'
+          - '0.010'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: root
+        cells:
+          - ROOT
+          - Sinuses of Valsalva
+          - '-0.500'
+          - '2.537'
+          - '-1.707'
+          - '0.420'
+          - '0.012'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: stj
+        cells:
+          - STJ
+          - Sinotubular junction
+          - '-0.759'
+          - '2.643'
+          - '-1.797'
+          - '0.442'
+          - '0.018'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: tarch
+        cells:
+          - TARCH
+          - Transverse aortic arch
+          - '-0.790'
+          - '3.020'
+          - '-2.484'
+          - '0.712'
+          - '0.023'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: isth
+        cells:
+          - ISTH
+          - Aortic isthmus
+          - '-1.072'
+          - '2.539'
+          - '-1.627'
+          - '0.368'
+          - '0.027'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: darch
+        cells:
+          - DARCH
+          - Distal aortic arch
+          - '-0.976'
+          - '2.469'
+          - '-1.746'
+          - '0.445'
+          - '0.026'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: diao
+        cells:
+          - DIAO
+          - Aorta at diaphragm
+          - '-0.922'
+          - '2.100'
+          - '-1.411'
+          - '0.371'
+          - '0.018'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: pv
+        cells:
+          - PV
+          - Pulmonary valve annulus
+          - '-0.761'
+          - '2.774'
+          - '-1.808'
+          - '0.436'
+          - '0.023'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: mpa
+        cells:
+          - MPA
+          - Main pulmonary artery
+          - '-0.707'
+          - '2.746'
+          - '-1.807'
+          - '0.424'
+          - '0.024'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: rpa
+        cells:
+          - RPA
+          - Right pulmonary artery
+          - '-1.360'
+          - '3.394'
+          - '-2.508'
+          - '0.660'
+          - '0.027'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: lpa
+        cells:
+          - LPA
+          - Left pulmonary artery
+          - '-1.348'
+          - '2.884'
+          - '-1.954'
+          - '0.466'
+          - '0.028'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: mv
+        cells:
+          - MV
+          - Mitral valve annulus
+          - '-0.271'
+          - '2.446'
+          - '-1.700'
+          - '0.425'
+          - '0.022'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: tv
+        cells:
+          - TV
+          - Tricuspid valve annulus
+          - '-0.164'
+          - '2.341'
+          - '-1.596'
+          - '0.387'
+          - '0.036'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+      - id: la
+        cells:
+          - LA
+          - Left atrium
+          - '-0.208'
+          - '2.164'
+          - '-1.597'
+          - '0.429'
+          - '0.020'
+        citations:
+          - source: pettersen-2008-detroit-z-scores
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Historical source comparator, exact source Table 1 landmark and method;
+          no BSA selection or computation.
+    model:
+      id: detroit-2008
+      edition: Pettersen 2008 Table 2
+      bsaMethod: BSA derivation held, native cm
+      transform: Source polynomial on log scale
+      dispersion: MSE as published
+      precision: Historical comparison only, calculation held
+      calculationEnabled: false

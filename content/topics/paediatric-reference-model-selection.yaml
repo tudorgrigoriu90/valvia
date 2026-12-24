@@ -1,0 +1,27 @@
+id: paediatric-reference-model-selection
+ref: '15.20'
+slug: paediatric-reference-model-selection
+title: Reference model selection and limited-access extensions
+parent: paediatric-echocardiography
+order: 19
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: model-disagreement
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Maintain method-specific scale
+    context: No model interchangeability, no automatic score reconstruction.
+    text:
+      Model correlations do not make results interchangeable. Preserve raw value, source edition and method. Canadian
+      fitted body-size functions remain withheld pending original supplement and review. Do not substitute ideal body
+      weight or change PHN coefficients.
+    citations:
+      - source: lauzon-schnittka-2025-paediatric-body-size
+        locator:
+          section: Methods
+      - source: phn-2021-z-score-comparison
+        locator:
+          section: Results

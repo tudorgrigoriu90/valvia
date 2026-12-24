@@ -1,0 +1,107 @@
+id: paediatric-platform-strain
+ref: '15.15'
+slug: paediatric-platform-strain
+title: Strain and RV function across ages and platforms
+parent: paediatric-echocardiography
+order: 14
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: strain-platform
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Strain analysis context
+    context: Identify vendor/software, tracking layer, event timing and views.
+    text: Separate RV free wall versus septum-including four-chamber strain, use signed values. Romanowicz equations
+      remain held until version and dispersion checked; do not reconstruct model from pooled summaries.
+    citations:
+      - source: joosen-2025-paediatric-rv-strain
+        locator:
+          section: Methods
+      - source: romanowicz-2023-paediatric-strain
+        locator:
+          section: Methods
+  - id: ge-echopac-age-bands
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Joosen 2025 signed strain distributions
+    context: GE/EchoPAC v203, RV mean ±SD, LV median [IQR]; ages youngest 32 days; group counts sum 128 vs reported
+      129.
+    columns:
+      - Age years (n)
+      - RV including septum %
+      - RV free wall %
+      - LV global %
+    citations:
+      - source: joosen-2025-paediatric-rv-strain
+        locator:
+          table: '2'
+    rows:
+      - id: row-1
+        cells:
+          - <1 (17)
+          - −26.2 ± 3.3
+          - −30.9 ± 3.4
+          - −19.2 [−19.2 to −18.4]
+        citations:
+          - source: joosen-2025-paediatric-rv-strain
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: RV-focused A4C, LV A4C/A2C/A3C, aortic closure for both; descriptive study-specific, not z equation.
+      - id: row-2
+        cells:
+          - 1–4 (22)
+          - −27.2 ± 1.5
+          - −32.4 ± 2.1
+          - −21.8 [−23.7 to −20.9]
+        citations:
+          - source: joosen-2025-paediatric-rv-strain
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: RV-focused A4C, LV A4C/A2C/A3C, aortic closure for both; descriptive study-specific, not z equation.
+      - id: row-3
+        cells:
+          - 5–9 (34)
+          - −25.5 ± 2.7
+          - −30.0 ± 3.9
+          - −21.1 [−22.1 to −19.7]
+        citations:
+          - source: joosen-2025-paediatric-rv-strain
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: RV-focused A4C, LV A4C/A2C/A3C, aortic closure for both; descriptive study-specific, not z equation.
+      - id: row-4
+        cells:
+          - 10–13 (35)
+          - −24.4 ± 2.8
+          - −28.4 ± 3.7
+          - −20.3 [−21.4 to −19.2]
+        citations:
+          - source: joosen-2025-paediatric-rv-strain
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: RV-focused A4C, LV A4C/A2C/A3C, aortic closure for both; descriptive study-specific, not z equation.
+      - id: row-5
+        cells:
+          - 14–18 (20)
+          - −23.1 ± 2.3
+          - −27.0 ± 3.2
+          - −20.4 [−21.0 to −18.8]
+        citations:
+          - source: joosen-2025-paediatric-rv-strain
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: RV-focused A4C, LV A4C/A2C/A3C, aortic closure for both; descriptive study-specific, not z equation.

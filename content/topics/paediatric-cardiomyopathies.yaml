@@ -53,3 +53,20 @@ blocks:
       These models lack validation in the setting of septal myectomy, both before and after the operation.
       Use specialist assessment rather than extrapolating the model or treating its score alone as an ICD decision.
     citation: { source: esc-2023-cardiomyopathies, locator: { section: '7.1.5.6', page: '3560' } }
+  - id: paediatric-phenotype-review
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Unexplained hypertrophy and dysfunction
+    context: Contextual diagnosis, not automatic classification.
+    text: Measure maximal thickness perpendicular in multiple segments, not a single basal septal PHN model. Assess
+      loading, phenocopies, family history, obstruction, MR and CMR when needed. LV dysfunction requires actual coronary
+      origins, myocarditis and pressure/volume loading assessment. Treatment surveillance should follow therapy-specific
+      serial EF/strain method; imaging alone cannot decide interruption.
+    citations:
+      - source: esc-2023-cardiomyopathies
+        locator:
+          section: 7.1–7.2
+      - source: ase-2024-paediatric-tte
+        locator:
+          table: '16'

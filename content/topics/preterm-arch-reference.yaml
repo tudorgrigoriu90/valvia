@@ -1,0 +1,131 @@
+id: preterm-arch-reference
+ref: '15.19'
+slug: preterm-arch-reference
+title: Preterm aortic arch · correction record
+parent: paediatric-echocardiography
+order: 18
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: arch-geometry
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Dijkema correction and hold
+    context: Original and corrected source records; all four polynomial models held.
+    text:
+      Use exact segment anatomy and birth-weight strata. The official correction to Table 3 requires visual verification
+      of full precision before any computation. Descriptive observations remain distinct.
+    citations:
+      - source: dijkema-2017-preterm-arch
+        locator:
+          table: '2'
+      - source: dijkema-2017-preterm-arch-correction
+        locator:
+          section: Correction
+  - id: preterm-arch-observations
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Dijkema grouped descriptive dimensions
+    context: Birth weight group, means ± SD (n), mm; overlap and sampling context retained. Corrected formulas absent.
+    columns:
+      - Birth weight g
+      - Ascending
+      - Transverse
+      - Isthmus
+      - Descending
+    citations:
+      - source: dijkema-2017-preterm-arch
+        locator:
+          table: '2'
+      - source: dijkema-2017-preterm-arch-correction
+        locator:
+          section: Correction
+    rows:
+      - id: row-1
+        cells:
+          - <1,000
+          - 4.7 ± 0.6 (63)
+          - 3.7 ± 0.6 (59)
+          - 2.8 ± 0.7 (52)
+          - 3.8 ± 0.6 (44)
+        citations:
+          - source: dijkema-2017-preterm-arch
+            locator:
+              table: '2'
+          - source: dijkema-2017-preterm-arch-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort; actual arch segments, no polynomial, do not infer clinical normality.
+      - id: row-2
+        cells:
+          - 1,000–1,250
+          - 5.2 ± 0.8 (70)
+          - 3.9 ± 0.5 (66)
+          - 2.9 ± 0.7 (53)
+          - 3.8 ± 0.6 (37)
+        citations:
+          - source: dijkema-2017-preterm-arch
+            locator:
+              table: '2'
+          - source: dijkema-2017-preterm-arch-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort; actual arch segments, no polynomial, do not infer clinical normality.
+      - id: row-3
+        cells:
+          - 1,250–1,500
+          - 5.5 ± 0.6 (71)
+          - 4.1 ± 0.5 (64)
+          - 3.1 ± 0.9 (54)
+          - 4.1 ± 0.8 (40)
+        citations:
+          - source: dijkema-2017-preterm-arch
+            locator:
+              table: '2'
+          - source: dijkema-2017-preterm-arch-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort; actual arch segments, no polynomial, do not infer clinical normality.
+      - id: row-4
+        cells:
+          - 1,500–1,750
+          - 5.7 ± 0.7 (47)
+          - 4.3 ± 0.6 (44)
+          - 3.1 ± 0.8 (35)
+          - 4.3 ± 1.0 (31)
+        citations:
+          - source: dijkema-2017-preterm-arch
+            locator:
+              table: '2'
+          - source: dijkema-2017-preterm-arch-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort; actual arch segments, no polynomial, do not infer clinical normality.
+      - id: row-5
+        cells:
+          - '>1,750'
+          - 6.3 ± 0.7 (30)
+          - 4.6 ± 0.8 (31)
+          - 3.6 ± 1.0 (23)
+          - 4.9 ± 1.2 (17)
+        citations:
+          - source: dijkema-2017-preterm-arch
+            locator:
+              table: '2'
+          - source: dijkema-2017-preterm-arch-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort; actual arch segments, no polynomial, do not infer clinical normality.

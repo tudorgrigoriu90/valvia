@@ -7,3 +7,23 @@ order: 3
 population: paediatric
 wave: W2
 status: draft
+
+blocks:
+  - id: paediatric-pvri-source-boundaries
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Paediatric indexed resistance source boundaries
+    context: Invasive haemodynamics; adult PVR in WU distinct from PVRI in WU·m². No automated closure assessment.
+    text: >-
+      ESC/ERS 2022 uses PVRI at least 3 WU·m²; WSPH Table 1 uses above 3 WU·m². Both tables describe mPAP above 20 and PAWP at most 15 mmHg for the pre-capillary pattern, while the WSPH narrative uses mPAP at least 20 and wedge pressure below 15. At exactly either pressure boundary or exactly PVRI 3 retain the discrepancy and seek congenital-PH assessment. Adult unindexed PVR above 2 WU is not interchangeable. WSPH Table 7 describes favorable pattern PVRI below 4, Rp/Rs below 0.3, Qp/Qs above 1.5 and normal oxygenation at rest/exertion. Both 4 and 8 WU·m² belong to borderline range. Missing direction or Qp/Qs, falling saturation and complex circulation require specialist assessment. No clearance from Doppler time ratios or acute response.
+    citations:
+      - source: esc-ers-2022-pulmonary-hypertension
+        locator:
+          table: '5'
+      - source: wsph-2024-paediatric-ph
+        locator:
+          table: '1'
+      - source: wsph-2024-paediatric-ph
+        locator:
+          table: '7'

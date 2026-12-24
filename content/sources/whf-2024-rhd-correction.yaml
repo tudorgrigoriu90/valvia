@@ -1,0 +1,13 @@
+id: whf-2024-rhd-correction
+title: Author correction to WHF rheumatic heart disease guideline
+shortTitle: Author correction to WHF rheumatic heart disease guideline
+issuers:
+  - Study
+type: correction
+year: 2024
+status: current
+url: https://doi.org/10.1038/s41569-024-01018-w
+limitations: Draft evidence, source-specific reference only.
+doi: 10.1038/s41569-024-01018-w
+reviewStatus: draft
+corrects: whf-2023-rhd

@@ -15,9 +15,11 @@ blocks:
     tag: METH
     ageApplicability: paediatric
     title: Preterm LVEDD · exact scan weight
-    context: Preterm M-mode, exact weight at echo in g, not birth weight; sex-specific rows.
-    text: Choose exact source scan-weight and sex stratum, not nearest weight or inferred sex. No interpolation or
-      derived mass calculation. Do not use for term/older children or other planes.
+    context: Preterm M-mode, exact weight at echo in g, not birth weight; sex-specific
+      rows.
+    text: Choose exact source scan-weight and sex stratum, not nearest weight or inferred
+      sex. No interpolation or derived mass calculation. Do not use for term/older children
+      or other planes.
     citations:
       - source: choudhry-2017-preterm-lv
         locator:
@@ -25,3 +27,2868 @@ blocks:
       - source: choudhry-2017-preterm-lv
         locator:
           table: '3'
+  - id: preterm-2017-lvm
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: LVM · source M S L
+    context: Exact scan weight in grams, source kg converted. Raw dimension cm, mass
+      g (derived mass remains held). No calculation.
+    columns:
+      - Sex stratum
+      - Scan weight (g)
+      - M
+      - S
+      - L
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'
+    rows:
+      - id: male-400
+        cells:
+          - Male
+          - '400'
+          - '1.366'
+          - '0.257'
+          - '-0.563'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-500
+        cells:
+          - Male
+          - '500'
+          - '1.729'
+          - '0.246'
+          - '-0.492'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-600
+        cells:
+          - Male
+          - '600'
+          - '2.092'
+          - '0.236'
+          - '-0.420'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-700
+        cells:
+          - Male
+          - '700'
+          - '2.456'
+          - '0.225'
+          - '-0.348'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-800
+        cells:
+          - Male
+          - '800'
+          - '2.823'
+          - '0.214'
+          - '-0.277'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-900
+        cells:
+          - Male
+          - '900'
+          - '3.200'
+          - '0.202'
+          - '-0.205'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1000
+        cells:
+          - Male
+          - '1000'
+          - '3.583'
+          - '0.190'
+          - '-0.134'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1100
+        cells:
+          - Male
+          - '1100'
+          - '3.958'
+          - '0.178'
+          - '-0.062'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1200
+        cells:
+          - Male
+          - '1200'
+          - '4.318'
+          - '0.168'
+          - '0.009'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1300
+        cells:
+          - Male
+          - '1300'
+          - '4.663'
+          - '0.160'
+          - '0.081'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1400
+        cells:
+          - Male
+          - '1400'
+          - '4.992'
+          - '0.155'
+          - '0.152'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1500
+        cells:
+          - Male
+          - '1500'
+          - '5.305'
+          - '0.151'
+          - '0.224'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1600
+        cells:
+          - Male
+          - '1600'
+          - '5.603'
+          - '0.149'
+          - '0.295'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1700
+        cells:
+          - Male
+          - '1700'
+          - '5.889'
+          - '0.148'
+          - '0.367'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1800
+        cells:
+          - Male
+          - '1800'
+          - '6.164'
+          - '0.148'
+          - '0.438'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1900
+        cells:
+          - Male
+          - '1900'
+          - '6.430'
+          - '0.149'
+          - '0.510'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-2000
+        cells:
+          - Male
+          - '2000'
+          - '6.690'
+          - '0.151'
+          - '0.581'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-400
+        cells:
+          - Female
+          - '400'
+          - '1.586'
+          - '0.200'
+          - '1.741'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-500
+        cells:
+          - Female
+          - '500'
+          - '1.875'
+          - '0.199'
+          - '1.349'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-600
+        cells:
+          - Female
+          - '600'
+          - '2.164'
+          - '0.197'
+          - '0.954'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-700
+        cells:
+          - Female
+          - '700'
+          - '2.453'
+          - '0.196'
+          - '0.554'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-800
+        cells:
+          - Female
+          - '800'
+          - '2.742'
+          - '0.195'
+          - '0.140'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-900
+        cells:
+          - Female
+          - '900'
+          - '3.031'
+          - '0.194'
+          - '-0.289'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1000
+        cells:
+          - Female
+          - '1000'
+          - '3.319'
+          - '0.192'
+          - '-0.687'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1100
+        cells:
+          - Female
+          - '1100'
+          - '3.608'
+          - '0.191'
+          - '-0.989'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1200
+        cells:
+          - Female
+          - '1200'
+          - '3.897'
+          - '0.190'
+          - '-1.157'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1300
+        cells:
+          - Female
+          - '1300'
+          - '4.186'
+          - '0.189'
+          - '-1.215'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1400
+        cells:
+          - Female
+          - '1400'
+          - '4.475'
+          - '0.187'
+          - '-1.206'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1500
+        cells:
+          - Female
+          - '1500'
+          - '4.764'
+          - '0.186'
+          - '-1.167'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1600
+        cells:
+          - Female
+          - '1600'
+          - '5.053'
+          - '0.185'
+          - '-1.132'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1700
+        cells:
+          - Female
+          - '1700'
+          - '5.341'
+          - '0.184'
+          - '-1.118'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1800
+        cells:
+          - Female
+          - '1800'
+          - '5.630'
+          - '0.183'
+          - '-1.117'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1900
+        cells:
+          - Female
+          - '1900'
+          - '5.919'
+          - '0.181'
+          - '-1.121'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-2000
+        cells:
+          - Female
+          - '2000'
+          - '6.208'
+          - '0.180'
+          - '-1.122'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+    model:
+      id: preterm-2017
+      edition: Choudhry 2017 Tables 2–3
+      bsaMethod: Exact sex and weight at echo, g (source kg)
+      transform: 'LMS: M median, S scale, L Box–Cox power'
+      dispersion: Source triplets in M S L order
+      precision: No interpolation, derived LV mass held
+      calculationEnabled: false
+  - id: preterm-2017-ivsd
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: IVSD · source M S L
+    context: Exact scan weight in grams, source kg converted. Raw dimension cm, mass
+      g (derived mass remains held). No calculation.
+    columns:
+      - Sex stratum
+      - Scan weight (g)
+      - M
+      - S
+      - L
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'
+    rows:
+      - id: male-400
+        cells:
+          - Male
+          - '400'
+          - '0.194'
+          - '0.195'
+          - '0.389'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-500
+        cells:
+          - Male
+          - '500'
+          - '0.204'
+          - '0.188'
+          - '0.268'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-600
+        cells:
+          - Male
+          - '600'
+          - '0.214'
+          - '0.182'
+          - '0.146'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-700
+        cells:
+          - Male
+          - '700'
+          - '0.225'
+          - '0.175'
+          - '0.025'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-800
+        cells:
+          - Male
+          - '800'
+          - '0.235'
+          - '0.169'
+          - '-0.097'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-900
+        cells:
+          - Male
+          - '900'
+          - '0.244'
+          - '0.164'
+          - '-0.218'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1000
+        cells:
+          - Male
+          - '1000'
+          - '0.253'
+          - '0.158'
+          - '-0.340'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1100
+        cells:
+          - Male
+          - '1100'
+          - '0.262'
+          - '0.153'
+          - '-0.461'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1200
+        cells:
+          - Male
+          - '1200'
+          - '0.269'
+          - '0.147'
+          - '-0.582'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1300
+        cells:
+          - Male
+          - '1300'
+          - '0.277'
+          - '0.142'
+          - '-0.704'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1400
+        cells:
+          - Male
+          - '1400'
+          - '0.283'
+          - '0.137'
+          - '-0.825'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1500
+        cells:
+          - Male
+          - '1500'
+          - '0.289'
+          - '0.133'
+          - '-0.947'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1600
+        cells:
+          - Male
+          - '1600'
+          - '0.294'
+          - '0.128'
+          - '-1.068'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1700
+        cells:
+          - Male
+          - '1700'
+          - '0.298'
+          - '0.124'
+          - '-1.190'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1800
+        cells:
+          - Male
+          - '1800'
+          - '0.300'
+          - '0.120'
+          - '-1.311'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1900
+        cells:
+          - Male
+          - '1900'
+          - '0.302'
+          - '0.115'
+          - '-1.432'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-2000
+        cells:
+          - Male
+          - '2000'
+          - '0.303'
+          - '0.111'
+          - '-1.554'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-400
+        cells:
+          - Female
+          - '400'
+          - '0.185'
+          - '0.184'
+          - '-0.924'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-500
+        cells:
+          - Female
+          - '500'
+          - '0.195'
+          - '0.179'
+          - '-0.842'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-600
+        cells:
+          - Female
+          - '600'
+          - '0.205'
+          - '0.175'
+          - '-0.760'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-700
+        cells:
+          - Female
+          - '700'
+          - '0.214'
+          - '0.170'
+          - '-0.677'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-800
+        cells:
+          - Female
+          - '800'
+          - '0.224'
+          - '0.164'
+          - '-0.595'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-900
+        cells:
+          - Female
+          - '900'
+          - '0.234'
+          - '0.158'
+          - '-0.513'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1000
+        cells:
+          - Female
+          - '1000'
+          - '0.243'
+          - '0.152'
+          - '-0.430'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1100
+        cells:
+          - Female
+          - '1100'
+          - '0.252'
+          - '0.147'
+          - '-0.348'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1200
+        cells:
+          - Female
+          - '1200'
+          - '0.260'
+          - '0.141'
+          - '-0.266'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1300
+        cells:
+          - Female
+          - '1300'
+          - '0.268'
+          - '0.137'
+          - '-0.184'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1400
+        cells:
+          - Female
+          - '1400'
+          - '0.275'
+          - '0.134'
+          - '-0.101'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1500
+        cells:
+          - Female
+          - '1500'
+          - '0.282'
+          - '0.131'
+          - '-0.019'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1600
+        cells:
+          - Female
+          - '1600'
+          - '0.289'
+          - '0.130'
+          - '0.063'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1700
+        cells:
+          - Female
+          - '1700'
+          - '0.295'
+          - '0.129'
+          - '0.146'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1800
+        cells:
+          - Female
+          - '1800'
+          - '0.301'
+          - '0.129'
+          - '0.228'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1900
+        cells:
+          - Female
+          - '1900'
+          - '0.307'
+          - '0.128'
+          - '0.310'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-2000
+        cells:
+          - Female
+          - '2000'
+          - '0.312'
+          - '0.128'
+          - '0.393'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+    model:
+      id: preterm-2017
+      edition: Choudhry 2017 Tables 2–3
+      bsaMethod: Exact sex and weight at echo, g (source kg)
+      transform: 'LMS: M median, S scale, L Box–Cox power'
+      dispersion: Source triplets in M S L order
+      precision: No interpolation, derived LV mass held
+      calculationEnabled: false
+  - id: preterm-2017-lvpwd
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: LVPWD · source M S L
+    context: Exact scan weight in grams, source kg converted. Raw dimension cm, mass
+      g (derived mass remains held). No calculation.
+    columns:
+      - Sex stratum
+      - Scan weight (g)
+      - M
+      - S
+      - L
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'
+    rows:
+      - id: male-400
+        cells:
+          - Male
+          - '400'
+          - '0.173'
+          - '0.207'
+          - '-0.737'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-500
+        cells:
+          - Male
+          - '500'
+          - '0.182'
+          - '0.190'
+          - '-0.608'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-600
+        cells:
+          - Male
+          - '600'
+          - '0.190'
+          - '0.173'
+          - '-0.479'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-700
+        cells:
+          - Male
+          - '700'
+          - '0.199'
+          - '0.157'
+          - '-0.350'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-800
+        cells:
+          - Male
+          - '800'
+          - '0.207'
+          - '0.143'
+          - '-0.221'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-900
+        cells:
+          - Male
+          - '900'
+          - '0.215'
+          - '0.131'
+          - '-0.092'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1000
+        cells:
+          - Male
+          - '1000'
+          - '0.224'
+          - '0.122'
+          - '0.037'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1100
+        cells:
+          - Male
+          - '1100'
+          - '0.235'
+          - '0.118'
+          - '0.167'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1200
+        cells:
+          - Male
+          - '1200'
+          - '0.246'
+          - '0.116'
+          - '0.296'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1300
+        cells:
+          - Male
+          - '1300'
+          - '0.258'
+          - '0.118'
+          - '0.425'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1400
+        cells:
+          - Male
+          - '1400'
+          - '0.268'
+          - '0.121'
+          - '0.554'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1500
+        cells:
+          - Male
+          - '1500'
+          - '0.274'
+          - '0.124'
+          - '0.683'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1600
+        cells:
+          - Male
+          - '1600'
+          - '0.278'
+          - '0.126'
+          - '0.812'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1700
+        cells:
+          - Male
+          - '1700'
+          - '0.279'
+          - '0.127'
+          - '0.941'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1800
+        cells:
+          - Male
+          - '1800'
+          - '0.278'
+          - '0.125'
+          - '1.070'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1900
+        cells:
+          - Male
+          - '1900'
+          - '0.277'
+          - '0.122'
+          - '1.199'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-2000
+        cells:
+          - Male
+          - '2000'
+          - '0.275'
+          - '0.118'
+          - '1.328'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-400
+        cells:
+          - Female
+          - '400'
+          - '0.170'
+          - '0.155'
+          - '-0.850'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-500
+        cells:
+          - Female
+          - '500'
+          - '0.180'
+          - '0.154'
+          - '-0.779'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-600
+        cells:
+          - Female
+          - '600'
+          - '0.190'
+          - '0.153'
+          - '-0.708'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-700
+        cells:
+          - Female
+          - '700'
+          - '0.199'
+          - '0.151'
+          - '-0.637'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-800
+        cells:
+          - Female
+          - '800'
+          - '0.209'
+          - '0.148'
+          - '-0.566'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-900
+        cells:
+          - Female
+          - '900'
+          - '0.218'
+          - '0.143'
+          - '-0.495'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1000
+        cells:
+          - Female
+          - '1000'
+          - '0.227'
+          - '0.138'
+          - '-0.424'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1100
+        cells:
+          - Female
+          - '1100'
+          - '0.235'
+          - '0.132'
+          - '-0.353'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1200
+        cells:
+          - Female
+          - '1200'
+          - '0.243'
+          - '0.127'
+          - '-0.282'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1300
+        cells:
+          - Female
+          - '1300'
+          - '0.250'
+          - '0.123'
+          - '-0.211'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1400
+        cells:
+          - Female
+          - '1400'
+          - '0.256'
+          - '0.121'
+          - '-0.140'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1500
+        cells:
+          - Female
+          - '1500'
+          - '0.262'
+          - '0.120'
+          - '-0.068'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1600
+        cells:
+          - Female
+          - '1600'
+          - '0.267'
+          - '0.121'
+          - '0.003'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1700
+        cells:
+          - Female
+          - '1700'
+          - '0.271'
+          - '0.123'
+          - '0.074'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1800
+        cells:
+          - Female
+          - '1800'
+          - '0.275'
+          - '0.126'
+          - '0.145'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1900
+        cells:
+          - Female
+          - '1900'
+          - '0.279'
+          - '0.129'
+          - '0.216'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-2000
+        cells:
+          - Female
+          - '2000'
+          - '0.283'
+          - '0.132'
+          - '0.287'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+    model:
+      id: preterm-2017
+      edition: Choudhry 2017 Tables 2–3
+      bsaMethod: Exact sex and weight at echo, g (source kg)
+      transform: 'LMS: M median, S scale, L Box–Cox power'
+      dispersion: Source triplets in M S L order
+      precision: No interpolation, derived LV mass held
+      calculationEnabled: false
+  - id: preterm-2017-lvedd
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: LVEDD · source M S L
+    context: Exact scan weight in grams, source kg converted. Raw dimension cm, mass
+      g (derived mass remains held). No calculation.
+    columns:
+      - Sex stratum
+      - Scan weight (g)
+      - M
+      - S
+      - L
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'
+    rows:
+      - id: male-400
+        cells:
+          - Male
+          - '400'
+          - '0.847'
+          - '0.151'
+          - '-0.807'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-500
+        cells:
+          - Male
+          - '500'
+          - '0.924'
+          - '0.144'
+          - '-0.764'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-600
+        cells:
+          - Male
+          - '600'
+          - '1.001'
+          - '0.138'
+          - '-0.721'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-700
+        cells:
+          - Male
+          - '700'
+          - '1.078'
+          - '0.132'
+          - '-0.677'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-800
+        cells:
+          - Male
+          - '800'
+          - '1.157'
+          - '0.127'
+          - '-0.634'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-900
+        cells:
+          - Male
+          - '900'
+          - '1.240'
+          - '0.121'
+          - '-0.591'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1000
+        cells:
+          - Male
+          - '1000'
+          - '1.317'
+          - '0.116'
+          - '-0.548'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1100
+        cells:
+          - Male
+          - '1100'
+          - '1.382'
+          - '0.112'
+          - '-0.504'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1200
+        cells:
+          - Male
+          - '1200'
+          - '1.435'
+          - '0.107'
+          - '-0.461'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1300
+        cells:
+          - Male
+          - '1300'
+          - '1.479'
+          - '0.103'
+          - '-0.418'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1400
+        cells:
+          - Male
+          - '1400'
+          - '1.514'
+          - '0.100'
+          - '-0.374'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1500
+        cells:
+          - Male
+          - '1500'
+          - '1.541'
+          - '0.096'
+          - '-0.331'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1600
+        cells:
+          - Male
+          - '1600'
+          - '1.566'
+          - '0.093'
+          - '-0.288'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1700
+        cells:
+          - Male
+          - '1700'
+          - '1.595'
+          - '0.090'
+          - '-0.244'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1800
+        cells:
+          - Male
+          - '1800'
+          - '1.632'
+          - '0.087'
+          - '-0.201'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1900
+        cells:
+          - Male
+          - '1900'
+          - '1.675'
+          - '0.084'
+          - '-0.158'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-2000
+        cells:
+          - Male
+          - '2000'
+          - '1.720'
+          - '0.081'
+          - '-0.115'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-400
+        cells:
+          - Female
+          - '400'
+          - '0.900'
+          - '0.140'
+          - '0.752'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-500
+        cells:
+          - Female
+          - '500'
+          - '0.968'
+          - '0.137'
+          - '0.639'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-600
+        cells:
+          - Female
+          - '600'
+          - '1.035'
+          - '0.133'
+          - '0.525'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-700
+        cells:
+          - Female
+          - '700'
+          - '1.101'
+          - '0.130'
+          - '0.412'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-800
+        cells:
+          - Female
+          - '800'
+          - '1.167'
+          - '0.126'
+          - '0.299'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-900
+        cells:
+          - Female
+          - '900'
+          - '1.230'
+          - '0.123'
+          - '0.185'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1000
+        cells:
+          - Female
+          - '1000'
+          - '1.285'
+          - '0.120'
+          - '0.072'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1100
+        cells:
+          - Female
+          - '1100'
+          - '1.331'
+          - '0.117'
+          - '-0.042'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1200
+        cells:
+          - Female
+          - '1200'
+          - '1.371'
+          - '0.114'
+          - '-0.155'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1300
+        cells:
+          - Female
+          - '1300'
+          - '1.406'
+          - '0.111'
+          - '-0.268'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1400
+        cells:
+          - Female
+          - '1400'
+          - '1.439'
+          - '0.108'
+          - '-0.382'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1500
+        cells:
+          - Female
+          - '1500'
+          - '1.473'
+          - '0.105'
+          - '-0.495'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1600
+        cells:
+          - Female
+          - '1600'
+          - '1.511'
+          - '0.103'
+          - '-0.609'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1700
+        cells:
+          - Female
+          - '1700'
+          - '1.555'
+          - '0.100'
+          - '-0.722'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1800
+        cells:
+          - Female
+          - '1800'
+          - '1.601'
+          - '0.097'
+          - '-0.835'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1900
+        cells:
+          - Female
+          - '1900'
+          - '1.649'
+          - '0.095'
+          - '-0.949'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-2000
+        cells:
+          - Female
+          - '2000'
+          - '1.697'
+          - '0.092'
+          - '-1.062'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+    model:
+      id: preterm-2017
+      edition: Choudhry 2017 Tables 2–3
+      bsaMethod: Exact sex and weight at echo, g (source kg)
+      transform: 'LMS: M median, S scale, L Box–Cox power'
+      dispersion: Source triplets in M S L order
+      precision: No interpolation, derived LV mass held
+      calculationEnabled: false
+  - id: preterm-2017-lvesd
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: LVESD · source M S L
+    context: Exact scan weight in grams, source kg converted. Raw dimension cm, mass
+      g (derived mass remains held). No calculation.
+    columns:
+      - Sex stratum
+      - Scan weight (g)
+      - M
+      - S
+      - L
+    citations:
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '2'
+      - source: choudhry-2017-preterm-lv
+        locator:
+          table: '3'
+    rows:
+      - id: male-400
+        cells:
+          - Male
+          - '400'
+          - '0.548'
+          - '0.120'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-500
+        cells:
+          - Male
+          - '500'
+          - '0.599'
+          - '0.120'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-600
+        cells:
+          - Male
+          - '600'
+          - '0.649'
+          - '0.119'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-700
+        cells:
+          - Male
+          - '700'
+          - '0.701'
+          - '0.119'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-800
+        cells:
+          - Male
+          - '800'
+          - '0.757'
+          - '0.119'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-900
+        cells:
+          - Male
+          - '900'
+          - '0.816'
+          - '0.118'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1000
+        cells:
+          - Male
+          - '1000'
+          - '0.868'
+          - '0.118'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1100
+        cells:
+          - Male
+          - '1100'
+          - '0.907'
+          - '0.118'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1200
+        cells:
+          - Male
+          - '1200'
+          - '0.933'
+          - '0.117'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1300
+        cells:
+          - Male
+          - '1300'
+          - '0.951'
+          - '0.117'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1400
+        cells:
+          - Male
+          - '1400'
+          - '0.967'
+          - '0.116'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1500
+        cells:
+          - Male
+          - '1500'
+          - '0.983'
+          - '0.116'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1600
+        cells:
+          - Male
+          - '1600'
+          - '1.003'
+          - '0.116'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1700
+        cells:
+          - Male
+          - '1700'
+          - '1.030'
+          - '0.115'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1800
+        cells:
+          - Male
+          - '1800'
+          - '1.062'
+          - '0.115'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-1900
+        cells:
+          - Male
+          - '1900'
+          - '1.098'
+          - '0.115'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: male-2000
+        cells:
+          - Male
+          - '2000'
+          - '1.135'
+          - '0.114'
+          - '1.000'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '2'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-400
+        cells:
+          - Female
+          - '400'
+          - '0.577'
+          - '0.206'
+          - '0.720'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-500
+        cells:
+          - Female
+          - '500'
+          - '0.618'
+          - '0.197'
+          - '0.649'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-600
+        cells:
+          - Female
+          - '600'
+          - '0.661'
+          - '0.189'
+          - '0.577'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-700
+        cells:
+          - Female
+          - '700'
+          - '0.706'
+          - '0.181'
+          - '0.506'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-800
+        cells:
+          - Female
+          - '800'
+          - '0.751'
+          - '0.174'
+          - '0.435'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-900
+        cells:
+          - Female
+          - '900'
+          - '0.794'
+          - '0.167'
+          - '0.363'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1000
+        cells:
+          - Female
+          - '1000'
+          - '0.830'
+          - '0.160'
+          - '0.292'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1100
+        cells:
+          - Female
+          - '1100'
+          - '0.859'
+          - '0.153'
+          - '0.220'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1200
+        cells:
+          - Female
+          - '1200'
+          - '0.884'
+          - '0.147'
+          - '0.149'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1300
+        cells:
+          - Female
+          - '1300'
+          - '0.905'
+          - '0.141'
+          - '0.078'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1400
+        cells:
+          - Female
+          - '1400'
+          - '0.927'
+          - '0.135'
+          - '0.006'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1500
+        cells:
+          - Female
+          - '1500'
+          - '0.955'
+          - '0.130'
+          - '-0.065'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1600
+        cells:
+          - Female
+          - '1600'
+          - '0.989'
+          - '0.125'
+          - '-0.136'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1700
+        cells:
+          - Female
+          - '1700'
+          - '1.025'
+          - '0.119'
+          - '-0.208'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1800
+        cells:
+          - Female
+          - '1800'
+          - '1.059'
+          - '0.115'
+          - '-0.279'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-1900
+        cells:
+          - Female
+          - '1900'
+          - '1.091'
+          - '0.110'
+          - '-0.351'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+      - id: female-2000
+        cells:
+          - Female
+          - '2000'
+          - '1.121'
+          - '0.105'
+          - '-0.422'
+        citations:
+          - source: choudhry-2017-preterm-lv
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Preterm cohort, scan weight ≤2 kg, exact stratum, matching 2D-guided PSAX
+          M-mode at papillary level; three beats. Major shunts, PH, CHD excluded. No assignment
+          at unlisted weight.
+    model:
+      id: preterm-2017
+      edition: Choudhry 2017 Tables 2–3
+      bsaMethod: Exact sex and weight at echo, g (source kg)
+      transform: 'LMS: M median, S scale, L Box–Cox power'
+      dispersion: Source triplets in M S L order
+      precision: No interpolation, derived LV mass held
+      calculationEnabled: false

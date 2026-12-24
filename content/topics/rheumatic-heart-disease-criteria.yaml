@@ -158,3 +158,18 @@ blocks:
       source: ase-2023-rheumatic-heart-disease
       locator:
         page: '6, 11–12'
+  - id: whf-screening-confirmation
+    type: reference-note
+    tag: METH
+    ageApplicability: both
+    title: WHF screening versus confirmation
+    context: Distinct from ASE assessment; no automated classification.
+    text: >-
+      WHF Box 4 screening uses MR jet length at least 1.5 cm below 30 kg or at least 2.0 cm at 30 kg or more, visible in at least one view over two successive frames; any AR in one view over two frames or restricted mitral opening are separate positive-screen findings, not a confirmed diagnosis. Box 5 confirmation requires all MR features: at least two views, the weight-specific jet length in one view, complete spectral velocity at least 3.0 m/s and pansystolic duration. AR requires at least two views, jet length at least 1 cm in one view, early-diastolic velocity at least 3.0 m/s and pandiastolic duration. Exclude other causes and assess morphology. Figure strict velocity comparator differs from Box 5 at equality, and age fallback differs at exactly 10 years if weight unknown; do not silently select a threshold. The official 2024 correction points index acute rheumatic fever carditis to Box 5, not Box 4.
+    citations:
+      - source: whf-2023-rhd
+        locator:
+          section: Boxes 4–5
+      - source: whf-2024-rhd-correction
+        locator:
+          section: Correction

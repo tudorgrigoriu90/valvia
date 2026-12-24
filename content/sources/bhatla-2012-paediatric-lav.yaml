@@ -1,0 +1,11 @@
+id: bhatla-2012-paediatric-lav
+title: Normal Values of Left Atrial Volume in Pediatric Age Group Using a Validated Allometric Model
+shortTitle: Bhatla et al. paediatric LAV, 2012
+issuers: [Study]
+type: reference-study
+year: 2012
+status: current
+url: https://doi.org/10.1161/CIRCIMAGING.112.974428
+doi: 10.1161/CIRCIMAGING.112.974428
+reviewStatus: draft
+limitations: Original abstract identifies piecewise allometric BSA model and area-length acquisition; full contour conventions, age/BSA domain, unit and calculation validation held.

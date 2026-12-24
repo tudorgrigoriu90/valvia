@@ -1,0 +1,110 @@
+id: preterm-valve-reference
+ref: '15.18'
+slug: preterm-valve-reference
+title: Preterm valve annuli · birth weight
+parent: paediatric-echocardiography
+order: 17
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: preterm-valve-coefficients
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Van Ark 2018 raw coefficients
+    context: Birth kg, first postnatal week; raw annular diameter mm. No computation.
+    columns:
+      - ID
+      - Valve/view
+      - Timing
+      - n
+      - Intercept
+      - Slope
+      - Residual SD
+      - R²
+    citations:
+      - source: van-ark-2018-preterm-valves
+        locator:
+          table: '3'
+    rows:
+      - id: row-1
+        cells:
+          - VA18-AO
+          - Aortic, PLAX
+          - Peak systole
+          - '325'
+          - '3.63'
+          - '1.08'
+          - '0.491'
+          - '0.36'
+        citations:
+          - source: van-ark-2018-preterm-valves
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Extremely preterm cohort, source view and phase, birth weight distinct
+          from scan weight.
+      - id: row-2
+        cells:
+          - VA18-PV
+          - Pulmonary, PSAX
+          - Peak systole
+          - '225'
+          - '4.48'
+          - '1.10'
+          - '0.736'
+          - '0.20'
+        citations:
+          - source: van-ark-2018-preterm-valves
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Extremely preterm cohort, source view and phase, birth weight distinct
+          from scan weight.
+      - id: row-3
+        cells:
+          - VA18-MV
+          - Mitral, A4C
+          - Peak diastole
+          - '294'
+          - '6.17'
+          - '1.48'
+          - '0.888'
+          - '0.24'
+        citations:
+          - source: van-ark-2018-preterm-valves
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Extremely preterm cohort, source view and phase, birth weight distinct
+          from scan weight.
+      - id: row-4
+        cells:
+          - VA18-TV
+          - Tricuspid, A4C
+          - Peak diastole
+          - '272'
+          - '5.54'
+          - '1.67'
+          - '1.005'
+          - '0.24'
+        citations:
+          - source: van-ark-2018-preterm-valves
+            locator:
+              table: '3'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Extremely preterm cohort, source view and phase, birth weight distinct
+          from scan weight.
+    model:
+      id: van-ark-2018
+      edition: van Ark 2018 Table 3
+      bsaMethod: Birth weight kg, first postnatal week
+      transform: Linear regression by birth weight
+      dispersion: Source residual SD, native mm
+      precision: Exact site and phase, no calculation
+      calculationEnabled: false

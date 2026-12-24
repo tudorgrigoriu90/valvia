@@ -229,3 +229,20 @@ blocks:
         locator: { table: '3', figure: '17' }
       - source: ase-2024-neonatal-correction
         locator: { page: '722' }
+  - id: neonatal-transition-context
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Transition, ductal flow and low output
+    context: Structural disease versus transition; no autonomous duct closure.
+    text: Record gestation, postnatal age, ventilation, pre/postductal saturations, BP, perfusion and support. Establish
+      arch, pulmonary venous return and dependence before interpreting PDA. Integrate direction, size, Doppler, LA/Ao,
+      LV load, organ diastolic flow and biventricular function. Duct size alone does not establish significance; an
+      absent TR envelope is indeterminate.
+    citations:
+      - source: ase-2024-targeted-neonatal-echo
+        locator:
+          table: '5'
+      - source: ase-2024-neonatal-correction
+        locator:
+          section: Correction

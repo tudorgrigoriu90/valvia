@@ -1,0 +1,181 @@
+id: paediatric-multimodality
+ref: '15.14'
+slug: paediatric-multimodality
+title: Paediatric CMR, CT and escalation
+parent: paediatric-echocardiography
+order: 13
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: cmr-context
+    type: reference-note
+    tag: METH
+    ageApplicability: paediatric
+    title: Cross-sectional modality versus echo
+    context: CMR reference requires sequence, contour and source edition.
+    text: Use CMR for consequential discrepancy or incomplete echo, CT for selected anatomy. Do not mix normal CMR
+      and echo volume ranges. The 2021 official correction changes supplementary graph extreme percentile label; uncorrected
+      percentile data withheld.
+    citations:
+      - source: van-der-ven-2020-paediatric-cmr
+        locator:
+          table: '3'
+      - source: van-der-ven-2021-cmr-correction
+        locator:
+          section: Correction
+  - id: cmr-descriptive-cohort
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: Van der Ven paediatric CMR cohort summaries
+    context: Median [IQR], indexed volumes mL/m², EF %. Source correction to supplement extreme centile label; no
+      centile calculation. Small youngest group.
+    columns:
+      - Age years, sex (n)
+      - LVEDVi
+      - LVESVi
+      - LVEF %
+      - RVEDVi
+      - RVESVi
+      - RVEF %
+    citations:
+      - source: van-der-ven-2020-paediatric-cmr
+        locator:
+          table: 3–4
+      - source: van-der-ven-2021-cmr-correction
+        locator:
+          section: Correction
+    rows:
+      - id: row-1
+        cells:
+          - 0–6 F (8)
+          - 48 [44–51]
+          - 17 [16–22]
+          - 63 [61–68]
+          - 47 [41–53]
+          - 16 [14–18]
+          - 68 [63–71]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.
+      - id: row-2
+        cells:
+          - 0–6 M (4)
+          - 51 [50–52]
+          - 13 [13–15]
+          - 73 [71–74]
+          - 54 [52–55]
+          - 15 [13–16]
+          - 71 [69–75]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.
+      - id: row-3
+        cells:
+          - 6–12 F (25)
+          - 65 [60–70]
+          - 22 [20–27]
+          - 65 [60–68]
+          - 68 [62–72]
+          - 25 [23–30]
+          - 61 [56–66]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.
+      - id: row-4
+        cells:
+          - 6–12 M (28)
+          - 75 [67–77]
+          - 23 [21–25]
+          - 69 [65–73]
+          - 79 [74–84]
+          - 29 [26–32]
+          - 64 [60–68]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.
+      - id: row-5
+        cells:
+          - 12–18 F (40)
+          - 71 [68–77]
+          - 24 [22–28]
+          - 66 [62–69]
+          - 78 [69–84]
+          - 29 [25–34]
+          - 62 [57–65]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.
+      - id: row-6
+        cells:
+          - 12–18 M (36)
+          - 82 [73–89]
+          - 27 [22–33]
+          - 66 [63–71]
+          - 90 [81–96]
+          - 37 [30–40]
+          - 59 [56–62]
+        citations:
+          - source: van-der-ven-2020-paediatric-cmr
+            locator:
+              table: 3–4
+          - source: van-der-ven-2021-cmr-correction
+            locator:
+              section: Correction
+        ageGroup: paediatric
+        evidenceType: reported
+        scope:
+          Short-axis SSFP 1.5T, Du Bois BSA, source contour convention; LV papillary and major traced trabeculations
+          excluded from blood volume, connected RV trabeculations traced when appropriate; detached islands remain in
+          pool. Do not mix with echo.

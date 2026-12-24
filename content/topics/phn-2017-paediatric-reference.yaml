@@ -259,3 +259,749 @@ blocks:
       precision: Use source printed precision, no interpolation or extrapolation
       calculationEnabled: false
       zScoreReference: phn-2017-echo-z-scores
+  - id: phn-reference-coefficients
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: PHN 2017 source coefficients
+    context: Healthy cohort; indexed mean and SD after BSA power, native raw unit. No
+      clinical calculation or extrapolation. Match exact view/site and phase.
+    columns:
+      - Source ID
+      - Site or derivation
+      - Native unit
+      - BSA exponent
+      - Indexed mean
+      - Indexed SD
+      - Available %
+    citations:
+      - source: phn-2017-echo-z-scores
+        locator:
+          table: '2'
+      - source: phn-echo-z-score-documentation
+        locator:
+          section: First coefficient table
+    rows:
+      - id: mvap
+        cells:
+          - MVAP
+          - AV · mitral AP, PLAX
+          - cm
+          - '0.50'
+          - '2.31'
+          - '0.24'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: mvlat
+        cells:
+          - MVLAT
+          - AV · mitral transverse, A4C
+          - cm
+          - '0.50'
+          - '2.23'
+          - '0.22'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: mva
+        cells:
+          - MVA
+          - AV · π × MVAP × MVLAT / 4
+          - cm²
+          - '1.00'
+          - '4.06'
+          - '0.68'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: tvap
+        cells:
+          - TVAP
+          - AV · tricuspid AP, RV inflow PLAX
+          - cm
+          - '0.50'
+          - '2.36'
+          - '0.28'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: tvlat
+        cells:
+          - TVLAT
+          - AV · tricuspid transverse, A4C
+          - cm
+          - '0.50'
+          - '2.36'
+          - '0.29'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: tva
+        cells:
+          - TVA
+          - AV · π × TVAP × TVLAT / 4
+          - cm²
+          - '1.00'
+          - '4.39'
+          - '0.83'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: ann
+        cells:
+          - ANN
+          - AO · aortic annulus, PLAX
+          - cm
+          - '0.50'
+          - '1.48'
+          - '0.14'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: root
+        cells:
+          - ROOT
+          - AO · sinuses, PLAX
+          - cm
+          - '0.50'
+          - '2.06'
+          - '0.18'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: stj
+        cells:
+          - STJ
+          - AO · sinotubular junction, PLAX
+          - cm
+          - '0.50'
+          - '1.69'
+          - '0.16'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: aao
+        cells:
+          - AAO
+          - AO · ascending at RPA, PLAX
+          - cm
+          - '0.50'
+          - '1.79'
+          - '0.18'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: archprox
+        cells:
+          - ARCHPROX
+          - AR · transverse proximal
+          - cm
+          - '0.50'
+          - '1.53'
+          - '0.23'
+          - '80'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: archdist
+        cells:
+          - ARCHDIST
+          - AR · transverse distal
+          - cm
+          - '0.50'
+          - '1.36'
+          - '0.19'
+          - '97'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: isth
+        cells:
+          - ISTH
+          - AR · isthmus
+          - cm
+          - '0.50'
+          - '1.25'
+          - '0.18'
+          - '97'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lmca
+        cells:
+          - LMCA
+          - CA · left main
+          - mm
+          - '0.45'
+          - '2.95'
+          - '0.57'
+          - '90'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lad
+        cells:
+          - LAD
+          - CA · proximal LAD
+          - mm
+          - '0.45'
+          - '1.90'
+          - '0.34'
+          - '78'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: rca
+        cells:
+          - RCA
+          - CA · proximal RCA
+          - mm
+          - '0.45'
+          - '2.32'
+          - '0.55'
+          - '91'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: pvsax
+        cells:
+          - PVSAX
+          - PA · pulmonary annulus, PSAX
+          - cm
+          - '0.50'
+          - '1.91'
+          - '0.24'
+          - '71'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: pvlax
+        cells:
+          - PVLAX
+          - PA · pulmonary annulus, PLAX
+          - cm
+          - '0.50'
+          - '2.01'
+          - '0.28'
+          - '90'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: mpa
+        cells:
+          - MPA
+          - PA · main PA, PSAX
+          - cm
+          - '0.50'
+          - '1.82'
+          - '0.24'
+          - '94'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: rpa
+        cells:
+          - RPA
+          - PA · right PA, PSAX
+          - cm
+          - '0.50'
+          - '1.07'
+          - '0.18'
+          - '93'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lpa
+        cells:
+          - LPA
+          - PA · left PA, PSAX
+          - cm
+          - '0.50'
+          - '1.10'
+          - '0.18'
+          - '89'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedd
+        cells:
+          - LVEDD
+          - LV · internal minor axis, PSAX
+          - cm
+          - '0.45'
+          - '3.89'
+          - '0.33'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvpwt
+        cells:
+          - LVPWT
+          - LV · posterior wall, PSAX
+          - cm
+          - '0.40'
+          - '0.57'
+          - '0.09'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvst
+        cells:
+          - LVST
+          - LV · septal thickness, PSAX
+          - cm
+          - '0.40'
+          - '0.58'
+          - '0.09'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedl
+        cells:
+          - LVEDL
+          - LV · endocardial length, A4C
+          - cm
+          - '0.45'
+          - '6.31'
+          - '0.46'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedlepi
+        cells:
+          - LVEDLEPI
+          - LV · epicardial length, A4C
+          - cm
+          - '0.45'
+          - '6.87'
+          - '0.45'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lveda
+        cells:
+          - LVEDA
+          - LV · endocardial area, PSAX
+          - cm²
+          - '0.90'
+          - '11.91'
+          - '1.89'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedaepi
+        cells:
+          - LVEDAEPI
+          - LV · epicardial area, PSAX
+          - cm²
+          - '0.90'
+          - '20.00'
+          - '2.59'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedv
+        cells:
+          - LVEDV
+          - 5 × LVEDA × LVEDL / 6
+          - mL
+          - '1.30'
+          - '62.02'
+          - '11.94'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvedvepi
+        cells:
+          - LVEDVEPI
+          - 5 × LVEDAEPI × LVEDLEPI / 6
+          - mL
+          - '1.30'
+          - '113.14'
+          - '17.85'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvm
+        cells:
+          - LVM
+          - 1.05 × (LVEDVEPI − LVEDV)
+          - g
+          - '1.25'
+          - '53.02'
+          - '9.06'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvmtv
+        cells:
+          - LVMTV
+          - LVM / LVEDV
+          - g/mL
+          - '0'
+          - '0.88'
+          - '0.16'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvttd
+        cells:
+          - LVTTD
+          - LVPWT / LVEDD
+          - '1'
+          - '0'
+          - '0.15'
+          - '0.03'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+      - id: lvsi
+        cells:
+          - LVSI
+          - LVEDL / LVEDD
+          - '1'
+          - '0'
+          - '1.63'
+          - '0.17'
+          - '100'
+        citations:
+          - source: phn-2017-echo-z-scores
+            locator:
+              table: '2'
+          - source: phn-echo-z-score-documentation
+            locator:
+              section: First coefficient table
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: PHN 2017 healthy paediatric 2D reference. Match the exact named structure/plane;
+          AV annulus peak diastole; AO/AR/PA maximal systolic expansion; LV end diastole;
+          coronary internal proximal lumen in mm. Haycock BSA.
+    model:
+      id: phn-2017
+      edition: PHN 2017 Table 2
+      bsaMethod: Haycock; cm, kg
+      transform: Raw value / BSA^exponent
+      dispersion: Indexed SD; raw native unit
+      precision: Exact printed parameters, no interpolation
+      calculationEnabled: false
+      zScoreReference: phn-2017-echo-z-scores

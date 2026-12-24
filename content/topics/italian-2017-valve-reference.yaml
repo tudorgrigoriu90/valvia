@@ -1,0 +1,275 @@
+id: italian-2017-valve-reference
+ref: '15.21'
+slug: italian-2017-valve-reference
+title: Cantinotti 2017 · valvar and arterial dimensions
+parent: paediatric-echocardiography
+order: 20
+population: paediatric
+wave: W2
+status: draft
+blocks:
+  - id: italian-2017-coefficients
+    type: reference-table
+    tag: METH
+    ageApplicability: paediatric
+    title: 2017 Italian permitted coefficients
+    context: Native mm, residual SD on log scale; three landmarks held, no computation.
+    columns:
+      - Source ID
+      - Measurement
+      - n
+      - Intercept
+      - Slope
+      - SEE
+      - R²
+    citations:
+      - source: cantinotti-2017-valvar-arterial-z-scores
+        locator:
+          table: '4'
+    rows:
+      - id: ivc
+        cells:
+          - IVC
+          - IVC
+          - '1062'
+          - '2.406'
+          - '0.826'
+          - '0.240'
+          - '0.849'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: tv
+        cells:
+          - TV
+          - Tricuspid annulus
+          - '1093'
+          - '3.187'
+          - '0.466'
+          - '0.140'
+          - '0.904'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: mv
+        cells:
+          - MV
+          - Mitral annulus
+          - '1066'
+          - '3.161'
+          - '0.471'
+          - '0.087'
+          - '0.931'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: av
+        cells:
+          - AV
+          - Aortic annulus
+          - '1102'
+          - '2.750'
+          - '0.515'
+          - '0.088'
+          - '0.942'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: root
+        cells:
+          - ROOT
+          - Sinuses of Valsalva
+          - '1104'
+          - '3.051'
+          - '0.481'
+          - '0.092'
+          - '0.927'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: stj
+        cells:
+          - STJ
+          - Junction
+          - '1088'
+          - '2.797'
+          - '0.512'
+          - '0.098'
+          - '0.928'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: arch1
+        cells:
+          - ARCH1
+          - Arch IA LCA
+          - '1096'
+          - '2.742'
+          - '0.515'
+          - '0.121'
+          - '0.895'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: arch2
+        cells:
+          - ARCH2
+          - Arch LCA-LSA
+          - '1102'
+          - '2.572'
+          - '0.521'
+          - '0.124'
+          - '0.893'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: arch3
+        cells:
+          - ARCH3
+          - Arch after LSA
+          - '1062'
+          - '2.472'
+          - '0.515'
+          - '0.127'
+          - '0.884'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: isth
+        cells:
+          - ISTH
+          - Isthmus
+          - '971'
+          - '2.356'
+          - '0.550'
+          - '0.146'
+          - '0.871'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: pv
+        cells:
+          - PV
+          - Pulmonary annulus
+          - '794'
+          - '2.908'
+          - '0.538'
+          - '0.113'
+          - '0.911'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: mpa
+        cells:
+          - MPA
+          - MPA
+          - '1085'
+          - '2.945'
+          - '0.489'
+          - '0.112'
+          - '0.899'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: lpa
+        cells:
+          - LPA
+          - LPA
+          - '1088'
+          - '2.383'
+          - '0.569'
+          - '0.159'
+          - '0.856'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+      - id: rpa
+        cells:
+          - RPA
+          - RPA
+          - '1101'
+          - '2.397'
+          - '0.558'
+          - '0.145'
+          - '0.873'
+        citations:
+          - source: cantinotti-2017-valvar-arterial-z-scores
+            locator:
+              table: '4'
+        ageGroup: paediatric
+        evidenceType: reported
+        scope: Healthy paediatric cohort, source native mm and natural-log model; exact
+          landmark, technique and phase required.
+    model:
+      id: italian-2017
+      edition: Cantinotti 2017 Table 4
+      bsaMethod: Source-specific BSA, native mm
+      transform: Natural log of raw measure and BSA
+      dispersion: Residual SD on log scale
+      precision: Three landmark mappings held, no computation
+      calculationEnabled: false
