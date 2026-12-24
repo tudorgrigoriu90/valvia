@@ -60,13 +60,12 @@ test('scopes pictograms to direct children without bypassing category gates or d
 }) => {
   await page.goto(DIRECTORY);
   await expect(page.locator('.topic-card__glyph:visible')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  await expect(page.locator('.topic-card--illustrated:visible')).toHaveCount(0);
-  await expect(page.locator('[data-category-notice]:visible')).toContainText('No Children topics');
+  await page.evaluate(() => {
+    localStorage.setItem('valvia.category', 'paediatric');
+  });
   await page.reload();
-  await expect(page.locator('.topic-card--illustrated:visible')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await expect(page.locator('.topic-card--illustrated:visible')).toHaveCount(3);
+  await expect(page.locator('.population-view-controls')).toHaveCount(0);
   for (const path of [DIRECTORY + SLUGS[0] + '/', './']) {
     await page.goto(path);
     await expect(page.locator('.topic-card__glyph')).toHaveCount(0);

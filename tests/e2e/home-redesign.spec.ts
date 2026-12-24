@@ -4,7 +4,7 @@ import { loadContent } from '../../core/content/loader';
 import { visibleMethods, publicPreviewMethod } from '../../core/measurements/atlas';
 const methods = visibleMethods(loadContent(process.cwd()).bundle.measurements.values(), false);
 const pending = methods.some(publicPreviewMethod);
-const KEY = 'valvia.home.sections.v1';
+const KEY = 'valvia.home.sections.v2';
 const REF = '[data-home-section=references]';
 const ATLAS = '[data-home-section=atlas]';
 
@@ -15,7 +15,7 @@ test('clean profile starts collapsed; independent choices persist, including all
   const refs = page.locator(REF);
   const atlas = page.locator(ATLAS);
   await expect(refs).toBeVisible();
-  await expect(refs.locator('summary')).toHaveAccessibleName(/References.*Reference values.*categor/);
+  await expect(refs.locator('summary')).toHaveAccessibleName(/References.*established reference values.*categor/);
   expect(await refs.getAttribute('open')).toBeNull();
   if (!methods.length) {
     await expect(atlas).toHaveCount(0);
@@ -53,7 +53,7 @@ test('clean profile starts collapsed; independent choices persist, including all
       (key) => JSON.parse(localStorage.getItem(key) ?? '{}') as { references?: boolean; atlas?: boolean },
       KEY,
     ),
-  ).toEqual({
+  ).toMatchObject({
     references: false,
     atlas: false,
   });
@@ -70,16 +70,10 @@ test('direct card, history entry, keyboard focus and eligible counts are preserv
   await page.goBack();
   await expect(refs).toHaveAttribute('open', '');
   await expect(page.locator('#' + (id ?? 'missing'))).toBeFocused();
-  for (const label of ['Children', 'TEE', 'Stress echo', 'Adults']) {
-    await page.getByRole('button', { name: label, exact: true }).click();
-    const count = await refs.locator('.category-card:visible').count();
-    await expect(refs.locator('.home-section__count span:visible')).toHaveText(
-      new RegExp('^' + String(count) + ' categor'),
-    );
-    if (label !== 'Adults') await expect(page.locator(ATLAS)).toBeHidden();
-    else if (methods.length) await expect(page.locator(ATLAS)).toBeVisible();
-    else await expect(page.locator(ATLAS)).toHaveCount(0);
-  }
+  const count = await refs.locator('.category-card:visible').count();
+  expect(count).toBe(16);
+  await expect(refs.locator('.home-section__count')).toHaveText(/^16 categories$/);
+  if (methods.length) await expect(page.locator(ATLAS)).toBeVisible();
 });
 
 test('explicit fragment and failed-search recovery open References without persisting an automatic toggle', async ({
@@ -100,13 +94,13 @@ test('explicit fragment and failed-search recovery open References without persi
   ).toBe(false);
   await page.goto('./');
   const search = page.getByRole('search');
-  await search.getByRole('searchbox').fill('TAPSE');
+  await search.getByRole('combobox').fill('TAPSE');
   await expect(search.locator('[data-search-results] li').first()).toBeVisible();
-  await search.getByRole('searchbox').press('Escape');
+  await search.getByRole('combobox').press('Escape');
   await expect(search.locator('[data-search-panel]')).toBeHidden();
-  await expect(search.getByRole('searchbox')).toBeFocused();
+  await expect(search.getByRole('combobox')).toBeFocused();
   await expect(page.locator(REF)).not.toHaveAttribute('open', '');
-  await search.getByRole('searchbox').fill('EROA');
+  await search.getByRole('combobox').fill('EROA');
   await expect(search.locator('[data-search-results] li').first()).toBeVisible();
   await page.locator('#categories-heading').focus();
   await expect(search.locator('[data-search-panel]')).toBeHidden();
@@ -125,15 +119,10 @@ test('all supported widths, both themes, no overflow, summary accessibility, sho
       if ([360, 1024].includes(width)) {
         const brand = await page.locator('.wordmark').boundingBox();
         const field = await page.locator('[data-search] input').boundingBox();
-        const controls = await page.locator('.population-view-controls').boundingBox();
-        if (!brand || !field || !controls) throw new Error('Missing header controls');
-        if (width === 360) {
-          expect(Math.abs(brand.y - field.y)).toBeLessThan(12);
-          expect(controls.y).toBeGreaterThan(field.y + field.height - 2);
-        } else {
-          expect(brand.x).toBeLessThan(controls.x);
-          expect(controls.x).toBeLessThan(field.x);
-        }
+        if (!brand || !field) throw new Error('Missing header field');
+        expect(Math.abs(brand.y - field.y)).toBeLessThan(12);
+        expect(brand.x).toBeLessThan(field.x);
+        await expect(page.locator('.population-view-controls')).toHaveCount(0);
       }
       if (width === 360) {
         if (methods.length) {
@@ -206,7 +195,7 @@ test.describe('failed Home search recovery', () => {
     await page.route('**/pagefind/pagefind.js', (route) => route.abort());
     await page.goto('./');
     const search = page.getByRole('search');
-    await search.getByRole('searchbox').fill('EROA');
+    await search.getByRole('combobox').fill('EROA');
     await expect(search.locator('[data-search-status]')).toContainText('Search unavailable');
     await search.getByRole('link', { name: 'Browse by category' }).click();
     await expect(search.locator('[data-search-panel]')).toBeHidden();

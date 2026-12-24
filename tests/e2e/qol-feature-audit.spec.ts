@@ -30,7 +30,6 @@ test('Q1 Q2 F6: missing size survives reconstructed return, named back skips row
   await expect(page.locator('[data-row-back]')).toHaveText('Open valve finder');
   await page.locator('[data-row-focus]').click();
   await expect(page.locator('[data-row-view-select]')).toHaveValue('size-23-tsui-2022-discharge');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   await expect(page.locator('[data-row-focus]')).toBeHidden();
 });
 
@@ -61,11 +60,9 @@ test('Q3 Q4 Q5 Q6: open tabs reconcile saves, collapse collection, confirm clear
 
 test('Q7 F2 Q10: age-aware linked parameters and named sibling algorithms', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   const query = page.locator('[data-search] input[type=search]');
   await query.fill('TAPSE');
-  await expect(page.locator('[data-search-other]')).toContainText('Adults only');
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
+  await expect(page.locator('[data-search-results]')).toContainText('Adults only');
   await query.fill('AF');
   await expect(page.locator('[data-search-algorithms]')).toContainText('AF');
   await page.goto(DIA);

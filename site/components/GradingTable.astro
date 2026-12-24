@@ -5,12 +5,13 @@ import { getContent } from '../lib/content';
 import ValueTable from './ValueTable.astro';
 
 interface Props {
+  topic: string;
   block: Extract<LoadedBlock, { type: 'grading-table' | 'normal-range-table' }>;
   label: string;
   differing?: ReadonlySet<LoadedValue>;
   anchors?: ReadonlyMap<string, string>;
 }
-const { block, label, differing = new Set<LoadedValue>(), anchors = new Map<string, string>() } = Astro.props;
+const { topic, block, label, differing = new Set<LoadedValue>(), anchors = new Map<string, string>() } = Astro.props;
 const { bundle } = getContent();
 const table =
   block.type === 'grading-table'
@@ -18,4 +19,4 @@ const table =
     : buildNormalRangeTable(block, bundle.parameters);
 ---
 
-<ValueTable table={table} label={label} blockId={block.id} differing={differing} anchors={anchors} />
+<ValueTable topic={topic} table={table} label={label} blockId={block.id} differing={differing} anchors={anchors} />

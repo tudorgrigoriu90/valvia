@@ -81,7 +81,7 @@ test('A10 direct stress row and symptom card display exercise contraindication w
   // Adult mode intentionally hides stress values. The safety note remains visible, and the in-page
   // category switch restores the directly linked row with its own contraindication.
   await expect(page.locator('#as-exercise-safety')).toContainText('should not undergo exercise testing');
-  await page.getByRole('button', { name: 'Show Stress echo values' }).click();
+
   await expect(row).toBeVisible();
   await expect(page).toHaveURL(/#p-aortic-mean-gradient-increase$/);
   await expect(row.locator('[data-label="Interpretation"]')).toContainText(

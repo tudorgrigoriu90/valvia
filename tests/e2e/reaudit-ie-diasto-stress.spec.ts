@@ -46,7 +46,7 @@ test('B08: source boundary stays unresolved and an inadequately measured test ca
   page,
 }) => {
   await page.goto(DD + 'diastolic-stress-echocardiography/#abnormal-test');
-  await page.getByRole('button', { name: 'Show Stress echo values' }).click();
+
   await expect(page.locator('#abnormal-test')).toContainText('3.20 m/s the source is internally inconsistent');
   await expect(page.locator('#acquisition-and-boundary')).toContainText(
     '3.19 m/s does not satisfy the definite-positive pair',
@@ -56,7 +56,7 @@ test('B08: source boundary stays unresolved and an inadequately measured test ca
   await expect(page.locator('#acquisition-and-boundary')).toContainText('1–2 minutes');
   await page.goto(DD + 'hfpef-diagnosis/#hfpef-algorithm');
   // Category filters persist; switch back to Adults when necessary.
-  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'Adults', exact: true }).click();
+
   const algorithm = tree(page);
   for (const label of [
     'Adult outpatient or non-operative acute hospital assessment',
@@ -89,8 +89,6 @@ test('B09: direct adequacy section explains acquisition delay and the example re
   page,
 }) => {
   await page.goto('stress-echocardiography/ischaemia-and-viability-criteria/#adequacy');
-  const switcher = page.getByRole('button', { name: 'Show Stress echo values' });
-  if (await switcher.isVisible()) await switcher.click();
   await expect(page.locator('#adequacy')).toContainText('Workload alone does not establish diagnostic-quality images');
   const note = page.locator('#treadmill-acquisition');
   await expect(note).toBeVisible();

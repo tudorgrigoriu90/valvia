@@ -47,7 +47,7 @@ test('model pages show caveats and have no detectable accessibility violations',
 
 test('search finds a valve model by name', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('searchbox').fill('Trifecta');
+  await page.getByRole('combobox').fill('Trifecta');
   await expect(page.getByRole('link', { name: /Abbott Trifecta/ }).first()).toBeVisible();
 });
 

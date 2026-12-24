@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 const searchFor = async (page: Page, query: string) => {
   await page.goto('./');
   const search = page.getByRole('search', { name: 'Search topics and parameters' });
-  await search.getByRole('searchbox', { name: 'Search' }).fill(query);
+  await search.getByRole('combobox', { name: 'Search' }).fill(query);
   return search;
 };
 

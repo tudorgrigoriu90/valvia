@@ -25,24 +25,11 @@ const base = import.meta.env.BASE_URL;
 
 const categoryLabels = (id: string): string =>
   CATEGORIES.filter(({ id: category }) => navigation.categories(id).includes(category))
-    .map(({ label }) => label)
+    .map(({ label }) => (label === 'Children' ? 'Paediatric' : label))
     .join(', ');
-const covered = new Set(topics.flatMap((topic) => navigation.categories(topic.id)));
-const missing = crossCategory ? [] : CATEGORIES.filter(({ id }) => !covered.has(id));
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
 ---
 
-{missing.map(({ id, label }) => (
-  <p class="category-notice" data-category-notice={id}>
-    No {label} topics are available in this directory. Other population categories are not substitutes.
-    {CATEGORIES.filter((category) => covered.has(category.id)).map((category) => (
-      <button type="button" class="category-notice__action" data-category-switch={category.id}>
-        Show {category.label} topics
-      </button>
-    ))}
-    <a href={withBase(base, '/')}>Return to topics</a>
-  </p>
-))}
 <ul class="topic-list">
   {topics.map((topic) => {
     const count = navigation.visibleLeafCount(topic.id);
@@ -54,7 +41,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
         <a
           class:list={['topic-card', { 'topic-card--group': isGroup, 'topic-card--illustrated': art !== undefined }]}
           href={withBase(base, navigation.urlPath(topic.id))}
-          aria-labelledby={`${idPrefix}-${topic.id}${crossCategory ? ` ${idPrefix}-${topic.id}-population` : ''}`}
+          aria-labelledby={`${idPrefix}-${topic.id}`}
           aria-describedby={summary === '' ? undefined : `${idPrefix}-${topic.id}-preview`}
         >
           {art !== undefined && (
@@ -79,9 +66,9 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
               {summary}
             </span>
           )}
-          {crossCategory && (
+          {(crossCategory || !isGroup) && (
             <span class="topic-list__meta" id={`${idPrefix}-${topic.id}-population`}>
-              Values for: {categoryLabels(topic.id)}
+              Scope: {categoryLabels(topic.id)}
             </span>
           )}
           {isGroup && (

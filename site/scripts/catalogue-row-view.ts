@@ -1,5 +1,6 @@
 /** The selected-row layout uses the original table cells. No measurements are duplicated or stored. */
 for (const view of document.querySelectorAll<HTMLElement>('[data-catalogue-row-view]')) {
+  if (view.closest('[data-catalogue-scope=adult]') === null) continue;
   const select = view.querySelector<HTMLSelectElement>('[data-row-view-select]');
   const controls = view.querySelector<HTMLElement>('[data-row-view-controls]');
   const all = view.querySelector<HTMLButtonElement>('[data-row-view-all]');
@@ -35,7 +36,6 @@ for (const view of document.querySelectorAll<HTMLElement>('[data-catalogue-row-v
 
   const update = (rowId: string): void => {
     // Fail closed on any invalid state. The adult applicability wrapper also gates every control and cell.
-    if (document.documentElement.dataset.ageGroup !== 'adult') return;
     render(rowId);
     const url = new URL(location.href);
     url.hash = selected;
@@ -55,16 +55,12 @@ for (const view of document.querySelectorAll<HTMLElement>('[data-catalogue-row-v
       render('');
       // A native fragment jump may have run before this previously hidden row became visible.
       const target = rows.find((row) => location.hash === `#${row.id}`);
-      if (target !== undefined && document.documentElement.dataset.ageGroup === 'adult') target.scrollIntoView();
+      if (target !== undefined) target.scrollIntoView();
     }
   };
   window.addEventListener('hashchange', onNavigation);
   window.addEventListener('popstate', onNavigation);
   window.addEventListener('pageshow', onNavigation);
-  // Retain full-table navigation after the population changes; no previous row view is restored.
-  new MutationObserver(() => {
-    if (document.documentElement.dataset.ageGroup !== 'adult' && selected !== '') render('');
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
   controls.hidden = false;
 }
 

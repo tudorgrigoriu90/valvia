@@ -10,7 +10,6 @@ import PrintContext from '../components/PrintContext.astro';
 import { contentVersion, hasUnreviewedContent } from '../../core/site/version';
 import { getContent } from '../lib/content';
 import { finderIndexPath } from '../lib/finder';
-import { CATEGORIES } from '../../core/population/category';
 import { analyticsConfig, contentSecurityPolicy } from '../../core/site/analytics';
 import { jsonLd, medicalWebPage, website, type MedicalWebPageInput } from '../../core/site/structured-data';
 
@@ -23,8 +22,6 @@ interface Props {
   website?: boolean;
   /** True only on a topic with explicit SME approval of its current clinical content. */
   clinicallyReviewedTopic?: boolean;
-  /** Only pages with age-scoped clinical content need the synchronous pre-render population bootstrap. */
-  populationBootstrap?: boolean;
   /** CH-97: reference pages (topics, catalogue) describe themselves as a MedicalWebPage. */
   reference?: Pick<MedicalWebPageInput, 'breadcrumbs' | 'sources' | 'lastReviewed'>;
 }
@@ -35,7 +32,6 @@ const {
   noindex: requestedNoindex = false,
   website: isHome = false,
   clinicallyReviewedTopic = false,
-  populationBootstrap = false,
   reference,
 } = Astro.props;
 const privateAtlas = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
@@ -75,8 +71,6 @@ const structuredData = privateAtlas
   data-build={version}
   data-private-atlas-preview={privateAtlas ? 'true' : undefined}
   data-finder-index={withBase(base, finderIndexPath())}
-  data-category="adult"
-  data-age-group="unknown"
 >
   <head>
     <meta charset="utf-8" />
@@ -97,7 +91,6 @@ const structuredData = privateAtlas
     <meta property="og:image:alt" content="Valvia: echocardiography reference values from ESC/EACVI and ASE" />
     <meta name="twitter:card" content="summary_large_image" />
     {structuredData !== undefined && <script is:inline type="application/ld+json" set:html={jsonLd(structuredData)} />}
-    {populationBootstrap && <script is:inline src={withBase(base, 'population-init.js')}></script>}
     <link rel="manifest" href={withBase(base, 'manifest.webmanifest')} />
     <link rel="icon" href={withBase(base, 'icon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
@@ -117,56 +110,11 @@ const structuredData = privateAtlas
           <Logo />
           <span>Valvia</span>
         </a>
-        {!isHome && (
-          <button class="site-search-trigger" type="button" data-search-open hidden>
-            Search
-          </button>
-        )}
-        {isHome && (
-          <div class="home-search">
-            <Search compact />
-          </div>
-        )}
-        <div class="population-view-controls">
-          <div class="population-header" data-pagefind-ignore>
-            <span data-current-age="adult">Population: Adults</span>
-            <span data-current-age="paediatric">Population: Children</span>
-            <span data-current-age="unknown">Population: not confirmed</span>
-            <span aria-hidden="true"> · </span>
-            <span>View:</span>
-          </div>
-          <div class="category-switch" role="group" aria-label="Category">
-            {CATEGORIES.map(({ id, label }) => (
-              <button type="button" data-category-choice={id} aria-pressed={id === 'adult' ? 'true' : 'false'}>
-                {label}
-              </button>
-            ))}
-          </div>
+        <div class="header-search">
+          <Search compact />
         </div>
       </div>
     </header>
-    {!isHome && (
-      <dialog class="site-search-dialog" aria-labelledby="site-search-title" data-search-dialog>
-        <div class="site-search-dialog__head">
-          <h2 id="site-search-title">Find a topic or valve</h2>
-          <button type="button" class="search__action" data-search-close>
-            Cancel
-          </button>
-        </div>
-        <Search />
-      </dialog>
-    )}
-    <noscript>
-      <p class="container note" id="age-no-js">
-        JavaScript is off. The static reference uses Adults; enable JavaScript to switch age groups. Adult criteria must
-        not be used for children.
-      </p>
-    </noscript>
-    <div class="container modality-population" data-pagefind-ignore>
-      <p data-current-age="adult">Population: Adults. TEE and Stress echo change modality, not age.</p>
-      <p data-current-age="paediatric">Population: Children. TEE and Stress echo do not enable adult criteria.</p>
-      <p data-current-age="unknown">Population not confirmed. Select Adults or Children first.</p>
-    </div>
     {showReviewBanner && <ReviewBanner />}
     <p class="offline-indicator" role="status" data-offline-indicator hidden>
       <span class="container">Offline: showing saved content.</span>
@@ -208,7 +156,7 @@ const structuredData = privateAtlas
     <script>
       import '../scripts/register-sw';
       import '../scripts/offline-indicator';
-      import '../scripts/category-switch';
+      import '../scripts/local-scope';
       import '../scripts/anchor-recovery';
     </script>
   </body>

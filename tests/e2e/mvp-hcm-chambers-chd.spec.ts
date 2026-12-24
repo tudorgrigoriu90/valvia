@@ -15,7 +15,7 @@ test('C08 HCM model eligibility and non-exercise gradient caveat at direct URLs'
   await expect(page.locator('#scd-gradient-limitation')).toContainText('Exercise testing remains useful');
   await expect(page.locator('#esc-lvoto-protocol')).toContainText('not inputs to HCM Risk-SCD or HCM Risk-Kids');
   await page.goto('paediatric-echocardiography/paediatric-cardiomyopathies/#scd-model-eligibility');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
+
   await expect(page.locator('#scd-model-eligibility')).toBeVisible();
   await expect(page.locator('#scd-model-eligibility')).toContainText('16-year-old uses HCM Risk-SCD');
 });
@@ -50,13 +50,13 @@ test('C11 LV serial comparison caveats and RA method labels appear in clinically
 
 test('C13 branch PA perfusion and C14 repair surveillance remain distinct from routine schedules', async ({ page }) => {
   await page.goto('congenital-heart-disease-paediatric-and-adult/repaired-tetralogy-of-fallot/#surveillance');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
+
   const perfusion = page.locator('#differential-pulmonary-flow');
   await expect(perfusion).toContainText('12-year-old with RVEDVi 130 mL/m²');
   await expect(perfusion).toContainText('z score of −3 warrants targeted perfusion assessment');
   await expect(perfusion).toContainText('not stand-alone indications for pulmonary valve replacement');
   await expect(page.locator('#complementary-imaging')).toContainText('lung perfusion scintigraphy');
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
+
   await page.goto('congenital-heart-disease-paediatric-and-adult/coarctation-of-the-aorta/#coarctation-points');
   await expect(page.locator('#mild-unrepaired-surveillance')).toContainText('annual TTE and CT or MRI every 3–5 years');
   const post = page.locator('#postoperative-coarctation-surveillance');

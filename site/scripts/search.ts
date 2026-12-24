@@ -7,6 +7,8 @@ import {
   toResultItems,
   type ResultItem,
 } from './search-model';
+import type { bindSuggestions } from './suggestion-ui';
+import { withBase } from '../../core/site/base-path';
 import type { SearchRequest, SearchResponse } from './search-worker';
 
 const MAX_RESULTS = 10;
@@ -28,7 +30,7 @@ function renderItem(item: ResultItem): HTMLElement {
     span.textContent = value;
     link.append(span);
   }
-  const note = populationNote(item.age, document.documentElement.dataset.ageGroup);
+  const note = populationNote(item.age);
   if (note) {
     const badge = document.createElement('span');
     badge.className = 'search-results__context';
@@ -44,8 +46,15 @@ function renderItem(item: ResultItem): HTMLElement {
     const section = document.createElement('a');
     section.className = 'search-results__section';
     section.href = item.section.url;
-    const sectionNote = populationNote(item.section.age, document.documentElement.dataset.ageGroup);
+    const sectionNote = populationNote(item.section.age);
     section.textContent = `Go to: ${item.section.title}${sectionNote ? ' · ' + sectionNote : ''}`;
+    li.append(section);
+  }
+  for (const variant of item.variants ?? []) {
+    const section = document.createElement('a');
+    section.className = 'search-results__section';
+    section.href = variant.url;
+    section.textContent = 'Go to: ' + variant.title + ' · ' + populationNote(variant.age);
     li.append(section);
   }
   return li;
@@ -133,6 +142,47 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   let algorithmFailed = false;
   const worker = new SearchWorker();
   const base = document.documentElement.dataset.base ?? '/';
+  const suggestionHost = form.querySelector<HTMLElement>('[data-suggestions]');
+  // The prediction index is needed only for a search interaction. Keep the
+  // clinical reference entry point below its existing script transfer budget.
+  let suggestions: ReturnType<typeof bindSuggestions> | undefined;
+  let loadingSuggestions = false;
+  let composingSuggestion = false;
+  const ensureSuggestions = (): void => {
+    if (!suggestionHost || suggestions || loadingSuggestions || composingSuggestion) return;
+    loadingSuggestions = true;
+    void import('./suggestion-ui')
+      .then(({ bindSuggestions: bind }) => {
+        loadingSuggestions = false;
+        if (composingSuggestion) return;
+        suggestions = bind(
+          input,
+          suggestionHost,
+          () => ({}),
+          (suggestion) => {
+            const url = new URL(withBase(base, suggestion.model.href), location.origin);
+            if (suggestion.match.requestedSize !== undefined) {
+              url.searchParams.set('size', suggestion.match.requestedSize);
+              if (suggestion.match.rows.length === 1) url.hash = suggestion.match.rows[0]?.anchor ?? '';
+            }
+            location.assign(url.href);
+          },
+        );
+        suggestions.update();
+      })
+      .catch(() => {
+        loadingSuggestions = false; /* General search remains available. */
+      });
+  };
+  input.addEventListener('focus', ensureSuggestions);
+  input.addEventListener('input', ensureSuggestions);
+  input.addEventListener('compositionstart', () => {
+    composingSuggestion = true;
+  });
+  input.addEventListener('compositionend', () => {
+    composingSuggestion = false;
+    ensureSuggestions();
+  });
   let latest = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let buffer: ResultItem[] = [];
@@ -155,11 +205,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       const model = isModelResult(item);
       const element = renderItem(item);
       nextLink ??= element.querySelector('a');
-      const incompatible =
-        populationNote(item.section?.age ?? item.age, document.documentElement.dataset.ageGroup) !== '';
-      (item.algorithm ? (algorithmList ?? list) : model ? modelList : incompatible ? (otherList ?? list) : list).append(
-        element,
-      );
+      (item.algorithm ? (algorithmList ?? list) : model ? modelList : list).append(element);
       shown++;
     }
     // General topic queries keep clinical topic results before incidental models. Strong named-device intent reverses it.
@@ -214,11 +260,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       if (finderItems.length > 0 && isModelResult(item)) continue;
       if (seen.has(item.url)) continue;
       seen.add(item.url);
-      if (isModelResult(item) && document.documentElement.dataset.ageGroup !== 'adult') {
-        buffer.push({ ...item, size: 'Adult reference: select Adults at the destination.', age: 'adult' });
-      } else {
-        buffer.push(item);
-      }
+      buffer.push(isModelResult(item) ? { ...item, age: 'adult' } : item);
     }
   };
 
@@ -305,6 +347,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   if (compact) {
     const dismiss = (): void => {
       input.value = '';
+      suggestions?.close();
       begin(0);
     };
     form.addEventListener('keydown', (event) => {
@@ -315,18 +358,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
       }
     });
     errorPanel.querySelector('a')?.addEventListener('click', (event) => {
-      event.preventDefault();
-      dismiss();
-      document.dispatchEvent(new Event('valvia:home-browse'));
+      if (document.documentElement.hasAttribute('data-home')) {
+        event.preventDefault();
+        dismiss();
+        document.dispatchEvent(new Event('valvia:home-browse'));
+      }
     });
     const dismissOutside = (event: Event): void => {
-      if (
-        panel?.hidden === false &&
-        event.target instanceof Element &&
-        !form.contains(event.target) &&
-        !event.target.closest('.population-view-controls')
-      )
-        dismiss();
+      if (panel?.hidden === false && event.target instanceof Element && !form.contains(event.target)) dismiss();
     };
     document.addEventListener('click', dismissOutside);
     // A keyboard user tabbing beyond search and population controls must not
@@ -352,38 +391,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && lastLink?.isConnected === true) lastLink.focus();
   });
-  // The finder is age-dependent; rerun against the selected population, never retain a previous adult finder view.
-  const ageObserver = new MutationObserver(() => {
-    if (input.value.trim() !== '') begin(0);
-  });
-  ageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
 }
 
-const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
-const trigger = document.querySelector<HTMLButtonElement>('[data-search-open]');
-const close = document.querySelector<HTMLButtonElement>('[data-search-close]');
 const searchInput = document.querySelector<HTMLInputElement>('[data-search] input[type="search"]');
 if (searchInput !== null) {
-  const open = (): void => {
-    if (dialog !== null && !dialog.open) dialog.showModal();
-    searchInput.focus();
-  };
-  if (dialog !== null && trigger !== null && close !== null) {
-    trigger.hidden = false;
-    trigger.addEventListener('click', open);
-    close.addEventListener('click', () => {
-      dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      trigger.focus();
-    });
-  }
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && dialog?.open === true) {
-      event.preventDefault();
-      dialog.close();
-      return;
-    }
     const target = event.target;
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
     if (
@@ -392,6 +404,6 @@ if (searchInput !== null) {
     )
       return;
     event.preventDefault();
-    open();
+    searchInput.focus();
   });
 }

@@ -9,6 +9,7 @@ export interface PagefindData {
     sizes?: string;
     parameterLinks?: string;
     ageLinks?: string;
+    variantLinks?: string;
   };
   sub_results?: { title?: string; url: string }[];
 }
@@ -22,6 +23,7 @@ export interface ResultItem {
   /** Requested prosthesis size (audit 20): '26 mm row', a 'No … row' notice, or '' when none was asked for. */
   size: string;
   section?: { url: string; title: string; age?: string };
+  variants?: { url: string; title: string; age: string }[];
   age?: string;
   algorithm?: boolean;
 }
@@ -130,6 +132,40 @@ function exactHeadingLink(data: PagefindData, query: string): ResultItem['sectio
 const sectionLink = (d: PagefindData, query: string): ResultItem['section'] =>
   exactParameterLink(d, query) ?? exactHeadingLink(d, query);
 
+function scopedLinks(d: PagefindData, query: string): NonNullable<ResultItem['variants']> {
+  try {
+    const links = JSON.parse(d.meta.variantLinks ?? '[]') as {
+      id: string;
+      group: string;
+      age: string;
+      label: string;
+      terms: string[];
+    }[];
+    const seen = new Set<string>();
+    return links.flatMap((link) => {
+      if (
+        !/^[a-z0-9-]+$/.test(link.id) ||
+        !/^[a-z0-9-]+$/.test(link.group) ||
+        !['adult', 'paediatric'].includes(link.age) ||
+        !link.terms.some((term) => normalParameter(term) === normalParameter(query))
+      )
+        return [];
+      // One exact occurrence per parameter, group and age; duplicate settings remain visible within the same section.
+      const key = link.group + ':' + link.age;
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [
+        {
+          url: d.url + '?section=' + link.group + '&age=' + link.age + '#' + link.id,
+          title: link.label,
+          age: link.age,
+        },
+      ];
+    });
+  } catch {
+    return [];
+  }
+}
 export const toResultItems = (data: readonly PagefindData[], query = ''): ResultItem[] =>
   data
     .filter((d) => matchesExcerpt(query, d.excerpt) || sectionLink(d, query) !== undefined)
@@ -143,6 +179,7 @@ export const toResultItems = (data: readonly PagefindData[], query = ''): Result
       }
       const sectionAge = section ? ages[section.url.split('#')[1] ?? ''] : undefined;
       const age = ages[''];
+      const variants = scopedLinks(d, query);
 
       return {
         title: d.meta.title ?? d.url,
@@ -150,6 +187,7 @@ export const toResultItems = (data: readonly PagefindData[], query = ''): Result
         sources: d.meta.sources ?? '',
         ...sized(d, query),
         ...(age === undefined ? {} : { age }),
+        ...(variants.length ? { variants } : {}),
         ...(section === undefined
           ? {}
           : { section: { ...section, ...(sectionAge === undefined ? {} : { age: sectionAge }) } }),
@@ -176,8 +214,9 @@ export const isModelResult = (item: ResultItem): boolean =>
 export const resultCountLabel = (count: number): string =>
   count === 0 ? 'No results' : `${String(count)} ${count === 1 ? 'result' : 'results'}`;
 
-export function populationNote(scope: string | undefined, age: string | undefined): string {
-  if (scope === 'adult' && age !== 'adult') return 'Adults only · switch at destination';
-  if (scope === 'paediatric' && age !== 'paediatric') return 'Children only · switch at destination';
+export function populationNote(scope: string | undefined): string {
+  if (scope === 'adult') return 'Adults only';
+  if (scope === 'paediatric') return 'Paediatric only';
+  if (scope === 'both') return 'Adults and children';
   return scope === 'unknown' ? 'Population unconfirmed · verify at destination' : '';
 }

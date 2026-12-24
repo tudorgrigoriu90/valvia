@@ -1,31 +1,24 @@
 import { expect, test } from '@playwright/test';
-
-test('C01 cross-population search result cannot expose an adult intervention pathway', async ({ page }) => {
+test('adult intervention search clearly names scope and navigates to labelled pathway', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   const search = page.getByRole('search', { name: 'Search topics and parameters' });
-  await search.getByRole('searchbox', { name: 'Search' }).fill('Primary MR intervention thresholds');
-  await search.getByRole('link', { name: /Primary MR: intervention thresholds/ }).click();
-  await page.locator('#algorithm [data-age-notice]').waitFor({ state: 'visible' });
-  await expect(page.locator('#algorithm figure')).toBeHidden();
-  await expect(page.locator('html')).toHaveAttribute('data-age-group', 'paediatric');
+  await search.getByRole('combobox', { name: 'Search' }).fill('Primary MR intervention thresholds');
+  const result = search.getByRole('link', { name: /Primary MR: intervention thresholds/ }).first();
+  await expect(result).toContainText('Adults only');
+  await result.click();
+  await expect(page.locator('#algorithm [data-scope-label]')).toHaveText('Adults');
+  await expect(page.locator('#algorithm figure')).toBeVisible();
 });
-test('C01 model size deep link does not present an unvalidated paediatric reference table', async ({ page }) => {
+test('adult model exact size is reachable and labelled, including print', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   const search = page.getByRole('search', { name: 'Search topics and parameters' });
-  await search.getByRole('searchbox', { name: 'Search' }).fill('SAPIEN 3 26');
-  await search
-    .getByRole('link', { name: /^SAPIEN 3/ })
-    .first()
-    .click();
+  await search.getByRole('combobox', { name: 'Search' }).fill('SAPIEN 3 26');
+  const result = search.getByRole('link', { name: /^SAPIEN 3/ }).first();
+  await expect(result).toContainText('Adults');
+  await result.click();
   await expect(page).toHaveURL(/#size-26$/);
-  await expect(page.locator('tr#size-26')).toBeHidden();
-  await expect(page.locator('[data-age-notice]')).toBeVisible();
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('tr#size-26')).toBeHidden();
-  await page.emulateMedia({ media: 'screen' });
-  await page.locator('[data-age-notice]').getByRole('button', { name: 'Switch to Adults' }).click();
   await expect(page.locator('tr#size-26')).toBeVisible();
-  await expect(page.locator('tr#size-26')).toBeInViewport();
+  await expect(page.locator('#model-reference-values [data-scope-label]')).toContainText('Adults');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('tr#size-26')).toBeVisible();
 });

@@ -54,6 +54,7 @@ const model: PagefindData = {
 const exact: ResultItem = {
   title: 'SAPIEN 3',
   context: 'Aortic',
+  age: 'adult',
   sources: 'ASE 2024',
   size: '26 mm row',
   url: `${modelUrl}#size-26`,
@@ -96,41 +97,16 @@ describe('live search DOM U02/U09', () => {
     document.documentElement.dataset.ageGroup = 'adult';
     document.body.innerHTML = `
       <form data-search></form>
-      <button data-search-open hidden>Search</button>
-      <dialog data-search-dialog>
-        <button data-search-close>Cancel</button>
-        <form data-search hidden><input type="search" /><p data-search-status></p>
+        <form data-search data-search-compact hidden><input type="search" /><div data-search-panel hidden><p data-search-status></p>
           <div data-search-error hidden><button type="button" data-search-retry>Retry</button></div>
           <div data-search-models hidden><ul data-search-model-results></ul></div>
           <div data-search-topics><p data-search-topic-heading hidden></p><ul data-search-results></ul></div>
           <button type="button" data-search-more hidden>Show more</button>
-        </form>
-      </dialog>
+        </div></form>
       <textarea></textarea><div id="editable" contenteditable="true"></div>`;
-    const dialog = q('dialog', HTMLDialogElement);
-    const trigger = q('[data-search-open]', HTMLButtonElement);
-    // jsdom's dialog implementation does not model the top layer; emulate the DOM events only.
-    Object.defineProperty(dialog, 'showModal', {
-      value: vi.fn(() => {
-        dialog.open = true;
-      }),
-    });
-    Object.defineProperty(dialog, 'close', {
-      value: vi.fn(() => {
-        dialog.open = false;
-        dialog.dispatchEvent(new Event('close'));
-      }),
-    });
     Object.defineProperty(q('#editable'), 'isContentEditable', { value: true });
     await import('./search');
-    expect(trigger.hidden).toBe(false);
     expect(input().closest('form')?.hidden).toBe(false);
-    trigger.click();
-    expect(dialog.open).toBe(true);
-    expect(document.activeElement).toBe(input());
-    expect(press(input(), 'Escape').defaultPrevented).toBe(true);
-    expect(dialog.open).toBe(false);
-    expect(document.activeElement).toBe(trigger);
     expect(press(document.body, '/', { ctrlKey: true }).defaultPrevented).toBe(false);
     expect(press(document.body, '/', { metaKey: true }).defaultPrevented).toBe(false);
     expect(press(document.body, '/', { altKey: true }).defaultPrevented).toBe(false);
@@ -139,13 +115,8 @@ describe('live search DOM U02/U09', () => {
     const prevented = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
     prevented.preventDefault();
     document.body.dispatchEvent(prevented);
-    expect(dialog.open).toBe(false);
     expect(press(document.body, '/').defaultPrevented).toBe(true);
-    expect(dialog.open).toBe(true);
-    press(document.body, '/');
-    q('[data-search-close]', HTMLButtonElement).click();
-    expect(dialog.open).toBe(false);
-    trigger.click();
+    expect(document.activeElement).toBe(input());
     const submitted = new Event('submit', { bubbles: true, cancelable: true });
     input().closest('form')?.dispatchEvent(submitted);
     expect(submitted.defaultPrevented).toBe(true);
@@ -248,12 +219,11 @@ describe('live search DOM U02/U09', () => {
     expect(q('[data-search-topic-heading]').hidden).toBe(false);
     finder.mockResolvedValue([]);
     document.documentElement.dataset.ageGroup = 'paediatric';
-    await flush();
-    expect(models().children).toHaveLength(0);
+    await type('SAPIEN 3 26');
     worker().page([model]);
     await flush();
-    expect(models().textContent).toContain('Adult reference: select Adults');
-    expect(models().textContent).not.toContain('26 mm row');
+    expect(models().textContent).toContain('Adults only');
+    expect(models().textContent).toContain('26 mm row');
 
     // An unavailable finder is labelled even when general search succeeds or yields no topics.
     finder.mockRejectedValue(new Error('finder offline'));

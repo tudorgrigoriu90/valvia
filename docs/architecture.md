@@ -13,19 +13,19 @@
 - **Lookup, not calculation:** no calculators or patient-specific scores in v1.
 - **Near-zero cost:** GitHub (public repo, Pages, Actions) plus a domain.
 - **Device-local state only:** preferences and history live in `localStorage`, every access wrapped in `try/catch`,
-  and the site works without them. Keys: `valvia.category` (category switch, PO-5), `valvia.society` (society filter,
+  and the site works without them. Keys: `valvia.home.sections.v2` (independent Home disclosures), `valvia.society` (society filter,
   TS-04.3.5), `valvia.recent` (last 10 viewed topics, TS-04.6.1; read back only as safe site paths and plain text).
 - **Society filter scope (audit 16):** the filter hides whole sections (and their jump links) whose citations are all
   from the other society, filters single values inside sections citing both, shows section counts per choice and, when
   nothing is left, an explanation with a one-click "Show all". Sections without citations always stay.
-- **"Covered under" pages (audit 17):** their destinations are never hidden by the category switch; each card names the
-  categories its values are for, and a category none of them covers gets an explicit "No … values for this topic"
-  statement (adult values are never offered as substitutes).
-- **Pages opened in another category (audit 18):** the "No … values on this page yet" notice carries one action per
-  category the page has values for ("Show Stress echo values"), which switches the category and keeps the URL anchor;
-  the society filter and jump menu are hidden while the page has nothing in the chosen category.
+- **Related and covered-under pages:** all destinations are visible with labelled evidence scope; a different population or technique is never a substitute. The prior global category notices and switch actions are retired.
 
-- **Measurement Atlas (CH-149):** acquisition methods with independent review status on standalone routes, separate Home grouping; validated method records and fingerprinted SVGs, exact reference association, population/view gates independently of saved society filters. Private preview is separate from the public build; the exact initially authorized yellow-ribbon pilot drafts are a narrow exception, still not clinically reviewed. See [review workflow](safety/measurement-atlas.md).
+- **CH-151 population/navigation:** three retired global category keys are ignored (kept readable for rollback).
+  All roots are reachable concurrently; local, explicitly paired datasets own their age controls and history.
+  Each adult, paediatric or shared section has a label; modality scope stays independent. Search and scoped public
+  saved references preserve verified occurrence targets. The Home registry supplies ten independent disclosures,
+  development scaffolds and the empty Explorer. See [CH-151 safety and maintenance](safety/ch151-six-goal-release.md).
+- **Measurement Atlas (CH-149):** acquisition methods with independent review status on standalone routes, separate Home grouping; validated method records and fingerprinted SVGs, exact reference association, explicit adult TTE scope independently of saved society filters. Private preview is separate from the public build; the exact initially authorized yellow-ribbon pilot drafts are a narrow exception, still not clinically reviewed. See [review workflow](safety/measurement-atlas.md).
 
 ## 2. System context
 

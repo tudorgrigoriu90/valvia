@@ -31,22 +31,16 @@ test('U01 recovers a shared ESC section from ASE only after explicit, temporary 
   expect(await page.evaluate(() => localStorage.getItem('valvia.society'))).toBe('ase');
 });
 
-test('U01 source recovery does not override an incompatible population', async ({ page }) => {
+test('U01 source recovery never changes a local population choice', async ({ page }) => {
   await page.goto(IE);
   await page.getByRole('group', { name: 'Show values from' }).getByRole('button', { name: /^ASE/ }).click();
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   await page.goto(IE + '#other-indications');
   const section = page.locator('#other-indications');
   const context = page.getByRole('complementary', { name: 'Shared link context' });
-  await expect(context).toContainText('outside the selected population or view');
-  await expect(section.locator('.note')).toBeHidden();
-  await expect(page.locator('html')).toHaveAttribute('data-age-group', 'paediatric');
-  await context.getByRole('button', { name: 'Use Adults for this link', exact: true }).click();
   await expect(context).toContainText('ESC/EACVI content');
-  await expect(section).toBeHidden();
   await context.getByRole('button', { name: 'Show this section' }).click();
+  await expect(section.locator('[data-scope-label]')).toHaveText('Adults');
   await expect(section.locator('.note')).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-age-group', 'adult');
 });
 
 test('U01 non-existent anchor offers actual page contents and a same-page glossary link resolves', async ({ page }) => {
@@ -95,7 +89,7 @@ test('U10 and U11 keep population, view and section menu readable at narrow and 
   await page.goto(LONG);
   for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    await expect(page.locator('.population-header [data-current-age="adult"]')).toBeVisible();
+    await expect(page.locator('.header-search input')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
   await expect(page.locator('.jump-menu--long')).toHaveCSS('position', 'sticky');
@@ -104,14 +98,7 @@ test('U10 and U11 keep population, view and section menu readable at narrow and 
     document.documentElement.style.fontSize = '180%';
   });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  for (const name of ['TEE', 'Stress echo']) {
-    await page.getByRole('button', { name, exact: true }).click();
-    await expect(page.locator('.population-header [data-current-age="paediatric"]')).toBeVisible();
-    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
-  }
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
-  await expect(page.locator('.population-header [data-current-age="adult"]')).toBeVisible();
+  await expect(page.locator('.population-view-controls')).toHaveCount(0);
 });
 
 test('U11 explains empty sources and retains saved context; redundant directory filter is absent', async ({ page }) => {
@@ -125,35 +112,23 @@ test('U11 explains empty sources and retains saved context; redundant directory 
   await expect(page.getByRole('group', { name: 'Show values from' })).toHaveCount(0);
 });
 
-test('U11 a modality-only preference explicitly retains unconfirmed population', async ({ page }) => {
+test('U11 ignores retired modality-only state and labels adult reference data', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('valvia.category', 'TEE');
-    localStorage.removeItem('valvia.age-group');
-    localStorage.removeItem('valvia.population');
   });
   await page.goto(MR);
-  await expect(page.locator('.population-header [data-current-age="unknown"]')).toBeVisible();
-  await expect(page.locator('#quantitative-grading .grading-table')).toBeHidden();
+  await expect(page.locator('#quantitative-grading .grading-table')).toBeVisible();
+  await expect(page.locator('#quantitative-grading [data-scope-label]')).toHaveText('Adults');
 });
-
-test('U11 inaccessible storage stays fail-closed until an explicit age selection', async ({ page }) => {
-  await page.addInitScript(() => {
+test('U11 blocked storage still exposes explicitly labelled references', async ({ page }) => {
+  await page.addInitScript(() =>
     Object.defineProperty(window, 'localStorage', {
       get() {
-        throw new Error('Storage unavailable');
+        throw new Error('blocked');
       },
-    });
-  });
+    }),
+  );
   await page.goto(MR + '#quantitative-grading');
-  await expect(page.locator('.population-header [data-current-age="unknown"]')).toBeVisible();
-  await expect(page.locator('#quantitative-grading table')).toBeHidden();
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  await page.getByRole('button', { name: 'TEE', exact: true }).click();
-  await expect(page.locator('.population-header [data-current-age="paediatric"]')).toBeVisible();
-  await expect(page.locator('#quantitative-grading table')).toBeHidden();
-  await page.reload();
-  await expect(page.locator('.population-header [data-current-age="unknown"]')).toBeVisible();
-  await expect(page.locator('#quantitative-grading table')).toBeHidden();
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await expect(page.locator('#quantitative-grading table')).toBeVisible();
+  await expect(page.locator('#quantitative-grading [data-scope-label]')).toHaveText('Adults');
 });

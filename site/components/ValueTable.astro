@@ -5,17 +5,27 @@ import { rowAnchors } from '../../core/navigation/anchors';
 import type { ValueTable } from '../../core/values/table';
 import Footnotes from './Footnotes.astro';
 import GlossaryLink from './GlossaryLink.astro';
+import ParameterMeasureLink from './ParameterMeasureLink.astro';
+import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
 import TableScroll from './TableScroll.astro';
 
 interface Props {
+  topic: string;
   table: ValueTable;
   label: string;
   blockId: string;
   differing?: ReadonlySet<LoadedValue>;
   anchors?: ReadonlyMap<string, string>;
 }
-const { table, label, blockId, differing = new Set<LoadedValue>(), anchors = new Map<string, string>() } = Astro.props;
+const {
+  topic,
+  table,
+  label,
+  blockId,
+  differing = new Set<LoadedValue>(),
+  anchors = new Map<string, string>(),
+} = Astro.props;
 const rowIds = rowAnchors(
   table.rows.map((row) => row.parameter.id),
   blockId,
@@ -36,12 +46,18 @@ const rowIds = rowAnchors(
     <tbody>
       {table.rows.map((row, index) => (
         <tr
-          id={rowIds[index]}
+          id={rowId(blockId, row.parameter.id, index, rowIds[index])}
           data-age-content={ageApplicabilityOf(row.cells.flat().map((entry) => entry.value.population.ageGroup))}
         >
           <th scope="row">
             <abbr title={row.name}>{row.label}</abbr>
             <GlossaryLink parameter={row.parameter.id} />
+            <ParameterMeasureLink
+              topic={topic}
+              block={blockId}
+              anchor={rowId(blockId, row.parameter.id, index, rowIds[index])}
+              label={row.label}
+            />
             {row.population !== '' && <span class="population">{row.population}</span>}
             {row.unit !== undefined && <span class="unit">{row.unit}</span>}
           </th>

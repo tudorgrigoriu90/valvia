@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 test('stress echo ranges keep the published direction', async ({ page }) => {
   await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/');
-  await page.getByRole('button', { name: 'Stress echo', exact: true }).click();
+
   const list = page.locator('#valvular-cut-offs');
   for (const text of ['≥ 10–13 mm²', '< 4–5 %', '> 18–20 mmHg']) {
     await expect(list.getByText(text, { exact: false }).first()).toBeVisible();
@@ -40,7 +40,7 @@ test.describe('stress table keeps context beside each value', () => {
 
   test('each mitral mean gradient row names its lesion, protocol and meaning', async ({ page }) => {
     await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/');
-    await page.getByRole('button', { name: 'Stress echo', exact: true }).click();
+
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Exercise and dobutamine stress echo');
     const table = page.locator('#valvular-cut-offs table');
     await expect(table.getByRole('columnheader')).toHaveText(['Context', 'Measurement', 'Criterion', 'Interpretation']);
@@ -57,7 +57,7 @@ test.describe('stress table keeps context beside each value', () => {
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/');
-    await page.getByRole('button', { name: 'Stress echo', exact: true }).click();
+
     const row = rowFor(page, '> 18 mmHg');
     const context = row.locator('td[data-label="Context"]');
     const criterion = row.locator('td[data-label="Criterion"]');

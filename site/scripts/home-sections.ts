@@ -1,23 +1,23 @@
 /** Home state is device-only; deliberate summary toggles are the sole preference writes. */
 import { withBase } from '../../core/site/base-path';
-type Kind = 'references' | 'atlas';
-interface SectionState {
-  references: boolean;
-  atlas: boolean;
-}
+import { HOME_SECTIONS, type HomeKey } from '../../core/site/home-registry';
+type Kind = HomeKey;
+type SectionState = Record<Kind, boolean>;
+const keys = HOME_SECTIONS.map((section) => section.key);
 interface HomeHistory {
   sections: SectionState;
   card?: string | undefined;
   scroll?: number;
 }
-const KEY = 'valvia.home.sections.v1';
+const KEY = 'valvia.home.sections.v2';
+const LEGACY_KEY = 'valvia.home.sections.v1';
 export function parseHomeState(raw: unknown): SectionState {
   const value = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
-  return { references: value.references === true, atlas: value.atlas === true };
+  return Object.fromEntries(keys.map((key) => [key, value[key] === true])) as SectionState;
 }
 function readPreference(): SectionState {
   try {
-    return parseHomeState(JSON.parse(localStorage.getItem(KEY) ?? '{}'));
+    return parseHomeState(JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY) ?? '{}'));
   } catch {
     return parseHomeState(null);
   }
@@ -32,18 +32,10 @@ function writePreference(state: SectionState): void {
 const root = document.documentElement;
 if (root.hasAttribute('data-home')) {
   const sections = new Map<Kind, HTMLDetailsElement>();
-  for (const kind of ['references', 'atlas'] as const) {
+  for (const kind of keys) {
     const section = document.querySelector<HTMLDetailsElement>(`[data-home-section="${kind}"]`);
     if (section) sections.set(kind, section);
   }
-  const eligible = (section: HTMLElement): boolean => {
-    const category = root.dataset.category ?? 'adult';
-    const age = root.dataset.ageGroup ?? 'unknown';
-    return (
-      (!section.dataset.categories || section.dataset.categories.split(' ').includes(category)) &&
-      (!section.dataset.ageContent || section.dataset.ageContent === age)
-    );
-  };
   const existingHistory = (): Record<string, unknown> => {
     const state: unknown = history.state;
     return state && typeof state === 'object' && !Array.isArray(state) ? (state as Record<string, unknown>) : {};
@@ -56,10 +48,8 @@ if (root.hasAttribute('data-home')) {
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   const restoring = navigation?.type === 'back_forward' ? historyData() : undefined;
   let preferences = readPreference();
-  const actual = (): SectionState => ({
-    references: sections.get('references')?.open ?? preferences.references,
-    atlas: sections.get('atlas')?.open ?? preferences.atlas,
-  });
+  const actual = (): SectionState =>
+    Object.fromEntries(keys.map((kind) => [kind, sections.get(kind)?.open ?? preferences[kind]])) as SectionState;
   const remember = (extras: Omit<HomeHistory, 'sections'> = {}): void => {
     try {
       history.replaceState(
@@ -86,8 +76,7 @@ if (root.hasAttribute('data-home')) {
       });
     });
     section.addEventListener('click', (event) => {
-      const anchor =
-        event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a.category-card') : null;
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[id]') : null;
       if (anchor && !event.defaultPrevented) {
         remember({ card: anchor.id, scroll: window.scrollY });
       }
@@ -103,10 +92,8 @@ if (root.hasAttribute('data-home')) {
   });
   document.addEventListener('valvia:contextchange', () => {
     const owner = priorFocus?.closest<HTMLDetailsElement>('[data-home-section]');
-    if (owner && (!eligible(owner) || priorFocus?.getClientRects().length === 0)) {
-      const target = eligible(owner)
-        ? owner.querySelector<HTMLElement>('summary')
-        : sections.get('references')?.querySelector<HTMLElement>('summary');
+    if (owner && priorFocus?.getClientRects().length === 0) {
+      const target = owner.querySelector<HTMLElement>('summary');
       if (document.activeElement === priorFocus || document.activeElement === document.body)
         target?.focus({ preventScroll: true });
     }
@@ -128,15 +115,7 @@ if (root.hasAttribute('data-home')) {
     }
     const target = document.getElementById(fragment);
     const section = target?.closest<HTMLDetailsElement>('[data-home-section]');
-    if (target && section && !eligible(section)) {
-      const summary = sections.get('references')?.querySelector<HTMLElement>('summary');
-      if (summary)
-        requestAnimationFrame(() => {
-          focusAndScroll(summary);
-        });
-      return true;
-    }
-    if (target && section && eligible(section)) {
+    if (target && section) {
       section.open = true;
       const destination =
         target.getClientRects().length === 0 ? section.querySelector('summary') : (target.closest('summary') ?? target);
@@ -153,6 +132,10 @@ if (root.hasAttribute('data-home')) {
     return false;
   }
   const recovered = restoring?.card ? false : recoverHash();
+  if (!restoring && new URLSearchParams(location.search).has('target')) {
+    const explorer = sections.get('valve-interaction-explorer');
+    if (explorer) explorer.open = true;
+  }
   document.addEventListener('valvia:home-browse', () => {
     const refs = sections.get('references');
     if (refs) {

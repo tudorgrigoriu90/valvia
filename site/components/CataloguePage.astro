@@ -210,7 +210,6 @@ const reference = {
   description={description}
   reference={reference}
   clinicallyReviewedTopic={page.kind === 'model' && review.reviewed}
-  populationBootstrap
 >
   <nav aria-label="Breadcrumb" class="breadcrumbs">
     <ol>
@@ -288,13 +287,15 @@ const reference = {
       </ul>
     )}
     {valve !== undefined && table !== undefined && (
-      <section id="model-reference-values" data-age-scope="adult" aria-label="Model-specific reference values">
-        <p class="category-notice age-notice" data-age-notice data-pagefind-ignore>
-          Model-specific catalogue observations are not validated paediatric reference limits. Select Adults to see the
-          cited observations and check their individual cohort restrictions.
-          <button type="button" class="category-notice__action" data-category-switch="adult">
-            Switch to Adults
-          </button>
+      <section
+        id="model-reference-values"
+        data-catalogue-scope="adult"
+        data-age-scope="adult"
+        aria-label="Model-specific reference values"
+      >
+        <p class="scope-label" data-scope-label>
+          Adults · Model-specific catalogue observations are not validated paediatric reference limits. Check individual
+          cohort restrictions.
         </p>
         <p class:list={['review-status', { 'review-status--draft': !review.reviewed }]} data-pagefind-ignore>
           {review.label}
@@ -352,6 +353,19 @@ const reference = {
           {[position.label, group?.label, valve.typeLabel].filter((part) => part !== undefined).join(' · ')}
           {valve.aliases !== undefined && valve.aliases.length > 0 && <> · Also: {valve.aliases.join(', ')}</>}
         </p>
+        <div
+          data-model-size-lookup
+          data-size-index={sizeIndex(table.rows)}
+          class="category-notice"
+          hidden
+          data-pagefind-ignore
+        >
+          <p role="status" data-model-size-status></p>
+          <ul data-model-size-rows></ul>
+          <button type="button" class="ux-button" data-model-size-all>
+            Show full table
+          </button>
+        </div>
         <div data-catalogue-row-view>
           <CatalogueRowView rows={table.rows} />
           <RowNavigation />
@@ -525,3 +539,7 @@ const reference = {
     )}
   </article>
 </Base>
+
+<script>
+  import '../scripts/model-size-lookup';
+</script>

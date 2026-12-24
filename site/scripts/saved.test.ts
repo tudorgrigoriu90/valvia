@@ -57,3 +57,19 @@ describe('saved references', () => {
 it('rejects model bookmarks tied to a particular row', () => {
   expect(isSavedLink({ id: 'model:a', anchor: 'size-23' })).toBe(false);
 });
+it('saves only verified, paired reference scopes and does not fall back to a different age', () => {
+  const destinations = [{ id: 'topic:asd', title: 'ASD', path: 'asd/', sections: { rims: 'Rims' }, paired: ['rims'] }];
+  const entry = { id: 'topic:asd', anchor: 'rims', age: 'paediatric' } as const;
+  expect(isSavedLink(entry)).toBe(true);
+  expect(isSavedLink({ id: 'model:a', age: 'adult' })).toBe(false);
+  expect(isSavedLink({ id: 'topic:asd', anchor: 'rims', age: 'other' })).toBe(false);
+  expect(resolveSaved(entry, destinations)).toEqual({
+    path: 'asd/?section=rims&age=paediatric#rims',
+    title: 'ASD · Rims · Paediatric',
+    outdated: false,
+  });
+  expect(
+    resolveSaved(entry, [{ id: 'topic:asd', title: 'ASD', path: 'asd/', sections: { rims: 'Rims' }, paired: [] }]),
+  ).toBeUndefined();
+  expect(savedEqual(entry, { ...entry, age: 'adult' })).toBe(false);
+});

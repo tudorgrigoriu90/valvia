@@ -5,6 +5,11 @@ for (const menu of document.querySelectorAll<HTMLElement>('[data-section-share]'
   if (!button || !status || !anchor || !/^[a-z0-9-]+$/.test(anchor)) continue;
   button.addEventListener('click', () => {
     const url = new URL(location.pathname, location.origin);
+    const group = menu.closest<HTMLElement>('[data-local-age-group]');
+    if (group?.id === anchor && (group.dataset.localAge === 'adult' || group.dataset.localAge === 'paediatric')) {
+      url.searchParams.set('section', anchor);
+      url.searchParams.set('age', group.dataset.localAge);
+    }
     url.hash = anchor;
     void (async () => {
       try {

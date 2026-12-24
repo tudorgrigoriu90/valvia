@@ -46,7 +46,7 @@ test('B19: exercise ΔEROA has the same source range in the glossary and stress 
   await expect(delta).toContainText('10–13 mm² = 0.10–0.13 cm²');
   await expect(delta).toContainText('0.12 cm² or 12 mm²');
   await page.goto('stress-echocardiography/exercise-echo-in-valvular-disease/#p-eroa-increase-with-exercise');
-  await page.getByRole('button', { name: 'Show Stress echo values' }).click();
+
   const row = page.locator('#p-eroa-increase-with-exercise');
   await expect(row).toContainText('10–13 mm²');
   await expect(row).toContainText('0.10–0.13 cm²');

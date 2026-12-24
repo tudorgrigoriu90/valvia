@@ -65,14 +65,12 @@ test('U08 exact single-record layout preserves cells, distinct denominators, mar
   await page.locator('[data-row-view-all]').click();
   await expect(page.locator('tbody tr[id]:visible')).toHaveCount(18);
   await select.selectOption(anchor);
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  await expect(select).toBeHidden();
-  await expect(row).toBeHidden();
+  await expect(row).toBeVisible();
   await page.emulateMedia({ media: 'print' });
-  await expect(row).toBeHidden();
-  await expect(page.locator('.print-context').getByText('Population: Children', { exact: true })).toBeVisible();
+  await expect(row).toBeVisible();
+  await expect(page.locator('#model-reference-values [data-scope-label]')).toContainText('Adults');
   await page.emulateMedia({ media: 'screen' });
-  await page.getByRole('button', { name: 'Switch to Adults', exact: true }).click();
+  await page.locator('[data-row-view-all]').click();
   await expect(page.locator('tbody tr[id]:visible')).toHaveCount(18);
 });
 
@@ -105,7 +103,11 @@ test('U03 print fits actual last cells and keeps adult sources, footnotes and ro
     await page.goto(path);
     await page.emulateMedia({ media: 'print' });
     await expect(page.getByText('Society filter: All sources', { exact: true })).toBeVisible();
-    await expect(page.locator('.print-context').getByText('Population: Adults', { exact: true })).toBeVisible();
+    await expect(
+      page
+        .locator('.print-context')
+        .getByText('Population and technique: see the labelled sections and values.', { exact: true }),
+    ).toBeVisible();
     const geometry = await page.locator('.grading-table td:visible').evaluateAll((cells) =>
       cells.map((cell) => ({
         end: cell.getBoundingClientRect().right,
@@ -156,8 +158,7 @@ test('U03 print a partial or completed decision path, never a dormant branch or 
   await expect(tree.locator('[data-dt-path] [data-dt-kind="outcome"]')).toContainText('Class I');
   await expect(tree.locator('[data-dt-pool]')).toBeHidden();
   await page.emulateMedia({ media: 'screen' });
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   await page.emulateMedia({ media: 'print' });
-  await expect(algorithm.locator('figure')).toBeHidden();
-  await expect(algorithm.locator('[data-age-notice]')).toBeVisible();
+  await expect(algorithm.locator('figure')).toBeVisible();
+  await expect(algorithm.locator('[data-scope-label]')).toHaveText('Adults');
 });

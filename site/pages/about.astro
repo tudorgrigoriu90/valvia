@@ -1,14 +1,48 @@
 ---
+import { supportConfig } from '../../core/site/support';
 import { REPOSITORY } from '../../core/site/report';
 import { withBase } from '../../core/site/base-path';
 import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL;
+const support = supportConfig(process.env);
 ---
 
 <Base title="About Valvia" description="Intended use, sources and limitations of Valvia.">
   <article class="prose">
-    <h1>About Valvia</h1>
+    <h1>About Us</h1>
+    <p>
+      <strong>Free today. Free tomorrow. Free forever.</strong>
+    </p>
+    <p>
+      We built Valvia to make echocardiography knowledge easier to find and free for everyone. Whether you are learning
+      a measurement or checking a reference value between examinations, you should be able to see where the information
+      comes from.
+    </p>
+    <p>
+      Valvia is an independent, non-profit project. Our mission is to democratize access to echocardiography knowledge.
+      Valvia will always be free to use.
+    </p>
+    <h2 id="team">The people behind Valvia</h2>
+    <p>
+      <strong>Ovidiu</strong> is a physician in internal medicine and an echocardiographer. He leads Valvia’s clinical
+      content, scientific direction and clinical review.
+    </p>
+    <p>
+      <strong>Tudor</strong> is a senior software engineer. He designs the technical architecture, builds the platform
+      and maintains the infrastructure.
+    </p>
+    <h2>How we work</h2>
+    <p>
+      We start with professional society guidance and identify additional published evidence where relevant. We link
+      material to its sources so you can check the original context. We mark content awaiting clinical validation and
+      review corrections as they arise. Valvia supports your clinical judgement. You remain responsible for interpreting
+      findings in context.
+    </p>
+    <p>
+      If you spot a mistake or find a source that needs updating, please <a href="#report">report it</a> so we can
+      investigate.
+    </p>
 
     <h2 id="intended-use">Intended use</h2>
     <p>
@@ -54,9 +88,9 @@ const base = import.meta.env.BASE_URL;
       </li>
       <li>CT and CMR values carry a badge; all other values are echocardiographic.</li>
       <li>
-        Adults and Children select the age population; TEE and Stress echo change modality without changing age. An
-        adult-only pathway is hidden in Children, and changing age clears previous answers. Shared content still has to
-        be checked for specific source eligibility.
+        Population and examination technique are labelled at the section or value. Where a section contains separate
+        adult and paediatric datasets, its local control selects only that section. Shared content still has to be
+        checked for specific source eligibility. TEE and stress echo have their own reference entries.
       </li>
       <li>When current documents disagree, both values are shown; Valvia never picks one.</li>
       <li>Values from superseded documents appear under "Previous recommendations".</li>
@@ -72,6 +106,18 @@ const base = import.meta.env.BASE_URL;
       .
     </p>
 
+    {support && (
+      <section aria-labelledby="support-heading">
+        <h2 id="support-heading">Support Valvia ♡</h2>
+        <p>
+          If you find Valvia useful, you can help cover hosting and maintenance costs. Contributions are entirely
+          voluntary. Everyone has the same access, and donations have no influence on clinical content.
+        </p>
+        <a class="ux-button" href={support.href} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+          Support Valvia via {support.provider} (opens in a new tab)
+        </a>
+      </section>
+    )}
     <p>
       <a href={withBase(base, '/')}>Back to the home page</a>
     </p>

@@ -42,7 +42,7 @@ test('V18 separate exercise >50 and general HCM comparators remain explicit at s
   await expect(context).toContainText('HCM Risk-SCD or HCM Risk-Kids');
 });
 
-test('V26 separate current adult CTRCD classification, legacy EF and strain guidance; Children hides adult criteria', async ({
+test('V26 separate current adult CTRCD classification, legacy EF and strain guidance; distinct adult and paediatric labels', async ({
   page,
 }) => {
   await page.goto('cardio-oncology/ctrcd-definitions/#coverage');
@@ -56,16 +56,15 @@ test('V26 separate current adult CTRCD classification, legacy EF and strain guid
   await expect(examples).toContainText('GLS −20% to −16.8%, the 16% relative deterioration');
   await expect(examples).toContainText('do not establish an indication to interrupt cancer therapy');
   await expect(page.locator('#ctrcd-2014')).toContainText('historical CTRCD definition');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
   for (const id of [
     'esc-ctrcd-asymptomatic',
     'esc-ctrcd-biomarkers',
     'esc-ctrcd-symptomatic',
     'esc-ctrcd-boundaries',
   ]) {
-    await expect(page.locator('#' + id + ' .note')).toBeHidden();
+    await expect(page.locator('#' + id + ' .note')).toBeVisible();
+    await expect(page.locator('#' + id + ' [data-scope-label]')).toHaveText('Adults');
   }
   await expect(page.locator('#children-lv-function .grading-table')).toBeVisible();
-  await page.getByRole('button', { name: 'Adults', exact: true }).click();
   await expect(page.locator('#esc-ctrcd-asymptomatic .note')).toBeVisible();
 });

@@ -1,0 +1,175 @@
+---
+import { LESIONS } from '../../core/interactions/model';
+import { interactionPayload } from '../lib/interactions';
+import { withBase } from '../../core/site/base-path';
+import { DEVELOPMENT_ICONS } from '../lib/development-icons';
+interface Props {
+  instance: 'home' | 'page';
+}
+const { instance } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const route = withBase(base, 'valve-interaction-explorer/');
+const reference = withBase(base, 'valvular-heart-disease/multiple-and-mixed-valve-disease/');
+const data = interactionPayload();
+---
+
+<section
+  class="valve-explorer"
+  data-valve-explorer={instance}
+  data-explorer-route={route}
+  data-explorer-records={JSON.stringify(data)}
+  data-pagefind-ignore="all"
+  aria-labelledby={'explorer-title-' + instance}
+>
+  <h2 id={'explorer-title-' + instance} class="visually-hidden">
+    Valve interaction selection
+  </h2>
+  <p class="development-badge">Under development</p>
+  <p>No clinical interaction entries are available yet. Use published references separately.</p>
+  <div class="explorer-legend" aria-hidden="true">
+    {LESIONS.map(([id, , letter, type]) => (
+      <span>
+        <svg
+          viewBox="0 0 32 32"
+          width="32"
+          height="32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+        >
+          <path d={DEVELOPMENT_ICONS.ring} />
+          <text
+            x="10.5"
+            y="16"
+            dominant-baseline="central"
+            text-anchor="middle"
+            fill="currentColor"
+            stroke="none"
+            font-size="9"
+            font-weight="600"
+          >
+            {letter}
+          </text>
+          <path d={DEVELOPMENT_ICONS[type]} />
+        </svg>
+        {id}
+      </span>
+    ))}
+  </div>
+  <div class="explorer-selectors">
+    <label for={'explorer-target-' + instance}>
+      Which lesion are you assessing?
+      <select id={'explorer-target-' + instance} data-explorer-target disabled>
+        <option value="">Choose…</option>
+        {LESIONS.map(([id, name]) => (
+          <option value={id}>
+            {id} — {name}
+          </option>
+        ))}
+      </select>
+    </label>
+    <label for={'explorer-coexisting-' + instance}>
+      Which lesion coexists?
+      <select id={'explorer-coexisting-' + instance} data-explorer-coexisting disabled>
+        <option value="">Choose…</option>
+        {LESIONS.map(([id, name]) => (
+          <option value={id}>
+            {id} — {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  </div>
+  <p role="status" data-explorer-status>
+    Choose the target lesion first.
+  </p>
+  <p data-explorer-question hidden class="explorer-question"></p>
+  <div data-explorer-result></div>
+  <div class="explorer-actions">
+    <button class="ux-button" type="button" data-explorer-reverse disabled>
+      Reverse interaction
+    </button>
+    <button class="ux-button" type="button" data-explorer-reset disabled>
+      Reset
+    </button>
+    {instance === 'home' && (
+      <a class="ux-button" data-explorer-direct id="home-explorer-direct" href={route}>
+        Open Valve Interaction Explorer
+      </a>
+    )}
+  </div>
+  <p>
+    <a href={reference}>Related reference: Multiple and mixed valve disease</a>
+  </p>
+  <noscript>Interactive selection requires JavaScript. No interaction results are available in this release.</noscript>
+</section>
+<script>
+  import '../scripts/valve-explorer';
+</script>
+<style>
+  .valve-explorer {
+    padding: 1rem 0;
+  }
+  .explorer-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block: 0.6rem;
+  }
+  .explorer-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  .explorer-legend svg {
+    color: var(--color-accent);
+  }
+  .explorer-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+  }
+  .explorer-selectors label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    /* Keep overflowing native WebKit select text inside the label at large text sizes.
+       The menu retains its full option labels and the focus outline remains visible. */
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    gap: 0.3rem;
+    font-weight: 600;
+    min-width: 0;
+  }
+  .explorer-selectors select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font: inherit;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.35rem;
+  }
+  .explorer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .explorer-question {
+    font-weight: 650;
+  }
+  .explorer-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>

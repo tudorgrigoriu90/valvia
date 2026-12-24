@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { localPair } from '../../core/population/local-scope';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { contentVersion } from '../../core/site/version';
 import { cataloguePath, getCatalogue } from '../lib/catalogue';
@@ -13,6 +14,7 @@ export const GET: APIRoute = () => {
       id: 'topic:' + topic.id,
       title: topic.title,
       path: navigation.urlPath(topic.id),
+      paired: (topic.blocks ?? []).filter((block) => localPair(topic, block)).map((block) => block.id),
       sections: Object.fromEntries((topic.blocks ?? []).map((block) => [block.id, blockHeading(block)])),
     }));
   const catalogue = getCatalogue();

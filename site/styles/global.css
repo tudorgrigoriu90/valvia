@@ -1620,102 +1620,100 @@ main {
   padding-block: var(--space-1);
 }
 
-.category-switch {
-  display: inline-flex;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.category-switch button {
-  min-height: var(--touch-target);
-  min-width: 44px;
-  padding: 0 var(--space-3);
-  font: inherit;
-  font-size: 0.875rem;
+/* CH-151: scope is a property of local evidence, never a site-wide filter. */
+.scope-label {
   font-weight: 600;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-block: 0.25rem 0.75rem;
+}
+.value-scope {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-inline-start: 0.25rem;
+}
+section[data-age-scope='adult'] .value-scope:not([data-technique-label]),
+section[data-age-scope='paediatric'] .value-scope:not([data-technique-label]) {
+  display: none;
+}
+.local-age-control {
+  border: 1px solid var(--color-border);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius);
+  margin-block: 0.5rem;
+}
+.local-age-control label {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 0.5rem;
+  align-items: center;
+  padding-inline: 0.5rem;
   cursor: pointer;
 }
-
-.category-switch button[aria-pressed='true'] {
-  color: var(--color-accent-contrast);
-  background: var(--color-accent);
-}
-
-/*
- * Categories (decision PO-5): <html data-category> is 'adult' by default and set from the header switch. Content
- * tagged with other categories is hidden; untagged content (notes, navigation) always shows.
- */
-html[data-category='adult'] [data-categories]:not([data-categories~='adult']),
-html[data-category='adult'] [data-value-category]:not([data-value-category='adult']),
-html[data-category='paediatric'] [data-categories]:not([data-categories~='paediatric']),
-html[data-category='paediatric'] [data-value-category]:not([data-value-category='paediatric']),
-html[data-category='TEE'] [data-categories]:not([data-categories~='TEE']),
-html[data-category='TEE'] [data-value-category]:not([data-value-category='TEE']),
-html[data-category='stress'] [data-categories]:not([data-categories~='stress']),
-html[data-category='stress'] [data-value-category]:not([data-value-category='stress']) {
-  display: none;
-}
-
 .category-notice {
-  display: none;
   margin: 0 0 var(--space-4);
   padding: var(--space-3) var(--space-4);
   border: 1px dashed var(--color-border);
   border-radius: var(--radius);
   color: var(--color-text-muted);
 }
-
-html[data-category='adult'] [data-category-notice='adult'],
-html[data-category='paediatric'] [data-category-notice='paediatric'],
-html[data-category='TEE'] [data-category-notice='TEE'],
-html[data-category='stress'] [data-category-notice='stress'] {
-  display: block;
+[data-age-scope='unknown'] > :not([data-age-notice]),
+[data-age-content='unknown'],
+[data-scope-unavailable] > :not(h2, [data-scope-label], [data-local-age-control]),
+[data-local-age='adult'] [data-age-content='paediatric'],
+[data-local-age='paediatric'] [data-age-content='adult'] {
+  display: none !important;
 }
-
-/* Audit 18: the action that switches to a category the page has values for. */
-.category-notice__action {
-  display: block;
+.site-header > .container {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  gap: var(--space-2);
+}
+.header-search {
+  min-width: 0;
+  width: min(100%, 22rem);
+  justify-self: end;
+}
+.header-search .search {
+  margin: 0;
+}
+.header-search .search input {
   min-height: 44px;
-  margin-top: var(--space-2);
-  padding: 0 var(--space-4);
-  border: 2px solid var(--color-accent);
-  border-radius: 999px;
+  font-size: 1rem;
+  padding: 0.5rem 0.625rem;
+  min-width: 0;
+  width: 100%;
+}
+.header-search .search__panel {
+  position: absolute;
+  top: 100%;
+  inset-inline: var(--space-3);
+  z-index: 9;
+  padding: var(--space-3);
+  max-height: min(65dvh, var(--home-results-height, 28rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: var(--shadow-card-hover);
   background: var(--color-surface);
-  color: var(--color-accent);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
-
-/* No society filter or jump menu over a page that has no values in the chosen category (audit 18). */
-html[data-category='adult']
-  article[data-page-categories]:not([data-page-categories~='adult'])
-  :is(.society-filter, .jump-menu),
-html[data-category='paediatric']
-  article[data-page-categories]:not([data-page-categories~='paediatric'])
-  :is(.society-filter, .jump-menu),
-html[data-category='TEE']
-  article[data-page-categories]:not([data-page-categories~='TEE'])
-  :is(.society-filter, .jump-menu),
-html[data-category='stress']
-  article[data-page-categories]:not([data-page-categories~='stress'])
-  :is(.society-filter, .jump-menu) {
-  display: none;
+.header-search .search__noscript {
+  font-size: 0.875rem;
+  margin: 0;
 }
-
-[data-count-for] {
-  display: none;
+.site-header {
+  position: relative;
+  z-index: 8;
 }
-
-html[data-category='adult'] [data-count-for='adult'],
-html[data-category='paediatric'] [data-count-for='paediatric'],
-html[data-category='TEE'] [data-count-for='TEE'],
-html[data-category='stress'] [data-count-for='stress'] {
-  display: inline;
+@media print {
+  .local-age-control {
+    display: none !important;
+  }
 }
 
 .society-filter {
@@ -2042,48 +2040,6 @@ html[data-society='ase'] .society-empty[data-society-empty='ase'] {
   display: none;
 }
 
-/* CH-139 C01: age group is independent of TEE/stress modality and society.
- * CSS also covers print and direct anchors. No incompatible links, controls, or outcome cards enter the
- * visible/accessibility tree; the section's own local switch remains reachable even from a deep link.
- */
-[data-age-notice],
-.modality-population,
-[data-current-age] {
-  display: none;
-}
-html:is([data-category='TEE'], [data-category='stress']) .modality-population {
-  display: block;
-}
-html:is([data-age-group='adult'], :has(#age-no-js)) [data-current-age='adult'],
-html[data-age-group='paediatric'] [data-current-age='paediatric'],
-html[data-age-group='unknown']:not(:has(#age-no-js)) [data-current-age='unknown'] {
-  display: block;
-}
-html:is([data-age-group='adult'], :has(#age-no-js))
-  [data-age-scope]:not([data-age-scope='adult'], [data-age-scope='both'])
-  > :not([data-age-notice]),
-html[data-age-group='paediatric']
-  [data-age-scope]:not([data-age-scope='paediatric'], [data-age-scope='both'])
-  > :not([data-age-notice]),
-html[data-age-group='unknown']:not(:has(#age-no-js))
-  [data-age-scope]:not([data-age-scope='both'])
-  > :not([data-age-notice]),
-html:is([data-age-group='adult'], :has(#age-no-js))
-  [data-age-content]:not([data-age-content='adult'], [data-age-content='both']),
-html[data-age-group='paediatric'] [data-age-content]:not([data-age-content='paediatric'], [data-age-content='both']),
-html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-content]:not([data-age-content='both']) {
-  display: none !important;
-}
-html:is([data-age-group='adult'], :has(#age-no-js))
-  [data-age-scope]:not([data-age-scope='adult'], [data-age-scope='both'])
-  > [data-age-notice],
-html[data-age-group='paediatric']
-  [data-age-scope]:not([data-age-scope='paediatric'], [data-age-scope='both'])
-  > [data-age-notice],
-html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-age-scope='both']) > [data-age-notice] {
-  display: block;
-}
-
 /* Exact catalogue row destinations (CH-145). Use a non-colour outline as well as a status label. */
 .catalogue-table tr[data-row-highlight] > * {
   outline: 2px solid currentColor;
@@ -2095,7 +2051,6 @@ html[data-age-group='unknown']:not(:has(#age-no-js)) [data-age-scope]:not([data-
 
 /* Search is available without leaving the current reference page; one instance per document. */
 /* Reserve the controls before their module initializes; no-JS users still see the native fallback. */
-html:not(:has(#age-no-js)) .site-search-trigger[hidden],
 html:not(:has(.search__noscript)) .search[hidden] {
   display: block;
   visibility: hidden;
@@ -2385,16 +2340,13 @@ html:not(:has(.search__noscript)) .search[hidden] {
     margin-right: var(--space-3);
   }
 
+  .print-context p:not([data-print-society]) {
+    display: inline-block;
+  }
   .print-context p {
     margin: 0 var(--space-3) var(--space-1) 0;
   }
 
-  html:is([data-age-group='adult'], :has(#age-no-js)) [data-print-population='adult'],
-  html[data-age-group='paediatric'] [data-print-population='paediatric'],
-  html[data-age-group='unknown']:not(:has(#age-no-js)) [data-print-population='unknown'],
-  html:not([data-category='TEE'], [data-category='stress']) [data-print-modality='standard'],
-  html[data-category='TEE'] [data-print-modality='TEE'],
-  html[data-category='stress'] [data-print-modality='stress'],
   html:not([data-society='esc'], [data-society='ase']) [data-print-society='all'],
   html[data-society='esc'] [data-print-society='esc'],
   html[data-society='ase'] [data-print-society='ase'] {
@@ -2594,5 +2546,97 @@ html:not(:has(.search__noscript)) .search[hidden] {
   h3,
   .catalogue-section {
     break-after: avoid;
+  }
+}
+
+/* CH-151: keyboard and touch model discovery, separate from exact result links. */
+.suggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.suggestions li[role='option'] {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.suggestions li[aria-selected='true'],
+.suggestions li[role='option']:hover {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  background: var(--color-surface);
+}
+.suggestion-name {
+  display: block;
+  font-weight: 650;
+}
+.suggestion-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.suggestions mark {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+[data-size-lookup-hidden] {
+  display: none !important;
+}
+.measure-link {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  color: var(--color-accent);
+  margin-inline: 0.2rem;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration: none;
+  vertical-align: middle;
+  flex-wrap: wrap;
+}
+.measure-link small {
+  font-size: 0.7rem;
+  max-width: 9rem;
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  padding: 0.15rem 0.25rem;
+  border-radius: 0.2rem;
+}
+.measure-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.measure-options a {
+  display: block;
+  min-height: 44px;
+}
+@media print {
+  .measure-link,
+  .measure-options {
+    display: none !important;
+  }
+}
+[data-size-lookup-active] [data-row-view-controls],
+[data-size-lookup-active] [data-row-focus] {
+  display: none !important;
+}
+.interaction-source-type {
+  display: inline-block;
+  font-size: 0.8rem;
+  border: 1px solid var(--color-border);
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
+}
+@media (max-width: 40rem) {
+  /* Brand mark is a graphic, not body copy; preserve room for a usable search field
+     while the wordmark text and clinical content still scale with text enlargement. */
+  .site-header .wordmark svg {
+    width: min(2.5rem, 40px);
+    height: min(2.5rem, 40px);
+  }
+  .site-header .wordmark {
+    gap: min(var(--space-2), 8px);
   }
 }

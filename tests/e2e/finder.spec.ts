@@ -53,7 +53,6 @@ test('finder respects adult applicability and recovers after index failure', asy
   await page.unroute('**/finder-index/*.json');
   await page.locator('[data-finder-retry]').click();
   await expect(page.locator('[data-finder-results] a[href$="#size-25"]')).toHaveCount(3);
-  await page.locator('[data-category-choice="paediatric"]').click();
-  await expect(input).toBeHidden();
-  await expect(page.locator('[data-finder-results] a')).toHaveCount(0);
+  await expect(page.locator('[data-catalogue-scope=adult]').first()).toContainText('Adult prosthetic valves');
+  await expect(input).toBeVisible();
 });

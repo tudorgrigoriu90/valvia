@@ -1,5 +1,4 @@
 import { claimFinderVisit, returnToFinder } from './finder-return';
-import { isAdultCatalogue } from './finder-index';
 
 const utilities = document.querySelector<HTMLElement>('[data-row-utilities]');
 const table = document.querySelector<HTMLTableElement>('.catalogue-table');
@@ -8,7 +7,7 @@ const copy = utilities?.querySelector<HTMLButtonElement>('[data-row-copy]');
 const back = utilities?.querySelector<HTMLAnchorElement>('[data-row-back]');
 const status = utilities?.querySelector<HTMLElement>('[data-row-copy-status]');
 
-if (utilities && table && description && copy && back && status) {
+if (utilities && table?.closest('[data-catalogue-scope=adult]') && description && copy && back && status) {
   const visit = claimFinderVisit(back.href);
   const focusRow = utilities.querySelector<HTMLButtonElement>('[data-row-focus]');
   if (visit) {
@@ -29,8 +28,8 @@ if (utilities && table && description && copy && back && status) {
   const update = (id = targetHash(), focus = false): void => {
     selected?.removeAttribute('data-row-highlight');
     selected?.removeAttribute('tabindex');
-    selected = isAdultCatalogue() ? find(id) : undefined;
-    utilities.hidden = !isAdultCatalogue() || (selected === undefined && visit === undefined);
+    selected = find(id);
+    utilities.hidden = selected === undefined && visit === undefined;
     copy.hidden = selected === undefined;
     description.hidden = selected === undefined;
     if (focusRow) focusRow.hidden = selected === undefined || table.closest('[data-selected-row-view]') !== null;
@@ -52,7 +51,7 @@ if (utilities && table && description && copy && back && status) {
   };
 
   copy.addEventListener('click', () => {
-    if (selected === undefined || !isAdultCatalogue()) return;
+    if (selected === undefined) return;
     const url = new URL(location.pathname, location.origin);
     url.hash = selected.id;
     void (async () => {
@@ -78,7 +77,7 @@ if (utilities && table && description && copy && back && status) {
     const select = table
       .closest('[data-catalogue-row-view]')
       ?.querySelector<HTMLSelectElement>('[data-row-view-select]');
-    if (!selected || !select || !isAdultCatalogue()) return;
+    if (!selected || !select) return;
     select.value = selected.id;
     select.dispatchEvent(new Event('change'));
     select.focus();
@@ -91,12 +90,5 @@ if (utilities && table && description && copy && back && status) {
   document.addEventListener('valvia:row-selection', (event) => {
     if (event instanceof CustomEvent && typeof event.detail === 'string') update(event.detail);
   });
-  new MutationObserver(() => {
-    update();
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-age-group'],
-  });
-  // The fail-closed population bootstrap has already run before the first clinical HTML.
   update(targetHash(), true);
 }

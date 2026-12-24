@@ -1,6 +1,8 @@
 ---
 import { publicPreviewMethod, type LoadedMethod } from '../../core/measurements/atlas';
 import { atlasFigure, atlasViews } from '../lib/measurements';
+import { measurementLinks } from '../lib/measurement-links';
+import { withBase } from '../../core/site/base-path';
 import { getContent } from '../lib/content';
 import SocietyBadge from './SocietyBadge.astro';
 
@@ -15,6 +17,8 @@ const label = parameter?.abbreviation ?? parameter?.name ?? method.parameter;
 const figure = atlasFigure(import.meta.env.BASE_URL, entry);
 const draft = method.review.status === 'draft';
 const publicPreview = publicPreviewMethod(entry);
+const edges = measurementLinks().reverse.get(method.id) ?? [];
+const base = import.meta.env.BASE_URL;
 ---
 
 <section
@@ -74,6 +78,26 @@ const publicPreview = publicPreviewMethod(entry);
         })}
       </ul>
     </div>
+    {edges.length > 0 && (
+      <section aria-label="Related reference values" data-pagefind-ignore>
+        <h2>Related reference values</h2>
+        <a class="ux-button" data-return-reference hidden>
+          Return to reference
+        </a>
+        <ul>
+          {edges.map(({ occurrence }) => (
+            <li>
+              <a
+                data-related-reference={occurrence.key}
+                href={withBase(base, occurrence.path) + '#' + occurrence.anchor}
+              >
+                {occurrence.title} · {occurrence.heading} · {occurrence.label} · Adults
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     {draft ? (
       <p class="atlas-review">
         {publicPreview
@@ -92,6 +116,7 @@ const publicPreview = publicPreviewMethod(entry);
 </section>
 <script>
   import '../scripts/atlas-share';
+  import '../scripts/measurement-return';
 </script>
 <style>
   .measurement-atlas {

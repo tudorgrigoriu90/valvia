@@ -92,9 +92,8 @@ test('U12 independent IE panel revision removes only its summary; global and sco
   await expect(tree.locator('[data-dt-history] button')).toHaveCount(0);
   await expect(tree.locator('[aria-pressed="true"]')).toHaveCount(0);
   await early.getByRole('button', { name: 'Confirmed surgical PVE within six months of valve surgery' }).click();
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  await expect(tree).toBeHidden();
-  await page.locator('#timing').getByRole('button', { name: 'Switch to Adults' }).click();
+  await expect(page.locator('#timing [data-scope-label]')).toHaveText('Adults');
+  await tree.getByRole('button', { name: 'Start again', exact: true }).first().click();
   await expect(results).toHaveCount(0);
   await expect(tree.locator('[data-dt-history] button')).toHaveCount(0);
 });

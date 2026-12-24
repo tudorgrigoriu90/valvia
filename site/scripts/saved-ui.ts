@@ -1,3 +1,4 @@
+import { scopeAge } from '../../core/population/local-scope';
 import { withBase } from '../../core/site/base-path';
 import {
   SAVED_KEY,
@@ -57,7 +58,8 @@ function mutate(message: HTMLElement | null, operation: () => void): void {
 const itemFor = (button: HTMLButtonElement): SavedLink => {
   const id = button.dataset.saveId ?? '';
   const anchor = button.dataset.saveAnchor;
-  return anchor === undefined || anchor === '' ? { id } : { id, anchor };
+  const age = scopeAge(button.closest<HTMLElement>('[data-local-age-group]')?.dataset.localAge);
+  return anchor === undefined || anchor === '' ? { id } : age ? { id, anchor, age } : { id, anchor };
 };
 function syncButtons(): void {
   for (const button of buttons) {
@@ -66,7 +68,11 @@ function syncButtons(): void {
     button.textContent = selected
       ? 'Remove saved ' + (button.dataset.saveLabel ?? 'link')
       : 'Save ' + (button.dataset.saveLabel ?? 'link');
-    button.setAttribute('aria-label', button.textContent + ': ' + titleFor(button));
+    const age = itemFor(button).age;
+    button.setAttribute(
+      'aria-label',
+      button.textContent + ': ' + titleFor(button) + (age ? (age === 'adult' ? ' · Adults' : ' · Paediatric') : ''),
+    );
     button.hidden = false;
   }
 }
@@ -106,6 +112,7 @@ for (const button of buttons) {
   });
 }
 syncButtons();
+document.addEventListener('valvia:contextchange', syncButtons);
 const base = document.documentElement.dataset.base ?? '/';
 function render(focusIndex?: number, focusAction?: string): void {
   if (!section || !list || !status) return;

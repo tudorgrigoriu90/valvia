@@ -6,7 +6,6 @@ interface ReturnView {
   source: string;
   scroll: number;
   age: string | undefined;
-  category: string | undefined;
   saved: SocietyFilter;
   current: unknown;
 }
@@ -23,8 +22,7 @@ for (const link of links) {
       section,
       source,
       scroll: window.scrollY,
-      age: root.dataset.ageGroup,
-      category: root.dataset.category,
+      age: link.closest<HTMLElement>('[data-local-age-group]')?.dataset.localAge,
       ...societyContext(),
     };
     history.replaceState({ ...(history.state as object | null), valviaSourceReturn: view }, '');
@@ -34,19 +32,12 @@ window.addEventListener('pageshow', () => {
   const state: unknown = history.state;
   if (!state || typeof state !== 'object' || !('valviaSourceReturn' in state)) return;
   const view = state.valviaSourceReturn as ReturnView | undefined;
-  if (
-    !view ||
-    view.build !== root.dataset.build ||
-    view.age !== root.dataset.ageGroup ||
-    view.category !== root.dataset.category ||
-    view.saved !== societyContext().saved
-  )
-    return;
+  if (!view || view.build !== root.dataset.build || view.saved !== societyContext().saved) return;
   const link = links.find(
     (candidate) =>
       candidate.dataset.sourceUseLink === view.source && candidate.closest('section.block')?.id === view.section,
   );
-  if (!link) return;
+  if (!link || view.age !== link.closest<HTMLElement>('[data-local-age-group]')?.dataset.localAge) return;
   if (view.current === 'all' || view.current === 'ase' || view.current === 'esc') showSocietyTemporarily(view.current);
   const chip = link.closest('details');
   if (chip) chip.open = true;

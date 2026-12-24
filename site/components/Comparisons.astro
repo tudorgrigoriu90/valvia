@@ -1,4 +1,5 @@
 ---
+import { scopeLabel } from '../../core/population/local-scope';
 import type { AgeApplicability } from '../../core/population/applicability';
 import type { Comparison } from '../../core/view/leaf';
 
@@ -22,7 +23,12 @@ const { comparisons, explanation, preferEsc = false, ageScope = 'both' } = Astro
     {explanation !== undefined && <p>{explanation}</p>}
     {comparisons.map((comparison) => (
       <dl class="comparison" data-age-content={comparison.ageGroup}>
-        <dt>{comparison.label}</dt>
+        <dt>
+          {comparison.label}{' '}
+          <span class="value-scope" data-value-scope>
+            {scopeLabel(comparison.ageGroup)}
+          </span>
+        </dt>
         {comparison.entries.map((entry) => (
           <dd>
             <strong>{entry.display}</strong> · {entry.source}

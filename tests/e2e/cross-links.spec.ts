@@ -15,11 +15,11 @@ test('an empty leaf with a cross-link points to the topic that holds its values'
 test('topic pages list their cross-links under See also, without pointer pages', async ({ page }) => {
   await page.goto('stress-echocardiography/diastolic-stress-test/');
   // Topic lists follow the category switch; the linked topic holds stress values.
-  await page.getByRole('button', { name: 'Stress echo', exact: true }).click();
-  const seeAlso = page.getByRole('navigation', { name: 'See also' });
+
+  const seeAlso = page.getByRole('navigation', { name: 'Related references' });
   await expect(seeAlso.getByRole('link', { name: 'Diastolic stress echocardiography (ASE 2025)' })).toBeVisible();
   await page.goto('aortic-disease/normal-aortic-dimensions/');
-  await expect(page.getByRole('navigation', { name: 'See also' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Related references' })).toHaveCount(0);
 });
 
 test('pointer pages have no detectable accessibility violations and are not counted as topics', async ({ page }) => {

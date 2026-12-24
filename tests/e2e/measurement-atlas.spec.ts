@@ -31,7 +31,8 @@ test('standalone Atlas emits only approved or exact authorized yellow-ribbon pre
     const reference = navigation.urlPath(method.referenceAssociation.topic).replace(/^\//, '');
     const html = await (await request.get(reference)).text();
     expect(html).not.toContain('data-measurement-atlas');
-    expect(html).not.toContain(directory + method.id);
+    // Contextual links are allowed only for exact published candidates; no embedded clinical method body.
+    if (!visible.some((entry) => entry.method.id === method.id)) expect(html).not.toContain(directory + method.id);
     const path = directory + method.id + '/';
     const asset = `measurement-figures/${figureName(entry)}.svg`;
     const isApproved = method.review.status === 'approved';
@@ -66,7 +67,7 @@ for (const { method } of visible) {
     const home = page.locator('[data-atlas-home]');
     await expect(home).toBeVisible();
     await expect(home.locator('a')).toHaveCount(visible.length);
-    await expect(home.getByText('Illustrated echocardiographic measurement techniques')).toBeVisible();
+    await expect(home.getByText('How should I perform the measurement?')).toBeVisible();
     await home.locator('summary').click();
     const card = home.locator('#atlas-card-' + method.id);
     await card.focus();
@@ -95,24 +96,14 @@ for (const { method } of visible) {
       await expect(body).toBeVisible();
       expect(await page.evaluate(() => localStorage.getItem('valvia.society'))).toBe(society);
     }
-    for (const age of ['Adults', 'Children']) {
-      await page.getByRole('button', { name: age, exact: true }).click();
-      if (age === 'Children') await expect(body).toBeHidden();
-      else await expect(body).toBeVisible();
-      for (const mode of ['TEE', 'Stress echo']) {
-        await page.getByRole('button', { name: mode, exact: true }).click();
-        await expect(body).toBeHidden();
-        await expect(page.locator('[data-atlas-scope-notice]')).toBeVisible();
-        await page.getByRole('button', { name: age, exact: true }).click();
-      }
+    for (const category of ['adult', 'paediatric', 'TEE', 'stress']) {
+      await page.evaluate((value) => {
+        localStorage.setItem('valvia.category', value);
+      }, category);
+      await page.reload();
+      await expect(body).toBeVisible();
+      await expect(body).toContainText('Adult TTE');
     }
-    await page.goto(path);
-    await expect(body).toBeHidden();
-    await page.emulateMedia({ media: 'print' });
-    await expect(body).toBeHidden();
-    await page.emulateMedia({ media: 'screen' });
-    await page.getByRole('button', { name: 'Show Adults (TTE)' }).click();
-    await expect(body).toBeVisible();
     await page.emulateMedia({ media: 'print' });
     await expect(body).toBeVisible();
     if (method.review.status === 'draft') await expect(page.locator('.review-banner')).toBeVisible();

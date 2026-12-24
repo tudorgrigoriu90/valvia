@@ -1,7 +1,9 @@
 ---
 import '../styles/home.css';
+import { HOME_SECTIONS } from '../../core/site/home-registry';
+import DevelopmentPreview from '../components/DevelopmentPreview.astro';
+import ValveExplorer from '../components/ValveExplorer.astro';
 import { withBase } from '../../core/site/base-path';
-import { CATEGORIES } from '../../core/population/category';
 import AtlasHome from '../components/AtlasHome.astro';
 import { atlasEntries } from '../lib/measurements';
 import CategoryIcon from '../components/CategoryIcon.astro';
@@ -18,74 +20,86 @@ const measurements = atlasEntries();
 const atlasPending = measurements.some(({ method }) => method.review.status === 'draft');
 
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
-const counts = {
-  adult: visible.filter((root) => navigation.categories(root.id).includes('adult')).length,
-  paediatric: visible.filter((root) => navigation.categories(root.id).includes('paediatric')).length,
-  TEE: visible.filter((root) => navigation.categories(root.id).includes('TEE')).length,
-  stress: visible.filter((root) => navigation.categories(root.id).includes('stress')).length,
-};
-const missing = CATEGORIES.filter(({ id }) => !visible.some((root) => navigation.categories(root.id).includes(id)));
 ---
 
 <Base
   title="Valvia"
   website
-  populationBootstrap={measurements.length > 0}
   description={`Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. ${hasUnreviewedContent(bundle) ? 'Some content remains draft. ' : 'Current reference values clinically reviewed. '}${atlasPending ? 'Measurement Atlas is an unreviewed educational preview. ' : ''}Verify every value against the original guideline.`}
 >
   <h1 class="visually-hidden">Valvia</h1>
-  <HomeSection
-    kind="references"
-    title="References"
-    description="Reference values, grading criteria and clinical algorithms"
-    counts={counts}
-  >
-    <ul class="category-grid">
-      {visible.map((root) => {
-        return (
-          <li data-categories={navigation.categories(root.id).join(' ')}>
-            <a
-              class="category-card"
-              id={`home-root-${root.id}`}
-              href={withBase(base, navigation.urlPath(root.id))}
-              aria-labelledby={`card-${root.id}`}
-              aria-describedby={preview(root.id) === '' ? undefined : `card-${root.id}-preview`}
-            >
-              <span class="category-card__icon">
-                <CategoryIcon id={root.id} />
-              </span>
-              <span class="category-card__body">
-                <span class="category-card__title" id={`card-${root.id}`}>
-                  {root.title}
-                </span>
-                {preview(root.id) !== '' && (
-                  <span class="category-card__preview" id={`card-${root.id}-preview`}>
-                    {preview(root.id)}
-                  </span>
-                )}
-                {CATEGORIES.map(({ id }) => {
-                  const inCategory = navigation.leafCountIn(root.id, id);
-                  return (
-                    inCategory > 0 && (
-                      <span class="category-card__meta" data-count-for={id}>
-                        {inCategory} {inCategory === 1 ? 'topic' : 'topics'}
+  {HOME_SECTIONS.map((section) => {
+    if (section.renderer === 'atlas' && measurements.length === 0) return null;
+    const count =
+      section.renderer === 'references'
+        ? visible.length
+        : section.renderer === 'atlas'
+          ? measurements.length
+          : section.renderer === 'preview'
+            ? 2
+            : undefined;
+    return (
+      <Fragment>
+        {section.key === 'minimum-dataset' && <h2 class="home-divider">In development</h2>}
+        {section.key === 'about' && <div class="home-divider home-divider--about" aria-hidden="true"></div>}
+        <HomeSection
+          kind={section.key}
+          title={section.title}
+          description={section.question}
+          count={count}
+          development={section.lifecycle === 'development'}
+          pending={section.key === 'atlas' && atlasPending}
+        >
+          {section.renderer === 'references' && (
+            <ul class="category-grid">
+              {visible.map((root) => {
+                return (
+                  <li data-categories={navigation.categories(root.id).join(' ')}>
+                    <a
+                      class="category-card"
+                      id={`home-root-${root.id}`}
+                      href={withBase(base, navigation.urlPath(root.id))}
+                      aria-labelledby={`card-${root.id}`}
+                      aria-describedby={preview(root.id) === '' ? undefined : `card-${root.id}-preview`}
+                    >
+                      <span class="category-card__icon">
+                        <CategoryIcon id={root.id} />
                       </span>
-                    )
-                  );
-                })}
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-    {missing.map(({ id, label }) => (
-      <p class="category-notice" data-category-notice={id}>
-        No {label} values yet; this category is in preparation.
-      </p>
-    ))}
-  </HomeSection>
-  <AtlasHome entries={measurements} />
+                      <span class="category-card__body">
+                        <span class="category-card__title" id={`card-${root.id}`}>
+                          {root.title}
+                        </span>
+                        {preview(root.id) !== '' && (
+                          <span class="category-card__preview" id={`card-${root.id}-preview`}>
+                            {preview(root.id)}
+                          </span>
+                        )}
+                        <span class="category-card__meta">{navigation.visibleLeafCount(root.id)} topics</span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {section.renderer === 'atlas' && <AtlasHome entries={measurements} />}
+          {section.renderer === 'preview' && <DevelopmentPreview kind={section.key} />}
+          {section.renderer === 'explorer' && <ValveExplorer instance="home" />}
+          {section.renderer === 'about' && (
+            <div class="home-about">
+              <p>
+                <strong>Free today. Free tomorrow. Free forever.</strong>
+              </p>
+              <p>We built Valvia to democratize access to echocardiography knowledge.</p>
+              <a class="ux-button" id="home-about-team" href={withBase(base, 'about/#team')}>
+                Meet the team
+              </a>
+            </div>
+          )}
+        </HomeSection>
+      </Fragment>
+    );
+  })}
   <script>
     import '../scripts/home-sections';
   </script>

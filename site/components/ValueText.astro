@@ -1,4 +1,5 @@
 ---
+import { scopeLabel } from '../../core/population/local-scope';
 import { modalityBadge } from '../../core/values/modality-badge';
 import { valueCategory } from '../../core/population/category';
 import { societiesOf } from '../../core/values/society';
@@ -24,6 +25,15 @@ const societies = societiesOf(source?.issuers ?? []).join(' ');
   data-societies={societies}
 >
   {text}
+  <span
+    class="value-scope"
+    data-value-scope
+    data-technique-label={entry.value.technique === 'TEE' || entry.value.technique === 'stress' ? '' : undefined}
+    data-pagefind-ignore
+  >
+    {scopeLabel(entry.value.population.ageGroup)}
+    {entry.value.technique === 'TEE' ? ' · TEE' : entry.value.technique === 'stress' ? ' · Stress echo' : ''}
+  </span>
   {differs && (
     <span class="differs-marker" title="Differs between sources">
       ≠<span class="visually-hidden"> (differs between sources)</span>

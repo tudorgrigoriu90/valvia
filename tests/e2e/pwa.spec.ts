@@ -48,7 +48,7 @@ test('after one online visit, pages and search work in airplane mode', async ({ 
   await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/');
   await expect(page.getByRole('heading', { level: 1, name: /Primary MR: severity grading/ })).toBeVisible();
   await page.goto('./');
-  await page.getByRole('searchbox', { name: 'Search' }).fill('TAPSE');
+  await page.getByRole('combobox', { name: 'Search' }).fill('TAPSE');
   await expect(page.getByRole('search').getByRole('link').first()).toBeVisible();
   await context.setOffline(false);
 });

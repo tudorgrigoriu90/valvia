@@ -1,0 +1,4275 @@
+{
+  "registeredParameters": 214,
+  "occurrences": 644,
+  "uniqueParameters": 209,
+  "linkedOccurrences": 3,
+  "byParameter": [
+    {
+      "parameter": "lvef",
+      "occurrences": 25,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-mean-gradient",
+      "occurrences": 15,
+      "linked": 0
+    },
+    {
+      "parameter": "e-over-e-prime-average",
+      "occurrences": 15,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-valve-area",
+      "occurrences": 13,
+      "linked": 0
+    },
+    {
+      "parameter": "tr-velocity",
+      "occurrences": 13,
+      "linked": 0
+    },
+    {
+      "parameter": "regurgitant-volume",
+      "occurrences": 12,
+      "linked": 0
+    },
+    {
+      "parameter": "vena-contracta-width",
+      "occurrences": 12,
+      "linked": 0
+    },
+    {
+      "parameter": "eroa",
+      "occurrences": 11,
+      "linked": 0
+    },
+    {
+      "parameter": "la-volume-index",
+      "occurrences": 11,
+      "linked": 1
+    },
+    {
+      "parameter": "lvedd",
+      "occurrences": 11,
+      "linked": 1
+    },
+    {
+      "parameter": "pressure-half-time",
+      "occurrences": 11,
+      "linked": 0
+    },
+    {
+      "parameter": "regurgitant-fraction",
+      "occurrences": 11,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-valve-calcium-score",
+      "occurrences": 10,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-mass-index",
+      "occurrences": 10,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-mean-gradient",
+      "occurrences": 10,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-e-a-ratio",
+      "occurrences": 9,
+      "linked": 0
+    },
+    {
+      "parameter": "spap",
+      "occurrences": 9,
+      "linked": 0
+    },
+    {
+      "parameter": "stroke-volume-index",
+      "occurrences": 9,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-valve-area",
+      "occurrences": 8,
+      "linked": 0
+    },
+    {
+      "parameter": "av-peak-velocity",
+      "occurrences": 7,
+      "linked": 0
+    },
+    {
+      "parameter": "ivrt",
+      "occurrences": 7,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-edv-index",
+      "occurrences": 7,
+      "linked": 0
+    },
+    {
+      "parameter": "lvesd",
+      "occurrences": 7,
+      "linked": 0
+    },
+    {
+      "parameter": "pisa-radius",
+      "occurrences": 7,
+      "linked": 0
+    },
+    {
+      "parameter": "e-over-e-prime-septal",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "ivc-diameter",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-esv-index",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-mass",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-fractional-area-change",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-free-wall-strain",
+      "occurrences": 6,
+      "linked": 0
+    },
+    {
+      "parameter": "atrial-septal-rim",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "la-reservoir-strain",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "lvesd-index",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "lvot-peak-gradient",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "max-lv-wall-thickness",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-peak-velocity",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-edv-index",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "tapse",
+      "occurrences": 5,
+      "linked": 1
+    },
+    {
+      "parameter": "tricuspid-annular-s-prime",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "vegetation-length",
+      "occurrences": 5,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-root-diameter",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "eoa-index",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-gls",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-mass-height-index",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "mr-peak-velocity",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-global-longitudinal-strain",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-mean-gradient",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "vena-contracta-area",
+      "occurrences": 4,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-plaque-thickness",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "ar-jet-width-to-lvot-width",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "ascending-aorta-diameter",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "atrial-septal-excursion",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "av-velocity-ratio",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "e-prime-average",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "e-prime-septal",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "gls-relative-decline",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-eccentricity-index",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-edv",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-esv",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-e-velocity",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "pa-diameter",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "peak-wmsi",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "posterior-wall-thickness",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-index",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-jet-width-percent-annulus",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-jet-width-to-annulus",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "prosthetic-eoa",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-peak-gradient",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-area",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "relative-wall-thickness",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-3d-ef",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-ejection-fraction",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-esv-index",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "rvot-acceleration-time",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "septal-wall-thickness",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "tapse-pasp-ratio",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-e-velocity",
+      "occurrences": 3,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-mean-gradient-increase",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-valve-area-index",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "ar-a-duration",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "ar-peak-velocity",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "asd-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "atrial-septal-total-excursion",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "branch-pa-peak-velocity",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "colour-jet-area",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "e-over-e-prime-lateral",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "e-prime-lateral",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "e-srivr-ratio",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "ivc-collapse",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "ivrt-te-e-prime-ratio",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "la-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "lge-extent",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-mass-index-3d",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "lvedd-index",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "lvef-change-with-stress",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "lvot-vti",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-a-velocity",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-annular-s-prime-lateral",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-e-deceleration-time",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-e-respiratory-variation",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-leaflet-displacement",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "mr-jet-length",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "nonvisualised-lv-segments",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "pericardial-effusion-size",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "prosthetic-tricuspid-vti-ratio",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-mean-gradient",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rap",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-basal-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-basal-diameter-index",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-eda",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-eda-index",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-edv-index-increase",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-ef-decrease",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-longitudinal-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-mid-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-mpi",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-wall-thickness",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rvot-distal-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rvot-plax-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "rvot-proximal-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "stroke-volume-increase-with-stress",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-annulus-diameter",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-annulus-index",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "vegetation-size",
+      "occurrences": 2,
+      "linked": 0
+    },
+    {
+      "parameter": "abdominal-aorta-diameter",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "aortic-wall-thickness",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "apical-sparing-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ar-jet-area-to-lvot-area",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "arch-end-diastolic-reversal-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ascending-aorta-diameter-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "at-et-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "av-peak-velocity-progression",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "b-lines",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "branch-pa-diastolic-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "coaptation-reserve",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "compacted-layer-thickness",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "coronary-flow-reserve",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "descending-aorta-diameter",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "descending-aorta-diameter-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "descending-aorta-end-diastolic-reversal-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "diastolic-wall-thickness",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "dse-stroke-volume-increase",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "e-vp-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "eroa-increase-with-exercise",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "flail-gap",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "flail-width",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "flow-propagation-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "gls-change-with-exercise",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "la-to-aorta-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "laa-emptying-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "laa-peak-flow-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-fractional-shortening",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-systolic-eccentricity-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lv-wall-thickness-z-score",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lvad-outflow-diastolic-acceleration",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lvad-outflow-sd-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "lvef-decrease-from-baseline",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "measurement-z-score",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "midventricular-gradient",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-annular-e-prime",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-annulus-ap-diameter",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-e-acceleration-rate",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-lvot-vti-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-mean-gradient-increase",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-peak-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-tenting-area-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "mitral-tenting-height",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "paat-to-rvet-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pda-right-to-left-flow",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "peak-rv-wmsi",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pericardial-thickness",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "posterior-leaflet-length",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-deceleration-time",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-early-diastolic-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pr-end-diastolic-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "predicted-workload",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "prosthetic-acceleration-time",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "prosthetic-mitral-vti-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-vein-d-deceleration-time",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-vein-systolic-filling-fraction",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pulmonary-vein-velocity",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "pvl-circumferential-extent",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-edv-index-3d",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-esv-index-3d",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-major-dimension",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-minor-dimension",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-volume-index-area-length",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "ra-volume-index-disks",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-edv-3d",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-esa",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-esa-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-esv-3d",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-fac-fraction",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-lv-basal-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-lv-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-mid-diameter-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-mpi-pulsed-doppler",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rv-mpi-tissue-doppler",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rvet-to-paat-ratio",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "rvsp",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "segmental-systolic-thickening",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "segments-with-contractile-reserve",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "shunt-bubbles",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "target-heart-rate",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-e-respiratory-variation",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-inflow-vti",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-septal-leaflet-displacement-index",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "tricuspid-valve-area",
+      "occurrences": 1,
+      "linked": 0
+    },
+    {
+      "parameter": "wmsi-change-with-stress",
+      "occurrences": 1,
+      "linked": 0
+    }
+  ],
+  "forward": [
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lvedd",
+      "methods": ["lvedd-2d-plax-adult"]
+    },
+    {
+      "key": "left-atrium/la-volume-grading/p-la-volume-index",
+      "methods": ["lavi-biplane-adult"]
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/ase-2025-grading--tapse--1",
+      "methods": ["tapse-mmode-adult"]
+    }
+  ],
+  "gaps": [
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-i/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-iib/class-iib--lvef--4",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/intervention-triggers/intervention-triggers--lvef--2",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/intervention-triggers/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/definition/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/esc-definition/esc-definition--lvef--4",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/children-lv-function/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/ctrcd-2014/ctrcd-2014--lvef--2",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "dilated-non-dilated-lv-cardiomyopathy/dcm-definition/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/esc-markers/esc-markers--lvef--3",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/imaging-risk-markers/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "heart-failure-lvef-categories/hf-strain/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ecmo-weaning/ecmo-weaning--lvef--1",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/lvad-recovery/lvad-recovery--lvef--3",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/pre-implant/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/tmcs-weaning/tmcs-weaning--lvef--2",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-global-systolic-function/lvef-grading/lvef-grading--lvef--2",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-global-systolic-function/lvef-grading/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/normal-flow-definition/normal-flow-definition--lvef--4",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/paradoxical-definition/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/lv-dysfunction/p-lvef",
+      "parameter": "lvef",
+      "reason": "missing method"
+    },
+    {
+      "key": "secondary-mr-intervention-criteria/teer-outcome-criteria/teer-outcome-criteria--criterion--3--1",
+      "parameter": "lvef",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/discordant-high-gradient/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-moderate-definition/esc-moderate-definition--aortic-mean-gradient--2",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-severe-criteria/esc-severe-criteria--aortic-mean-gradient--1",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/severity-grading/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/intervention-triggers/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/definition/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dse/dse--aortic-mean-gradient--3",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/esc-definition/esc-definition--aortic-mean-gradient--1",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/lap-markers/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/hcm/hcm--e-over-e-prime-average--1",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/lvad--e-over-e-prime-average--4",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-regurgitation/mitral-regurgitation--e-over-e-prime-average--4",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/restrictive/restrictive--e-over-e-prime-average--1",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/sinus-tachycardia/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/transplant--e-over-e-prime-average--1",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/transplant--e-over-e-prime-average--2",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-echocardiography/abnormal-test/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-echocardiography/normal-test/normal-test--e-over-e-prime-average--1",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/abnormal-test/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/postcapillary/postcapillary--e-over-e-prime-average--1",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/p-e-over-e-prime-average",
+      "parameter": "e-over-e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/true-vs-pseudo-severe/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/true-vs-pseudo-severe/true-vs-pseudo-severe--aortic-mean-gradient--4",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/normal-flow-definition/normal-flow-definition--aortic-mean-gradient--1",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/paradoxical-definition/paradoxical-definition--aortic-mean-gradient--1",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-obstruction-grading/savr/p-aortic-mean-gradient",
+      "parameter": "aortic-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/discordant-high-gradient/p-aortic-valve-area",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-moderate-definition/esc-moderate-definition--aortic-valve-area--1",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-severe-criteria/esc-severe-criteria--aortic-valve-area--3",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/severity-grading/p-aortic-valve-area",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/definition/p-aortic-valve-area",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dobutamine-stress/dobutamine-stress--aortic-valve-area--2",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dse/dse--aortic-valve-area--1",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/esc-definition/esc-definition--aortic-valve-area--2",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/hcm/hcm--tr-velocity--3",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/transplant--tr-velocity--5",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/transplant--tr-velocity--6",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-echocardiography/abnormal-test/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-echocardiography/normal-test/normal-test--tr-velocity--2",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/abnormal-test/abnormal-test--tr-velocity--3",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/normal-test/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/abnormal-rvsp/abnormal-rvsp--tr-velocity--2",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/abnormal-rvsp/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/trv-categories/trv-categories--tr-velocity--1",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/true-vs-pseudo-severe/p-aortic-valve-area",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/true-vs-pseudo-severe/true-vs-pseudo-severe--aortic-valve-area--5",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "pa-pressure-and-pvr-estimation/haemodynamic-grading/p-tr-velocity",
+      "parameter": "tr-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/p-aortic-valve-area",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/normal-flow-definition/normal-flow-definition--aortic-valve-area--2",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/paradoxical-definition/paradoxical-definition--aortic-valve-area--2",
+      "parameter": "aortic-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-mitral-teer/residual-mr/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-mitral-teer/residual-mr/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-tricuspid-teer/residual-tr/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-tricuspid-teer/residual-tr/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-quantitative/esc-severe-ar-quantitative--regurgitant-volume--2",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-semiquantitative/esc-severe-ar-semiquantitative--vena-contracta-width--1",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/quantitative-grading/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/semiquantitative-grading/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/esc-severe-criteria--regurgitant-volume--5",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/esc-severe-criteria--vena-contracta-width--1",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/quantitative-grading/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/semiquantitative-grading/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tr-after-tvr-or-repair/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tr-after-tvr-or-repair/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-after-transcatheter-interventions/residual-mr-vcw/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/esc-severe-criteria--regurgitant-volume--4",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/esc-severe-criteria--vena-contracta-width--2",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/quantitative-grading/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-vena-contracta-width",
+      "parameter": "vena-contracta-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "ventricular-secondary-mr-severity-grading/esc-severe-smr/p-regurgitant-volume",
+      "parameter": "regurgitant-volume",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-mitral-teer/residual-mr/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-iib/p-lvedd",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-quantitative/esc-severe-ar-quantitative--eroa--1",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-quantitative/esc-severe-ar-quantitative--regurgitant-fraction--3",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-quantitative/esc-severe-ar-quantitative--regurgitant-fraction--4",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-semiquantitative/esc-severe-ar-semiquantitative--pressure-half-time--2",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/quantitative-grading/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/quantitative-grading/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/semiquantitative-grading/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/key-criteria--lvedd--3",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/p-lvedd",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "baseline-and-surveillance-echo-parameters/children-la-volume/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/lap-markers/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "diastolic-special-populations/hcm/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/lvad--la-volume-index--6",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "diastolic-special-populations/ph/ph--la-volume-index--4",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "dilated-non-dilated-lv-cardiomyopathy/dcm-definition/dcm-definition--lvedd--2",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "dilated-non-dilated-lv-cardiomyopathy/dcm-definition/p-lvedd",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "left-ventricular-assist-devices/lvad-recovery/lvad-recovery--lvedd--1",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "left-ventricular-assist-devices/pre-implant/p-lvedd",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "left-ventricular-assist-devices/unloading/unloading--lvedd--1",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvedd--1",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvedd--2",
+      "parameter": "lvedd",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/risk-markers/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/esc-severe-criteria--eroa--4",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/esc-severe-criteria--regurgitant-fraction--6",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/quantitative-grading/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/quantitative-grading/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-obstruction-grading/stenosis-grading/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-regurgitation/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tr-after-tvr-or-repair/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-bioprosthetic/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-mechanical/tricuspid-stenosis-mechanical--pressure-half-time--3",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-regurgitation-grading/doppler-grading/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-regurgitation-grading/doppler-grading/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/severe-pr--pressure-half-time--8",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/ms-severity/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/morphology-by-mechanism/p-la-volume-index",
+      "parameter": "la-volume-index",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/esc-severe-criteria--eroa--3",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/p-regurgitant-fraction",
+      "parameter": "regurgitant-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/quantitative-grading/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "tricuspid-stenosis-grading/significant-ts/p-pressure-half-time",
+      "parameter": "pressure-half-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "ventricular-secondary-mr-severity-grading/esc-severe-smr/esc-severe-smr--eroa--1",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "ventricular-secondary-mr-severity-grading/secondary-eroa/p-eroa",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "ventricular-secondary-mr-severity-grading/secondary-eroa/secondary-eroa--eroa--2",
+      "parameter": "eroa",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/calcium-score/calcium-score--aortic-valve-calcium-score--2",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/calcium-score/p-aortic-valve-calcium-score",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/calcium-score/calcium-score--aortic-valve-calcium-score--2",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/calcium-score/p-aortic-valve-calcium-score",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-mitral-mean-gradient",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/valvular-cut-offs--mitral-mean-gradient--7",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/valvular-cut-offs--mitral-mean-gradient--9",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/hfpef-echo--lv-mass-index--4",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/p-lv-mass-index",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "hypertensive-heart-disease/lvh-thresholds/lvh-thresholds--lv-mass-index--2",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "hypertensive-heart-disease/lvh-thresholds/p-lv-mass-index",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/linear-method/p-lv-mass-index",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-2d/severity-partitions-2d--lv-mass-index--3",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-2d/severity-partitions-2d--lv-mass-index--4",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--lv-mass-index--7",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--lv-mass-index--8",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/two-d-method/two-d-method--lv-mass-index--2",
+      "parameter": "lv-mass-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--aortic-valve-calcium-score--5",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--aortic-valve-calcium-score--6",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--aortic-valve-calcium-score--7",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--aortic-valve-calcium-score--8",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--aortic-valve-calcium-score--9",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/p-aortic-valve-calcium-score",
+      "parameter": "aortic-valve-calcium-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-obstruction-grading/stenosis-grading/p-mitral-mean-gradient",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/low-gradient-severe/low-gradient-severe--mitral-mean-gradient--2",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/ms-severity/p-mitral-mean-gradient",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/after-deployment/after-deployment--mitral-mean-gradient--1",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/anatomic-suitability/p-mitral-mean-gradient",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/before-deployment/before-deployment--mitral-mean-gradient--1",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/before-deployment/before-deployment--mitral-mean-gradient--4",
+      "parameter": "mitral-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/flow-status/flow-status--stroke-volume-index--2",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/flow-status/p-stroke-volume-index",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/definition/p-stroke-volume-index",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/esc-definition/esc-definition--stroke-volume-index--3",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/lap-markers/lap-markers--mitral-e-a-ratio--4",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/lap-markers/p-mitral-e-a-ratio",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-mitral-e-a-ratio",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/lvad--mitral-e-a-ratio--1",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mac/mac--mitral-e-a-ratio--1",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mac/mac--mitral-e-a-ratio--2",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/ph/ph--mitral-e-a-ratio--1",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/ph/ph--mitral-e-a-ratio--2",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/restrictive/p-mitral-e-a-ratio",
+      "parameter": "mitral-e-a-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/adverse-outcome/adverse-outcome--spap--2",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/spap-limits/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/spap-limits/spap-limits--spap--2",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "mitral-stenosis-intervention-thresholds/asymptomatic-pmc/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/definition/p-stroke-volume-index",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/likelihood/likelihood--stroke-volume-index--3",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/normal-flow-definition/normal-flow-definition--stroke-volume-index--3",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/paradoxical-definition/paradoxical-definition--stroke-volume-index--3",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "paradoxical-low-flow-low-gradient-as/upper-normal-flow/upper-normal-flow--stroke-volume-index--1",
+      "parameter": "stroke-volume-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/risk-markers/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/ms-severity/p-spap",
+      "parameter": "spap",
+      "reason": "missing method"
+    },
+    {
+      "key": "secondary-mr-intervention-criteria/teer-outcome-criteria/teer-outcome-criteria--criterion--6--1",
+      "parameter": "spap",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "mitral-stenosis-intervention-thresholds/pmc-contraindications/pmc-contraindications--criterion--1--1",
+      "parameter": "mitral-valve-area",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/clinically-severe/clinically-severe--mitral-valve-area--1",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/low-gradient-severe/low-gradient-severe--mitral-valve-area--1",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-ms-severity-grading/ms-severity/p-mitral-valve-area",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/after-deployment/after-deployment--mitral-valve-area--2",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/anatomic-suitability/p-mitral-valve-area",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/before-deployment/before-deployment--mitral-valve-area--2",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/before-deployment/before-deployment--mitral-valve-area--3",
+      "parameter": "mitral-valve-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-mitral-teer/residual-mr/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-tricuspid-teer/residual-tr/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-i/p-lvesd",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-severe-criteria/esc-severe-criteria--av-peak-velocity--2",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/severity-grading/p-av-peak-velocity",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/decision-markers/p-av-peak-velocity",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/intervention-triggers/intervention-triggers--av-peak-velocity--4",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/key-criteria--lv-edv-index--5",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/p-lv-edv-index",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dse/p-av-peak-velocity",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-ivrt",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mac/mac--ivrt--3",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mac/mac--ivrt--4",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-regurgitation/mitral-regurgitation--ivrt--1",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-stenosis/mitral-stenosis--ivrt--1",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/restrictive/restrictive--ivrt--4",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/sinus-tachycardia/sinus-tachycardia--ivrt--1",
+      "parameter": "ivrt",
+      "reason": "missing method"
+    },
+    {
+      "key": "dilated-non-dilated-lv-cardiomyopathy/dcm-definition/dcm-definition--lv-edv-index--4",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "dilated-non-dilated-lv-cardiomyopathy/dcm-definition/p-lv-edv-index",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/lvad-recovery/p-lvesd",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/true-vs-pseudo-severe/p-av-peak-velocity",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lv-edv-index",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lvesd",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-edv-index--11",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-edv-index--12",
+      "parameter": "lv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvesd--5",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvesd--6",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/lv-dysfunction/p-lvesd",
+      "parameter": "lvesd",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/semiquantitative-grading/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-obstruction-grading/all-aortic-prostheses/p-av-peak-velocity",
+      "parameter": "av-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tr-after-tvr-or-repair/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "secondary-mr-intervention-criteria/teer-outcome-criteria/teer-outcome-criteria--criterion--4--1",
+      "parameter": "lvesd",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/esc-severe-criteria--pisa-radius--1",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-pisa-radius",
+      "parameter": "pisa-radius",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-iib/class-iib--lv-esv-index--3",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-iib/p-lv-esv-index",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/cmr-volume/cmr-volume--lv-esv-index--1",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-over-e-prime-septal",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-e-over-e-prime-septal",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/lvad--e-over-e-prime-septal--5",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-echocardiography/abnormal-test/p-e-over-e-prime-septal",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/adverse-outcome/adverse-outcome--e-over-e-prime-septal--1",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/normal-test/p-e-over-e-prime-septal",
+      "parameter": "e-over-e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/p-ivc-diameter",
+      "parameter": "ivc-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/ivc-special/p-ivc-diameter",
+      "parameter": "ivc-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/rap-from-ivc/rap-from-ivc--criterion--1--1",
+      "parameter": "ivc-diameter",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/rap-from-ivc/rap-from-ivc--criterion--4--1",
+      "parameter": "ivc-diameter",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/rap-from-ivc/rap-from-ivc--criterion--5--1",
+      "parameter": "ivc-diameter",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ecmo-weaning/p-rv-free-wall-strain",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lv-esv-index",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-esv-index--15",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-esv-index--16",
+      "parameter": "lv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/linear-method/p-lv-mass",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-2d/severity-partitions-2d--lv-mass--1",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-2d/severity-partitions-2d--lv-mass--2",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--lv-mass--5",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--lv-mass--6",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/two-d-method/two-d-method--lv-mass--1",
+      "parameter": "lv-mass",
+      "reason": "missing method"
+    },
+    {
+      "key": "myocardial-deformation/rv-and-la-strain/p-rv-free-wall-strain",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "myocardial-deformation/rv-and-la-strain/rv-and-la-strain--rv-free-wall-strain--2",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-pa-coupling/rv-function-illustrated/p-rv-fractional-area-change",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-rv-fractional-area-change",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-rv-free-wall-strain",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/ase-2025-grading--rv-fractional-area-change--5",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/ase-2025-grading--rv-free-wall-strain--7",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-rv-fractional-area-change",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-rv-free-wall-strain",
+      "parameter": "rv-free-wall-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-ivc-diameter",
+      "parameter": "ivc-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/systemic-rv/p-rv-fractional-area-change",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/systemic-rv/systemic-rv--rv-fractional-area-change--2",
+      "parameter": "rv-fractional-area-change",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-i/p-lvesd-index",
+      "parameter": "lvesd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-intervention-thresholds/class-iib/class-iib--lvesd-index--1",
+      "parameter": "lvesd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/p-max-lv-wall-thickness",
+      "parameter": "max-lv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/rims/p-atrial-septal-rim",
+      "parameter": "atrial-septal-rim",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/rims/rims--atrial-septal-rim--2",
+      "parameter": "atrial-septal-rim",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/rims/rims--atrial-septal-rim--3",
+      "parameter": "atrial-septal-rim",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/rims/rims--atrial-septal-rim--4",
+      "parameter": "atrial-septal-rim",
+      "reason": "missing method"
+    },
+    {
+      "key": "cardiac-masses/vegetation-embolic-risk/p-vegetation-length",
+      "parameter": "vegetation-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "cardiac-masses/vegetation-embolic-risk/vegetation-embolic-risk--vegetation-length--2",
+      "parameter": "vegetation-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "cardiac-masses/vegetation-embolic-risk/vegetation-embolic-risk--vegetation-length--3",
+      "parameter": "vegetation-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/lap-markers/p-la-reservoir-strain",
+      "parameter": "la-reservoir-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-la-reservoir-strain",
+      "parameter": "la-reservoir-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/ph/p-la-reservoir-strain",
+      "parameter": "la-reservoir-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "endocarditis-surgical-thresholds/esc-vegetation-size/esc-vegetation-size--vegetation-length--2",
+      "parameter": "vegetation-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "endocarditis-surgical-thresholds/esc-vegetation-size/p-vegetation-length",
+      "parameter": "vegetation-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-tapse",
+      "parameter": "tapse",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "hcm-diagnostic-wall-thickness/diagnostic-thresholds/diagnostic-thresholds--max-lv-wall-thickness--2",
+      "parameter": "max-lv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-diagnostic-wall-thickness/diagnostic-thresholds/p-max-lv-wall-thickness",
+      "parameter": "max-lv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-lvot-obstruction/esc-lvoto/esc-lvoto--lvot-peak-gradient--1",
+      "parameter": "lvot-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-lvot-obstruction/esc-lvoto/esc-lvoto--lvot-peak-gradient--2",
+      "parameter": "lvot-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-lvot-obstruction/obstruction-thresholds/p-lvot-peak-gradient",
+      "parameter": "lvot-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-septal-reduction-therapy/srt-threshold/p-lvot-peak-gradient",
+      "parameter": "lvot-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/esc-markers/esc-markers--max-lv-wall-thickness--1",
+      "parameter": "max-lv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/imaging-risk-markers/p-max-lv-wall-thickness",
+      "parameter": "max-lv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/p-lvesd-index",
+      "parameter": "lvesd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvesd-index--8",
+      "parameter": "lvesd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "myocardial-deformation/rv-and-la-strain/p-la-reservoir-strain",
+      "parameter": "la-reservoir-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "myocardial-deformation/rv-and-la-strain/rv-and-la-strain--la-reservoir-strain--4",
+      "parameter": "la-reservoir-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/lv-dysfunction/p-lvesd-index",
+      "parameter": "lvesd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-stenosis-bioprosthesis/p-pulmonary-peak-velocity",
+      "parameter": "pulmonary-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-stenosis-homograft/pulmonary-stenosis-homograft--pulmonary-peak-velocity--1",
+      "parameter": "pulmonary-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-stenosis-grading/severity-grading/p-pulmonary-peak-velocity",
+      "parameter": "pulmonary-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/cmr-surveillance--rv-edv-index--2",
+      "parameter": "rv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/p-rv-edv-index",
+      "parameter": "rv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/rvot-obstruction/p-pulmonary-peak-velocity",
+      "parameter": "pulmonary-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/rvot-obstruction/rvot-obstruction--pulmonary-peak-velocity--2",
+      "parameter": "pulmonary-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-edv-index--16",
+      "parameter": "rv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-edv-index",
+      "parameter": "rv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-pa-coupling/rv-function-illustrated/p-tapse",
+      "parameter": "tapse",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "rv-pa-coupling/rv-function-illustrated/p-tricuspid-annular-s-prime",
+      "parameter": "tricuspid-annular-s-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/abnormality-thresholds--tricuspid-annular-s-prime--3",
+      "parameter": "tricuspid-annular-s-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-tapse",
+      "parameter": "tapse",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-tricuspid-annular-s-prime",
+      "parameter": "tricuspid-annular-s-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/ase-2025-grading--tricuspid-annular-s-prime--2",
+      "parameter": "tricuspid-annular-s-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "stress-echo-in-cardiomyopathies-and-heart-failure/cut-offs/p-lvot-peak-gradient",
+      "parameter": "lvot-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-screening-before-structural-interventions/screening-criteria/p-atrial-septal-rim",
+      "parameter": "atrial-septal-rim",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dilatation/p-rv-edv-index",
+      "parameter": "rv-edv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-tapse",
+      "parameter": "tapse",
+      "reason": "acquisition mapping pending"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-tricuspid-annular-s-prime",
+      "parameter": "tricuspid-annular-s-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "after-mitral-teer/residual-mr/p-vena-contracta-area",
+      "parameter": "vena-contracta-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/athlete-thresholds--aortic-root-diameter--3",
+      "parameter": "aortic-root-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/p-aortic-root-diameter",
+      "parameter": "aortic-root-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/children-lv-function/p-lv-gls",
+      "parameter": "lv-gls",
+      "reason": "missing method"
+    },
+    {
+      "key": "heart-failure-lvef-categories/hf-strain/hf-strain--lv-gls--3",
+      "parameter": "lv-gls",
+      "reason": "missing method"
+    },
+    {
+      "key": "heart-failure-lvef-categories/hf-strain/p-lv-gls",
+      "parameter": "lv-gls",
+      "reason": "missing method"
+    },
+    {
+      "key": "hypertensive-heart-disease/lvh-thresholds/lvh-thresholds--lv-mass-height-index--4",
+      "parameter": "lv-mass-height-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "hypertensive-heart-disease/lvh-thresholds/p-lv-mass-height-index",
+      "parameter": "lv-mass-height-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-height-rwt/p-lv-mass-height-index",
+      "parameter": "lv-mass-height-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-height-rwt/severity-height-rwt--lv-mass-height-index--2",
+      "parameter": "lv-mass-height-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "myocardial-deformation/lv-gls/p-lv-gls",
+      "parameter": "lv-gls",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/aortic-root-by-age/p-aortic-root-diameter",
+      "parameter": "aortic-root-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/ct-mri-limits--aortic-root-diameter--1",
+      "parameter": "aortic-root-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-ppm/bmi-30-or-more/bmi-30-or-more--eoa-index--1",
+      "parameter": "eoa-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-ppm/bmi-below-30/p-eoa-index",
+      "parameter": "eoa-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-vena-contracta-area",
+      "parameter": "vena-contracta-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-ppm/bmi-30-or-more/bmi-30-or-more--eoa-index--1",
+      "parameter": "eoa-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-ppm/bmi-below-30/p-eoa-index",
+      "parameter": "eoa-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-bioprosthetic/p-tricuspid-mean-gradient",
+      "parameter": "tricuspid-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-mechanical/tricuspid-stenosis-mechanical--tricuspid-mean-gradient--2",
+      "parameter": "tricuspid-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-viv-vir/tricuspid-stenosis-viv-vir--tricuspid-mean-gradient--1",
+      "parameter": "tricuspid-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/carditis/carditis--mr-peak-velocity--2",
+      "parameter": "mr-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/carditis/p-mr-peak-velocity",
+      "parameter": "mr-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/pathological-mr/pathological-mr--mr-peak-velocity--3",
+      "parameter": "mr-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/pathological-mr/pathological-mr--mr-peak-velocity--4",
+      "parameter": "mr-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/p-rv-global-longitudinal-strain",
+      "parameter": "rv-global-longitudinal-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-rv-global-longitudinal-strain",
+      "parameter": "rv-global-longitudinal-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/esc-severe-criteria/esc-severe-criteria--vena-contracta-area--6",
+      "parameter": "vena-contracta-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-vena-contracta-area",
+      "parameter": "vena-contracta-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/systemic-rv/p-rv-global-longitudinal-strain",
+      "parameter": "rv-global-longitudinal-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/systemic-rv/systemic-rv--rv-global-longitudinal-strain--4",
+      "parameter": "rv-global-longitudinal-strain",
+      "reason": "missing method"
+    },
+    {
+      "key": "tricuspid-stenosis-grading/significant-ts/p-tricuspid-mean-gradient",
+      "parameter": "tricuspid-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-atheroma-grading/atheroma-severity/p-aortic-plaque-thickness",
+      "parameter": "aortic-plaque-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-atheroma-grading/eacvi-2021-grading/eacvi-2021-grading--aortic-plaque-thickness--1",
+      "parameter": "aortic-plaque-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/central-jet-ratios/p-ar-jet-width-to-lvot-width",
+      "parameter": "ar-jet-width-to-lvot-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-semiquantitative/esc-severe-ar-semiquantitative--ar-jet-width-to-lvot-width--3",
+      "parameter": "ar-jet-width-to-lvot-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-discordant-grading/supportive-parameters/p-av-velocity-ratio",
+      "parameter": "av-velocity-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/severity-grading/p-av-velocity-ratio",
+      "parameter": "av-velocity-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/athlete-thresholds--ascending-aorta-diameter--5",
+      "parameter": "ascending-aorta-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/p-ascending-aorta-diameter",
+      "parameter": "ascending-aorta-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/ctrcd-2014/ctrcd-2014--gls-relative-decline--3",
+      "parameter": "gls-relative-decline",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/ctrcd-2014/ctrcd-2014--gls-relative-decline--4",
+      "parameter": "gls-relative-decline",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/strain-surveillance/p-gls-relative-decline",
+      "parameter": "gls-relative-decline",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/reduced-relaxation/p-e-prime-average",
+      "parameter": "e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/reduced-relaxation/p-e-prime-septal",
+      "parameter": "e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-prime-average",
+      "parameter": "e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-prime-septal",
+      "parameter": "e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-mitral-e-velocity",
+      "parameter": "mitral-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-stress-test/abnormal-test/p-e-prime-septal",
+      "parameter": "e-prime-septal",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/additional-signs--lv-eccentricity-index--2",
+      "parameter": "lv-eccentricity-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/additional-signs--pa-diameter--5",
+      "parameter": "pa-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/additional-signs--ra-area--7",
+      "parameter": "ra-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/additional-signs--rvot-acceleration-time--3",
+      "parameter": "rvot-acceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-lv-eccentricity-index",
+      "parameter": "lv-eccentricity-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-pa-diameter",
+      "parameter": "pa-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-ra-area",
+      "parameter": "ra-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-rvot-acceleration-time",
+      "parameter": "rvot-acceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/postcapillary/postcapillary--lv-eccentricity-index--2",
+      "parameter": "lv-eccentricity-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "hfpef-diagnosis/hfpef-echo/p-e-prime-average",
+      "parameter": "e-prime-average",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/risk-stratification/p-peak-wmsi",
+      "parameter": "peak-wmsi",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/risk-stratification/risk-stratification--peak-wmsi--2",
+      "parameter": "peak-wmsi",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/risk-stratification/risk-stratification--peak-wmsi--3",
+      "parameter": "peak-wmsi",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ecmo-weaning/p-rv-ejection-fraction",
+      "parameter": "rv-ejection-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lv-edv",
+      "parameter": "lv-edv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/normal-values-2d/p-lv-esv",
+      "parameter": "lv-esv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-edv--10",
+      "parameter": "lv-edv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-edv--9",
+      "parameter": "lv-edv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-esv--13",
+      "parameter": "lv-esv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lv-esv--14",
+      "parameter": "lv-esv",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/linear-method/p-posterior-wall-thickness",
+      "parameter": "posterior-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/linear-method/p-relative-wall-thickness",
+      "parameter": "relative-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/linear-method/p-septal-wall-thickness",
+      "parameter": "septal-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-height-rwt/severity-height-rwt--relative-wall-thickness--3",
+      "parameter": "relative-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-height-rwt/severity-height-rwt--relative-wall-thickness--4",
+      "parameter": "relative-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--posterior-wall-thickness--3",
+      "parameter": "posterior-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--posterior-wall-thickness--4",
+      "parameter": "posterior-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--septal-wall-thickness--1",
+      "parameter": "septal-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/severity-partitions-linear/severity-partitions-linear--septal-wall-thickness--2",
+      "parameter": "septal-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/p-ascending-aorta-diameter",
+      "parameter": "ascending-aorta-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "pa-pressure-and-pvr-estimation/haemodynamic-grading/p-rvot-acceleration-time",
+      "parameter": "rvot-acceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "patent-foramen-ovale/asa/asa--atrial-septal-excursion--2",
+      "parameter": "atrial-septal-excursion",
+      "reason": "missing method"
+    },
+    {
+      "key": "patent-foramen-ovale/asa/p-atrial-septal-excursion",
+      "parameter": "atrial-septal-excursion",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/esc-severe-criteria--mitral-e-velocity--2",
+      "parameter": "mitral-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/semiquantitative-grading/p-mitral-e-velocity",
+      "parameter": "mitral-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-obstruction-grading/savr/p-av-velocity-ratio",
+      "parameter": "av-velocity-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-ar-jet-width-to-lvot-width",
+      "parameter": "ar-jet-width-to-lvot-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-obstruction-grading/stenosis-grading/p-prosthetic-eoa",
+      "parameter": "prosthetic-eoa",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-regurgitation/p-pr-jet-width-percent-annulus",
+      "parameter": "pr-jet-width-percent-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-bioprosthetic/p-prosthetic-eoa",
+      "parameter": "prosthetic-eoa",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-bioprosthetic/p-tricuspid-e-velocity",
+      "parameter": "tricuspid-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-mechanical/tricuspid-stenosis-mechanical--prosthetic-eoa--4",
+      "parameter": "prosthetic-eoa",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-mechanical/tricuspid-stenosis-mechanical--tricuspid-e-velocity--1",
+      "parameter": "tricuspid-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-regurgitation-grading/doppler-grading/p-pr-index",
+      "parameter": "pr-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-regurgitation-grading/doppler-grading/p-pr-jet-width-to-annulus",
+      "parameter": "pr-jet-width-to-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-stenosis-grading/severity-grading/p-pulmonary-peak-gradient",
+      "parameter": "pulmonary-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/cmr-surveillance--rv-ejection-fraction--6",
+      "parameter": "rv-ejection-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/p-rv-ejection-fraction",
+      "parameter": "rv-ejection-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/rvot-obstruction/p-pulmonary-peak-gradient",
+      "parameter": "pulmonary-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/rvot-obstruction/rvot-obstruction--pulmonary-peak-gradient--4",
+      "parameter": "pulmonary-peak-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/p-pr-index",
+      "parameter": "pr-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/p-pr-jet-width-percent-annulus",
+      "parameter": "pr-jet-width-percent-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/p-pr-jet-width-to-annulus",
+      "parameter": "pr-jet-width-to-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/severe-pr--pr-index--6",
+      "parameter": "pr-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/severe-pr--pr-jet-width-percent-annulus--2",
+      "parameter": "pr-jet-width-percent-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/severe-pr/severe-pr--pr-jet-width-to-annulus--4",
+      "parameter": "pr-jet-width-to-annulus",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-area",
+      "parameter": "ra-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-esv-index--14",
+      "parameter": "rv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-pa-diameter",
+      "parameter": "pa-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-esv-index",
+      "parameter": "rv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-pa-coupling/tapse-pasp/p-tapse-pasp-ratio",
+      "parameter": "tapse-pasp-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-pa-coupling/tapse-pasp/tapse-pasp--tapse-pasp-ratio--2",
+      "parameter": "tapse-pasp-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-pa-coupling/tapse-pasp/tapse-pasp--tapse-pasp-ratio--3",
+      "parameter": "tapse-pasp-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-rv-3d-ef",
+      "parameter": "rv-3d-ef",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/ase-2025-grading--rv-3d-ef--6",
+      "parameter": "rv-3d-ef",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-aortic-atheroma/plaque-thickness/p-aortic-plaque-thickness",
+      "parameter": "aortic-plaque-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-interatrial-septum/septal-findings/p-atrial-septal-excursion",
+      "parameter": "atrial-septal-excursion",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dilatation/p-rv-esv-index",
+      "parameter": "rv-esv-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dysfunction/p-rv-3d-ef",
+      "parameter": "rv-3d-ef",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-tricuspid-e-velocity",
+      "parameter": "tricuspid-e-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/esc-severe-criteria/esc-severe-criteria--aortic-valve-area-index--4",
+      "parameter": "aortic-valve-area-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-stenosis-severity-grading/severity-grading/p-aortic-valve-area-index",
+      "parameter": "aortic-valve-area-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/decision-markers/p-aortic-mean-gradient-increase",
+      "parameter": "aortic-mean-gradient-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/small-asd/p-asd-diameter",
+      "parameter": "asd-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-septal-defect/small-asd/small-asd--asd-diameter--2",
+      "parameter": "asd-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "cardiac-tamponade/doppler/p-mitral-e-respiratory-variation",
+      "parameter": "mitral-e-respiratory-variation",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dse/p-stroke-volume-increase-with-stress",
+      "parameter": "stroke-volume-increase-with-stress",
+      "reason": "missing method"
+    },
+    {
+      "key": "constriction-vs-restriction/constriction-findings/p-mitral-e-respiratory-variation",
+      "parameter": "mitral-e-respiratory-variation",
+      "reason": "missing method"
+    },
+    {
+      "key": "contrast-echocardiography/uea-indications/p-nonvisualised-lv-segments",
+      "parameter": "nonvisualised-lv-segments",
+      "reason": "missing method"
+    },
+    {
+      "key": "contrast-echocardiography/uea-indications/uea-indications--nonvisualised-lv-segments--2",
+      "parameter": "nonvisualised-lv-segments",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-dysfunction-grading/reduced-relaxation/p-e-prime-lateral",
+      "parameter": "e-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-over-e-prime-lateral",
+      "parameter": "e-over-e-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-e-prime-lateral",
+      "parameter": "e-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-parameters/normal-ranges-by-age/p-mitral-a-velocity",
+      "parameter": "mitral-a-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-mitral-e-deceleration-time",
+      "parameter": "mitral-e-deceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/hcm/p-ar-a-duration",
+      "parameter": "ar-a-duration",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/lvad/p-rap",
+      "parameter": "rap",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-regurgitation/mitral-regurgitation--ar-a-duration--2",
+      "parameter": "ar-a-duration",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-regurgitation/mitral-regurgitation--ivrt-te-e-prime-ratio--3",
+      "parameter": "ivrt-te-e-prime-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-stenosis/p-ivrt-te-e-prime-ratio",
+      "parameter": "ivrt-te-e-prime-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/mitral-stenosis/p-mitral-a-velocity",
+      "parameter": "mitral-a-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/ph/p-e-over-e-prime-lateral",
+      "parameter": "e-over-e-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/restrictive/restrictive--mitral-e-deceleration-time--2",
+      "parameter": "mitral-e-deceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/p-e-srivr-ratio",
+      "parameter": "e-srivr-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/transplant/transplant--e-srivr-ratio--4",
+      "parameter": "e-srivr-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "endocarditis-surgical-thresholds/vegetation-size/p-vegetation-size",
+      "parameter": "vegetation-size",
+      "reason": "missing method"
+    },
+    {
+      "key": "endocarditis-surgical-thresholds/vegetation-size/vegetation-size--vegetation-size--2",
+      "parameter": "vegetation-size",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-aortic-mean-gradient-increase",
+      "parameter": "aortic-mean-gradient-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-lvef-change-with-stress",
+      "parameter": "lvef-change-with-stress",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/esc-markers/esc-markers--lge-extent--2",
+      "parameter": "lge-extent",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-sudden-death-risk-markers/imaging-risk-markers/p-lge-extent",
+      "parameter": "lge-extent",
+      "reason": "missing method"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/rap-from-ivc/rap-from-ivc--criterion--1--2",
+      "parameter": "ivc-collapse",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "inferior-vena-cava-and-ra-pressure-estimation/rap-from-ivc/rap-from-ivc--criterion--4--2",
+      "parameter": "ivc-collapse",
+      "reason": "missing explicit parameter label"
+    },
+    {
+      "key": "left-atrium/la-ap-diameter-normal/p-la-diameter",
+      "parameter": "la-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ecmo-weaning/ecmo-weaning--lvot-vti--2",
+      "parameter": "lvot-vti",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ecmo-weaning/ecmo-weaning--mitral-annular-s-prime-lateral--3",
+      "parameter": "mitral-annular-s-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/pre-implant/p-tricuspid-annulus-diameter",
+      "parameter": "tricuspid-annulus-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/tmcs-weaning/p-lvot-vti",
+      "parameter": "lvot-vti",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/tmcs-weaning/p-mitral-annular-s-prime-lateral",
+      "parameter": "mitral-annular-s-prime-lateral",
+      "reason": "missing method"
+    },
+    {
+      "key": "low-flow-as-dobutamine-stress/flow-reserve/p-stroke-volume-increase-with-stress",
+      "parameter": "stroke-volume-increase-with-stress",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/p-lvedd-index",
+      "parameter": "lvedd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-dimensions-and-volumes/severity-partitions/severity-partitions--lvedd-index--4",
+      "parameter": "lvedd-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/lvm-3d-european/p-lv-mass-index-3d",
+      "parameter": "lv-mass-index-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "lv-wall-thickness-mass-and-geometry/lvm-3d-japanese/lvm-3d-japanese--lv-mass-index-3d--1",
+      "parameter": "lv-mass-index-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "mr-mechanism-and-aetiology/mvp/p-mitral-leaflet-displacement",
+      "parameter": "mitral-leaflet-displacement",
+      "reason": "missing method"
+    },
+    {
+      "key": "pa-pressure-and-pvr-estimation/haemodynamic-grading/p-rap",
+      "parameter": "rap",
+      "reason": "missing method"
+    },
+    {
+      "key": "patent-foramen-ovale/asa/asa--atrial-septal-total-excursion--4",
+      "parameter": "atrial-septal-total-excursion",
+      "reason": "missing method"
+    },
+    {
+      "key": "patent-foramen-ovale/asa/p-atrial-septal-total-excursion",
+      "parameter": "atrial-septal-total-excursion",
+      "reason": "missing method"
+    },
+    {
+      "key": "pericardial-effusion/esc-size/esc-size--pericardial-effusion-size--1",
+      "parameter": "pericardial-effusion-size",
+      "reason": "missing method"
+    },
+    {
+      "key": "pericardial-effusion/size-grading/p-pericardial-effusion-size",
+      "parameter": "pericardial-effusion-size",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-intervention-thresholds/risk-markers/p-la-diameter",
+      "parameter": "la-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-regurgitation-grading/severity-grading/p-colour-jet-area",
+      "parameter": "colour-jet-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-stenosis-bioprosthesis/p-pulmonary-mean-gradient",
+      "parameter": "pulmonary-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/pulmonary-stenosis-homograft/pulmonary-stenosis-homograft--pulmonary-mean-gradient--2",
+      "parameter": "pulmonary-mean-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-bioprosthetic/p-prosthetic-tricuspid-vti-ratio",
+      "parameter": "prosthetic-tricuspid-vti-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-tricuspid-and-pulmonary-valves/tricuspid-stenosis-mechanical/tricuspid-stenosis-mechanical--prosthetic-tricuspid-vti-ratio--5",
+      "parameter": "prosthetic-tricuspid-vti-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/cmr-surveillance--rv-edv-index-increase--4",
+      "parameter": "rv-edv-index-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/cmr-surveillance--rv-ef-decrease--8",
+      "parameter": "rv-ef-decrease",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/p-rv-edv-index-increase",
+      "parameter": "rv-edv-index-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "repaired-tetralogy-of-fallot/cmr-surveillance/p-rv-ef-decrease",
+      "parameter": "rv-ef-decrease",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/carditis/carditis--ar-peak-velocity--4",
+      "parameter": "ar-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/carditis/p-ar-peak-velocity",
+      "parameter": "ar-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/pathological-mr/p-mr-jet-length",
+      "parameter": "mr-jet-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "rheumatic-heart-disease-criteria/pathological-mr/pathological-mr--mr-jet-length--2",
+      "parameter": "mr-jet-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-basal-diameter--1",
+      "parameter": "rv-basal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-eda--11",
+      "parameter": "rv-eda",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-eda-index--12",
+      "parameter": "rv-eda-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-longitudinal-diameter--4",
+      "parameter": "rv-longitudinal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-mid-diameter--3",
+      "parameter": "rv-mid-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rv-wall-thickness--8",
+      "parameter": "rv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rvot-distal-diameter--7",
+      "parameter": "rvot-distal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rvot-plax-diameter--5",
+      "parameter": "rvot-plax-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/ase-2025-grading--rvot-proximal-diameter--6",
+      "parameter": "rvot-proximal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-rv-basal-diameter-index",
+      "parameter": "rv-basal-diameter-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-basal-diameter",
+      "parameter": "rv-basal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-eda",
+      "parameter": "rv-eda",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-eda-index",
+      "parameter": "rv-eda-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-longitudinal-diameter",
+      "parameter": "rv-longitudinal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-mid-diameter",
+      "parameter": "rv-mid-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rv-wall-thickness",
+      "parameter": "rv-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rvot-distal-diameter",
+      "parameter": "rvot-distal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rvot-plax-diameter",
+      "parameter": "rvot-plax-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/normal-values/p-rvot-proximal-diameter",
+      "parameter": "rvot-proximal-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/abnormality-thresholds--rv-mpi--8",
+      "parameter": "rv-mpi",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/abnormality-thresholds/p-rv-mpi",
+      "parameter": "rv-mpi",
+      "reason": "missing method"
+    },
+    {
+      "key": "stress-echo-in-cardiomyopathies-and-heart-failure/cut-offs/p-lvef-change-with-stress",
+      "parameter": "lvef-change-with-stress",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-screening-before-structural-interventions/screening-criteria/p-mitral-leaflet-displacement",
+      "parameter": "mitral-leaflet-displacement",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/annulus-dilatation/p-tricuspid-annulus-diameter",
+      "parameter": "tricuspid-annulus-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/annulus-dilatation/p-tricuspid-annulus-index",
+      "parameter": "tricuspid-annulus-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dilatation/p-rv-basal-diameter-index",
+      "parameter": "rv-basal-diameter-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dilatation/rv-dilatation--tricuspid-annulus-index--3",
+      "parameter": "tricuspid-annulus-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-severity-grading/semiquantitative-grading/p-colour-jet-area",
+      "parameter": "colour-jet-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/after-arterial-switch/after-arterial-switch--branch-pa-peak-velocity--2",
+      "parameter": "branch-pa-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "transposition/after-arterial-switch/p-branch-pa-peak-velocity",
+      "parameter": "branch-pa-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "acute-aortic-syndromes/imh/p-aortic-wall-thickness",
+      "parameter": "aortic-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/central-jet-ratios/p-ar-jet-area-to-lvot-area",
+      "parameter": "ar-jet-area-to-lvot-area",
+      "reason": "missing method"
+    },
+    {
+      "key": "aortic-regurgitation-severity-grading/esc-severe-ar-semiquantitative/p-descending-aorta-end-diastolic-reversal-velocity",
+      "parameter": "descending-aorta-end-diastolic-reversal-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "asymptomatic-severe-as/intervention-triggers/p-av-peak-velocity-progression",
+      "parameter": "av-peak-velocity-progression",
+      "reason": "missing method"
+    },
+    {
+      "key": "athletes-heart-vs-cardiomyopathy/athlete-thresholds/p-compacted-layer-thickness",
+      "parameter": "compacted-layer-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "atrial-secondary-mr/key-criteria/p-mitral-annulus-ap-diameter",
+      "parameter": "mitral-annulus-ap-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "classical-low-flow-low-gradient-as/dobutamine-stress/p-dse-stroke-volume-increase",
+      "parameter": "dse-stroke-volume-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "constriction-vs-restriction/constriction-findings/p-flow-propagation-velocity",
+      "parameter": "flow-propagation-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "constriction-vs-restriction/constriction-findings/p-mitral-annular-e-prime",
+      "parameter": "mitral-annular-e-prime",
+      "reason": "missing method"
+    },
+    {
+      "key": "constriction-vs-restriction/constriction-findings/p-pericardial-thickness",
+      "parameter": "pericardial-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "constriction-vs-restriction/constriction-findings/p-tricuspid-e-respiratory-variation",
+      "parameter": "tricuspid-e-respiratory-variation",
+      "reason": "missing method"
+    },
+    {
+      "key": "ctrcd-definitions/ctrcd-2014/p-lvef-decrease-from-baseline",
+      "parameter": "lvef-decrease-from-baseline",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-e-vp-ratio",
+      "parameter": "e-vp-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-mitral-e-acceleration-rate",
+      "parameter": "mitral-e-acceleration-rate",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/af/p-pulmonary-vein-d-deceleration-time",
+      "parameter": "pulmonary-vein-d-deceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "diastolic-special-populations/sinus-tachycardia/p-pulmonary-vein-systolic-filling-fraction",
+      "parameter": "pulmonary-vein-systolic-filling-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/p-pr-early-diastolic-velocity",
+      "parameter": "pr-early-diastolic-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/additional-signs/p-rv-lv-basal-ratio",
+      "parameter": "rv-lv-basal-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-pr-end-diastolic-velocity",
+      "parameter": "pr-end-diastolic-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "echo-probability-of-ph/adjunctive-signs/p-rv-lv-ratio",
+      "parameter": "rv-lv-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-eroa-increase-with-exercise",
+      "parameter": "eroa-increase-with-exercise",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-gls-change-with-exercise",
+      "parameter": "gls-change-with-exercise",
+      "reason": "missing method"
+    },
+    {
+      "key": "exercise-echo-in-valvular-disease/valvular-cut-offs/p-mitral-mean-gradient-increase",
+      "parameter": "mitral-mean-gradient-increase",
+      "reason": "missing method"
+    },
+    {
+      "key": "hcm-lvot-obstruction/obstruction-thresholds/p-midventricular-gradient",
+      "parameter": "midventricular-gradient",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/adequacy/p-predicted-workload",
+      "parameter": "predicted-workload",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/adequacy/p-target-heart-rate",
+      "parameter": "target-heart-rate",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/risk-stratification/p-peak-rv-wmsi",
+      "parameter": "peak-rv-wmsi",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/scar/p-diastolic-wall-thickness",
+      "parameter": "diastolic-wall-thickness",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/viability/p-segments-with-contractile-reserve",
+      "parameter": "segments-with-contractile-reserve",
+      "reason": "missing method"
+    },
+    {
+      "key": "ischaemia-and-viability-criteria/wall-motion-scoring/p-segmental-systolic-thickening",
+      "parameter": "segmental-systolic-thickening",
+      "reason": "missing method"
+    },
+    {
+      "key": "la-laa-thrombus/laa-velocity/p-laa-emptying-velocity",
+      "parameter": "laa-emptying-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ar-on-support/p-lvad-outflow-diastolic-acceleration",
+      "parameter": "lvad-outflow-diastolic-acceleration",
+      "reason": "missing method"
+    },
+    {
+      "key": "left-ventricular-assist-devices/ar-on-support/p-lvad-outflow-sd-ratio",
+      "parameter": "lvad-outflow-sd-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-branch-pa-diastolic-velocity",
+      "parameter": "branch-pa-diastolic-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-la-to-aorta-ratio",
+      "parameter": "la-to-aorta-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-lv-fractional-shortening",
+      "parameter": "lv-fractional-shortening",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-lv-systolic-eccentricity-index",
+      "parameter": "lv-systolic-eccentricity-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-paat-to-rvet-ratio",
+      "parameter": "paat-to-rvet-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-rv-fac-fraction",
+      "parameter": "rv-fac-fraction",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/normal-values/p-rvet-to-paat-ratio",
+      "parameter": "rvet-to-paat-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/pulmonary-hemodynamics/p-pda-right-to-left-flow",
+      "parameter": "pda-right-to-left-flow",
+      "reason": "missing method"
+    },
+    {
+      "key": "neonatal-targeted-echocardiography/pulmonary-hemodynamics/p-pulmonary-vein-velocity",
+      "parameter": "pulmonary-vein-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/p-abdominal-aorta-diameter",
+      "parameter": "abdominal-aorta-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/p-ascending-aorta-diameter-index",
+      "parameter": "ascending-aorta-diameter-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/p-descending-aorta-diameter",
+      "parameter": "descending-aorta-diameter",
+      "reason": "missing method"
+    },
+    {
+      "key": "normal-aortic-dimensions/ct-mri-limits/p-descending-aorta-diameter-index",
+      "parameter": "descending-aorta-diameter-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "pa-pressure-and-pvr-estimation/haemodynamic-grading/p-rvsp",
+      "parameter": "rvsp",
+      "reason": "missing method"
+    },
+    {
+      "key": "paediatric-cardiomyopathies/hcm-children/p-lv-wall-thickness-z-score",
+      "parameter": "lv-wall-thickness-z-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "paediatric-quantification-methods/z-score-limits/p-measurement-z-score",
+      "parameter": "measurement-z-score",
+      "reason": "missing method"
+    },
+    {
+      "key": "primary-mr-severity-grading/esc-severe-criteria/p-mitral-lvot-vti-ratio",
+      "parameter": "mitral-lvot-vti-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-obstruction-grading/all-aortic-prostheses/p-at-et-ratio",
+      "parameter": "at-et-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-obstruction-grading/all-aortic-prostheses/p-prosthetic-acceleration-time",
+      "parameter": "prosthetic-acceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-aortic-valve-regurgitation-grading/severity-grading/p-pvl-circumferential-extent",
+      "parameter": "pvl-circumferential-extent",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-obstruction-grading/stenosis-grading/p-mitral-peak-velocity",
+      "parameter": "mitral-peak-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "prosthetic-mitral-valve-obstruction-grading/stenosis-grading/p-prosthetic-mitral-vti-ratio",
+      "parameter": "prosthetic-mitral-vti-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "pulmonary-regurgitation-grading/doppler-grading/p-pr-deceleration-time",
+      "parameter": "pr-deceleration-time",
+      "reason": "missing method"
+    },
+    {
+      "key": "restrictive-cardiomyopathy-and-amyloidosis/apical-sparing/p-apical-sparing-ratio",
+      "parameter": "apical-sparing-ratio",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-edv-index-3d",
+      "parameter": "ra-edv-index-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-esv-index-3d",
+      "parameter": "ra-esv-index-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-major-dimension",
+      "parameter": "ra-major-dimension",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-minor-dimension",
+      "parameter": "ra-minor-dimension",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-volume-index-area-length",
+      "parameter": "ra-volume-index-area-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "right-atrium/ra-size-grading/p-ra-volume-index-disks",
+      "parameter": "ra-volume-index-disks",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-rv-edv-3d",
+      "parameter": "rv-edv-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-rv-esa",
+      "parameter": "rv-esa",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-rv-esa-index",
+      "parameter": "rv-esa-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-dimensions/ase-2025-grading/p-rv-esv-3d",
+      "parameter": "rv-esv-3d",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/p-rv-mpi-pulsed-doppler",
+      "parameter": "rv-mpi-pulsed-doppler",
+      "reason": "missing method"
+    },
+    {
+      "key": "rv-systolic-function/ase-2025-grading/p-rv-mpi-tissue-doppler",
+      "parameter": "rv-mpi-tissue-doppler",
+      "reason": "missing method"
+    },
+    {
+      "key": "secondary-mr-intervention-criteria/surgical-repair-limit/p-mitral-tenting-area-index",
+      "parameter": "mitral-tenting-area-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "stress-echo-in-cardiomyopathies-and-heart-failure/cut-offs/p-b-lines",
+      "parameter": "b-lines",
+      "reason": "missing method"
+    },
+    {
+      "key": "stress-echo-in-cardiomyopathies-and-heart-failure/cut-offs/p-coronary-flow-reserve",
+      "parameter": "coronary-flow-reserve",
+      "reason": "missing method"
+    },
+    {
+      "key": "stress-echo-in-cardiomyopathies-and-heart-failure/cut-offs/p-wmsi-change-with-stress",
+      "parameter": "wmsi-change-with-stress",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/anatomic-suitability/p-posterior-leaflet-length",
+      "parameter": "posterior-leaflet-length",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/morphology-by-mechanism/p-coaptation-reserve",
+      "parameter": "coaptation-reserve",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/morphology-by-mechanism/p-flail-gap",
+      "parameter": "flail-gap",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/morphology-by-mechanism/p-flail-width",
+      "parameter": "flail-width",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-guidance-of-mitral-teer/morphology-by-mechanism/p-mitral-tenting-height",
+      "parameter": "mitral-tenting-height",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-interatrial-septum/septal-findings/p-shunt-bubbles",
+      "parameter": "shunt-bubbles",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-left-atrial-appendage/laa-velocity/p-laa-peak-flow-velocity",
+      "parameter": "laa-peak-flow-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-screening-before-structural-interventions/screening-criteria/p-arch-end-diastolic-reversal-velocity",
+      "parameter": "arch-end-diastolic-reversal-velocity",
+      "reason": "missing method"
+    },
+    {
+      "key": "tee-screening-before-structural-interventions/screening-criteria/p-tricuspid-septal-leaflet-displacement-index",
+      "parameter": "tricuspid-septal-leaflet-displacement-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tr-intervention-thresholds/rv-dilatation/p-rv-mid-diameter-index",
+      "parameter": "rv-mid-diameter-index",
+      "reason": "missing method"
+    },
+    {
+      "key": "tricuspid-stenosis-grading/significant-ts/p-tricuspid-inflow-vti",
+      "parameter": "tricuspid-inflow-vti",
+      "reason": "missing method"
+    },
+    {
+      "key": "tricuspid-stenosis-grading/significant-ts/p-tricuspid-valve-area",
+      "parameter": "tricuspid-valve-area",
+      "reason": "missing method"
+    }
+  ],
+  "orphanMethods": []
+}

@@ -2,36 +2,10 @@
  * Follow stable public links without silently overriding the user's source or population context.
  * Never remove an age or modality gate. Source overrides apply to this document only.
  */
-import type { Category } from '../../core/population/category';
-import { isCategory } from '../../core/population/category';
-import { selectContext } from './category-switch';
+import { revealLocalTarget } from './local-scope';
 import { type SocietyFilter } from './society';
 import { restoreSociety, showSocietyTemporarily, societyContext } from './society-filter';
-
-type Age = 'adult' | 'paediatric' | 'unknown';
-interface LinkContext {
-  age: Age;
-  view: Category;
-  society: SocietyFilter;
-}
-
-const ageLabels: Record<Age, string> = { adult: 'Adults', paediatric: 'Children', unknown: 'Population not confirmed' };
-const viewLabels: Record<Category, string> = {
-  adult: 'Adults',
-  paediatric: 'Children',
-  TEE: 'TEE',
-  stress: 'Stress echo',
-};
 const societyLabels: Record<SocietyFilter, string> = { all: 'All sources', esc: 'ESC/EACVI', ase: 'ASE' };
-
-function context(): LinkContext {
-  const { ageGroup, category } = document.documentElement.dataset;
-  return {
-    age: ageGroup === 'adult' || ageGroup === 'paediatric' ? ageGroup : 'unknown',
-    view: isCategory(category) ? category : 'adult',
-    society: societyContext().current,
-  };
-}
 
 function candidates(target: HTMLElement): HTMLElement[] {
   // A parameter row can survive its own CSS filters while all its value spans are hidden.
@@ -42,38 +16,26 @@ function candidates(target: HTMLElement): HTMLElement[] {
   return values.length === 0 ? [target] : values;
 }
 
-function allowed(candidate: HTMLElement, state: LinkContext, checkSociety = true): boolean {
+function allowed(candidate: HTMLElement, society: SocietyFilter, checkSociety = true): boolean {
   for (let element: HTMLElement | null = candidate; element !== null; element = element.parentElement) {
-    for (const restriction of [element.dataset.ageScope, element.dataset.ageContent]) {
-      if (
-        restriction !== undefined &&
-        restriction !== 'both' &&
-        !(restriction === state.age && state.age !== 'unknown')
-      )
-        return false;
-    }
-    const views = element.dataset.categories ?? element.dataset.valueCategory;
-    if (views !== undefined && !views.split(' ').includes(state.view)) return false;
+    if (
+      element.dataset.ageScope === 'unknown' ||
+      element.dataset.ageContent === 'unknown' ||
+      element.hasAttribute('data-scope-unavailable')
+    )
+      return false;
+    const localAge = element.closest<HTMLElement>('[data-local-age-group]')?.dataset.localAge;
+    if (localAge && element.dataset.ageContent && !['both', localAge].includes(element.dataset.ageContent))
+      return false;
     if (
       checkSociety &&
-      state.society !== 'all' &&
+      society !== 'all' &&
       element.matches('.value, section[data-societies], li[data-societies], tr[data-societies]')
     ) {
-      if (!(element.dataset.societies ?? '').split(' ').includes(state.society)) return false;
+      if (!(element.dataset.societies ?? '').split(' ').includes(society)) return false;
     }
   }
   return true;
-}
-
-function validContexts(items: HTMLElement[], society: SocietyFilter): LinkContext[] {
-  const options: LinkContext[] = [];
-  for (const age of ['adult', 'paediatric'] as const) {
-    for (const view of [age, 'TEE', 'stress'] as const) {
-      const candidate = { age, view, society };
-      if (items.some((item) => allowed(item, candidate))) options.push(candidate);
-    }
-  }
-  return options;
 }
 
 let panel: HTMLElement | undefined;
@@ -146,6 +108,24 @@ function resolve(focus: boolean): void {
     lastTarget.removeAttribute('data-shared-link-target');
     lastTarget = undefined;
   }
+  const target = id === '' ? null : document.getElementById(id);
+  if (!revealLocalTarget(target)) {
+    notice(
+      'The requested population or section is unavailable or conflicts with the exact row. No alternative population has been assumed.',
+    );
+    action('Open available labelled content', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('section');
+      url.searchParams.delete('age');
+      history.pushState(history.state, '', url);
+      schedule(true);
+    });
+    if (focus) {
+      panel?.scrollIntoView({ block: 'start' });
+      status?.focus({ preventScroll: true });
+    }
+    return;
+  }
   if (id === '' || id === 'main' || id === 'on-this-page' || id === 'page-top') {
     const { saved, current } = societyContext();
     if (saved !== current) {
@@ -158,7 +138,6 @@ function resolve(focus: boolean): void {
     }
     return;
   }
-  const target = document.getElementById(id);
   // Home owns its disclosure and legacy saved-link navigation; do not generate clinical recovery or focus twice.
   if (
     document.documentElement.hasAttribute('data-home') &&
@@ -191,10 +170,10 @@ function resolve(focus: boolean): void {
     }
     return;
   }
-  const state = context();
+  const current = societyContext().current;
   const items = candidates(target);
-  const scopeMatches = items.some((item) => allowed(item, state, false));
-  const matches = items.some((item) => allowed(item, state));
+  const scopeMatches = items.some((item) => allowed(item, current, false));
+  const matches = items.some((item) => allowed(item, current));
   if (matches) {
     const { saved, current } = societyContext();
     if (saved !== current) {
@@ -205,9 +184,7 @@ function resolve(focus: boolean): void {
     return;
   }
   // Prefer a source-only override, and never let this action change age or modality.
-  const available = (['esc', 'ase'] as const).filter((society) =>
-    items.some((item) => allowed(item, { ...state, society })),
-  );
+  const available = (['esc', 'ase'] as const).filter((society) => items.some((item) => allowed(item, society)));
   const fallback: SocietyFilter = available.length === 1 ? (available[0] ?? 'all') : 'all';
   if (scopeMatches) {
     notice(
@@ -218,48 +195,14 @@ function resolve(focus: boolean): void {
       schedule(true);
     });
   } else {
-    // A population or examination constraint takes priority. The reader must make an explicit,
-    // labelled selection. Keep the saved source filter until they separately approve its change.
-    const options = validContexts(items, 'all');
-    if (options.length === 0) {
-      notice(
-        'The linked content has no established applicable population and view. No actionable content is displayed.',
-      );
-    } else {
-      const currentAge = options.filter((option) => option.age === state.age);
-      const currentView = options.filter((option) => option.view === state.view);
-      const preferred = currentAge.length > 0 ? currentAge : currentView.length > 0 ? currentView : options;
-      notice(
-        'This link points to content outside the selected population or view. Choose the appropriate context explicitly. Source filters may still apply.',
-      );
-      for (const option of preferred) {
-        const label =
-          option.view === option.age ? ageLabels[option.age] : `${ageLabels[option.age]} · ${viewLabels[option.view]}`;
-        // Additional accessible recovery choices do not masquerade as the section's own switch.
-        action(`Use ${label} for this link`, () => {
-          selectContext(option.view, option.age);
-          schedule(true);
-        });
-      }
-    }
+    notice('The exact linked content has no established applicable population. No alternative has been assumed.');
   }
   restoreAction();
   lastTarget?.removeAttribute('data-shared-link-target');
   lastTarget = undefined;
   if (focus) {
-    // Preserve the established local age notice and its keyboard switch when it is visible.
-    const localAgeNotice = target.closest('[data-age-scope]')?.querySelector<HTMLElement>('[data-age-notice]');
-    if (
-      !scopeMatches &&
-      localAgeNotice !== undefined &&
-      localAgeNotice !== null &&
-      localAgeNotice.getClientRects().length > 0
-    )
-      localAgeNotice.scrollIntoView({ block: 'start' });
-    else {
-      panel?.scrollIntoView({ block: 'start' });
-      status?.focus({ preventScroll: true });
-    }
+    panel?.scrollIntoView({ block: 'start' });
+    status?.focus({ preventScroll: true });
   }
 }
 
@@ -293,4 +236,9 @@ document.addEventListener('click', (event) => {
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
   if (link !== null && link.hash !== '' && link.hash === location.hash) schedule(true);
 });
-if (location.hash !== '') schedule(true);
+if (
+  location.hash !== '' ||
+  new URLSearchParams(location.search).has('section') ||
+  new URLSearchParams(location.search).has('age')
+)
+  schedule(true);

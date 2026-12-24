@@ -2,8 +2,6 @@ import type { FinderModel } from './finder-model';
 
 let pending: Promise<FinderModel[]> | undefined;
 
-export const isAdultCatalogue = (): boolean => document.documentElement.dataset.ageGroup === 'adult';
-
 export function loadFinderIndex(): Promise<FinderModel[]> {
   const url = document.documentElement.dataset.finderIndex;
   if (!url) return Promise.reject(new Error('Finder index unavailable'));

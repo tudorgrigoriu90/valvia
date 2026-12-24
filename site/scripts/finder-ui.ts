@@ -1,6 +1,8 @@
 import { clearFinderVisit, rememberFinderVisit, takeFinderReturn } from './finder-return';
 import { withBase } from '../../core/site/base-path';
-import { isAdultCatalogue, loadFinderIndex } from './finder-index';
+import { loadFinderIndex } from './finder-index';
+import { bindSuggestions } from './suggestion-ui';
+import type { ModelSuggestion } from './finder-suggestions';
 import {
   matchFinder,
   finderRowLabel,
@@ -33,6 +35,7 @@ const historyView = (): SavedView | undefined => {
 };
 
 for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-root]')) {
+  if (root.closest('[data-catalogue-scope=adult]') === null) continue;
   const form = root.querySelector<HTMLFormElement>('[data-finder-form]');
   const input = form?.querySelector<HTMLInputElement>('[data-finder-query]');
   const position = form?.querySelector<HTMLSelectElement>('[data-finder-position]');
@@ -52,6 +55,7 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
   ))
     control.disabled = false;
   let models: FinderModel[] | undefined;
+  let committed: ModelSuggestion | undefined;
   let matches: FinderMatch[] = [];
   let generation = 0;
   let displayed = PAGE_SIZE;
@@ -64,7 +68,6 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
   });
 
   const show = (view: FinderMatch[], restore = false): void => {
-    if (!isAdultCatalogue()) return;
     if (view.some((match) => match.conflict)) {
       status.textContent = 'Typed size and selected size disagree. Clear one before choosing a row.';
       results.replaceChildren();
@@ -128,14 +131,13 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
 
   const render = async (saved?: SavedView): Promise<void> => {
     const ticket = ++generation;
-    if (!isAdultCatalogue()) return;
     retry.hidden = true;
     results.replaceChildren();
     more.hidden = true;
     status.textContent = 'Loading catalogue…';
     try {
       models ??= await loadFinderIndex();
-      if (ticket !== generation || !isAdultCatalogue()) return;
+      if (ticket !== generation) return;
       if (saved !== undefined) {
         position.value = saved.filters.position ?? '';
         manufacturer.value = saved.filters.manufacturer ?? '';
@@ -184,10 +186,16 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
         });
         return;
       }
-      matches = matchFinder(models, input.value, filters());
+      matches = committed
+        ? matchFinder(
+            models.filter((model) => model.id === committed?.model.id),
+            committed.resolveQuery,
+            filters(),
+          )
+        : matchFinder(models, input.value, filters());
       show(matches);
     } catch {
-      if (ticket !== generation || !isAdultCatalogue()) return;
+      if (ticket !== generation) return;
       status.textContent = 'The catalogue lookup could not load. Retry or browse by position below.';
       retry.hidden = false;
     }
@@ -209,14 +217,29 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
     }, 120);
   };
 
+  const host = form.querySelector<HTMLElement>('[data-suggestions]');
+  const suggestions = host
+    ? bindSuggestions(input, host, filters, (suggestion) => {
+        committed = suggestion;
+        input.value = suggestion.resolveQuery;
+        schedule();
+      })
+    : undefined;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     schedule();
   });
-  input.addEventListener('input', schedule);
-  for (const select of [position, type, manufacturer, size]) select.addEventListener('change', schedule);
+  input.addEventListener('input', () => {
+    committed = undefined;
+    schedule();
+  });
+  for (const select of [position, type, manufacturer, size])
+    select.addEventListener('change', () => {
+      schedule();
+      if (!committed) suggestions?.update();
+    });
   input.addEventListener('focus', () => {
-    if (models === undefined && root.open && isAdultCatalogue()) schedule();
+    if (models === undefined && root.open) schedule();
   });
   retry.addEventListener('click', schedule);
   more.addEventListener('click', () => {
@@ -225,16 +248,18 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
   });
   form.querySelector('[data-finder-clear]')?.addEventListener('click', () => {
     input.value = '';
+    committed = undefined;
+    suggestions?.close();
     for (const select of [position, type, manufacturer, size]) select.value = '';
     schedule();
     input.focus();
   });
   root.addEventListener('toggle', () => {
-    if (root.open && isAdultCatalogue() && models === undefined && historyView() === undefined) schedule();
+    if (root.open && models === undefined && historyView() === undefined) schedule();
   });
   results.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('[data-finder-link]');
-    if (!link || !isAdultCatalogue()) return;
+    if (!link) return;
     const saved: SavedView = {
       version: document.documentElement.dataset.finderIndex ?? '',
       filters: filters(),
@@ -259,25 +284,11 @@ for (const root of document.querySelectorAll<HTMLDetailsElement>('[data-finder-r
     )
       rememberFinderVisit(link.href, saved);
   });
-  // An age switch cancels in-flight results and clears the text and prior clinical-context lookup.
-  new MutationObserver(() => {
-    if (!isAdultCatalogue()) {
-      ++generation;
-      history.replaceState(null, '');
-      clearTimeout(timer);
-      input.value = '';
-      results.replaceChildren();
-      matches = [];
-      status.textContent = '';
-      more.hidden = true;
-      retry.hidden = true;
-    }
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-age-group'] });
   const restore = (): void => {
     const returned = takeFinderReturn();
     if (returned !== undefined) history.replaceState({ valviaFinder: returned }, '');
     const saved = historyView();
-    if (saved !== undefined && isAdultCatalogue()) {
+    if (saved !== undefined) {
       root.open = true;
       void render(saved);
     }

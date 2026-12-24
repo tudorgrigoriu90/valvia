@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ValveExplorer from '../components/ValveExplorer.astro';
+import { withBase } from '../../core/site/base-path';
+---
+
+<Base
+  title="Valve Interaction Explorer"
+  description="Under development: educational framework for directional valve lesion interactions."
+  noindex
+>
+  <article data-pagefind-ignore="all">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={withBase(import.meta.env.BASE_URL, '/')}>Home</a> › Valve Interaction Explorer
+    </nav>
+    <h1>Valve Interaction Explorer</h1>
+    <p class="lead">How does one valve lesion affect the assessment of another?</p>
+    <ValveExplorer instance="page" />
+  </article>
+</Base>

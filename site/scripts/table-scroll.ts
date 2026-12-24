@@ -29,7 +29,7 @@ window.addEventListener('pageshow', refreshAll);
 document.addEventListener('valvia:row-selection', refreshAll);
 new MutationObserver(refreshAll).observe(document.documentElement, {
   attributes: true,
-  attributeFilter: ['data-society', 'data-age-group', 'data-category'],
+  attributeFilter: ['data-society'],
 });
 
 export {};

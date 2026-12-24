@@ -11,7 +11,7 @@ const tree = (page: Page) => page.locator('#algorithm [data-decision-tree]');
 const last = (page: Page) => tree(page).locator('[data-dt-path] > .dt-card').last();
 const answer = async (page: Page, name: string) => last(page).getByRole('button', { name, exact: true }).click();
 
-test('V03 adult ASD direct fragment prioritises exercise reversal and LV tolerance before PVR, hidden in Children', async ({
+test('V03 adult ASD direct fragment prioritises exercise reversal and LV tolerance before PVR, explicitly adult only', async ({
   page,
 }) => {
   await page.goto(AS + '#asd-operability');
@@ -21,10 +21,8 @@ test('V03 adult ASD direct fragment prioritises exercise reversal and LV toleran
   await expect(section).toContainText('Exactly 5 WU');
   const items = section.locator('li');
   await expect(items.first()).toContainText('Eisenmenger');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
-  await expect(section.locator('[data-age-notice]')).toBeVisible();
-  await expect(items.first()).toBeHidden();
-  await section.getByRole('button', { name: 'Switch to Adults' }).click();
+  await expect(section.locator('[data-scope-label]')).toHaveText('Adults');
+  await expect(section.locator('[data-local-age-control]')).toHaveCount(0);
   await expect(items.first()).toBeVisible();
 });
 

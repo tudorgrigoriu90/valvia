@@ -60,7 +60,8 @@ test('header fossil mark is exactly 25 percent larger without changing the wordm
     await expect(mark).toHaveCSS('width', '40px');
     await expect(mark).toHaveCSS('height', '40px');
     await expect(page.locator('.wordmark span')).toHaveCSS('font-size', '20px');
-    await expect(page.getByRole('group', { name: 'Category' })).toBeVisible();
+    await expect(page.locator('.header-search input')).toBeVisible();
+    await expect(page.locator('[data-category-choice]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });

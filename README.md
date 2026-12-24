@@ -14,7 +14,7 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-150: compact Home with independent References and Measurement Atlas disclosures; saved links managed separately |
+| Last completed task | CH-151: six-goal release; scoped populations, predictive valve discovery, contextual Atlas links, six development previews, About Us and the empty Valve Interaction Explorer framework |
 | Next task | Independent SME review and content PRs for the three unvalidated Atlas pilot previews; see [review workflow](docs/safety/measurement-atlas.md). Other product-owner decisions remain in the task plan. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
@@ -23,6 +23,8 @@ UX release: [implementation and clinical preservation record](docs/safety/ux-aud
 Subtopic pictograms: [full rollout and verification record](docs/safety/subtopic-pictograms-deb28df-disposition.md). These are decorative navigation landmarks, not clinical illustrations; complete sibling sets fall back together if an icon is missing.
 
 QoL release: [implementation and verification record](docs/safety/qol-audit-2d36be0-disposition.md). Finder return, device-only saved references, population-aware search, algorithm discovery, section sharing, change filtering, source reuse and exact row focus preserve clinical content and the educational-use boundary.
+
+CH-151: [release safety and maintenance record](docs/safety/ch151-six-goal-release.md). The reference data, review status, exact Atlas preview figures and existing clinical logic remain unchanged. No clinical interaction assertions or donation action ship in this release.
 
 ## Waiting on the product owner
 

@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-23
+> **Last updated:** 2026-12-24
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -12,7 +12,7 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-150: compact homepage and independent disclosure state; clinical data unchanged |
+| Last completed | CH-151: six-goal release; verified local population navigation, predictive suggestions, contextual Atlas links, development scaffolds, About and empty Explorer |
 | Next up | Atlas pilot content PRs, subject to independent SME approval and usability review; existing reference release unchanged. |
 
 ## Next up: R0 sequence
@@ -732,3 +732,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-149 | Standalone Measurement Atlas home grouping, independent directory and method routes, exact reference association and view gate, safe fingerprinted artwork, private preview isolation, content audit/summary and regression tests; product-owner exception for three exact initial drafts with yellow review ribbons, no clinical approval. [Review workflow](safety/measurement-atlas.md). | `CH-149: publish labelled standalone measurement atlas preview` |
 
 | 2026-12-23 | CH-150 | Compact homepage header and search panel, independent Nummulites disclosures, direct eligible Atlas cards with preview warnings, saved management route and compatibility, recent history recording suspended. | `CH-150: redesign homepage navigation and search` |
+
+| 2026-12-24 | CH-151 | Implement six agreed engineering goals, Goal 5 first; preserve clinical payload and anchors, local age choices, exact prosthetic suggestion/lookup, bidirectional Atlas links, six development previews, transparent About Us and empty directional Explorer. [Safety review](safety/ch151-six-goal-release.md). | `CH-151: implement six-goal Valvia release` |

@@ -27,12 +27,11 @@ const models = [
 const loader = vi.fn<() => Promise<FinderModel[]>>();
 vi.mock('./finder-index', () => ({
   loadFinderIndex: () => loader(),
-  isAdultCatalogue: () => document.documentElement.dataset.ageGroup === 'adult',
 }));
 const select = (name: string, value: string) =>
   `<select data-finder-${name}><option value=""></option><option value="${value}">${value}</option></select>`;
 function nodes() {
-  document.body.innerHTML = `<details data-finder-root open><form data-finder-form hidden>
+  document.body.innerHTML = `<details data-finder-root open data-catalogue-scope="adult"><form data-finder-form hidden>
   <input data-finder-query>${select('position', 'mitral')}${select('type', 'mechanical')}${select('manufacturer', 'Maker')}${select('size', '25')}
   <p data-finder-status></p><button type="button" data-finder-retry hidden>Retry</button>
   <button type="button" data-finder-more hidden>More</button><button type="button" data-finder-clear>Clear</button><ul data-finder-results></ul>
@@ -148,13 +147,8 @@ describe('finder DOM', () => {
     await delay();
     expect(get('status').textContent).toContain('fresh lookup');
     document.documentElement.dataset.ageGroup = 'paediatric';
+    typeQuery('Widget 23');
     await delay();
-    expect((get('query') as HTMLInputElement).value).toBe('');
-    expect(get('results').children).toHaveLength(0);
-    expect(get('status').textContent).toBe('');
-    get('results').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    window.dispatchEvent(new Event('pageshow'));
-    await delay();
-    expect(get('results').children).toHaveLength(0);
+    expect(get('results').querySelector('a[href$="#23"]')).not.toBeNull();
   });
 });

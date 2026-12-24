@@ -1,5 +1,4 @@
 ---
-import HomeSection from './HomeSection.astro';
 import AtlasIcon from './AtlasIcon.astro';
 import { atlasPath, atlasLabel, atlasViews, atlasCardId } from '../lib/measurements';
 import type { LoadedMethod } from '../../core/measurements/atlas';
@@ -7,50 +6,39 @@ interface Props {
   entries: LoadedMethod[];
 }
 const { entries } = Astro.props;
-const pending = entries.some(({ method }) => method.review.status === 'draft');
 const base = import.meta.env.BASE_URL;
 ---
 
-{entries.length > 0 && (
-  <HomeSection
-    kind="atlas"
-    title="Measurement Atlas"
-    description="Illustrated echocardiographic measurement techniques"
-    counts={{ adult: entries.length, paediatric: 0, TEE: 0, stress: 0 }}
-    pending={pending}
-  >
-    <ul class="category-grid atlas-home-grid">
-      {entries.map((entry) => (
-        <li>
-          <a
-            class="category-card"
-            id={atlasCardId(entry.method.id)}
-            href={atlasPath(base, entry.method.id)}
-            aria-labelledby={`home-method-${entry.method.id}`}
-            aria-describedby={
-              `home-view-${entry.method.id}` +
-              (entry.method.review.status === 'draft' ? ` home-review-${entry.method.id}` : '')
-            }
-          >
-            <span class="category-card__icon">
-              <AtlasIcon kind={entry.method.id} />
+<ul class="category-grid atlas-home-grid">
+  {entries.map((entry) => (
+    <li>
+      <a
+        class="category-card"
+        id={atlasCardId(entry.method.id)}
+        href={atlasPath(base, entry.method.id)}
+        aria-labelledby={`home-method-${entry.method.id}`}
+        aria-describedby={
+          `home-view-${entry.method.id}` +
+          (entry.method.review.status === 'draft' ? ` home-review-${entry.method.id}` : '')
+        }
+      >
+        <span class="category-card__icon">
+          <AtlasIcon kind={entry.method.id} />
+        </span>
+        <span class="category-card__body">
+          <span class="category-card__title" id={`home-method-${entry.method.id}`}>
+            {atlasLabel(entry)}
+          </span>
+          <span class="category-card__preview" id={`home-view-${entry.method.id}`}>
+            {atlasViews(entry)}
+          </span>
+          {entry.method.review.status === 'draft' && (
+            <span class="home-review" id={`home-review-${entry.method.id}`}>
+              Not yet clinically reviewed
             </span>
-            <span class="category-card__body">
-              <span class="category-card__title" id={`home-method-${entry.method.id}`}>
-                {atlasLabel(entry)}
-              </span>
-              <span class="category-card__preview" id={`home-view-${entry.method.id}`}>
-                {atlasViews(entry)}
-              </span>
-              {entry.method.review.status === 'draft' && (
-                <span class="home-review" id={`home-review-${entry.method.id}`}>
-                  Not yet clinically reviewed
-                </span>
-              )}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </HomeSection>
-)}
+          )}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

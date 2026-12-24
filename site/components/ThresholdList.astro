@@ -7,15 +7,18 @@ import { buildThresholdList } from '../../core/values/table';
 import { getContent } from '../lib/content';
 import Footnotes from './Footnotes.astro';
 import GlossaryLink from './GlossaryLink.astro';
+import ParameterMeasureLink from './ParameterMeasureLink.astro';
+import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
 
 interface Props {
+  topic: string;
   block: Extract<LoadedBlock, { type: 'threshold-list' }>;
   label: string;
   differing?: ReadonlySet<LoadedValue>;
   anchors?: ReadonlyMap<string, string>;
 }
-const { block, label, differing = new Set<LoadedValue>(), anchors = new Map<string, string>() } = Astro.props;
+const { topic, block, label, differing = new Set<LoadedValue>(), anchors = new Map<string, string>() } = Astro.props;
 const { bundle } = getContent();
 const list = buildThresholdList(block, bundle.parameters);
 const itemIds = rowAnchors(
@@ -41,7 +44,7 @@ const rowSocieties = (value: LoadedValue): string =>
     <tbody>
       {list.items.map((item, index) => (
         <tr
-          id={itemIds[index]}
+          id={rowId(block.id, item.value.parameter, index, itemIds[index])}
           data-age-content={item.value.population.ageGroup}
           data-value-category={valueCategory(item.value)}
           data-societies={rowSocieties(item.value)}
@@ -53,6 +56,12 @@ const rowSocieties = (value: LoadedValue): string =>
           <th scope="row" data-label="Measurement">
             <abbr title={item.name}>{item.label}</abbr>
             <GlossaryLink parameter={item.value.parameter} />
+            <ParameterMeasureLink
+              topic={topic}
+              block={block.id}
+              anchor={rowId(block.id, item.value.parameter, index, itemIds[index])}
+              label={item.label}
+            />
             {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
           </th>
           <td data-label="Criterion">
@@ -67,13 +76,19 @@ const rowSocieties = (value: LoadedValue): string =>
   <ul class="threshold-list">
     {list.items.map((item, index) => (
       <li
-        id={itemIds[index]}
+        id={rowId(block.id, item.value.parameter, index, itemIds[index])}
         data-age-content={item.value.population.ageGroup}
         data-value-category={valueCategory(item.value)}
       >
         <span class="threshold-list__parameter">
           <abbr title={item.name}>{item.label}</abbr>
           <GlossaryLink parameter={item.value.parameter} />
+          <ParameterMeasureLink
+            topic={topic}
+            block={block.id}
+            anchor={rowId(block.id, item.value.parameter, index, itemIds[index])}
+            label={item.label}
+          />
           {item.population !== '' && <span class="population">{item.population}</span>}
         </span>
         <ValueText entry={item} blockId={block.id} differs={differing.has(item.value)} />

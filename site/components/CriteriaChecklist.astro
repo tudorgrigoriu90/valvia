@@ -1,5 +1,6 @@
 ---
 import type { LoadedBlock } from '../../core/content/types';
+import { scopeLabel } from '../../core/population/local-scope';
 import { CATEGORY_LABELS } from '../../core/values/criteria';
 import { formatValue } from '../../core/values/format';
 import { getContent } from '../lib/content';
@@ -35,7 +36,10 @@ const { bundle } = getContent();
         <span class="checklist__text">{criterion.text}</span>
         {values.map(({ value, parameter }) => (
           <span class="checklist__value" data-age-content={value.population.ageGroup}>
-            {formatValue(value, parameter)}
+            {formatValue(value, parameter)}{' '}
+            <span class="value-scope" data-value-scope>
+              {scopeLabel(value.population.ageGroup)}
+            </span>
           </span>
         ))}
       </li>

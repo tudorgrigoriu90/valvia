@@ -18,7 +18,6 @@ const model: FinderModel = {
 };
 const load = vi.fn<() => Promise<FinderModel[]>>();
 vi.mock('./finder-index', () => ({
-  isAdultCatalogue: () => document.documentElement.dataset.ageGroup === 'adult',
   loadFinderIndex: () => load(),
 }));
 beforeEach(() => {
@@ -32,8 +31,8 @@ describe('global finder search adapter', () => {
     const { findCatalogueSearchItems: find } = await import('./finder-search');
     expect(await find('---')).toEqual([]);
     document.documentElement.dataset.ageGroup = 'unknown';
-    expect(await find('Test model 23')).toEqual([]);
     expect(load).not.toHaveBeenCalled();
+    expect((await find('Test model 23'))[0]?.age).toBe('adult');
   });
   it('rechecks age scope after loading and propagates errors for recovery UI', async () => {
     const { findCatalogueSearchItems: find } = await import('./finder-search');
@@ -41,7 +40,7 @@ describe('global finder search adapter', () => {
       document.documentElement.dataset.ageGroup = 'paediatric';
       return Promise.resolve([model]);
     });
-    expect(await find('Test model')).toEqual([]);
+    expect((await find('Test model'))[0]?.age).toBe('adult');
     document.documentElement.dataset.ageGroup = 'adult';
     load.mockRejectedValueOnce(new Error('Offline'));
     await expect(find('Test model')).rejects.toThrow('Offline');
@@ -51,7 +50,8 @@ describe('global finder search adapter', () => {
     expect(await find('Test model 23')).toEqual([
       {
         title: 'Test model',
-        context: 'Mitral · Mechanical · St. Jude Medical',
+        context: 'Adults · Mitral · Mechanical · St. Jude Medical',
+        age: 'adult',
         sources: 'Paper A',
         url: '/preview/models/m/#size-23',
         size: '23 mm row',

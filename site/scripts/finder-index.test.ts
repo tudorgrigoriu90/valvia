@@ -15,15 +15,13 @@ describe('versioned catalogue asset', () => {
   it('deduplicates in-flight loads and keeps age scope explicit', async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ models: [] })));
     vi.stubGlobal('fetch', fetcher);
-    const { loadFinderIndex, isAdultCatalogue } = await import('./finder-index');
+    const { loadFinderIndex } = await import('./finder-index');
     const first = loadFinderIndex();
     expect(loadFinderIndex()).toBe(first);
     expect(await first).toEqual([]);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0]?.[0]).toBe(endpoint);
-    expect(isAdultCatalogue()).toBe(true);
-    document.documentElement.dataset.ageGroup = 'unknown';
-    expect(isAdultCatalogue()).toBe(false);
+    expect(document.documentElement.dataset.finderIndex).toBe(endpoint);
   });
   it('rejects absent URL and bad responses, then allows a retry', async () => {
     const fetcher = vi

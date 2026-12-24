@@ -1,0 +1,92 @@
+---
+import type { PreviewKey } from '../../core/site/home-registry';
+import { PREVIEWS } from '../lib/development-previews';
+import { DEVELOPMENT_ICONS } from '../lib/development-icons';
+import { atlasEntries, atlasPath } from '../lib/measurements';
+import { measurementLinks } from '../lib/measurement-links';
+interface Props {
+  kind: PreviewKey;
+}
+const { kind } = Astro.props;
+const methods = atlasEntries();
+const links = measurementLinks();
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="development-grid" data-pagefind-ignore="all">
+  {PREVIEWS[kind].map((card) => {
+    const linked =
+      card.method &&
+      methods.find(
+        (entry) =>
+          entry.method.id === card.method?.id &&
+          entry.method.requiredViews.some((view) => view === card.method?.view) &&
+          links.reverse.has(entry.method.id),
+      );
+    return (
+      <details class="development-card" id={kind + '-' + card.id}>
+        <summary>
+          <svg
+            viewBox="0 0 32 32"
+            width="36"
+            height="36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={DEVELOPMENT_ICONS[card.icon]} />
+          </svg>
+          <span>{card.title}</span>
+        </summary>
+        <div class="development-body">
+          <p class="development-badge">Under development</p>
+          <dl>
+            <dt>{card.first[0]}</dt>
+            <dd>{card.first[1]}</dd>
+          </dl>
+          {kind === 'discordance-navigator' ? (
+            <details class="development-step">
+              <summary>{card.second[0]}</summary>
+              <p>{card.second[1]}</p>
+            </details>
+          ) : (
+            <dl>
+              <dt>{card.second[0]}</dt>
+              <dd>{card.method && !linked ? 'Method link pending' : card.second[1]}</dd>
+            </dl>
+          )}
+          {linked && (
+            <p>
+              <a id={kind + '-' + card.id + '-atlas'} href={atlasPath(base, linked.method.id)}>
+                {card.second[1]}
+              </a>
+              {linked.method.review.status === 'draft' && (
+                <small class="home-review">Pending clinical validation</small>
+              )}
+            </p>
+          )}
+          {kind === 'multimodality-imaging' && (
+            <table class="development-comparison">
+              <thead>
+                <tr>
+                  <th scope="col">Modality</th>
+                  <th scope="col">Contribution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pending review</td>
+                  <td>Pending review</td>
+                </tr>
+              </tbody>
+            </table>
+          )}
+        </div>
+      </details>
+    );
+  })}
+</div>

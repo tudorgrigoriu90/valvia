@@ -45,7 +45,7 @@ test('V01: acute MR and AR direct fragments and reset never reach elective outpu
 test('V01: direct search returns the same first acuity gate in adult mode', async ({ page }) => {
   await page.goto('./');
   const search = page.getByRole('search', { name: 'Search topics and parameters' });
-  await search.getByRole('searchbox', { name: 'Search' }).fill('Primary MR intervention thresholds');
+  await search.getByRole('combobox', { name: 'Search' }).fill('Primary MR intervention thresholds');
   await search.getByRole('link', { name: /Primary MR: intervention thresholds/ }).click();
   await expect(path(page).last()).toHaveAttribute('data-dt-node', 'acuity');
   await steps(page, ACUTE);

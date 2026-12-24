@@ -22,18 +22,12 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
 {catalogue !== null && (
   <section
     class="valve-finder"
+    data-catalogue-scope="adult"
     data-age-scope={compact ? undefined : 'adult'}
     data-age-content={compact ? 'adult' : undefined}
     data-pagefind-ignore
   >
-    {!compact && (
-      <p class="category-notice age-notice" data-age-notice>
-        Model-specific catalogue observations are not validated paediatric reference limits.
-        <button type="button" class="category-notice__action" data-category-switch="adult">
-          Switch to Adults
-        </button>
-      </p>
-    )}
+    <p class="scope-label">Adult prosthetic valves · Not validated paediatric reference limits.</p>
     <details data-finder-root open={!compact}>
       <summary>{compact ? 'Find another valve' : 'Find a prosthetic valve'}</summary>
       <form data-finder-form autocomplete="off">
@@ -48,6 +42,18 @@ const sizes = [...new Set(models.flatMap((model) => model.rows.flatMap((row) => 
             autocomplete="off"
           />
         </label>
+        <div data-suggestions hidden class="suggestions">
+          <p class="search-results__group" id="finder-suggestions-heading">
+            Prosthetic valves
+          </p>
+          <ul
+            id="finder-suggestions"
+            role="listbox"
+            aria-labelledby="finder-suggestions-heading"
+            data-suggestion-list
+          ></ul>
+          <span class="visually-hidden" role="status" data-suggestion-status></span>
+        </div>
         <div class="finder-filters">
           <label>
             Position

@@ -26,7 +26,7 @@ test('B10 quality gates remain visible at direct GLS and apical-sparing links, i
 
 test('B17 shows the neonatal Doppler acquisition warning and corrected boundary example', async ({ page }) => {
   await page.goto('paediatric-echocardiography/neonatal-targeted-echocardiography/#normal-values');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
+
   await expect(page.locator('#normal-values')).toContainText('Dimensionless Doppler surrogate');
   await expect(page.locator('#normal-values')).toContainText('withhold both ratio interpretations');
   await expect(page.locator('#neonatal-paat-rvet-method')).toContainText('PAAT 50 ms and RVET 200 ms');
@@ -36,7 +36,7 @@ test('B17 shows the neonatal Doppler acquisition warning and corrected boundary 
 
 test('B18 paediatric EF and GLS decimal gaps are visible alongside the unchanged grade table', async ({ page }) => {
   await page.goto('cardio-oncology/ctrcd-definitions/#children-lv-function');
-  await page.getByRole('button', { name: 'Children', exact: true }).click();
+
   await expect(page.locator('#children-lv-function')).toContainText('54.5%');
   await expect(page.locator('#children-lv-function')).toContainText('−17.5%');
   await expect(page.locator('#paediatric-lv-precision')).toContainText('cannot be assigned a unique grade');

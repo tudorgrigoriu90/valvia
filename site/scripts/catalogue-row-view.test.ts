@@ -11,8 +11,8 @@ describe('catalogue row view DOM', () => {
     document.documentElement.dataset.ageGroup = 'adult';
     history.replaceState({ returnToFinder: 'known-id' }, '', '/valvia/model/');
     document.body.innerHTML = `
-      <div data-catalogue-row-view></div>
-      <div data-catalogue-row-view id="model">
+      <div data-catalogue-row-view data-catalogue-scope="adult"></div>
+      <div data-catalogue-row-view data-catalogue-scope="adult" id="model">
         <div data-row-view-controls hidden><label for="size">Selected row</label>
           <select id="size" data-row-view-select><option value="">All</option><option value="size-23">23 mm · discharge</option><option value="size-25">25 mm · 1 year</option><option value="missing">Stale fixture</option></select>
           <button data-row-view-all hidden>Show all sizes</button><span data-row-view-status></span>
@@ -81,20 +81,11 @@ describe('catalogue row view DOM', () => {
     expect(model.hasAttribute('data-selected-row-view')).toBe(false);
     choose('size-23');
     document.documentElement.dataset.ageGroup = 'paediatric';
-    await Promise.resolve();
-    expect(model.hasAttribute('data-selected-row-view')).toBe(false);
+    Object.defineProperty(row, 'scrollIntoView', { value: scroll, configurable: true });
     choose('size-25');
-    expect(model.hasAttribute('data-selected-row-view')).toBe(false);
-    document.documentElement.dataset.ageGroup = 'unknown';
-    choose('size-25');
-    expect(model.hasAttribute('data-selected-row-view')).toBe(false);
-    document.documentElement.dataset.ageGroup = 'adult';
-    choose('size-23');
     expect(model.hasAttribute('data-selected-row-view')).toBe(true);
-    document.documentElement.dataset.ageGroup = 'paediatric';
-    history.pushState(history.state, '', '#size-25');
+    history.pushState(history.state, '', '#size-23');
     window.dispatchEvent(new Event('hashchange'));
-    expect(scroll).toHaveBeenCalledOnce();
     expect(model.hasAttribute('data-selected-row-view')).toBe(false);
     document.removeEventListener('valvia:row-selection', received);
     push.mockRestore();

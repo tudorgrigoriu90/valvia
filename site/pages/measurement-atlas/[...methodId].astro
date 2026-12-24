@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import AtlasIcon from '../../components/AtlasIcon.astro';
-import AtlasScopeNotice from '../../components/AtlasScopeNotice.astro';
 import MeasurementMethod from '../../components/MeasurementMethod.astro';
 import { atlasEntries, atlasPath, atlasCardId, atlasLabel, atlasViews } from '../../lib/measurements';
 import { atlasRoutes } from '../../../core/measurements/atlas';
@@ -39,7 +38,6 @@ const pending =
         ? 'Illustrated adult TTE acquisition guidance with reviewed technique citations.'
         : 'Illustrated guidance for acquiring and measuring echocardiographic parameters.'
   }
-  populationBootstrap
   noindex={pending}
   clinicallyReviewedTopic={entry?.method.review.status === 'approved'}
 >
@@ -71,7 +69,6 @@ const pending =
       </h1>
     </div>
     <p class="lead">Adult TTE · Illustrated measurement and acquisition guidance</p>
-    <AtlasScopeNotice method={entry !== undefined} />
     {entry === undefined ? (
       <section data-age-content="adult" data-categories="adult" aria-label="Measurement methods">
         <p>Choose an acquisition method. This independent Atlas does not duplicate clinical reference values.</p>

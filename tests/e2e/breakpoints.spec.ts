@@ -28,14 +28,18 @@ for (const width of WIDTHS) {
       });
     }
 
-    test('category and society switches keep 44 px touch targets', async ({ page }, testInfo) => {
+    test('search, local population and society switches keep 44 px touch targets', async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'viewport set per test; one project is enough');
       await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/');
-      const controls = await page.locator('[data-category-choice], [data-society-choice]').all();
-      expect(controls.length).toBeGreaterThanOrEqual(7);
+      const controls = await page.locator('.header-search input, .society-filter [data-society-choice]').all();
+      expect(controls.length).toBeGreaterThanOrEqual(4);
       for (const control of controls) {
         const box = await control.boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
+      await page.goto('congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/');
+      for (const control of await page.locator('[data-local-age-control] label:visible').all()) {
+        expect((await control.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
     });
   });

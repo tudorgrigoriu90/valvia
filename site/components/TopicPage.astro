@@ -20,7 +20,7 @@ import CategoryIcon from './CategoryIcon.astro';
 import TopicList from './TopicList.astro';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../../core/site/base-path';
-import { parameterAnchor, parameterAnchorBlocks } from '../../core/navigation/anchors';
+import { parameterAnchor, parameterAnchorBlocks, rowAnchors } from '../../core/navigation/anchors';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { searchTerms } from '../../core/navigation/search-terms';
 import { topicDescription } from '../../core/site/seo';
@@ -32,7 +32,9 @@ import { getContent } from '../lib/content';
 import { SUBTOPIC_PARENTS } from '../lib/subtopic-icons';
 import { buildGradingTable, buildNormalRangeTable, buildThresholdList } from '../../core/values/table';
 import { ageApplicabilityOf, blockAgeApplicability } from '../../core/population/applicability';
-import { CATEGORIES, sortCategories } from '../../core/population/category';
+import { sortCategories } from '../../core/population/category';
+import { localPair, scopeLabel } from '../../core/population/local-scope';
+import LocalAgeControl from './LocalAgeControl.astro';
 
 interface Props {
   topic: LoadedTopic;
@@ -49,12 +51,6 @@ const context = navigation
 const children = navigation.visibleChildren(topic.id);
 const pointers = navigation.pointerTargets(topic.id);
 const related = navigation.seeAlso(topic.id);
-/** Audit 17: categories none of the "Covered under" destinations has values for, stated in that mode. */
-const pointerCategories = new Set(pointers.flatMap((target) => navigation.categories(target.id)));
-const pointerMissing = pointers.length === 0 ? [] : CATEGORIES.filter(({ id }) => !pointerCategories.has(id));
-const pointerCovered = CATEGORIES.filter(({ id }) => pointerCategories.has(id))
-  .map(({ label }) => label)
-  .join(', ');
 const blocks = topic.blocks ?? [];
 const review = reviewStatus(topic);
 const sections = leafView(topic, bundle);
@@ -101,15 +97,66 @@ const rowAge = (parameter: string, blockId: string) => {
   if (rowScope === 'both' || rowScope === scope) return scope;
   return 'unknown';
 };
+// Every paired dataset exposes its exact age-specific occurrence to the search index.
+const variantLinks = blocks.flatMap((block) => {
+  if (!localPair(topic, block)) return [];
+  const make = (parameter: string, id: string, age: 'adult' | 'paediatric') => {
+    const p = bundle.parameters.get(parameter);
+    return p
+      ? {
+          id,
+          group: block.id,
+          age,
+          label: p.abbreviation ?? p.name,
+          terms: [p.name, ...(p.abbreviation ? [p.abbreviation] : []), ...(p.synonyms ?? [])],
+        }
+      : undefined;
+  };
+  if (block.type === 'threshold-list') {
+    const items = buildThresholdList(block, bundle.parameters).items;
+    const ids = rowAnchors(
+      items.map((i) => i.value.parameter),
+      block.id,
+      anchors,
+    );
+    return items.flatMap((item, i) => {
+      const row = make(
+        item.value.parameter,
+        ids[i] ?? block.id + '--' + item.value.parameter + '--' + String(i + 1),
+        item.value.population.ageGroup,
+      );
+      return row ? [row] : [];
+    });
+  }
+  if (block.type === 'grading-table' || block.type === 'normal-range-table') {
+    const table =
+      block.type === 'grading-table'
+        ? buildGradingTable(block, bundle.parameters)
+        : buildNormalRangeTable(block, bundle.parameters);
+    const ids = rowAnchors(
+      table.rows.map((row) => row.parameter.id),
+      block.id,
+      anchors,
+    );
+    return table.rows.flatMap((row, i) =>
+      [...new Set(row.cells.flat().map((entry) => entry.value.population.ageGroup))].flatMap((age) => {
+        const variant = make(
+          row.parameter.id,
+          ids[i] ?? block.id + '--' + row.parameter.id + '--' + String(i + 1),
+          age,
+        );
+        return variant ? [variant] : [];
+      }),
+    );
+  }
+  return [];
+});
 const ageLinks = Object.fromEntries([
   ...blocks.map((block) => [block.id, blockAgeApplicability(topic, block)]),
   ...[...anchors].map(([parameter, blockId]) => [parameterAnchor(parameter), rowAge(parameter, blockId)]),
   ['', topic.population],
 ]);
 const pageCategories = sortCategories(sections.flatMap((s) => s.categories));
-const presentLabels = CATEGORIES.filter(({ id }) => pageCategories.includes(id)).map(({ label }) => label);
-const missingCategories =
-  pageCategories.length === 0 ? [] : CATEGORIES.filter(({ id }) => !pageCategories.includes(id));
 const sources = blocks
   .flatMap((block) => blockCitations(block))
   .flatMap(({ source }) => {
@@ -162,7 +209,6 @@ const reference = {
   description={description}
   reference={reference}
   clinicallyReviewedTopic={blocks.length > 0 && review.reviewed}
-  populationBootstrap={blocks.length > 0}
 >
   <Breadcrumbs topic={topic} />
   <article
@@ -188,6 +234,11 @@ const reference = {
         {JSON.stringify(parameterLinks)}
       </p>
     )}
+    {indexed && variantLinks.length > 0 && (
+      <p hidden data-pagefind-meta="variantLinks" data-pagefind-ignore>
+        {JSON.stringify(variantLinks)}
+      </p>
+    )}
     {indexed && sourceLabels !== '' && (
       <p class="visually-hidden" aria-hidden="true" data-pagefind-meta="sources" data-pagefind-ignore>
         {sourceLabels}
@@ -208,25 +259,10 @@ const reference = {
       <section class="pointer" aria-labelledby="pointer-heading">
         <h2 id="pointer-heading">Covered under</h2>
         <p>This topic has no values of its own; they are shown on:</p>
-        {pointerMissing.map(({ id, label }) => (
-          <p class="category-notice" data-category-notice={id}>
-            No {label} values for this topic in Valvia: the pages below hold values for {pointerCovered}. They are not
-            substitutes for {label} values.
-          </p>
-        ))}
+        <p>Check the destination's population and technique labels; distinct populations are not substitutes.</p>
         <TopicList topics={pointers} idPrefix="pointer" crossCategory />
       </section>
     )}
-    {missingCategories.map(({ id, label }) => (
-      <p class="category-notice" data-category-notice={id}>
-        No {label} values on this page yet. Values here are for: {presentLabels.join(', ')}.
-        {CATEGORIES.filter((category) => pageCategories.includes(category.id)).map((category) => (
-          <button type="button" class="category-notice__action" data-category-switch={category.id}>
-            Show {category.label} values
-          </button>
-        ))}
-      </p>
-    ))}
     {blocks.length > 0 && !blocks.every((block) => block.type === 'prosthetic-catalogue') && (
       <SocietyFilter counts={{ all: blocks.length, esc: shownUnder('esc'), ase: shownUnder('ase') }} />
     )}
@@ -258,6 +294,7 @@ const reference = {
       const differing = comparisonPresentation?.mode === 'contextual' ? new Set<never>() : differingValues(section);
       const heading = blockHeading(block);
       const age = blockAgeApplicability(topic, block);
+      const paired = localPair(topic, block);
       return (
         <section
           class="block"
@@ -266,22 +303,22 @@ const reference = {
           data-categories={categories.length > 0 ? categories.join(' ') : undefined}
           data-societies={societiesAttr(block.id)}
           data-age-scope={age}
+          data-local-age-group={paired ? block.id : undefined}
         >
-          {age !== 'both' && (
-            <p class="category-notice age-notice" data-age-notice data-pagefind-ignore>
-              {age === 'unknown'
-                ? 'Population applicability has not been established for this section. No actionable content is displayed.'
-                : `This section is for ${age === 'adult' ? 'Adults' : 'Children'}. It is not available in the selected population.`}
-              {age !== 'unknown' && (
-                <button type="button" class="category-notice__action" data-category-switch={age}>
-                  Switch to {age === 'adult' ? 'Adults' : 'Children'}
-                </button>
-              )}
+          {age === 'unknown' && (
+            <p class="category-notice age-notice" data-age-notice>
+              Population applicability has not been established. No actionable content is displayed.
             </p>
           )}
           <h2 tabindex="-1" id={`${block.id}-heading`}>
             {heading}
           </h2>
+          <p class="scope-label" data-scope-label data-pagefind-ignore>
+            {paired ? 'Separate adult and paediatric datasets' : scopeLabel(age)}
+            {categories.includes('TEE') && ' · TEE content'}
+            {categories.includes('stress') && ' · Stress echo content'}
+          </p>
+          {paired && <LocalAgeControl group={block.id} />}
           {block.type === 'algorithm-reference' && (
             <p class="algorithm-population" data-pagefind-ignore>
               Population:{' '}
@@ -320,10 +357,10 @@ const reference = {
           )}
           {noCurrentValue && <p class="gap">No current society-endorsed value.</p>}
           {!noCurrentValue && (block.type === 'grading-table' || block.type === 'normal-range-table') && (
-            <GradingTable block={block} label={heading} differing={differing} anchors={anchors} />
+            <GradingTable topic={topic.id} block={block} label={heading} differing={differing} anchors={anchors} />
           )}
           {!noCurrentValue && block.type === 'threshold-list' && (
-            <ThresholdList block={block} label={heading} differing={differing} anchors={anchors} />
+            <ThresholdList topic={topic.id} block={block} label={heading} differing={differing} anchors={anchors} />
           )}
           {block.type === 'criteria-checklist' && <CriteriaChecklist block={block} />}
           {block.type === 'note' && <StructuredNote topicId={topic.id} blockId={block.id} text={block.text} />}
@@ -358,9 +395,29 @@ const reference = {
         </section>
       );
     })}
+    {topic.id === 'multiple-and-mixed-valve-disease' && (
+      <nav class="see-also" aria-label="Related development feature" data-pagefind-ignore>
+        <h2>Valve Interaction Explorer</h2>
+        <p>Under development · No clinical interaction entries yet.</p>
+        <a href={withBase(base, 'valve-interaction-explorer/')}>Open Valve Interaction Explorer</a>
+      </nav>
+    )}
+    {topic.id === 'aortic-stenosis' && (
+      <nav class="see-also" aria-label="Related examination techniques">
+        <h2>Related examination techniques</h2>
+        <TopicList
+          topics={['stress-echocardiography', 'transoesophageal-echocardiography'].flatMap((id) => {
+            const node = bundle.topics.get(id);
+            return node ? [node] : [];
+          })}
+          idPrefix="technique"
+          crossCategory
+        />
+      </nav>
+    )}
     {related.length > 0 && pointers.length === 0 && (
       <nav class="see-also" aria-labelledby="see-also-heading">
-        <h2 id="see-also-heading">See also</h2>
+        <h2 id="see-also-heading">Related references</h2>
         <TopicList topics={related} idPrefix="related" />
       </nav>
     )}

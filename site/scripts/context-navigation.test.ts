@@ -154,57 +154,19 @@ describe('linked source and population recovery', () => {
     expect(context().hidden).toBe(true);
   });
 
-  it('uses explicit context selection before allowing a distinct source override and drops answers', async () => {
+  it('stale age and modality storage never restrict labelled source recovery', async () => {
     localStorage.setItem('valvia.category', 'TEE');
     localStorage.setItem('valvia.age-group', 'paediatric');
     localStorage.setItem('valvia.society', 'ase');
-    const reset = vi.fn();
-    const embeddedReset = vi.fn();
-    get('#tree').addEventListener('dt-reset', reset);
-    get('#parallel').addEventListener('dt-reset', reset);
-    get('#embedded').addEventListener('dt-reset', embeddedReset);
     await import('./anchor-recovery');
     hash('tee');
-    expect(context().textContent).toContain('outside the selected population or view');
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-    expect(scroll).toHaveBeenCalledWith({ block: 'start' });
-    click('Use Adults · TEE for this link');
-    expect(reset).toHaveBeenCalledTimes(2);
-    expect(embeddedReset).not.toHaveBeenCalled();
-    expect(get('[data-dt-whole]').hasAttribute('open')).toBe(false);
-    expect(localStorage.getItem('valvia.age-group')).toBe('adult');
-    expect(document.documentElement.dataset.category).toBe('TEE');
     expect(context().textContent).toContain('ESC/EACVI content');
-    expect(localStorage.getItem('valvia.society')).toBe('ase');
     click('Show this section');
-    expect(document.activeElement).toBe(get('#tee h2'));
-    click('Children');
-    expect(get('#tee').hasAttribute('data-shared-link-target')).toBe(false);
-    expect(context().textContent).toContain('outside the selected population');
-    click('Restore ASE');
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-  });
-
-  it('never offers an unestablished population and labels only supported age/view choices', async () => {
-    await import('./anchor-recovery');
+    expect(get('#tee').hasAttribute('data-shared-link-target')).toBe(true);
+    expect(localStorage.getItem('valvia.age-group')).toBe('paediatric');
     hash('unknown');
-    expect(context().textContent).toContain('no established applicable population and view');
-    expect(context().querySelectorAll('button')).toHaveLength(0);
-    hash('children');
-    expect(context().textContent).toContain('Use Children for this link');
-    click('Use Children for this link');
-    hash('both');
-    expect(context().textContent).toContain('Use Children · Stress echo for this link');
-    expect(context().textContent).not.toContain('Use Adults');
-    click('Use Children · Stress echo for this link');
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-    expect(document.documentElement.dataset.category).toBe('stress');
-    // Simulate malformed/unknown view state; the link cannot quietly select a clinical population.
-    document.documentElement.dataset.category = 'not-a-category';
-    document.documentElement.dataset.ageGroup = 'unknown';
-    hash('both');
-    expect(context().textContent).toContain('Use Adults · Stress echo');
-    expect(context().textContent).toContain('Use Children · Stress echo');
+    expect(context().textContent).toContain('no established applicable population');
+    expect(context().querySelector('button')?.textContent).not.toContain('Adults');
   });
 
   it('recovers exact parameter rows, including values excluded by source and non-society measurements', async () => {
@@ -287,65 +249,20 @@ describe('linked source and population recovery', () => {
   });
 });
 
-describe('source and category preferences', () => {
-  it('wires explicit choices, local switches, invalid buttons and history restoration', async () => {
-    const { selectContext } = await import('./category-switch');
+describe('source preference without population defaults', () => {
+  it('retains explicit society preference and tolerates blocked storage', async () => {
     const { societyContext } = await import('./society-filter');
-    click('TEE');
-    expect(button('TEE').getAttribute('aria-pressed')).toBe('true');
-    click('Stress echo');
-    expect(document.documentElement.dataset.ageGroup).toBe('adult');
-    click('Invalid category');
-    click('Invalid switch');
-    expect(document.documentElement.dataset.category).toBe('stress');
-    click('Switch age');
-    expect(document.activeElement).toBe(get('#esc h2'));
-    hash('esc');
-    click('Switch age');
-    expect(scroll).toHaveBeenCalled();
-    selectContext('TEE', 'paediatric');
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-    for (const label of ['ESC', 'ASE', 'Other']) click(label);
-    expect(societyContext()).toEqual({ saved: 'all', current: 'all' });
-    expect(button('All').getAttribute('aria-pressed')).toBe('true');
-    localStorage.setItem('valvia.category', 'adult');
-    localStorage.setItem('valvia.age-group', 'adult');
-    localStorage.setItem('valvia.society', 'ase');
-    pageshow(false);
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-    pageshow(true);
-    expect(document.documentElement.dataset.ageGroup).toBe('adult');
-    expect(societyContext()).toEqual({ saved: 'ase', current: 'ase' });
-    pageshow(true);
-    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new Error('denied');
-    });
-    pageshow(true);
-    expect(document.documentElement.dataset.ageGroup).toBe('adult');
+    click('ASE');
     expect(societyContext().current).toBe('ase');
-    read.mockRestore();
-  });
-
-  it('blocked storage never enables an assumed age, but an explicit current-page selection remains valid', async () => {
-    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
-      throw new Error('denied');
+    expect(localStorage.getItem('valvia.society')).toBe('ase');
+    click('Other');
+    expect(societyContext().current).toBe('all');
+    expect(document.documentElement.dataset.ageGroup).toBeUndefined();
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
     });
-    const { selectContext } = await import('./category-switch');
-    const { societyContext, showSocietyTemporarily, restoreSociety } = await import('./society-filter');
-    expect(document.documentElement.dataset.ageGroup).toBe('unknown');
-    expect(button('Adults').getAttribute('aria-pressed')).toBe('false');
-    selectContext('TEE');
-    expect(document.documentElement.dataset.ageGroup).toBe('unknown');
-    click('Children');
-    click('TEE');
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
-    click('ESC');
-    showSocietyTemporarily('ase');
-    expect(societyContext()).toEqual({ saved: 'esc', current: 'ase' });
-    restoreSociety();
     pageshow(true);
-    expect(societyContext()).toEqual({ saved: 'esc', current: 'esc' });
-    expect(document.documentElement.dataset.ageGroup).toBe('paediatric');
+    expect(societyContext().current).toBe('all');
   });
 });
 

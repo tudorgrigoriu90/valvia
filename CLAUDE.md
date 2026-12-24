@@ -150,7 +150,7 @@ Rules:
 | Layer | Tool | Scope |
 |---|---|---|
 | Unit / integration | Vitest 5 + `@vitest/coverage-v8`, tests next to code (`*.test.ts`) | Schema, content loading, unit conversion, discrepancy and history logic, pipeline scripts, components |
-| E2E | Playwright 1.63 in `tests/e2e/`, projects `mobile-360` and `desktop`, against the production build | Browse, search, compare, history, category switch (Adults · Children · TEE · Stress echo), prosthetic picker, offline |
+| E2E | Playwright 1.63 in `tests/e2e/`, projects `mobile-360` and `desktop`, against the production build | Browse, search, compare, history, local population and technique scope, prosthetic picker, offline |
 | Accessibility | axe (in Playwright) | WCAG 2.2 AA |
 | Performance | Lighthouse CI | NFR-02 budgets, blocking |
 | Content | JSON Schema validation + plausibility checks | Every file under `/content` |
@@ -265,9 +265,21 @@ Applies to every content PR and every piece of code that handles content.
   No manufacturer charts or other societies for guideline content. Product-owner exception (2026-12-22): independently source-verified prosthetic primary studies and manufacturer IFUs may be cited only for explicitly labelled supplemental catalogue observations with individual SME review status (confirmed in issue #13 on 2026-12-23); never for clinical thresholds, expected reference limits, PPM calculation, supersession, or other topics. The source type, link, limitation, exact model, cohort and visit must be explicit. CI rejects other uses.
 - **Citation:** every value cites a source ID plus a locator (table / figure / section / page).
   No orphan numbers.
-- **Categories (decision PO-5):** the site has four main categories, Adults, Children, TEE and Stress echo. Transthoracic
-  values belong to their age group; values with `technique: TEE` or `technique: stress` form their own category
-  (`core/population/category.ts`, 100 % coverage).
+- **Navigation (CH-151, product-owner decision 2026-12-24):** the legacy four global categories are retired.
+  All reference roots coexist; TEE and stress are topic/technique dimensions independent of age. Label each section
+  and value by its explicit evidence scope. Only reviewed paired datasets have independent local Adults / Children
+  controls; no global population default. Preserve existing anchors and reject incompatible scope rather than substitute.
+  Keep `core/population/applicability.ts` and the explicitly enumerated paired-block registry safety-critical.
+  The existing category metadata remains useful for inventory; do not use it to hide approved references globally.
+- **Development sections (CH-151):** neutral, nonclinical scaffolds stay below the In development divider and out of
+  clinical indexes. Future public clinical previews require explicit authorization, a yellow HTML page-level ribbon
+  and entry status; private drafts never appear in public assets. Do not modify validated artwork merely to change
+  warning status. Existing exact CH-149 preview artwork remains as authorized.
+- **Valve Interaction Explorer (CH-151):** separate educational framework, never a calculator or patient-specific tool.
+  It ships zero clinical entries. Future records require exact independently SME-reviewed content and evidence digests
+  and clinical data PRs. Prioritize ESC/EACVI, ESC/EACTS and ASE; broader peer-reviewed literature is permitted only
+  for this distinct Explorer with explicit source types and claim-level precise locators. Existing References source
+  rules remain unchanged. Never derive reciprocal findings or fill gaps with invented evidence.
 - **Population:** every value has an `ageGroup` (adult / paediatric) and any applicable qualifiers
   (sex, age band, BSA band, rhythm). The schema rejects values without population.
 - **Modality:** every value has `modality` (Echo / CT / CMR); CT and CMR values are badged.
