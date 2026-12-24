@@ -109,6 +109,47 @@ function resolve(focus: boolean): void {
     lastTarget = undefined;
   }
   const target = id === '' ? null : document.getElementById(id);
+  const retired = document.querySelector<HTMLElement>('#systemic-rv [data-retired-scope-context]');
+  const adultEvidence = retired?.querySelector<HTMLDetailsElement>('[data-retired-adult-evidence]');
+  const query = new URL(location.href).searchParams;
+  if (
+    retired &&
+    adultEvidence &&
+    (id === 'systemic-rv' || target?.closest('[data-retired-scope-context]') || query.get('section') === 'systemic-rv')
+  ) {
+    const explicitAdult =
+      query.getAll('section').length === 1 &&
+      query.getAll('age').length === 1 &&
+      query.get('section') === retired.closest('section')?.id &&
+      query.get('age') === 'adult' &&
+      id === adultEvidence.id;
+    adultEvidence.open = explicitAdult;
+    if (explicitAdult) {
+      if (focus) focusDestination(adultEvidence);
+      return;
+    }
+    notice(
+      'Paediatric numerical criteria are unavailable for this repair. The prior diagnostic threshold was withdrawn.',
+    );
+    action('View repair anatomy', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('section');
+      url.searchParams.delete('age');
+      url.hash = 'atrial-switch-baffles';
+      history.pushState(history.state, '', url);
+      schedule(true);
+    });
+    action('View adult evidence', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('section', retired.closest('section')?.id ?? 'systemic-rv');
+      url.searchParams.set('age', 'adult');
+      url.hash = adultEvidence.id;
+      history.pushState(history.state, '', url);
+      schedule(true);
+    });
+    return;
+  }
+
   if (!revealLocalTarget(target)) {
     notice(
       'The requested population or section is unavailable or conflicts with the exact row. No alternative population has been assumed.',

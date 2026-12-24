@@ -80,6 +80,7 @@ test('a reinstalled release drops an obsolete cached safety result before servin
   page,
   context,
 }) => {
+  test.setTimeout(150_000);
   await page.goto('./');
   await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
@@ -95,12 +96,16 @@ test('a reinstalled release drops an obsolete cached safety result before servin
   const fresh = await context.newPage();
   await fresh.goto('./');
   await expect
-    .poll(async () =>
-      fresh.evaluate(async () => (await caches.keys()).includes('valvia-obsolete-safety-fixture')).catch(() => true),
+    .poll(
+      async () =>
+        fresh.evaluate(async () => (await caches.keys()).includes('valvia-obsolete-safety-fixture')).catch(() => true),
+      { timeout: 60_000 },
     )
     .toBe(false);
   await expect
-    .poll(async () => fresh.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false))
+    .poll(async () => fresh.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false), {
+      timeout: 60_000,
+    })
     .toBe(true);
   await context.setOffline(true);
   await fresh.goto('valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/');

@@ -16,7 +16,6 @@ const PAIRS = new Set([
   'rheumatic-heart-disease-criteria/carditis',
   'rheumatic-heart-disease-criteria/pathological-mr',
   'transposition/after-arterial-switch',
-  'transposition/systemic-rv',
 ]);
 
 export function localPair(topic: Pick<LoadedTopic, 'id' | 'population'>, block: LoadedBlock): boolean {

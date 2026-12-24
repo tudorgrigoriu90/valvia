@@ -56,9 +56,9 @@ test('robots.txt admits every crawler and points to a sitemap of absolute page U
   for (const loc of locs.slice(0, 5)) expect((await request.get(`${baseURL ?? ''}${local(loc)}`)).status()).toBe(200);
 });
 
-test('the reviewed release omits the draft banner and retains the disclaimer', async ({ page }) => {
+test('the renewed clinical draft displays the site warning without changing the disclaimer', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('.review-banner')).toHaveCount(0);
+  await expect(page.locator('.review-banner')).toHaveCount(1);
   await expect(page.getByRole('contentinfo')).toContainText('not validated to direct individual care');
 });
 

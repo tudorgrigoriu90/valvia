@@ -73,3 +73,20 @@ it('saves only verified, paired reference scopes and does not fall back to a dif
   ).toBeUndefined();
   expect(savedEqual(entry, { ...entry, age: 'adult' })).toBe(false);
 });
+
+it('retired scoped systemic RV references keep the explicit child context', () => {
+  const dest = [
+    {
+      id: 'topic:transposition',
+      title: 'Transposition',
+      path: 'transposition/',
+      sections: { 'systemic-rv': 'Context' },
+      paired: [],
+    },
+  ];
+  expect(resolveSaved({ id: 'topic:transposition', anchor: 'systemic-rv', age: 'paediatric' }, dest)).toEqual({
+    path: 'transposition/?section=systemic-rv&age=paediatric#systemic-rv',
+    title: 'Transposition · Withdrawn evidence · Paediatric',
+    outdated: false,
+  });
+});

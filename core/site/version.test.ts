@@ -27,8 +27,9 @@ describe('reviewStatus', () => {
 
 describe('hasUnreviewedContent', () => {
   const bundle = loadContent(process.cwd()).bundle;
-  it('recognises this exact approved release and ignores unpopulated draft taxonomy nodes', () => {
-    expect(hasUnreviewedContent(bundle)).toBe(false);
+  it('recognises the renewed draft and preserves unaffected review status', () => {
+    expect(hasUnreviewedContent(bundle)).toBe(true);
+    expect(bundle.topics.get('transposition')?.status).toBe('draft');
     expect([...bundle.topics.values()].filter((topic) => (topic.blocks?.length ?? 0) > 0)).toHaveLength(114);
     expect(
       [...bundle.topics.values()]

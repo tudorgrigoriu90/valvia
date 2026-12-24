@@ -319,6 +319,30 @@ const reference = {
             {categories.includes('stress') && ' · Stress echo content'}
           </p>
           {paired && <LocalAgeControl group={block.id} />}
+          {topic.id === 'transposition' && block.id === 'systemic-rv' && (
+            <div data-retired-scope-context data-pagefind-ignore>
+              {[
+                'p-rv-fractional-area-change',
+                'p-rv-global-longitudinal-strain',
+                'systemic-rv--rv-fractional-area-change--2',
+                'systemic-rv--rv-global-longitudinal-strain--4',
+              ].map((id) => (
+                <span id={id}></span>
+              ))}
+              <p>
+                <a href="#atrial-switch-baffles">View repair anatomy</a>
+              </p>
+              <details id="systemic-rv-adult-evidence" data-retired-adult-evidence>
+                <summary>View adult evidence</summary>
+                <p class="note">
+                  Adult atrial-switch research only: Khattab and colleagues studied 37 adults; FAC below 33% was
+                  associated with CMR RVEF below 50%, with limited specificity (58%; sensitivity 77%). This is a study
+                  association, not a diagnostic criterion or general RV reference.{' '}
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/23276471/">Original study</a>.
+                </p>
+              </details>
+            </div>
+          )}
           {block.type === 'algorithm-reference' && (
             <p class="algorithm-population" data-pagefind-ignore>
               Population:{' '}

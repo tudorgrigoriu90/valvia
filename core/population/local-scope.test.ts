@@ -19,7 +19,6 @@ describe('contextual population scopes', () => {
       'rheumatic-heart-disease-criteria/carditis',
       'rheumatic-heart-disease-criteria/pathological-mr',
       'transposition/after-arterial-switch',
-      'transposition/systemic-rv',
     ]);
     for (const topic of bundle.topics.values())
       for (const block of topic.blocks ?? []) {

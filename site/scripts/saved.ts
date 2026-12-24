@@ -59,6 +59,13 @@ export function resolveSaved(
 ): { path: string; title: string; outdated: boolean } | undefined {
   const dest = destinations.find((item) => item.id === link.id);
   if (!dest || !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/.test(dest.path)) return undefined;
+  if (link.id === 'topic:transposition' && link.anchor === 'systemic-rv' && link.age) {
+    return {
+      path: dest.path + '?section=systemic-rv&age=' + link.age + '#systemic-rv',
+      title: dest.title + ' · Withdrawn evidence · ' + (link.age === 'adult' ? 'Adults' : 'Paediatric'),
+      outdated: false,
+    };
+  }
   const section = link.anchor === undefined ? undefined : dest.sections[link.anchor];
   if (link.age !== undefined && (!link.anchor || !section || !dest.paired?.includes(link.anchor))) return undefined;
   const scope = link.age && link.anchor ? '?section=' + link.anchor + '&age=' + link.age : '';

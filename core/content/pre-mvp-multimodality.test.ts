@@ -120,10 +120,10 @@ describe('Pre-MVP multimodality safety and source boundaries', () => {
       expect(v.caveats?.join(' ')).toContain('exactly 10 mm fits neither printed band');
     }
   });
-  it('records the clinical approval of every amended topic', () => {
+  it('records unaffected clinical approvals and renewed draft transposition', () => {
+    expect(topic('transposition').status).toBe('draft');
     for (const id of [
       'left-ventricular-assist-devices',
-      'transposition',
       'hcm-sudden-death-risk-markers',
       'tee-guidance-of-mitral-teer',
       'tee-after-transcatheter-interventions',

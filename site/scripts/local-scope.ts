@@ -44,6 +44,17 @@ export function revealLocalTarget(target: HTMLElement | null): boolean {
   const url = new URL(location.href);
   const sectionArgs = url.searchParams.getAll('section');
   const ageArgs = url.searchParams.getAll('age');
+  // A retired diagnostic row is a neutral contextual destination, not a population selection.
+  const retired = document.querySelector<HTMLElement>('#systemic-rv [data-retired-scope-context]');
+  if (
+    retired &&
+    (sectionArgs[0] === 'systemic-rv' ||
+      target?.id === 'systemic-rv' ||
+      target?.closest('[data-retired-scope-context]'))
+  ) {
+    retired.closest('section')?.removeAttribute('data-scope-unavailable');
+    return true;
+  }
   const group = target
     ? target.closest<HTMLElement>('[data-local-age-group]')
     : sectionArgs.length === 1

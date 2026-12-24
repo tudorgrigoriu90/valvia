@@ -6,7 +6,7 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 9
 population: both
 wave: W2
-status: published
+status: draft
 lastReviewed: '2026-12-23'
 blocks:
   - id: after-arterial-switch
@@ -65,66 +65,15 @@ blocks:
         table: '8'
         page: '595, 599, 606–607'
   - id: systemic-rv
-    type: threshold-list
-    tag: CRIT
+    type: note
+    ageApplicability: both
+    tag: METH
     title: Systemic right ventricle after the atrial switch operation
-    values:
-      - parameter: rv-fractional-area-change
-        context: diagnostic-criterion
-        operator: '<'
-        value: 33
-        unit: '%'
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - 'Identified a CMR RV EF < 50% (sensitivity 77%, specificity 58%) in the cited study; FAC correlates only weakly with CMR RV EF.'
-        citation:
-          source: ase-2016-transposition
-          locator:
-            page: '595'
-      - parameter: rv-fractional-area-change
-        context: diagnostic-criterion
-        operator: '<'
-        value: 33
-        unit: '%'
-        modality: Echo
-        population:
-          ageGroup: paediatric
-        caveats:
-          - 'Identified a CMR RV EF < 50% (sensitivity 77%, specificity 58%) in the cited study; FAC correlates only weakly with CMR RV EF.'
-        citation:
-          source: ase-2016-transposition
-          locator:
-            page: '595'
-      - parameter: rv-global-longitudinal-strain
-        context: diagnostic-criterion
-        operator: '>'
-        value: -14
-        unit: '%'
-        modality: Echo
-        population:
-          ageGroup: adult
-        caveats:
-          - 'Printed: worse than −14%. Predicted RV EF < 45% (specificity 90%, sensitivity 83%) in the cited study.'
-        citation:
-          source: ase-2016-transposition
-          locator:
-            page: '595'
-      - parameter: rv-global-longitudinal-strain
-        context: diagnostic-criterion
-        operator: '>'
-        value: -14
-        unit: '%'
-        modality: Echo
-        population:
-          ageGroup: paediatric
-        caveats:
-          - 'Printed: worse than −14%. Predicted RV EF < 45% (specificity 90%, sensitivity 83%) in the cited study.'
-        citation:
-          source: ase-2016-transposition
-          locator:
-            page: '595'
+    text: Paediatric numerical criteria are unavailable for this repair. Assess the actual systemic ventricular morphology, function, loading and baffle anatomy. Adult atrial-switch research is not a paediatric normal reference. No validated diagnostic strain threshold is presented.
+    citation:
+      source: ase-2016-transposition
+      locator:
+        page: '595'
   - id: atrial-switch-baffles
     type: note
     ageApplicability: both
