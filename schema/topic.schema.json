@@ -80,7 +80,7 @@
       "format": "date"
     },
     "seeAlso": {
-      "description": "Cross-links (→ in the taxonomy): ids of nodes whose content is also relevant here.",
+      "description": "Cross-links (\u2192 in the taxonomy): ids of nodes whose content is also relevant here.",
       "type": "array",
       "items": {
         "$ref": "common.schema.json#/$defs/id"
@@ -93,9 +93,15 @@
       "additionalProperties": false,
       "required": ["mode", "explanation"],
       "properties": {
-        "mode": { "enum": ["overview", "contextual"] },
-        "explanation": { "$ref": "common.schema.json#/$defs/longText" },
-        "preferEsc": { "type": "boolean" }
+        "mode": {
+          "enum": ["overview", "contextual"]
+        },
+        "explanation": {
+          "$ref": "common.schema.json#/$defs/longText"
+        },
+        "preferEsc": {
+          "type": "boolean"
+        }
       }
     },
     "blocks": {
@@ -104,6 +110,10 @@
       "items": {
         "$ref": "common.schema.json#/$defs/block"
       }
+    },
+    "coverage": {
+      "description": "Editorial scope, independent of clinical review.",
+      "enum": ["under-development", "partial", "complete"]
     }
   }
 }

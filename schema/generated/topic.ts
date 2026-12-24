@@ -877,6 +877,10 @@ export interface TopicNode {
    * Content blocks of a leaf node, in display order. Only leaves have blocks; nodes without published blocks are hidden.
    */
   blocks?: Block[];
+  /**
+   * Editorial scope, independent of clinical review.
+   */
+  coverage?: 'under-development' | 'partial' | 'complete';
 }
 /**
  * Severity grading table: one column per grade, in order.

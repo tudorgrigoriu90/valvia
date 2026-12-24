@@ -6,6 +6,7 @@ const { group } = Astro.props;
 ---
 
 <fieldset class="local-age-control" data-local-age-control hidden data-pagefind-ignore>
+  <legend class="visually-hidden">Select population for this section</legend>
   <legend>Population for this section</legend>
   <label>
     <input type="radio" name={'age-' + group} value="adult" data-local-age-choice checked /> Adults

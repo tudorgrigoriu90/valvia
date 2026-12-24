@@ -17,6 +17,7 @@ import SourceChips from './SourceChips.astro';
 import StructuredNote from './StructuredNote.astro';
 import ThresholdList from './ThresholdList.astro';
 import CategoryIcon from './CategoryIcon.astro';
+import CoverageBadge from './CoverageBadge.astro';
 import TopicList from './TopicList.astro';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../../core/site/base-path';
@@ -229,7 +230,10 @@ const reference = {
       <span class="page-head__icon">
         <CategoryIcon id={rootId} />
       </span>
-      <h1 data-pagefind-meta="title">{topic.title}</h1>
+      <div>
+        <h1 data-pagefind-meta="title">{topic.title}</h1>
+        <CoverageBadge topic={topic} />
+      </div>
     </div>
     {indexed && (
       <p hidden data-pagefind-meta="ageLinks" data-pagefind-ignore>

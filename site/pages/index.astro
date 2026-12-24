@@ -7,6 +7,8 @@ import { withBase } from '../../core/site/base-path';
 import AtlasHome from '../components/AtlasHome.astro';
 import { atlasEntries } from '../lib/measurements';
 import CategoryIcon from '../components/CategoryIcon.astro';
+import CoverageBadge from '../components/CoverageBadge.astro';
+import { coverageLabel } from '../../core/site/coverage';
 import HomeSection from '../components/HomeSection.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
@@ -60,7 +62,14 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
                       id={`home-root-${root.id}`}
                       href={withBase(base, navigation.urlPath(root.id))}
                       aria-labelledby={`card-${root.id}`}
-                      aria-describedby={preview(root.id) === '' ? undefined : `card-${root.id}-preview`}
+                      aria-describedby={
+                        [
+                          preview(root.id) === '' ? '' : `card-${root.id}-preview`,
+                          coverageLabel(root) ? `card-${root.id}-coverage` : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' ') || undefined
+                      }
                     >
                       <span class="category-card__icon">
                         <CategoryIcon id={root.id} />
@@ -69,6 +78,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
                         <span class="category-card__title" id={`card-${root.id}`}>
                           {root.title}
                         </span>
+                        <CoverageBadge topic={root} id={`card-${root.id}-coverage`} />
                         {preview(root.id) !== '' && (
                           <span class="category-card__preview" id={`card-${root.id}-preview`}>
                             {preview(root.id)}
