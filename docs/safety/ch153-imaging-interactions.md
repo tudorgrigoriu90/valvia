@@ -1,0 +1,18 @@
+# CH-153: shared imaging and interaction engineering
+
+> Purpose: engineering and clinical-review boundaries. Audience: developer and SME. Last updated: 2026-12-25. Status: private implementation in progress; not a release approval.
+
+Goals 2 and 3 share art, view and technique contracts. Goal 1 uses the same explicit method links when available. References remains the authority for clinical values and interpretation. No patient-specific calculation or clinical classification is introduced. Existing public pilot routes and exact digest-bound exceptions remain unchanged during development.
+
+## Intake checkpoint
+
+- 46 TTE projections / 90 approved logical frame codes / 87 unique drawings. Anatomical artwork and stated phase/orientation are approved independently of any overlay, label, acquisition instruction or quiz. Preserve the final v4 39A/B reflection. Compatibility copies, rather than the duplicate-ID PLAX masters, pass the dedicated SVG allowlist. Keep raw artwork, TIFFs, review files and manuscript outside the repository and public output.
+- Private `pipeline/imaging/import-artwork.ts` checks the pinned intake index and all 199 archive entries, exact source and render hashes, XML vocabulary, fragment targets, unique internal identifiers and viewBox, then writes a deduplicated manifest under `.valvia-reports/private-imaging/artwork`. SVGs stay isolated as images; do not inject the source markup into HTML. No generated private files are tracked.
+- Private `pipeline/imaging/import-interactions.ts` checks the exact unified manuscript, 28 unordered pair keys, 56 independent directional paragraphs, 29 static diagrams, exact branch-to-table agreement, all 30 fixture IDs and nine shared sections. This is a draft intake, not verification of the clinical statements. No manuscript payload is added to the existing public registry.
+- `pipeline/measurements/coverage.ts` generates `.valvia-reports/imaging-inventory.json`. It accounts for 214 registered parameters, 213 observed, 2,520 structured value cells (1,112 topic, 1,408 prosthetic), 636 rendered reference occurrences and three legacy preview links. There are 209 held echo IDs, two non-echo-only IDs, three legacy preview IDs and zero unmatched registered IDs/invalid edges. 852 narrative or specialised mappings need clinician adjudication. This is a denominator, not clinical coverage or a claim that the 209 held IDs each correspond to a single method.
+- `core/imaging/geometry.ts` provides fourteen unitless drawing primitives with explicit styles, exact orthogonal timing guides and zero-baseline slope intersection, plus invertible letterbox transform. Invalid geometry fails instead of clipping. The dimensions are schematic only and cannot be converted into patient measurements.
+- `core/interactions/catalogue.ts` models unordered pairs in lesion registry order, preserves legacy directional targets and rejects conflicting query encodings. It does not derive effects.
+
+## Subsequent work before release candidate
+
+Implement shared typed view/method/review dependencies, integrated private viewer and draft review queue, exact route and return links, all authoring fields, independently sourced clinical records, review and publication digest gates, explicit disposition for missing evidence or geometry, real browser/accessibility/offline/cache/print testing and independent clinical decision logs. Keep private and production outputs separate. The source packages and imported private JSON must not be copied to production or published through CI artifacts. The owner must make a separate release decision after testing and required clinical review.

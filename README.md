@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-151: six-goal release; scoped populations, predictive valve discovery, contextual Atlas links, six development previews, About Us and the empty Valve Interaction Explorer framework |
-| Next task | Independent SME review and content PRs for the three unvalidated Atlas pilot previews; see [review workflow](docs/safety/measurement-atlas.md). Other product-owner decisions remain in the task plan. |
+| Last completed task | CH-152: paediatric, CHD and ACHD expansion plus deferred coverage UI |
+| Next task | CH-153: private integrated imaging and Valve Interaction Explorer reconstruction; [intake and review boundaries](docs/safety/ch153-imaging-interactions.md). Existing public content remains unchanged pending review. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.

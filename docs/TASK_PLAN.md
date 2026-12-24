@@ -12,8 +12,8 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-151: six-goal release; verified local population navigation, predictive suggestions, contextual Atlas links, development scaffolds, About and empty Explorer |
-| Next up | Atlas pilot content PRs, subject to independent SME approval and usability review; existing reference release unchanged. |
+| Last completed | CH-152: paediatric/CHD/ACHD expansion and deferred coverage UI |
+| Next up | CH-153 private intake, shared view/method engine, interaction catalogue, review workflow and release rehearsal; independent clinical and publication decisions remain mandatory. |
 
 ## Next up: R0 sequence
 

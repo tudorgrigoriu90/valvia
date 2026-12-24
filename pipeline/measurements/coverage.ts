@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { measurementLinks } from '../../site/lib/measurement-links';
 import { getContent } from '../../site/lib/content';
 import { publicMethod } from '../../core/measurements/reference-join';
+import { buildCoverageInventory } from '../../core/imaging/coverage';
 const report = measurementLinks();
 const counts = new Map<string, number>();
 for (const occurrence of report.occurrences)
@@ -29,6 +30,10 @@ const data = {
   orphanMethods,
 };
 mkdirSync('.valvia-reports', { recursive: true });
+writeFileSync(
+  '.valvia-reports/imaging-inventory.json',
+  JSON.stringify(buildCoverageInventory(getContent().bundle, report), null, 2) + '\n',
+);
 writeFileSync('.valvia-reports/measurement-links.json', JSON.stringify(data, null, 2) + '\n');
 process.stdout.write(
   `Measurement join: ${String(data.linkedOccurrences)}/${String(data.occurrences)} eligible mapped occurrences; ${String(orphanMethods.length)} orphan public methods\n`,
