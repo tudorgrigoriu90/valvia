@@ -1,7 +1,7 @@
 /** Source-specific candidate placements, never a clinical approval or release flag. */
 import type { ViewBox } from './artwork';
 import { drawing, MARKS, MARK_COLOURS, type Mark, type Point, type Drawing } from './geometry';
-import type { ImagingManifest } from './views';
+import type { ImagingFrame, ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 
 export interface DraftFigure {
@@ -38,6 +38,7 @@ export function validateDraftFigures(
       !method ||
       frame.renderSha256 !== raw.renderSha256 ||
       !method.candidateViews.includes(frame.view) ||
+      (method.requiredFrames.length > 0 && !method.requiredFrames.some((r) => r.alternatives.includes(frame.id))) ||
       !raw.title?.trim() ||
       !raw.caption?.trim() ||
       !method.facts.some((f) => f.field === raw.evidenceField && f.evidence.some((e) => e.state === 'candidate')) ||
@@ -50,6 +51,13 @@ export function validateDraftFigures(
     ids.add(raw.id);
   }
   return input as DraftFigure[];
+}
+
+/** The same checked rendering boundary is used by both method cards and the view panel. */
+export function renderDraftFigure(figure: DraftFigure, frame: ImagingFrame): Drawing {
+  if (figure.frame !== frame.id || figure.renderSha256 !== frame.renderSha256)
+    throw new Error('Candidate geometry cannot be displayed on a different or stale base frame');
+  return draftFigureDrawing(figure.mark, frame.viewBox);
 }
 
 /** M-mode acquisition cursor is not the independent M-mode displacement bracket. */

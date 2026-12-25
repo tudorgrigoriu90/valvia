@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateDraftSignals, type DraftSignal } from './draft-signals';
-import { draftFigureDrawing, validateDraftFigures, type DraftFigure } from './draft-figures';
+import { draftFigureDrawing, renderDraftFigure, validateDraftFigures, type DraftFigure } from './draft-figures';
 import { buildReviewQueue, type Intake } from './review-queue';
 import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
@@ -194,6 +194,40 @@ describe('actual candidate figure dependencies', () => {
     expect(after.items.find((i) => i.id === 'method:synthetic')?.digest).toBe(
       before.items.find((i) => i.id === 'method:synthetic')?.digest,
     );
+  });
+  it('repositions only the candidate overlay, invalidating dependent review digests without changing anatomy or method identity', () => {
+    const frame = manifest.views[0]!.frames[0]!;
+    const moved: DraftFigure = {
+      ...draft,
+      mark: { kind: 'linear', start: { x: 20, y: 45 }, end: { x: 60, y: 45 }, bar: 8 },
+    };
+    expect(validateDraftFigures([moved], manifest, [withEvidence])).toEqual([moved]);
+    expect(renderDraftFigure(draft, frame).lines[0]?.points.y1).toBe(30);
+    expect(renderDraftFigure(moved, frame).lines[0]?.points.y1).toBe(45);
+    expect(moved.frame).toBe(draft.frame);
+    expect(moved.method).toBe(draft.method);
+    expect(moved.renderSha256).toBe(frame.renderSha256);
+    const build = (figure: DraftFigure) =>
+      buildReviewQueue(manifest, { ...intake, methods: [withEvidence], draftFigures: [figure] });
+    const before = build(draft),
+      after = build(moved);
+    for (const id of ['figure:synthetic', 'edge:synthetic-1']) {
+      expect(after.items.find((i) => i.id === id)?.digest).not.toBe(before.items.find((i) => i.id === id)?.digest);
+      expect(after.items.find((i) => i.id === id)?.state).toBe('held');
+    }
+    for (const id of ['frame:01A', 'method:synthetic']) {
+      const a = before.nodes.find((i) => i.id === id),
+        b = after.nodes.find((i) => i.id === id);
+      expect(a).toBeDefined();
+      expect(b).toEqual(a);
+    }
+    const alternate = { ...frame, id: '01B' };
+    expect(() => renderDraftFigure(moved, alternate)).toThrow();
+    expect(() => renderDraftFigure(moved, { ...frame, renderSha256: 'changed' })).toThrow();
+    const alternateManifest = { ...manifest, views: [{ ...manifest.views[0]!, frames: [frame, alternate] }] };
+    expect(() =>
+      validateDraftFigures([{ ...moved, frame: alternate.id }], alternateManifest, [withEvidence]),
+    ).toThrow();
   });
   it('distinguishes an acquisition cursor from a displacement measurement', () => {
     const cursor = { kind: 'mmode-cursor' as const, start: { x: 10, y: 15 }, end: { x: 40, y: 70 } };
