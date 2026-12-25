@@ -9,7 +9,9 @@ test('shows root categories with content as cards that open the category', async
   await categories.locator('summary').click();
   const card = categories.getByRole('link', { name: /Valvular heart disease/ });
   await expect(card).toBeVisible();
-  await expect(card).toContainText(/\d+ topics?/);
+  // QoL 01: the Home cards show meaningful subtopic previews, not inventory totals.
+  await expect(card).not.toContainText(/\d+ topics?/);
+  await expect(categories.locator('.category-card__meta')).toHaveCount(0);
   // CH-110: a pictogram and a preview of the first subtopics, without them becoming part of the link name.
   await expect(card.locator('svg.category-icon')).toHaveAttribute('aria-hidden', 'true');
   await expect(card).toHaveAccessibleDescription(/Aortic valve disease · Mitral valve disease/);
