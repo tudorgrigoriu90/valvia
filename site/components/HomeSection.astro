@@ -23,11 +23,7 @@ const descId = kind + '-home-description';
 >
   <!-- Native text is the title-first accessible name. Including all visible descriptive
        text (once) also supports speech input and avoids WCAG label/name mismatch. -->
-  <summary
-    id={heading}
-    aria-labelledby={titleId}
-    aria-describedby={descId + (pending ? ' atlas-home-review' : development ? ' ' + kind + '-home-status' : '')}
-  >
+  <summary id={heading}>
     <h2 class="home-section__heading">
       <span class="home-section__marker">
         <CategoryIcon id={kind} />

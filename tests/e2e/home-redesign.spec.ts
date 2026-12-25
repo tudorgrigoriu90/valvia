@@ -18,14 +18,15 @@ test('fresh visits ignore legacy choices; independent sections survive traversal
   const refs = page.locator(REF),
     atlas = page.locator(ATLAS);
   await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
-  await expect(refs.locator(':scope > summary')).toHaveAccessibleName('References');
-  await expect(refs.locator(':scope > summary')).toHaveAccessibleDescription(/established reference values/);
+  await expect(refs.locator(':scope > summary')).toHaveAccessibleName(/^References.*established reference values/);
   if (!methods.length) return;
   await expect(page.locator('[data-search] input')).toBeVisible();
   await expect(page.locator('.hero,[data-saved-links],[data-recent],.upcoming')).toHaveCount(0);
   if (pending) {
     await expect(atlas.locator('#atlas-home-review')).toBeVisible();
-    await expect(atlas.locator(':scope > summary')).toHaveAccessibleDescription(/Not yet clinically reviewed/);
+    await expect(atlas.locator(':scope > summary')).toHaveAccessibleName(
+      /^Measurement Atlas.*Not yet clinically reviewed/,
+    );
   }
   await refs.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
