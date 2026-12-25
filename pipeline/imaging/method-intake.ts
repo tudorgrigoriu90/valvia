@@ -385,6 +385,18 @@ export function methodIntake(
       { role: 'end-diastolic', alternatives: ['13A'] },
       { role: 'end-systolic', alternatives: ['13C'] },
     ];
+  const nativeAv = map.get('av-vmax-adult');
+  if (nativeAv) {
+    nativeAv.exclusions = [
+      'Adult native AS only; prosthetic gradients, stress measures, congenital and paediatric obstruction require separate methods.',
+    ];
+    nativeAv.holds.push(
+      hold(
+        'jet-localisation',
+        'The approved anatomy shows a local axis, not the actual stenotic jet; confirm multiwindow colour-guided alignment and separate other systolic jets.',
+      ),
+    );
+  }
   const pv = map.get('pulmonary-venous-flow-adult');
   if (pv) {
     pv.requiredFrames = [{ role: 'localisation-candidate', alternatives: ['29A'] }];

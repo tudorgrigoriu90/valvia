@@ -10,6 +10,8 @@ export interface DraftComponent {
   edition: string;
 }
 
+const sameScope = (a: unknown, b: unknown): boolean => a === b;
+
 export function validateDraftComponents(raw: unknown, methods: readonly ImagingMethodV2[]): DraftComponent[] {
   if (!Array.isArray(raw)) throw new Error('Invalid derived component links');
   const fields = new Set<string>();
@@ -37,8 +39,8 @@ export function validateDraftComponents(raw: unknown, methods: readonly ImagingM
       !['2D', 'PW', 'CW', 'TDI', 'M-mode', '3D', 'strain', 'colour'].includes(c.technique) ||
       method.technique !== c.technique ||
       method.population !== derived.population ||
-      String(method.route) !== String(derived.route) ||
-      String(method.modality) !== String(derived.modality) ||
+      !sameScope(method.route, derived.route) ||
+      !sameScope(method.modality, derived.modality) ||
       !evidence(derived, c.field) ||
       !evidence(method)
     )
