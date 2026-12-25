@@ -26,7 +26,53 @@ export const REHEARSAL_METHOD_IDS = [
   'ra-size-2d-adult',
   'lv-eccentricity-2d-adult',
   'lv-linear-2d-psax-paediatric',
+  'la-ap-diameter-2d-adult',
+  'tricuspid-annulus-2d-adult',
+  'rv-lv-basal-diameter-adult',
+  'rvot-plax-2d-adult',
+  'rv-s-prime-tdi-adult',
 ] as const;
+
+// Rehearsal candidates added after the initial cohort have exact field, figure
+// and signal obligations, in addition to the generic acquisition-group gate.
+// A paired ratio must not be reduced to the one surviving span.
+const REHEARSAL_COMPLETENESS: Record<
+  string,
+  {
+    fields: readonly string[];
+    figures: readonly { id: string; frame: string; field: string }[];
+    signals: readonly { id: string; field: string }[];
+  }
+> = {
+  'la-ap-diameter-2d-adult': {
+    fields: ['placement', 'end-systolic-phase', 'limits'],
+    figures: [{ id: 'la-ap-01e', frame: '01E', field: 'placement' }],
+    signals: [],
+  },
+  'tricuspid-annulus-2d-adult': {
+    fields: ['placement', 'indexing', 'limits'],
+    figures: [{ id: 'tv-annulus-09a', frame: '09A', field: 'placement' }],
+    signals: [],
+  },
+  'rv-lv-basal-diameter-adult': {
+    fields: ['rv-basal', 'lv-basal', 'ratio', 'limits'],
+    figures: [
+      { id: 'rv-lv-rv-basal-09a', frame: '09A', field: 'rv-basal' },
+      { id: 'rv-lv-lv-basal-09a', frame: '09A', field: 'lv-basal' },
+    ],
+    signals: [],
+  },
+  'rvot-plax-2d-adult': {
+    fields: ['placement', 'quality'],
+    figures: [{ id: 'rvot-plax-ed-01a', frame: '01A', field: 'placement' }],
+    signals: [],
+  },
+  'rv-s-prime-tdi-adult': {
+    fields: ['sample', 'velocity', 'quality'],
+    figures: [{ id: 'tdi-rv-lateral-13a', frame: '13A', field: 'sample' }],
+    signals: [{ id: 'rv-s-prime-peak', field: 'velocity' }],
+  },
+};
 export type RenderFrame = Pick<
   ImagingFrame,
   'id' | 'view' | 'title' | 'state' | 'variant' | 'renderSha256' | 'asset' | 'viewBox'
@@ -320,7 +366,21 @@ export function projectRehearsal(
     const signals = (intake.draftSignals ?? [])
       .filter((s) => s.method === id && fields.filter((x) => x.key === s.evidenceField).length === 1)
       .map(cleanSignal);
+    const obligation = REHEARSAL_COMPLETENESS[id];
+    const missingObligation =
+      obligation &&
+      (!obligation.fields.every((key) => fields.filter((f) => f.key === key).length === 1) ||
+        !obligation.figures.every(
+          (required) =>
+            figures.filter(
+              (f) => f.id === required.id && f.frame === required.frame && f.evidenceField === required.field,
+            ).length === 1,
+        ) ||
+        !obligation.signals.every(
+          (required) => signals.filter((s) => s.id === required.id && s.evidenceField === required.field).length === 1,
+        ));
     if (
+      missingObligation ||
       !fields.length ||
       !m.requiredFrames.length ||
       !m.requiredFrames.every((g) => g.alternatives.some((f) => figures.some((d) => d.frame === f))) ||
@@ -328,7 +388,8 @@ export function projectRehearsal(
     ) {
       withheld.push({
         id,
-        reason: 'Missing sourced fields, exact required acquisition group, or separate analysis diagram',
+        reason:
+          'Missing sourced fields, exact required acquisition group, complete method-specific panels, or separate analysis diagram',
       });
       continue;
     }

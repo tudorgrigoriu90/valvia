@@ -283,3 +283,44 @@ it('only carries an exact pre-existing reviewed reference binding, without widen
   expect(project(occurrence, false)).toEqual([]);
   expect(project(occurrence, true, { ...binding, edition: 'other' })).toEqual([]);
 });
+
+describe('paired candidate rehearsal obligations', () => {
+  const ratioId = 'rv-lv-basal-diameter-adult';
+  const frame09 = { ...frame, id: '09A', view: '09', baseFrame: '09A' };
+  const manifest09: ImagingManifest = {
+    ...manifest,
+    views: [{ id: '09', title: 'Synthetic apical', window: 'Apical', frames: [frame09] }],
+  };
+  const firstFact = method.facts[0];
+  if (!firstFact) throw new Error('Missing synthetic evidence fixture');
+  const ratioMethod: ImagingMethodV2 = {
+    ...method,
+    id: ratioId,
+    candidateViews: ['09'],
+    requiredFrames: [{ role: 'end-diastole', alternatives: ['09A'] }],
+    facts: ['rv-basal', 'lv-basal', 'ratio', 'limits'].map((field) => ({ ...firstFact, field })),
+  };
+  const pair: DraftFigure[] = [
+    { ...figure, id: 'rv-lv-rv-basal-09a', method: ratioId, frame: '09A', evidenceField: 'rv-basal' },
+    { ...figure, id: 'rv-lv-lv-basal-09a', method: ratioId, frame: '09A', evidenceField: 'lv-basal' },
+  ];
+  it('requires both independently sourced same-frame spans and all context fields', () => {
+    const full = { ...intake, methods: [ratioMethod], draftFigures: pair };
+    expect(projectRehearsal(manifest09, full, bundle, [ratioId], baseline).sealed.payload.methods).toHaveLength(1);
+    for (const candidate of [
+      { ...full, draftFigures: pair.slice(0, 1) },
+      { ...full, draftFigures: [pair[0], { ...pair[1], evidenceField: 'rv-basal' }] },
+      { ...full, methods: [{ ...ratioMethod, facts: ratioMethod.facts.filter((f) => f.field !== 'limits') }] },
+      { ...full, draftFigures: [...pair, pair[0]] },
+    ]) {
+      const result = projectRehearsal(manifest09, candidate as Intake, bundle, [ratioId], baseline);
+      expect(result.sealed.payload.methods).toHaveLength(0);
+      expect(result.withheld.map((x) => x.id)).toEqual([ratioId]);
+    }
+  });
+  it('does not silently expand the allowlist to incomplete PW acquisition', () => {
+    expect(() => projectRehearsal(manifest09, intake, bundle, ['rvot-pw-adult'], baseline)).toThrow(
+      'Unexpected rehearsal selection',
+    );
+  });
+});

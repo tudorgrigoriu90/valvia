@@ -119,6 +119,78 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'hcm-max-wall-thickness-adult',
+      'HCM · maximum LV myocardial wall thickness',
+      ['max-lv-wall-thickness'],
+      '2D',
+      ['01', '06', '07', '08', '09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'hcm-lvot-gradient-adult',
+      'HCM · dynamic LV outflow obstruction peak CW gradient',
+      ['lvot-peak-gradient'],
+      'CW',
+      ['01', '10', '12'],
+      true,
+    ),
+    createDraft(
+      'hcm-midventricular-gradient-adult',
+      'HCM · midventricular obstruction CW gradient',
+      ['midventricular-gradient'],
+      'CW',
+      ['09', '11', '12'],
+      true,
+    ),
+    createDraft(
+      'mitral-inflow-respiratory-adult',
+      'Mitral E respiratory variation · spontaneous breathing',
+      ['mitral-e-respiratory-variation'],
+      'PW',
+      ['09'],
+      true,
+    ),
+    createDraft(
+      'tricuspid-inflow-respiratory-adult',
+      'Tricuspid E respiratory variation · spontaneous breathing',
+      ['tricuspid-e-respiratory-variation'],
+      'PW',
+      ['02', '09', '13'],
+      true,
+    ),
+    createDraft(
+      'native-ts-continuity-adult',
+      'Native tricuspid stenosis · continuity valve area',
+      ['tricuspid-valve-area'],
+      'derived',
+      ['02', '09', '13', '05', '10', '12'],
+      false,
+    ),
+    createDraft(
+      'lv-regional-apical-sparing-adult',
+      'LV regional longitudinal strain · relative apical sparing',
+      ['apical-sparing-ratio'],
+      'strain',
+      ['09', '11', '12'],
+      true,
+    ),
+    createDraft(
+      'mitral-e-acceleration-af-adult',
+      'Mitral E peak acceleration rate · atrial fibrillation',
+      ['mitral-e-acceleration-rate'],
+      'PW',
+      ['09'],
+      true,
+    ),
+    createDraft(
+      'lv-e-srivr-adult',
+      'Mitral E / LV isovolumic-relaxation strain rate · transplant',
+      ['e-srivr-ratio'],
+      'derived',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
       'la-ap-diameter-2d-adult',
       'LA anteroposterior diameter · 2D PLAX',
       ['la-diameter'],
@@ -578,7 +650,13 @@ export function methodIntake(
     createDraft(
       'prosthetic-av-cw-adult',
       'Prosthetic aortic valve · CW gradients and timing',
-      ['av-peak-velocity', 'aortic-mean-gradient', 'aortic-peak-gradient', 'prosthetic-acceleration-time'],
+      [
+        'av-peak-velocity',
+        'aortic-mean-gradient',
+        'aortic-peak-gradient',
+        'prosthetic-acceleration-time',
+        'at-et-ratio',
+      ],
       'CW',
       ['10', '12', '24'],
       true,
@@ -612,7 +690,7 @@ export function methodIntake(
     createDraft(
       'prosthetic-av-savr-continuity-adult',
       'Surgical aortic replacement · matched LVOT and continuous-wave continuity',
-      ['prosthetic-eoa', 'av-velocity-ratio'],
+      ['prosthetic-eoa', 'av-velocity-ratio', 'eoa-index'],
       'derived',
       ['01', '10', '12', '24'],
       false,
@@ -621,7 +699,7 @@ export function methodIntake(
     createDraft(
       'prosthetic-av-tavi-continuity-adult',
       'Transcatheter aortic replacement · matched stent and PW site continuity',
-      ['prosthetic-eoa', 'av-velocity-ratio'],
+      ['prosthetic-eoa', 'av-velocity-ratio', 'eoa-index'],
       'derived',
       ['01', '10', '12', '24'],
       false,
@@ -632,7 +710,7 @@ export function methodIntake(
     createDraft(
       'prosthetic-mv-ratio-adult',
       'Prosthetic mitral valve · inflow-to-LVOT ratio and EOA',
-      ['prosthetic-mitral-vti-ratio', 'prosthetic-eoa'],
+      ['prosthetic-mitral-vti-ratio', 'prosthetic-eoa', 'eoa-index'],
       'derived',
       ['01', '09', '10', '12'],
       false,
@@ -895,7 +973,49 @@ export function methodIntake(
     'pericardial-effusion-size-2d-adult':
       'Approved anatomy depicts no clinical effusion. Additional lesion-specific artwork and actual multiwindow end-diastolic evidence required; no measurement drawn over normal pericardium.',
   };
+  const specialScopes: Record<string, string> = {
+    'hcm-max-wall-thickness-adult': 'Adult HCM-oriented TTE, not athletic or paediatric Z-score or CMR model.',
+    'hcm-lvot-gradient-adult':
+      'Adult native dynamic LVOT obstruction only, not valvar AS, MR signal or stress protocol.',
+    'hcm-midventricular-gradient-adult': 'Adult HCM midventricular obstruction only; not SAM-related LVOT obstruction.',
+    'mitral-inflow-respiratory-adult':
+      'Adult native mitral inflow respiratory evaluation in indicated pericardial disease; spontaneous respiration only.',
+    'tricuspid-inflow-respiratory-adult':
+      'Adult native TV pericardial respiratory evaluation; spontaneous respiration only.',
+    'native-ts-continuity-adult':
+      'Adult native TS, suitable matched flow only; prosthetic area and MS pressure half-time separate.',
+    'lv-regional-apical-sparing-adult': 'Adult same-method LV regional longitudinal strain only.',
+    'mitral-e-acceleration-af-adult':
+      'Adult AF special-population method only; not normal E peak velocity or deceleration time.',
+    'lv-e-srivr-adult': 'Adult cardiac transplant special-population method only.',
+  };
+  const specialHolds: Record<string, string> = {
+    'hcm-max-wall-thickness-adult':
+      'Approved anatomy is not a hypertrophied LV. Actual maximal segment, end-diastolic plane and myocardial borders require lesion-specific acquisition and review.',
+    'hcm-lvot-gradient-adult':
+      'No SAM or stenotic flow in normal v4 illustration; exact pathological site and alignment and resting/provoked study conditions remain held.',
+    'hcm-midventricular-gradient-adult':
+      'No pathologic midcavity apposition or jet in approved anatomy; exact localization, timing, complete signal and clinical hemodynamic context require separate review.',
+    'mitral-inflow-respiratory-adult':
+      'No actual simultaneous respiratory trace and matched cardiac cycles. Exact breath transition and rhythmic validity held; no illustrative clinical percent.',
+    'tricuspid-inflow-respiratory-adult':
+      'Actual simultaneous respiratory recording, suitable beat pairs and precise gate needed. Do not mix normal respiratory variation and pericardial disease or clinical thresholds.',
+    'native-ts-continuity-adult':
+      'Actual competent valve stroke volume and native stenotic tricuspid VTI require matched acquisitions and no significant interfering TR/shunt. Source reports competing PHT constants; not choosing one.',
+    'lv-regional-apical-sparing-adult':
+      'No actual tracked cine, segment outputs, vendor or verified segment grouping; no bullseye or result fabricated.',
+    'mitral-e-acceleration-af-adult':
+      '2025 table specifies peak acceleration rate but exact validated slope fitting/selection protocol not established in available source. No synthetic slope, estimate or threshold.',
+    'lv-e-srivr-adult':
+      'Actual time-synchronised three-apical-view strain rate through isovolumic relaxation and valid mitral E recording unavailable; no fake strain-rate trace.',
+  };
   for (const method of additional) {
+    const specialScope = specialScopes[method.id];
+    const specialHold = specialHolds[method.id];
+    if (specialScope && specialHold) {
+      method.exclusions = [specialScope, 'No automatic reference association or clinical value inferred from artwork.'];
+      method.holds.push(hold('specific-acquisition', specialHold));
+    }
     const structuralScope = structuralScopes[method.id];
     const structuralHold = structuralHolds[method.id];
     if (structuralScope && structuralHold) {
