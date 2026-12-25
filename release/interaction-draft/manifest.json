@@ -1,0 +1,3963 @@
+{
+  "payload": {
+    "schemaVersion": 1,
+    "scope": "educational-draft",
+    "clinicalReviewed": false,
+    "baseline": "23da44aa4507c060f187c2456480b0caf18a11f5",
+    "sourceRegisterDigest": "f7eb5aa0a4a54c983582b2c85755c1d21d426042802986b0fc2cabf142b31931",
+    "cards": [
+      {
+        "id": "VI01",
+        "key": "AS+MR",
+        "heading": "AS + MR",
+        "title": "How can a normal total LV stroke volume hide low aortic flow?",
+        "comparison": {
+          "origin": "LV ejects 90 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "MR returns 10 mL",
+              "result": "80 mL crosses AV"
+            },
+            {
+              "id": "B",
+              "step": "MR returns 35 mL",
+              "result": "55 mL crosses AV"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "MR",
+            "target": "AS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Less antegrade ejection can lower aortic peak velocity and mean gradient even at preserved EF. A misidentified MR envelope can instead create a spuriously high aortic velocity. Use colour guidance, timing against ejection, waveform shape and multiple windows. Recheck forward stroke volume index, AVA by LVOT continuity and DVI. A small calculated AVA at low flow still needs adjudication. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9, "
+              },
+              {
+                "text": "S",
+                "source": "S"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " AS/MR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "MR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Greater systolic driving pressure can increase actual regurgitant volume and exaggerate jet area disproportionately. Avoid colour area grading. Identify primary versus ventricular or atrial secondary MR. Integrate VC, EROA when feasible and chamber response. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII.A, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " AS/MR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — With fixed total ejection, more MR leaves less flow across the aortic valve. Check the CW signal separately for MR contamination. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Resolve — Consider CT calcium scoring in discordant calcific AS. In selected reduced-EF low-flow, low-gradient AS, dobutamine stress echo may help, but increased MR can limit forward flow augmentation. An inconclusive test stays inconclusive. Use TEE for mechanism, CMR for unresolved MR. Reassess MR after changes in afterload. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §8.2, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " Table 3 and AS/MR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "G", "S", "E"],
+        "specialist": false
+      },
+      {
+        "id": "VI02",
+        "key": "AS+MS",
+        "heading": "AS + MS",
+        "title": "Can two modest gradients conceal two important obstructions?",
+        "comparison": {
+          "origin": "AS and MS in series",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Forward flow maintained",
+              "result": "Assess both gradients"
+            },
+            {
+              "id": "B",
+              "step": "Forward flow reduced",
+              "result": "Both gradients may fall"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "MS",
+            "target": "AS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Restricted inflow can mask aortic obstruction. Inspect aortic opening and calcification, verify LVOT flow, AVA and DVI, then consider CT if discordant."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "MS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Low output can depress the transmitral gradient too. Abnormal LV compliance undermines PHT. Prefer direct planimetry with 3D alignment when feasible. Distinguish commissural fusion from mitral annular calcification (MAC), where acoustic shadowing and a non-planar orifice limit planimetry."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Check both openings independently. The lower gradient cannot identify the less severe lesion. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/AS, "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Resolve — Two modest gradients do not exclude important tandem obstructions. Relief of MS can increase flow into a severely obstructed LV outflow. Escalate sequencing to the valve team. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9 and §10, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/AS, "
+              },
+              {
+                "text": "B",
+                "source": "B"
+              },
+              {
+                "text": " Table 39.1"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["E", "G", "B"],
+        "specialist": false
+      },
+      {
+        "id": "VI03",
+        "key": "AR+MR",
+        "heading": "AR + MR",
+        "title": "Which aortic volume isolates MR?",
+        "comparison": {
+          "origin": "LV ejects 130 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Subtract 100 mL forward",
+              "result": "MR volume 30 mL"
+            },
+            {
+              "id": "B",
+              "step": "Subtract 75 mL net",
+              "result": "55 mL includes AR"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "AR",
+            "target": "MR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Increased aortic systolic flow invalidates simple mitral-minus-aortic Doppler subtraction for isolated MR. The mitral/aortic VTI ratio can mislead. Assess MR mechanism, VC and properly isolated convergence. LV dilatation may itself drive secondary MR."
+              }
+            ]
+          },
+          {
+            "modifier": "MR",
+            "target": "AR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Excess mitral inflow invalidates the reverse subtraction for AR. LV filling properties can distort AR PHT. Integrate AR morphology, VC, descending aortic flow reversal where interpretable and aortic dimensions."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The 25 mL returning through the aortic valve is incorrectly attributed to MR when net flow is used. See §5. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII.B, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " Fig 7"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Resolve — Both lesions can contribute to LV enlargement. Acute combined regurgitation warrants consideration of endocarditis. For chronic discordance use independent CMR aortic reverse flow and a separate MR volume calculation as in §5. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " AR/MR, "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " §§III–IV and VII"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "E", "G"],
+        "specialist": false
+      },
+      {
+        "id": "VI04",
+        "key": "AR+MS",
+        "heading": "AR + MS",
+        "title": "Why can mitral area look too large?",
+        "comparison": {
+          "origin": "Mitral VTI 50 cm",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Mitral inflow 60 mL",
+              "result": "Reference ratio 1.2 cm²"
+            },
+            {
+              "id": "B",
+              "step": "LVOT volume 90 mL",
+              "result": "Misleading 1.8 cm²"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "AR",
+            "target": "MS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "More rapid diastolic pressure equalisation can shorten mitral PHT, falsely enlarging PHT-derived MVA. Aortic antegrade volume includes recirculated AR, so LVOT-based continuity can also overestimate MVA if isolated AR accompanies MS. Prefer direct 2D/3D planimetry."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "AR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Reduced mitral filling can blunt the expected LV enlargement. A modest LV size cannot exclude important AR. Review VC and aortic anatomy and use direct CMR flow if needed. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/AR, "
+              },
+              {
+                "text": "B",
+                "source": "B"
+              },
+              {
+                "text": " Table 39.1"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — With 30 mL AR and no MR, LVOT volume overstates mitral filling by 50%. The reference ratio illustrates the error. Seek direct planimetry. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/AR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["G", "E", "B"],
+        "specialist": false
+      },
+      {
+        "id": "VI05",
+        "key": "AS+TR",
+        "heading": "AS + TR",
+        "title": "How can the mean aortic gradient fall from 44 to 25 mmHg at unchanged valve area?",
+        "comparison": {
+          "origin": "AS with preserved EF",
+          "paths": [
+            {
+              "id": "A",
+              "step": "80 mL forward",
+              "result": "Mean 44 mmHg"
+            },
+            {
+              "id": "B",
+              "step": "60 mL forward",
+              "result": "Mean 24.8 mmHg"
+            }
+          ]
+        },
+        "extraDiagrams": [
+          {
+            "nodes": [
+              {
+                "id": "TR",
+                "label": "Significant TR"
+              },
+              {
+                "id": "F",
+                "label": "Less effective RV output"
+              },
+              {
+                "id": "D",
+                "label": "RV volume overload"
+              },
+              {
+                "id": "P",
+                "label": "Reduced pulmonary flow"
+              },
+              {
+                "id": "V",
+                "label": "Septal shift can limit LV filling"
+              },
+              {
+                "id": "L",
+                "label": "Lower LV preload"
+              },
+              {
+                "id": "S",
+                "label": "Lower LV forward stroke volume"
+              },
+              {
+                "id": "G",
+                "label": "Lower aortic velocity and gradient"
+              },
+              {
+                "id": "U",
+                "label": "AS severity may be underestimated"
+              }
+            ],
+            "edges": [
+              {
+                "from": "TR",
+                "to": "F"
+              },
+              {
+                "from": "TR",
+                "to": "D"
+              },
+              {
+                "from": "F",
+                "to": "P"
+              },
+              {
+                "from": "D",
+                "to": "V"
+              },
+              {
+                "from": "P",
+                "to": "L"
+              },
+              {
+                "from": "V",
+                "to": "L"
+              },
+              {
+                "from": "L",
+                "to": "S"
+              },
+              {
+                "from": "S",
+                "to": "G"
+              },
+              {
+                "from": "G",
+                "to": "U"
+              }
+            ]
+          }
+        ],
+        "details": [
+          [
+            ["Measurement", "Baseline", "Reduced forward flow"],
+            ["LV forward stroke volume", "80 mL", "60 mL"],
+            ["LVEF", "60%", "60%"],
+            ["Effective aortic valve area", "0.85 cm²", "0.85 cm²"],
+            ["Dimensionless index", "0.22", "0.22"],
+            ["Aortic Vmax", "4.20 m/s", "3.15 m/s"],
+            ["Mean aortic gradient", "44 mmHg", "24.8 mmHg"]
+          ]
+        ],
+        "directions": [
+          {
+            "modifier": "TR",
+            "target": "AS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Reduced effective right-sided output may reduce LV preload and aortic gradient. Verify forward flow and AVA/DVI. Consider CT for discordant calcific AS."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Left-sided filling pressure elevation can contribute to pulmonary and right-heart remodelling. Check for additional MR, atrial dilation, RV tethering and independent tricuspid disease. Review RV function and congestion even when estimated pulmonary pressure is unimpressive."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Significant tricuspid regurgitation can reduce effective pulmonary flow and LV filling. If less blood crosses the aortic valve during ejection, the gradient can fall substantially even when LVEF is preserved."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Why the gradient falls faster than the flow — In this illustration, the entire velocity envelope scales by 60/80 = 0.75. With the simplified Bernoulli relation, each instantaneous gradient scales by 0.75². Averaging over the same ejection period gives 44 × 0.75² = 24.75 mmHg. A 25% reduction in flow produces a 43.75% reduction in mean gradient."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Clinical takeaway — A lower gradient alone cannot establish that the obstruction is less severe. Verify forward stroke volume index, Doppler alignment, valve area and dimensionless index. If severity remains discordant, follow the integrated AS pathway."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Model limits — Hypothetical values. Fixed effective orifice and LVOT areas, ejection duration and waveform shape, negligible proximal velocity and no other significant valve lesion. The same EF is compatible with a smaller LV filling volume. Real flow profiles and valve opening can change. Never infer a specific flow reduction from TR grade or calculate clinical mean gradient from peak velocity."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Sources — "
+              },
+              {
+                "text": "EACVI multiple-valve consensus, Table 1, AS and TR",
+                "href": "https://doi.org/10.1093/ehjci/jeaf026"
+              },
+              {
+                "text": " · "
+              },
+              {
+                "text": "EACVI/ASE AS assessment, mean pressure gradient",
+                "href": "https://www.asecho.org/wp-content/uploads/2017/04/2017ValveStenosisGuideline.pdf"
+              },
+              {
+                "text": ". The calculation illustrates the underlying physics."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "How TR can reduce LV filling · These mechanisms may coexist. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " AS/TR, "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9, derived ventricular interaction"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Resolve — Do not assume TR will regress. Apply the severe-TR pressure caveat in §4. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §§11, 13 and Table 9, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " AS/TR, "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["E", "G", "P", "S"],
+        "specialist": false
+      },
+      {
+        "id": "VI06",
+        "key": "MS+TR",
+        "heading": "MS + TR",
+        "title": "Can TR make a mitral gradient less impressive?",
+        "comparison": {
+          "origin": "MS with TR",
+          "paths": [
+            {
+              "id": "A",
+              "step": "RV delivery maintained",
+              "result": "Check rate and area"
+            },
+            {
+              "id": "B",
+              "step": "RV delivery falls",
+              "result": "Mitral gradient may fall"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TR",
+            "target": "MS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Low forward output may lower the mitral gradient. Altered ventricular interaction can also weaken the PHT estimate. Record rhythm and rate, inspect commissures and obtain direct MVA where feasible."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Pulmonary pressure elevation and right-heart remodelling may generate secondary TR. Look for organic rheumatic restriction and accompanying TS before assigning a secondary mechanism. Review RV function and systemic congestion. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9 and §§10–12, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/TR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — At comparable rate and filling time, reduced mitral flow can mask obstruction. Confirm actual flow before attributing the gradient to TR. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MS/TR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["G", "E"],
+        "specialist": false
+      },
+      {
+        "id": "VI07",
+        "key": "MR+TR",
+        "heading": "MR + TR",
+        "title": "Can LV and RV total volumes agree despite two leaks?",
+        "comparison": {
+          "origin": "Net 65 mL each side",
+          "paths": [
+            {
+              "id": "A",
+              "step": "MR 30 and TR 10 mL",
+              "result": "LV 95 vs RV 75 mL"
+            },
+            {
+              "id": "B",
+              "step": "MR and TR each 30 mL",
+              "result": "Both eject 95 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TR",
+            "target": "MR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Reduced LV filling may reduce measured secondary MR volume. Record loading conditions. Avoid grading MR from a small regurgitant volume alone. Reassess after haemodynamic change."
+              }
+            ]
+          },
+          {
+            "modifier": "MR",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Downstream pulmonary and RV changes may contribute to TR. Also look for parallel atrial functional lesions in AF, ventricular disease or lead interference. Map annular size, leaflet coaptation and biventricular function."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The ventricular difference is MR minus TR. Compare each ventricle with its own semilunar forward volume. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Resolve — Comparing total LV and RV stroke volumes cannot isolate either leak. Quantify each against its own semilunar forward flow if technically valid. Review residual TR after MR intervention. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9 and §13.3.1, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " MR/TR, "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F", "G", "E"],
+        "specialist": false
+      },
+      {
+        "id": "VI08",
+        "key": "AR+TR",
+        "heading": "AR + TR · limited pair-specific evidence",
+        "title": "Which side explains the volume excess?",
+        "comparison": {
+          "origin": "Net output 70 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "AR 25 and TR 10 mL",
+              "result": "LV 95 vs RV 80 mL"
+            },
+            {
+              "id": "B",
+              "step": "AR 25 and TR 35 mL",
+              "result": "LV 95 vs RV 105 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TR",
+            "target": "AR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Interpret LV size and effective output in the context of both ventricles. Use local AR findings and direct aortic reverse flow if echo is inconclusive. No validated pair-specific adjustment to AR grade was identified."
+              }
+            ]
+          },
+          {
+            "modifier": "AR",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Separate left-heart consequences from intrinsic tricuspid disease, atrial remodelling and device effects. RV size alone cannot apportion the burden. Do not isolate AR or TR by total LV minus total RV stroke volume. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "Derived from "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §§7, 11 and Table 9, "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": ". No dedicated AR/TR threshold."
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The LV minus RV difference changes sign while AR stays fixed. Measure aortic reverse flow directly. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F", "G", "P"],
+        "specialist": false
+      },
+      {
+        "id": "VI09",
+        "key": "AS+AR",
+        "heading": "AS + AR · mixed aortic disease",
+        "title": "Can AR raise the aortic gradient at fixed narrowing?",
+        "comparison": {
+          "origin": "Net output 60 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "AR volume 20 mL",
+              "result": "80 mL across AV"
+            },
+            {
+              "id": "B",
+              "step": "AR volume 40 mL",
+              "result": "100 mL across AV"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "AR",
+            "target": "AS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Recirculation increases systolic aortic flow and may raise Vmax and mean gradient relative to the anatomic narrowing. Substantial proximal velocity can further bias the simplified Bernoulli estimate. Check LVOT sampling, AVA and DVI. Review other high-flow causes and serial obstruction."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "AR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "A stiff hypertrophied LV may dilate less and alter diastolic pressure decay. Avoid isolated PHT grading. Check VC, feasible PISA and aortic flow reversal with technical caveats. CMR can help, but turbulent flow may compromise phase-contrast measurements."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — If the entire velocity envelope scales by 1.25, a baseline mean of 24 becomes 37.5 mmHg. Assume fixed area, ejection duration, waveform shape and negligible proximal velocity. The gradient conveys combined burden. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9, "
+              },
+              {
+                "text": "S",
+                "source": "S"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Combined burden — A genuinely high velocity or gradient retains prognostic meaning even when neither component is independently severe. Preserve both grades and show §6. Do not dismiss the gradient as merely flow related or relabel the stenosis severe automatically. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9, §13.3.2 and Recommendation Table 12, "
+              },
+              {
+                "text": "S",
+                "source": "S"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " Table 4, "
+              },
+              {
+                "text": "O",
+                "source": "O"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["G", "S", "A", "M", "O"],
+        "specialist": false
+      },
+      {
+        "id": "VI10",
+        "key": "MS+MR",
+        "heading": "MS + MR · mixed mitral disease",
+        "title": "Why can mitral continuity area look too small?",
+        "comparison": {
+          "origin": "Mitral VTI 60 cm",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Mitral inflow 90 mL",
+              "result": "Reference ratio 1.5 cm²"
+            },
+            {
+              "id": "B",
+              "step": "LVOT volume 60 mL",
+              "result": "Misleading 1.0 cm²"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "MR",
+            "target": "MS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Recirculation raises transmitral flow and can raise the mean gradient at a given area. With significant MR alone as the additional lesion, LVOT stroke volume divided by mitral VTI can underestimate MVA. Compliance changes weaken PHT. Prefer direct planimetry if the orifice can be defined."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "MR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "A high mitral VTI can mimic a regurgitant signal in flow ratios. Calcium may obscure the jet. Use multiple views, morphology, VC and technically adequate convergence. Consider TEE."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — With MR of 30 mL and no AR, substituting LVOT volume misses the recirculated volume. Use direct planimetry where feasible. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " T9, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Combined burden — Show mean gradient with rate and rhythm, MVA, mechanism, LA response, AF and pulmonary consequences. Do not use a mitral calcium score as a severity substitute. Keep rheumatic and degenerative pathways separate. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Tables 8–9, §13.3.3, "
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " mixed mitral section and Table 4, "
+              },
+              {
+                "text": "B",
+                "source": "B"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["G", "F", "M", "B"],
+        "specialist": false
+      },
+      {
+        "id": "VI11",
+        "key": "TS+TR",
+        "heading": "TS + TR · specialist context",
+        "title": "Can TR raise the tricuspid inflow gradient?",
+        "comparison": {
+          "origin": "Net flow 60 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "TR volume 10 mL",
+              "result": "TV inflow 70 mL"
+            },
+            {
+              "id": "B",
+              "step": "TR volume 35 mL",
+              "result": "TV inflow 95 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TR",
+            "target": "TS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Increased diastolic recirculation can elevate the inflow gradient. Interpret at a documented heart rate, rhythm and respiratory phase. Review multiple cycles, leaflet restriction and subvalvular anatomy. Avoid simple continuity area estimates with significant TR."
+              }
+            ]
+          },
+          {
+            "modifier": "TS",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Restricted filling and abnormal RA pressure complicate interpretation of the jet and chamber response. Describe systolic coaptation, VC where feasible, venous findings and right-heart function together. Examine the pulmonary valve if carcinoid is suspected. No combined score. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §§11–12, "
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " mixed tricuspid section and Table 4, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " right-sided section. Flow direction derived."
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — At similar rate and filling duration, additional inflow can raise the gradient despite unchanged narrowing. Review respiration and anatomy. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " Table 4, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["M", "F", "G", "E"],
+        "specialist": true
+      },
+      {
+        "id": "VI12",
+        "key": "PS+PR",
+        "heading": "PS + PR · specialist context",
+        "title": "Can PR increase a pulmonary stenosis gradient?",
+        "comparison": {
+          "origin": "Net flow 60 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "PR volume 10 mL",
+              "result": "PV forward 70 mL"
+            },
+            {
+              "id": "B",
+              "step": "PR volume 30 mL",
+              "result": "PV forward 90 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "PS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "High antegrade volume can increase velocity across a residual obstruction. Localise the narrowing with PW and anatomy before CW measurement. Review proximal velocity."
+              }
+            ]
+          },
+          {
+            "modifier": "PS",
+            "target": "PR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "RV pressure load and compliance influence diastolic pressure decay. Assess PR with colour and spectral findings, branch pulmonary artery flow and RV response. Consider CMR for volumes and flow. Distinguish valvar disease from conduit, subvalvar or branch stenosis. Route repaired congenital disease to ACHD. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " mixed pulmonary section and Table 4, "
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VI–VII"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Higher ejection flow may increase Doppler velocity. Localise the narrowing and review proximal velocity before grading. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " Table 17, "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "H", "M", "R"],
+        "specialist": true
+      },
+      {
+        "id": "VI13",
+        "key": "TR+PS",
+        "heading": "PS + TR · pressure interpretation",
+        "title": "What does a fast TR jet measure in PS?",
+        "comparison": {
+          "origin": "TR 4 m/s and RAP 10 mmHg",
+          "paths": [
+            {
+              "id": "A",
+              "step": "RV–RA difference 64 mmHg",
+              "result": "RVSP 74 mmHg"
+            },
+            {
+              "id": "B",
+              "step": "Pulmonary obstruction",
+              "result": "PASP remains unknown"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PS",
+            "target": "TR",
+            "qualification": "assessment",
+            "parts": [
+              {
+                "text": "TR velocity reflects the RV–RA pressure difference. A high velocity may reflect RV obstruction and does not grade TR. Never equate RV systolic pressure with pulmonary artery systolic pressure here."
+              }
+            ]
+          },
+          {
+            "modifier": "TR",
+            "target": "PS",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "Low effective antegrade flow can make a Doppler gradient less impressive. Localise obstruction and integrate anatomy, RV pressure load and function. No automatic subtraction of separately acquired peak gradients. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": " RVSP and RVOT sections, "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": " §5.1.5, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " right-sided section. Low-flow caution derived."
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — 4 × 4² + 10 estimates RV systolic pressure given a reliable signal and RA pressure estimate. PS prevents direct conversion to pulmonary artery systolic pressure. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": " RVSP"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["R", "P", "E"],
+        "specialist": true
+      },
+      {
+        "id": "VI14",
+        "key": "TR+PR",
+        "heading": "PR + TR · volume interpretation",
+        "title": "Which pulmonary volume isolates TR?",
+        "comparison": {
+          "origin": "RV ejects 120 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Subtract 90 mL forward",
+              "result": "TR volume 30 mL"
+            },
+            {
+              "id": "B",
+              "step": "Subtract 70 mL net",
+              "result": "50 mL includes PR"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "TR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "RV and annular enlargement can contribute to TR. Check for additional structural causes of malcoaptation. Inspect both valves in suspected carcinoid."
+              }
+            ]
+          },
+          {
+            "modifier": "TR",
+            "target": "PR",
+            "qualification": "",
+            "parts": [
+              {
+                "text": "RV dilatation reflects both volume loads. Measure pulmonary reverse flow separately and review TR alongside RV volumes and function. Do not assign all RV enlargement to PR or import repaired-tetralogy intervention cut-offs. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " tricuspid/pulmonary section, "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VI–VII, "
+              },
+              {
+                "text": "M",
+                "source": "M"
+              },
+              {
+                "text": " mixed pulmonary section"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The 20 mL of PR explains the difference. Check pulmonary reverse flow separately. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F", "E", "M"],
+        "specialist": true
+      },
+      {
+        "id": "VI15",
+        "key": "AS+TS",
+        "heading": "AS + TS",
+        "title": "Can TS limit aortic flow?",
+        "comparison": {
+          "origin": "Tricuspid inflow restriction",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Output preserved",
+              "result": "No assumed AS bias"
+            },
+            {
+              "id": "B",
+              "step": "LV filling falls",
+              "result": "AS gradient may fall"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "AS",
+            "qualification": "[I, T, G]",
+            "parts": [
+              {
+                "text": "Inflow restriction that reduces effective RV output may lower LV filling and aortic ejection flow. A modest aortic gradient may then conceal important AS. Check measured flow and apply the AS review above. TS alone does not invalidate LVOT-to-aortic continuity."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "TS",
+            "qualification": "[I, S09]",
+            "parts": [
+              {
+                "text": "If AS restricts systemic output, low venous return may also blunt tricuspid inflow gradients. Look for restricted leaflet opening, RA enlargement and accompanying TR. High RA pressure alone cannot establish TS."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Check LVOT stroke volume before invoking a low-flow mechanism. The diagnosis of TS alone cannot predict a gradient change. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "T",
+                "source": "T"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §8"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["I", "T", "G", "S09"],
+        "specialist": false
+      },
+      {
+        "id": "VI16",
+        "key": "AR+TS",
+        "heading": "AR + TS",
+        "title": "Does more AR mean more tricuspid inflow?",
+        "comparison": {
+          "origin": "Net flow 65 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "AR volume 15 mL",
+              "result": "LVOT volume 80 mL"
+            },
+            {
+              "id": "B",
+              "step": "AR volume 40 mL",
+              "result": "LVOT volume 105 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "AR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "Usually little direct change in AR assessment. An underfilled right ventricle does not establish mild AR. Review aortic morphology, vena contracta, aortic flow reversal and independent reverse flow when needed."
+              }
+            ]
+          },
+          {
+            "modifier": "AR",
+            "target": "TS",
+            "qualification": "[I, F, T]",
+            "parts": [
+              {
+                "text": "The portion of LV ejection that returns through the aortic valve does not traverse the tricuspid valve. A large LVOT stroke volume cannot be assumed to drive a high TS gradient. Interpret tricuspid inflow locally."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — In both examples 65 mL crosses the tricuspid valve. Aortic recirculation stays on the left side. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "T",
+                "source": "T"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["F", "T", "A", "I"],
+        "specialist": false
+      },
+      {
+        "id": "VI17",
+        "key": "MS+TS",
+        "heading": "MS + TS",
+        "title": "Can TS and MS mask each other?",
+        "comparison": {
+          "origin": "Two inflow obstructions",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Forward flow falls",
+              "result": "Both gradients may fall"
+            },
+            {
+              "id": "B",
+              "step": "Additional TR develops",
+              "result": "TV inflow may rise"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "MS",
+            "qualification": "[I, T, S09, G]",
+            "parts": [
+              {
+                "text": "Restricted RV filling may reduce pulmonary venous return and lower the transmitral gradient at a given mitral area. Inspect commissures and obtain anatomically aligned planimetry where feasible."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "TS",
+            "qualification": "[I, T, S09]",
+            "parts": [
+              {
+                "text": "If MS limits forward output, TS may also generate a modest gradient. Concomitant TR can increase tricuspid inflow and pull the gradient in the opposite direction. Examine both valves for rheumatic disease and record rate, rhythm and respiratory variation."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The second branch adds TR. Compare gradients at a documented rate and inspect both valves for rheumatic involvement. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "T",
+                "source": "T"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "S09",
+                "source": "S09"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Clinical emphasis — The rheumatic association is well established. The magnitude of mutual gradient reduction is not predictable from the pair."
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["I", "T", "S09", "G"],
+        "specialist": false
+      },
+      {
+        "id": "VI18",
+        "key": "MR+TS",
+        "heading": "MR + TS",
+        "title": "Does large mitral inflow imply high flow across TS?",
+        "comparison": {
+          "origin": "Net flow 60 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "MR volume 15 mL",
+              "result": "MV inflow 75 mL"
+            },
+            {
+              "id": "B",
+              "step": "MR volume 40 mL",
+              "result": "MV inflow 100 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "MR",
+            "qualification": "[A, I]",
+            "parts": [
+              {
+                "text": "Little direct interference is expected. If LV filling changes substantially, reassess load-sensitive secondary MR using mechanism and local measures. No fixed change in MR grade follows from TS."
+              }
+            ]
+          },
+          {
+            "modifier": "MR",
+            "target": "TS",
+            "qualification": "[I, F, T]",
+            "parts": [
+              {
+                "text": "Large transmitral flow includes recirculated MR. It cannot establish high right-sided inflow. Review tricuspid morphology, mean gradient and additional TR before attributing congestion to TS."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Tricuspid inflow stays 60 mL in both cases without TR or a shunt. Assess TS locally. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " Table 17, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F", "I", "T"],
+        "specialist": false
+      },
+      {
+        "id": "VI19",
+        "key": "AS+PS",
+        "heading": "AS + PS",
+        "title": "Can outflow obstruction on either side affect the other?",
+        "comparison": {
+          "origin": "AS and PS",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Output preserved",
+              "result": "Grade each locally"
+            },
+            {
+              "id": "B",
+              "step": "Output falls",
+              "result": "Both gradients may fall"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PS",
+            "target": "AS",
+            "qualification": "[I, H, G]",
+            "parts": [
+              {
+                "text": "If RV forward flow falls, LV preload may fall and aortic Doppler gradients may underestimate obstruction. Establish LV flow independently. Compensated PS need not reduce output."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "PS",
+            "qualification": "[I, H]",
+            "parts": [
+              {
+                "text": "Low output can also attenuate the pulmonary gradient. Verify RV contractile function and localise the obstruction. The two valves are separated by a vascular bed. Never add their peak gradients. Apply "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Check both outflow tracts and RV function. Never add gradients across separate circulations. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §8"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["I", "H", "G", "R"],
+        "specialist": false
+      },
+      {
+        "id": "VI20",
+        "key": "AR+PS",
+        "heading": "AR + PS",
+        "title": "Does a high aortic volume imply a high PS gradient?",
+        "comparison": {
+          "origin": "Net flow 70 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "AR volume 10 mL",
+              "result": "LVOT volume 80 mL"
+            },
+            {
+              "id": "B",
+              "step": "AR volume 35 mL",
+              "result": "LVOT volume 105 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PS",
+            "target": "AR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "Usually little direct effect on AR. Preserve lesion-specific AR assessment. Check any use of pulmonary flow as a reference for turbulence, sample position, additional PR and shunting."
+              }
+            ]
+          },
+          {
+            "modifier": "AR",
+            "target": "PS",
+            "qualification": "[I, F, H]",
+            "parts": [
+              {
+                "text": "Increased LVOT systolic volume due to AR does not imply increased pulmonary forward flow. Assess RVOT and valve velocities locally. Apply "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " before attributing high RV pressure to left-sided disease."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Pulmonary systolic flow remains 70 mL without PR or a shunt. Measure the RV outflow directly. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["F", "H", "A", "I", "R"],
+        "specialist": false
+      },
+      {
+        "id": "VI21",
+        "key": "MS+PS",
+        "heading": "MS + PS",
+        "title": "Is high RV pressure explained by MS?",
+        "comparison": {
+          "origin": "MS with raised RVSP",
+          "paths": [
+            {
+              "id": "A",
+              "step": "Outflow obstruction excluded",
+              "result": "RVSP can estimate PASP"
+            },
+            {
+              "id": "B",
+              "step": "PS confirmed",
+              "result": "PASP still unresolved"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PS",
+            "target": "MS",
+            "qualification": "[I, G, H]",
+            "parts": [
+              {
+                "text": "If effective pulmonary flow falls, the transmitral gradient may be low despite important MS. Review MVA, valve anatomy and measured flow."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "PS",
+            "qualification": "[I, H, R]",
+            "parts": [
+              {
+                "text": "Reduced net output may reduce the PS gradient. MS may also raise downstream PA pressure. An elevated RV systolic pressure alone cannot separate pulmonary vascular or venous hypertension from obstruction. Verify the level of narrowing and assess pulmonary haemodynamics independently when consequential."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — The first branch is a comparator without obstruction. MS-related PH can coexist with PS. Distinguish pulmonary pressure from RV pressure. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["R", "P", "H", "I", "G"],
+        "specialist": false
+      },
+      {
+        "id": "VI22",
+        "key": "MR+PS",
+        "heading": "MR + PS",
+        "title": "Can RVSP be used as evidence of PH in MR?",
+        "comparison": {
+          "origin": "TR jet 4 m/s",
+          "paths": [
+            {
+              "id": "A",
+              "step": "RA pressure 10 mmHg",
+              "result": "RVSP 74 mmHg"
+            },
+            {
+              "id": "B",
+              "step": "PS present",
+              "result": "PASP cannot be inferred"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PS",
+            "target": "MR",
+            "qualification": "[A, R]",
+            "parts": [
+              {
+                "text": "Usually little direct effect on local MR measurements. The major pitfall is attributing elevated RV systolic pressure to MR-related PH without accounting for PS. Do not feed RV systolic pressure into a pulmonary pressure criterion."
+              }
+            ]
+          },
+          {
+            "modifier": "MR",
+            "target": "PS",
+            "qualification": "[I, H, F]",
+            "parts": [
+              {
+                "text": "Substantial LV ejection into the LA may coexist with low net output. Review measured pulmonary flow and RV function before accepting a low PS gradient. Mitral inflow is unsuitable as an unqualified reference for effective output."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — A measurable TR jet is used as a pressure signal. Even with a valid RVSP of 74 mmHg, do not use that value as an MR-related pulmonary pressure criterion. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["R", "P", "A", "I", "H", "F"],
+        "specialist": false
+      },
+      {
+        "id": "VI23",
+        "key": "AS+PR",
+        "heading": "AS + PR",
+        "title": "Does a large pulmonary stroke volume protect against low-flow AS?",
+        "comparison": {
+          "origin": "PV forward 100 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "PR volume 20 mL",
+              "result": "Net output 80 mL"
+            },
+            {
+              "id": "B",
+              "step": "PR volume 45 mL",
+              "result": "Net output 55 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "AS",
+            "qualification": "[I, C, G]",
+            "parts": [
+              {
+                "text": "If RV volume overload and dysfunction compromise LV filling, transaortic flow may fall. Confirm this on LVOT Doppler. Isolated PR with maintained net output does not warrant a low-flow label."
+              }
+            ]
+          },
+          {
+            "modifier": "AS",
+            "target": "PR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "Little direct influence is expected unless pulmonary pressure rises. When PH is present, assess pulmonary valve structure, PA size and RV response. Avoid grading PR from colour extent alone."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — With no shunt or AR, net pulmonary output matches LVOT volume at steady state. Confirm actual LV flow. The examples do not predict the response to PR. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "C",
+                "source": "C"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["F", "I", "C", "G", "A"],
+        "specialist": false
+      },
+      {
+        "id": "VI24",
+        "key": "AR+PR",
+        "heading": "AR + PR",
+        "title": "Can two leaking valves produce a stroke-volume difference of zero?",
+        "comparison": {
+          "origin": "Net output 70 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "AR 30 and PR 20 mL",
+              "result": "Forward difference 10 mL"
+            },
+            {
+              "id": "B",
+              "step": "AR and PR each 30 mL",
+              "result": "Forward difference zero"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [
+          [
+            ["Volume per beat", "Unequal leaks", "Equal leaks"],
+            ["Net output", "70 mL", "70 mL"],
+            ["Aortic regurgitant volume", "30 mL", "30 mL"],
+            ["Pulmonary regurgitant volume", "20 mL", "30 mL"],
+            ["Aortic systolic forward volume", "100 mL", "100 mL"],
+            ["Pulmonary systolic forward volume", "90 mL", "100 mL"],
+            ["Aortic minus pulmonary forward volume", "10 mL", "0 mL"]
+          ]
+        ],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "AR",
+            "qualification": "[A, F]",
+            "parts": [
+              {
+                "text": "Direct AR signs generally remain interpretable. Pulmonary systolic forward volume includes pulmonary recirculation, so it cannot substitute for net output in simple AR subtraction."
+              }
+            ]
+          },
+          {
+            "modifier": "AR",
+            "target": "PR",
+            "qualification": "[A, F]",
+            "parts": [
+              {
+                "text": "Little direct influence unless PH develops. Aortic systolic flow likewise includes aortic recirculation. Measure each reverse volume separately where feasible."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "What cancels out? Each forward volume includes the same net output plus the volume that leaks back through that valve. Subtraction leaves AR volume minus PR volume. In the equal-leak case both valves leak 30 mL per beat, yet subtraction gives zero."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Clinical takeaway — Use independent valve-specific assessment, including direct reverse-flow measurements by CMR where appropriate. This example assumes steady state, comparable beats, accurate measurements and no shunt."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Source — "
+              },
+              {
+                "text": "ASE/SCMR native regurgitation recommendations, Section VII",
+                "href": "https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf#page=59"
+              },
+              {
+                "text": ". Values are illustrative applications of flow conservation."
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F"],
+        "specialist": false
+      },
+      {
+        "id": "VI25",
+        "key": "MS+PR",
+        "heading": "MS + PR",
+        "title": "How can pulmonary pressure change the appearance of PR?",
+        "comparison": {
+          "origin": "MS with PR",
+          "paths": [
+            {
+              "id": "A",
+              "step": "PA pressure stable",
+              "result": "Assess PR locally"
+            },
+            {
+              "id": "B",
+              "step": "PA pressure rises",
+              "result": "PR jet may enlarge"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "MS",
+            "qualification": "[I, C, G]",
+            "parts": [
+              {
+                "text": "High pulmonary systolic flow can coexist with modest net pulmonary delivery. Only if transmitral flow is low should a low-flow explanation for a modest mitral gradient be invoked. Review direct MVA and rate."
+              }
+            ]
+          },
+          {
+            "modifier": "MS",
+            "target": "PR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "Raised LA pressure may lead to PH, increasing the pulmonary diastolic driving pressure and potentially increasing both PR volume and jet extent. Consider secondary PR and assess pulmonary valve anatomy. A pressure-driven change can be real even without a new leaflet lesion."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — With a larger PA–RV diastolic pressure difference, regurgitant volume may also rise. Check mechanism and RV response before attributing change to leaflet damage. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " Table 17, rows MS and PR"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "I", "C", "G"],
+        "specialist": false
+      },
+      {
+        "id": "VI26",
+        "key": "MR+PR",
+        "heading": "MR + PR",
+        "title": "Can PR hide MR in a ventricular subtraction?",
+        "comparison": {
+          "origin": "Net flow 70 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "MR 25 and PR 10 mL",
+              "result": "LV 95 vs RV 80 mL"
+            },
+            {
+              "id": "B",
+              "step": "MR and PR each 25 mL",
+              "result": "Both eject 95 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "PR",
+            "target": "MR",
+            "qualification": "[A, F]",
+            "parts": [
+              {
+                "text": "Little direct effect on MR signs. Pulmonary systolic flow is unsuitable as net systemic output. With suitable CMR acquisitions and no other LV ejection pathway, LV total stroke volume minus aortic systolic forward volume still isolates MR."
+              }
+            ]
+          },
+          {
+            "modifier": "MR",
+            "target": "PR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "MR-related PH may increase PR volume and colour extent. Evaluate pressure, pulmonary annulus, RV remodelling and intrinsic leaflet pathology."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — LV total minus RV total is zero in the second case. LV total minus systolic aortic forward volume still gives 25 mL. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["A", "F"],
+        "specialist": false
+      },
+      {
+        "id": "VI27",
+        "key": "TS+PS",
+        "heading": "TS + PS",
+        "title": "Can two low right-sided gradients reassure?",
+        "comparison": {
+          "origin": "TS and PS",
+          "paths": [
+            {
+              "id": "A",
+              "step": "RV filling limited",
+              "result": "PS gradient may fall"
+            },
+            {
+              "id": "B",
+              "step": "RV output limited",
+              "result": "TS gradient may fall"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "PS",
+            "qualification": "[I, T, H]",
+            "parts": [
+              {
+                "text": "Reduced RV filling can reduce antegrade ejection and mask outflow obstruction. Map the RVOT with pulsed Doppler and inspect pulmonary leaflet excursion. Check RV function and any PR."
+              }
+            ]
+          },
+          {
+            "modifier": "PS",
+            "target": "TS",
+            "qualification": "[I, S09, H]",
+            "parts": [
+              {
+                "text": "Low effective output may attenuate the tricuspid gradient. RV diastolic abnormalities complicate pressure-decay interpretation. Evaluate tricuspid anatomy, respiration and concomitant TR. Apply "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Verify flow, anatomic restriction and RV function before grading either lesion. Review coexisting regurgitation. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "T",
+                "source": "T"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Context — Inspect both valves for thickening, retraction, restricted motion and associated regurgitation when carcinoid disease is clinically plausible. The pair alone does not identify aetiology. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["I", "T", "H", "S09", "R", "E"],
+        "specialist": true
+      },
+      {
+        "id": "VI28",
+        "key": "TS+PR",
+        "heading": "TS + PR",
+        "title": "Which volume crosses the tricuspid valve?",
+        "comparison": {
+          "origin": "Net output 60 mL",
+          "paths": [
+            {
+              "id": "A",
+              "step": "TV inflow 60 mL",
+              "result": "True inflow reference"
+            },
+            {
+              "id": "B",
+              "step": "PR adds 30 mL",
+              "result": "PV forward 90 mL"
+            }
+          ]
+        },
+        "extraDiagrams": [],
+        "details": [],
+        "directions": [
+          {
+            "modifier": "TS",
+            "target": "PR",
+            "qualification": "[A]",
+            "parts": [
+              {
+                "text": "Direct effects on PR are generally limited. Evaluate reverse pulmonary flow and RV loading. Neither a large RV nor a small tricuspid gradient quantifies PR."
+              }
+            ]
+          },
+          {
+            "modifier": "PR",
+            "target": "TS",
+            "qualification": "[I, F, S09]",
+            "parts": [
+              {
+                "text": "RV filling comes from the RA and the pulmonary artery. The returning pulmonary volume bypasses the tricuspid orifice. Using pulmonary antegrade stroke volume as the numerator for tricuspid continuity area may overestimate area when PR is significant and TR absent. With additional TR the net bias is uncertain. Avoid that substitution."
+              }
+            ]
+          }
+        ],
+        "explanation": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Interpretation — Substituting 90 for 60 at fixed tricuspid VTI inflates the area estimate by 50%. This demonstrates bias only. Additional TR changes the result. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "S09",
+                "source": "S09"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ],
+        "sourceKeys": ["F", "S09", "A", "I"],
+        "specialist": true
+      }
+    ],
+    "shared": [
+      {
+        "heading": "2. Shared clinical assessment",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Use this once above the pair details. These are review prompts, not data fields required of the reader."
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "Step"
+                  }
+                ],
+                [
+                  {
+                    "text": "What to establish"
+                  }
+                ],
+                [
+                  {
+                    "text": "Why it matters"
+                  }
+                ],
+                [
+                  {
+                    "text": "Evidence"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Context"
+                  }
+                ],
+                [
+                  {
+                    "text": "Symptoms and change from baseline, BP, heart rate, rhythm, loading state, therapy and exam setting. Compare like conditions and representative beats, especially in AF."
+                  }
+                ],
+                [
+                  {
+                    "text": "Sedation, decongestion and irregular cycles can alter gradients and secondary regurgitation."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §§6, 9, 13 · A II, VII · S"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Mechanism"
+                  }
+                ],
+                [
+                  {
+                    "text": "Image every valve. Describe leaflet motion, calcification, commissures, annular change, tethering, prolapse, device interaction and aortic dimensions where relevant."
+                  }
+                ],
+                [
+                  {
+                    "text": "Distinguish shared pathology from secondary effects. A secondary lesion may persist after the first lesion is treated."
+                  }
+                ],
+                [
+                  {
+                    "text": "E Tables 1–3 · G §§9–13"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Flow"
+                  }
+                ],
+                [
+                  {
+                    "text": "Separate total ventricular stroke volume, antegrade flow across a specified valve and net effective output. Check LVOT diameter, PW sample position and Doppler alignment in multiple windows."
+                  }
+                ],
+                [
+                  {
+                    "text": "A regurgitant ventricle can eject a large volume while effective output is low. Gradients reflect flow as well as orifice size."
+                  }
+                ],
+                [
+                  {
+                    "text": "S · A VII · B Box 39.1"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Local measures"
+                  }
+                ],
+                [
+                  {
+                    "text": "Compare morphology with complementary Doppler measures. Document conflicting or technically unusable signs."
+                  }
+                ],
+                [
+                  {
+                    "text": "Two indices sharing a tracing or assumption are correlated. Never use majority voting."
+                  }
+                ],
+                [
+                  {
+                    "text": "G Table 9 · E Table 1 · A VII"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Consequences"
+                  }
+                ],
+                [
+                  {
+                    "text": "Review indexed LV volumes, systolic function, LA and RA size, RV size/function, venous congestion and probability of pulmonary hypertension (PH). Use serial change."
+                  }
+                ],
+                [
+                  {
+                    "text": "Remodelling may reflect both lesions or be masked. EF is load dependent. Strain can add context without a universal intervention threshold."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §§11, 13 · E Tables 1, 3 · P §5.1.5"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Resolve the question"
+                  }
+                ],
+                [
+                  {
+                    "text": "TEE/TOE for mechanism or 3D planimetry, CT for calcific AS or anatomy, CMR for ventricular volumes and lesion-specific flows. Selected supervised functional testing for unclear symptoms when safe."
+                  }
+                ],
+                [
+                  {
+                    "text": "Choose the test for the uncertainty. If pulmonary haemodynamics determine intervention, review the indication for right heart catheterisation."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §§8, 11, 13.2 · E Table 3 · P"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Method vocabulary. CW and PW denote continuous- and pulsed-wave Doppler. VTI is velocity–time integral. AVA and MVA are aortic and mitral valve area. DVI is the dimensionless velocity index. PHT is pressure half-time. VC is vena contracta, EROA effective regurgitant orifice area, PISA proximal isovelocity surface area. CMR is cardiovascular magnetic resonance. TEE and TOE refer to the same examination."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "3. Pair catalogue",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "IDs are permanent search and test keys. Arrows below run from the modifier to the target. A dash in a source table cannot establish absence of interaction. Each source key resolves in §9. “Derived” marks a physiological inference or conservative product safeguard, without a guideline recommendation class."
+              }
+            ]
+          },
+          {
+            "kind": "heading",
+            "parts": [
+              {
+                "text": "Evidence and model assumptions"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " in VI15–28 without a section number denotes direct, directional advice from ASE Table 17 about a *regurgitant target*. Read the modifying lesion down the left and the target across the top. That table cannot establish the reverse effect on a stenosis."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": " ["
+              },
+              {
+                "text": "I",
+                "source": "I"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " denotes a physiological inference from the sources alongside it. Show the condition in the same sentence as the possible consequence. No direction of change should be assigned solely because two diagnoses coexist."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": " ["
+              },
+              {
+                "text": "C",
+                "source": "C"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " denotes evidence in repaired tetralogy of Fallot. It supports a possible mechanism, with limited transfer to acquired disease. Route repaired congenital anatomy to ACHD."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": " ["
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " denotes a flow-conservation check derived from ASE VII. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": " is a pressure interpretation rule. These can matter even when direct valve interaction is small."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "AS, MS, TS and PS denote aortic, mitral, tricuspid and pulmonary stenosis. AR, MR, TR and PR denote regurgitation at the corresponding valves. RVOT and LVOT are the ventricular outflow tracts. PH means pulmonary hypertension. PA means pulmonary artery."
+              }
+            ]
+          },
+          {
+            "kind": "heading",
+            "parts": [
+              {
+                "text": "Shared checks"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Flow across the target matters. Verify forward stroke volume, heart rate, rhythm, loading conditions and Doppler quality. At steady state without shunting, net systemic and pulmonary outputs agree. Antegrade volumes across individual valves may differ substantially. Low effective output does not guarantee low flow across a valve with recirculation. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "F",
+                "source": "F"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "For AS, review multi-window velocities, mean gradient, LVOT stroke volume index, continuity area and dimensionless index. Apply the existing discordant AS pathway, including CT calcium scoring where appropriate. For MS, report the mean gradient with rate and rhythm, and seek direct planimetry when feasible. For calcific disease document shadowing and the limitations of planimetry. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §§8, 10, 13"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "For TS, demonstrate structural restriction and review inflow over respiration and multiple beats. ASE advises averaging at least five beats in rheumatic TS. Inspect for coexisting TR. For PS, localise obstruction and assess RV function and actual antegrade flow before interpreting peak velocity. Serial obstruction complicates the gradient. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "T",
+                "source": "T"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "H",
+                "source": "H"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "S09",
+                "source": "S09"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "For PR, evaluate valve anatomy, PA dimensions, jet origin and width, spectral signal, branch PA diastolic reversal and RV response. Pressure decay depends on both PA and RV diastolic physiology. Use CMR for independent pulmonary forward/reverse flow and RV volumes when echo is inconclusive. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " §VI"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "For any PS, TR-derived RV systolic pressure cannot be labelled PA systolic pressure. A high RV pressure may reflect obstruction. PH may also coexist. If pulmonary haemodynamics determine management and non-invasive data remain uncertain, seek specialist assessment. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "R",
+                "source": "R"
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "P",
+                "source": "P"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Worked examples are hypothetical. All volumes are mL per beat. Unless explicitly varied, assume stable comparable beats, no shunt, no additional leaks and technically valid measurements. Branches comparing different states illustrate the stated conditions only. They are original teaching examples derived from the cited principles. Never convert them into patient-specific predictions. Show this assumption line with each example in the product. AV, MV, TV and PV mean aortic, mitral, tricuspid and pulmonary valves. RAP is right atrial pressure, RVSP right ventricular systolic pressure and PASP pulmonary artery systolic pressure."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "4. How to choose the next measurement",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "These method limits apply across cards. Each warning explains what remains usable."
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "Method"
+                  }
+                ],
+                [
+                  {
+                    "text": "When to qualify or withhold the inference"
+                  }
+                ],
+                [
+                  {
+                    "text": "Cross-check"
+                  }
+                ],
+                [
+                  {
+                    "text": "Source"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Aortic CW"
+                  }
+                ],
+                [
+                  {
+                    "text": "Wrong jet, poor alignment or unlocalised serial obstruction makes the gradient unusable for isolated AS. Low or high flow changes interpretation of a correctly acquired signal."
+                  }
+                ],
+                [
+                  {
+                    "text": "Map PW acceleration and CW windows. With appreciable proximal velocity, review the full velocity difference for instantaneous gradients. Never calculate mean gradient from mean velocity or subtract two peak gradients to correct the mean."
+                  }
+                ],
+                [
+                  {
+                    "text": "S velocity and pressure gradient, G Table 9"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "AVA and DVI"
+                  }
+                ],
+                [
+                  {
+                    "text": "MR or AR alone does not break LVOT-to-aortic systolic flow continuity. Low flow can still limit opening. Both indices share Doppler errors."
+                  }
+                ],
+                [
+                  {
+                    "text": "Verify diameter for AVA, PW position and matched VTIs for both. DVI avoids the diameter term."
+                  }
+                ],
+                [
+                  {
+                    "text": "S, G Table 9"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Mitral continuity area"
+                  }
+                ],
+                [
+                  {
+                    "text": "With significant MR or AR, aortic forward flow is an unsuitable surrogate for transmitral filling. Opposing errors may cancel by chance."
+                  }
+                ],
+                [
+                  {
+                    "text": "Planimetry at the limiting orifice when technically feasible. Document uncertainty in MAC."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §§10, 13 and Table 9"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Pressure half-time"
+                  }
+                ],
+                [
+                  {
+                    "text": "Pressure decay depends on chamber pressures and compliance. Keep mitral PHT and AR PHT distinct."
+                  }
+                ],
+                [
+                  {
+                    "text": "Direct MVA for MS, local regurgitation measures and independent flows for AR."
+                  }
+                ],
+                [
+                  {
+                    "text": "G Table 9, E Table 1"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "VC and PISA"
+                  }
+                ],
+                [
+                  {
+                    "text": "Multiple jets, poor resolution, non-circular orifices, constrained convergence or non-holosystolic MR can invalidate simple single-frame assumptions. Do not add VC widths."
+                  }
+                ],
+                [
+                  {
+                    "text": "Check timing and geometry. Consider 3D VC area, TEE or CMR with suitable expertise."
+                  }
+                ],
+                [
+                  {
+                    "text": "A II–IV, VII · E AR/MR"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "RV pressure"
+                  }
+                ],
+                [
+                  {
+                    "text": "In severe TR, rapid pressure equalisation or a deficient envelope may give false reassurance. In outflow obstruction, RV pressure is not pulmonary artery pressure."
+                  }
+                ],
+                [
+                  {
+                    "text": "Check envelope quality, RA pressure uncertainty and other PH signs. G §11 recommends invasive haemodynamics in TR intervention candidates."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §11, P §5.1.5, R"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "5. Flow definitions and numerical checks",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Worked examples and engineering checks. Use mL/beat. Assume stable comparable cycles, adequate acquisitions, no shunt, no additional ventricular flow path and no material unaccounted flow between measurement planes. Use positive magnitudes for reverse volumes. Do not mix studies, modalities or loading states in a subtraction. Reject ambiguous “aortic SV” fields. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII.B, "
+              },
+              {
+                "text": "E",
+                "source": "E"
+              },
+              {
+                "text": " Fig 7, "
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 9"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "Identifier"
+                  }
+                ],
+                [
+                  {
+                    "text": "Meaning"
+                  }
+                ],
+                [
+                  {
+                    "text": "Example"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "LV_total"
+                  }
+                ],
+                [
+                  {
+                    "text": "LV end-diastolic minus end-systolic volume"
+                  }
+                ],
+                [
+                  {
+                    "text": "130"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Ao_forward"
+                  }
+                ],
+                [
+                  {
+                    "text": "Systolic antegrade aortic volume"
+                  }
+                ],
+                [
+                  {
+                    "text": "100"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Ao_reverse"
+                  }
+                ],
+                [
+                  {
+                    "text": "Diastolic reverse volume, representing AR here"
+                  }
+                ],
+                [
+                  {
+                    "text": "25"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Ao_net"
+                  }
+                ],
+                [
+                  {
+                    "text": "Ao_forward − Ao_reverse"
+                  }
+                ],
+                [
+                  {
+                    "text": "75"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "MV_in"
+                  }
+                ],
+                [
+                  {
+                    "text": "Diastolic transmitral inflow"
+                  }
+                ],
+                [
+                  {
+                    "text": "105"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "MR_volume"
+                  }
+                ],
+                [
+                  {
+                    "text": "LV_total − Ao_forward"
+                  }
+                ],
+                [
+                  {
+                    "text": "30"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Independent check — LV_total − Ao_net − Ao_reverse gives 30. Subtracting net flow alone gives 55, which contains both leaks. Subtracting reverse volume again after using forward flow gives 5. Neither represents MR."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Why the Doppler shortcut fails — MV_in − Ao_forward gives 5, the difference between the two leaks. With equal leaks it gives zero. This does not invalidate LVOT-to-aortic continuity for AVA."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Denominator matters — ASE VII describes MR fraction in concomitant AR using MR volume divided by (LV_total − Ao_reverse), here 30/105 or 28.6%. Preserve the method label. No interchangeable RF thresholds, automatic grading or generic fraction calculator. E Fig 7 uses a potentially ambiguous aortic stroke-volume label. The three-term expression requires net aortic volume in that position. Use the explicit ASE forward-flow formulation above."
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Right heart — Under equivalent assumptions, RV_total minus pulmonary systolic forward volume isolates TR. Pulmonary net flow would include PR in the difference. If RV_total is 120, pulmonary forward 90 and reverse 20, TR is 30, not 50. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "item",
+            "parts": [
+              {
+                "text": "Quality gate — Check flow plane, aliasing, phase offset, turbulence, segmentation and cycle matching. Negative regurgitant volumes require reconciliation. Never clamp them to zero. A missing reverse-flow value is unknown. A generic LV–RV stroke-volume difference is unsafe with multiple leaks. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "A",
+                "source": "A"
+              },
+              {
+                "text": " VII, derived safeguards"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "6. Guideline context for the reader",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Render as reference text with source and population always visible. These statements are separate from the imaging cards. No automatic intervention output."
+              }
+            ]
+          },
+          {
+            "kind": "heading",
+            "parts": [
+              {
+                "text": "Mixed moderate AS and moderate AR"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Both components must be established as moderate by integrated review. Confirm valid aortic ejection data and assess competing explanations. The following are ESC/EACTS 2025 intervention recommendations, not definitions of isolated severe AS. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §13.3.2, Recommendation Table 12 and EHJ p. 4709"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "Clinical context"
+                  }
+                ],
+                [
+                  {
+                    "text": "Additional criteria"
+                  }
+                ],
+                [
+                  {
+                    "text": "Recommendation"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Symptomatic"
+                  }
+                ],
+                [
+                  {
+                    "text": "Mean aortic gradient ≥40 mmHg or Vmax ≥4.0 m/s"
+                  }
+                ],
+                [
+                  {
+                    "text": "Intervention recommended, I B"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Asymptomatic"
+                  }
+                ],
+                [
+                  {
+                    "text": "Vmax ≥4.0 m/s and LVEF <50%, with LV impairment not explained by another cardiac disease"
+                  }
+                ],
+                [
+                  {
+                    "text": "Intervention recommended, I C"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Do not substitute mean gradient for velocity in the asymptomatic row. Unknown symptoms are not equivalent to absent symptoms. Below these thresholds, investigate discordance, symptoms and cardiac damage individually. A four-centre observational study included 527 people with moderate mixed disease and found adverse mortality associations with symptoms or reduced EF. It does not establish treatment benefit or expand either row. "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "O",
+                "source": "O"
+              },
+              {
+                "text": "]"
+              }
+            ]
+          },
+          {
+            "kind": "heading",
+            "parts": [
+              {
+                "text": "Mixed mitral disease"
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "For MVA ≤1.5 cm², use the MS assessment pathway "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §13.3.3"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": ". Interpret borderline measurements with morphology, flow, heart rate and measurement quality. Above 1.5 cm² with moderate MR, valve replacement evaluation may be appropriate depending on symptoms, anatomy, gradient and damage such as LA enlargement, AF or PH. This is narrative guidance. More than mild MR is a contraindication to percutaneous mitral commissurotomy in rheumatic MS "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " Table 8"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": ". Never infer suitability from area alone."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "*Source note.* EHJ §13.3.3 uses ≤1.5 cm² in the reviewed PDF and the parallel EJCTS HTML displays <1.5 cm². Follow the EHJ wording. No special software branch."
+              }
+            ]
+          },
+          {
+            "kind": "heading",
+            "parts": [
+              {
+                "text": "Concomitant procedures and reassessment"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "text": "Context"
+                  }
+                ],
+                [
+                  {
+                    "text": "Reference summary"
+                  }
+                ],
+                [
+                  {
+                    "text": "Authority"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Already undergoing surgery for another valve"
+                  }
+                ],
+                [
+                  {
+                    "text": "Severe AS warrants surgical AVR, severe AR warrants aortic valve surgery and severe MR warrants mitral surgery (each I C). Consider surgical AVR for moderate AS (IIa C). Retain the normal-flow definition and individual assessment in footnote d when linking."
+                  }
+                ],
+                [
+                  {
+                    "text": "G Recommendation Table 11"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Left-sided valve surgery"
+                  }
+                ],
+                [
+                  {
+                    "text": "Concomitant tricuspid surgery for severe primary or secondary TR (I B). Consider concomitant repair for moderate primary or secondary TR (IIa B). Refer separately to the selected mild secondary TR subgroup and to TS guidance."
+                  }
+                ],
+                [
+                  {
+                    "text": "G Recommendation Tables 9–10"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "text": "Transcatheter strategy"
+                  }
+                ],
+                [
+                  {
+                    "text": "Experienced Heart Valve Centre review. A staged approach often addresses the aortic lesion first, then mitral and tricuspid disease as appropriate. For combined secondary MR/TR, reassessment under changed loading is often around three months after the first intervention."
+                  }
+                ],
+                [
+                  {
+                    "text": "G §13.3.1, narrative"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "parts": [
+              {
+                "text": "Do not transpose surgical recommendations to TAVI or TEER. Mechanism, procedural risk, optimisation of heart failure treatment and response to the first procedure matter. Earlier evaluation may be necessary if clinical status changes. Follow-up frequency is individualised "
+              },
+              {
+                "text": " ["
+              },
+              {
+                "text": "G",
+                "source": "G"
+              },
+              {
+                "text": " §13.4"
+              },
+              {
+                "text": "]"
+              },
+              {
+                "text": "."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "digest": "6ad0e1c35b39ef4aa4e26fffabe3b1dc034574c8ac089d7c718f9af49adf5b39"
+}

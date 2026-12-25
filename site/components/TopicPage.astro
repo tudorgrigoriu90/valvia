@@ -1,4 +1,5 @@
 ---
+import { isEducationalInteractionRelease } from '../lib/educational-interactions';
 /** A topic page (TS-04.2.2, TS-04.7.2): category or leaf with its blocks. */
 import type { LoadedTopic } from '../../core/content/types';
 import AlgorithmReference from './AlgorithmReference.astro';
@@ -498,7 +499,11 @@ const reference = {
     {topic.id === 'multiple-and-mixed-valve-disease' && (
       <nav class="see-also" aria-label="Related development feature" data-pagefind-ignore>
         <h2>Valve Interaction Explorer</h2>
-        <p>Under development · No clinical interaction entries yet.</p>
+        <p>
+          {isEducationalInteractionRelease()
+            ? 'Educational preview · Not yet clinically reviewed.'
+            : 'Under development · No clinical interaction entries yet.'}
+        </p>
         <a href={withBase(base, 'valve-interaction-explorer/')}>Open Valve Interaction Explorer</a>
       </nav>
     )}

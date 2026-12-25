@@ -1,14 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import ValveExplorer from '../components/ValveExplorer.astro';
+import EducationalValveExplorer from '../components/EducationalValveExplorer.astro';
+import { educationalInteractions } from '../lib/educational-interactions';
 import PrivateValveExplorer from '../components/PrivateValveExplorer.astro';
 import { isPrivateImaging } from '../lib/private-imaging';
 import { withBase } from '../../core/site/base-path';
+const educational = educationalInteractions();
 ---
 
 <Base
   title="Valve Interaction Explorer"
-  description="Under development: educational framework for directional valve lesion interactions."
+  description={
+    educational
+      ? 'Educational draft: worked comparisons for directional valve lesion interactions.'
+      : 'Under development: educational framework for directional valve lesion interactions.'
+  }
+  ownReviewBanner={!!educational}
   noindex
 >
   <article data-pagefind-ignore="all">
@@ -17,6 +25,12 @@ import { withBase } from '../../core/site/base-path';
     </nav>
     <h1>Valve Interaction Explorer</h1>
     <p class="lead">How does one valve lesion affect the assessment of another?</p>
-    {isPrivateImaging() ? <PrivateValveExplorer /> : <ValveExplorer instance="page" />}
+    {isPrivateImaging() ? (
+      <PrivateValveExplorer />
+    ) : educational ? (
+      <EducationalValveExplorer draft={educational} />
+    ) : (
+      <ValveExplorer instance="page" />
+    )}
   </article>
 </Base>

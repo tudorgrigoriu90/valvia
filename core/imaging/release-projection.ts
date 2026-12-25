@@ -223,7 +223,7 @@ const cleanFigure = (f: DraftFigure): DraftFigure => ({
   mark: cleanMark(f.mark),
   status: 'draft',
 });
-const cleanSignal = (s: DraftSignal): DraftSignal => ({
+export const cleanSignal = (s: DraftSignal): DraftSignal => ({
   id: s.id,
   method: s.method,
   title: s.title,

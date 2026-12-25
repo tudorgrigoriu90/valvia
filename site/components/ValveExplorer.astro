@@ -1,5 +1,6 @@
 ---
 import { LESIONS } from '../../core/interactions/model';
+import { isEducationalInteractionRelease } from '../lib/educational-interactions';
 import { interactionPayload } from '../lib/interactions';
 import { withBase } from '../../core/site/base-path';
 import { DEVELOPMENT_ICONS } from '../lib/development-icons';
@@ -11,12 +12,14 @@ const base = import.meta.env.BASE_URL;
 const route = withBase(base, 'valve-interaction-explorer/');
 const reference = withBase(base, 'valvular-heart-disease/multiple-and-mixed-valve-disease/');
 const data = interactionPayload();
+const educational = isEducationalInteractionRelease();
 ---
 
 <section
   class="valve-explorer"
   data-valve-explorer={instance}
   data-explorer-route={route}
+  data-educational-available={educational ? 'true' : undefined}
   data-explorer-records={JSON.stringify(data)}
   data-pagefind-ignore="all"
   aria-labelledby={'explorer-title-' + instance}
@@ -24,8 +27,12 @@ const data = interactionPayload();
   <h2 id={'explorer-title-' + instance} class="visually-hidden">
     Valve interaction selection
   </h2>
-  <p class="development-badge">Under development</p>
-  <p>No clinical interaction entries are available yet. Use published references separately.</p>
+  <p class="development-badge">{educational ? 'Not yet clinically reviewed' : 'Under development'}</p>
+  <p>
+    {educational
+      ? 'Educational preview: 28 illustrated pairs, 56 directional comparisons. Open the full explorer to view both paths and their limitations.'
+      : 'No clinical interaction entries are available yet. Use published references separately.'}
+  </p>
   <div class="explorer-legend" aria-hidden="true">
     {LESIONS.map(([id, , letter, type]) => (
       <span>

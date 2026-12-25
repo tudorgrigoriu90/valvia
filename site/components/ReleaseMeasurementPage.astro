@@ -1,4 +1,5 @@
 ---
+import { analysisEducation } from '../lib/analysis-education';
 import Base from '../layouts/Base.astro';
 import ReviewBanner from './ReviewBanner.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
@@ -12,6 +13,7 @@ interface Props {
 }
 const { release, method } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const analysis = analysisEducation();
 const atlas = (id?: string) => withBase(base, 'measurement-atlas/' + (id ? id + '/' : ''));
 const frames = new Map(release.views.flatMap((v) => v.frames.map((f) => [f.id, f] as const)));
 const viewUrl = (frame: string) =>
@@ -182,6 +184,14 @@ const viewUrl = (frame: string) =>
             </ul>
           </section>
         ))}
+        {analysis && (
+          <p>
+            <a class="ux-button" href={withBase(base, 'measurement-atlas/analysis/')}>
+              Signal analysis previews · {analysis.groups.length} topics
+            </a>{' '}
+            · Educational analysis-only collection; incomplete acquisition methods remain withheld.
+          </p>
+        )}
         <p>
           <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
             Echo by View educational preview

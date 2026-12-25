@@ -1,0 +1,46 @@
+---
+import type { EducationalBlock } from '../../core/interactions/educational-draft';
+import Inline from './EducationalInteractionInline.astro';
+interface Props {
+  blocks: EducationalBlock[];
+}
+const { blocks } = Astro.props;
+---
+
+<div class="interaction-text">
+  {blocks.map((b) =>
+    b.kind === 'table' ? (
+      <table>
+        <thead>
+          <tr>
+            {b.rows[0]?.map((c) => (
+              <th scope="col">
+                <Inline parts={c} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {b.rows.slice(1).map((r) => (
+            <tr>
+              {r.map((c) => (
+                <td>
+                  <Inline parts={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : b.kind === 'heading' ? (
+      <h4>
+        <Inline parts={b.parts} />
+      </h4>
+    ) : (
+      <p>
+        {b.kind === 'item' ? '• ' : ''}
+        <Inline parts={b.parts} />
+      </p>
+    ),
+  )}
+</div>

@@ -1,0 +1,471 @@
+---
+import ReviewBanner from './ReviewBanner.astro';
+import EducationalInteractionText from './EducationalInteractionText.astro';
+import EducationalInteractionInline from './EducationalInteractionInline.astro';
+import { LESIONS } from '../../core/interactions/model';
+import { SOURCE_REGISTER, type EducationalPayload } from '../../core/interactions/educational-draft';
+import { withBase } from '../../core/site/base-path';
+interface Props {
+  draft: EducationalPayload;
+}
+const { draft } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const reference = (path: string) => withBase(base, path);
+const relation = reference('valvular-heart-disease/multiple-and-mixed-valve-disease/');
+const pairUrl = (key: string) => reference('valve-interaction-explorer/') + '?lesions=' + key.replace('+', ',');
+const sharedChecks = draft.shared.find((s) => s.heading.startsWith('3.'))?.blocks ?? [];
+const msShared = sharedChecks.filter((b) => b.kind !== 'table' && b.parts.some((p) => p.text.includes('For AS')));
+const guideline = draft.shared.find((s) => s.heading.startsWith('6.'))?.blocks ?? [];
+const mm = guideline.findIndex(
+  (b) => b.kind === 'heading' && b.parts.map((p) => p.text).join('') === 'Mixed mitral disease',
+);
+const mixedMitral =
+  mm < 0
+    ? []
+    : guideline.slice(mm + 1).slice(
+        0,
+        guideline.slice(mm + 1).findIndex((b) => b.kind === 'heading'),
+      );
+---
+
+<section data-educational-explorer data-pagefind-ignore="all">
+  <ReviewBanner scope="interactions" />
+  <p>
+    Educational draft; not yet clinically reviewed. Adult native disease in a stable haemodynamic setting. A selected
+    lesion is a topic of interest, not evidence of severity. Do not apply these worked comparisons to a patient.
+  </p>
+  <p>
+    <strong>Scope and safety:</strong> acute deterioration or suspected acute severe regurgitation requires urgent
+    clinical assessment. Chronic examples are not acute decision pathways. Prostheses, repair, congenital anatomy,
+    shunts and serial or dynamic obstruction require dedicated evaluation.
+  </p>
+  <nav class="dedicated-pathways" aria-label="Dedicated clinical references">
+    <a href={relation}>Related reference: Multiple and mixed valve disease</a>
+    <a href={reference('aortic-disease/acute-aortic-syndromes/')}>Acute aortic syndromes</a>
+    <a href={reference('valvular-heart-disease/infective-endocarditis/')}>Endocarditis</a>
+    <a href={reference('prosthetic-valves-and-valve-interventions/')}>Prosthetic and repaired valves</a>
+    <a href={reference('adult-congenital-heart-disease/')}>Adult congenital heart disease</a>
+  </nav>
+  <p>
+    <strong>Worked examples:</strong> Hypothetical comparisons only. Volumes are mL per beat; unless varied, assume
+    stable comparable cycles, no shunt, no additional leaks and technically valid measurements. Do not combine examples
+    or calculate patient-specific effects.
+  </p>
+  <details>
+    <summary>Shared clinical assessment and method cautions</summary>
+    {draft.shared
+      .filter((s) => s.heading.startsWith('2.') || s.heading.startsWith('4.'))
+      .map((s) => (
+        <section>
+          <h3>{s.heading}</h3>
+          <EducationalInteractionText blocks={s.blocks} />
+        </section>
+      ))}
+  </details>
+  <fieldset class="lesions">
+    <legend>Choose two or more valve lesions</legend>
+    {LESIONS.map(([id, name]) => (
+      <label>
+        <input type="checkbox" data-lesion={id} value={id} /> {id} · {name}
+      </label>
+    ))}
+  </fieldset>
+  <p role="status" data-pair-status></p>
+  <div data-pair-options aria-label="Selected pairs" class="pair-options"></div>
+  <section data-selection-warnings hidden aria-label="Warnings for complete selection">
+    <h3>Selected pair cautions (educational drafts)</h3>
+    <p>Do not combine effects or infer severity from these selections.</p>
+    <ul data-warning-list></ul>
+  </section>
+  <button type="button" class="ux-button" data-pair-reset>
+    Reset selection
+  </button>
+  <details>
+    <summary>Browse all 28 pairs</summary>
+    <ul class="pair-catalogue">
+      {draft.cards.map((card) => (
+        <li>
+          <a href={pairUrl(card.key)}>
+            {card.heading} · {card.id}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+  {draft.cards.map((card) => (
+    <article data-pair-card={card.key} data-pair-id={card.id} hidden={card.id !== 'VI05'}>
+      <h2>
+        {card.heading} · {card.id}
+      </h2>
+      <p data-demo-label hidden={card.id !== 'VI05'}>
+        Teaching demonstration · fixed hypothetical comparison
+      </p>
+      <h3>{card.title}</h3>
+      {card.specialist && (
+        <p class="specialist-note">
+          <strong>Specialist context.</strong> Acquired native disease only; repaired congenital anatomy requires
+          separate evaluation.
+        </p>
+      )}
+      <p class="example-limits">
+        Fixed hypothetical example; do not infer severity or patient-specific quantities. All volumes are mL per beat;
+        assume stable, comparable cycles, no shunts or additional leaks unless stated.
+      </p>
+      <div class="branch-controls" aria-label="Comparison focus">
+        <button data-path="both" aria-pressed="true">
+          Both paths
+        </button>
+        <button data-path="A" aria-pressed="false">
+          Path A
+        </button>
+        <button data-path="B" aria-pressed="false">
+          Path B
+        </button>
+      </div>
+      <p data-path-status role="status">
+        Both paths visible.
+      </p>
+      <div class="comparison" aria-label="Worked comparison schematic" aria-hidden="true">
+        <div class="origin">{card.comparison.origin}</div>
+        <svg viewBox="0 0 100 18" preserveAspectRatio="none" width="100%" height="24" aria-hidden="true">
+          <path d="M50 0V6H25V18 M50 6H75V18" fill="none" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <div class="paths">
+          {card.comparison.paths.map((p) => (
+            <div data-branch={p.id} class="path-node">
+              <strong>Path {p.id}</strong>
+              <p>{p.step}</p>
+              <p aria-hidden="true">↓</p>
+              <p>{p.result}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <table>
+        <caption>Both paths — {card.comparison.origin}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Path</th>
+            <th scope="col">Condition</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {card.comparison.paths.map((p) => (
+            <tr data-branch={p.id}>
+              <th scope="row">{p.id}</th>
+              <td>{p.step}</td>
+              <td>{p.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {card.details.map((rows) => (
+        <table>
+          <caption>Detailed fixed comparison</caption>
+          <thead>
+            <tr>
+              {rows[0]?.map((cell) => (
+                <th scope="col">{cell}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(1).map((row) => (
+              <tr>
+                {row.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+      {card.extraDiagrams.map((diagram) => (
+        <section>
+          <h3>Additional mechanism</h3>
+          <ul>
+            {diagram.edges.map((edge) => (
+              <li>
+                {diagram.nodes.find((n) => n.id === edge.from)?.label} →{' '}
+                {diagram.nodes.find((n) => n.id === edge.to)?.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section aria-label="Worked example interpretation and limitations">
+        <h3>Interpretation, limitations and source context</h3>
+        <EducationalInteractionText blocks={card.explanation} />
+      </section>
+      {card.key.split('+').includes('MS') && (
+        <section aria-label="Shared mitral acquisition caution">
+          <h3>Shared acquisition cautions</h3>
+          <EducationalInteractionText blocks={msShared} />
+        </section>
+      )}
+      {card.id === 'VI10' && (
+        <details open>
+          <summary>Guideline context · mixed mitral disease (separate from comparison)</summary>
+          <EducationalInteractionText blocks={mixedMitral} />
+        </details>
+      )}
+      <h3>Assess each lesion</h3>
+      <div class="branch-controls" aria-label="Directional focus">
+        {card.directions.map((d) => (
+          <button type="button" data-target={d.target} aria-pressed="false">
+            Assess {d.target}
+          </button>
+        ))}
+      </div>
+      {card.directions.map((d) => (
+        <section data-direction={d.target}>
+          <h4>
+            {d.modifier} → {d.target} {d.qualification}
+          </h4>
+          <p>
+            <EducationalInteractionInline parts={d.parts} />
+          </p>
+        </section>
+      ))}
+      <section aria-label="Sources for this pair">
+        <h3>Sources and evidence context</h3>
+        <ul>
+          {card.sourceKeys.map((key) => (
+            <li>
+              <a href={'#interaction-source-' + key}>{SOURCE_REGISTER[key].title}</a> · {SOURCE_REGISTER[key].role}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  ))}
+  <section>
+    <h2>Combined burden and when findings disagree</h2>
+    <p>
+      Assess each lesion independently alongside measured flow, symptoms and chamber response. Do not combine examples,
+      average grades, subtract gradients or cancel warnings.
+    </p>
+    <details>
+      <summary>Shared flow definitions, checks and method caveats</summary>
+      {draft.shared
+        .filter((s) => s.heading.startsWith('3.') || s.heading.startsWith('4.') || s.heading.startsWith('5.'))
+        .map((s) => (
+          <section>
+            <h3>{s.heading}</h3>
+            <EducationalInteractionText blocks={s.blocks} />
+          </section>
+        ))}
+    </details>
+  </section>
+  <section>
+    <h2>Guideline context</h2>
+    <details>
+      <summary>Published guideline text and caveats (educational reference only)</summary>
+      {draft.shared
+        .filter((s) => s.heading.startsWith('6.'))
+        .map((s) => (
+          <EducationalInteractionText blocks={s.blocks} />
+        ))}
+    </details>
+    <p>
+      There is no automatic intervention or severity output. Clinical decisions require original guideline verification
+      and assessment.
+    </p>
+  </section>
+  <section id="interaction-sources">
+    <h2>Source register</h2>
+    <p>
+      Evidence roles distinguish recommendations, consensus, observational research and derived illustrations. No
+      clinical validation is implied.
+    </p>
+    <ul>
+      {Object.entries(SOURCE_REGISTER).map(([key, source]) => (
+        <li id={'interaction-source-' + key}>
+          <strong>
+            {key} ·{' '}
+            {'url' in source ? (
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.title}
+              </a>
+            ) : (
+              source.title
+            )}
+          </strong>{' '}
+          · {source.role}. {source.locator}
+        </li>
+      ))}
+    </ul>
+    <p>
+      Correction notices:{' '}
+      <a href="https://doi.org/10.1093/eurheartj/ehag625" target="_blank" rel="noopener noreferrer">
+        2025 ESC/EACTS guideline correction
+      </a>
+      ;{' '}
+      <a href="https://doi.org/10.1093/ehjci/jeaf075" target="_blank" rel="noopener noreferrer">
+        EACVI consensus correction
+      </a>
+      .
+    </p>
+  </section>
+  <noscript>
+    Choose a pair through the interactive viewer with JavaScript enabled. The default illustrative pair, assumptions and
+    sources remain readable.
+  </noscript>
+</section>
+<script>
+  import '../scripts/educational-valve-explorer';
+</script>
+<style is:inline>
+  [data-educational-explorer] .lesions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.5rem;
+  }
+  [data-educational-explorer] .lesions label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  [data-educational-explorer] .pair-options,
+  [data-educational-explorer] .branch-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.6rem;
+  }
+  [data-educational-explorer] .pair-options button,
+  [data-educational-explorer] .branch-controls button {
+    min-height: 44px;
+    font: inherit;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.65rem;
+  }
+  [data-educational-explorer] .pair-options button[aria-pressed='true'],
+  [data-educational-explorer] .branch-controls button[aria-pressed='true'] {
+    border: 2px solid var(--color-accent);
+    font-weight: bold;
+  }
+  [data-educational-explorer] .comparison {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-block: 0.75rem;
+  }
+  [data-educational-explorer] .origin,
+  [data-educational-explorer] .path-node {
+    padding: 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  [data-educational-explorer] .origin {
+    max-width: 22rem;
+    margin: auto;
+  }
+  [data-educational-explorer] .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  [data-educational-explorer] .path-node p {
+    margin-block: 0.4rem;
+  }
+  [data-educational-explorer] [data-highlight='true'] {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    font-weight: 650;
+  }
+  [data-educational-explorer] [data-branch] {
+    transition: none;
+  }
+  [data-educational-explorer] table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-block: 0.75rem;
+  }
+  [data-educational-explorer] th,
+  [data-educational-explorer] td {
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.4rem;
+    text-align: left;
+  }
+  [data-educational-explorer] article[hidden] {
+    display: none;
+  }
+  @media (max-width: 350px) {
+    [data-educational-explorer] .paths {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    [data-educational-explorer] .lesions,
+    [data-educational-explorer] .pair-options,
+    [data-educational-explorer] .branch-controls,
+    [data-educational-explorer] [data-pair-reset] {
+      display: none;
+    }
+    [data-educational-explorer] [data-highlight='true'] {
+      outline: 0;
+      font-weight: normal;
+    }
+  }
+
+  [data-educational-explorer] .interaction-text {
+    overflow-wrap: anywhere;
+  }
+  [data-educational-explorer] .interaction-text table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  [data-educational-explorer] td,
+  [data-educational-explorer] th {
+    padding: 0.35rem;
+    border-bottom: 1px solid currentColor;
+  }
+  [data-educational-explorer] .interaction-text p {
+    margin-block: 0.65rem;
+  }
+  [data-educational-explorer] .dedicated-pathways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  [data-educational-explorer] .dedicated-pathways a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-educational-explorer] .pair-catalogue {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.3rem;
+  }
+  [data-educational-explorer] .pair-catalogue a {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-educational-explorer] .example-limits,
+  .specialist-note {
+    padding: 0.6rem;
+    border-inline-start: 3px solid var(--color-accent);
+  }
+  [data-educational-explorer] h2,
+  [data-educational-explorer] h3,
+  [data-educational-explorer] h4 {
+    overflow-wrap: anywhere;
+  }
+</style>

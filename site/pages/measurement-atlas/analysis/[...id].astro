@@ -1,0 +1,102 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ReviewBanner from '../../../components/ReviewBanner.astro';
+import DraftSignalFigure from '../../../components/DraftSignalFigure.astro';
+import { analysisEducation } from '../../../lib/analysis-education';
+import { withBase } from '../../../../core/site/base-path';
+import type { AnalysisPayload, AnalysisGroup } from '../../../../core/imaging/analysis-education';
+export function getStaticPaths() {
+  const release = analysisEducation();
+  return release
+    ? [
+        { params: { id: undefined }, props: { release, group: undefined } },
+        ...release.groups.map((group) => ({ params: { id: group.id }, props: { release, group } })),
+      ]
+    : [];
+}
+interface Props {
+  release: AnalysisPayload;
+  group: AnalysisGroup | undefined;
+}
+const { release, group } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = (id?: string) => withBase(base, 'measurement-atlas/analysis/' + (id ? id + '/' : ''));
+---
+
+<Base title={group ? group.title + ' · Signal analysis preview' : 'Signal analysis previews'} noindex ownReviewBanner>
+  <article data-signal-education data-pagefind-ignore="all">
+    <ReviewBanner scope="atlas" />
+    <nav aria-label="Breadcrumb">
+      <a href={withBase(base, '/')}>Home</a> › <a href={withBase(base, 'measurement-atlas/')}>Measurement Atlas</a> ›{' '}
+      <a href={path()}>Signal analysis previews</a>
+    </nav>
+    <h1>{group?.title ?? 'Signal analysis previews'}</h1>
+    <p>
+      <strong>Analysis only · Adult TTE · Not clinically reviewed.</strong> Original, uncalibrated teaching schematics,
+      not patient recordings. These are not complete acquisition methods. Exact acquisition views, jet localisation,
+      measurement placement or reference associations may remain withheld. Do not apply a schematic to a patient or
+      infer disease grades or thresholds.
+    </p>
+    {group ? (
+      <section data-analysis-group={group.id}>
+        <p>
+          {group.technique} · {group.panels.length} signal analysis {group.panels.length === 1 ? 'panel' : 'panels'}
+        </p>
+        {group.panels.map(({ signal, guidance }) => (
+          <section class="signal-panel">
+            <h2>{signal.title}</h2>
+            <DraftSignalFigure signal={signal} rehearsal />
+            <p>
+              {guidance.text}
+              {guidance.unit ? ' · ' + guidance.unit : ''}
+            </p>
+            <ul>
+              {guidance.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.title} · {s.edition}
+                  </a>{' '}
+                  · {s.locator}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p>
+          <a class="ux-button" href={path() + '#analysis-' + group.id}>
+            Back to signal analysis previews
+          </a>
+        </p>
+      </section>
+    ) : (
+      <section aria-label="Educational analysis-only collection">
+        <p>
+          {release.groups.length} topics with {release.groups.reduce((n, g) => n + g.panels.length, 0)} source-specific
+          analysis panels. The illustrated acquisition method collection remains separate.
+        </p>
+        <ul class="topic-list">
+          {release.groups.map((g) => (
+            <li>
+              <a class="topic-card" id={'analysis-' + g.id} href={path(g.id)}>
+                <span class="topic-list__title">{g.title}</span>
+                <span class="topic-list__preview">
+                  {g.technique} · {g.panels.length} {g.panels.length === 1 ? 'panel' : 'panels'}
+                </span>
+                <span class="topic-list__meta">Analysis only · Not yet clinically reviewed</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .signal-panel {
+    margin: 1rem 0;
+    padding: 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+  }
+</style>

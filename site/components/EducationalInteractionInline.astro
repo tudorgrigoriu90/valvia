@@ -1,0 +1,21 @@
+---
+import { SOURCE_REGISTER, type EducationalInline } from '../../core/interactions/educational-draft';
+interface Props {
+  parts: EducationalInline[];
+}
+const { parts } = Astro.props;
+---
+
+{parts.map((p) =>
+  p.href ? (
+    <a href={p.href} rel="noopener noreferrer" target="_blank">
+      {p.text}
+    </a>
+  ) : p.source ? (
+    <a href={'#interaction-source-' + p.source} title={SOURCE_REGISTER[p.source].title}>
+      {p.text}
+    </a>
+  ) : (
+    p.text
+  ),
+)}

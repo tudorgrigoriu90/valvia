@@ -1,10 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { LESIONS, orderedPairs } from '../../core/interactions/model';
 const route = 'valve-interaction-explorer/';
+import { existsSync } from 'node:fs';
+const educational = existsSync('release/interaction-draft/publication.json');
+
 for (const [initial] of LESIONS)
   test(
     'all seven ordered combinations for ' + initial + ' show the neutral empty state and reverse twice',
     async ({ page }) => {
+      test.skip(educational, 'Educational pair coverage is tested separately');
       test.setTimeout(60_000);
       await page.goto(route);
       const root = page.locator('[data-valve-explorer=page]');
@@ -34,6 +38,7 @@ for (const [initial] of LESIONS)
     },
   );
 test('eight invalid self pairs and malformed URLs show a correction, not stale data', async ({ page }) => {
+  test.skip(educational, 'Educational URL validation is tested separately');
   for (const [id] of LESIONS) {
     await page.goto(route + '?target=' + id + '&coexisting=' + id);
     await expect(page.locator('[data-explorer-status]')).toContainText('two different valid');
@@ -63,8 +68,13 @@ test('Home opens direct pair without navigation, Back restores directional choic
   expect(href).toMatch(/valve-interaction-explorer\/\?target=AS&coexisting=MR$/);
   await root.locator('[data-explorer-direct]').click();
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('[data-explorer-target]')).toHaveValue('AS');
-  await page.locator('[data-explorer-reverse]').click();
+  if (educational) {
+    await expect(page.locator('[data-pair-card="AS+MR"]')).toBeVisible();
+    await expect(page.locator('[data-pair-card="AS+MR"] [data-target=AS]')).toHaveAttribute('aria-pressed', 'true');
+  } else {
+    await expect(page.locator('[data-explorer-target]')).toHaveValue('AS');
+    await page.locator('[data-explorer-reverse]').click();
+  }
   await page.goBack();
   await expect(page.locator('[data-explorer-target]')).toHaveValue('AS');
   await page.locator('a').filter({ hasText: 'Related reference: Multiple and mixed valve disease' }).click();

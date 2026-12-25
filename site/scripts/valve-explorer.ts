@@ -88,7 +88,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-valve-explorer]
       question.textContent =
         'How does ' + lesionName(pair.coexisting) + ' affect assessment of ' + lesionName(pair.target) + '?';
       const record = resolvePair(payload.records, pair);
-      if (!record) status.textContent = 'This interaction has not yet been populated. Clinical review is pending.';
+      if (!record)
+        status.textContent =
+          root.dataset.educationalAvailable === 'true'
+            ? 'Open the educational comparison. Clinical review is pending.'
+            : 'This interaction has not yet been populated. Clinical review is pending.';
       else {
         status.textContent = 'Clinically reviewed entry. Verify the cited original sources.';
         renderClaims(result, 'Applicability', record.applicability, payload);
