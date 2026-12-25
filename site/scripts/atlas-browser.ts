@@ -78,7 +78,7 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   const search = required(root.querySelector<HTMLElement>('[data-atlas-search-results]'));
   const empty = required(root.querySelector<HTMLElement>('[data-atlas-empty]'));
   const status = required(root.querySelector<HTMLElement>('[data-atlas-status]'));
-  const records = JSON.parse(root.querySelector('[data-atlas-data]')?.textContent ?? '[]') as SearchRecord[];
+  const records = JSON.parse(root.getAttribute('data-atlas-data') ?? '[]') as SearchRecord[];
   let state = freshAtlas();
   const allGroups = (tab: Browse) => [
     ...required(panels.get(tab)).querySelectorAll<HTMLDetailsElement>('[data-atlas-group]'),

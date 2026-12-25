@@ -70,11 +70,10 @@ describe('atlas history and search', () => {
       panel('technique') +
       '<div data-atlas-search-results hidden><ul>' +
       rows +
-      '</ul></div><div data-atlas-empty hidden><p data-atlas-empty-text></p><button data-atlas-reset-modality></button><button data-atlas-reset-search></button></div><script type="application/json" data-atlas-data>' +
-      JSON.stringify(records) +
-      '</script></div>';
+      '</ul></div><div data-atlas-empty hidden><p data-atlas-empty-text></p><button data-atlas-reset-modality></button><button data-atlas-reset-search></button></div></div>';
     const root = document.getElementById('fixture');
     if (!root) throw new Error('fixture absent');
+    root.setAttribute('data-atlas-data', JSON.stringify(records));
     const controller = mountAtlas(root, () => {
       /* no history in isolated fixture */
     });

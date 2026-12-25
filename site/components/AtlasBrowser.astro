@@ -13,7 +13,14 @@ const tabs = ['clinical', 'technique'] as const;
 const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 'Measurement technique' };
 ---
 
-<div class="atlas-browser" data-atlas-browser={surface} data-pagefind-ignore="all">
+<div
+  class="atlas-browser"
+  data-atlas-browser={surface}
+  data-pagefind-ignore="all"
+  data-atlas-data={JSON.stringify(
+    records.map(({ id, title, aliases, modalities }) => ({ id, title, aliases, modalities })),
+  )}
+>
   <div data-atlas-controls hidden>
     <div class="atlas-query">
       <label for={prefix + '-query'}>Search Atlas</label>
@@ -118,13 +125,6 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
       Clear search
     </button>
   </div>
-  <script
-    type="application/json"
-    data-atlas-data
-    set:html={JSON.stringify(
-      records.map(({ id, title, aliases, modalities }) => ({ id, title, aliases, modalities })),
-    ).replace(/</g, '\\u003c')}
-  />
 </div>
 <script>
   import '../scripts/atlas-browser';
