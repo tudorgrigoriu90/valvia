@@ -1,0 +1,382 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewBanner from './ReviewBanner.astro';
+import DraftAnatomyOverlay from './DraftAnatomyOverlay.astro';
+import DraftMeasurementFigure from './DraftMeasurementFigure.astro';
+import type { RehearsalPayload, RehearsalView } from '../../core/imaging/release-projection';
+import { WINDOWS } from '../../core/imaging/views';
+import { withBase } from '../../core/site/base-path';
+interface Props {
+  release: RehearsalPayload;
+  view: RehearsalView | undefined;
+}
+const { release, view } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const url = (id?: string) => withBase(base, 'echo-by-view/' + (id ? 'tte/' + id + '/' : ''));
+const artwork = (name: string) => withBase(base, 'rehearsal-artwork/' + name);
+const first = view?.frames.find((f) => f.variant === 'Teaching') ?? view?.frames[0];
+const index = view ? release.views.findIndex((v) => v.id === view.id) : -1;
+const labels = release.views.flatMap((v) => v.labels);
+const structures = [...new Map(labels.map((l) => [l.structure, l])).values()].sort((a, b) =>
+  a.term.localeCompare(b.term),
+);
+const candidates = view
+  ? release.methods.flatMap((m) =>
+      m.figures.filter((f) => view.frames.some((fr) => fr.id === f.frame)).map((f) => ({ m, f })),
+    )
+  : [];
+---
+
+<Base title={view ? view.title + ' · Echo by View' : 'Echo by View'} noindex ownReviewBanner>
+  <article data-release-rehearsal data-pagefind-ignore="all">
+    <ReviewBanner scope="imaging" />
+    <nav aria-label="Breadcrumb">
+      <a href={withBase(base, '/')}>Home</a> › <a href={url()}>Echo by View</a>
+      {view ? ' › ' + view.id : ''}
+    </nav>
+    <h1>{view ? view.id + ' · ' + view.title : 'Echo by View'}</h1>
+    <p>
+      Educational preview · Approved base anatomy; new teaching labels, acquisition guidance and measurement
+      illustrations are not clinically reviewed. No clinical quiz or patient calculation.
+    </p>
+    {view && first ? (
+      <section data-release-view data-default-frame={first.id}>
+        <nav class="release-controls" aria-label="Browse views">
+          {index > 0 && <a href={url(release.views[index - 1]?.id)}>Previous view</a>}
+          <a href={url()}>All views</a>
+          {index < release.views.length - 1 && <a href={url(release.views[index + 1]?.id)}>Next view</a>}
+        </nav>
+        <fieldset class="release-controls">
+          <legend>Shown phase or plane</legend>
+          {view.frames.map((f) => (
+            <button
+              type="button"
+              data-release-frame={f.id}
+              data-asset={artwork(f.asset)}
+              data-alt={f.title + ' · ' + f.state + ' ' + f.variant}
+              data-box={f.viewBox.join(' ')}
+              aria-pressed={f.id === first.id ? 'true' : 'false'}
+            >
+              {f.state} {f.variant}
+            </button>
+          ))}
+        </fieldset>
+        <div class="release-controls" aria-label="Display mode">
+          {['clean', 'teaching', 'measurement'].map((mode) => (
+            <button type="button" data-release-mode={mode} aria-pressed={mode === 'clean' ? 'true' : 'false'}>
+              {mode === 'clean' ? 'Clean' : mode === 'teaching' ? 'Teaching labels' : 'Measurement'}
+            </button>
+          ))}
+        </div>
+        <p data-release-status role="status">
+          {first.id} · {first.state}
+        </p>
+        <div data-release-stage class="release-stage" tabindex="0" aria-label="Scrollable anatomy illustration">
+          <svg
+            data-release-canvas
+            viewBox={first.viewBox.join(' ')}
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label={first.title + ' · ' + first.state}
+          >
+            <image
+              data-release-image
+              href={artwork(first.asset)}
+              x={first.viewBox[0]}
+              y={first.viewBox[1]}
+              width={first.viewBox[2]}
+              height={first.viewBox[3]}
+              preserveAspectRatio="xMidYMid meet"
+            />
+            <DraftAnatomyOverlay view={view} labels={view.labels} rehearsal />
+          </svg>
+        </div>
+        <div class="release-controls">
+          <button data-release-zoom="in" type="button">
+            Zoom in
+          </button>
+          <button data-release-zoom="out" type="button">
+            Zoom out
+          </button>
+          <button data-release-zoom="reset" type="button">
+            Fit / reset
+          </button>
+          <button data-release-fullscreen type="button">
+            Fullscreen
+          </button>
+        </div>
+        <details data-release-comparison>
+          <summary>Compare two approved base anatomy frames</summary>
+          <p>Each panel is independently selected. No shared scale, phase, or clinical equivalence is inferred.</p>
+          <label>
+            Second frame{' '}
+            <select data-release-compare-frame>
+              <option value="">Choose a frame</option>
+              {release.views.map((v) => (
+                <optgroup label={v.id + ' · ' + v.title}>
+                  {v.frames.map((f) => (
+                    <option
+                      value={f.id}
+                      data-asset={artwork(f.asset)}
+                      data-alt={f.title + ' · ' + f.state + ' ' + f.variant}
+                      data-view={v.id}
+                    >
+                      {f.id} · {f.state} {f.variant}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <div class="release-comparison-grid">
+            <figure>
+              <img data-release-compare-current alt="" hidden />
+              <figcaption data-release-compare-current-caption>Current view</figcaption>
+            </figure>
+            <figure>
+              <img data-release-compare-other alt="" hidden />
+              <figcaption data-release-compare-other-caption>Choose a second frame.</figcaption>
+              <a data-release-compare-link hidden>
+                Open second exact view
+              </a>
+            </figure>
+          </div>
+        </details>
+        <section data-release-panel="teaching" hidden>
+          <h2>Teaching labels · draft</h2>
+          <p data-release-label-empty hidden>
+            No candidate teaching labels for this exact frame.
+          </p>
+          <p data-release-structure-status role="status"></p>
+          <button type="button" data-release-clear>
+            Show all labels
+          </button>
+          {view.frames.map((f) => (
+            <div data-release-legend={f.id} hidden>
+              <ul>
+                {view.labels
+                  .filter((l) => l.frame === f.id)
+                  .map((l) => (
+                    <li>
+                      <button type="button" data-release-select={l.structure} aria-pressed="false">
+                        {l.abbreviation} · {l.term}
+                      </button>{' '}
+                      <a href={url() + '?structure=' + l.structure + '#release-structure-index'}>
+                        Other proposed views
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+        <section data-release-panel="measurement" hidden>
+          <h2>Draft measurement illustrations</h2>
+          <p>
+            No schematic distance or signal is a clinical measurement. Each linked method lists every required
+            acquisition.
+          </p>
+          <p data-release-method-empty hidden>
+            No staged measurement illustration on this exact frame.
+          </p>
+          {candidates.map(({ m, f }) => {
+            const frame = view.frames.find((x) => x.id === f.frame);
+            return (
+              frame && (
+                <section data-release-method-frame={f.frame} data-release-method-id={m.id} hidden>
+                  <DraftMeasurementFigure figure={f} frame={frame} rehearsal />
+                  <p>
+                    <a href={withBase(base, 'measurement-atlas/' + m.id + '/?fromview=' + f.frame)}>
+                      Open {m.title} · {m.population}, {m.technique}
+                    </a>
+                  </p>
+                </section>
+              )
+            );
+          })}
+        </section>
+        <section aria-label="Acquisition guidance">
+          <h2>View acquisition guidance · not clinically reviewed</h2>
+          {view.acquisition.map((a) => (
+            <p>
+              <strong>{a.population === 'adult' ? 'Adult source' : 'Paediatric source only'}</strong> · {a.text}{' '}
+              <a href={a.source.url} target="_blank" rel="noopener noreferrer">
+                {a.source.title} {a.source.edition}, {a.source.locator}
+              </a>
+            </p>
+          ))}
+        </section>
+      </section>
+    ) : (
+      <section aria-label="Browse views">
+        <details id="release-structure-index" data-release-structure-index>
+          <summary>Browse proposed teaching labels</summary>
+          <p>Only exact proposed labels are listed. These are not reviewed anatomical hit regions.</p>
+          <label>
+            Find structure <input type="search" data-release-structure-search />
+          </label>
+          <ul>
+            {structures.map((s) => (
+              <li data-release-structure-entry={s.structure} data-terms={s.term + ' ' + s.abbreviation}>
+                <details>
+                  <summary>
+                    {s.term} · {s.abbreviation}
+                  </summary>
+                  <ul>
+                    {labels
+                      .filter((l) => l.structure === s.structure)
+                      .map((l) => (
+                        <li>
+                          <a
+                            href={
+                              url(l.frame.slice(0, 2)) + '?frame=' + l.frame + '&mode=teaching&structure=' + s.structure
+                            }
+                          >
+                            {l.frame} · {release.views.find((v) => v.id === l.frame.slice(0, 2))?.title}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <nav class="release-controls" aria-label="Acoustic windows">
+          {WINDOWS.map((w) => (
+            <a href={'#release-window-' + w.toLowerCase()}>{w}</a>
+          ))}
+        </nav>
+        {WINDOWS.map((w) => (
+          <section id={'release-window-' + w.toLowerCase()}>
+            <h2>{w}</h2>
+            <ul class="release-grid">
+              {release.views
+                .filter((v) => v.window === w)
+                .map((v) => {
+                  const f = v.frames.find((f) => f.variant === 'Teaching') ?? v.frames[0];
+                  return (
+                    f && (
+                      <li>
+                        <a href={url(v.id)}>
+                          <img
+                            src={artwork(f.asset)}
+                            alt=""
+                            width={f.viewBox[2]}
+                            height={f.viewBox[3]}
+                            loading="lazy"
+                          />
+                          <strong>
+                            {v.id} · {v.title}
+                          </strong>
+                          <br />
+                          {v.frames.length} illustrated phase{v.frames.length === 1 ? '' : 's'}
+                        </a>
+                      </li>
+                    )
+                  );
+                })}
+            </ul>
+          </section>
+        ))}
+      </section>
+    )}
+    <p>
+      <a href={withBase(base, 'measurement-atlas/')}>Measurement Atlas educational preview</a>
+    </p>
+  </article>
+</Base>
+<script>
+  import '../scripts/release-view';
+</script>
+<style>
+  .release-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.6rem;
+    align-items: center;
+  }
+  button {
+    font: inherit;
+    min-height: 44px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.6rem;
+  }
+  button[aria-pressed='true'] {
+    border: 2px solid var(--color-accent);
+    font-weight: 650;
+  }
+  .release-stage {
+    overflow: auto;
+    max-height: 75vh;
+    background: #15202b;
+    padding: 0.5rem;
+  }
+  .release-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+  .release-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .release-comparison-grid figure {
+    min-width: 0;
+    margin: 0;
+  }
+  .release-comparison-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #15202b;
+    object-fit: contain;
+  }
+  @media (max-width: 500px) {
+    .release-comparison-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .release-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+  }
+  .release-grid a {
+    display: block;
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    border-radius: var(--radius);
+  }
+  .release-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    background: #15202b;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media print {
+    .release-controls {
+      display: none;
+    }
+    .release-stage {
+      max-height: none;
+      overflow: visible;
+    }
+    .release-stage svg {
+      width: 100% !important;
+    }
+  }
+</style>

@@ -4,13 +4,18 @@ import { drawing } from '../../core/imaging/geometry';
 import DrawingOverlay from './DrawingOverlay.astro';
 interface Props {
   signal: DraftSignal;
+  rehearsal?: boolean;
 }
-const { signal } = Astro.props;
+const { signal, rehearsal = false } = Astro.props;
 const [x, y, w, h] = signal.bounds;
 const points = (p: readonly { x: number; y: number }[]) => p.map((a) => `${a.x},${a.y}`).join(' ');
 ---
 
-<figure class="draft-signal" data-candidate-signal={signal.id}>
+<figure
+  class="draft-signal"
+  data-candidate-signal={rehearsal ? undefined : signal.id}
+  data-release-signal={rehearsal ? signal.id : undefined}
+>
   <strong>{signal.title}</strong>
   <div class="visual">
     <svg
@@ -83,28 +88,28 @@ const points = (p: readonly { x: number; y: number }[]) => p.map((a) => `${a.x},
     time or distance can be read from its coordinates.
   </figcaption>
 </figure>
-<style>
-  figure {
+<style is:inline>
+  .draft-signal {
     margin: 0;
     flex: 1 1 320px;
     min-width: 0;
     max-width: 48rem;
   }
-  .visual {
+  .draft-signal .visual {
     position: relative;
     margin: 0.5rem 0;
   }
-  svg {
+  .draft-signal svg {
     display: block;
     width: 100%;
     height: auto;
   }
-  .overlay {
+  .draft-signal .overlay {
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
-  figcaption {
+  .draft-signal figcaption {
     font-size: 0.88rem;
     line-height: 1.5;
   }

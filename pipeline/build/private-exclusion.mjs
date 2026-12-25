@@ -3,9 +3,11 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs
 import { join, relative, sep } from 'node:path';
 
 const privateMarker =
-  /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-signal|candidate-frame|draft-colour-figure|draft-label-frame|draft-label-mode|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
+  /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-signal|candidate-frame|draft-acquisition-schematic|draft-colour-figure|draft-label-frame|draft-label-mode|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
 const privateEntry = /^(?:PrivateValveExplorer|PrivateMeasurementReturn|ReviewedAnatomy|_\.\.\.record_|_\.\.\.view_)\./;
-const privateRoute = /^(?:imaging-review|imaging-artwork|visual-standard-review|echo-by-view\/tte)(?:\/|$)/;
+const privateRoute = /^(?:imaging-review|imaging-artwork|visual-standard-review)(?:\/|$)/;
+const rehearsalRoute = /^(?:echo-by-view\/tte|rehearsal-artwork)(?:\/|$)/;
+const rehearsalMarker = /data-release-/;
 /** @param {string} directory @returns {string[]} */
 function walk(directory) {
   return readdirSync(directory).flatMap((name) => {
@@ -20,14 +22,16 @@ function walk(directory) {
  * A public reference to a private entry or route fails the build, rather than silently breaking it.
  * Called before CSP, search and service-worker generation.
  * @param {string} root
+ * @param {boolean} [rehearsal] only the isolated local projection build
  * @returns {string[]}
  */
-export function excludePrivateAssets(root) {
+export function excludePrivateAssets(root, rehearsal = false) {
   if (!existsSync(root)) throw new Error('Production output missing');
   const files = walk(root);
   const local = (/** @type {string} */ f) => relative(root, f).split(sep).join('/');
   for (const path of files)
-    if (privateRoute.test(local(path))) throw new Error('Private route rendered in production: ' + local(path));
+    if (privateRoute.test(local(path)) || (!rehearsal && rehearsalRoute.test(local(path))))
+      throw new Error('Private route rendered in production: ' + local(path));
   const assets = files.filter((f) => local(f).startsWith('_astro/') && /\.(?:m?js|css)$/.test(f));
   const texts = new Map(
     files
@@ -35,7 +39,12 @@ export function excludePrivateAssets(root) {
       .map((f) => [f, readFileSync(f, 'utf8')]),
   );
   const seeds = new Set(
-    assets.filter((f) => privateEntry.test(local(f).split('/').at(-1) ?? '') || privateMarker.test(texts.get(f) ?? '')),
+    assets.filter(
+      (f) =>
+        privateEntry.test(local(f).split('/').at(-1) ?? '') ||
+        privateMarker.test(texts.get(f) ?? '') ||
+        (!rehearsal && rehearsalMarker.test(texts.get(f) ?? '')),
+    ),
   );
   const references = (/** @type {string} */ f) =>
     assets.filter((a) => a !== f && (texts.get(f) ?? '').includes(local(a).split('/').at(-1) ?? ''));
@@ -45,7 +54,8 @@ export function excludePrivateAssets(root) {
   const keep = new Set();
   for (const f of texts.keys()) {
     if (closure.has(f)) continue;
-    if (privateMarker.test(texts.get(f) ?? '')) throw new Error('Private review marker in public output: ' + local(f));
+    if (privateMarker.test(texts.get(f) ?? '') || (!rehearsal && rehearsalMarker.test(texts.get(f) ?? '')))
+      throw new Error('Private review marker in public output: ' + local(f));
     for (const dep of references(f)) if (closure.has(dep)) keep.add(dep);
   }
   for (const f of keep) for (const dep of references(f)) if (closure.has(dep)) keep.add(dep);

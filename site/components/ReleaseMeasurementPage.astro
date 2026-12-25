@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import ReviewBanner from './ReviewBanner.astro';
+import PaediatricLvLink from './PaediatricLvLink.astro';
+import DraftMeasurementFigure from './DraftMeasurementFigure.astro';
+import DraftSignalFigure from './DraftSignalFigure.astro';
+import { withBase } from '../../core/site/base-path';
+import type { RehearsalPayload, RehearsalMethod } from '../../core/imaging/release-projection';
+interface Props {
+  release: RehearsalPayload;
+  method: RehearsalMethod | undefined;
+}
+const { release, method } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const atlas = (id?: string) => withBase(base, 'measurement-atlas/' + (id ? id + '/' : ''));
+const frames = new Map(release.views.flatMap((v) => v.frames.map((f) => [f.id, f] as const)));
+const viewUrl = (frame: string) =>
+  withBase(base, 'echo-by-view/tte/' + frame.slice(0, 2) + '/?frame=' + frame + '&mode=measurement');
+---
+
+<Base title={method?.title ?? 'Measurement Atlas'} noindex ownReviewBanner>
+  <article data-release-rehearsal data-atlas-page data-pagefind-ignore="all">
+    <ReviewBanner scope="atlas" />
+    <nav aria-label="Breadcrumb">
+      <a href={withBase(base, '/')}>Home</a> › <a href={atlas()}>Measurement Atlas</a>
+      {method ? ' › ' + method.title : ''}
+    </nav>
+    <h1 data-atlas-heading tabindex="-1">
+      {method?.title ?? 'Measurement Atlas'}
+    </h1>
+    <p>
+      Educational preview · This collection describes source-specific acquisition techniques with original uncalibrated
+      illustrations. It is not a clinical protocol or a patient-specific calculator.
+    </p>
+    {method ? (
+      <section data-release-method={method.id}>
+        <p>
+          <strong>{method.population === 'adult' ? 'Adult TTE' : 'Paediatric TTE only'}</strong> · {method.technique} ·
+          Not clinically reviewed
+        </p>
+        {method.id === 'lvedd-2d-plax-adult' && <PaediatricLvLink />}
+        {method.population === 'adult' && (
+          <p>
+            Adult TTE only. Do not transfer these acquisition conventions to paediatric, neonatal, preterm or other
+            examination techniques.
+          </p>
+        )}
+        {method.id === 'aortic-dimensions-adult' && (
+          <p>
+            Annular assessment is illustrated only to distinguish its separate edge and phase convention; no annular
+            reference association is implied.
+          </p>
+        )}
+        {method.population === 'paediatric' && (
+          <p>
+            No adult, neonatal, preterm or M-mode reference model substitution. Exact age-specific acquisition and model
+            must be checked independently.
+          </p>
+        )}
+        <p>
+          <a
+            class="ux-button"
+            data-release-return-view
+            hidden
+            data-release-origin-frames={method.requiredFrames.flatMap((g) => g.alternatives).join(',')}
+          >
+            Return to originating view
+          </a>
+        </p>
+        <h2>Acquire</h2>
+        <p>
+          Each of the required frame groups is separate. All groups are needed to demonstrate this candidate method.
+        </p>
+        <ul>
+          {method.requiredFrames.map((g) => (
+            <li>
+              <strong>{g.role.replace(/-/g, ' ')}</strong> ·{' '}
+              {g.alternatives.map((f) => (
+                <a data-release-origin={f} href={viewUrl(f)}>
+                  {f} · {frames.get(f)?.title}{' '}
+                </a>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <h2>Measure</h2>
+        <div class="figure-grid">
+          {method.figures.map((f) => {
+            const frame = frames.get(f.frame);
+            return frame && <DraftMeasurementFigure figure={f} frame={frame} rehearsal />;
+          })}
+        </div>
+        {method.signals.length > 0 && (
+          <>
+            <h2>Analyse</h2>
+            <div class="figure-grid">
+              {method.signals.map((s) => (
+                <DraftSignalFigure signal={s} rehearsal />
+              ))}
+            </div>
+          </>
+        )}
+        <h2>Source-specific candidate guidance</h2>
+        <dl>
+          {method.fields.map((f) => (
+            <div>
+              <dt>{f.key.replace(/-/g, ' ')}</dt>
+              <dd>
+                {f.text}
+                {f.unit ? ' · ' + f.unit : ''}
+                <ul>
+                  {f.sources.map((s) => (
+                    <li>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.title} {s.edition}
+                      </a>{' '}
+                      · {s.locator}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          Incomplete, unsupported or unresolved fields are not included. No acquisition technique or measurement is
+          clinically approved by this preview.
+        </p>
+        {method.references.length > 0 ? (
+          <section aria-label="Related reference values">
+            <h2>Related reference values</h2>
+            <p>Exact existing reference association only; new clinical measurements remain unreviewed.</p>
+            <a class="ux-button" data-return-reference hidden>
+              Return to reference
+            </a>
+            <ul>
+              {method.references.map((r) => (
+                <li>
+                  <a data-related-reference={r.key} href={withBase(base, r.path) + '#' + r.anchor}>
+                    {r.title} · {r.heading} · {r.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <p>
+            No exact established reference-row association in this preview. No link inferred from a parameter name,
+            unit, or neighboring population.
+          </p>
+        )}
+        <p>
+          <a class="ux-button" href={atlas() + '#atlas-card-' + method.id}>
+            Back to Measurement Atlas
+          </a>
+        </p>
+      </section>
+    ) : (
+      <section aria-label="Educational measurement preview">
+        <p>
+          {release.methods.length} staged method families. This is a partial educational collection, not complete
+          inventory coverage or clinical validation. Additional measurements stay unavailable until their evidence and
+          exact illustrations are suitable.
+        </p>
+        {(['adult', 'paediatric'] as const).map((pop) => (
+          <section>
+            <h2>{pop === 'adult' ? 'Adult TTE' : 'Paediatric TTE'}</h2>
+            <ul class="topic-list">
+              {release.methods
+                .filter((m) => m.population === pop)
+                .map((m) => (
+                  <li>
+                    <a class="topic-card" id={'atlas-card-' + m.id} href={atlas(m.id)}>
+                      <span class="topic-list__title">{m.title}</span>
+                      <span class="topic-list__preview">
+                        {m.technique} · {m.requiredFrames.flatMap((g) => g.alternatives).join(' + ')}
+                      </span>
+                      <span class="topic-list__meta">Not yet clinically reviewed</span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+        <p>
+          <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
+            Echo by View educational preview
+          </a>
+        </p>
+      </section>
+    )}
+  </article>
+</Base>
+<script>
+  import '../scripts/measurement-return';
+  import '../scripts/release-method-return';
+</script>
+<style is:inline>
+  [data-release-rehearsal] .figure-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  [data-release-rehearsal] dl > div {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem 0;
+  }
+  [data-release-rehearsal] dt {
+    font-weight: 650;
+  }
+  [data-release-rehearsal] dd {
+    margin: 0.5rem 0;
+  }
+  [data-release-rehearsal] dd ul {
+    margin: 0.4rem 0;
+    font-size: 0.88rem;
+  }
+  @media print {
+    [data-release-rehearsal] figure {
+      break-inside: avoid;
+    }
+  }
+</style>

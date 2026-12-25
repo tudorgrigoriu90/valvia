@@ -281,6 +281,19 @@ export function methodIntake(
       },
     ];
   }
+  const exactCandidateFrames: Record<string, ImagingMethodV2['requiredFrames']> = {
+    'aortic-dimensions-adult': [
+      { role: 'root-and-ascending-diastolic', alternatives: ['23A'] },
+      { role: 'annulus-midsystolic-candidate', alternatives: ['23B'] },
+    ],
+    'mitral-e-a-adult': [{ role: 'ventricular-filling', alternatives: ['09D'] }],
+    'mitral-annular-e-prime-adult': [{ role: 'ventricular-filling', alternatives: ['09D'] }],
+  };
+  for (const [id, frames] of Object.entries(exactCandidateFrames)) {
+    const method = map.get(id);
+    if (!method) throw new Error('Missing exact candidate family');
+    method.requiredFrames = frames;
+  }
   const lvedd = map.get('lvedd-2d-plax-adult');
   if (lvedd) lvedd.requiredFrames = [{ role: 'acquisition-1', alternatives: ['01A'] }];
   const fac = map.get('rv-fac-adult');

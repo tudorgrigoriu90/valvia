@@ -14,13 +14,15 @@ import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content';
 import { hasUnreviewedContent } from '../../core/site/version';
 import { previewTitles } from '../lib/preview';
+import { releaseRehearsal } from '../lib/release-rehearsal';
 import { isPrivateImaging } from '../lib/private-imaging';
 
 const { navigation, bundle } = getContent();
 const base = import.meta.env.BASE_URL;
 const visible = navigation.visibleRoots();
 const measurements = atlasEntries();
-const atlasPending = measurements.some(({ method }) => method.review.status === 'draft');
+const release = releaseRehearsal();
+const atlasPending = !!release || measurements.some(({ method }) => method.review.status === 'draft');
 
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
 ---
@@ -32,12 +34,12 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
 >
   <h1 class="visually-hidden">Valvia</h1>
   {HOME_SECTIONS.map((section) => {
-    if (section.renderer === 'atlas' && measurements.length === 0) return null;
+    if (section.renderer === 'atlas' && measurements.length === 0 && !release) return null;
     const count =
       section.renderer === 'references'
         ? visible.length
         : section.renderer === 'atlas'
-          ? measurements.length
+          ? (release?.methods.length ?? measurements.length)
           : section.renderer === 'preview'
             ? 2
             : undefined;
@@ -93,9 +95,24 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
               })}
             </ul>
           )}
-          {section.renderer === 'atlas' && <AtlasHome entries={measurements} />}
+          {section.renderer === 'atlas' &&
+            (release ? (
+              <p>
+                <a class="ux-button" href={withBase(base, 'measurement-atlas/')}>
+                  Open Measurement Atlas · {release.methods.length} draft method families
+                </a>
+              </p>
+            ) : (
+              <AtlasHome entries={measurements} />
+            ))}
           {section.renderer === 'preview' &&
-            (isPrivateImaging() && section.key === 'echo-by-view' ? (
+            (release && section.key === 'echo-by-view' ? (
+              <p>
+                <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
+                  Open Echo by View · {release.views.length} illustrated views · Educational preview
+                </a>
+              </p>
+            ) : isPrivateImaging() && section.key === 'echo-by-view' ? (
               <p>
                 <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
                   Open private Echo by View gallery · 46 views

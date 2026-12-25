@@ -36,7 +36,8 @@ const {
   ownReviewBanner = false,
   reference,
 } = Astro.props;
-const privateAtlas = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
+const privateAtlas =
+  process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' || process.env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1';
 const noindex = requestedNoindex || privateAtlas;
 const base = import.meta.env.BASE_URL;
 const version = contentVersion(process.env);

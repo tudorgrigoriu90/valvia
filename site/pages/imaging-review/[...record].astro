@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftAcquisitionSchematic from '../../components/DraftAcquisitionSchematic.astro';
 import DraftColourFigure from '../../components/DraftColourFigure.astro';
 import DraftSignalFigure from '../../components/DraftSignalFigure.astro';
 import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
@@ -39,6 +40,7 @@ const candidateFrames = method
       return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
     })
   : [];
+const conceptual = intake.draftAcquisitionSchematics?.filter((s) => s.method === methodId) ?? [];
 const draftColour = intake.draftColour?.filter((c) => c.method === methodId) ?? [];
 const draftSignals = intake.draftSignals?.filter((s) => s.method === methodId) ?? [];
 const draftFigures = intake.draftFigures?.filter((f) => f.method === methodId) ?? [];
@@ -97,6 +99,9 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
         </section>
       ))}
       <h2>Measure</h2>
+      {conceptual.map((record) => (
+        <DraftAcquisitionSchematic record={record} />
+      ))}
       {draftFigures.length > 0 && (
         <section aria-label="Draft measurement illustrations">
           <h3>Proposed measurement illustrations</h3>

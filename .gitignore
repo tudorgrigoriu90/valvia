@@ -15,6 +15,7 @@ docs/resources/
 
 # Private Atlas preview is never a deployment artifact.
 .atlas-private-preview/
+.atlas-release-rehearsal/
 
 .valvia-reports/
 

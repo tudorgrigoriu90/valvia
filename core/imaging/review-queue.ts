@@ -4,6 +4,7 @@ import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { buildCoverageInventory } from './coverage';
 import { digestRecord, indexReview, type ReviewNode } from './review';
 import type { DraftSignal } from './draft-signals';
+import type { DraftAcquisitionSchematic } from './draft-acquisition-schematic';
 import type { DraftColour } from './draft-colour';
 import type { DraftLabel } from './draft-labels';
 import type { DraftFigure } from './draft-figures';
@@ -14,6 +15,7 @@ export interface Intake {
   draftFigures?: DraftFigure[];
   draftLabels?: DraftLabel[];
   draftColour?: DraftColour[];
+  draftAcquisitionSchematics?: DraftAcquisitionSchematic[];
   draftSignals?: DraftSignal[];
   inventory: ReturnType<typeof buildCoverageInventory>;
   viewHolds: {
@@ -145,6 +147,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
     const figures = intake.draftFigures?.filter((f) => f.method === method.id) ?? [];
     const signals = intake.draftSignals?.filter((s) => s.method === method.id) ?? [];
     const colour = intake.draftColour?.filter((c) => c.method === method.id) ?? [];
+    const conceptual = intake.draftAcquisitionSchematics?.filter((s) => s.method === method.id) ?? [];
     add(
       {
         id: 'figure:' + method.id,
@@ -156,6 +159,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
           ...(figures.length ? { figures } : {}),
           ...(signals.length ? { signals } : {}),
           ...(colour.length ? { colour } : {}),
+          ...(conceptual.length ? { conceptual } : {}),
         },
         dependencies: [
           'method:' + method.id,

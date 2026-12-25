@@ -11,6 +11,7 @@ export default tseslint.config(
       'dist/',
       '.astro/',
       '.atlas-private-preview/',
+      '.atlas-release-rehearsal/',
       'coverage/',
       'node_modules/',
       'playwright-report/',

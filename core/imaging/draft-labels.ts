@@ -14,7 +14,7 @@ export interface DraftLabel {
   sourceLocator: string;
   status: 'draft';
 }
-export function labelDimensions(frame: ImagingFrame, abbreviation: string) {
+export function labelDimensions(frame: Pick<ImagingFrame, 'viewBox'>, abbreviation: string) {
   const unit = Math.min(frame.viewBox[2], frame.viewBox[3]) / 100;
   return { width: unit * (3 + abbreviation.length * 2.7), height: unit * 5.5, font: unit * 3.7, unit };
 }

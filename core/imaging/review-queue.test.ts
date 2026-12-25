@@ -1,4 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import {
+  acquisitionSchematicDrawing,
+  validateAcquisitionSchematics,
+  type DraftAcquisitionSchematic,
+} from './draft-acquisition-schematic';
 import { colourRadiusDrawing, convergenceShell, validateDraftColour, type DraftColour } from './draft-colour';
 import { validateDraftLabels, type DraftLabel } from './draft-labels';
 import { validateDraftSignals, type DraftSignal } from './draft-signals';
@@ -426,5 +431,73 @@ describe('native MR colour convergence candidate', () => {
       before.items.find((i) => i.id === 'figure:pisa-radius-adult')?.digest,
     );
     expect(after.items.find((i) => i.id === 'figure:pisa-radius-adult')?.state).toBe('held');
+  });
+});
+
+describe('separate conceptual PW acquisition diagrams', () => {
+  const lvot: DraftAcquisitionSchematic = {
+    id: 'lvot-pw-preacceleration',
+    method: 'lvot-vti-adult',
+    kind: 'lvot',
+    evidenceField: 'quality-modal',
+    status: 'draft',
+    calibration: 'none',
+    focus: { x: 245, y: 135 },
+    wrongFocus: { x: 345, y: 135 },
+  };
+  const pv: DraftAcquisitionSchematic = {
+    id: 'pv-pw-identified-vein',
+    method: 'pulmonary-venous-flow-adult',
+    kind: 'pv',
+    evidenceField: 'sample-depth',
+    status: 'draft',
+    calibration: 'none',
+    focus: { x: 254, y: 135 },
+  };
+  const scoped = (s: DraftAcquisitionSchematic): ImagingMethodV2 => ({
+    ...method,
+    id: s.method,
+    technique: 'PW',
+    facts: [
+      {
+        field: s.evidenceField,
+        text: 'Synthetic source test',
+        condition: 'Test only',
+        evidence: [
+          {
+            source: s.kind === 'lvot' ? 'eacvi-ase-2017-aortic-stenosis' : 'ase-2025-diastolic-function',
+            edition: s.kind === 'lvot' ? '2017' : '2025',
+            locator: 'Test',
+            role: 'review',
+            state: 'candidate',
+            rights: 'not-checked',
+          },
+        ],
+      },
+    ],
+  });
+  it('binds original conceptual gate to the appropriate source and exact upstream/inside-vein region, with no numerical calibration', () => {
+    const methods = [scoped(lvot), scoped(pv)];
+    expect(validateAcquisitionSchematics([lvot, pv], methods)).toEqual([lvot, pv]);
+    expect(acquisitionSchematicDrawing(lvot).lines[1]?.points.x1).toBe(238);
+    expect(acquisitionSchematicDrawing(lvot, true).lines[1]?.points.x1).toBe(338);
+    expect(() => acquisitionSchematicDrawing(pv, true)).toThrow();
+    for (const bad of [
+      { ...lvot, focus: { x: 345, y: 135 } },
+      { ...lvot, wrongFocus: { x: 245, y: 135 } },
+      { ...pv, focus: { x: 160, y: 135 } },
+      { ...pv, calibration: 'mm' },
+    ])
+      expect(() => validateAcquisitionSchematics([bad], methods)).toThrow();
+    expect(() => validateAcquisitionSchematics([lvot], [{ ...scoped(lvot), facts: [] }])).toThrow();
+  });
+  it('changes the private figure digest but keeps method and clinical state distinct', () => {
+    const base = { ...intake, methods: [scoped(lvot)] };
+    const before = buildReviewQueue(manifest, base),
+      after = buildReviewQueue(manifest, { ...base, draftAcquisitionSchematics: [lvot] });
+    expect(after.items.find((i) => i.id === 'figure:lvot-vti-adult')?.digest).not.toBe(
+      before.items.find((i) => i.id === 'figure:lvot-vti-adult')?.digest,
+    );
+    expect(after.items.find((i) => i.id === 'figure:lvot-vti-adult')?.state).toBe('held');
   });
 });

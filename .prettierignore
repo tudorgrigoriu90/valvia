@@ -9,6 +9,7 @@ docs/product/
 .lighthouseci/
 
 .atlas-private-preview/
+.atlas-release-rehearsal/
 
 test-results-webkit/
 .valvia-reports/

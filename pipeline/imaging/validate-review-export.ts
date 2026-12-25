@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { buildReviewQueue, type Intake } from '../../core/imaging/review-queue';
 import type { ImagingManifest } from '../../core/imaging/views';
 import { validateDraftSignals } from '../../core/imaging/draft-signals';
+import { validateAcquisitionSchematics } from '../../core/imaging/draft-acquisition-schematic';
 import { validateDraftColour } from '../../core/imaging/draft-colour';
 import { validateDraftLabels } from '../../core/imaging/draft-labels';
 import { validateDraftFigures } from '../../core/imaging/draft-figures';
@@ -29,6 +30,12 @@ if (existsSync(labelPath))
 const colourPath = '.valvia-reports/private-imaging/draft-colour.json';
 if (existsSync(colourPath))
   intake.draftColour = validateDraftColour(JSON.parse(readFileSync(colourPath, 'utf8')), intake.methods);
+const schematicPath = '.valvia-reports/private-imaging/draft-acquisition-schematics.json';
+if (existsSync(schematicPath))
+  intake.draftAcquisitionSchematics = validateAcquisitionSchematics(
+    JSON.parse(readFileSync(schematicPath, 'utf8')),
+    intake.methods,
+  );
 const { items } = buildReviewQueue(manifest, intake);
 const result = validateReviewExport(JSON.parse(readFileSync(file, 'utf8')) as unknown, items);
 process.stdout.write(

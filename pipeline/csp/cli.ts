@@ -5,7 +5,11 @@ import { withStyleHashes } from './style-hashes';
 
 const dist = resolve(
   import.meta.dirname,
-  process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' ? '../../.atlas-private-preview' : '../../dist',
+  process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1'
+    ? '../../.atlas-private-preview'
+    : process.env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1'
+      ? '../../.atlas-release-rehearsal'
+      : '../../dist',
 );
 let count = 0;
 const walk = (directory: string): void => {

@@ -1,7 +1,7 @@
 ---
 /** Decision PO-3: unreviewed (draft) content is labelled until the SME has reviewed it. */
 interface Props {
-  scope?: 'site' | 'page' | 'atlas';
+  scope?: 'site' | 'page' | 'atlas' | 'imaging';
 }
 const { scope = 'site' } = Astro.props;
 ---
@@ -13,6 +13,8 @@ const { scope = 'site' } = Astro.props;
       ? ' Some Valvia content remains in draft pending expert review. Check the review status of each topic and always verify against the cited guideline.'
       : scope === 'atlas'
         ? ' Measurement Atlas preview. Educational evaluation only; do not use unreviewed acquisition guidance in patient care. Consult the original guideline.'
-        : ' The values on this page are a draft pending clinical review. Always verify against the cited guideline.'}
+        : scope === 'imaging'
+          ? ' Echo by View educational preview. New labels, acquisition guidance and measurements are not clinically reviewed; verify against the original guideline.'
+          : ' The values on this page are a draft pending clinical review. Always verify against the cited guideline.'}
   </div>
 </div>

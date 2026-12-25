@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsx pipeline/measurements/coverage.ts && astro build && tsx pipeline/redirects/cli.ts && tsx pipeline/csp/cli.ts && tsx pipeline/seo/cli.ts && pagefind --site dist && tsx pipeline/pwa/cli.ts",
+    "build": "node pipeline/build/production-guard.mjs && tsx pipeline/measurements/coverage.ts && astro build && tsx pipeline/redirects/cli.ts && tsx pipeline/csp/cli.ts && tsx pipeline/seo/cli.ts && pagefind --site dist && tsx pipeline/pwa/cli.ts",
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "astro sync >/dev/null && eslint . --max-warnings 0",
@@ -24,7 +24,9 @@
     "gen:types": "tsx pipeline/schema/cli.ts",
     "gen:algorithm-paths": "tsx pipeline/algorithms/cli.ts",
     "validate:content": "tsx pipeline/content/cli.ts",
-    "lighthouse": "lhci autorun --config=lighthouserc.cjs"
+    "lighthouse": "lhci autorun --config=lighthouserc.cjs",
+    "build:rehearsal": "node pipeline/build/rehearsal-build.mjs",
+    "test:rehearsal": "playwright test -c playwright.rehearsal.config.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

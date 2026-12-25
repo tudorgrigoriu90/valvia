@@ -57,7 +57,10 @@ export function validateDraftFigures(
 }
 
 /** The same checked rendering boundary is used by both method cards and the view panel. */
-export function renderDraftFigure(figure: DraftFigure, frame: ImagingFrame): Drawing {
+export function renderDraftFigure(
+  figure: DraftFigure,
+  frame: Pick<ImagingFrame, 'id' | 'renderSha256' | 'viewBox'>,
+): Drawing {
   if (figure.frame !== frame.id || figure.renderSha256 !== frame.renderSha256)
     throw new Error('Candidate geometry cannot be displayed on a different or stale base frame');
   return draftFigureDrawing(figure.mark, frame.viewBox);

@@ -1,4 +1,7 @@
 ---
+import ReleaseMeasurementPage from '../../components/ReleaseMeasurementPage.astro';
+import { releaseRehearsal } from '../../lib/release-rehearsal';
+import type { RehearsalPayload, RehearsalMethod } from '../../../core/imaging/release-projection';
 import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import PaediatricLvLink from '../../components/PaediatricLvLink.astro';
@@ -12,6 +15,15 @@ import type { LoadedMethod } from '../../../core/measurements/atlas';
 
 // A rest route permits a conditional directory root. Zero approved records means no public route, not an empty page.
 export function getStaticPaths() {
+  const release = releaseRehearsal();
+  if (release)
+    return [
+      { params: { methodId: undefined }, props: { release, releaseMethod: undefined, entries: [], entry: undefined } },
+      ...release.methods.map((releaseMethod) => ({
+        params: { methodId: releaseMethod.id },
+        props: { release, releaseMethod, entries: [], entry: undefined },
+      })),
+    ];
   const entries = atlasEntries();
   return atlasRoutes(entries, process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1').map((methodId) => ({
     params: { methodId },
@@ -19,10 +31,12 @@ export function getStaticPaths() {
   }));
 }
 interface Props {
+  release?: RehearsalPayload;
+  releaseMethod?: RehearsalMethod;
   entries: LoadedMethod[];
   entry: LoadedMethod | undefined;
 }
-const { entries, entry } = Astro.props;
+const { entries, entry, release, releaseMethod } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const title = entry === undefined ? 'Measurement Atlas' : atlasLabel(entry);
 const pending =
@@ -31,90 +45,94 @@ const pending =
     : entry.method.review.status === 'draft';
 ---
 
-<Base
-  title={title}
-  description={
-    pending
-      ? 'Not yet clinically reviewed. Measurement Atlas educational preview, not for patient care.'
-      : entry
-        ? 'Illustrated adult TTE acquisition guidance with reviewed technique citations.'
-        : 'Illustrated guidance for acquiring and measuring echocardiographic parameters.'
-  }
-  noindex={pending}
-  clinicallyReviewedTopic={entry?.method.review.status === 'approved'}
-  ownReviewBanner={pending}
->
-  <article data-pagefind-ignore="all" data-atlas-page>
-    {pending && <ReviewBanner scope="atlas" />}
-    {entry?.method.id === 'lvedd-2d-plax-adult' && (
-      <p>
-        <PaediatricLvLink />
-      </p>
-    )}
-    <nav aria-label="Breadcrumb" class="breadcrumbs">
-      <ol>
-        <li>
-          <a href={withBase(base, '/')}>Home</a>
-        </li>
-        {entry === undefined ? (
-          <li aria-current="page">Measurement Atlas</li>
-        ) : (
-          <>
-            <li>
-              <a href={atlasPath(base)}>Measurement Atlas</a>
-            </li>
-            <li aria-current="page">{title}</li>
-          </>
-        )}
-      </ol>
-    </nav>
-    <div class="page-head">
-      <span class="page-head__icon">
-        <AtlasIcon kind={entry?.method.id ?? 'atlas'} />
-      </span>
-      <h1 data-atlas-heading tabindex="-1">
-        {title}
-      </h1>
-    </div>
-    <p class="lead">Adult TTE · Illustrated measurement and acquisition guidance</p>
-    {isPrivateImaging() && (
-      <p>
-        <a class="ux-button" href={withBase(base, 'imaging-review/')}>
-          Private method authoring queue and coverage
-        </a>
-      </p>
-    )}
-    {entry === undefined ? (
-      <section data-age-content="adult" data-categories="adult" aria-label="Measurement methods">
-        <p>Choose an acquisition method. This independent Atlas does not duplicate clinical reference values.</p>
-        <ul class="topic-list">
-          {entries.map((item) => (
-            <li>
-              <a
-                class="topic-card topic-card--illustrated"
-                id={atlasCardId(item.method.id)}
-                href={atlasPath(base, item.method.id)}
-              >
-                <AtlasIcon small kind={item.method.id} />
-                <span class="topic-list__title">{atlasLabel(item)}</span>
-                <span class="topic-list__preview">{atlasViews(item)}</span>
-                {item.method.review.status === 'draft' && (
-                  <span class="topic-list__meta">Not yet clinically reviewed</span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : (
-      <>
-        <MeasurementMethod entry={entry} />
+{release ? (
+  <ReleaseMeasurementPage release={release} method={releaseMethod} />
+) : (
+  <Base
+    title={title}
+    description={
+      pending
+        ? 'Not yet clinically reviewed. Measurement Atlas educational preview, not for patient care.'
+        : entry
+          ? 'Illustrated adult TTE acquisition guidance with reviewed technique citations.'
+          : 'Illustrated guidance for acquiring and measuring echocardiographic parameters.'
+    }
+    noindex={pending}
+    clinicallyReviewedTopic={entry?.method.review.status === 'approved'}
+    ownReviewBanner={pending}
+  >
+    <article data-pagefind-ignore="all" data-atlas-page>
+      {pending && <ReviewBanner scope="atlas" />}
+      {entry?.method.id === 'lvedd-2d-plax-adult' && (
         <p>
-          <a class="ux-button" href={atlasPath(base) + '#' + atlasCardId(entry.method.id)}>
-            Back to Measurement Atlas
+          <PaediatricLvLink />
+        </p>
+      )}
+      <nav aria-label="Breadcrumb" class="breadcrumbs">
+        <ol>
+          <li>
+            <a href={withBase(base, '/')}>Home</a>
+          </li>
+          {entry === undefined ? (
+            <li aria-current="page">Measurement Atlas</li>
+          ) : (
+            <>
+              <li>
+                <a href={atlasPath(base)}>Measurement Atlas</a>
+              </li>
+              <li aria-current="page">{title}</li>
+            </>
+          )}
+        </ol>
+      </nav>
+      <div class="page-head">
+        <span class="page-head__icon">
+          <AtlasIcon kind={entry?.method.id ?? 'atlas'} />
+        </span>
+        <h1 data-atlas-heading tabindex="-1">
+          {title}
+        </h1>
+      </div>
+      <p class="lead">Adult TTE · Illustrated measurement and acquisition guidance</p>
+      {isPrivateImaging() && (
+        <p>
+          <a class="ux-button" href={withBase(base, 'imaging-review/')}>
+            Private method authoring queue and coverage
           </a>
         </p>
-      </>
-    )}
-  </article>
-</Base>
+      )}
+      {entry === undefined ? (
+        <section data-age-content="adult" data-categories="adult" aria-label="Measurement methods">
+          <p>Choose an acquisition method. This independent Atlas does not duplicate clinical reference values.</p>
+          <ul class="topic-list">
+            {entries.map((item) => (
+              <li>
+                <a
+                  class="topic-card topic-card--illustrated"
+                  id={atlasCardId(item.method.id)}
+                  href={atlasPath(base, item.method.id)}
+                >
+                  <AtlasIcon small kind={item.method.id} />
+                  <span class="topic-list__title">{atlasLabel(item)}</span>
+                  <span class="topic-list__preview">{atlasViews(item)}</span>
+                  {item.method.review.status === 'draft' && (
+                    <span class="topic-list__meta">Not yet clinically reviewed</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <>
+          <MeasurementMethod entry={entry} />
+          <p>
+            <a class="ux-button" href={atlasPath(base) + '#' + atlasCardId(entry.method.id)}>
+              Back to Measurement Atlas
+            </a>
+          </p>
+        </>
+      )}
+    </article>
+  </Base>
+)}

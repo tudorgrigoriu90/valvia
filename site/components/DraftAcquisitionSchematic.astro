@@ -1,0 +1,157 @@
+---
+import {
+  ACQUISITION_BOUNDS,
+  acquisitionSchematicDrawing,
+  type DraftAcquisitionSchematic,
+} from '../../core/imaging/draft-acquisition-schematic';
+import DrawingOverlay from './DrawingOverlay.astro';
+interface Props {
+  record: DraftAcquisitionSchematic;
+}
+const { record } = Astro.props;
+const cases = record.kind === 'lvot' ? [false, true] : [false];
+---
+
+<section data-draft-acquisition-schematic={record.id}>
+  <h3>
+    {record.kind === 'lvot'
+      ? 'Conceptual LVOT PW placement and a common sampling error'
+      : 'Conceptual pulmonary venous PW location'}
+  </h3>
+  <p>
+    Original, uncalibrated schematic · Not clinically reviewed. This is not a placement on an approved TTE frame and
+    does not establish true beam alignment or anatomy.
+  </p>
+  <div class="draft-acquisition-grid">
+    {cases.map((wrong) => (
+      <figure>
+        <strong>
+          {record.kind === 'lvot'
+            ? wrong
+              ? '✕ Unsuitable · potential flow acceleration'
+              : '✓ Candidate · proximal non-accelerated sampling zone'
+            : 'Candidate · inside an independently identified vein'}
+        </strong>
+        <div class="draft-acquisition-visual">
+          <svg
+            viewBox={ACQUISITION_BOUNDS.join(' ')}
+            role="img"
+            aria-label={
+              record.kind === 'lvot'
+                ? 'Idealized outflow conduit narrowing toward an aortic valve. Conceptual PW gate ' +
+                  (wrong ? 'in' : 'before') +
+                  ' the acceleration region.'
+                : 'Idealized pulmonary vein entering the left atrium. PW gate inside the vein; upper or lower identity is not represented.'
+            }
+          >
+            <rect width="500" height="260" fill="#101923" />
+            {record.kind === 'lvot' ? (
+              <>
+                <path
+                  d="M50 68 H270 Q330 68 374 116 H455 L455 154 H374 Q330 202 270 202 H50Z"
+                  fill="#21516a"
+                  stroke="#e1a58f"
+                  stroke-width="3"
+                />
+                <path d="M316 75 Q346 88 374 116 L374 154 Q346 182 316 195Z" fill="#a17a3b" opacity=".55" />
+                <path d="M382 100 V126 M382 145 V170" stroke="#f3d9b8" stroke-width="5" stroke-linecap="round" />
+                <text x="52" y="46" fill="#e2e8f0" font-size="14">
+                  LVOT · LV side
+                </text>
+                <text x="346" y="46" fill="#e2e8f0" font-size="14">
+                  Valve / aorta
+                </text>
+                <text x="300" y="222" fill="#e2e8f0" font-size="12">
+                  Possible acceleration region
+                </text>
+                <path
+                  d="M120 105 H160 l-8 -5 m8 5 l-8 5 M210 165 H250 l-8 -5 m8 5 l-8 5 M342 135 H367 l-8 -5 m8 5 l-8 5"
+                  fill="none"
+                  stroke="#e2e8f0"
+                  stroke-width="2"
+                />
+              </>
+            ) : (
+              <>
+                <path
+                  d="M45 75 Q110 38 188 85 L188 105 H455 V165 H188 V185 Q110 232 45 196Z"
+                  fill="#21516a"
+                  stroke="#e1a58f"
+                  stroke-width="3"
+                />
+                <path d="M188 105 V165" stroke="#e1e9f1" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="65" y="59" fill="#e2e8f0" font-size="14">
+                  LA chamber
+                </text>
+                <text x="277" y="82" fill="#e2e8f0" font-size="14">
+                  Pulmonary vein
+                </text>
+                <text x="157" y="218" fill="#e2e8f0" font-size="12">
+                  Venous opening
+                </text>
+                <path
+                  d="M398 151 H355 l9 -5 m-9 5 l9 5 M293 119 H250 l9 -5 m-9 5 l9 5 M170 150 H130 l9 -5 m-9 5 l9 5"
+                  stroke="#e2e8f0"
+                  stroke-width="2"
+                  fill="none"
+                />
+              </>
+            )}
+            <path d="M25 121 Q40 135 25 149" fill="none" stroke="#c5d0dc" stroke-width="3" />
+            <text x="22" y="245" fill="#e2e8f0" font-size="11">
+              Uncalibrated conceptual beam · no measured depth, angle or velocity
+            </text>
+          </svg>
+          <div class="draft-acquisition-overlay">
+            <DrawingOverlay
+              drawing={acquisitionSchematicDrawing(record, wrong)}
+              bounds={ACQUISITION_BOUNDS}
+              description={
+                wrong ? 'Illustrative PW gate in possible acceleration zone' : 'Illustrative PW gate at candidate site'
+              }
+              transparent
+            />
+          </div>
+        </div>
+        <figcaption>
+          {record.kind === 'lvot'
+            ? wrong
+              ? 'A near-valve accelerated or dispersed pattern is not an appropriate LVOT VTI input. Move toward the apex and recheck the modal velocity envelope.'
+              : 'Locate the gate upstream of acceleration using actual colour and spectral guidance. The correct site depends on the real pattern. Keep diameter and velocity levels matched.'
+            : 'Identify the appropriate right upper or lower pulmonary vein with colour and actual sweeps before measuring. The conceptual gate is inside the vein, not the LA; the figure does not identify a vein or represent the stated sample depth in millimetres.'}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<style>
+  .draft-acquisition-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  figure {
+    margin: 0;
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 48rem;
+  }
+  .draft-acquisition-visual {
+    position: relative;
+    margin: 0.5rem 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .draft-acquisition-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+</style>

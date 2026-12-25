@@ -90,18 +90,16 @@ const points = (values: readonly { x: number; y: number }[]) => values.map((p) =
     </text>
   )}
 </svg>
-<style>
-  .drawing-overlay {
+<style is:inline>
+  svg.drawing-overlay {
     display: block;
     width: 100%;
     height: auto;
     max-width: 100%;
     background: #172333;
-  }
-  .transparent {
-    background: transparent;
-  }
-  svg {
     overflow: visible;
+  }
+  svg.drawing-overlay.transparent {
+    background: transparent;
   }
 </style>

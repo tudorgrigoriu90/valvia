@@ -48,3 +48,21 @@ it('fails closed if private path, marker or script is referenced by public outpu
     rmSync(root, { recursive: true, force: true });
   }
 });
+it('allows only local rehearsal routes and scripts under the separate build profile; never private review', () => {
+  const { root, put } = fixture();
+  try {
+    mkdirSync(join(root, 'echo-by-view', 'tte', '01'), { recursive: true });
+    put(
+      'echo-by-view/tte/01/index.html',
+      '<article data-release-rehearsal><script src="/_astro/release.js"></script></article>',
+    );
+    put('_astro/release.js', 'document.querySelector("[data-release-view]");');
+    expect(() => excludePrivateAssets(root)).toThrow('Private route');
+    expect(excludePrivateAssets(root, true)).toContain('_astro/PrivateValveExplorer.astro_hash.js');
+    expect(existsSync(join(root, '_astro/release.js'))).toBe(true);
+    put('echo-by-view/tte/01/index.html', '<article data-release-rehearsal data-authoring-queue></article>');
+    expect(() => excludePrivateAssets(root, true)).toThrow('Private review marker');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

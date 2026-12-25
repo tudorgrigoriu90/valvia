@@ -12,6 +12,9 @@ const site = process.env.VALVIA_SITE ?? 'https://tudorgrigoriu90.github.io';
 const base = process.env.VALVIA_BASE ?? '/valvia/';
 
 const privateAtlas = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
+const releaseRehearsal = process.env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1';
+if (releaseRehearsal && (privateAtlas || process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true'))
+  throw new Error('Local release rehearsal cannot run with private preview or in CI');
 if (privateAtlas && process.env.GITHUB_ACTIONS === 'true') throw new Error('Private Atlas preview is forbidden in CI');
 
 export default defineConfig({
@@ -20,7 +23,7 @@ export default defineConfig({
   output: 'static',
   srcDir: './site',
   publicDir: './site/public',
-  outDir: privateAtlas ? './.atlas-private-preview' : './dist',
+  outDir: privateAtlas ? './.atlas-private-preview' : releaseRehearsal ? './.atlas-release-rehearsal' : './dist',
   trailingSlash: 'always',
   integrations: privateAtlas
     ? []
@@ -29,7 +32,7 @@ export default defineConfig({
           name: 'valvia-private-exclusion',
           hooks: {
             'astro:build:done': ({ dir, logger }) => {
-              const removed = excludePrivateAssets(fileURLToPath(dir));
+              const removed = excludePrivateAssets(fileURLToPath(dir), releaseRehearsal);
               logger.info(`Excluded ${String(removed.length)} private-only bundles before production indexing`);
             },
           },

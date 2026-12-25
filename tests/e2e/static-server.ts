@@ -8,8 +8,14 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 
 const privateReview = process.env.VALVIA_PRIVATE_REVIEW_SERVER === '1';
+const rehearsal = process.env.VALVIA_RELEASE_REHEARSAL_SERVER === '1';
+if (rehearsal && (privateReview || process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true'))
+  throw new Error('Rehearsal server is local-only and separate from private review');
 if (privateReview && process.env.GITHUB_ACTIONS === 'true') throw new Error('Private review server is forbidden in CI');
-const root = resolve(import.meta.dirname, privateReview ? '../../.atlas-private-preview' : '../../dist');
+const root = resolve(
+  import.meta.dirname,
+  privateReview ? '../../.atlas-private-preview' : rehearsal ? '../../.atlas-release-rehearsal' : '../../dist',
+);
 const base = process.env.VALVIA_BASE ?? '/valvia/';
 const port = Number(process.env.PORT ?? '4322');
 
@@ -46,6 +52,6 @@ createServer((request, response) => {
     'content-type': TYPES[extname(target)] ?? 'application/octet-stream',
   });
   createReadStream(target).pipe(response);
-}).listen(port, privateReview ? '127.0.0.1' : undefined, () => {
+}).listen(port, privateReview || rehearsal ? '127.0.0.1' : undefined, () => {
   process.stdout.write(`serving ${root} at http://localhost:${String(port)}${base}\n`);
 });

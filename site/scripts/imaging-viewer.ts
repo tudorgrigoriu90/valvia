@@ -40,9 +40,11 @@ if (viewer) {
       (g) => g.dataset.draftLabelFrame === currentFrame && g.querySelector('[data-draft-label]'),
     );
     const active = teaching && currentMode === 'explore';
-    groups.forEach((g) =>
-      g.toggleAttribute('data-draft-label-hidden', !active || g.dataset.draftLabelFrame !== currentFrame),
-    );
+    groups.forEach((g) => {
+      const hidden = !active || g.dataset.draftLabelFrame !== currentFrame;
+      g.toggleAttribute('data-draft-label-hidden', hidden);
+      g.classList.toggle('callout-hidden', hidden);
+    });
     viewer?.querySelectorAll<HTMLElement>('[data-draft-label-legend]').forEach((l) => {
       l.hidden = !active || !hasLabels || l.dataset.draftLabelLegend !== currentFrame;
     });
@@ -57,6 +59,8 @@ if (viewer) {
           active && l.dataset.draftLabel === draftStructure && g.dataset.draftLabelFrame === currentFrame,
         );
         l.toggleAttribute('data-draft-muted', active && !!draftStructure && l.dataset.draftLabel !== draftStructure);
+        l.classList.toggle('callout-muted', l.hasAttribute('data-draft-muted'));
+        l.classList.toggle('callout-selected', l.hasAttribute('data-draft-selected'));
       });
     });
     viewer?.querySelectorAll<HTMLButtonElement>('[data-draft-select-structure]').forEach((b) => {

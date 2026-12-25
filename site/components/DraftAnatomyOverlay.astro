@@ -1,21 +1,32 @@
 ---
-import type { ImagingView } from '../../core/imaging/views';
+import type { RenderView } from '../../core/imaging/release-projection';
 import { labelDimensions, type DraftLabel } from '../../core/imaging/draft-labels';
 interface Props {
-  view: ImagingView;
+  view: RenderView;
+  rehearsal?: boolean;
   labels: DraftLabel[];
 }
-const { view, labels } = Astro.props;
+const { view, labels, rehearsal = false } = Astro.props;
 ---
 
 {view.frames.map((frame) => (
-  <g data-draft-label-frame={frame.id} data-draft-label-hidden aria-hidden="true">
+  <g
+    class="callout-frame callout-hidden"
+    data-draft-label-frame={rehearsal ? undefined : frame.id}
+    data-release-label-frame={rehearsal ? frame.id : undefined}
+    data-draft-label-hidden={rehearsal ? undefined : true}
+    data-release-label-hidden={rehearsal ? true : undefined}
+    aria-hidden="true"
+  >
     {labels
       .filter((l) => l.frame === frame.id)
       .map((l) => {
         const d = labelDimensions(frame, l.abbreviation);
         return (
-          <g data-draft-label={l.structure}>
+          <g
+            data-draft-label={rehearsal ? undefined : l.structure}
+            data-release-label={rehearsal ? l.structure : undefined}
+          >
             {(l.position.x !== l.anchor.x || l.position.y !== l.anchor.y) && (
               <>
                 <line
@@ -64,22 +75,16 @@ const { view, labels } = Astro.props;
   </g>
 ))}
 <style>
-  [data-draft-label-hidden] {
+  .callout-hidden {
     display: none;
   }
-  [data-draft-label-frame] {
+  .callout-frame {
     pointer-events: none;
   }
-  [data-draft-muted] {
+  .callout-muted {
     opacity: 0.22;
   }
-  [data-draft-selected] rect {
+  .callout-selected rect {
     stroke: white;
-  }
-  :global([data-draft-teaching-active] [data-overlay-frame]) {
-    display: none;
-  }
-  :global([data-draft-teaching-active] [data-reviewed-anatomy]) {
-    display: none;
   }
 </style>
