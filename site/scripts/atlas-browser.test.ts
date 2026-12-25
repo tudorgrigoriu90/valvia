@@ -1,6 +1,19 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
-import { freshAtlas, parseAtlas, searchRank, normalizeAtlas, mountAtlas } from './atlas-browser';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  freshAtlas,
+  parseAtlas,
+  searchRank,
+  normalizeAtlas,
+  mountAtlas,
+  readEntry,
+  writeEntry,
+  fragmentId,
+  revealAncestors,
+  focusVisible,
+  ownScrollRestoration,
+  resetFreshScroll,
+} from './atlas-browser';
 describe('atlas history and search', () => {
   it('resets malformed snapshots and never coerces modes', () => {
     expect(parseAtlas(null)).toEqual(freshAtlas());
@@ -90,5 +103,55 @@ describe('atlas history and search', () => {
     ).toEqual(['tte', 'both']);
     expect(controller.snapshot().expanded).toEqual({ clinical: ['tr'], technique: ['tr'] });
     document.body.innerHTML = '';
+  });
+});
+
+describe('history entry utilities', () => {
+  it('merges surrounding history without reviving stale nested fields', () => {
+    history.replaceState({ other: 7, valviaHome: { card: 'old', scroll: 900 } }, '');
+    writeEntry('valviaHome', { sections: {} });
+    expect(history.state).toEqual({ other: 7, valviaHome: { sections: {} } });
+    expect(readEntry('valviaHome')).toEqual({ sections: {} });
+    expect(readEntry('missing')).toEqual({});
+    history.replaceState(null, '');
+    expect(readEntry('valviaAtlas')).toEqual({});
+    const spy = vi.spyOn(history, 'replaceState').mockImplementation(() => {
+      throw Error('denied');
+    });
+    expect(() => {
+      writeEntry('valviaHome', {});
+    }).not.toThrow();
+    spy.mockRestore();
+  });
+  it('decodes safe deep links, leaves malformed ones literal, and reveals nested native groups', () => {
+    history.replaceState({}, '', '#atlas-card-%65');
+    expect(fragmentId()).toBe('atlas-card-e');
+    history.replaceState({}, '', '#bad%');
+    expect(fragmentId()).toBe('bad%');
+    document.body.innerHTML =
+      '<details><summary>Outer</summary><details><summary>Inner</summary><a id="example" href="#example">Example</a></details></details>';
+    const link = document.getElementById('example');
+    if (!link) throw Error('missing fixture');
+    revealAncestors(link);
+    expect([...document.querySelectorAll('details')].every((d) => d.open)).toBe(true);
+    focusVisible(link);
+    expect(document.activeElement).toBe(link);
+    document.body.innerHTML = '';
+    history.replaceState({}, '', '/');
+  });
+  it('resets scroll only on fresh non-fragment entry', () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {
+      /* jsdom */
+    });
+    ownScrollRestoration();
+    expect(history.scrollRestoration).toBe('manual');
+    resetFreshScroll();
+    expect(scroll).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+    scroll.mockClear();
+    history.replaceState({}, '', '#explicit');
+    resetFreshScroll();
+    expect(scroll).not.toHaveBeenCalled();
+    history.replaceState({}, '', '/');
+    scroll.mockRestore();
   });
 });
