@@ -119,6 +119,86 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'athlete-compacted-myocardium-adult',
+      'Young adult athlete · compacted myocardial layer',
+      ['compacted-layer-thickness'],
+      '2D',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'atrial-smr-mitral-annulus-ap-adult',
+      'Atrial secondary MR · annular AP dimension',
+      ['mitral-annulus-ap-diameter'],
+      '2D',
+      ['01', '12'],
+      false,
+    ),
+    createDraft(
+      'primary-mr-mitral-lvot-vti-adult',
+      'Isolated organic MR · mitral to LVOT PW VTI ratio',
+      ['mitral-lvot-vti-ratio'],
+      'derived',
+      ['09', '10', '12'],
+      false,
+    ),
+    createDraft(
+      'rheumatic-mr-jet-length-adult',
+      'Rheumatic MR · colour jet length',
+      ['mr-jet-length'],
+      'colour',
+      ['01', '09', '11', '12'],
+      true,
+    ),
+    createDraft(
+      'lv-border-visibility-rest-adult',
+      'Resting LV endocardial visibility · enhancement assessment',
+      ['nonvisualised-lv-segments'],
+      'qualitative',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'lv-border-visibility-stress-adult',
+      'Stress LV endocardial visibility · enhancement assessment',
+      ['nonvisualised-lv-segments'],
+      'qualitative',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'aortic-prosthetic-pvl-extent-adult',
+      'Aortic prosthesis · PVL circumferential extent',
+      ['pvl-circumferential-extent'],
+      'colour',
+      [],
+      true,
+    ),
+    createDraft(
+      'native-as-vmax-progression-adult',
+      'Native AS · serial peak velocity progression',
+      ['av-peak-velocity-progression'],
+      'derived',
+      ['10', '12', '24'],
+      false,
+    ),
+    createDraft(
+      'ctrcd-gls-relative-decline-adult',
+      'Cancer therapy surveillance · relative GLS decline',
+      ['gls-relative-decline'],
+      'derived',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'ctrcd-lvef-change-adult',
+      'Cancer therapy surveillance · absolute LVEF decrease',
+      ['lvef-decrease-from-baseline'],
+      'derived',
+      ['09', '11', '12'],
+      false,
+    ),
+    createDraft(
       'hcm-max-wall-thickness-adult',
       'HCM · maximum LV myocardial wall thickness',
       ['max-lv-wall-thickness'],
@@ -974,6 +1054,26 @@ export function methodIntake(
       'Approved anatomy depicts no clinical effusion. Additional lesion-specific artwork and actual multiwindow end-diastolic evidence required; no measurement drawn over normal pericardium.',
   };
   const specialScopes: Record<string, string> = {
+    'athlete-compacted-myocardium-adult':
+      'Young adult competitive athletes with hypertrabeculation; not universal noncompaction criteria or CMR transfer.',
+    'atrial-smr-mitral-annulus-ap-adult':
+      'Adult atrial secondary MR phenotype; not a single diagnostic measure or transferable annular sizing for intervention.',
+    'primary-mr-mitral-lvot-vti-adult':
+      'Isolated organic native MR only; no concomitant MS, significant AR, prosthetic or volumetric stroke volume substitution.',
+    'rheumatic-mr-jet-length-adult':
+      'Adult pathological rheumatic MR evaluation only; separate paediatric criteria and native MR severity quantification.',
+    'lv-border-visibility-rest-adult':
+      'Resting adult LV border delineation only, with distinct stress protocol and local contrast safety procedures.',
+    'lv-border-visibility-stress-adult':
+      'Adult stress LV opacification only, distinct assessment before and during stress.',
+    'aortic-prosthetic-pvl-extent-adult':
+      'Adult aortic prosthetic paravalvular regurgitation only; not native AR, transvalvular jet, or mitral prosthesis.',
+    'native-as-vmax-progression-adult':
+      'Adult native AS follow-up only; not stress delta, prosthetic valve deterioration, or standalone intervention classification.',
+    'ctrcd-gls-relative-decline-adult':
+      'Adult longitudinal cardio-oncology GLS surveillance; source editions retain separate clinical thresholds.',
+    'ctrcd-lvef-change-adult':
+      'Adult historical 2014 cardio-oncology definition; no automatic equivalence to current CTRCD classifications.',
     'hcm-max-wall-thickness-adult': 'Adult HCM-oriented TTE, not athletic or paediatric Z-score or CMR model.',
     'hcm-lvot-gradient-adult':
       'Adult native dynamic LVOT obstruction only, not valvar AS, MR signal or stress protocol.',
@@ -990,6 +1090,26 @@ export function methodIntake(
     'lv-e-srivr-adult': 'Adult cardiac transplant special-population method only.',
   };
   const specialHolds: Record<string, string> = {
+    'athlete-compacted-myocardium-adult':
+      'Actual trabeculated two-layer myocardium and boundary landmarks absent in approved art. Absolute compacted layer phase and measurement convention require separate verification.',
+    'atrial-smr-mitral-annulus-ap-adult':
+      'Exact AP plane, timing and 2D versus 3D source correspondence not specified in the criteria; no caliper placed on the normal leaflet orifice.',
+    'primary-mr-mitral-lvot-vti-adult':
+      'Need full comparable mitral forward-flow integral, valid LVOT PW preacceleration integral and exact alignment. E/A peaks or annular flow sampling cannot substitute.',
+    'rheumatic-mr-jet-length-adult':
+      'Actual rheumatic valve and colour jet absent; source image is not copied. Exact origin and endpoint require source-specific colour cine and specialist review.',
+    'lv-border-visibility-rest-adult':
+      'No actual undersampled cine or inadequate endocardial border is represented by v4. Do not simulate dropout as a verified indication.',
+    'lv-border-visibility-stress-adult':
+      'Actual rest and peak stress image quality and specific protocol held; no simulated stress study or agent dosing.',
+    'aortic-prosthetic-pvl-extent-adult':
+      'No suitable prosthetic short-axis colour cine or valve outer-edge circumference; no native-art surrogate.',
+    'native-as-vmax-progression-adult':
+      'Two dated, independently acquired comparable valid maximum CW velocities required; no patient tracker, fabricated study pair or decision.',
+    'ctrcd-gls-relative-decline-adult':
+      'Need valid comparable baseline/follow-up tracking and timing, software and loading conditions; no inferred deformation from stills or patient calculations.',
+    'ctrcd-lvef-change-adult':
+      'Need comparable valid EF measurements from independent studies; do not generate paired fake traces, patient values or a diagnosis.',
     'hcm-max-wall-thickness-adult':
       'Approved anatomy is not a hypertrophied LV. Actual maximal segment, end-diastolic plane and myocardial borders require lesion-specific acquisition and review.',
     'hcm-lvot-gradient-adult':
