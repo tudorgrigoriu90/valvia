@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
 import { excludePrivateAssets } from './pipeline/build/private-exclusion.mjs';
 
 /**
@@ -14,6 +15,8 @@ const base = process.env.VALVIA_BASE ?? '/valvia/';
 const privateAtlas = process.env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1';
 const releaseRehearsal = process.env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1';
 const releaseCandidate = process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1';
+const publishedDraft =
+  !privateAtlas && !releaseRehearsal && !releaseCandidate && existsSync('release/atlas-draft/publication.json');
 if (
   releaseCandidate &&
   (privateAtlas || releaseRehearsal || process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true')
@@ -44,7 +47,10 @@ export default defineConfig({
           name: 'valvia-private-exclusion',
           hooks: {
             'astro:build:done': ({ dir, logger }) => {
-              const removed = excludePrivateAssets(fileURLToPath(dir), releaseRehearsal || releaseCandidate);
+              const removed = excludePrivateAssets(
+                fileURLToPath(dir),
+                releaseRehearsal || releaseCandidate || publishedDraft,
+              );
               logger.info(`Excluded ${String(removed.length)} private-only bundles before production indexing`);
             },
           },

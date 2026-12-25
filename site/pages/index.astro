@@ -15,6 +15,7 @@ import { getContent } from '../lib/content';
 import { hasUnreviewedContent } from '../../core/site/version';
 import { previewTitles } from '../lib/preview';
 import { releaseRehearsal } from '../lib/release-rehearsal';
+import ReleaseAtlasHome from '../components/ReleaseAtlasHome.astro';
 import { isPrivateImaging } from '../lib/private-imaging';
 
 const { navigation, bundle } = getContent();
@@ -96,15 +97,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
             </ul>
           )}
           {section.renderer === 'atlas' &&
-            (release ? (
-              <p>
-                <a class="ux-button" href={withBase(base, 'measurement-atlas/')}>
-                  Open Measurement Atlas · {release.methods.length} draft method families
-                </a>
-              </p>
-            ) : (
-              <AtlasHome entries={measurements} />
-            ))}
+            (release ? <ReleaseAtlasHome release={release} /> : <AtlasHome entries={measurements} />)}
           {section.renderer === 'preview' &&
             (release && section.key === 'echo-by-view' ? (
               <p>

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { HOME_SECTIONS } from '../../core/site/home-registry';
+import { isPublishedDraft } from '../../site/lib/release-rehearsal';
+const staged = isPublishedDraft();
 test('ten independent sections and twelve neutral previews with seven development badges', async ({ page }) => {
   await page.goto('./');
   const sections = page.locator('[data-home-section]');
@@ -15,6 +17,11 @@ test('ten independent sections and twelve neutral previews with seven developmen
   for (const section of HOME_SECTIONS.filter((s) => s.renderer === 'preview')) {
     const host = page.locator('[data-home-section="' + section.key + '"]');
     await host.locator(':scope > summary').click();
+    if (staged && section.key === 'echo-by-view') {
+      await expect(host.getByRole('link', { name: /Open Echo by View.*46 illustrated views/ })).toBeVisible();
+      await expect(host.locator('.development-card')).toHaveCount(0);
+      continue;
+    }
     await expect(host.locator('.development-card')).toHaveCount(2);
     for (const card of await host.locator('.development-card').all()) {
       await card.locator('summary').first().click();
@@ -22,12 +29,12 @@ test('ten independent sections and twelve neutral previews with seven developmen
       await expect(card.locator('svg')).toHaveAttribute('aria-hidden', 'true');
     }
   }
-  await expect(page.locator('.development-card')).toHaveCount(12);
+  await expect(page.locator('.development-card')).toHaveCount(staged ? 10 : 12);
   await expect(page.locator('[data-home-section=about] .development-badge')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('[data-home-section][open]')).toHaveCount(6);
   // Preview data is nonclinical, does not create independent routes.
-  await expect(page.locator('.development-card a[href*="/measurement-atlas/"]')).toHaveCount(2);
+  await expect(page.locator('.development-card a[href*="/measurement-atlas/"]')).toHaveCount(staged ? 0 : 2);
 });
 test('migration preserves intentional old Home choices and independent new flags', async ({ page }) => {
   await page.addInitScript(() => {

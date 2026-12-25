@@ -1,6 +1,6 @@
 /** Read only an explicitly selected sanitized local projection. Ordinary production never reads either directory. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateArtwork } from '../../core/imaging/artwork';
 import { verifyRehearsal, type RehearsalPayload } from '../../core/imaging/release-projection';
@@ -24,11 +24,22 @@ export function isReleaseCandidate(env: NodeJS.ProcessEnv = process.env) {
     env.CI !== 'true'
   );
 }
+const publishedRoot = () => join(process.cwd(), 'release', 'atlas-draft');
+export function isPublishedDraft(env: NodeJS.ProcessEnv = process.env) {
+  return (
+    env.VALVIA_DRAFT_RELEASE_CANDIDATE !== '1' &&
+    env.VALVIA_DRAFT_RELEASE_REHEARSAL !== '1' &&
+    env.VALVIA_ATLAS_PRIVATE_PREVIEW !== '1' &&
+    existsSync(join(publishedRoot(), 'publication.json'))
+  );
+}
 export function isDraftProjection(env: NodeJS.ProcessEnv = process.env) {
-  return isReleaseRehearsal(env) || isReleaseCandidate(env);
+  return isReleaseRehearsal(env) || isReleaseCandidate(env) || isPublishedDraft(env);
 }
 const root = () =>
-  join(process.cwd(), '.valvia-reports', isReleaseCandidate() ? 'release-candidate' : 'release-rehearsal');
+  isPublishedDraft()
+    ? publishedRoot()
+    : join(process.cwd(), '.valvia-reports', isReleaseCandidate() ? 'release-candidate' : 'release-rehearsal');
 const cache = new Map<string, RehearsalPayload>();
 export function verifyTestedCandidate(raw: unknown) {
   const sealed = verifyRehearsal(raw);
@@ -36,12 +47,31 @@ export function verifyTestedCandidate(raw: unknown) {
     throw new Error('Production rehearsal candidate differs from the exact browser-tested draft projection');
   return sealed;
 }
+export function verifyPublication(raw: unknown) {
+  const expected = {
+    schemaVersion: 1,
+    scope: 'staged-educational-draft',
+    digest: TESTED_CANDIDATE_DIGEST,
+    baseline: TESTED_CANDIDATE_BASELINE,
+    clinicalReviewed: false,
+    publicationAuthorized: true,
+  };
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    Object.keys(raw).sort().join(',') !== Object.keys(expected).sort().join(',') ||
+    Object.entries(expected).some(([key, value]) => (raw as Record<string, unknown>)[key] !== value)
+  )
+    throw new Error('Missing or inconsistent exact educational draft publication decision');
+}
 export function releaseRehearsal(): RehearsalPayload | undefined {
   if (!isDraftProjection()) return undefined;
   const directory = root();
   if (!cache.has(directory)) {
     const raw: unknown = JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8'));
-    const sealed = isReleaseCandidate() ? verifyTestedCandidate(raw) : verifyRehearsal(raw);
+    const published = isPublishedDraft();
+    if (published) verifyPublication(JSON.parse(readFileSync(join(directory, 'publication.json'), 'utf8')));
+    const sealed = isReleaseCandidate() || published ? verifyTestedCandidate(raw) : verifyRehearsal(raw);
     cache.set(directory, sealed.payload);
   }
   return cache.get(directory);

@@ -3,9 +3,11 @@ import { createHash } from 'node:crypto';
 import { sealRehearsal } from '../../core/imaging/release-projection';
 import type * as Fs from 'node:fs';
 const read = vi.hoisted(() => vi.fn());
+const fileExists = vi.hoisted(() => vi.fn(() => false));
 vi.mock('node:fs', async (importOriginal) => ({
   ...(await importOriginal<typeof Fs>()),
   readFileSync: read,
+  existsSync: fileExists,
 }));
 import { isReleaseRehearsal, releaseRehearsal, rehearsalArtwork } from './release-rehearsal';
 it('normal and CI profiles never read the local draft projection or artwork', () => {
@@ -107,4 +109,32 @@ it('candidate is local-only, mutually exclusive with review flags, and never acc
   expect(() => mod.releaseRehearsal()).toThrow('differs from the exact browser-tested');
   expect(String(read.mock.calls[0]?.[0])).toContain('release-candidate');
   vi.unstubAllEnvs();
+});
+
+it('requires the exact separate publication decision and rejects clinical promotion', async () => {
+  const mod = await import('./release-rehearsal');
+  const decision = {
+    schemaVersion: 1,
+    scope: 'staged-educational-draft',
+    digest: mod.TESTED_CANDIDATE_DIGEST,
+    baseline: mod.TESTED_CANDIDATE_BASELINE,
+    clinicalReviewed: false,
+    publicationAuthorized: true,
+  };
+  expect(() => {
+    mod.verifyPublication(decision);
+  }).not.toThrow();
+  for (const change of [
+    { clinicallyReviewed: true },
+    { publicationAuthorized: false },
+    { digest: 'wrong' },
+    { scope: 'all' },
+    { extra: 'extra' },
+  ])
+    expect(() => {
+      mod.verifyPublication({ ...decision, ...change });
+    }).toThrow('publication decision');
+  fileExists.mockReturnValueOnce(true);
+  expect(mod.isPublishedDraft({})).toBe(true);
+  expect(mod.isPublishedDraft({ VALVIA_ATLAS_PRIVATE_PREVIEW: '1' })).toBe(false);
 });

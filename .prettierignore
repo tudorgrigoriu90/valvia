@@ -14,3 +14,6 @@ docs/product/
 
 test-results-webkit/
 .valvia-reports/
+
+release/atlas-draft/artwork/
+release/atlas-draft/manifest.json
