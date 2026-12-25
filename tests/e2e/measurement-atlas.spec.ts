@@ -4,6 +4,7 @@ import { hasErrors, loadContent } from '../../core/content/loader';
 import { figureName, visibleMethods, publishedFigure, publicPreviewMethod } from '../../core/measurements/atlas';
 import { buildNavigation } from '../../core/navigation/tree';
 import { isPublishedDraft, releaseRehearsal } from '../../site/lib/release-rehearsal';
+import { analysisEducation } from '../../site/lib/analysis-education';
 
 const { bundle, problems } = loadContent(process.cwd());
 if (hasErrors(problems)) throw new Error('Invalid content used by Atlas tests');
@@ -13,6 +14,7 @@ const pending = visible.some(publicPreviewMethod);
 const directory = 'measurement-atlas/';
 
 const staged = isPublishedDraft() ? releaseRehearsal() : undefined;
+const analysis = analysisEducation();
 test.describe('Legacy standalone method layout', () => {
   test.skip(!!staged, 'Replaced by exact staged draft projection tests below');
   test('standalone Atlas emits only approved or exact authorized yellow-ribbon preview methods and never modifies reference pages', async ({
@@ -251,8 +253,17 @@ test.describe('Authorized staged educational Atlas', () => {
       async ({ page }) => {
         await page.goto('./');
         const home = page.locator('[data-atlas-home]');
-        await expect(home.locator('a')).toHaveCount(staged?.methods.length ?? 0);
+        // The educational analysis-only collection has a separate link, not a full method card.
+        await expect(home.locator('a.category-card')).toHaveCount(staged?.methods.length ?? 0);
+        await expect(home.locator('a:not(.category-card)')).toHaveCount(analysis ? 1 : 0);
+        await expect(home.locator('a')).toHaveCount((staged?.methods.length ?? 0) + (analysis ? 1 : 0));
         await home.locator('summary').click();
+        if (analysis) {
+          await expect(home.getByRole('link', { name: /Signal analysis previews/ })).toHaveAttribute(
+            'href',
+            /measurement-atlas\/analysis\/$/,
+          );
+        }
         const card = home.locator('#atlas-card-' + method.id);
         await card.focus();
         await page.keyboard.press('Enter');
