@@ -76,3 +76,35 @@ it('verifies the isolated rehearsal seal and exact listed artwork bytes, rejecti
   expect(() => mod.rehearsalArtwork(asset)).toThrow('changed');
   vi.unstubAllEnvs();
 });
+
+it('candidate is local-only, mutually exclusive with review flags, and never accepts a different sealed projection', async () => {
+  vi.resetModules();
+  read.mockReset();
+  const mod = await import('./release-rehearsal');
+  expect(mod.isReleaseCandidate({ VALVIA_DRAFT_RELEASE_CANDIDATE: '1' })).toBe(true);
+  for (const flags of [
+    { CI: 'true' },
+    { GITHUB_ACTIONS: 'true' },
+    { VALVIA_ATLAS_PRIVATE_PREVIEW: '1' },
+    { VALVIA_DRAFT_RELEASE_REHEARSAL: '1' },
+  ]) {
+    expect(mod.isDraftProjection({ VALVIA_DRAFT_RELEASE_CANDIDATE: '1', ...flags })).toBe(false);
+  }
+  const different = sealRehearsal({
+    schemaVersion: 1,
+    mode: 'local-rehearsal-only',
+    baseline: mod.TESTED_CANDIDATE_BASELINE,
+    views: [],
+    methods: [],
+  });
+  expect(() => mod.verifyTestedCandidate(different)).toThrow('differs from the exact browser-tested');
+  vi.stubEnv('VALVIA_DRAFT_RELEASE_CANDIDATE', '1');
+  vi.stubEnv('VALVIA_DRAFT_RELEASE_REHEARSAL', '0');
+  vi.stubEnv('VALVIA_ATLAS_PRIVATE_PREVIEW', '0');
+  vi.stubEnv('CI', 'false');
+  vi.stubEnv('GITHUB_ACTIONS', 'false');
+  read.mockReturnValueOnce(JSON.stringify(different));
+  expect(() => mod.releaseRehearsal()).toThrow('differs from the exact browser-tested');
+  expect(String(read.mock.calls[0]?.[0])).toContain('release-candidate');
+  vi.unstubAllEnvs();
+});

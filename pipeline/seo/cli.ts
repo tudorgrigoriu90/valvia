@@ -3,7 +3,10 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { indexablePaths, robotsTxt, siteRoot, sitemapXml } from './sitemap';
 
-const dist = resolve(import.meta.dirname, '../../dist');
+const dist = resolve(
+  import.meta.dirname,
+  process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1' ? '../../.atlas-release-candidate' : '../../dist',
+);
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((name) => {

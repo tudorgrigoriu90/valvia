@@ -9,7 +9,9 @@ const dist = resolve(
     ? '../../.atlas-private-preview'
     : process.env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1'
       ? '../../.atlas-release-rehearsal'
-      : '../../dist',
+      : process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1'
+        ? '../../.atlas-release-candidate'
+        : '../../dist',
 );
 let count = 0;
 const walk = (directory: string): void => {

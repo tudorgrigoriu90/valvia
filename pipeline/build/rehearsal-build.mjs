@@ -1,5 +1,7 @@
 // Explicit local pipeline; no Pages artifacts, public dist, public SEO indexing, telemetry or service-worker activation.
 import { spawnSync } from 'node:child_process';
+if (process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1')
+  throw new Error('Rehearsal and production candidate are mutually exclusive');
 if (process.env.GITHUB_ACTIONS === 'true' || process.env.CI === 'true')
   throw new Error('The local rehearsal must not run in CI');
 const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' };

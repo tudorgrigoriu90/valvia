@@ -10,6 +10,7 @@ docs/product/
 
 .atlas-private-preview/
 .atlas-release-rehearsal/
+.atlas-release-candidate/
 
 test-results-webkit/
 .valvia-reports/

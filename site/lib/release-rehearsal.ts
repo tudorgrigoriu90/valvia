@@ -1,4 +1,4 @@
-/** Read a sealed, sanitized local-only projection. Production never reads this directory. */
+/** Read only an explicitly selected sanitized local projection. Ordinary production never reads either directory. */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,17 +7,44 @@ import { verifyRehearsal, type RehearsalPayload } from '../../core/imaging/relea
 export function isReleaseRehearsal(env: NodeJS.ProcessEnv = process.env) {
   return (
     env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1' &&
+    env.VALVIA_DRAFT_RELEASE_CANDIDATE !== '1' &&
     env.GITHUB_ACTIONS !== 'true' &&
     env.CI !== 'true' &&
     env.VALVIA_ATLAS_PRIVATE_PREVIEW !== '1'
   );
 }
-const root = () => join(process.cwd(), '.valvia-reports/release-rehearsal');
-let cache: RehearsalPayload | undefined;
+export const TESTED_CANDIDATE_DIGEST = '1e1f2b3080788eb7961442785ac024929e52954df4c5c3baa26f7f5b170b84f5';
+export const TESTED_CANDIDATE_BASELINE = '68002535444b2df8205bdc2f73bd185d99efc52d';
+export function isReleaseCandidate(env: NodeJS.ProcessEnv = process.env) {
+  return (
+    env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1' &&
+    env.VALVIA_DRAFT_RELEASE_REHEARSAL !== '1' &&
+    env.VALVIA_ATLAS_PRIVATE_PREVIEW !== '1' &&
+    env.GITHUB_ACTIONS !== 'true' &&
+    env.CI !== 'true'
+  );
+}
+export function isDraftProjection(env: NodeJS.ProcessEnv = process.env) {
+  return isReleaseRehearsal(env) || isReleaseCandidate(env);
+}
+const root = () =>
+  join(process.cwd(), '.valvia-reports', isReleaseCandidate() ? 'release-candidate' : 'release-rehearsal');
+const cache = new Map<string, RehearsalPayload>();
+export function verifyTestedCandidate(raw: unknown) {
+  const sealed = verifyRehearsal(raw);
+  if (sealed.digest !== TESTED_CANDIDATE_DIGEST || sealed.payload.baseline !== TESTED_CANDIDATE_BASELINE)
+    throw new Error('Production rehearsal candidate differs from the exact browser-tested draft projection');
+  return sealed;
+}
 export function releaseRehearsal(): RehearsalPayload | undefined {
-  if (!isReleaseRehearsal()) return undefined;
-  cache ??= verifyRehearsal(JSON.parse(readFileSync(join(root(), 'manifest.json'), 'utf8'))).payload;
-  return cache;
+  if (!isDraftProjection()) return undefined;
+  const directory = root();
+  if (!cache.has(directory)) {
+    const raw: unknown = JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8'));
+    const sealed = isReleaseCandidate() ? verifyTestedCandidate(raw) : verifyRehearsal(raw);
+    cache.set(directory, sealed.payload);
+  }
+  return cache.get(directory);
 }
 export function rehearsalArtwork(asset: string): Buffer {
   const payload = releaseRehearsal();

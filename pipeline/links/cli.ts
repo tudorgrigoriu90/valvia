@@ -17,7 +17,7 @@ const lines: string[] = [];
 for (const problem of checkMarkdown(root)) lines.push(formatProblem(problem, { github }));
 
 if (process.argv.includes('--site')) {
-  const dist = resolve(root, 'dist');
+  const dist = resolve(root, process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1' ? '.atlas-release-candidate' : 'dist');
   if (!existsSync(dist)) {
     console.error('dist/ not found: run `npm run build` before `check:links -- --site`.');
     process.exit(2);

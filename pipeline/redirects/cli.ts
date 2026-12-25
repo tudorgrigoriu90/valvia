@@ -14,7 +14,11 @@ const base = normaliseBase(process.env.VALVIA_BASE ?? '/valvia/');
 const site = process.env.VALVIA_SITE ?? 'https://tudorgrigoriu90.github.io';
 const list = redirects(buildNavigation(bundle.topics));
 for (const { from, to } of list) {
-  const directory = join(root, 'dist', from);
+  const directory = join(
+    root,
+    process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1' ? '.atlas-release-candidate' : 'dist',
+    from,
+  );
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, 'index.html'), redirectPage(site, `${base}${to}`));
 }

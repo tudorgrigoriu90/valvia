@@ -26,7 +26,8 @@
     "validate:content": "tsx pipeline/content/cli.ts",
     "lighthouse": "lhci autorun --config=lighthouserc.cjs",
     "build:rehearsal": "node pipeline/build/rehearsal-build.mjs",
-    "test:rehearsal": "playwright test -c playwright.rehearsal.config.ts"
+    "test:rehearsal": "playwright test -c playwright.rehearsal.config.ts",
+    "build:candidate": "node pipeline/build/candidate-build.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

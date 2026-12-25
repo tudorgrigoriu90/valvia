@@ -4,7 +4,10 @@ import { join, relative, resolve, sep } from 'node:path';
 import { normaliseBase } from '../../core/site/base-path';
 import { precacheUrls, renderServiceWorker, versionOf } from './service-worker';
 
-const dist = resolve(import.meta.dirname, '../../dist');
+const dist = resolve(
+  import.meta.dirname,
+  process.env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1' ? '../../.atlas-release-candidate' : '../../dist',
+);
 const base = normaliseBase(process.env.VALVIA_BASE ?? '/valvia/');
 
 function walk(directory: string): string[] {
