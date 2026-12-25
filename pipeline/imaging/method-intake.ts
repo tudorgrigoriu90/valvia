@@ -119,6 +119,102 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'la-ap-diameter-2d-adult',
+      'LA anteroposterior diameter · 2D PLAX',
+      ['la-diameter'],
+      '2D',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'tricuspid-annulus-2d-adult',
+      'Native tricuspid annular diameter and BSA index',
+      ['tricuspid-annulus-diameter', 'tricuspid-annulus-index'],
+      '2D',
+      ['09'],
+      false,
+    ),
+    createDraft(
+      'rv-lv-basal-diameter-adult',
+      'RV/LV basal linear diameter ratio · apical four-chamber',
+      ['rv-lv-ratio', 'rv-lv-basal-ratio'],
+      '2D',
+      ['09'],
+      false,
+    ),
+    createDraft(
+      'lv-fractional-shortening-linear-adult',
+      'LV fractional shortening · linear 2D dimensions',
+      ['lv-fractional-shortening'],
+      'derived',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'lvedd-index-adult',
+      'LV internal end-diastolic diameter indexed to BSA',
+      ['lvedd-index'],
+      'derived',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'lv-mass-height-index-adult',
+      'LV mass indexed to height raised to 2.7',
+      ['lv-mass-height-index'],
+      'derived',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'lv-mass-3d-adult',
+      'LV 3D myocardial mass indexed to BSA',
+      ['lv-mass-index-3d'],
+      '3D',
+      ['09', '11', '12'],
+      true,
+    ),
+    createDraft(
+      'ra-volumes-3d-adult',
+      'RA 3D end-diastolic and end-systolic volume indices',
+      ['ra-edv-index-3d', 'ra-esv-index-3d'],
+      '3D',
+      ['14'],
+      true,
+    ),
+    createDraft(
+      'rv-pa-coupling-adult',
+      'TAPSE / estimated pulmonary artery systolic pressure',
+      ['tapse-pasp-ratio'],
+      'derived',
+      ['13', '02', '09', '18'],
+      false,
+    ),
+    createDraft(
+      'descending-thoracic-aorta-tte-adult',
+      'Descending thoracic aorta · TTE structural diameter',
+      ['descending-aorta-diameter'],
+      '2D',
+      ['01', '21'],
+      false,
+    ),
+    createDraft(
+      'upper-abdominal-aorta-tte-adult',
+      'Upper abdominal aorta · TTE localisation and diameter',
+      ['abdominal-aorta-diameter'],
+      '2D',
+      ['34'],
+      false,
+    ),
+    createDraft(
+      'pericardial-effusion-size-2d-adult',
+      'Pericardial effusion · echo-free separation at end-diastole',
+      ['pericardial-effusion-size'],
+      '2D',
+      ['01', '07', '09', '17'],
+      false,
+    ),
+    createDraft(
       'native-tr-cw-quant-adult',
       'Native tricuspid regurgitation · CW integral for quantitation',
       [],
@@ -668,6 +764,9 @@ export function methodIntake(
     ),
   ];
   const groups: Record<string, ImagingMethodV2['requiredFrames']> = {
+    'la-ap-diameter-2d-adult': [{ role: 'end-systole', alternatives: ['01E'] }],
+    'tricuspid-annulus-2d-adult': [{ role: 'end-diastole', alternatives: ['09A'] }],
+    'rv-lv-basal-diameter-adult': [{ role: 'end-diastole', alternatives: ['09A'] }],
     'rvot-plax-2d-adult': [{ role: 'end-diastole', alternatives: ['01A'] }],
     'rvot-pw-adult': [{ role: 'local-candidate-bifurcation', alternatives: ['26A'] }],
     'rv-s-prime-tdi-adult': [{ role: 'lateral-annulus-localisation', alternatives: ['13A'] }],
@@ -752,7 +851,60 @@ export function methodIntake(
     'native-ar-descending-pw-adult':
       'No reviewed exact sampling plane, spectral recording or measured ECG timing; diagram only illustrates the distinction between forward systolic flow and late persistent reversal.',
   };
+  const structuralScopes: Record<string, string> = {
+    'la-ap-diameter-2d-adult': 'Adult 2D PLAX only; M-mode is a separate acquisition.',
+    'tricuspid-annulus-2d-adult': 'Adult native TV 2D TTE only, not a prosthetic or 3D annular area.',
+    'rv-lv-basal-diameter-adult': 'Adult TTE linear ratio only; not an area ratio or CT ratio.',
+    'lv-fractional-shortening-linear-adult':
+      'Adult 2D PLAX linear fractional shortening; no M-mode or paediatric reference transfer.',
+    'lvedd-index-adult': 'Adult 2D PLAX source-specific internal diameter index; paediatric Z scores separate.',
+    'lv-mass-height-index-adult': 'Adult method-specific LV mass and height index; not a BSA index.',
+    'lv-mass-3d-adult': 'Adult full-volume LV 3DE myocardial mass only.',
+    'ra-volumes-3d-adult': 'Adult dedicated RA-focused 3D full-volume TTE only.',
+    'rv-pa-coupling-adult': 'Adult RV-PA coupling index; adequate valid TAPSE and PASP only.',
+    'descending-thoracic-aorta-tte-adult':
+      'Adult TTE visible thoracic segment only; CT/CMR normal limits remain other modality.',
+    'upper-abdominal-aorta-tte-adult':
+      'Adult subcostal upper abdominal TTE only; not a complete vascular duplex or CT/CMR reference.',
+    'pericardial-effusion-size-2d-adult':
+      'Adult TTE assessment of fluid separation; no pericardial thickness inference.',
+  };
+  const structuralHolds: Record<string, string> = {
+    'la-ap-diameter-2d-adult':
+      'Candidate placement on centred end-systolic 01E requires independent landmark and timing review.',
+    'tricuspid-annulus-2d-adult':
+      'Candidate four-chamber hinge placement on 09A requires independent clinical confirmation of plane and leaflet attachments.',
+    'rv-lv-basal-diameter-adult':
+      'Both candidate marks use the same end-diastolic four-chamber artwork. Actual matched clinical plane and maximal basal inner dimensions require independent review.',
+    'lv-fractional-shortening-linear-adult':
+      'Paired LV end-diastolic and end-systolic dimensions require the same anatomical level and matched cycle; clinical measurement not inferred from artwork.',
+    'lvedd-index-adult':
+      'BSA is an independent input and no body-size or numerical inference is available from the artwork.',
+    'lv-mass-height-index-adult':
+      'Actual valid LV mass estimate and height in metres required; no clinical calculation from schematic or application of hypertension thresholds.',
+    'lv-mass-3d-adult':
+      'Full-volume datasets, endocardial/epicardial borders and software conventions absent; no invented mesh or volume from a still.',
+    'ra-volumes-3d-adult':
+      'The two still frames show RA anatomy, not full-volume 3DE or exact RA minimum and maximum. No volumetric contour or result claimed.',
+    'rv-pa-coupling-adult':
+      'No clinical estimate when TR envelope, RAP or absence of relevant RV outflow obstruction is not established; no calculated schematic ratio.',
+    'descending-thoracic-aorta-tte-adult':
+      'No exact end-diastolic segment or full vessel study in v4 21A; do not mark a phase-unspecified arch image or descending cross-section without verified landmark.',
+    'upper-abdominal-aorta-tte-adult':
+      'No exact diastolic timing or segment/orthogonal plane verification on the phase-unspecified 34A. Dedicated abdominal duplex uses a separate outer-wall convention.',
+    'pericardial-effusion-size-2d-adult':
+      'Approved anatomy depicts no clinical effusion. Additional lesion-specific artwork and actual multiwindow end-diastolic evidence required; no measurement drawn over normal pericardium.',
+  };
   for (const method of additional) {
+    const structuralScope = structuralScopes[method.id];
+    const structuralHold = structuralHolds[method.id];
+    if (structuralScope && structuralHold) {
+      method.exclusions = [
+        structuralScope,
+        'No automatic reference association or clinical value inferred from artwork.',
+      ];
+      method.holds.push(hold('specific-placement', structuralHold));
+    }
     const regurgitationScope = regurgitationScopes[method.id];
     const regurgitationHold = regurgitationHolds[method.id];
     if (regurgitationScope && regurgitationHold) {
@@ -847,6 +999,7 @@ export function methodIntake(
       );
     if (method.technique === 'strain' || method.technique === '3D') {
       method.exclusions = [
+        ...method.exclusions,
         'Adult source-specific TTE technique only. No transfer to paediatric, stress, CMR, or systemic RV reference models.',
       ];
       method.holds.push(
