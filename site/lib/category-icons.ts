@@ -94,3 +94,24 @@ export const FALLBACK_ICON =
 export function categoryIcon(rootId: string): string {
   return CATEGORY_ICONS[rootId] ?? FALLBACK_ICON;
 }
+
+/** Shared decorative navigation icon keys; no clinical meaning is encoded. */
+const navigationIcons: Readonly<Record<string, string>> = {
+  references: 'reference-and-methodology',
+  'echo-by-view': 'chamber-size-and-function',
+  'valve-interaction-explorer': 'valvular-heart-disease',
+  about: 'special-populations',
+};
+const sectionIcons: Readonly<Record<string, string>> = {
+  atlas: '<path d="M24 5 5 32a30 30 0 0 0 38 0Z"/><path d="M12 27h24M12 23v8M36 23v8"/>',
+  'minimum-dataset':
+    '<rect x="10" y="5" width="28" height="38" rx="3"/><path d="m15 15 3 3 5-6m-8 16 3 3 5-6M27 16h6M27 29h6"/>',
+  'echo-pitfalls': '<path d="M24 5 3 42h42Z"/><path d="M24 18v12M24 35v1"/>',
+  'discordance-navigator': '<path d="M6 24h13l17-14m-7 0h7v7M19 24l17 14m-7 0h7v-7"/>',
+  'multimodality-imaging':
+    '<rect x="5" y="8" width="28" height="26" rx="3"/><rect x="15" y="16" width="28" height="26" rx="3" class="ci-soft"/>',
+  'guideline-time-machine': '<circle cx="24" cy="24" r="16"/><path d="M24 13v12l8 5M3 9v12h12"/>',
+};
+export function navigationIcon(id: string): string {
+  return sectionIcons[id] ?? CATEGORY_ICONS[navigationIcons[id] ?? id] ?? FALLBACK_ICON;
+}

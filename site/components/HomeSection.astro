@@ -1,20 +1,18 @@
 ---
 import type { HomeKey } from '../../core/site/home-registry';
-import NummulitesMarker from './NummulitesMarker.astro';
+import CategoryIcon from './CategoryIcon.astro';
 interface Props {
   kind: HomeKey;
   title: string;
   description: string;
-  count?: number | undefined;
   development?: boolean;
   pending?: boolean;
 }
-const { kind, title, description, count, pending = false, development = false } = Astro.props;
+const { kind, title, description, pending = false, development = false } = Astro.props;
 const heading =
   kind === 'references' ? 'categories-heading' : kind === 'atlas' ? 'acquisition-heading' : kind + '-heading';
 const titleId = kind + '-home-title';
 const descId = kind + '-home-description';
-const countId = kind + '-home-count';
 ---
 
 <details
@@ -25,10 +23,14 @@ const countId = kind + '-home-count';
 >
   <!-- Native text is the title-first accessible name. Including all visible descriptive
        text (once) also supports speech input and avoids WCAG label/name mismatch. -->
-  <summary id={heading}>
+  <summary
+    id={heading}
+    aria-labelledby={titleId}
+    aria-describedby={descId + (pending ? ' atlas-home-review' : development ? ' ' + kind + '-home-status' : '')}
+  >
     <h2 class="home-section__heading">
       <span class="home-section__marker">
-        <NummulitesMarker />
+        <CategoryIcon id={kind} />
       </span>
       <span class="home-section__title" id={titleId}>
         {title}
@@ -36,22 +38,6 @@ const countId = kind + '-home-count';
       <span class="home-section__description" id={descId}>
         {description}
       </span>
-      {count !== undefined && (
-        <span class="home-section__count" id={countId}>
-          {count}{' '}
-          {kind === 'references'
-            ? count === 1
-              ? 'category'
-              : 'categories'
-            : kind === 'atlas'
-              ? count === 1
-                ? 'method'
-                : 'methods'
-              : count === 1
-                ? 'preview'
-                : 'previews'}
-        </span>
-      )}
       <svg
         class="home-section__chevron"
         aria-hidden="true"
@@ -67,7 +53,11 @@ const countId = kind + '-home-count';
       >
         <path d="m6 9 6 6 6-6" />
       </svg>
-      {development && <span class="development-badge home-section__status">Under development</span>}
+      {development && (
+        <span id={kind + '-home-status'} class="development-badge home-section__status">
+          Under development
+        </span>
+      )}
       {pending && (
         <span id="atlas-home-review" class="home-review">
           Not yet clinically reviewed · Preview only

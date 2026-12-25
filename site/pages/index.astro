@@ -36,23 +36,13 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
   <h1 class="visually-hidden">Valvia</h1>
   {HOME_SECTIONS.map((section) => {
     if (section.renderer === 'atlas' && measurements.length === 0 && !release) return null;
-    const count =
-      section.renderer === 'references'
-        ? visible.length
-        : section.renderer === 'atlas'
-          ? (release?.methods.length ?? measurements.length)
-          : section.renderer === 'preview'
-            ? 2
-            : undefined;
     return (
       <Fragment>
-        {section.key === 'minimum-dataset' && <h2 class="home-divider">In development</h2>}
         {section.key === 'about' && <div class="home-divider home-divider--about" aria-hidden="true"></div>}
         <HomeSection
           kind={section.key}
           title={section.title}
           description={section.question}
-          count={count}
           development={section.lifecycle === 'development'}
           pending={section.key === 'atlas' && atlasPending}
         >
@@ -88,7 +78,6 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
                             {preview(root.id)}
                           </span>
                         )}
-                        <span class="category-card__meta">{navigation.visibleLeafCount(root.id)} topics</span>
                       </span>
                     </a>
                   </li>
@@ -102,13 +91,13 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
             (release && section.key === 'echo-by-view' ? (
               <p>
                 <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
-                  Open Echo by View · {release.views.length} illustrated views · Educational preview
+                  Open Echo by View · Educational preview
                 </a>
               </p>
             ) : isPrivateImaging() && section.key === 'echo-by-view' ? (
               <p>
                 <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
-                  Open private Echo by View gallery · 46 views
+                  Open private Echo by View gallery
                 </a>
               </p>
             ) : (
@@ -118,7 +107,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
             (isPrivateImaging() ? (
               <p>
                 <a class="ux-button" href={withBase(base, 'valve-interaction-explorer/')}>
-                  Open private clinical draft · 28 interaction pairs
+                  Open private clinical draft
                 </a>
               </p>
             ) : (

@@ -18,7 +18,7 @@ test('ten independent sections and twelve neutral previews with seven developmen
     const host = page.locator('[data-home-section="' + section.key + '"]');
     await host.locator(':scope > summary').click();
     if (staged && section.key === 'echo-by-view') {
-      await expect(host.getByRole('link', { name: /Open Echo by View.*46 illustrated views/ })).toBeVisible();
+      await expect(host.getByRole('link', { name: /Open Echo by View.*Educational preview/ })).toBeVisible();
       await expect(host.locator('.development-card')).toHaveCount(0);
       continue;
     }
@@ -32,24 +32,27 @@ test('ten independent sections and twelve neutral previews with seven developmen
   await expect(page.locator('.development-card')).toHaveCount(staged ? 10 : 12);
   await expect(page.locator('[data-home-section=about] .development-badge')).toHaveCount(0);
   await page.reload();
-  await expect(page.locator('[data-home-section][open]')).toHaveCount(6);
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
   // Preview data is nonclinical, does not create independent routes.
   await expect(page.locator('.development-card a[href*="/measurement-atlas/"]')).toHaveCount(staged ? 0 : 2);
 });
-test('migration preserves intentional old Home choices and independent new flags', async ({ page }) => {
+test('old Home preferences are ignored and untouched', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('valvia.home.sections.v1', JSON.stringify({ references: true, atlas: false }));
+    localStorage.setItem('valvia.home.sections.v1', JSON.stringify({ references: true, atlas: true }));
   });
   await page.goto('./');
-  await expect(page.locator('[data-home-section=references]')).toHaveAttribute('open', '');
-  await expect(page.locator('[data-home-section=atlas]')).not.toHaveAttribute('open', '');
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
   await page.locator('#minimum-dataset-heading').click();
   await page.locator('#about-heading').click();
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(2);
   await page.reload();
-  await expect(page.locator('[data-home-section=minimum-dataset]')).toHaveAttribute('open', '');
-  await expect(page.locator('[data-home-section=about]')).toHaveAttribute('open', '');
-  await expect(page.locator('[data-home-section=references]')).toHaveAttribute('open', '');
-  await expect(page.locator('[data-home-section=echo-pitfalls]')).not.toHaveAttribute('open', '');
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('valvia.home.sections.v1') ?? '{}') as unknown),
+  ).toEqual({
+    references: true,
+    atlas: true,
+  });
 });
 test('About links retain trust anchors and no support solicitation by default', async ({ page }) => {
   await page.goto('./');

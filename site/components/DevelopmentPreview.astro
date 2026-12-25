@@ -1,5 +1,6 @@
 ---
 import type { PreviewKey } from '../../core/site/home-registry';
+import CategoryIcon from './CategoryIcon.astro';
 import { PREVIEWS } from '../lib/development-previews';
 import { DEVELOPMENT_ICONS } from '../lib/development-icons';
 import { atlasEntries, atlasPath } from '../lib/measurements';
@@ -26,20 +27,24 @@ const base = import.meta.env.BASE_URL;
     return (
       <details class="development-card" id={kind + '-' + card.id}>
         <summary>
-          <svg
-            viewBox="0 0 32 32"
-            width="36"
-            height="36"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d={DEVELOPMENT_ICONS[card.icon]} />
-          </svg>
+          {kind === 'minimum-dataset' ? (
+            <CategoryIcon id="valvular-heart-disease" />
+          ) : (
+            <svg
+              viewBox="0 0 32 32"
+              width="36"
+              height="36"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d={DEVELOPMENT_ICONS[card.icon]} />
+            </svg>
+          )}
           <span>{card.title}</span>
         </summary>
         <div class="development-body">

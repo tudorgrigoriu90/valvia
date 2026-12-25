@@ -72,10 +72,11 @@ test.describe('Legacy standalone method layout', () => {
       await page.goto('./');
       const home = page.locator('[data-atlas-home]');
       await expect(home).toBeVisible();
-      await expect(home.locator('a')).toHaveCount(visible.length);
+      await expect(home.locator('a[id^=atlas-card-]')).toHaveCount(visible.length);
       await expect(home.getByText('How should I perform the measurement?')).toBeVisible();
-      await home.locator('summary').click();
+      await home.locator(':scope > summary').click();
       const card = home.locator('#atlas-card-' + method.id);
+      await card.locator('xpath=ancestor::details[@data-atlas-group]/summary').click();
       await card.focus();
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(new RegExp('/' + path + '$'));
@@ -230,8 +231,8 @@ test.describe('Authorized staged educational Atlas', () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('./');
-    await page.locator('[data-atlas-home] summary').click();
-    await expect(page.locator('[data-atlas-home] .category-card')).toHaveCount(19);
+    await page.locator('[data-atlas-home] > summary').click();
+    await expect(page.locator('[data-atlas-home] a[id^=atlas-card-]')).toHaveCount(19);
     expect(
       (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
         .violations,
@@ -254,10 +255,19 @@ test.describe('Authorized staged educational Atlas', () => {
         await page.goto('./');
         const home = page.locator('[data-atlas-home]');
         // The educational analysis-only collection has a separate link, not a full method card.
-        await expect(home.locator('a.category-card')).toHaveCount(staged?.methods.length ?? 0);
-        await expect(home.locator('a:not(.category-card)')).toHaveCount(analysis ? 1 : 0);
-        await expect(home.locator('a')).toHaveCount((staged?.methods.length ?? 0) + (analysis ? 1 : 0));
-        await home.locator('summary').click();
+        await expect(home.locator('a[id^=atlas-card-]')).toHaveCount(staged?.methods.length ?? 0);
+        await expect(home.locator('a[data-analysis-hub]')).toHaveCount(analysis ? 1 : 0);
+        expect(
+          await home
+            .locator('[data-atlas-panel=clinical] [data-atlas-row]')
+            .evaluateAll((nodes) => new Set(nodes.map((n) => n.getAttribute('data-atlas-row'))).size),
+        ).toBe(staged?.methods.length ?? 0);
+        expect(
+          await home
+            .locator('[data-atlas-panel=technique] [data-atlas-row]')
+            .evaluateAll((nodes) => new Set(nodes.map((n) => n.getAttribute('data-atlas-row'))).size),
+        ).toBe(staged?.methods.length ?? 0);
+        await home.locator(':scope > summary').click();
         if (analysis) {
           await expect(home.getByRole('link', { name: /Signal analysis previews/ })).toHaveAttribute(
             'href',
@@ -265,6 +275,7 @@ test.describe('Authorized staged educational Atlas', () => {
           );
         }
         const card = home.locator('#atlas-card-' + method.id);
+        await card.locator('xpath=ancestor::details[@data-atlas-group]/summary').click();
         await card.focus();
         await page.keyboard.press('Enter');
         await expect(page).toHaveURL(new RegExp('/' + directory + method.id + '/$'));

@@ -2629,14 +2629,61 @@ html:not(:has(.search__noscript)) .search[hidden] {
   padding: 0.15rem 0.3rem;
   border-radius: 0.25rem;
 }
-@media (max-width: 40rem) {
-  /* Brand mark is a graphic, not body copy; preserve room for a usable search field
-     while the wordmark text and clinical content still scale with text enlargement. */
-  .site-header .wordmark svg {
-    width: min(2.5rem, 40px);
-    height: min(2.5rem, 40px);
-  }
+
+/* QoL 01: reserve actual brand dimensions; keep the compact search usable. */
+.site-header .wordmark {
+  font-size: 1.5rem;
+  min-width: 0;
+  gap: 0.5rem;
+}
+.site-header .wordmark svg {
+  width: 3rem;
+  height: 3rem;
+}
+.wordmark__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+.wordmark__motto {
+  display: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+@media (min-width: 48rem) {
   .site-header .wordmark {
-    gap: min(var(--space-2), 8px);
+    font-size: 2.5rem;
   }
+  .site-header .wordmark svg {
+    width: 5rem;
+    height: 5rem;
+  }
+  .wordmark__motto {
+    display: block;
+  }
+}
+@media (max-width: 22rem) {
+  .site-header > .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .header-search {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+.site-header > .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.site-header .wordmark {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.header-search {
+  flex: 1 1 11rem;
+  margin-inline-start: auto;
 }

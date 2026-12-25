@@ -1,0 +1,37 @@
+---
+import type { BrowseEntry } from '../lib/atlas-navigation';
+interface Props {
+  entry: BrowseEntry;
+  occurrence: string;
+  canonical?: boolean;
+  context?: string;
+}
+const { entry, occurrence, canonical = false, context } = Astro.props;
+const id = canonical ? 'atlas-card-' + entry.id : occurrence + '-' + entry.id;
+const title = canonical ? 'home-method-' + entry.id : id + '-title';
+const view = canonical ? 'home-view-' + entry.id : id + '-view';
+const review = canonical ? 'home-review-' + entry.id : id + '-review';
+---
+
+<li data-atlas-row={entry.id} data-atlas-modalities={entry.modalities.join(' ')}>
+  <a
+    class="atlas-method-link"
+    id={id}
+    href={entry.href}
+    aria-labelledby={title}
+    aria-describedby={view + (entry.draft ? ' ' + review : '')}
+  >
+    <span class="atlas-method-title" id={title}>
+      {entry.title}
+    </span>
+    <span class="atlas-method-context" id={view}>
+      {entry.context}
+      {context ? ' · ' + context : ''}
+    </span>
+    {entry.draft && (
+      <span class="atlas-method-review" id={review}>
+        Not yet clinically reviewed
+      </span>
+    )}
+  </a>
+</li>

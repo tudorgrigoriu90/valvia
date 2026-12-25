@@ -8,57 +8,39 @@ const KEY = 'valvia.home.sections.v2';
 const REF = '[data-home-section=references]';
 const ATLAS = '[data-home-section=atlas]';
 
-test('clean profile starts collapsed; independent choices persist, including all four combinations', async ({
-  page,
-}) => {
+test('fresh visits ignore legacy choices; independent sections survive traversal but not reload', async ({ page }) => {
   await page.goto('./');
-  const refs = page.locator(REF);
-  const atlas = page.locator(ATLAS);
-  await expect(refs).toBeVisible();
-  await expect(refs.locator('summary')).toHaveAccessibleName(/References.*established reference values.*categor/);
-  expect(await refs.getAttribute('open')).toBeNull();
-  if (!methods.length) {
-    await expect(atlas).toHaveCount(0);
-    return;
-  }
-  expect(await atlas.getAttribute('open')).toBeNull();
+  await page.evaluate((key) => {
+    localStorage.setItem(key, JSON.stringify({ references: true, atlas: true, about: true }));
+    localStorage.setItem('valvia.home.sections.v1', JSON.stringify({ references: true, atlas: true }));
+  }, KEY);
+  await page.reload();
+  const refs = page.locator(REF),
+    atlas = page.locator(ATLAS);
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
+  await expect(refs.locator(':scope > summary')).toHaveAccessibleName('References');
+  await expect(refs.locator(':scope > summary')).toHaveAccessibleDescription(/established reference values/);
+  if (!methods.length) return;
   await expect(page.locator('[data-search] input')).toBeVisible();
   await expect(page.locator('.hero,[data-saved-links],[data-recent],.upcoming')).toHaveCount(0);
   if (pending) {
     await expect(atlas.locator('#atlas-home-review')).toBeVisible();
-    await expect(atlas.locator('summary')).toHaveAccessibleName(/Measurement Atlas.*Not yet clinically reviewed/);
-  } else await expect(atlas.locator('#atlas-home-review')).toHaveCount(0);
-  await refs.locator('summary').focus();
+    await expect(atlas.locator(':scope > summary')).toHaveAccessibleDescription(/Not yet clinically reviewed/);
+  }
+  await refs.locator(':scope > summary').focus();
   await page.keyboard.press('Enter');
-  await expect(refs).toHaveAttribute('open', '');
-  await expect(atlas).not.toHaveAttribute('open', '');
-  await page.reload();
-  await expect(refs).toHaveAttribute('open', '');
-  await atlas.locator('summary').focus();
+  await atlas.locator(':scope > summary').focus();
   await page.keyboard.press('Space');
-  await expect(atlas).toHaveAttribute('open', '');
-  await page.reload();
   await expect(refs).toHaveAttribute('open', '');
   await expect(atlas).toHaveAttribute('open', '');
-  await refs.locator('summary').click();
   await page.reload();
-  await expect(refs).not.toHaveAttribute('open', '');
-  await expect(atlas).toHaveAttribute('open', '');
-  await atlas.locator('summary').click();
-  await page.reload();
-  await expect(atlas).not.toHaveAttribute('open', '');
-  await expect(refs).not.toHaveAttribute('open', '');
-  expect(
-    await page.evaluate(
-      (key) => JSON.parse(localStorage.getItem(key) ?? '{}') as { references?: boolean; atlas?: boolean },
-      KEY,
-    ),
-  ).toMatchObject({
-    references: false,
-    atlas: false,
+  await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
+  expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}') as unknown, KEY)).toEqual({
+    references: true,
+    atlas: true,
+    about: true,
   });
 });
-
 test('direct card, history entry, keyboard focus and eligible counts are preserved', async ({ page }) => {
   await page.goto('./');
   const refs = page.locator(REF);
@@ -72,7 +54,7 @@ test('direct card, history entry, keyboard focus and eligible counts are preserv
   await expect(page.locator('#' + (id ?? 'missing'))).toBeFocused();
   const count = await refs.locator('.category-card:visible').count();
   expect(count).toBe(17);
-  await expect(refs.locator('.home-section__count')).toHaveText(/^17 categories$/);
+  await expect(refs.locator('.home-section__count,.category-card__meta')).toHaveCount(0);
   if (methods.length) await expect(page.locator(ATLAS)).toBeVisible();
 });
 
@@ -88,7 +70,7 @@ test('explicit fragment and failed-search recovery open References without persi
   await expect(page.locator('#categories-heading')).toBeFocused();
   expect(
     await page.evaluate(
-      (key) => (JSON.parse(localStorage.getItem(key) ?? '{}') as { references?: boolean }).references,
+      (key) => (JSON.parse(localStorage.getItem(key) ?? '{}') as unknown as { references?: boolean }).references,
       KEY,
     ),
   ).toBe(false);
@@ -115,18 +97,18 @@ test('all supported widths, both themes, no overflow, summary accessibility, sho
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.locator(REF + ' summary')).toBeVisible();
-      if (methods.length) await expect(page.locator(ATLAS + ' summary')).toBeVisible();
+      if (methods.length) await expect(page.locator(ATLAS + ' > summary')).toBeVisible();
       if ([360, 1024].includes(width)) {
         const brand = await page.locator('.wordmark').boundingBox();
         const field = await page.locator('[data-search] input').boundingBox();
         if (!brand || !field) throw new Error('Missing header field');
-        expect(Math.abs(brand.y - field.y)).toBeLessThan(12);
+        expect(Math.abs(brand.y + brand.height / 2 - field.y - field.height / 2)).toBeLessThan(12);
         expect(brand.x).toBeLessThan(field.x);
         await expect(page.locator('.population-view-controls')).toHaveCount(0);
       }
       if (width === 360) {
         if (methods.length) {
-          const box = await page.locator(ATLAS + ' summary').boundingBox();
+          const box = await page.locator(ATLAS + ' > summary').boundingBox();
           expect((box?.y ?? Infinity) + (box?.height ?? Infinity)).toBeLessThan(800);
         }
         expect(
@@ -181,8 +163,14 @@ test.describe('no JavaScript', () => {
     await page.locator(REF + ' summary').click();
     await expect(page.locator(REF + ' .category-card').first()).toBeVisible();
     if (methods.length) {
-      await page.locator(ATLAS + ' summary').click();
-      await expect(page.locator(ATLAS + ' .category-card').first()).toBeVisible();
+      await page.locator(ATLAS + ' > summary').click();
+      await page
+        .locator(ATLAS + ' [data-atlas-panel=clinical] [data-atlas-group] > summary')
+        .first()
+        .click();
+      await expect(
+        page.locator(ATLAS + ' [data-atlas-panel=clinical] .atlas-method-link:visible').first(),
+      ).toBeVisible();
     }
     if (pending) await expect(page.locator('#atlas-home-review')).toBeVisible();
     await expect(page.locator('.search__noscript')).toBeVisible();

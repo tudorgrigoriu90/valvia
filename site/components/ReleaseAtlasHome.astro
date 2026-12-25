@@ -1,48 +1,35 @@
 ---
 import { analysisEducation } from '../lib/analysis-education';
-import AtlasIcon from './AtlasIcon.astro';
+import AtlasBrowser from './AtlasBrowser.astro';
 import { withBase } from '../../core/site/base-path';
 import type { RehearsalPayload } from '../../core/imaging/release-projection';
 interface Props {
   release: RehearsalPayload;
+  surface?: 'home' | 'atlas';
 }
-const { release } = Astro.props;
+const { release, surface = 'home' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const analysis = analysisEducation();
+// Publication projection is explicitly TTE-only; no inference from title or technique.
+const entries = release.methods.map((method) => ({
+  id: method.id,
+  title: method.title,
+  context: (method.population === 'adult' ? 'Adult TTE' : 'Paediatric TTE only') + ' · ' + method.technique,
+  href: withBase(base, 'measurement-atlas/' + method.id + '/'),
+  draft: true,
+  modalities: ['TTE'] as const,
+}));
 ---
 
-<ul class="category-grid atlas-home-grid">
-  {release.methods.map((method) => (
-    <li>
-      <a
-        class="category-card"
-        id={'atlas-card-' + method.id}
-        href={withBase(base, 'measurement-atlas/' + method.id + '/')}
-      >
-        <span class="category-card__icon">
-          <AtlasIcon kind={method.id} />
-        </span>
-        <span class="category-card__body">
-          <span class="category-card__title" id={'home-method-' + method.id}>
-            {method.title}
-          </span>
-          <span class="category-card__preview" id={'home-view-' + method.id}>
-            {method.population === 'adult' ? 'Adult TTE' : 'Paediatric TTE only'} · {method.technique}
-          </span>
-          <span class="home-review" id={'home-review-' + method.id}>
-            Not yet clinically reviewed
-          </span>
-        </span>
-      </a>
-    </li>
-  ))}
-</ul>
-
+<AtlasBrowser entries={entries} surface={surface} />
 {analysis && (
   <p>
-    <a class="ux-button" href={withBase(base, 'measurement-atlas/analysis/')}>
-      Signal analysis previews · {analysis.groups.length} topics
+    <a class="ux-button" data-analysis-hub href={withBase(base, 'measurement-atlas/analysis/')}>
+      Signal analysis previews{surface === 'atlas' ? ' · ' + analysis.groups.length + ' topics' : ''}
     </a>{' '}
-    · Analysis only, not clinically reviewed.
+    ·{' '}
+    {surface === 'home'
+      ? 'Analysis only, not clinically reviewed.'
+      : 'Educational analysis-only collection; incomplete acquisition methods remain withheld.'}
   </p>
 )}

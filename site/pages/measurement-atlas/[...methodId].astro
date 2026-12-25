@@ -6,8 +6,9 @@ import Base from '../../layouts/Base.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import PaediatricLvLink from '../../components/PaediatricLvLink.astro';
 import AtlasIcon from '../../components/AtlasIcon.astro';
+import AtlasHome from '../../components/AtlasHome.astro';
 import MeasurementMethod from '../../components/MeasurementMethod.astro';
-import { atlasEntries, atlasPath, atlasCardId, atlasLabel, atlasViews } from '../../lib/measurements';
+import { atlasEntries, atlasPath, atlasCardId, atlasLabel } from '../../lib/measurements';
 import { atlasRoutes } from '../../../core/measurements/atlas';
 import { withBase } from '../../../core/site/base-path';
 import { isPrivateImaging } from '../../lib/private-imaging';
@@ -104,24 +105,7 @@ const pending =
       {entry === undefined ? (
         <section data-age-content="adult" data-categories="adult" aria-label="Measurement methods">
           <p>Choose an acquisition method. This independent Atlas does not duplicate clinical reference values.</p>
-          <ul class="topic-list">
-            {entries.map((item) => (
-              <li>
-                <a
-                  class="topic-card topic-card--illustrated"
-                  id={atlasCardId(item.method.id)}
-                  href={atlasPath(base, item.method.id)}
-                >
-                  <AtlasIcon small kind={item.method.id} />
-                  <span class="topic-list__title">{atlasLabel(item)}</span>
-                  <span class="topic-list__preview">{atlasViews(item)}</span>
-                  {item.method.review.status === 'draft' && (
-                    <span class="topic-list__meta">Not yet clinically reviewed</span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <AtlasHome entries={entries} surface="atlas" />
         </section>
       ) : (
         <>
