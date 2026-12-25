@@ -109,13 +109,15 @@ const structuredData = privateAtlas
     </a>
     <header class:list={['site-header', isHome && 'site-header--home']}>
       <div class="container">
-        <a class="wordmark" href={withBase(base, '/')} aria-label="Valvia home">
-          <Logo />
-          <span class="wordmark__text">
-            <span>Valvia</span>
-            <span class="wordmark__motto">Echocardiography knowledge for everyone.</span>
-          </span>
-        </a>
+        <div class="brand-lockup">
+          <a class="wordmark" href={withBase(base, '/')} aria-label="Valvia home">
+            <Logo />
+            <span class="wordmark__text">
+              <span>Valvia</span>
+            </span>
+          </a>
+          <span class="wordmark__motto">Echocardiography knowledge for everyone.</span>
+        </div>
         <div class="header-search">
           <Search compact />
         </div>

@@ -2687,3 +2687,25 @@ html:not(:has(.search__noscript)) .search[hidden] {
   flex: 1 1 11rem;
   margin-inline-start: auto;
 }
+
+/* The motto is adjacent visual copy, not part of the clickable Home label.
+   Align its first line to the wordmark while retaining the natural logo box. */
+.brand-lockup {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+}
+.brand-lockup .wordmark {
+  width: fit-content;
+}
+@media (min-width: 48rem) {
+  .brand-lockup .wordmark__text {
+    padding-block-end: 1.25rem;
+  }
+  .brand-lockup .wordmark__motto {
+    margin-inline-start: 5.5rem;
+    margin-block-start: -1.3rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+}

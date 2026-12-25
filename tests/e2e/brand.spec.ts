@@ -66,9 +66,17 @@ test('header fossil mark and wordmark scale to approved desktop and mobile dimen
       'font-size',
       width >= 768 ? '40px' : '24px',
     );
-    if (width >= 768)
-      await expect(page.locator('.wordmark__motto')).toHaveText('Echocardiography knowledge for everyone.');
-    else await expect(page.locator('.wordmark__motto')).toBeHidden();
+    await expect(page.locator('.wordmark')).toHaveAccessibleName('Valvia home');
+    if (width >= 768) {
+      const motto = page.locator('.wordmark__motto');
+      await expect(motto).toHaveText('Echocardiography knowledge for everyone.');
+      await expect(motto).toBeVisible();
+      const text = await page.locator('.wordmark__text > span:first-child').boundingBox();
+      const phrase = await motto.boundingBox();
+      if (!text || !phrase) throw new Error('Missing brand text');
+      expect(Math.abs(text.x - phrase.x)).toBeLessThan(2);
+      expect(phrase.y).toBeGreaterThanOrEqual(text.y + text.height - 1);
+    } else await expect(page.locator('.wordmark__motto')).toBeHidden();
     await expect(page.locator('.header-search input')).toBeVisible();
     await expect(page.locator('[data-category-choice]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
