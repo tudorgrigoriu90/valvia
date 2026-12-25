@@ -73,10 +73,12 @@ test('Back and Forward restore exact duplicate occurrence and filtered search; r
   await group.locator('summary').click();
   const duplicate = group.locator('[data-atlas-row=lavi-biplane-adult] a');
   await duplicate.scrollIntoViewIfNeeded();
+  const priorScroll = await page.evaluate(() => window.scrollY);
   await duplicate.click();
   await expect(page).toHaveURL(/measurement-atlas\/lavi-biplane-adult\/$/);
   await page.goBack();
   await expect(duplicate).toBeFocused();
+  await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - priorScroll)).toBeLessThan(30);
   await expect(group).toHaveAttribute('open', '');
   await expect(page.locator('[data-home-section=references]')).toHaveAttribute('open', '');
   await page.goForward();

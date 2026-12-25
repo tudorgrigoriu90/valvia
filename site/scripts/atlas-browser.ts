@@ -305,8 +305,11 @@ export function restorePosition(scroll: unknown, card: unknown, fallback: HTMLEl
       focusVisible(target);
       const header = document.querySelector<HTMLElement>('.site-header--home:not([data-header-unfixed])');
       const box = target.getBoundingClientRect();
-      if (box.top < Math.max(0, header?.getBoundingClientRect().bottom ?? 0) || box.bottom > window.innerHeight)
-        target.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+      const top = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+      // Correct only the obscured pixels; do not jump to the beginning of a long group.
+      const delta =
+        box.top < top ? box.top - top : box.bottom > window.innerHeight ? box.bottom - window.innerHeight : 0;
+      if (delta) window.scrollBy({ top: delta, left: 0, behavior: 'instant' });
     }
   });
 }
