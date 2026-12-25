@@ -119,6 +119,111 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'rheumatic-ms-cw-adult',
+      'Rheumatic native mitral stenosis · CW gradient and pressure half-time',
+      ['mitral-mean-gradient', 'mitral-peak-gradient', 'pressure-half-time', 'mitral-valve-area'],
+      'CW',
+      ['09'],
+      true,
+      ['Transmitral CW VTI is a distinct acquisition component.'],
+    ),
+    createDraft(
+      'rheumatic-ms-planimetry-adult',
+      'Rheumatic native mitral stenosis · 2D planimetry',
+      ['mitral-valve-area'],
+      '2D',
+      ['06'],
+      false,
+    ),
+    createDraft(
+      'native-ts-cw-adult',
+      'Native tricuspid stenosis · CW inflow',
+      ['tricuspid-mean-gradient', 'tricuspid-inflow-vti', 'pressure-half-time'],
+      'CW',
+      ['02', '09'],
+      true,
+    ),
+    createDraft(
+      'native-ps-cw-adult',
+      'Native pulmonary valvar stenosis · CW gradient',
+      ['pulmonary-peak-velocity', 'pulmonary-peak-gradient'],
+      'CW',
+      ['03', '05'],
+      true,
+    ),
+    createDraft(
+      'prosthetic-av-cw-adult',
+      'Prosthetic aortic valve · CW gradients and timing',
+      ['av-peak-velocity', 'aortic-mean-gradient', 'aortic-peak-gradient', 'prosthetic-acceleration-time'],
+      'CW',
+      ['10', '12', '24'],
+      true,
+      ['Ejection time and acceleration/ejection time ratio are separate components.'],
+    ),
+    createDraft(
+      'prosthetic-mv-cw-adult',
+      'Prosthetic mitral valve · CW inflow',
+      ['mitral-peak-velocity', 'mitral-mean-gradient', 'mitral-peak-gradient', 'pressure-half-time'],
+      'CW',
+      ['09'],
+      true,
+      ['Prosthetic MV VTI is distinct from native mitral PW.'],
+    ),
+    createDraft(
+      'prosthetic-tv-cw-adult',
+      'Prosthetic tricuspid valve · CW inflow',
+      ['tricuspid-mean-gradient', 'prosthetic-tricuspid-vti', 'pressure-half-time'],
+      'CW',
+      ['02', '09', '13'],
+      true,
+    ),
+    createDraft(
+      'prosthetic-pv-cw-adult',
+      'Prosthetic pulmonary valve · CW velocity and gradient',
+      ['pulmonary-peak-velocity', 'pulmonary-mean-gradient', 'pulmonary-peak-gradient'],
+      'CW',
+      ['03', '05'],
+      true,
+    ),
+    createDraft(
+      'prosthetic-av-savr-continuity-adult',
+      'Surgical aortic replacement · matched LVOT and continuous-wave continuity',
+      ['prosthetic-eoa', 'av-velocity-ratio'],
+      'derived',
+      ['01', '10', '12', '24'],
+      false,
+      ['SAVR-specific diameter and PW VTI are separate inputs. No patient calculator.'],
+    ),
+    createDraft(
+      'prosthetic-av-tavi-continuity-adult',
+      'Transcatheter aortic replacement · matched stent and PW site continuity',
+      ['prosthetic-eoa', 'av-velocity-ratio'],
+      'derived',
+      ['01', '10', '12', '24'],
+      false,
+      [
+        'TAVI-specific matched diameter and PW site; never mix external and internal approaches. No patient calculator.',
+      ],
+    ),
+    createDraft(
+      'prosthetic-mv-ratio-adult',
+      'Prosthetic mitral valve · inflow-to-LVOT ratio and EOA',
+      ['prosthetic-mitral-vti-ratio', 'prosthetic-eoa'],
+      'derived',
+      ['01', '09', '10', '12'],
+      false,
+      ['Prosthetic MV CW VTI, LVOT forward stroke volume and PW VTI are separate inputs.'],
+    ),
+    createDraft(
+      'prosthetic-tv-ratio-adult',
+      'Prosthetic tricuspid valve · inflow-to-LVOT ratio and EOA',
+      ['prosthetic-tricuspid-vti-ratio', 'prosthetic-eoa'],
+      'derived',
+      ['01', '02', '09', '10', '12'],
+      false,
+      ['Prosthetic TV CW VTI, valid forward stroke volume and LVOT PW VTI are separate inputs.'],
+    ),
+    createDraft(
       'native-mr-cw-adult',
       'Native mitral regurgitation · CW spectrum',
       ['mr-peak-velocity'],
@@ -274,6 +379,39 @@ export function methodIntake(
         hold(
           'lesion-jet',
           'The approved anatomy does not depict a real pathological jet. Exact colour-guided beam placement remains withheld. The independent schematic shows only signal analysis.',
+        ),
+      );
+    }
+    if (method.id.startsWith('rheumatic-ms-')) {
+      method.exclusions = [
+        'Adult native rheumatic MS only; degenerative MAC, congenital, repair, prosthetic and stress methods are separate.',
+      ];
+      method.holds.push(
+        hold(
+          'lesion-geometry',
+          'Normal anatomy does not show the diseased leaflet-tip orifice or actual inflow jet. No exact mark placed on it.',
+        ),
+      );
+    }
+    if (['native-ts-cw-adult', 'native-ps-cw-adult'].includes(method.id)) {
+      method.exclusions = [
+        'Adult native valvar stenosis only; prosthetic, repair, conduit, subvalvar, supravalvar and paediatric obstruction are separate.',
+      ];
+      method.holds.push(
+        hold(
+          'lesion-jet',
+          'The approved anatomy does not establish an actual stenotic Doppler jet; source-specific conceptual analysis only.',
+        ),
+      );
+    }
+    if (method.id.startsWith('prosthetic-')) {
+      method.exclusions = [
+        'Adult prosthetic position and specified intervention only. No native, repair, transposition/conduit or paediatric extrapolation; model, size, implant and study conditions must be matched separately.',
+      ];
+      method.holds.push(
+        hold(
+          'prosthesis-geometry',
+          'The approved unlabelled artwork is native anatomy. Actual prosthesis geometry, flow site, position and model require separate source and clinical review.',
         ),
       );
     }

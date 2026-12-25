@@ -7,7 +7,7 @@ import {
 } from './draft-acquisition-schematic';
 import { colourRadiusDrawing, convergenceShell, validateDraftColour, type DraftColour } from './draft-colour';
 import { validateDraftLabels, type DraftLabel } from './draft-labels';
-import { validateDraftSignals, type DraftSignal } from './draft-signals';
+import { halfPressurePoint, validateDraftSignals, type DraftSignal } from './draft-signals';
 import { draftFigureDrawing, renderDraftFigure, validateDraftFigures, type DraftFigure } from './draft-figures';
 import { buildReviewQueue, type Intake } from './review-queue';
 import type { ImagingManifest } from './views';
@@ -662,5 +662,119 @@ describe('timed PR end-diastolic velocity is not early peak velocity', () => {
         [{ ...pr, facts: pr.facts.map((f) => ({ ...f, field: 'early-velocity' })) }],
       ),
     ).toThrow();
+  });
+});
+
+describe('separate schematic pressure half-time and prosthetic ejection timing', () => {
+  const fact = {
+    field: 'pht',
+    text: 'Synthetic',
+    condition: 'Test only',
+    evidence: [
+      {
+        source: 'synthetic',
+        edition: '2025',
+        locator: 'Test',
+        role: 'review' as const,
+        state: 'candidate' as const,
+        rights: 'not-checked' as const,
+      },
+    ],
+  } satisfies ImagingMethodV2['facts'][number];
+  const methodMS: ImagingMethodV2 = {
+    ...method,
+    id: 'rheumatic-ms-cw-adult',
+    technique: 'CW',
+    analysisRequired: true,
+    facts: [fact],
+  };
+  const base = 100;
+  const start = { x: 25, y: 20 };
+  const points = [{ x: 10, y: 100 }, start, { x: 45, y: 40 }, { x: 65, y: 60 }, { x: 105, y: 100 }];
+  const half = { x: 25 + 80 * (1 - 1 / Math.SQRT2), y: 100 - 80 / Math.SQRT2 };
+  const mark = { kind: 'time-interval' as const, start, end: half, spanY: 125 };
+  const signal: DraftSignal = {
+    id: 'pht-test',
+    method: methodMS.id,
+    title: 'Test',
+    caption: 'Test',
+    evidenceField: 'pht',
+    status: 'draft',
+    calibration: 'none',
+    kind: 'spectral',
+    bounds: [0, 0, 200, 150],
+    baselineY: base,
+    traces: [{ kind: 'envelope', label: 'Test', points }],
+    labels: [],
+    marks: [mark],
+  };
+  it('uses the first same-slope half-pressure crossing on either side of the zero baseline', () => {
+    const result = halfPressurePoint(points, start, base);
+    expect(result?.x).toBeCloseTo(half.x, 8);
+    expect(result?.y).toBeCloseTo(half.y, 8);
+    const flipped = points.map((p) => ({ x: p.x, y: 2 * base - p.y }));
+    const down = halfPressurePoint(flipped, { x: 25, y: 180 }, base);
+    expect(down?.y).toBeCloseTo(2 * base - half.y, 8);
+    expect(validateDraftSignals([signal], [methodMS])).toEqual([signal]);
+    for (const bad of [
+      { ...mark, end: { x: 65, y: 60 } },
+      { ...mark, end: { x: 105, y: 100 } },
+      { ...mark, start: { x: 45, y: 40 } },
+      { ...mark, end: { x: half.x + 1, y: half.y } },
+    ])
+      expect(() => validateDraftSignals([{ ...signal, marks: [bad] }], [methodMS])).toThrow();
+  });
+  it('rejects missing peak, zero or nonfinite amplitude, nonmonotone/vertical and non-linear decay', () => {
+    expect(halfPressurePoint(points, { x: 200, y: 20 }, base)).toBeUndefined();
+    expect(halfPressurePoint(points, { x: 10, y: 100 }, base)).toBeUndefined();
+    expect(halfPressurePoint([{ x: 1, y: Infinity }], { x: 1, y: Infinity }, base)).toBeUndefined();
+    expect(halfPressurePoint([start, { x: 25, y: 45 }], start, base)).toBeUndefined();
+    expect(halfPressurePoint([start, { x: 40, y: 18 }], start, base)).toBeUndefined();
+    expect(halfPressurePoint([start, { x: 40, y: 101 }], start, base)).toBeUndefined();
+    expect(halfPressurePoint([start, { x: 40, y: 30 }, { x: 60, y: 70 }], start, base)).toBeUndefined();
+    expect(halfPressurePoint([start, { x: 30, y: 25 }], start, base)).toBeUndefined();
+  });
+  it('requires onset-to-peak and onset-to-end of one ejection envelope for prosthetic timing', () => {
+    const prosthetic: ImagingMethodV2 = {
+      ...methodMS,
+      id: 'prosthetic-av-cw-adult',
+      facts: [{ ...fact, field: 'timing' }],
+    };
+    const onset = { x: 10, y: 100 },
+      end = { x: 105, y: 100 };
+    const at = { kind: 'time-interval' as const, start: onset, end: start, spanY: 10 };
+    const et = { kind: 'time-interval' as const, start: onset, end, spanY: 125 };
+    const timing = { ...signal, method: prosthetic.id, evidenceField: 'timing', marks: [at, et] };
+    expect(validateDraftSignals([timing], [prosthetic])).toEqual([timing]);
+    expect(() => validateDraftSignals([{ ...timing, marks: [at] }], [prosthetic])).toThrow();
+    const other = {
+      kind: 'envelope' as const,
+      label: 'Second trace',
+      points: [
+        { x: 110, y: 100 },
+        { x: 120, y: 25 },
+        { x: 170, y: 100 },
+      ],
+    };
+    expect(() =>
+      validateDraftSignals(
+        [
+          {
+            ...timing,
+            traces: [...timing.traces, other],
+            marks: [at, { ...et, start: { x: 110, y: 100 }, end: { x: 170, y: 100 } }],
+          },
+        ],
+        [prosthetic],
+      ),
+    ).toThrow();
+
+    for (const bad of [
+      { ...at, end: { x: 45, y: 40 } },
+      { ...at, start: { x: 12, y: 100 } },
+      { ...et, end: { x: 90, y: 100 } },
+    ])
+      expect(() => validateDraftSignals([{ ...timing, marks: [bad] }], [prosthetic])).toThrow();
+    expect(() => validateDraftSignals([{ ...timing, kind: 'mmode', baselineY: undefined }], [prosthetic])).toThrow();
   });
 });

@@ -19,6 +19,27 @@ export interface DraftSignal {
   marks: Mark[];
 }
 
+/** First descending half-pressure crossing on a single idealized velocity-envelope segment.
+ * These are diagram coordinates only, not a clinical algorithm or pixel measurement. */
+export function halfPressurePoint(points: readonly Point[], peak: Point, baselineY: number): Point | undefined {
+  const i = points.findIndex((p) => p.x === peak.x && p.y === peak.y);
+  const amplitude = peak.y - baselineY;
+  if (i < 0 || !amplitude || !Number.isFinite(amplitude)) return undefined;
+  const target = baselineY + amplitude / Math.SQRT2;
+  let slope: number | undefined;
+  for (let j = i + 1; j < points.length; j++) {
+    const a = points[j - 1],
+      b = points[j];
+    if (!a || !b || b.x <= a.x || (b.y - a.y) / amplitude >= 0 || (b.y - baselineY) / amplitude < 0) return undefined;
+    const segmentSlope = (b.y - a.y) / (b.x - a.x);
+    if (slope !== undefined && Math.abs(segmentSlope - slope) > 1e-8) return undefined;
+    slope = segmentSlope;
+    if (Math.abs(b.y - baselineY) <= Math.abs(target - baselineY))
+      return { x: a.x + ((target - a.y) / (b.y - a.y)) * (b.x - a.x), y: target };
+  }
+  return undefined;
+}
+
 export function validateDraftSignals(input: unknown, methods: readonly ImagingMethodV2[]): DraftSignal[] {
   if (!Array.isArray(input)) throw new Error('Invalid candidate signal list');
   const ids = new Set<string>();
@@ -117,10 +138,33 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         )
           throw new Error('End-diastolic velocity must be bound to the last nonzero PR sample, not the peak');
       } else if (mark.kind === 'time-interval') {
-        if (
-          s.kind !== 'spectral' ||
-          mark.start.y !== s.baselineY ||
-          mark.end.y !== s.baselineY ||
+        const pht =
+          (s.method === 'native-ar-cw-adult' || s.method === 'rheumatic-ms-cw-adult') && s.evidenceField === 'pht';
+        const acceleration = s.method === 'prosthetic-av-cw-adult' && s.evidenceField === 'timing';
+        if (s.kind !== 'spectral') throw new Error('Timing requires a spectral envelope');
+        if (pht) {
+          if (
+            !applicable.some((t) => {
+              const crossing = halfPressurePoint(t.points, mark.start, baseline);
+              return (
+                isPeak(t.points, mark.start) &&
+                crossing &&
+                Math.abs(crossing.x - mark.end.x) < 1e-6 &&
+                Math.abs(crossing.y - mark.end.y) < 1e-6
+              );
+            })
+          )
+            throw new Error('Pressure half-time must use the half-pressure crossing, not half velocity');
+        } else if (acceleration && mark.end.y !== baseline) {
+          if (
+            !applicable.some(
+              (t) => equal(t.points[0], mark.start) && isPeak(t.points, mark.end) && mark.end.x > mark.start.x,
+            )
+          )
+            throw new Error('Acceleration time must run from onset to the same envelope peak');
+        } else if (
+          mark.start.y !== baseline ||
+          mark.end.y !== baseline ||
           !applicable.some((t) => equal(t.points[0], mark.start) && equal(t.points.at(-1), mark.end))
         )
           throw new Error('Timing endpoints must bound the same envelope on the baseline');
@@ -137,6 +181,24 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         )
           throw new Error('Excursion must follow the motion trace from diastolic to systolic depth');
       } else throw new Error('Unsupported mark on an analysis diagram');
+    }
+    if (s.method === 'prosthetic-av-cw-adult' && s.evidenceField === 'timing') {
+      const intervals = s.marks.filter((m) => m.kind === 'time-interval');
+      const acceleration = intervals.find((m) => m.end.y !== baseline);
+      const ejection = intervals.find((m) => m.end.y === baseline);
+      if (
+        s.marks.length !== 2 ||
+        !acceleration ||
+        !ejection ||
+        !applicable.some(
+          (t) =>
+            equal(t.points[0], acceleration.start) &&
+            equal(t.points[0], ejection.start) &&
+            isPeak(t.points, acceleration.end) &&
+            equal(t.points.at(-1), ejection.end),
+        )
+      )
+        throw new Error('Acceleration and ejection time must refer to the same complete envelope');
     }
     ids.add(s.id);
   }
