@@ -258,15 +258,26 @@ export function restorePosition(scroll: unknown, card: unknown, fallback: HTMLEl
     if (typeof scroll === 'number' && Number.isFinite(scroll))
       window.scrollTo(0, Math.max(0, Math.min(scroll, document.documentElement.scrollHeight - window.innerHeight)));
     const element = typeof card === 'string' ? document.getElementById(card) : null;
-    const target = element?.getClientRects().length
-      ? element
-      : (element?.closest('details')?.querySelector<HTMLElement>('summary') ?? fallback);
+    let target: HTMLElement | null = element?.getClientRects().length ? element : null;
+    if (!target && element) {
+      // A filter can hide a former occurrence; climb to the first visible disclosure.
+      for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor instanceof HTMLDetailsElement) {
+          const summary = ancestor.querySelector<HTMLElement>(':scope > summary');
+          if (summary?.getClientRects().length) {
+            target = summary;
+            break;
+          }
+        }
+      }
+    }
+    target ??= fallback;
     if (target?.getClientRects().length) {
       focusVisible(target);
       const header = document.querySelector<HTMLElement>('.site-header--home:not([data-header-unfixed])');
       const box = target.getBoundingClientRect();
       if (box.top < Math.max(0, header?.getBoundingClientRect().bottom ?? 0) || box.bottom > window.innerHeight)
-        target.scrollIntoView({ block: 'nearest' });
+        target.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
     }
   });
 }
@@ -275,12 +286,19 @@ if (!document.documentElement.hasAttribute('data-home')) {
   if (root) {
     const key = 'valviaAtlas';
     let card: string | undefined;
+    let pendingWrite: ReturnType<typeof setTimeout> | undefined;
     const remember = () => {
+      if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+      pendingWrite = undefined;
       writeEntry(key, { atlas: controller.snapshot(), card, scroll: window.scrollY });
+    };
+    const queueRemember = () => {
+      if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+      pendingWrite = setTimeout(remember, 80);
     };
     const controller = mountAtlas(root, () => {
       card = undefined;
-      remember();
+      queueRemember();
     });
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const deepLink = () => {
@@ -313,10 +331,13 @@ if (!document.documentElement.hasAttribute('data-home')) {
         remember();
       }
     });
+    window.addEventListener('scroll', queueRemember, { passive: true });
     window.addEventListener('pagehide', remember);
     let traversed = false;
     window.addEventListener('popstate', () => {
       traversed = true;
+      if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+      pendingWrite = undefined;
       restore();
       setTimeout(() => {
         traversed = false;

@@ -44,17 +44,24 @@ if (root.hasAttribute('data-home')) {
   }
   const key = 'valviaHome';
   let card: string | undefined;
+  let pendingWrite: ReturnType<typeof setTimeout> | undefined;
   const actual = (): SectionState =>
     Object.fromEntries(keys.map((kind) => [kind, sections.get(kind)?.open === true])) as SectionState;
   const atlasRoot = document.querySelector<HTMLElement>('[data-atlas-browser="home"]');
   const atlas = atlasRoot
     ? mountAtlas(atlasRoot, () => {
         card = undefined;
-        remember();
+        queueRemember();
       })
     : undefined;
   let sectionSnapshot = actual();
+  function queueRemember() {
+    if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+    pendingWrite = setTimeout(remember, 80);
+  }
   function remember() {
+    if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+    pendingWrite = undefined;
     sectionSnapshot = actual();
     writeEntry(key, { sections: sectionSnapshot, card, scroll: window.scrollY, atlas: atlas?.snapshot() });
   }
@@ -163,6 +170,8 @@ if (root.hasAttribute('data-home')) {
   let traversed = false;
   window.addEventListener('popstate', () => {
     traversed = true;
+    if (pendingWrite !== undefined) clearTimeout(pendingWrite);
+    pendingWrite = undefined;
     restore();
     setTimeout(() => {
       traversed = false;
@@ -175,6 +184,7 @@ if (root.hasAttribute('data-home')) {
       remember();
     }
   });
+  window.addEventListener('scroll', queueRemember, { passive: true });
   window.addEventListener('pagehide', remember);
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
