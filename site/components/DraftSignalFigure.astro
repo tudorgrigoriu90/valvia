@@ -39,6 +39,27 @@ const points = (p: readonly { x: number; y: number }[]) => p.map((a) => `${a.x},
           </text>
         </>
       )}
+      {signal.kind === 'deformation' && signal.strainPhase && (
+        <>
+          <text x={x + 5} y={y + 10} fill="#e1e9f1" font-size="8">
+            Strain (+ / −)
+          </text>
+          <line
+            x1={signal.strainPhase.x}
+            x2={signal.strainPhase.x}
+            y1={y + 17}
+            y2={y + h - 17}
+            stroke="#879aaa"
+            stroke-dasharray="3 3"
+          />
+          <text x={signal.strainPhase.x + 4} y={y + 10} fill="#e1e9f1" font-size="8">
+            Aortic closure
+          </text>
+          <text x={x + 25} y={y + h - 7} fill="#e1e9f1" font-size="8">
+            {signal.strainPhase.reference === 'qrs' ? 'QRS reference' : 'End-diastolic reference'}
+          </text>
+        </>
+      )}
       {signal.traces.map((t) =>
         t.kind === 'envelope' ? (
           <polygon
@@ -86,6 +107,7 @@ const points = (p: readonly { x: number; y: number }[]) => p.map((a) => `${a.x},
   <figcaption>
     <strong>Original uncalibrated diagram · Not clinically reviewed.</strong> {signal.caption} No clinical velocity,
     time or distance can be read from its coordinates.
+    {signal.kind === 'deformation' && 'No strain value can be read from its coordinates.'}
   </figcaption>
 </figure>
 <style is:inline>

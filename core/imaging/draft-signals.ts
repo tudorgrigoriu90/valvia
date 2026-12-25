@@ -11,10 +11,11 @@ export interface DraftSignal {
   evidenceField: string;
   status: 'draft';
   calibration: 'none';
-  kind: 'spectral' | 'mmode';
+  kind: 'spectral' | 'mmode' | 'deformation';
+  strainPhase?: { reference: 'end-diastole' | 'qrs'; event: 'aortic-closure'; x: number };
   bounds: ViewBox;
   baselineY?: number;
-  traces: { points: Point[]; label: string; kind: 'envelope' | 'ecg' | 'motion' }[];
+  traces: { points: Point[]; label: string; kind: 'envelope' | 'ecg' | 'motion' | 'deformation' }[];
   labels: { point: Point; text: string }[];
   marks: Mark[];
 }
@@ -67,20 +68,36 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
       !Array.isArray(s.labels) ||
       !Array.isArray(s.marks) ||
       !s.marks.length ||
-      (s.kind !== 'spectral' && s.kind !== 'mmode')
+      (s.kind !== 'spectral' && s.kind !== 'mmode' && s.kind !== 'deformation')
     )
       throw new Error('Invalid candidate signal: ' + String(s.id));
     const [x, y, w, h] = s.bounds;
     const contains = (p: Point) =>
       Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h;
     if (
-      s.kind === 'spectral' &&
+      s.kind !== 'mmode' &&
       (s.baselineY === undefined || !Number.isFinite(s.baselineY) || s.baselineY <= y || s.baselineY >= y + h)
     )
-      throw new Error('Spectral diagram needs an explicit zero baseline');
+      throw new Error('Spectral or deformation diagram needs an explicit zero baseline');
     if (s.kind === 'mmode' && s.baselineY !== undefined)
       throw new Error('M-mode depth is not a spectral zero baseline');
-    const applicable = s.traces.filter((t) => t.kind === (s.kind === 'spectral' ? 'envelope' : 'motion'));
+    const applicable = s.traces.filter(
+      (t) => t.kind === (s.kind === 'spectral' ? 'envelope' : s.kind === 'deformation' ? 'deformation' : 'motion'),
+    );
+    if (s.kind !== 'deformation' && s.strainPhase !== undefined)
+      throw new Error('Strain timing is not a Doppler or depth measure');
+    if (
+      s.kind === 'deformation' &&
+      (method.technique !== 'strain' ||
+        s.traces.length !== 1 ||
+        applicable.length !== 1 ||
+        s.marks.length !== 1 ||
+        s.marks[0]?.kind !== 'strain' ||
+        s.strainPhase?.event !== 'aortic-closure' ||
+        !Number.isFinite(s.strainPhase.x) ||
+        s.evidenceField !== 'timing')
+    )
+      throw new Error('Invalid source-specific deformation diagram');
     if (!applicable.length) throw new Error('Missing analysis trace');
     for (const t of s.traces) {
       if (
@@ -90,6 +107,14 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         t.points.some((p, i) => i > 0 && p.x < (t.points[i - 1]?.x ?? p.x))
       )
         throw new Error('Invalid trace coordinates');
+      if (
+        t.kind === 'deformation' &&
+        (s.kind !== 'deformation' ||
+          t.points[0]?.y !== s.baselineY ||
+          t.points.at(-1)?.y !== s.baselineY ||
+          t.points.some((p, i) => i > 0 && p.x <= (t.points[i - 1]?.x ?? p.x)))
+      )
+        throw new Error('A deformation schematic must depict one ordered cycle from its reference zero');
       if (t.kind === 'envelope' && (t.points[0]?.y !== s.baselineY || t.points.at(-1)?.y !== s.baselineY))
         throw new Error('Envelope endpoints must meet zero baseline');
     }
@@ -140,7 +165,8 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
       } else if (mark.kind === 'time-interval') {
         const pht =
           (s.method === 'native-ar-cw-adult' || s.method === 'rheumatic-ms-cw-adult') && s.evidenceField === 'pht';
-        const acceleration = s.method === 'prosthetic-av-cw-adult' && s.evidenceField === 'timing';
+        const acceleration =
+          (s.method === 'prosthetic-av-cw-adult' || s.method === 'rvot-pw-adult') && s.evidenceField === 'timing';
         if (s.kind !== 'spectral') throw new Error('Timing requires a spectral envelope');
         if (pht) {
           if (
@@ -168,6 +194,24 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
           !applicable.some((t) => equal(t.points[0], mark.start) && equal(t.points.at(-1), mark.end))
         )
           throw new Error('Timing endpoints must bound the same envelope on the baseline');
+      } else if (mark.kind === 'strain') {
+        const lv = s.method === 'lv-gls-ste-adult' && s.strainPhase?.reference === 'end-diastole';
+        const la = s.method === 'la-strain-rr-adult' && s.strainPhase?.reference === 'qrs';
+        if (
+          s.kind !== 'deformation' ||
+          (!lv && !la) ||
+          mark.baselineY !== baseline ||
+          mark.point.x !== s.strainPhase?.x ||
+          (lv ? mark.point.y <= baseline : mark.point.y >= baseline) ||
+          !applicable.some(
+            (t) =>
+              containsPoint(t.points, mark.point) &&
+              t.points.length === mark.points.length &&
+              t.points.every((p, i) => equal(p, mark.points[i])) &&
+              (lv || t.points.every((p) => p.y >= mark.point.y)),
+          )
+        )
+          throw new Error('Deformation mark must use the exact signed trace and source-specific timing');
       } else if (mark.kind === 'mmode') {
         if (
           s.kind !== 'mmode' ||
@@ -181,6 +225,22 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         )
           throw new Error('Excursion must follow the motion trace from diastolic to systolic depth');
       } else throw new Error('Unsupported mark on an analysis diagram');
+    }
+    if (s.method === 'rv-s-prime-tdi-adult' && s.evidenceField === 'velocity') {
+      const mark = s.marks[0];
+      if (
+        s.kind !== 'spectral' ||
+        method.technique !== 'TDI' ||
+        s.marks.length !== 1 ||
+        mark?.kind !== 'peak' ||
+        mark.point.y >= baseline
+      )
+        throw new Error('S prime must identify the positive systolic tissue peak, not a diastolic wave');
+    }
+    if (s.method === 'rvot-pw-adult' && s.evidenceField === 'timing') {
+      const mark = s.marks[0];
+      if (s.marks.length !== 1 || mark?.kind !== 'time-interval' || mark.end.y === baseline)
+        throw new Error('RVOT acceleration time must end at the same PW envelope peak');
     }
     if (s.method === 'prosthetic-av-cw-adult' && s.evidenceField === 'timing') {
       const intervals = s.marks.filter((m) => m.kind === 'time-interval');

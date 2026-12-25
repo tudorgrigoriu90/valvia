@@ -119,6 +119,67 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'rv-s-prime-tdi-adult',
+      'Lateral tricuspid annular systolic tissue velocity',
+      ['tricuspid-annular-s-prime'],
+      'TDI',
+      ['13'],
+      true,
+    ),
+    createDraft(
+      'rvot-pw-adult',
+      'RV outflow PW acceleration time and velocity integral',
+      ['rvot-acceleration-time'],
+      'PW',
+      ['05'],
+      true,
+      ['RVOT VTI is an acquisition component, not a separately registered parameter.'],
+    ),
+    createDraft(
+      'lv-gls-ste-adult',
+      'LV global longitudinal strain · 2D speckle tracking',
+      ['lv-gls'],
+      'strain',
+      ['09', '11', '12'],
+      true,
+    ),
+    createDraft(
+      'rv-free-wall-ste-adult',
+      'RV free-wall longitudinal strain · three segments',
+      ['rv-free-wall-strain'],
+      'strain',
+      ['13'],
+      true,
+    ),
+    createDraft(
+      'rv-four-chamber-ste-adult',
+      'RV four-chamber longitudinal strain · six segments',
+      ['rv-global-longitudinal-strain'],
+      'strain',
+      ['13'],
+      true,
+    ),
+    createDraft(
+      'la-strain-rr-adult',
+      'LA reservoir strain · QRS reference',
+      ['la-reservoir-strain'],
+      'strain',
+      ['15', '16'],
+      true,
+      ['Conduit and contractile phases are separate from reservoir strain.'],
+    ),
+    createDraft('la-strain-pp-adult', 'LA strain · P-wave reference', [], 'strain', ['15', '16'], true, [
+      'P-wave referenced strain is a separate convention; no automatic equivalence to QRS referenced rows.',
+    ]),
+    createDraft(
+      'rv-volumes-3d-adult',
+      'RV full-volume 3D volumes and ejection fraction',
+      ['rv-edv-3d', 'rv-esv-3d', 'rv-edv-index', 'rv-esv-index', 'rv-3d-ef'],
+      '3D',
+      ['13'],
+      true,
+    ),
+    createDraft(
       'rheumatic-ms-cw-adult',
       'Rheumatic native mitral stenosis · CW gradient and pressure half-time',
       ['mitral-mean-gradient', 'mitral-peak-gradient', 'pressure-half-time', 'mitral-valve-area'],
@@ -340,6 +401,7 @@ export function methodIntake(
     ),
   ];
   const groups: Record<string, ImagingMethodV2['requiredFrames']> = {
+    'rv-s-prime-tdi-adult': [{ role: 'lateral-annulus-localisation', alternatives: ['13A'] }],
     'lvesd-2d-plax-adult': [{ role: 'end-systole', alternatives: ['01E'] }],
     'lv-wall-thickness-2d-plax-adult': [{ role: 'end-diastole', alternatives: ['01A'] }],
     'lv-volumes-biplane-adult': [
@@ -381,6 +443,39 @@ export function methodIntake(
           'The approved anatomy does not depict a real pathological jet. Exact colour-guided beam placement remains withheld. The independent schematic shows only signal analysis.',
         ),
       );
+    }
+    if (method.id === 'rvot-pw-adult')
+      method.holds.push(
+        hold(
+          'exact-pw-localisation',
+          'The approved 05 frames show pulmonary valve and main pulmonary artery but not the complete bifurcation and Doppler alignment. Exact source-specific sample remains held.',
+        ),
+      );
+    if (method.technique === 'strain' || method.technique === '3D') {
+      method.exclusions = [
+        'Adult source-specific TTE technique only. No transfer to paediatric, stress, CMR, or systemic RV reference models.',
+      ];
+      method.holds.push(
+        hold(
+          'moving-acquisition',
+          'Approved 2D stills illustrate anatomy only; the required cine tracking or full volumetric dataset, timing and software output are absent. Do not treat still-image contours as measurements.',
+        ),
+      );
+      if (method.id.startsWith('rv-') && method.technique === 'strain')
+        method.holds.push(
+          hold(
+            'systolic-timing',
+            'ASE right-heart May 2025 uses aortic closure language; the November strain consensus depicts pulmonary closure. Exact temporal measurement convention and associated reference occurrence must be independently reconciled; no timed overlay.',
+            'source-reviewer',
+          ),
+        );
+      if (method.id === 'la-strain-pp-adult')
+        method.holds.push(
+          hold(
+            'gating',
+            'P-wave referenced strain does not apply to atrial fibrillation; no automatic conversion or reference association.',
+          ),
+        );
     }
     if (method.id.startsWith('rheumatic-ms-')) {
       method.exclusions = [
