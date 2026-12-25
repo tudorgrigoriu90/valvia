@@ -4,12 +4,16 @@ import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { buildCoverageInventory } from './coverage';
 import { digestRecord, indexReview, type ReviewNode } from './review';
 import type { DraftSignal } from './draft-signals';
+import type { DraftColour } from './draft-colour';
+import type { DraftLabel } from './draft-labels';
 import type { DraftFigure } from './draft-figures';
 import { acquisitionSourceKey, type AcquisitionNote } from './acquisition';
 export type { AcquisitionNote } from './acquisition';
 export interface Intake {
   methods: ImagingMethodV2[];
   draftFigures?: DraftFigure[];
+  draftLabels?: DraftLabel[];
+  draftColour?: DraftColour[];
   draftSignals?: DraftSignal[];
   inventory: ReturnType<typeof buildCoverageInventory>;
   viewHolds: {
@@ -43,19 +47,26 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
   for (const view of manifest.views) {
     for (const frame of view.frames) {
       add({ id: 'frame:' + frame.id, kind: 'frame', payload: frame, dependencies: [], status: 'draft' });
+      const labels = intake.draftLabels?.filter((l) => l.frame === frame.id) ?? [];
       add(
         {
           id: 'label:' + frame.id,
           kind: 'label',
-          payload: { frame: frame.id, regions: [], reason: 'No independently reviewed label region supplied' },
-          dependencies: ['frame:' + frame.id],
+          payload: {
+            frame: frame.id,
+            regions: [],
+            reason: 'No independently reviewed label region supplied',
+            ...(labels.length ? { labels } : {}),
+          },
+          dependencies: ['frame:' + frame.id, ...new Set(labels.map((l) => 'source:' + l.sourceKey))],
           status: 'held',
         },
         {
           title: frame.id + ' · ' + frame.title,
           state: 'held',
-          reason:
-            'Supply exact visible structures, landmarks and reviewed hit regions for this approved unlabelled anatomy.',
+          reason: labels.length
+            ? 'Draft teaching callouts are placed; independently review visibility, landmarks and exact regions. These are not quiz targets.'
+            : 'Supply exact visible structures, landmarks and reviewed hit regions for this approved unlabelled anatomy.',
           owner: 'echo-sme',
           frame: frame.id,
         },
@@ -133,6 +144,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
     );
     const figures = intake.draftFigures?.filter((f) => f.method === method.id) ?? [];
     const signals = intake.draftSignals?.filter((s) => s.method === method.id) ?? [];
+    const colour = intake.draftColour?.filter((c) => c.method === method.id) ?? [];
     add(
       {
         id: 'figure:' + method.id,
@@ -143,6 +155,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
           mark: null,
           ...(figures.length ? { figures } : {}),
           ...(signals.length ? { signals } : {}),
+          ...(colour.length ? { colour } : {}),
         },
         dependencies: [
           'method:' + method.id,
@@ -158,7 +171,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
         title: method.title + ' · Overlay / analysis',
         state: 'held',
         reason:
-          figures.length || signals.length
+          figures.length || signals.length || colour.length
             ? 'Actual source-specific candidate figures are available; placement, completeness and signal evidence still require review.'
             : 'No reviewed geometry or independent signal supplied. Do not copy synthetic selector coordinates.',
         owner: 'echo-sme',

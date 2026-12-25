@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { colourRadiusDrawing, convergenceShell, validateDraftColour, type DraftColour } from './draft-colour';
+import { validateDraftLabels, type DraftLabel } from './draft-labels';
 import { validateDraftSignals, type DraftSignal } from './draft-signals';
 import { draftFigureDrawing, renderDraftFigure, validateDraftFigures, type DraftFigure } from './draft-figures';
 import { buildReviewQueue, type Intake } from './review-queue';
@@ -231,6 +233,21 @@ describe('actual candidate figure dependencies', () => {
       validateDraftFigures([{ ...moved, frame: alternate.id }], alternateManifest, [withEvidence]),
     ).toThrow();
   });
+  it('enforces exact orthogonal paired diameter axes through one midpoint', () => {
+    const paired = {
+      kind: 'axis-pair' as const,
+      start: { x: 10, y: 50 },
+      end: { x: 90, y: 50 },
+      otherStart: { x: 50, y: 10 },
+      otherEnd: { x: 50, y: 90 },
+      bar: 5,
+    };
+    expect(draftFigureDrawing(paired, [0, 0, 100, 100]).lines).toHaveLength(6);
+    expect(() => draftFigureDrawing({ ...paired, otherEnd: { x: 55, y: 90 } }, [0, 0, 100, 100])).toThrow();
+    expect(() =>
+      draftFigureDrawing({ ...paired, otherStart: { x: 51, y: 10 }, otherEnd: { x: 51, y: 90 } }, [0, 0, 100, 100]),
+    ).toThrow();
+  });
   it('distinguishes an acquisition cursor from a displacement measurement', () => {
     const cursor = { kind: 'mmode-cursor' as const, start: { x: 10, y: 15 }, end: { x: 40, y: 70 } };
     expect(draftFigureDrawing(cursor, [0, 0, 100, 100]).lines).toHaveLength(1);
@@ -291,5 +308,123 @@ describe('actual candidate figure dependencies', () => {
     const id = 'figure:synthetic';
     expect(after.items.find((i) => i.id === id)?.digest).not.toBe(before.items.find((i) => i.id === id)?.digest);
     expect(after.items.find((i) => i.id === id)?.state).toBe('held');
+  });
+});
+
+describe('draft teaching callouts', () => {
+  const note = {
+    view: '01',
+    population: 'adult' as const,
+    text: 'Synthetic anatomy context',
+    source: 'ASE comprehensive adult TTE',
+    edition: '2019',
+    locator: 'Test locator',
+    url: 'https://example.test',
+    state: 'source-checked-draft',
+    hold: 'Review pending',
+  };
+  const label: DraftLabel = {
+    frame: '01A',
+    renderSha256: 'test',
+    structure: 'synthetic',
+    term: 'Test structure',
+    abbreviation: 'TS',
+    anchor: { x: 40, y: 40 },
+    position: { x: 50, y: 45 },
+    sourceKey: 'ase-2019-comprehensive-tte-2019',
+    sourceLocator: note.locator,
+    status: 'draft',
+  };
+  it('requires exact artwork, view-specific source, separate identity and in-bounds non-overlapping label geometry', () => {
+    expect(validateDraftLabels([label], manifest, [note])).toEqual([label]);
+    for (const invalid of [
+      { ...label, renderSha256: 'stale' },
+      { ...label, sourceLocator: 'other' },
+      { ...label, status: 'reviewed' },
+      { ...label, quizEligible: true },
+      { ...label, position: { x: 99, y: 99 } },
+    ])
+      expect(() => validateDraftLabels([invalid], manifest, [note])).toThrow();
+    expect(() => validateDraftLabels([label], manifest, [{ ...note, view: '02' }])).toThrow();
+    expect(() => validateDraftLabels([label, label], manifest, [note])).toThrow();
+    expect(() =>
+      validateDraftLabels([label, { ...label, structure: 'other', abbreviation: 'OT' }], manifest, [note]),
+    ).toThrow();
+  });
+  it('binds draft label and source digests to the anatomy and quiz review records without creating quiz truth', () => {
+    const sourced = { ...intake, viewHolds: intake.viewHolds.map((v) => ({ ...v, sourceNotes: [note] })) };
+    const before = buildReviewQueue(manifest, sourced);
+    const after = buildReviewQueue(manifest, { ...sourced, draftLabels: [label] });
+    for (const id of ['label:01A', 'quiz:01A']) {
+      expect(after.items.find((i) => i.id === id)?.digest).not.toBe(before.items.find((i) => i.id === id)?.digest);
+      expect(after.items.find((i) => i.id === id)?.state).toBe('held');
+    }
+    expect(after.nodes.find((n) => n.id === 'quiz:01A')?.payload).toMatchObject({ questions: [] });
+    expect(after.nodes.find((n) => n.id === 'frame:01A')).toEqual(before.nodes.find((n) => n.id === 'frame:01A'));
+  });
+});
+
+describe('native MR colour convergence candidate', () => {
+  const colour: DraftColour = {
+    id: 'native-mr-pisa-convergence',
+    method: 'pisa-radius-adult',
+    lesion: 'native-MR',
+    phase: 'systole',
+    display: 'apical-jet-away',
+    calibration: 'none',
+    evidenceField: 'radius-convention',
+    status: 'draft',
+    orifice: { x: 250, y: 187 },
+    radius: 66,
+    outerRadius: 105,
+  };
+  const mr: ImagingMethodV2 = {
+    ...method,
+    id: 'pisa-radius-adult',
+    technique: 'colour',
+    analysisRequired: true,
+    facts: [
+      {
+        field: 'radius-convention',
+        text: 'Synthetic review fact',
+        condition: 'Test only',
+        evidence: [
+          {
+            source: 'ase-2017-native-regurgitation',
+            edition: '2017',
+            locator: 'Test',
+            role: 'review',
+            state: 'candidate',
+            rights: 'not-checked',
+          },
+        ],
+      },
+    ],
+  };
+  it('binds exact first aliasing shell to radius endpoint and uncalibrated MR scope', () => {
+    expect(validateDraftColour([colour], [mr])).toEqual([colour]);
+    const target = colourRadiusDrawing(colour).rings[1]?.point;
+    expect(target).toEqual({ x: 250, y: 121 });
+    expect(convergenceShell(colour.orifice, colour.radius)[20]).toEqual(target);
+    expect(colourRadiusDrawing({ ...colour, radius: 55 }).rings[1]?.point.y).toBe(132);
+    for (const bad of [
+      { ...colour, lesion: 'AR' },
+      { ...colour, display: 'toward' },
+      { ...colour, calibration: 'mm' },
+      { ...colour, phase: 'diastole' },
+      { ...colour, radius: 100 },
+      { ...colour, orifice: { x: 100, y: 187 } },
+    ])
+      expect(() => validateDraftColour([bad], [mr])).toThrow();
+    expect(() => validateDraftColour([colour], [{ ...mr, facts: [] }])).toThrow();
+    expect(() => validateDraftColour([colour], [{ ...mr, population: 'paediatric' }])).toThrow();
+  });
+  it('changes the figure digest, never clinical status or method identity', () => {
+    const before = buildReviewQueue(manifest, { ...intake, methods: [mr] });
+    const after = buildReviewQueue(manifest, { ...intake, methods: [mr], draftColour: [colour] });
+    expect(after.items.find((i) => i.id === 'figure:pisa-radius-adult')?.digest).not.toBe(
+      before.items.find((i) => i.id === 'figure:pisa-radius-adult')?.digest,
+    );
+    expect(after.items.find((i) => i.id === 'figure:pisa-radius-adult')?.state).toBe('held');
   });
 });

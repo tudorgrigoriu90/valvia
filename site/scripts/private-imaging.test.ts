@@ -90,6 +90,31 @@ describe('private review UI controls (DOM simulation, not visual browser verific
     expect(el('[data-method-frames]').hidden).toBe(true);
     expect(el('[data-panel="explore"]').hidden).toBe(false);
   });
+  it('shows draft teaching callouts only in Explore mode for the exact valid frame, never Practice', async () => {
+    set(
+      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-view-box="0 0 100 80" data-asset="/a.svg">A</button><button data-frame="01B" data-view-box="0 0 100 80" data-asset="/b.svg">B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><button data-mode="practice">Practice</button><svg data-art-canvas><image data-frame-image/><g data-draft-label-frame="01A" data-draft-label-hidden><g data-draft-label="synthetic"/></g><g data-draft-label-frame="01B" data-draft-label-hidden/></svg><section data-panel="explore"><button data-draft-label-toggle>Teaching labels</button><p data-draft-label-empty hidden>Empty</p><p data-draft-structure-status></p><button data-draft-structure-clear>Clear</button><div data-draft-label-legend="01A" hidden><button data-draft-select-structure="synthetic">Label legend</button></div><div data-draft-label-legend="01B" hidden></div></section><section data-panel="measure"></section><section data-panel="practice"></section></section>`,
+      '',
+    );
+    await import('./imaging-viewer');
+    expect(el('[data-draft-label-frame="01A"]').hasAttribute('data-draft-label-hidden')).toBe(true);
+    el('[data-draft-label-toggle]').click();
+    expect(el('[data-draft-label-frame="01A"]').hasAttribute('data-draft-label-hidden')).toBe(false);
+    expect(el('[data-draft-label-legend="01A"]').hidden).toBe(false);
+    el('[data-draft-select-structure]').click();
+    expect(el('[data-draft-label]').hasAttribute('data-draft-selected')).toBe(true);
+    expect(location.search).toContain('draft-structure=synthetic');
+    el('[data-mode="practice"]').click();
+    expect(el('[data-draft-label-frame="01A"]').hasAttribute('data-draft-label-hidden')).toBe(true);
+    el('[data-frame="01B"]').click();
+    el('[data-mode="explore"]').click();
+    expect(el('[data-draft-label-frame="01A"]').hasAttribute('data-draft-label-hidden')).toBe(true);
+    expect(el('[data-draft-label-empty]').hidden).toBe(false);
+    expect(el('[data-draft-structure-status]').textContent).toContain('No highlight inferred');
+    expect(location.search).not.toContain('draft-structure');
+    history.replaceState(null, '', '/?frame=unknown');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(el('[data-draft-label-legend="01A"]').hidden).toBe(true);
+  });
   it('only enables exact allowlisted return links in private review', async () => {
     set(
       '<p data-private-view-return data-private-method="lavi-biplane-adult" hidden><a data-private-view-return-link>Return</a></p>',

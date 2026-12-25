@@ -122,7 +122,8 @@ export function initReviewedAnatomy(root: HTMLElement) {
   canvas?.addEventListener('click', (e) => {
     const question = mode === 'practice' ? activeQuestion() : undefined;
     const spatial = question?.dataset.quizTask === 'find-structure';
-    if (!spatial && (mode !== 'explore' || level?.value === 'off')) return;
+    if (!spatial && (mode !== 'explore' || level?.value === 'off' || root.hasAttribute('data-draft-teaching-active')))
+      return;
     const m = canvas.getScreenCTM();
     if (!m) return;
     try {

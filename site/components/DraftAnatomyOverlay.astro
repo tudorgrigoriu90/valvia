@@ -1,0 +1,85 @@
+---
+import type { ImagingView } from '../../core/imaging/views';
+import { labelDimensions, type DraftLabel } from '../../core/imaging/draft-labels';
+interface Props {
+  view: ImagingView;
+  labels: DraftLabel[];
+}
+const { view, labels } = Astro.props;
+---
+
+{view.frames.map((frame) => (
+  <g data-draft-label-frame={frame.id} data-draft-label-hidden aria-hidden="true">
+    {labels
+      .filter((l) => l.frame === frame.id)
+      .map((l) => {
+        const d = labelDimensions(frame, l.abbreviation);
+        return (
+          <g data-draft-label={l.structure}>
+            {(l.position.x !== l.anchor.x || l.position.y !== l.anchor.y) && (
+              <>
+                <line
+                  x1={l.anchor.x}
+                  y1={l.anchor.y}
+                  x2={l.position.x}
+                  y2={l.position.y}
+                  stroke="#facc15"
+                  stroke-width={d.unit * 0.15}
+                />
+                <circle
+                  cx={l.anchor.x}
+                  cy={l.anchor.y}
+                  r={d.unit * 0.45}
+                  fill="#facc15"
+                  stroke="#172333"
+                  stroke-width={d.unit * 0.13}
+                />
+              </>
+            )}
+            <rect
+              x={l.position.x - d.width / 2}
+              y={l.position.y - d.height / 2}
+              width={d.width}
+              height={d.height}
+              rx={d.unit * 0.7}
+              fill="#101923"
+              stroke="#facc15"
+              stroke-width={d.unit * 0.18}
+            />
+            <text
+              x={l.position.x}
+              y={l.position.y}
+              fill="#fff7d6"
+              font-size={d.font}
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="600"
+              font-family="system-ui, sans-serif"
+            >
+              {l.abbreviation}
+            </text>
+          </g>
+        );
+      })}
+  </g>
+))}
+<style>
+  [data-draft-label-hidden] {
+    display: none;
+  }
+  [data-draft-label-frame] {
+    pointer-events: none;
+  }
+  [data-draft-muted] {
+    opacity: 0.22;
+  }
+  [data-draft-selected] rect {
+    stroke: white;
+  }
+  :global([data-draft-teaching-active] [data-overlay-frame]) {
+    display: none;
+  }
+  :global([data-draft-teaching-active] [data-reviewed-anatomy]) {
+    display: none;
+  }
+</style>

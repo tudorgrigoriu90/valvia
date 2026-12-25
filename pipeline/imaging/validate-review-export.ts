@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { buildReviewQueue, type Intake } from '../../core/imaging/review-queue';
 import type { ImagingManifest } from '../../core/imaging/views';
 import { validateDraftSignals } from '../../core/imaging/draft-signals';
+import { validateDraftColour } from '../../core/imaging/draft-colour';
+import { validateDraftLabels } from '../../core/imaging/draft-labels';
 import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateReviewExport } from '../../core/imaging/review-export';
 const file = process.argv[2];
@@ -17,6 +19,16 @@ if (existsSync(figurePath))
 const signalPath = '.valvia-reports/private-imaging/draft-signals.json';
 if (existsSync(signalPath))
   intake.draftSignals = validateDraftSignals(JSON.parse(readFileSync(signalPath, 'utf8')), intake.methods);
+const labelPath = '.valvia-reports/private-imaging/draft-labels.json';
+if (existsSync(labelPath))
+  intake.draftLabels = validateDraftLabels(
+    JSON.parse(readFileSync(labelPath, 'utf8')),
+    manifest,
+    intake.viewHolds.flatMap((v) => v.sourceNotes ?? []),
+  );
+const colourPath = '.valvia-reports/private-imaging/draft-colour.json';
+if (existsSync(colourPath))
+  intake.draftColour = validateDraftColour(JSON.parse(readFileSync(colourPath, 'utf8')), intake.methods);
 const { items } = buildReviewQueue(manifest, intake);
 const result = validateReviewExport(JSON.parse(readFileSync(file, 'utf8')) as unknown, items);
 process.stdout.write(

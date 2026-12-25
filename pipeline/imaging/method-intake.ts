@@ -108,6 +108,125 @@ export function methodIntake(
       'Lesion-specific colour figure and method; no anatomical substitute',
     ]),
   ];
+  // Explicit source-specific method families, not associations inferred from parameter names or units.
+  const additional = [
+    createDraft(
+      'lvesd-2d-plax-adult',
+      'LV end-systolic internal diameter',
+      ['lvesd', 'lvesd-index'],
+      '2D',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'lv-wall-thickness-2d-plax-adult',
+      'LV septal and posterior wall thickness',
+      ['septal-wall-thickness', 'posterior-wall-thickness', 'relative-wall-thickness', 'lv-mass', 'lv-mass-index'],
+      '2D',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'lv-volumes-biplane-adult',
+      'Biplane LV volumes and ejection fraction',
+      ['lv-edv', 'lv-edv-index', 'lv-esv', 'lv-esv-index', 'lvef'],
+      '2D',
+      ['09', '11'],
+      false,
+    ),
+    createDraft(
+      'rv-linear-dimensions-adult',
+      'RV basal, mid-cavity and longitudinal dimensions',
+      [
+        'rv-basal-diameter',
+        'rv-basal-diameter-index',
+        'rv-mid-diameter',
+        'rv-mid-diameter-index',
+        'rv-longitudinal-diameter',
+      ],
+      '2D',
+      ['13'],
+      false,
+    ),
+    createDraft(
+      'ra-size-2d-adult',
+      'Right atrial dimensions, area and 2D volume',
+      ['ra-area', 'ra-major-dimension', 'ra-minor-dimension', 'ra-volume-index-disks', 'ra-volume-index-area-length'],
+      '2D',
+      ['14'],
+      false,
+    ),
+    createDraft(
+      'ivc-respiratory-dimensions-adult',
+      'IVC diameter and respiratory change',
+      ['ivc-diameter', 'ivc-collapse'],
+      '2D',
+      ['18'],
+      false,
+    ),
+    createDraft(
+      'lv-eccentricity-2d-adult',
+      'LV eccentricity at end-diastole and end-systole',
+      ['lv-eccentricity-index', 'lv-systolic-eccentricity-index'],
+      '2D',
+      ['07'],
+      false,
+    ),
+    createDraft(
+      'lv-linear-2d-psax-paediatric',
+      'Paediatric LV internal dimensions in short axis · 2D',
+      ['lvedd', 'lvesd', 'septal-wall-thickness', 'posterior-wall-thickness'],
+      '2D',
+      ['46'],
+      false,
+    ),
+  ];
+  const groups: Record<string, ImagingMethodV2['requiredFrames']> = {
+    'lvesd-2d-plax-adult': [{ role: 'end-systole', alternatives: ['01E'] }],
+    'lv-wall-thickness-2d-plax-adult': [{ role: 'end-diastole', alternatives: ['01A'] }],
+    'lv-volumes-biplane-adult': [
+      { role: 'a4c-end-diastole', alternatives: ['09A'] },
+      { role: 'a4c-end-systole', alternatives: ['09C'] },
+      { role: 'a2c-end-diastole', alternatives: ['11A'] },
+      { role: 'a2c-end-systole', alternatives: ['11C'] },
+    ],
+    'rv-linear-dimensions-adult': [{ role: 'end-diastole', alternatives: ['13A'] }],
+    'ra-size-2d-adult': [{ role: 'end-systole', alternatives: ['14B'] }],
+    'ivc-respiratory-dimensions-adult': [
+      { role: 'expiration', alternatives: ['18A'] },
+      { role: 'inspiration', alternatives: ['18B'] },
+    ],
+    'lv-eccentricity-2d-adult': [
+      { role: 'end-diastole', alternatives: ['07A'] },
+      { role: 'end-systole', alternatives: ['07B'] },
+    ],
+    'lv-linear-2d-psax-paediatric': [
+      { role: 'end-diastole', alternatives: ['46A'] },
+      { role: 'end-systole', alternatives: ['46B'] },
+    ],
+  };
+  for (const method of additional) {
+    method.requiredFrames = groups[method.id] ?? [];
+    if (method.id === 'lv-linear-2d-psax-paediatric') {
+      method.population = 'paediatric';
+      method.exclusions = [
+        'No adult, neonatal or preterm extrapolation; no M-mode use of 2D PHN reference models. Separate age-specific model and acquisition level require review.',
+      ];
+    }
+    if (method.id === 'ivc-respiratory-dimensions-adult')
+      method.holds.push(
+        hold(
+          'respiratory-pair',
+          'Both images must be from the same window and an actual respiratory sequence, not arbitrary 18/35 mixtures. Hepatic vein confluence and RA ostium must be identified before exact placement.',
+        ),
+      );
+    methods.push(method);
+  }
+  // Previously authored source fields establish these as candidates only, not public edges.
+  methods
+    .find((m) => m.id === 'rv-fac-adult')
+    ?.parameterIds.push('rv-eda', 'rv-esa', 'rv-eda-index', 'rv-esa-index', 'rv-fractional-area-change');
+  methods.find((m) => m.id === 'mitral-e-a-adult')?.parameterIds.push('mitral-e-deceleration-time');
   const map = indexDraftMethods(methods);
   for (const binding of legacyViewBindings) {
     const method = map.get(binding.method);
@@ -162,6 +281,8 @@ export function methodIntake(
       },
     ];
   }
+  const lvedd = map.get('lvedd-2d-plax-adult');
+  if (lvedd) lvedd.requiredFrames = [{ role: 'acquisition-1', alternatives: ['01A'] }];
   const fac = map.get('rv-fac-adult');
   if (fac)
     fac.requiredFrames = [

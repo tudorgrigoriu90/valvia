@@ -82,12 +82,28 @@ export function initStructureSearch(root: HTMLElement) {
     const terms = (input?.value ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     for (const entry of entries)
       entry.hidden = !terms.every((word) => (entry.dataset.terms ?? '').toLowerCase().includes(word));
-    if (count) count.textContent = String(entries.filter((e) => !e.hidden).length) + ' reviewed structure matches';
+    if (count)
+      count.textContent =
+        String(entries.filter((e) => !e.hidden).length) +
+        (root.hasAttribute('data-draft-structure-index') ? ' draft structure matches' : ' reviewed structure matches');
   };
+  if (root.hasAttribute('data-draft-structure-index')) {
+    const selected = new URLSearchParams(location.search).getAll('draft-structure');
+    const entry = selected.length === 1 ? entries.find((e) => e.dataset.structureId === selected[0]) : undefined;
+    if (entry && input) {
+      input.value = entry.dataset.terms ?? '';
+      root.setAttribute('open', '');
+      entry.querySelector('details')?.setAttribute('open', '');
+    }
+  }
   input?.addEventListener('input', apply);
   apply();
 }
 const viewer = document.querySelector<HTMLElement>('[data-viewer]');
 if (viewer) initComparison(viewer);
 const directory = document.querySelector<HTMLElement>('[data-private-echo-view]');
-if (directory) initStructureSearch(directory);
+if (directory) {
+  const indices = directory.querySelectorAll<HTMLElement>('[data-structure-index]');
+  if (indices.length) indices.forEach(initStructureSearch);
+  else initStructureSearch(directory);
+}

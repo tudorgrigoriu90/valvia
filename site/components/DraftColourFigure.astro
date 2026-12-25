@@ -1,0 +1,111 @@
+---
+import {
+  COLOUR_BOUNDS,
+  colourRadiusDrawing,
+  convergenceShell,
+  type DraftColour,
+} from '../../core/imaging/draft-colour';
+import DrawingOverlay from './DrawingOverlay.astro';
+interface Props {
+  figure: DraftColour;
+}
+const { figure } = Astro.props;
+const o = figure.orifice;
+const pts = (r: number) =>
+  convergenceShell(o, r)
+    .map((p) => `${p.x},${p.y}`)
+    .join(' ');
+const draw = colourRadiusDrawing(figure);
+---
+
+<figure data-draft-colour-figure={figure.id}>
+  <h4>Native mitral regurgitation · proximal convergence radius</h4>
+  <div class="colour-visual">
+    <svg
+      viewBox={COLOUR_BOUNDS.join(' ')}
+      role="img"
+      aria-label="Original schematic, apical probe above left ventricle. Central systolic mitral regurgitation flows away from probe through the valve gap into the left atrium. First aliasing boundary is on the ventricular side."
+    >
+      <rect width="500" height="330" rx="8" fill="#101923" />
+      <path d="M225 15 Q250 5 275 15" fill="none" stroke="#9ca3af" stroke-width="3" />
+      <text x="250" y="34" fill="#e2e8f0" text-anchor="middle" font-size="13">
+        Apical probe
+      </text>
+      <text x="28" y="62" fill="#e2e8f0" font-size="18" font-weight="600">
+        LV
+      </text>
+      <text x="28" y="268" fill="#e2e8f0" font-size="18" font-weight="600">
+        LA
+      </text>
+      <polygon points={pts(figure.outerRadius)} fill="#225ba8" opacity=".92" />
+      <polygon points={pts(figure.radius)} fill="#ffb931" opacity=".92" />
+      <path
+        d={`M25 ${o.y} H${o.x - 9} M${o.x + 9} ${o.y} H475`}
+        stroke="#e1a58f"
+        stroke-width="10"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <path
+        d={`M${o.x - 8} ${o.y + 1} Q${o.x - 6} ${o.y + 40} ${o.x - 28} ${o.y + 83} Q${o.x} ${o.y + 107} ${o.x + 28} ${o.y + 83} Q${o.x + 6} ${o.y + 40} ${o.x + 8} ${o.y + 1}Z`}
+        fill="#485b6e"
+        stroke="#9ca3af"
+        stroke-dasharray="3 3"
+        stroke-width="1.5"
+        opacity=".85"
+      />
+      <path d={`M${o.x + 45} ${o.y + 22} v36 l-6 -9 m6 9 l6 -9`} stroke="#e2e8f0" stroke-width="2" fill="none" />
+      <text x={o.x + 56} y={o.y + 39} fill="#e2e8f0" font-size="13">
+        Flow away
+      </text>
+      <text x={o.x + 56} y={o.y + 54} fill="#e2e8f0" font-size="13">
+        from probe
+      </text>
+      <text x="28" y="310" fill="#e2e8f0" font-size="12">
+        Original schematic · no velocity or distance calibration
+      </text>
+    </svg>
+    <div class="overlay">
+      <DrawingOverlay
+        drawing={draw}
+        bounds={COLOUR_BOUNDS}
+        description="White radius from the regurgitant orifice to the first aliasing boundary in the LV; white arc marks that boundary."
+        transparent
+      />
+    </div>
+  </div>
+  <figcaption>
+    <strong>Draft lesion-specific schematic · Not clinically reviewed.</strong> Blue represents the conceptual
+    non-aliased flow away from the transducer; yellow represents the first aliased zone. White arc and radius identify
+    their proximal transition. The valve gap represents the regurgitant orifice/vena contracta level. The idealized flat
+    valve plane and grey downstream jet silhouette are not anatomical or colour-velocity measurements. Verify the
+    clinical colour map, baseline shift, actual aliasing velocity, exact timing and hemispheric approximation
+    independently. Do not apply this MR illustration to another lesion.
+  </figcaption>
+</figure>
+<style>
+  figure {
+    margin: 0;
+    min-width: 0;
+    max-width: 48rem;
+  }
+  .colour-visual {
+    position: relative;
+    background: #101923;
+  }
+  .colour-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
+  }
+</style>

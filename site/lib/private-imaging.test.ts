@@ -1,5 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
+import { REGRESSION_METHOD_IDS } from '../../core/imaging/method-authoring';
 import type * as Fs from 'node:fs';
 const mockRead = vi.hoisted(() => vi.fn());
 const mockExists = vi.hoisted(() => vi.fn(() => false));
@@ -31,7 +32,7 @@ const interactions = {
   counts: { directions: 56, diagrams: 29 },
   fixtures: Array.from({ length: 30 }, () => ({})),
 };
-const authoring = { methods: Array.from({ length: 12 }, () => ({})), inventory: {}, viewHolds: [] };
+const authoring = { methods: REGRESSION_METHOD_IDS.map((id) => ({ id })), inventory: {}, viewHolds: [] };
 beforeEach(() => {
   mockRead.mockReset();
   mockExists.mockReset();
@@ -97,12 +98,17 @@ describe('private build is disabled by default and in CI', () => {
   it('validates authoring queue shape', () => {
     mockRead.mockReturnValue(JSON.stringify(authoring));
     expect(privateAuthoring()).toEqual(authoring);
+    const expanded = { ...authoring, methods: [...authoring.methods, { id: 'additional-adult' }] };
+    mockRead.mockReturnValue(JSON.stringify(expanded));
+    expect(privateAuthoring()).toEqual(expanded);
     for (const wrong of [
       null,
       1,
       {},
       { ...authoring, methods: 'wrong' },
       { ...authoring, methods: [] },
+      { ...authoring, methods: [...authoring.methods, authoring.methods[0]] },
+      { ...authoring, methods: [...authoring.methods.slice(1), { id: 'unrelated' }] },
       { methods: authoring.methods, viewHolds: [] },
       { methods: authoring.methods, inventory: {} },
     ]) {

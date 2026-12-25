@@ -10,8 +10,11 @@ import {
 import { join } from 'node:path';
 import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
+import { REGRESSION_METHOD_IDS } from '../../core/imaging/method-authoring';
 import type { Intake } from '../../core/imaging/review-queue';
 import { validateDraftSignals } from '../../core/imaging/draft-signals';
+import { validateDraftColour } from '../../core/imaging/draft-colour';
+import { validateDraftLabels } from '../../core/imaging/draft-labels';
 import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateArtwork } from '../../core/imaging/artwork';
 export function isPrivateImaging(env: NodeJS.ProcessEnv = process.env) {
@@ -72,12 +75,15 @@ export function privateAuthoring(): Intake | undefined {
     typeof raw !== 'object' ||
     !('methods' in raw) ||
     !Array.isArray(raw.methods) ||
-    raw.methods.length !== 12 ||
+    raw.methods.length < 12 ||
     !('inventory' in raw) ||
     !('viewHolds' in raw)
   )
     throw new Error('Invalid private authoring data');
   const intake = raw as Intake;
+  const ids = new Set(intake.methods.map((m) => m.id));
+  if (ids.size !== intake.methods.length || !REGRESSION_METHOD_IDS.every((id) => ids.has(id)))
+    throw new Error('Missing or duplicate private regression method');
   const figurePath = join(process.cwd(), '.valvia-reports/private-imaging/draft-figures.json');
   if (existsSync(figurePath)) {
     const manifest = privateManifest();
@@ -87,6 +93,19 @@ export function privateAuthoring(): Intake | undefined {
   const signalPath = join(process.cwd(), '.valvia-reports/private-imaging/draft-signals.json');
   if (existsSync(signalPath))
     intake.draftSignals = validateDraftSignals(JSON.parse(readFileSync(signalPath, 'utf8')), intake.methods);
+  const labelPath = join(process.cwd(), '.valvia-reports/private-imaging/draft-labels.json');
+  if (existsSync(labelPath)) {
+    const manifest = privateManifest();
+    if (!manifest) throw new Error('Missing private artwork manifest');
+    intake.draftLabels = validateDraftLabels(
+      JSON.parse(readFileSync(labelPath, 'utf8')),
+      manifest,
+      intake.viewHolds.flatMap((v) => v.sourceNotes ?? []),
+    );
+  }
+  const colourPath = join(process.cwd(), '.valvia-reports/private-imaging/draft-colour.json');
+  if (existsSync(colourPath))
+    intake.draftColour = validateDraftColour(JSON.parse(readFileSync(colourPath, 'utf8')), intake.methods);
   return intake;
 }
 

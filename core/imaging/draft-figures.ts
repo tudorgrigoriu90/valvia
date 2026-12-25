@@ -12,7 +12,10 @@ export interface DraftFigure {
   title: string;
   caption: string;
   evidenceField: string;
-  mark: Mark | { kind: 'mmode-cursor'; start: Point; end: Point };
+  mark:
+    | Mark
+    | { kind: 'mmode-cursor'; start: Point; end: Point }
+    | { kind: 'axis-pair'; start: Point; end: Point; otherStart: Point; otherEnd: Point; bar: number };
   status: 'draft';
 }
 
@@ -43,7 +46,7 @@ export function validateDraftFigures(
       !raw.caption?.trim() ||
       !method.facts.some((f) => f.field === raw.evidenceField && f.evidence.some((e) => e.state === 'candidate')) ||
       !raw.mark ||
-      (raw.mark.kind !== 'mmode-cursor' && !Object.hasOwn(MARKS, raw.mark.kind))
+      (raw.mark.kind !== 'mmode-cursor' && raw.mark.kind !== 'axis-pair' && !Object.hasOwn(MARKS, raw.mark.kind))
     )
       throw new Error('Invalid or stale candidate figure: ' + String(raw.id));
     // Geometry validation in original viewBox; render never resizes the base artwork itself.
@@ -62,6 +65,22 @@ export function renderDraftFigure(figure: DraftFigure, frame: ImagingFrame): Dra
 
 /** M-mode acquisition cursor is not the independent M-mode displacement bracket. */
 export function draftFigureDrawing(mark: DraftFigure['mark'], bounds: ViewBox): Drawing {
+  if (mark.kind === 'axis-pair') {
+    const first = drawing({ kind: 'linear', start: mark.start, end: mark.end, bar: mark.bar }, bounds);
+    const second = drawing({ kind: 'linear', start: mark.otherStart, end: mark.otherEnd, bar: mark.bar }, bounds);
+    const x1 = mark.end.x - mark.start.x,
+      y1 = mark.end.y - mark.start.y,
+      x2 = mark.otherEnd.x - mark.otherStart.x,
+      y2 = mark.otherEnd.y - mark.otherStart.y;
+    const scale = Math.hypot(x1, y1) * Math.hypot(x2, y2);
+    const delta = Math.hypot(
+      (mark.start.x + mark.end.x - mark.otherStart.x - mark.otherEnd.x) / 2,
+      (mark.start.y + mark.end.y - mark.otherStart.y - mark.otherEnd.y) / 2,
+    );
+    if (Math.abs(x1 * x2 + y1 * y2) / scale > 0.001 || delta > 0.01)
+      throw new Error('Candidate axes must be orthogonal and share their midpoint');
+    return { ...first, lines: [...first.lines, ...second.lines] };
+  }
   if (mark.kind !== 'mmode-cursor') return drawing(mark, bounds);
   const [x, y, w, h] = bounds;
   const contains = (p: Point) =>

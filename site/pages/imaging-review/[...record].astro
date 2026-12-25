@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftColourFigure from '../../components/DraftColourFigure.astro';
 import DraftSignalFigure from '../../components/DraftSignalFigure.astro';
 import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
@@ -38,6 +39,7 @@ const candidateFrames = method
       return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
     })
   : [];
+const draftColour = intake.draftColour?.filter((c) => c.method === methodId) ?? [];
 const draftSignals = intake.draftSignals?.filter((s) => s.method === methodId) ?? [];
 const draftFigures = intake.draftFigures?.filter((f) => f.method === methodId) ?? [];
 const { bundle } = getContent();
@@ -108,6 +110,13 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
               return frame && <DraftMeasurementFigure figure={figure} frame={frame} />;
             })}
           </div>
+        </section>
+      )}
+      {draftColour.length > 0 && (
+        <section aria-label="Draft lesion-specific colour schematic">
+          {draftColour.map((figure) => (
+            <DraftColourFigure figure={figure} />
+          ))}
         </section>
       )}
       {draftSignals.length > 0 && (
@@ -255,6 +264,20 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
                 </th>
                 <td>
                   {p.disposition} · {p.reason}
+                  {intake.methods.some((m) => m.parameterIds.includes(p.id)) && (
+                    <ul aria-label="Source-specific method authoring candidates">
+                      {intake.methods
+                        .filter((m) => m.parameterIds.includes(p.id))
+                        .map((m) => (
+                          <li>
+                            <a href={path(m.id)}>
+                              {m.title} ({m.population}, {m.technique})
+                            </a>{' '}
+                            · candidate only; no reference edge inferred
+                          </li>
+                        ))}
+                    </ul>
+                  )}
                 </td>
                 <td>
                   {p.cellCount} / {p.referenceOccurrenceCount} / {p.linkedOccurrenceCount}

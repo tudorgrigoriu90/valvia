@@ -9,6 +9,93 @@ if (viewer) {
   const message = viewer.querySelector<HTMLElement>('[data-view-status]');
   const stage = viewer.querySelector<HTMLElement>('[data-art-stage]');
   let zoom = 1;
+  let teaching = false;
+  let currentMode = 'explore';
+  let currentFrame: string | undefined;
+  let draftStructure: string | undefined;
+  let missingStructure = false;
+  const draftGroups = [...viewer.querySelectorAll<SVGElement>('[data-draft-label-frame]')];
+  const labelExists = (structure: string | undefined, frame: string | undefined) =>
+    !!structure &&
+    draftGroups.some(
+      (g) =>
+        g.dataset.draftLabelFrame === frame &&
+        [...g.querySelectorAll<SVGElement>('[data-draft-label]')].some((l) => l.dataset.draftLabel === structure),
+    );
+  function writeDraftState(url: URL) {
+    if (teaching) url.searchParams.set('teaching', '1');
+    else url.searchParams.delete('teaching');
+    if (draftStructure) url.searchParams.set('draft-structure', draftStructure);
+    else url.searchParams.delete('draft-structure');
+  }
+  function saveDraftState() {
+    const url = new URL(location.href);
+    writeDraftState(url);
+    history.pushState(null, '', url);
+  }
+  const teachingToggle = viewer.querySelector<HTMLButtonElement>('[data-draft-label-toggle]');
+  function updateTeaching() {
+    const groups = draftGroups;
+    const hasLabels = groups.some(
+      (g) => g.dataset.draftLabelFrame === currentFrame && g.querySelector('[data-draft-label]'),
+    );
+    const active = teaching && currentMode === 'explore';
+    groups.forEach((g) =>
+      g.toggleAttribute('data-draft-label-hidden', !active || g.dataset.draftLabelFrame !== currentFrame),
+    );
+    viewer?.querySelectorAll<HTMLElement>('[data-draft-label-legend]').forEach((l) => {
+      l.hidden = !active || !hasLabels || l.dataset.draftLabelLegend !== currentFrame;
+    });
+    const empty = viewer?.querySelector<HTMLElement>('[data-draft-label-empty]');
+    if (empty) empty.hidden = !active || hasLabels;
+    teachingToggle?.setAttribute('aria-pressed', String(teaching));
+    viewer?.toggleAttribute('data-draft-teaching-active', active);
+    groups.forEach((g) => {
+      g.querySelectorAll<SVGElement>('[data-draft-label]').forEach((l) => {
+        l.toggleAttribute(
+          'data-draft-selected',
+          active && l.dataset.draftLabel === draftStructure && g.dataset.draftLabelFrame === currentFrame,
+        );
+        l.toggleAttribute('data-draft-muted', active && !!draftStructure && l.dataset.draftLabel !== draftStructure);
+      });
+    });
+    viewer?.querySelectorAll<HTMLButtonElement>('[data-draft-select-structure]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(active && b.dataset.draftSelectStructure === draftStructure));
+    });
+    const status = viewer?.querySelector<HTMLElement>('[data-draft-structure-status]');
+    if (status)
+      status.textContent =
+        active && missingStructure
+          ? 'Requested structure has no candidate label on this exact frame. No highlight inferred.'
+          : active && draftStructure
+            ? 'One proposed teaching callout selected.'
+            : ' ';
+  }
+  teachingToggle?.addEventListener('click', () => {
+    teaching = !teaching;
+    if (!teaching) {
+      draftStructure = undefined;
+      missingStructure = false;
+    }
+    updateTeaching();
+    saveDraftState();
+  });
+  viewer.querySelectorAll<HTMLButtonElement>('[data-draft-select-structure]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.draftSelectStructure;
+      if (!teaching || currentMode !== 'explore' || !labelExists(id, currentFrame)) return;
+      draftStructure = id;
+      missingStructure = false;
+      updateTeaching();
+      saveDraftState();
+    });
+  });
+  viewer.querySelector('[data-draft-structure-clear]')?.addEventListener('click', () => {
+    draftStructure = undefined;
+    missingStructure = false;
+    updateTeaching();
+    saveDraftState();
+  });
   const updateZoom = () => {
     if (canvas) canvas.style.width = `${String(zoom * 100)}%`;
   };
@@ -21,6 +108,8 @@ if (viewer) {
       empty.hidden =
         !!selected && !!empty.dataset.candidateFigureEmpty?.split(',').includes(selected.dataset.frame ?? '');
     });
+    currentFrame = undefined;
+    updateTeaching();
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
     if (!selected || !image) {
       if (canvas) canvas.setAttribute('hidden', '');
@@ -47,6 +136,12 @@ if (viewer) {
       if (message) message.textContent = 'Requested frame coordinates unavailable.';
       return;
     }
+    currentFrame = selected.dataset.frame;
+    if (draftStructure && !labelExists(draftStructure, currentFrame)) {
+      draftStructure = undefined;
+      missingStructure = true;
+    }
+    updateTeaching();
     canvas.removeAttribute('hidden');
     canvas.setAttribute('viewBox', box.join(' '));
     canvas.setAttribute('aria-label', selected.dataset.alt ?? 'Illustrated anatomy frame');
@@ -67,12 +162,15 @@ if (viewer) {
     if (write) {
       const url = new URL(location.href);
       if (id) url.searchParams.set('frame', id);
+      writeDraftState(url);
       history.pushState(null, '', url);
     }
   }
   function mode(id: string, write: boolean) {
     const selected = modes.find((b) => b.dataset.mode === id);
     if (!selected) return;
+    currentMode = id;
+    updateTeaching();
     viewer?.dispatchEvent(new CustomEvent('imagingmodechange', { detail: { mode: id } }));
     modes.forEach((b) => {
       b.setAttribute('aria-pressed', String(b === selected));
@@ -88,6 +186,11 @@ if (viewer) {
   }
   function restore() {
     const query = new URLSearchParams(location.search);
+    const structure = query.getAll('draft-structure');
+    const teach = query.getAll('teaching');
+    teaching = (teach.length === 1 && teach[0] === '1') || structure.length > 0;
+    missingStructure = structure.length > 1;
+    draftStructure = structure.length === 1 ? structure[0] : undefined;
     const requested = query.getAll('frame');
     frame(requested.length > 1 ? 'invalid' : (requested[0] ?? viewer?.dataset.defaultFrame), false);
     const modeRequested = query.getAll('mode');

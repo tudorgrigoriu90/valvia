@@ -5,6 +5,20 @@ import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { ImagingManifest } from './views';
 import type { ReferenceOccurrence } from '../measurements/reference-join';
 
+export const REGRESSION_METHOD_IDS = [
+  'lvedd-2d-plax-adult',
+  'aortic-dimensions-adult',
+  'lavi-biplane-adult',
+  'rv-fac-adult',
+  'tapse-mmode-adult',
+  'mitral-e-a-adult',
+  'mitral-annular-e-prime-adult',
+  'pulmonary-venous-flow-adult',
+  'lvot-vti-adult',
+  'av-vmax-adult',
+  'tr-vmax-adult',
+  'pisa-radius-adult',
+] as const;
 const validate = new Ajv2020({ allErrors: true, strict: true }).compile<ImagingMethodV2>(schema);
 export interface MethodContext {
   manifest: ImagingManifest;

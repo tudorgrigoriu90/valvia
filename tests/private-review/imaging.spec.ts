@@ -93,3 +93,19 @@ test('measurement placement is the same editable artwork layer on method and exa
   await expect(figure).toBeVisible();
   expect(await figure.locator('svg').innerHTML()).toEqual(drawing);
 });
+
+test('draft teaching is opt-in, exact-frame only and hidden during measurement or practice', async ({ page }) => {
+  await page.goto('echo-by-view/tte/09/?frame=09D');
+  const labels = page.locator('[data-draft-label-frame="09D"]');
+  await expect(labels).toBeHidden();
+  await page.locator('[data-draft-label-toggle]').click();
+  await expect(labels).toBeVisible();
+  await expect(page.locator('[data-draft-label-legend="09D"]')).toBeVisible();
+  await page.locator('[data-frame="09A"]').click();
+  await expect(labels).toBeHidden();
+  await expect(page.locator('[data-draft-label-frame="09A"]')).toBeVisible();
+  await page.locator('[data-mode="measure"]').click();
+  await expect(page.locator('[data-draft-label-frame="09A"]')).toBeHidden();
+  await page.locator('[data-mode="practice"]').click();
+  await expect(page.locator('[data-quiz-reveal]')).toHaveCount(0);
+});

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftAnatomyOverlay from '../../components/DraftAnatomyOverlay.astro';
 import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import { privateManifest, privateAuthoring, privateAnnotations } from '../../lib/private-imaging';
@@ -30,9 +31,14 @@ const index = view ? manifest.views.findIndex((v) => v.id === view.id) : -1;
 const previous = index > 0 ? manifest.views[index - 1] : undefined;
 const next = index >= 0 ? manifest.views[index + 1] : undefined;
 const methods = view ? candidateMethodsForView(view.id) : [];
-const intake = view ? privateAuthoring() : undefined;
+const intake = privateAuthoring();
 const authoring = view ? (intake?.methods.filter((m) => m.candidateViews.includes(view.id)) ?? []) : [];
 const viewFigures = view ? (intake?.draftFigures?.filter((figure) => figure.frame.startsWith(view.id)) ?? []) : [];
+const allDraftLabels = intake?.draftLabels ?? [];
+const draftStructures = [...new Map(allDraftLabels.map((l) => [l.structure, l])).values()].sort((a, b) =>
+  a.term.localeCompare(b.term),
+);
+const draftLabels = intake?.draftLabels?.filter((l) => view?.frames.some((f) => f.id === l.frame)) ?? [];
 const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.id)?.sourceNotes ?? []) : [];
 ---
 
@@ -130,6 +136,7 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
               aria-hidden="true"
             />
             <ReviewedAnatomyOverlay view={view} catalogue={catalogue} />
+            <DraftAnatomyOverlay view={view} labels={draftLabels} />
           </svg>
         </div>
         <details data-view-comparison>
@@ -299,6 +306,77 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
         </details>
         <section data-panel="explore">
           <h2>Explore anatomy</h2>
+          {allDraftLabels.length > 0 && (
+            <section data-draft-label-mode>
+              <button type="button" data-draft-label-toggle aria-pressed="false">
+                Teaching labels (draft)
+              </button>
+              <p>
+                Separate editable callouts, not clinically reviewed. Clean anatomy is the default. These labels are
+                excluded from scored practice.
+              </p>
+              <p data-draft-label-empty hidden>
+                No candidate teaching labels for the selected frame.
+              </p>
+              <p data-draft-structure-status role="status"></p>
+              <button type="button" data-draft-structure-clear>
+                Show all candidate labels
+              </button>
+              {view.frames.map((f) => (
+                <div data-draft-label-legend={f.id} hidden>
+                  <ul>
+                    {draftLabels
+                      .filter((l) => l.frame === f.id)
+                      .map((l) => (
+                        <li>
+                          <button type="button" data-draft-select-structure={l.structure} aria-pressed="false">
+                            <strong>{l.abbreviation}</strong> · {l.term}
+                          </button>
+                          <details>
+                            <summary>Other exact candidate frames</summary>
+                            <ul>
+                              {allDraftLabels
+                                .filter((other) => other.structure === l.structure && other.frame !== l.frame)
+                                .slice(0, 4)
+                                .map((other) => (
+                                  <li>
+                                    <a
+                                      href={
+                                        path(other.frame.slice(0, 2)) +
+                                        '?frame=' +
+                                        other.frame +
+                                        '&mode=explore&draft-structure=' +
+                                        l.structure
+                                      }
+                                    >
+                                      {other.frame} ·{' '}
+                                      {manifest.views.find((v) => v.id === other.frame.slice(0, 2))?.title}
+                                    </a>
+                                  </li>
+                                ))}
+                              <li>
+                                <a href={path() + '?draft-structure=' + l.structure + '#draft-structure-index'}>
+                                  All exact candidate frames for {l.term}
+                                </a>
+                              </li>
+                            </ul>
+                          </details>
+                        </li>
+                      ))}
+                  </ul>
+                  {acquisitionNotes.map((n) => (
+                    <p>
+                      View context:{' '}
+                      <a href={n.url} target="_blank" rel="noopener noreferrer">
+                        {n.source} {n.edition}, {n.locator}
+                      </a>
+                      . Positions are proposed on the approved illustration, not copied from the source.
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </section>
+          )}
           {acquisitionNotes.length > 0 && (
             <section aria-label="Source-checked candidate acquisition notes">
               <h3>Draft acquisition guidance · not clinically reviewed</h3>
@@ -429,11 +507,11 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
     ) : (
       <section aria-label="Browse views">
         <p>
-          Browse by acoustic window, or show all views. Structure browsing includes only exact reviewed visibility
-          records.
+          Browse by acoustic window, or show all views. Reviewed and proposed teaching structure links are kept
+          separate.
         </p>
         {catalogue.regions.length ? (
-          <details>
+          <details data-structure-index>
             <summary>Browse by reviewed structure</summary>
             <label>
               Find reviewed structure (including synonyms) <input data-structure-search type="search" />
@@ -458,6 +536,46 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
           </details>
         ) : (
           <p>Structure browsing is held: no independently reviewed visibility records available.</p>
+        )}
+        {draftStructures.length > 0 && (
+          <details id="draft-structure-index" data-structure-index data-draft-structure-index>
+            <summary>Browse proposed teaching labels (not clinically reviewed)</summary>
+            <p>These links open the exact candidate callout, not a validated region or quiz target.</p>
+            <label>
+              Find proposed structure <input type="search" data-structure-search />
+            </label>
+            <p data-structure-search-count role="status"></p>
+            <ul>
+              {draftStructures.map((s) => (
+                <li data-structure-entry data-structure-id={s.structure} data-terms={s.term + ' ' + s.abbreviation}>
+                  <details>
+                    <summary>
+                      {s.term} · {s.abbreviation}
+                    </summary>
+                    <ul>
+                      {allDraftLabels
+                        .filter((l) => l.structure === s.structure)
+                        .map((l) => (
+                          <li>
+                            <a
+                              href={
+                                path(l.frame.slice(0, 2)) +
+                                '?frame=' +
+                                l.frame +
+                                '&mode=explore&draft-structure=' +
+                                s.structure
+                              }
+                            >
+                              {l.frame} · {manifest.views.find((v) => v.id === l.frame.slice(0, 2))?.title}
+                            </a>
+                          </li>
+                        ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         <nav class="window-nav" aria-label="Browse windows">
           <a href="#all-views">Show all 46</a>
