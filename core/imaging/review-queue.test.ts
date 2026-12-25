@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { validateDraftComponents } from './draft-components';
 import {
   acquisitionSchematicDrawing,
   validateAcquisitionSchematics,
@@ -499,5 +500,167 @@ describe('separate conceptual PW acquisition diagrams', () => {
       before.items.find((i) => i.id === 'figure:lvot-vti-adult')?.digest,
     );
     expect(after.items.find((i) => i.id === 'figure:lvot-vti-adult')?.state).toBe('held');
+  });
+});
+
+describe('derived method source-specific component binding', () => {
+  const fact: ImagingMethodV2['facts'][number] = {
+    field: 'component',
+    text: 'Synthetic test',
+    condition: 'Test only',
+    evidence: [
+      {
+        source: 'synthetic',
+        edition: '2025',
+        locator: 'Test',
+        role: 'review' as const,
+        state: 'candidate' as const,
+        rights: 'not-checked' as const,
+      },
+    ],
+  };
+  const component: ImagingMethodV2 = { ...method, id: 'component', technique: 'PW', facts: [fact], candidates: [] };
+  const derived: ImagingMethodV2 = { ...method, id: 'derived', technique: 'derived', facts: [fact], candidates: [] };
+  const link = {
+    derived: 'derived',
+    field: 'component',
+    method: 'component',
+    technique: 'PW' as const,
+    source: 'synthetic',
+    edition: '2025',
+  };
+  const draft: Intake = { ...intake, methods: [component, derived], draftComponents: [link] };
+  it('links explicit acquisition review dependencies without publication or parameter inference', () => {
+    const r = buildReviewQueue(manifest, draft);
+    expect(r.nodes.find((n) => n.id === 'method:derived')?.dependencies).toContain('figure:component');
+    expect(r.nodes.find((n) => n.id === 'method:component')?.dependencies).not.toContain('figure:derived');
+    expect(r.items.find((n) => n.id === 'method:derived')?.state).toBe('held');
+    const without = buildReviewQueue(manifest, { ...draft, draftComponents: [] });
+    expect(r.items.find((n) => n.id === 'method:derived')?.digest).not.toBe(
+      without.items.find((n) => n.id === 'method:derived')?.digest,
+    );
+    const moved = buildReviewQueue(manifest, {
+      ...draft,
+      draftFigures: [
+        {
+          id: 'test',
+          method: 'component',
+          frame: '01A',
+          renderSha256: 'test',
+          title: 'Synthetic',
+          caption: 'Test',
+          evidenceField: 'component',
+          status: 'draft',
+          mark: { kind: 'linear', start: { x: 10, y: 30 }, end: { x: 40, y: 30 }, bar: 5 },
+        },
+      ],
+    });
+    expect(moved.items.find((n) => n.id === 'method:derived')?.digest).not.toBe(
+      r.items.find((n) => n.id === 'method:derived')?.digest,
+    );
+    expect(moved.items.find((n) => n.id === 'method:derived')?.state).toBe('held');
+  });
+  it('rejects invalid raw records, unknown identities, source and field mismatch, duplicates, incompatible scopes and derived target', () => {
+    for (const raw of [
+      null,
+      {},
+      [null],
+      ['bad'],
+      [{ ...link, derived: 'missing' }],
+      [{ ...link, method: 'missing' }],
+      [{ ...link, derived: 'component' }],
+      [{ ...link, method: 'derived' }],
+      [{ ...link, field: '' }],
+      [{ ...link, field: 'missing' }],
+      [{ ...link, source: '' }],
+      [{ ...link, edition: '' }],
+      [{ ...link, edition: 'wrong' }],
+      [{ ...link, technique: '' }],
+      [{ ...link, technique: 'derived' }],
+      [{ ...link, technique: 'CW' }],
+      [link, link],
+    ]) {
+      expect(() => validateDraftComponents(raw, draft.methods)).toThrow();
+    }
+    for (const changed of [
+      { ...component, population: 'paediatric' as const },
+      { ...component, route: 'TEE' as const },
+      { ...component, modality: 'CMR' as const },
+      { ...component, facts: [] },
+      { ...component, facts: [{ ...fact, evidence: [{ ...fact.evidence[0], state: 'held' as const }] }] },
+    ]) {
+      expect(() => validateDraftComponents([link], [derived, changed as ImagingMethodV2])).toThrow();
+    }
+  });
+});
+
+describe('timed PR end-diastolic velocity is not early peak velocity', () => {
+  const pr: ImagingMethodV2 = {
+    ...method,
+    id: 'native-pr-cw-adult',
+    technique: 'CW',
+    analysisRequired: true,
+    facts: [
+      {
+        field: 'end-diastolic-velocity',
+        text: 'Test only',
+        condition: 'Test only',
+        evidence: [
+          {
+            source: 'synthetic',
+            edition: '2025',
+            locator: 'Test',
+            role: 'review',
+            state: 'candidate',
+            rights: 'not-checked',
+          },
+        ],
+      },
+    ],
+  };
+  const signal: DraftSignal = {
+    id: 'pr-end-diastolic',
+    method: pr.id,
+    title: 'Test',
+    caption: 'Test',
+    evidenceField: 'end-diastolic-velocity',
+    status: 'draft',
+    calibration: 'none',
+    kind: 'spectral',
+    bounds: [0, 0, 100, 100],
+    baselineY: 35,
+    traces: [
+      {
+        label: 'Test',
+        kind: 'envelope',
+        points: [
+          { x: 10, y: 35 },
+          { x: 20, y: 80 },
+          { x: 50, y: 60 },
+          { x: 85, y: 47 },
+          { x: 86, y: 35 },
+        ],
+      },
+    ],
+    labels: [],
+    marks: [{ kind: 'linear', start: { x: 85, y: 35 }, end: { x: 85, y: 47 }, bar: 5 }],
+  };
+  it('requires the vertical timed sample at the final nonzero point of the same PR envelope', () => {
+    expect(validateDraftSignals([signal], [pr])).toEqual([signal]);
+    const bad = [
+      { kind: 'linear', start: { x: 20, y: 35 }, end: { x: 20, y: 80 }, bar: 5 },
+      { kind: 'linear', start: { x: 85, y: 34 }, end: { x: 85, y: 47 }, bar: 5 },
+      { kind: 'linear', start: { x: 84, y: 35 }, end: { x: 85, y: 47 }, bar: 5 },
+      { kind: 'linear', start: { x: 86, y: 35 }, end: { x: 86, y: 35 }, bar: 5 },
+      { kind: 'linear', start: { x: 50, y: 35 }, end: { x: 50, y: 60 }, bar: 5 },
+    ];
+    for (const mark of bad) expect(() => validateDraftSignals([{ ...signal, marks: [mark] }], [pr])).toThrow();
+    expect(() => validateDraftSignals([{ ...signal, method: 'other' }], [{ ...pr, id: 'other' }])).toThrow();
+    expect(() =>
+      validateDraftSignals(
+        [{ ...signal, evidenceField: 'early-velocity' }],
+        [{ ...pr, facts: pr.facts.map((f) => ({ ...f, field: 'early-velocity' })) }],
+      ),
+    ).toThrow();
   });
 });

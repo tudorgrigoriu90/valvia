@@ -40,6 +40,7 @@ const candidateFrames = method
       return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
     })
   : [];
+const components = intake.draftComponents?.filter((c) => c.derived === methodId) ?? [];
 const conceptual = intake.draftAcquisitionSchematics?.filter((s) => s.method === methodId) ?? [];
 const draftColour = intake.draftColour?.filter((c) => c.method === methodId) ?? [];
 const draftSignals = intake.draftSignals?.filter((s) => s.method === methodId) ?? [];
@@ -98,6 +99,23 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
           </div>
         </section>
       ))}
+      {components.length > 0 && (
+        <section aria-label="Source-specific acquisition components">
+          <h3>Separate acquisition components</h3>
+          <p>
+            These are explicitly linked draft methods, not interchangeable measurements. Other components may still be
+            held.
+          </p>
+          <ul>
+            {components.map((c) => (
+              <li>
+                <a href={path(c.method)}>{intake.methods.find((m) => m.id === c.method)?.title}</a> · {c.technique} ·{' '}
+                {c.field} · unreviewed
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <h2>Measure</h2>
       {conceptual.map((record) => (
         <DraftAcquisitionSchematic record={record} />

@@ -102,7 +102,15 @@ export function methodIntake(
       'S, D, S/D, Ar velocity, isolated Ar duration; Ar−A is a distinct derived parameter and not a substitute.',
     ]),
     createDraft('lvot-vti-adult', 'LVOT VTI', ['lvot-vti'], 'PW', ['10', '12'], true),
-    createDraft('av-vmax-adult', 'Aortic Vmax', ['av-peak-velocity'], 'CW', ['10', '12', '24'], true),
+    createDraft(
+      'av-vmax-adult',
+      'Native aortic CW velocity and gradients',
+      ['av-peak-velocity', 'aortic-peak-gradient', 'aortic-mean-gradient'],
+      'CW',
+      ['10', '12', '24'],
+      true,
+      ['Aortic jet VTI is an acquisition component, not a separately registered parameter.'],
+    ),
     createDraft('tr-vmax-adult', 'TR Vmax', ['tr-velocity'], 'CW', ['02', '09', '13'], true),
     createDraft('pisa-radius-adult', 'PISA radius', ['pisa-radius'], 'colour', [], true, [
       'Lesion-specific colour figure and method; no anatomical substitute',
@@ -110,6 +118,51 @@ export function methodIntake(
   ];
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
+    createDraft(
+      'native-mr-cw-adult',
+      'Native mitral regurgitation · CW spectrum',
+      ['mr-peak-velocity'],
+      'CW',
+      ['09', '11', '12'],
+      true,
+      ['MR VTI is an acquisition component; not a severity grade.'],
+    ),
+    createDraft(
+      'native-ar-cw-adult',
+      'Native aortic regurgitation · CW spectrum',
+      ['ar-peak-velocity', 'pressure-half-time'],
+      'CW',
+      ['01', '10', '12'],
+      true,
+      ['AR pressure half-time is distinct from mitral stenosis or PR pressure half-time.'],
+    ),
+    createDraft(
+      'native-pr-cw-adult',
+      'Native pulmonary regurgitation · CW spectrum',
+      ['pr-early-diastolic-velocity', 'pr-end-diastolic-velocity'],
+      'CW',
+      ['05'],
+      true,
+      ['Early and end-diastolic PR velocity are different time points.'],
+    ),
+    createDraft(
+      'right-heart-pressure-adult',
+      'RV systolic and estimated pulmonary systolic pressure',
+      ['rvsp', 'spap'],
+      'derived',
+      ['02', '09', '13', '18'],
+      false,
+      ['TR peak velocity and estimated RAP are separate inputs; no patient calculator.'],
+    ),
+    createDraft(
+      'native-as-continuity-adult',
+      'Native aortic stenosis · continuity equation and Doppler ratios',
+      ['aortic-valve-area', 'aortic-valve-area-index', 'av-velocity-ratio', 'stroke-volume-index'],
+      'derived',
+      ['01', '10', '12', '24'],
+      false,
+      ['LVOT diameter, BSA, LVOT and AV peak velocities and VTIs are distinct inputs. No patient calculator.'],
+    ),
     createDraft(
       'lvesd-2d-plax-adult',
       'LV end-systolic internal diameter',
@@ -159,7 +212,7 @@ export function methodIntake(
     createDraft(
       'ivc-respiratory-dimensions-adult',
       'IVC diameter and respiratory change',
-      ['ivc-diameter', 'ivc-collapse'],
+      ['ivc-diameter', 'ivc-collapse', 'rap'],
       '2D',
       ['18'],
       false,
@@ -212,6 +265,36 @@ export function methodIntake(
       method.exclusions = [
         'No adult, neonatal or preterm extrapolation; no M-mode use of 2D PHN reference models. Separate age-specific model and acquisition level require review.',
       ];
+    }
+    if (['native-mr-cw-adult', 'native-ar-cw-adult', 'native-pr-cw-adult'].includes(method.id)) {
+      method.exclusions = [
+        'Adult native lesion-specific acquisition only. No prosthetic, repair, paediatric or other lesion extrapolation.',
+      ];
+      method.holds.push(
+        hold(
+          'lesion-jet',
+          'The approved anatomy does not depict a real pathological jet. Exact colour-guided beam placement remains withheld. The independent schematic shows only signal analysis.',
+        ),
+      );
+    }
+    if (method.id === 'right-heart-pressure-adult') {
+      method.holds.push(
+        hold(
+          'component-acquisition',
+          'Exact TR jet alignment and independently measured respiratory IVC sequence are not supplied. No pressure estimate may be read from schematic images.',
+        ),
+      );
+    }
+    if (method.id === 'native-as-continuity-adult') {
+      method.exclusions = [
+        'Adult native aortic stenosis only; prosthetic, stress, congenital, paediatric and non-AS stroke-volume methods remain separate.',
+      ];
+      method.holds.push(
+        hold(
+          'component-acquisition',
+          'Exact LVOT diameter and pre-acceleration PW localisation and the native stenotic CW envelope require independent review. Annular diameter is not an automatic LVOT diameter substitute.',
+        ),
+      );
     }
     if (method.id === 'ivc-respiratory-dimensions-adult')
       method.holds.push(

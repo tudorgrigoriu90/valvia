@@ -103,6 +103,19 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
           )
         )
           throw new Error('VTI must trace one complete envelope');
+      } else if (mark.kind === 'linear') {
+        // The PR end-diastolic sample is a timed velocity, not necessarily the envelope peak.
+        // Use the last nonzero sample immediately before the end of the depicted diastolic signal.
+        if (
+          s.kind !== 'spectral' ||
+          s.method !== 'native-pr-cw-adult' ||
+          s.evidenceField !== 'end-diastolic-velocity' ||
+          mark.start.y !== s.baselineY ||
+          mark.start.x !== mark.end.x ||
+          mark.end.y === s.baselineY ||
+          !applicable.some((t) => equal(t.points.at(-2), mark.end))
+        )
+          throw new Error('End-diastolic velocity must be bound to the last nonzero PR sample, not the peak');
       } else if (mark.kind === 'time-interval') {
         if (
           s.kind !== 'spectral' ||

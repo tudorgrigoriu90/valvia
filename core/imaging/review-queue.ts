@@ -3,6 +3,7 @@ import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { buildCoverageInventory } from './coverage';
 import { digestRecord, indexReview, type ReviewNode } from './review';
+import { validateDraftComponents, type DraftComponent } from './draft-components';
 import type { DraftSignal } from './draft-signals';
 import type { DraftAcquisitionSchematic } from './draft-acquisition-schematic';
 import type { DraftColour } from './draft-colour';
@@ -17,6 +18,7 @@ export interface Intake {
   draftColour?: DraftColour[];
   draftAcquisitionSchematics?: DraftAcquisitionSchematic[];
   draftSignals?: DraftSignal[];
+  draftComponents?: DraftComponent[];
   inventory: ReturnType<typeof buildCoverageInventory>;
   viewHolds: {
     view: string;
@@ -126,16 +128,25 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
         owner: 'source-reviewer',
       },
     );
+  const components = validateDraftComponents(intake.draftComponents ?? [], intake.methods);
   for (const method of intake.methods) {
+    const componentLinks = components.filter((c) => c.derived === method.id);
     const deps = [
       ...new Set(
         method.requiredFrames
           .flatMap((group) => group.alternatives.map((f) => 'frame:' + f))
-          .concat(method.facts.flatMap((f) => f.evidence.map((e) => 'source:' + e.source + '-' + e.edition))),
+          .concat(method.facts.flatMap((f) => f.evidence.map((e) => 'source:' + e.source + '-' + e.edition)))
+          .concat(componentLinks.map((c) => 'figure:' + c.method)),
       ),
     ];
     add(
-      { id: 'method:' + method.id, kind: 'method', payload: method, dependencies: deps, status: method.lifecycle },
+      {
+        id: 'method:' + method.id,
+        kind: 'method',
+        payload: componentLinks.length ? { ...method, componentLinks } : method,
+        dependencies: deps,
+        status: method.lifecycle,
+      },
       {
         title: method.title,
         state: method.lifecycle,

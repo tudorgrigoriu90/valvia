@@ -12,6 +12,7 @@ import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
 import { REGRESSION_METHOD_IDS } from '../../core/imaging/method-authoring';
 import type { Intake } from '../../core/imaging/review-queue';
+import { validateDraftComponents } from '../../core/imaging/draft-components';
 import { validateDraftSignals } from '../../core/imaging/draft-signals';
 import { validateAcquisitionSchematics } from '../../core/imaging/draft-acquisition-schematic';
 import { validateDraftColour } from '../../core/imaging/draft-colour';
@@ -113,6 +114,9 @@ export function privateAuthoring(): Intake | undefined {
       JSON.parse(readFileSync(schematicPath, 'utf8')),
       intake.methods,
     );
+  const componentPath = join(process.cwd(), '.valvia-reports/private-imaging/draft-components.json');
+  if (existsSync(componentPath))
+    intake.draftComponents = validateDraftComponents(JSON.parse(readFileSync(componentPath, 'utf8')), intake.methods);
   return intake;
 }
 
