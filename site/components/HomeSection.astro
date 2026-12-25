@@ -1,6 +1,7 @@
 ---
 import type { HomeKey } from '../../core/site/home-registry';
 import CategoryIcon from './CategoryIcon.astro';
+import NummulitesMarker from './NummulitesMarker.astro';
 interface Props {
   kind: HomeKey;
   title: string;
@@ -26,13 +27,16 @@ const descId = kind + '-home-description';
   <summary id={heading}>
     <h2 class="home-section__heading">
       <span class="home-section__marker">
-        <CategoryIcon id={kind} />
+        <NummulitesMarker />
       </span>
       <span class="home-section__title" id={titleId}>
         {title}
       </span>
       <span class="home-section__description" id={descId}>
         {description}
+      </span>
+      <span class="home-section__pictogram">
+        <CategoryIcon id={kind} />
       </span>
       <svg
         class="home-section__chevron"

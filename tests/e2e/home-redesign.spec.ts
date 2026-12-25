@@ -193,3 +193,47 @@ test.describe('failed Home search recovery', () => {
     expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
   });
 });
+
+test('original nummulites flank titles on the left, with distinct pictograms on the right', async ({ page }) => {
+  await page.goto('./');
+  const headings = page.locator('[data-home-section] > summary > .home-section__heading');
+  await expect(headings).toHaveCount(10);
+  await expect(headings.locator('.home-section__marker > .home-marker[aria-hidden=true]')).toHaveCount(10);
+  const icons = headings.locator('.home-section__pictogram > .category-icon[aria-hidden=true]');
+  await expect(icons).toHaveCount(10);
+  expect(new Set(await icons.evaluateAll((nodes) => nodes.map((node) => node.innerHTML))).size).toBe(10);
+
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const zoom of ['100%', '200%']) {
+        await page.evaluate((size) => (document.documentElement.style.fontSize = size), zoom);
+        const positioned = await headings.evaluateAll((nodes) =>
+          nodes.every((node) => {
+            const box = (selector: string) => node.querySelector(selector)?.getBoundingClientRect();
+            const marker = box('.home-section__marker > .home-marker');
+            const title = box('.home-section__title');
+            const icon = box('.home-section__pictogram > .category-icon');
+            const chevron = box('.home-section__chevron');
+            return (
+              marker &&
+              title &&
+              icon &&
+              chevron &&
+              marker.width === 22 &&
+              icon.width >= 30 &&
+              icon.height >= 30 &&
+              marker.right <= title.left &&
+              title.right <= icon.left &&
+              icon.right <= chevron.left &&
+              chevron.right <= node.getBoundingClientRect().right
+            );
+          }),
+        );
+        expect(positioned, `${scheme} ${String(width)}px, ${zoom} text`).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      }
+    }
+  }
+});

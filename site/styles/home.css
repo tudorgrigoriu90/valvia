@@ -34,8 +34,8 @@ html[data-home] main {
 }
 .home-section__heading {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 22px;
-  grid-template-areas: 'marker title chevron' '. description .' '. warning .';
+  grid-template-columns: 22px minmax(0, 1fr) 36px 22px;
+  grid-template-areas: 'marker title pictogram chevron' '. description description .' '. warning warning .';
   align-items: center;
   gap: 0.25rem 0.75rem;
   font-size: 1.375rem;
@@ -108,8 +108,8 @@ html[data-home] main {
     padding: 1.125rem 0;
   }
   .home-section__heading {
-    grid-template-columns: 40px minmax(0, 1fr) 22px;
-    grid-template-areas: 'marker title chevron' '. description .' '. warning .';
+    grid-template-columns: 22px minmax(0, 1fr) 30px 22px;
+    column-gap: 0.5rem;
     font-size: 1.25rem;
   }
 }
@@ -239,7 +239,13 @@ html[data-home] main {
   }
 }
 
-.home-section__marker .category-icon {
-  width: 40px;
-  height: 40px;
+.home-section__pictogram {
+  grid-area: pictogram;
+  display: flex;
+  color: var(--color-accent);
+}
+.home-section__pictogram .category-icon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
