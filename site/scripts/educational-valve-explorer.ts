@@ -63,13 +63,17 @@ if (root) {
     if (options) {
       options.replaceChildren();
       for (const pair of allCataloguePairs(state.lesions)) {
+        const pairCode = catalogueKey(...pair);
+        if (!pairCode) continue;
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = pair.join(' + ');
         button.setAttribute('aria-pressed', String(catalogueKey(...pair) === key));
+        button.dataset.pairOption = pairCode;
         button.addEventListener('click', () => {
           state = { lesions: state.lesions, pair };
           render(true);
+          options.querySelector<HTMLButtonElement>('[data-pair-option="' + pairCode + '"]')?.focus();
         });
         options.append(button);
       }
