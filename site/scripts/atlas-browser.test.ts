@@ -62,7 +62,9 @@ describe('atlas history and search', () => {
       '</script></div>';
     const root = document.getElementById('fixture');
     if (!root) throw new Error('fixture absent');
-    const controller = mountAtlas(root, () => {});
+    const controller = mountAtlas(root, () => {
+      /* no history in isolated fixture */
+    });
     controller.restore({
       browse: 'clinical',
       modality: 'TEE',
