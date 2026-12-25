@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftSignalFigure from '../../components/DraftSignalFigure.astro';
 import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import { privateAuthoring, privateManifest } from '../../lib/private-imaging';
@@ -37,6 +38,7 @@ const candidateFrames = method
       return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
     })
   : [];
+const draftSignals = intake.draftSignals?.filter((s) => s.method === methodId) ?? [];
 const draftFigures = intake.draftFigures?.filter((f) => f.method === methodId) ?? [];
 const { bundle } = getContent();
 const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o.key, o]));
@@ -108,9 +110,19 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
           </div>
         </section>
       )}
+      {draftSignals.length > 0 && (
+        <section aria-label="Draft analysis diagrams">
+          <h3>Proposed analysis diagrams</h3>
+          <div class="candidate-frames">
+            {draftSignals.map((signal) => (
+              <DraftSignalFigure signal={signal} />
+            ))}
+          </div>
+        </section>
+      )}
       <p>
         {method.analysisRequired
-          ? 'An independent analysis trace is required and not yet reviewed.'
+          ? 'Independent analysis diagrams require separate clinical review.'
           : 'Exact measurement placement remains unreviewed.'}{' '}
         No calculation from schematic pixels.
       </p>

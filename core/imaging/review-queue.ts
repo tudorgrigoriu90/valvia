@@ -3,12 +3,14 @@ import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import type { buildCoverageInventory } from './coverage';
 import { digestRecord, indexReview, type ReviewNode } from './review';
+import type { DraftSignal } from './draft-signals';
 import type { DraftFigure } from './draft-figures';
 import { acquisitionSourceKey, type AcquisitionNote } from './acquisition';
 export type { AcquisitionNote } from './acquisition';
 export interface Intake {
   methods: ImagingMethodV2[];
   draftFigures?: DraftFigure[];
+  draftSignals?: DraftSignal[];
   inventory: ReturnType<typeof buildCoverageInventory>;
   viewHolds: {
     view: string;
@@ -130,6 +132,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
       },
     );
     const figures = intake.draftFigures?.filter((f) => f.method === method.id) ?? [];
+    const signals = intake.draftSignals?.filter((s) => s.method === method.id) ?? [];
     add(
       {
         id: 'figure:' + method.id,
@@ -139,6 +142,7 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
           analysisRequired: method.analysisRequired,
           mark: null,
           ...(figures.length ? { figures } : {}),
+          ...(signals.length ? { signals } : {}),
         },
         dependencies: [
           'method:' + method.id,
@@ -153,9 +157,10 @@ export function buildReviewQueue(manifest: ImagingManifest, intake: Intake) {
       {
         title: method.title + ' · Overlay / analysis',
         state: 'held',
-        reason: figures.length
-          ? 'Actual source-specific candidate overlays are available; placement, completeness and independent signals still require review.'
-          : 'No reviewed geometry or independent signal supplied. Do not copy synthetic selector coordinates.',
+        reason:
+          figures.length || signals.length
+            ? 'Actual source-specific candidate figures are available; placement, completeness and signal evidence still require review.'
+            : 'No reviewed geometry or independent signal supplied. Do not copy synthetic selector coordinates.',
         owner: 'echo-sme',
         method: method.id,
       },

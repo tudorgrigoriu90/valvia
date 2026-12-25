@@ -1,0 +1,111 @@
+---
+import type { DraftSignal } from '../../core/imaging/draft-signals';
+import { drawing } from '../../core/imaging/geometry';
+import DrawingOverlay from './DrawingOverlay.astro';
+interface Props {
+  signal: DraftSignal;
+}
+const { signal } = Astro.props;
+const [x, y, w, h] = signal.bounds;
+const points = (p: readonly { x: number; y: number }[]) => p.map((a) => `${a.x},${a.y}`).join(' ');
+---
+
+<figure class="draft-signal" data-candidate-signal={signal.id}>
+  <strong>{signal.title}</strong>
+  <div class="visual">
+    <svg
+      viewBox={signal.bounds.join(' ')}
+      role="img"
+      aria-label={signal.title + ' · original uncalibrated schematic, not a patient tracing'}
+    >
+      <rect x={x} y={y} width={w} height={h} fill="#101923" />
+      {signal.baselineY !== undefined && (
+        <>
+          <line
+            x1={x + 25}
+            x2={x + w - 12}
+            y1={signal.baselineY}
+            y2={signal.baselineY}
+            stroke="#879aaa"
+            stroke-width="1"
+          />
+          <text x={x + 5} y={signal.baselineY + 3} fill="#e1e9f1" font-size="8">
+            0
+          </text>
+        </>
+      )}
+      {signal.traces.map((t) =>
+        t.kind === 'envelope' ? (
+          <polygon
+            points={points(t.points)}
+            fill="#a2c2d6"
+            fill-opacity=".26"
+            stroke="#c0d8e6"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+            <title>{t.label}</title>
+          </polygon>
+        ) : (
+          <polyline
+            points={points(t.points)}
+            fill="none"
+            stroke={t.kind === 'ecg' ? '#86d9a1' : '#c0d8e6'}
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+            <title>{t.label}</title>
+          </polyline>
+        ),
+      )}
+      {signal.labels.map((l) => (
+        <text x={l.point.x} y={l.point.y} font-size="9" fill="#e1e9f1">
+          {l.text}
+        </text>
+      ))}
+      <text x={x + w - 37} y={y + h - 7} font-size="9" fill="#e1e9f1">
+        Time →
+      </text>
+    </svg>
+    {signal.marks.map((mark) => (
+      <div class="overlay">
+        <DrawingOverlay
+          drawing={drawing(mark, signal.bounds)}
+          bounds={signal.bounds}
+          description={mark.kind + ' candidate analysis mark'}
+          transparent
+        />
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <strong>Original uncalibrated diagram · Not clinically reviewed.</strong> {signal.caption} No clinical velocity,
+    time or distance can be read from its coordinates.
+  </figcaption>
+</figure>
+<style>
+  figure {
+    margin: 0;
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 48rem;
+  }
+  .visual {
+    position: relative;
+    margin: 0.5rem 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+</style>

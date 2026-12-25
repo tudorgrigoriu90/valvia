@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
 import type { Intake } from '../../core/imaging/review-queue';
+import { validateDraftSignals } from '../../core/imaging/draft-signals';
 import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateArtwork } from '../../core/imaging/artwork';
 export function isPrivateImaging(env: NodeJS.ProcessEnv = process.env) {
@@ -83,6 +84,9 @@ export function privateAuthoring(): Intake | undefined {
     if (!manifest) throw new Error('Missing private artwork manifest');
     intake.draftFigures = validateDraftFigures(JSON.parse(readFileSync(figurePath, 'utf8')), manifest, intake.methods);
   }
+  const signalPath = join(process.cwd(), '.valvia-reports/private-imaging/draft-signals.json');
+  if (existsSync(signalPath))
+    intake.draftSignals = validateDraftSignals(JSON.parse(readFileSync(signalPath, 'utf8')), intake.methods);
   return intake;
 }
 

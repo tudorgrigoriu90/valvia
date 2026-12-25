@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs
 import { join, relative, sep } from 'node:path';
 
 const privateMarker =
-  /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-frame|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
+  /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-signal|candidate-frame|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
 const privateEntry = /^(?:PrivateValveExplorer|PrivateMeasurementReturn|ReviewedAnatomy|_\.\.\.record_|_\.\.\.view_)\./;
 const privateRoute = /^(?:imaging-review|imaging-artwork|visual-standard-review|echo-by-view\/tte)(?:\/|$)/;
 /** @param {string} directory @returns {string[]} */

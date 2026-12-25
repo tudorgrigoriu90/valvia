@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { validateDraftFigures, type DraftFigure } from './draft-figures';
+import { validateDraftSignals, type DraftSignal } from './draft-signals';
+import { draftFigureDrawing, validateDraftFigures, type DraftFigure } from './draft-figures';
 import { buildReviewQueue, type Intake } from './review-queue';
 import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
@@ -193,5 +194,66 @@ describe('actual candidate figure dependencies', () => {
     expect(after.items.find((i) => i.id === 'method:synthetic')?.digest).toBe(
       before.items.find((i) => i.id === 'method:synthetic')?.digest,
     );
+  });
+  it('distinguishes an acquisition cursor from a displacement measurement', () => {
+    const cursor = { kind: 'mmode-cursor' as const, start: { x: 10, y: 15 }, end: { x: 40, y: 70 } };
+    expect(draftFigureDrawing(cursor, [0, 0, 100, 100]).lines).toHaveLength(1);
+    expect(() => draftFigureDrawing({ ...cursor, end: { x: 120, y: 70 } }, [0, 0, 100, 100])).toThrow();
+  });
+  const point = (x: number, y: number) => ({ x, y });
+  const signal: DraftSignal = {
+    id: 'candidate-signal',
+    method: method.id,
+    title: 'Test trace',
+    caption: 'Test only',
+    evidenceField: 'geometry',
+    status: 'draft',
+    calibration: 'none',
+    kind: 'spectral',
+    bounds: [0, 0, 100, 100],
+    baselineY: 60,
+    traces: [
+      { points: [point(10, 60), point(20, 25), point(30, 40), point(40, 60)], label: 'Envelope', kind: 'envelope' },
+    ],
+    labels: [],
+    marks: [{ kind: 'peak', point: point(20, 25), baselineY: 60 }],
+  };
+  const signalMethod = { ...withEvidence, analysisRequired: true };
+  it('rejects calibrated, off-trace, wrong-baseline and source-free candidate signals', () => {
+    expect(validateDraftSignals([signal], [signalMethod])).toEqual([signal]);
+    for (const invalid of [
+      { ...signal, calibration: 'measured' },
+      { ...signal, baselineY: 70 },
+      { ...signal, evidenceField: 'not-sourced' },
+      { ...signal, marks: [{ kind: 'peak', point: point(21, 25), baselineY: 60 }] },
+      { ...signal, marks: [{ kind: 'vti', points: [point(20, 25), point(40, 60)] }] },
+      { ...signal, marks: [{ kind: 'time-interval', start: point(20, 25), end: point(40, 60), spanY: 80 }] },
+      { ...signal, kind: 'mmode' },
+      { ...signal, bounds: [0, 0, 100] },
+    ])
+      expect(() => validateDraftSignals([invalid], [signalMethod])).toThrow();
+    expect(() => validateDraftSignals([signal, signal], [signalMethod])).toThrow();
+    expect(() => validateDraftSignals([signal], [withEvidence])).toThrow();
+    for (const mark of [
+      { kind: 'deceleration', start: point(20, 25), fit: point(30, 40), baselineY: 60 },
+      { kind: 'vti', points: signal.traces[0]?.points },
+      { kind: 'time-interval', start: point(10, 60), end: point(40, 60), spanY: 80 },
+    ])
+      expect(validateDraftSignals([{ ...signal, marks: [mark] }], [signalMethod])).toHaveLength(1);
+    const motion = {
+      ...signal,
+      kind: 'mmode',
+      baselineY: undefined,
+      traces: [{ kind: 'motion', label: 'motion', points: [point(10, 60), point(20, 25)] }],
+      marks: [{ kind: 'mmode', start: point(10, 60), end: point(20, 25), spanX: 80 }],
+    };
+    expect(validateDraftSignals([motion], [signalMethod])).toHaveLength(1);
+  });
+  it('binds original candidate signal diagrams to the figure digest without clinical promotion', () => {
+    const before = buildReviewQueue(manifest, { ...intake, methods: [signalMethod] });
+    const after = buildReviewQueue(manifest, { ...intake, methods: [signalMethod], draftSignals: [signal] });
+    const id = 'figure:synthetic';
+    expect(after.items.find((i) => i.id === id)?.digest).not.toBe(before.items.find((i) => i.id === id)?.digest);
+    expect(after.items.find((i) => i.id === id)?.state).toBe('held');
   });
 });

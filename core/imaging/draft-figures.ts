@@ -1,5 +1,6 @@
 /** Source-specific candidate placements, never a clinical approval or release flag. */
-import { drawing, MARKS, type Mark } from './geometry';
+import type { ViewBox } from './artwork';
+import { drawing, MARKS, MARK_COLOURS, type Mark, type Point, type Drawing } from './geometry';
 import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 
@@ -11,7 +12,7 @@ export interface DraftFigure {
   title: string;
   caption: string;
   evidenceField: string;
-  mark: Mark;
+  mark: Mark | { kind: 'mmode-cursor'; start: Point; end: Point };
   status: 'draft';
 }
 
@@ -41,12 +42,30 @@ export function validateDraftFigures(
       !raw.caption?.trim() ||
       !method.facts.some((f) => f.field === raw.evidenceField && f.evidence.some((e) => e.state === 'candidate')) ||
       !raw.mark ||
-      !Object.hasOwn(MARKS, raw.mark.kind)
+      (raw.mark.kind !== 'mmode-cursor' && !Object.hasOwn(MARKS, raw.mark.kind))
     )
       throw new Error('Invalid or stale candidate figure: ' + String(raw.id));
     // Geometry validation in original viewBox; render never resizes the base artwork itself.
-    drawing(raw.mark, frame.viewBox);
+    draftFigureDrawing(raw.mark, frame.viewBox);
     ids.add(raw.id);
   }
   return input as DraftFigure[];
+}
+
+/** M-mode acquisition cursor is not the independent M-mode displacement bracket. */
+export function draftFigureDrawing(mark: DraftFigure['mark'], bounds: ViewBox): Drawing {
+  if (mark.kind !== 'mmode-cursor') return drawing(mark, bounds);
+  const [x, y, w, h] = bounds;
+  const contains = (p: Point) =>
+    Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h;
+  if (!contains(mark.start) || !contains(mark.end) || (mark.start.x === mark.end.x && mark.start.y === mark.end.y))
+    throw new Error('Invalid candidate M-mode cursor');
+  return {
+    style: 'B',
+    colour: MARK_COLOURS.B,
+    lines: [{ points: { x1: mark.start.x, y1: mark.start.y, x2: mark.end.x, y2: mark.end.y }, dashed: false }],
+    polylines: [],
+    crosses: [],
+    rings: [],
+  };
 }

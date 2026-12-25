@@ -1,7 +1,6 @@
 ---
-import type { DraftFigure } from '../../core/imaging/draft-figures';
+import { draftFigureDrawing, type DraftFigure } from '../../core/imaging/draft-figures';
 import type { ImagingFrame } from '../../core/imaging/views';
-import { drawing } from '../../core/imaging/geometry';
 import { withBase } from '../../core/site/base-path';
 import DrawingOverlay from './DrawingOverlay.astro';
 interface Props {
@@ -10,7 +9,7 @@ interface Props {
 }
 const { figure, frame } = Astro.props;
 const artwork = withBase(import.meta.env.BASE_URL, 'imaging-artwork/' + frame.asset);
-const overlay = drawing(figure.mark, frame.viewBox);
+const overlay = draftFigureDrawing(figure.mark, frame.viewBox);
 ---
 
 <figure class="draft-measurement-figure" data-candidate-figure={figure.id}>

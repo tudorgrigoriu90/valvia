@@ -77,7 +77,7 @@ const points = (values: readonly { x: number; y: number }[]) => values.map((p) =
     <circle
       cx={r.point.x}
       cy={r.point.y}
-      r={transparent ? (r.radius * w) / 160 : r.radius}
+      r={transparent && r.radius <= 4 && w > 500 ? (r.radius * w) / 400 : r.radius}
       stroke={drawing.colour}
       stroke-width="1.5"
       vector-effect={transparent ? 'non-scaling-stroke' : undefined}

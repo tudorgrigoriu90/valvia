@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { buildReviewQueue, type Intake } from '../../core/imaging/review-queue';
 import type { ImagingManifest } from '../../core/imaging/views';
+import { validateDraftSignals } from '../../core/imaging/draft-signals';
 import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateReviewExport } from '../../core/imaging/review-export';
 const file = process.argv[2];
@@ -13,6 +14,9 @@ const intake = JSON.parse(readFileSync('.valvia-reports/private-imaging/method-a
 const figurePath = '.valvia-reports/private-imaging/draft-figures.json';
 if (existsSync(figurePath))
   intake.draftFigures = validateDraftFigures(JSON.parse(readFileSync(figurePath, 'utf8')), manifest, intake.methods);
+const signalPath = '.valvia-reports/private-imaging/draft-signals.json';
+if (existsSync(signalPath))
+  intake.draftSignals = validateDraftSignals(JSON.parse(readFileSync(signalPath, 'utf8')), intake.methods);
 const { items } = buildReviewQueue(manifest, intake);
 const result = validateReviewExport(JSON.parse(readFileSync(file, 'utf8')) as unknown, items);
 process.stdout.write(
