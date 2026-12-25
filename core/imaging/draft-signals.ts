@@ -15,7 +15,18 @@ export interface DraftSignal {
   strainPhase?: { reference: 'end-diastole' | 'qrs'; event: 'aortic-closure'; x: number };
   bounds: ViewBox;
   baselineY?: number;
-  traces: { points: Point[]; label: string; kind: 'envelope' | 'ecg' | 'motion' | 'deformation' }[];
+  traces: {
+    points: Point[];
+    label: string;
+    kind: 'envelope' | 'ecg' | 'motion' | 'deformation';
+    timingRole?:
+      | 'aortic-ejection'
+      | 'aortic-closure-click'
+      | 'mitral-e'
+      | 'tricuspid-a-prime'
+      | 'tricuspid-s-prime'
+      | 'tricuspid-e-prime';
+  }[];
   labels: { point: Point; text: string }[];
   marks: Mark[];
 }
@@ -124,6 +135,64 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
     const baseline = s.baselineY ?? 0;
     const isPeak = (points: Point[], p: Point) =>
       containsPoint(points, p) && points.every((q) => Math.abs(q.y - baseline) <= Math.abs(p.y - baseline));
+    const ivrt = s.method === 'lv-ivrt-cw-adult' && s.evidenceField === 'timing';
+    const mpi = s.method === 'rv-mpi-tdi-adult' && s.evidenceField === 'timing';
+    const tagged = (role: DraftSignal['traces'][number]['timingRole']) =>
+      applicable.find((t) => t.timingRole === role)?.points;
+    const aortic = tagged('aortic-ejection'),
+      click = tagged('aortic-closure-click'),
+      mitralE = tagged('mitral-e');
+    const aPrime = tagged('tricuspid-a-prime'),
+      sPrime = tagged('tricuspid-s-prime'),
+      ePrime = tagged('tricuspid-e-prime');
+    const first = (t: Point[] | undefined) => t?.[0];
+    const last = (t: Point[] | undefined) => t?.at(-1);
+    const ordered = (a: Point | undefined, b: Point | undefined) => !!a && !!b && a.x < b.x;
+    const polarity = (t: Point[] | undefined, positive: boolean) =>
+      !!t &&
+      t.some((p) => (positive ? p.y < baseline : p.y > baseline)) &&
+      t.every((p) => (positive ? p.y <= baseline : p.y >= baseline));
+    if (!ivrt && !mpi && s.traces.some((t) => t.timingRole !== undefined))
+      throw new Error('Timing roles require the exact composite method');
+    if (ivrt || mpi) {
+      if (
+        s.kind !== 'spectral' ||
+        s.traces.length !== 3 ||
+        applicable.length !== 3 ||
+        s.marks.some((m) => m.kind !== 'time-interval')
+      )
+        throw new Error('Composite timing requires the exact source-specific waveforms');
+      if (
+        ivrt &&
+        (method.technique !== 'CW' ||
+          s.marks.length !== 1 ||
+          !aortic ||
+          !click ||
+          !mitralE ||
+          !polarity(aortic, false) ||
+          !polarity(mitralE, true) ||
+          click.length !== 3 ||
+          !ordered(first(click), click[1]) ||
+          !ordered(click[1], last(click)) ||
+          click[1]?.y === baseline ||
+          !ordered(last(aortic), click[1]) ||
+          !ordered(last(click), first(mitralE)))
+      )
+        throw new Error('IVRT requires identified aortic closure click after ejection and before mitral E onset');
+      if (
+        mpi &&
+        (method.technique !== 'TDI' ||
+          s.marks.length !== 2 ||
+          !polarity(aPrime, false) ||
+          !polarity(sPrime, true) ||
+          !polarity(ePrime, false) ||
+          !ordered(last(aPrime), first(sPrime)) ||
+          !ordered(last(sPrime), first(ePrime)))
+      )
+        throw new Error(
+          'TDI MPI requires the ordered preceding a prime, systolic S prime, and following e prime in one cycle',
+        );
+    }
     for (const mark of s.marks) {
       drawing(mark, s.bounds);
       if (mark.kind === 'peak' || mark.kind === 'deceleration') {
@@ -168,7 +237,16 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         const acceleration =
           (s.method === 'prosthetic-av-cw-adult' || s.method === 'rvot-pw-adult') && s.evidenceField === 'timing';
         if (s.kind !== 'spectral') throw new Error('Timing requires a spectral envelope');
-        if (pht) {
+        if (ivrt) {
+          if (!equal(click?.[1], mark.start) || !equal(first(mitralE), mark.end))
+            throw new Error('IVRT must start at the closing click and end at mitral E onset');
+        } else if (mpi) {
+          if (
+            !(equal(last(aPrime), mark.start) && equal(first(ePrime), mark.end)) &&
+            !(equal(first(sPrime), mark.start) && equal(last(sPrime), mark.end))
+          )
+            throw new Error('TDI MPI must use the exact TCO or systolic tissue envelope interval');
+        } else if (pht) {
           if (
             !applicable.some((t) => {
               const crossing = halfPressurePoint(t.points, mark.start, baseline);
@@ -226,6 +304,54 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
           throw new Error('Excursion must follow the motion trace from diastolic to systolic depth');
       } else throw new Error('Unsupported mark on an analysis diagram');
     }
+    if (s.method === 'pv-forward-sff-adult' && s.evidenceField === 'sff') {
+      const positive = applicable.filter((t) => polarity(t.points, true));
+      const negative = applicable.filter((t) => polarity(t.points, false));
+      const traces = s.marks.filter((m): m is Extract<Mark, { kind: 'contour' | 'vti' }> => m.kind === 'vti');
+      if (
+        s.kind !== 'spectral' ||
+        method.technique !== 'PW' ||
+        applicable.length !== 3 ||
+        positive.length !== 2 ||
+        negative.length !== 1 ||
+        traces.length !== 2 ||
+        s.marks.length !== 2 ||
+        !ordered(last(positive[0]?.points), first(positive[1]?.points)) ||
+        !ordered(last(positive[1]?.points), first(negative[0]?.points)) ||
+        !positive.every((t) =>
+          traces.some((m) => m.points.length === t.points.length && t.points.every((p, i) => equal(p, m.points[i]))),
+        )
+      )
+        throw new Error(
+          'Systolic filling fraction requires both complete forward envelopes and excludes atrial reversal',
+        );
+    }
+    if (s.method === 'mitral-e-a-adult' && s.evidenceField === 'a-duration') {
+      const mark = s.marks[0],
+        e = applicable[0]?.points,
+        a = applicable[1]?.points;
+      if (
+        s.kind !== 'spectral' ||
+        method.technique !== 'PW' ||
+        applicable.length !== 2 ||
+        s.marks.length !== 1 ||
+        mark?.kind !== 'time-interval' ||
+        !polarity(e, true) ||
+        !polarity(a, true) ||
+        !ordered(last(e), first(a)) ||
+        !equal(first(a), mark.start) ||
+        !equal(last(a), mark.end)
+      )
+        throw new Error('A duration requires the discrete late filling envelope, not early filling');
+    }
+    if (mpi) {
+      const intervals = s.marks.filter((m) => m.kind === 'time-interval');
+      if (
+        !intervals.some((m) => equal(last(aPrime), m.start) && equal(first(ePrime), m.end)) ||
+        !intervals.some((m) => equal(first(sPrime), m.start) && equal(last(sPrime), m.end))
+      )
+        throw new Error('TDI MPI must show both closure-opening and ejection intervals of one beat');
+    }
     if (s.method === 'rv-s-prime-tdi-adult' && s.evidenceField === 'velocity') {
       const mark = s.marks[0];
       if (
@@ -236,6 +362,41 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         mark.point.y >= baseline
       )
         throw new Error('S prime must identify the positive systolic tissue peak, not a diastolic wave');
+    }
+    if (s.method === 'rvot-pw-adult' && s.evidenceField === 'ejection-time') {
+      const mark = s.marks[0],
+        flow = applicable[0]?.points;
+      if (
+        s.kind !== 'spectral' ||
+        method.technique !== 'PW' ||
+        applicable.length !== 1 ||
+        s.marks.length !== 1 ||
+        mark?.kind !== 'time-interval' ||
+        !polarity(flow, false) ||
+        !equal(first(flow), mark.start) ||
+        !equal(last(flow), mark.end)
+      )
+        throw new Error('RVOT ejection time requires the full forward envelope from onset to cessation');
+    }
+    if (s.method === 'tricuspid-inflow-pw-adult' && s.evidenceField === 'analysis') {
+      const e = applicable[0]?.points,
+        a = applicable[1]?.points;
+      const peaks = s.marks.filter((m) => m.kind === 'peak');
+      if (
+        s.kind !== 'spectral' ||
+        method.technique !== 'PW' ||
+        applicable.length !== 2 ||
+        !e ||
+        !a ||
+        !polarity(e, true) ||
+        !polarity(a, true) ||
+        !ordered(last(e), first(a)) ||
+        s.marks.length !== 2 ||
+        peaks.length !== 2 ||
+        !peaks.some((m) => isPeak(e, m.point)) ||
+        !peaks.some((m) => isPeak(a, m.point))
+      )
+        throw new Error('Native tricuspid E and A require distinct ordered filling peaks');
     }
     if (s.method === 'rvot-pw-adult' && s.evidenceField === 'timing') {
       const mark = s.marks[0];

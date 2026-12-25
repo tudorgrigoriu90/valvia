@@ -191,7 +191,12 @@ const cleanSignal = (s: DraftSignal): DraftSignal => ({
     : { strainPhase: { reference: s.strainPhase.reference, event: s.strainPhase.event, x: s.strainPhase.x } }),
   bounds: [...s.bounds],
   ...(s.baselineY === undefined ? {} : { baselineY: s.baselineY }),
-  traces: s.traces.map((t) => ({ points: t.points.map(point), label: t.label, kind: t.kind })),
+  traces: s.traces.map((t) => ({
+    points: t.points.map(point),
+    label: t.label,
+    kind: t.kind,
+    ...(t.timingRole === undefined ? {} : { timingRole: t.timingRole }),
+  })),
   labels: s.labels.map((l) => ({ point: point(l.point), text: l.text })),
   marks: s.marks.map((m) => cleanMark(m) as Mark),
 });

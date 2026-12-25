@@ -134,3 +134,176 @@ describe('right-heart source-specific Doppler marks', () => {
     ).toThrow();
   });
 });
+
+describe('source-specific composite timing and forward-flow diagrams', () => {
+  const b = base(false);
+  delete b.strainPhase;
+  const wave = (
+    points: DraftSignal['traces'][number]['points'],
+    timingRole?: DraftSignal['traces'][number]['timingRole'],
+  ): DraftSignal['traces'][number] => ({
+    points,
+    label: 'Synthetic wave',
+    kind: 'envelope',
+    ...(timingRole === undefined ? {} : { timingRole }),
+  });
+  const interval = (
+    start: ReturnType<typeof p>,
+    end: ReturnType<typeof p>,
+    spanY = 94,
+  ): DraftSignal['marks'][number] => ({ kind: 'time-interval', start, end, spanY });
+  const mk = (id: string, technique: ImagingMethodV2['technique'], field = 'timing') => {
+    const m = method(id);
+    m.technique = technique;
+    m.facts = m.facts.map((f) => ({ ...f, field }));
+    return m;
+  };
+  it('requires the true labelled click and onset, not ejection end or peak E, for IVRT', () => {
+    const m = mk('lv-ivrt-cw-adult', 'CW');
+    const traces = [
+      wave([p(5, 50), p(15, 80), p(30, 50)], 'aortic-ejection'),
+      wave([p(31, 50), p(35, 40), p(38, 50)], 'aortic-closure-click'),
+      wave([p(55, 50), p(65, 20), p(80, 50)], 'mitral-e'),
+    ];
+    const s: DraftSignal = { ...b, method: m.id, kind: 'spectral', traces, marks: [interval(p(35, 40), p(55, 50))] };
+    expect(validateDraftSignals([s], [m])).toEqual([s]);
+    for (const bad of [
+      { ...s, marks: [interval(p(30, 50), p(55, 50))] },
+      { ...s, marks: [interval(p(35, 40), p(65, 20))] },
+      { ...s, traces: [traces[0], traces[2]] },
+      { ...s, traces: traces.map((t) => ({ ...t, timingRole: 'mitral-e' })) },
+      { ...s, traces: [wave([p(5, 50), p(15, 20), p(30, 50)], 'aortic-ejection'), ...traces.slice(1)] },
+      { ...s, traces: [traces[0], wave([p(31, 50), p(35, 50), p(38, 50)], 'aortic-closure-click'), traces[2]] },
+      { ...s, traces: [traces[0], traces[1], wave([p(34, 50), p(65, 20), p(80, 50)], 'mitral-e')] },
+    ])
+      expect(() => validateDraftSignals([bad], [m])).toThrow();
+    expect(() => validateDraftSignals([s], [{ ...m, technique: 'PW' }])).toThrow();
+  });
+  it('requires one ordered TDI cycle and both exact MPI intervals', () => {
+    const m = mk('rv-mpi-tdi-adult', 'TDI');
+    const traces = [
+      wave([p(5, 50), p(15, 80), p(25, 50)], 'tricuspid-a-prime'),
+      wave([p(35, 50), p(45, 20), p(55, 50)], 'tricuspid-s-prime'),
+      wave([p(65, 50), p(75, 90), p(90, 50)], 'tricuspid-e-prime'),
+    ];
+    const tco = interval(p(25, 50), p(65, 50)),
+      et = interval(p(35, 50), p(55, 50), 10);
+    const s: DraftSignal = { ...b, method: m.id, kind: 'spectral', traces, marks: [tco, et] };
+    expect(validateDraftSignals([s], [m])).toEqual([s]);
+    for (const bad of [
+      { ...s, marks: [tco] },
+      { ...s, marks: [et, et] },
+      { ...s, marks: [et, interval(p(5, 50), p(65, 50))] },
+      { ...s, traces: [traces[0], wave([p(22, 50), p(45, 20), p(55, 50)], 'tricuspid-s-prime'), traces[2]] },
+      { ...s, traces: [traces[0], traces[1], wave([p(65, 50), p(75, 20), p(90, 50)], 'tricuspid-e-prime')] },
+    ])
+      expect(() => validateDraftSignals([bad], [m])).toThrow();
+    expect(() => validateDraftSignals([s], [{ ...m, technique: 'PW' }])).toThrow();
+  });
+  it('keeps SFF forward envelope integrals separate from atrial reversal and peak ratios', () => {
+    const m = mk('pv-forward-sff-adult', 'PW', 'sff');
+    const forward1 = [p(5, 50), p(10, 20), p(15, 30), p(20, 15), p(30, 50)];
+    const forward2 = [p(40, 50), p(50, 20), p(60, 50)],
+      negative = [p(70, 50), p(80, 80), p(90, 50)];
+    const s: DraftSignal = {
+      ...b,
+      method: m.id,
+      kind: 'spectral',
+      evidenceField: 'sff',
+      traces: [wave(forward1), wave(forward2), wave(negative)],
+      marks: [
+        { kind: 'vti', points: forward1 },
+        { kind: 'vti', points: forward2 },
+      ],
+    };
+    expect(validateDraftSignals([s], [m])).toEqual([s]);
+    for (const marks of [
+      [
+        { kind: 'vti', points: forward1 },
+        { kind: 'vti', points: negative },
+      ],
+      [
+        { kind: 'vti', points: forward1 },
+        { kind: 'vti', points: forward1 },
+      ],
+      [
+        { kind: 'peak', point: p(20, 15), baselineY: 50 },
+        { kind: 'peak', point: p(50, 20), baselineY: 50 },
+      ],
+    ])
+      expect(() => validateDraftSignals([{ ...s, marks }], [m])).toThrow();
+  });
+  it('binds mitral A duration to the late discrete wave', () => {
+    const m = mk('mitral-e-a-adult', 'PW', 'a-duration');
+    const s: DraftSignal = {
+      ...b,
+      method: m.id,
+      kind: 'spectral',
+      evidenceField: 'a-duration',
+      traces: [wave([p(5, 50), p(15, 20), p(30, 50)]), wave([p(50, 50), p(65, 30), p(80, 50)])],
+      marks: [interval(p(50, 50), p(80, 50))],
+    };
+    expect(validateDraftSignals([s], [m])).toEqual([s]);
+    expect(() => validateDraftSignals([{ ...s, marks: [interval(p(5, 50), p(30, 50))] }], [m])).toThrow();
+    expect(() =>
+      validateDraftSignals(
+        [{ ...s, traces: [wave([p(5, 50), p(15, 20), p(55, 50)]), wave([p(50, 50), p(65, 30), p(80, 50)])] }],
+        [m],
+      ),
+    ).toThrow();
+  });
+});
+it('does not confuse RVOT ejection duration and native tricuspid E/A with peak-only or duplicate marks', () => {
+  const b = base(false);
+  delete b.strainPhase;
+  const m = method('rvot-pw-adult');
+  m.technique = 'PW';
+  m.facts = m.facts.map((f) => ({ ...f, field: 'ejection-time' }));
+  const flow = [p(10, 50), p(30, 75), p(40, 90), p(60, 75), p(80, 50)];
+  const s: DraftSignal = {
+    ...b,
+    method: m.id,
+    kind: 'spectral',
+    evidenceField: 'ejection-time',
+    traces: [{ kind: 'envelope', label: 'RVOT', points: flow }],
+    marks: [{ kind: 'time-interval', start: p(10, 50), end: p(80, 50), spanY: 95 }],
+  };
+  expect(validateDraftSignals([s], [m])).toEqual([s]);
+  expect(() =>
+    validateDraftSignals([{ ...s, marks: [{ kind: 'peak', point: p(40, 90), baselineY: 50 }] }], [m]),
+  ).toThrow();
+  const t = method('tricuspid-inflow-pw-adult');
+  t.technique = 'PW';
+  t.facts = t.facts.map((f) => ({ ...f, field: 'analysis' }));
+  const e = [p(5, 50), p(15, 20), p(30, 50)],
+    a = [p(50, 50), p(65, 30), p(80, 50)];
+  const r: DraftSignal = {
+    ...b,
+    method: t.id,
+    kind: 'spectral',
+    evidenceField: 'analysis',
+    traces: [
+      { kind: 'envelope', label: 'E', points: e },
+      { kind: 'envelope', label: 'A', points: a },
+    ],
+    marks: [
+      { kind: 'peak', point: p(15, 20), baselineY: 50 },
+      { kind: 'peak', point: p(65, 30), baselineY: 50 },
+    ],
+  };
+  expect(validateDraftSignals([r], [t])).toEqual([r]);
+  expect(() =>
+    validateDraftSignals(
+      [
+        {
+          ...r,
+          marks: [
+            { kind: 'peak', point: p(15, 20), baselineY: 50 },
+            { kind: 'peak', point: p(15, 20), baselineY: 50 },
+          ],
+        },
+      ],
+      [t],
+    ),
+  ).toThrow();
+});

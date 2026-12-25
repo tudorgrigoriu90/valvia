@@ -93,7 +93,7 @@ export function methodIntake(
     createDraft(
       'mitral-annular-e-prime-adult',
       'Mitral annular e′',
-      ['e-prime-septal', 'e-prime-lateral', 'e-prime-average'],
+      ['e-prime-septal', 'e-prime-lateral', 'e-prime-average', 'mitral-annular-e-prime'],
       'TDI',
       ['09'],
       true,
@@ -119,6 +119,128 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'mitral-e-e-prime-adult',
+      'Mitral E/e′ · site-specific and average',
+      ['e-over-e-prime-septal', 'e-over-e-prime-lateral', 'e-over-e-prime-average'],
+      'derived',
+      ['09'],
+      false,
+    ),
+    createDraft(
+      'lv-ivrt-cw-adult',
+      'LV isovolumic relaxation time · simultaneous CW',
+      ['ivrt'],
+      'CW',
+      ['10', '12'],
+      true,
+    ),
+    createDraft(
+      'lv-ivrt-te-adult',
+      'IVRT to E/e′ onset delay · matched beats',
+      ['ivrt-te-e-prime-ratio'],
+      'derived',
+      ['09', '10', '12'],
+      false,
+      ['T(E−e′) is a distinct interval, not E/e′ velocity ratio.'],
+    ),
+    createDraft(
+      'pv-ar-a-adult',
+      'Pulmonary venous Ar minus mitral A duration',
+      ['ar-a-duration'],
+      'derived',
+      ['09', '29'],
+      false,
+    ),
+    createDraft(
+      'pv-forward-sff-adult',
+      'Pulmonary venous systolic filling fraction',
+      ['pulmonary-vein-systolic-filling-fraction'],
+      'PW',
+      ['29'],
+      true,
+    ),
+    createDraft(
+      'pv-d-deceleration-adult',
+      'Pulmonary venous D-wave deceleration time',
+      ['pulmonary-vein-d-deceleration-time'],
+      'PW',
+      ['29'],
+      true,
+    ),
+    createDraft(
+      'rv-mpi-pw-adult',
+      'RV myocardial performance index · PW approach',
+      ['rv-mpi-pulsed-doppler', 'rv-mpi'],
+      'derived',
+      ['13', '26'],
+      false,
+    ),
+    createDraft(
+      'rv-mpi-tdi-adult',
+      'RV myocardial performance index · single-beat TDI',
+      ['rv-mpi-tissue-doppler', 'rv-mpi'],
+      'TDI',
+      ['13'],
+      true,
+    ),
+    createDraft(
+      'tricuspid-inflow-pw-adult',
+      'Native tricuspid inflow · PW E and A',
+      ['tricuspid-e-velocity'],
+      'PW',
+      ['13'],
+      true,
+    ),
+    createDraft(
+      'rvot-plax-2d-adult',
+      'Proximal RVOT · PLAX end-diastolic diameter',
+      ['rvot-plax-diameter'],
+      '2D',
+      ['01'],
+      false,
+    ),
+    createDraft(
+      'rvot-psax-proximal-2d-adult',
+      'Proximal RVOT · PSAX end-diastolic diameter',
+      ['rvot-proximal-diameter'],
+      '2D',
+      ['04', '05'],
+      false,
+    ),
+    createDraft(
+      'rvot-psax-distal-2d-adult',
+      'Distal RVOT · PSAX end-diastolic diameter',
+      ['rvot-distal-diameter'],
+      '2D',
+      ['26'],
+      false,
+    ),
+    createDraft('mpa-2d-adult', 'Main pulmonary artery · end-diastolic diameter', ['pa-diameter'], '2D', ['26'], false),
+    createDraft(
+      'rv-wall-subcostal-2d-adult',
+      'RV free-wall thickness · subcostal end-diastole',
+      ['rv-wall-thickness'],
+      '2D',
+      ['17', '01'],
+      false,
+    ),
+    createDraft(
+      'lv-flow-propagation-adult',
+      'LV inflow propagation velocity · colour M-mode',
+      ['flow-propagation-velocity'],
+      'colour',
+      ['09'],
+      true,
+    ),
+    createDraft(
+      'lv-e-vp-adult',
+      'Mitral E to colour M-mode propagation velocity ratio',
+      ['e-vp-ratio'],
+      'derived',
+      ['09'],
+      false,
+    ),
+    createDraft(
       'rv-s-prime-tdi-adult',
       'Lateral tricuspid annular systolic tissue velocity',
       ['tricuspid-annular-s-prime'],
@@ -131,7 +253,7 @@ export function methodIntake(
       'RV outflow PW acceleration time and velocity integral',
       ['rvot-acceleration-time'],
       'PW',
-      ['05'],
+      ['05', '26'],
       true,
       ['RVOT VTI is an acquisition component, not a separately registered parameter.'],
     ),
@@ -401,6 +523,8 @@ export function methodIntake(
     ),
   ];
   const groups: Record<string, ImagingMethodV2['requiredFrames']> = {
+    'rvot-plax-2d-adult': [{ role: 'end-diastole', alternatives: ['01A'] }],
+    'rvot-pw-adult': [{ role: 'local-candidate-bifurcation', alternatives: ['26A'] }],
     'rv-s-prime-tdi-adult': [{ role: 'lateral-annulus-localisation', alternatives: ['13A'] }],
     'lvesd-2d-plax-adult': [{ role: 'end-systole', alternatives: ['01E'] }],
     'lv-wall-thickness-2d-plax-adult': [{ role: 'end-diastole', alternatives: ['01A'] }],
@@ -448,7 +572,58 @@ export function methodIntake(
       method.holds.push(
         hold(
           'exact-pw-localisation',
-          'The approved 05 frames show pulmonary valve and main pulmonary artery but not the complete bifurcation and Doppler alignment. Exact source-specific sample remains held.',
+          '26A demonstrates the pulmonary valve and bifurcation. A local candidate PW gate is drawn just proximal to the valve; the actual insonation direction, respiratory phase and flow alignment are not supplied and remain held.',
+        ),
+      );
+    if (
+      [
+        'rvot-psax-proximal-2d-adult',
+        'rvot-psax-distal-2d-adult',
+        'mpa-2d-adult',
+        'rv-wall-subcostal-2d-adult',
+      ].includes(method.id)
+    )
+      method.holds.push(
+        hold(
+          'end-diastolic-frame',
+          'Available candidate images do not verify the required exact end-diastolic plane, site and clinical timing. No caliper is placed on a different phase.',
+        ),
+      );
+    if (['lv-ivrt-te-adult', 'pv-ar-a-adult', 'rv-mpi-pw-adult'].includes(method.id))
+      method.holds.push(
+        hold(
+          'matching',
+          'Independent recordings require matched rhythm and cycles; no synthetic clinical difference or ratio may be calculated.',
+        ),
+      );
+    if (['rv-mpi-pw-adult', 'rv-mpi-tdi-adult'].includes(method.id))
+      method.holds.push(
+        hold(
+          'source-unit',
+          '2025 right heart Table 3 and formula specify a dimensionless ratio; a Key Points paragraph prints ms. No numeric reference value is imported from this discrepancy; confirm source correction.',
+          'source-reviewer',
+        ),
+      );
+    if (method.id === 'tricuspid-inflow-pw-adult')
+      method.holds.push(
+        hold(
+          'precise-gate',
+          '2025 right-heart text supports transtricuspid PW but does not state precise leaflet-tip sample placement. 2010 archived right-heart text explicitly localises the gate there; old source is not registered, pending independently checked current acquisition evidence.',
+          'source-reviewer',
+        ),
+      );
+    if (method.id.startsWith('pv-'))
+      method.holds.push(
+        hold(
+          'vein-and-rhythm',
+          'Exact venous identity and sample direction, distinct complete envelopes and rhythm-specific validity remain pending; do not infer from unlabelled anatomy.',
+        ),
+      );
+    if (method.id === 'lv-flow-propagation-adult')
+      method.holds.push(
+        hold(
+          'colour-mmode',
+          'No clinical calibrated colour M-mode acquisition is supplied; exact first-alias interface and distance must be independently reviewed. A 2D still cannot measure propagation velocity.',
         ),
       );
     if (method.technique === 'strain' || method.technique === '3D') {
