@@ -317,6 +317,11 @@ const mixedMitral =
   import '../scripts/educational-valve-explorer';
 </script>
 <style is:inline>
+  /* Keep bibliography links and long clinical terms readable at 200% without horizontal overflow. */
+  [data-educational-explorer] {
+    overflow-wrap: anywhere;
+  }
+
   [data-educational-explorer] .lesions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
