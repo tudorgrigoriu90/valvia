@@ -2686,6 +2686,7 @@ html:not(:has(.search__noscript)) .search[hidden] {
 .header-search {
   flex: 1 1 11rem;
   margin-inline-start: auto;
+  max-width: 22rem;
 }
 
 /* The motto is adjacent visual copy, not part of the clickable Home label.

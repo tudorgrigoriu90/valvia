@@ -95,6 +95,7 @@ test('Back and Forward restore exact duplicate occurrence and filtered search; r
   await expect(atlas.getByRole('radio', { name: 'TTE', exact: true })).toBeChecked();
   await page.reload();
   await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.locator('#acquisition-heading').click();
   await expect(atlas.getByRole('tab', { name: 'Clinical topic' })).toHaveAttribute('aria-selected', 'true');
   await expect(atlas.getByRole('radio', { name: 'All', exact: true })).toBeChecked();

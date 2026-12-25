@@ -8,6 +8,8 @@ import {
   revealAncestors,
   focusVisible,
   restorePosition,
+  ownScrollRestoration,
+  resetFreshScroll,
 } from './atlas-browser';
 type SectionState = Record<HomeKey, boolean>;
 const keys = HOME_SECTIONS.map((s) => s.key);
@@ -42,6 +44,7 @@ if (root.hasAttribute('data-home')) {
     window.visualViewport?.addEventListener('resize', measure);
     measure();
   }
+  ownScrollRestoration();
   const key = 'valviaHome';
   let card: string | undefined;
   let pendingWrite: ReturnType<typeof setTimeout> | undefined;
@@ -120,7 +123,7 @@ if (root.hasAttribute('data-home')) {
       const explorer = sections.get('valve-interaction-explorer');
       if (explorer) explorer.open = true;
     }
-    if (!recovered) window.scrollTo(0, 0);
+    if (!recovered) resetFreshScroll();
   }
   for (const section of sections.values()) {
     section.addEventListener('toggle', () => {

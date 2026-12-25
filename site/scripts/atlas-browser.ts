@@ -224,6 +224,35 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
     },
   };
 }
+/** Home and the standalone Atlas own scroll only for their own history entry. */
+export function ownScrollRestoration() {
+  try {
+    history.scrollRestoration = 'manual';
+  } catch {
+    /* restricted browser */
+  }
+}
+/** The browser may restore scroll after deferred scripts; protect real user interaction. */
+export function resetFreshScroll() {
+  let interacted = false;
+  const note = (event: Event) => {
+    if (event.isTrusted) interacted = true;
+  };
+  for (const name of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+    window.addEventListener(name, note, { once: true, passive: true, capture: true });
+  }
+  const reset = () => {
+    if (!interacted && !location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+  reset();
+  window.addEventListener(
+    'pageshow',
+    (event) => {
+      if (!event.persisted) requestAnimationFrame(reset);
+    },
+    { once: true },
+  );
+}
 export function historyObject(): Record<string, unknown> {
   return asObject(history.state);
 }
@@ -284,6 +313,7 @@ export function restorePosition(scroll: unknown, card: unknown, fallback: HTMLEl
 if (!document.documentElement.hasAttribute('data-home')) {
   const root = document.querySelector<HTMLElement>('[data-atlas-browser="atlas"]');
   if (root) {
+    ownScrollRestoration();
     const key = 'valviaAtlas';
     let card: string | undefined;
     let pendingWrite: ReturnType<typeof setTimeout> | undefined;
@@ -322,7 +352,7 @@ if (!document.documentElement.hasAttribute('data-home')) {
     if (nav?.type === 'back_forward') restore();
     else {
       controller.restore(null);
-      if (!deepLink()) window.scrollTo(0, 0);
+      if (!deepLink()) resetFreshScroll();
     }
     root.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[id]') : null;
