@@ -223,6 +223,28 @@ test.describe('Authorized staged educational Atlas', () => {
     for (const path of ['measurement-atlas/lv-gls-ste-adult/', 'imaging-review/', 'visual-standard-review/'])
       expect((await request.get(path)).status()).toBe(404);
   });
+  test('expanded staged Home and gallery teaching controls meet accessibility checks at narrow width', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('./');
+    await page.locator('[data-atlas-home] summary').click();
+    await expect(page.locator('[data-atlas-home] .category-card')).toHaveCount(19);
+    expect(
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+        .violations,
+    ).toEqual([]);
+    await page.goto('echo-by-view/');
+    expect(
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+        .violations,
+    ).toEqual([]);
+    await page.goto('echo-by-view/tte/09/?frame=09D&mode=teaching&structure=lv');
+    expect(
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+        .violations,
+    ).toEqual([]);
+  });
   for (const method of staged?.methods ?? []) {
     test(
       method.id + ': direct Home card, draft marks, local preferences, print and accessibility',

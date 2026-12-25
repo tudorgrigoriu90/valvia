@@ -16,8 +16,6 @@ const base = import.meta.env.BASE_URL;
         class="category-card"
         id={'atlas-card-' + method.id}
         href={withBase(base, 'measurement-atlas/' + method.id + '/')}
-        aria-labelledby={'home-method-' + method.id}
-        aria-describedby={'home-view-' + method.id + ' home-review-' + method.id}
       >
         <span class="category-card__icon">
           <AtlasIcon kind={method.id} />
