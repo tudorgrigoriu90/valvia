@@ -63,7 +63,7 @@ describe('private review UI controls (DOM simulation, not visual browser verific
   });
   it('retains explicit frame association, invalid deep link clears prior method, and rejects invalid mode', async () => {
     set(
-      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-view-box="0 0 100 80" data-asset="/01A.svg" data-alt="Frame A">Frame A</button><button data-frame="01B" data-view-box="-20 5 80 100" data-asset="/01B.svg" data-alt="Frame B">Frame B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><section data-panel="explore"></section><section data-panel="measure"></section><p data-view-status></p><div data-art-stage><svg data-art-canvas><image data-frame-image /></svg></div><a data-method-frames="01B" data-method-url="/method/">Candidate</a><p data-method-hold="01B">Held</p><button data-zoom="in">+</button><button data-zoom="out">−</button><button data-zoom="reset">Reset</button><button data-fullscreen>Fullscreen</button></section>`,
+      `<section data-viewer data-default-frame="01A"><button data-frame="01A" data-view-box="0 0 100 80" data-asset="/01A.svg" data-alt="Frame A">Frame A</button><button data-frame="01B" data-view-box="-20 5 80 100" data-asset="/01B.svg" data-alt="Frame B">Frame B</button><button data-mode="explore">Explore</button><button data-mode="measure">Measure</button><section data-panel="explore"></section><section data-panel="measure"><section data-candidate-frame="01B" hidden>Candidate exact frame</section><p data-candidate-figure-empty="01B">No placement</p></section><p data-view-status></p><div data-art-stage><svg data-art-canvas><image data-frame-image /></svg></div><a data-method-frames="01B" data-method-url="/method/">Candidate</a><p data-method-hold="01B">Held</p><button data-zoom="in">+</button><button data-zoom="out">−</button><button data-zoom="reset">Reset</button><button data-fullscreen>Fullscreen</button></section>`,
       '?frame=01B&mode=measure',
     );
     await import('./imaging-viewer');
@@ -71,17 +71,22 @@ describe('private review UI controls (DOM simulation, not visual browser verific
     expect(el('[data-art-canvas]').getAttribute('viewBox')).toBe('-20 5 80 100');
     expect(el('[data-method-frames]').hidden).toBe(false);
     expect(el('[data-panel="measure"]').hidden).toBe(false);
+    expect(el('[data-candidate-frame]').hidden).toBe(false);
+    expect(el('[data-candidate-figure-empty]').hidden).toBe(true);
     el('[data-zoom="in"]').click();
     expect(el('[data-art-canvas]').style.width).toBe('125%');
     el('[data-zoom="out"]').click();
     el('[data-zoom="reset"]').click();
     el('[data-frame="01A"]').click();
+    expect(el('[data-candidate-frame]').hidden).toBe(true);
+    expect(el('[data-candidate-figure-empty]').hidden).toBe(false);
     expect(el('[data-method-frames]').hidden).toBe(true);
     el('[data-frame="01B"]').click();
     expect((el('[data-method-frames]') as HTMLAnchorElement).href).toContain('fromview=01B');
     history.replaceState(null, '', '/?frame=01B&frame=01A&mode=unknown');
     window.dispatchEvent(new PopStateEvent('popstate'));
     expect(el('[data-art-canvas]').hasAttribute('hidden')).toBe(true);
+    expect(el('[data-candidate-frame]').hidden).toBe(true);
     expect(el('[data-method-frames]').hidden).toBe(true);
     expect(el('[data-panel="explore"]').hidden).toBe(false);
   });

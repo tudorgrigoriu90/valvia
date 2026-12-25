@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import { privateAuthoring, privateManifest } from '../../lib/private-imaging';
 import { buildReviewQueue, type QueueItem, type Intake } from '../../../core/imaging/review-queue';
@@ -36,6 +37,7 @@ const candidateFrames = method
       return required.length ? required : (manifest.views.find((v) => v.id === id)?.frames.map((f) => f.id) ?? []);
     })
   : [];
+const draftFigures = intake.draftFigures?.filter((f) => f.method === methodId) ?? [];
 const { bundle } = getContent();
 const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o.key, o]));
 ---
@@ -91,6 +93,21 @@ const occurrenceByKey = new Map(intake.inventory.occurrenceDetails.map((o) => [o
         </section>
       ))}
       <h2>Measure</h2>
+      {draftFigures.length > 0 && (
+        <section aria-label="Draft measurement illustrations">
+          <h3>Proposed measurement illustrations</h3>
+          <p>
+            These are editable candidate marks drawn on the exact approved anatomy, not clinical sign-off. Review
+            together with the method fields and remaining holds.
+          </p>
+          <div class="candidate-frames">
+            {draftFigures.map((figure) => {
+              const frame = frameMap.get(figure.frame);
+              return frame && <DraftMeasurementFigure figure={figure} frame={frame} />;
+            })}
+          </div>
+        </section>
+      )}
       <p>
         {method.analysisRequired
           ? 'An independent analysis trace is required and not yet reviewed.'

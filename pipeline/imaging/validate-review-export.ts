@@ -1,7 +1,8 @@
 /** Read a private exported note; fail closed if any content/dependency digest changed. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { buildReviewQueue, type Intake } from '../../core/imaging/review-queue';
 import type { ImagingManifest } from '../../core/imaging/views';
+import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateReviewExport } from '../../core/imaging/review-export';
 const file = process.argv[2];
 if (!file) throw new Error('Supply a private review export JSON file');
@@ -9,6 +10,9 @@ const manifest = JSON.parse(
   readFileSync('.valvia-reports/private-imaging/artwork/manifest.json', 'utf8'),
 ) as ImagingManifest;
 const intake = JSON.parse(readFileSync('.valvia-reports/private-imaging/method-authoring.json', 'utf8')) as Intake;
+const figurePath = '.valvia-reports/private-imaging/draft-figures.json';
+if (existsSync(figurePath))
+  intake.draftFigures = validateDraftFigures(JSON.parse(readFileSync(figurePath, 'utf8')), manifest, intake.methods);
 const { items } = buildReviewQueue(manifest, intake);
 const result = validateReviewExport(JSON.parse(readFileSync(file, 'utf8')) as unknown, items);
 process.stdout.write(

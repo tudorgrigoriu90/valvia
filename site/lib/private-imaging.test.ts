@@ -2,9 +2,11 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import type * as Fs from 'node:fs';
 const mockRead = vi.hoisted(() => vi.fn());
+const mockExists = vi.hoisted(() => vi.fn(() => false));
 vi.mock('node:fs', async (importOriginal) => ({
   ...(await importOriginal<typeof Fs>()),
   readFileSync: mockRead,
+  existsSync: mockExists,
 }));
 import {
   isPrivateImaging,
@@ -32,6 +34,8 @@ const interactions = {
 const authoring = { methods: Array.from({ length: 12 }, () => ({})), inventory: {}, viewHolds: [] };
 beforeEach(() => {
   mockRead.mockReset();
+  mockExists.mockReset();
+  mockExists.mockReturnValue(false);
   vi.stubEnv('VALVIA_ATLAS_PRIVATE_PREVIEW', '1');
   vi.stubEnv('GITHUB_ACTIONS', 'false');
 });

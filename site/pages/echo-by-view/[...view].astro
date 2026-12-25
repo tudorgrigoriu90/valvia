@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftMeasurementFigure from '../../components/DraftMeasurementFigure.astro';
 import ReviewBanner from '../../components/ReviewBanner.astro';
 import { privateManifest, privateAuthoring, privateAnnotations } from '../../lib/private-imaging';
 import ReviewedAnatomy from '../../components/ReviewedAnatomy.astro';
@@ -31,6 +32,7 @@ const next = index >= 0 ? manifest.views[index + 1] : undefined;
 const methods = view ? candidateMethodsForView(view.id) : [];
 const intake = view ? privateAuthoring() : undefined;
 const authoring = view ? (intake?.methods.filter((m) => m.candidateViews.includes(view.id)) ?? []) : [];
+const viewFigures = view ? (intake?.draftFigures?.filter((figure) => figure.frame.startsWith(view.id)) ?? []) : [];
 const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.id)?.sourceNotes ?? []) : [];
 ---
 
@@ -319,6 +321,33 @@ const acquisitionNotes = view ? (intake?.viewHolds.find((v) => v.view === view.i
           <p>
             <a href={withBase(base, 'imaging-review/')}>Private method and anatomy authoring queue</a>
           </p>
+          {viewFigures.length > 0 && (
+            <section aria-label="Draft placement on exact frame">
+              <h3>Proposed measurement placements</h3>
+              <p>
+                Candidate overlays on approved anatomy; not clinically reviewed. Open the full draft method to review
+                all required views and evidence.
+              </p>
+              <p data-candidate-figure-empty={viewFigures.map((f) => f.frame).join(',')}>
+                Select a listed frame with a candidate placement.
+              </p>
+              {viewFigures.map((figure) => {
+                const exact = view.frames.find((f) => f.id === figure.frame);
+                return (
+                  exact && (
+                    <section data-candidate-frame={figure.frame} hidden>
+                      <DraftMeasurementFigure figure={figure} frame={exact} />
+                      <p>
+                        <a href={withBase(base, 'imaging-review/' + figure.method + '/?fromview=' + exact.id)}>
+                          Open full draft method
+                        </a>
+                      </p>
+                    </section>
+                  )
+                );
+              })}
+            </section>
+          )}
           {authoring.length > 0 && (
             <section aria-label="Draft method authoring candidates">
               <h3>Draft method authoring candidates</h3>

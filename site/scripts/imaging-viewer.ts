@@ -14,6 +14,13 @@ if (viewer) {
   };
   function frame(id: string | undefined, write: boolean) {
     const selected = buttons.find((b) => b.dataset.frame === id);
+    viewer?.querySelectorAll<HTMLElement>('[data-candidate-frame]').forEach((panel) => {
+      panel.hidden = !selected || panel.dataset.candidateFrame !== selected.dataset.frame;
+    });
+    viewer?.querySelectorAll<HTMLElement>('[data-candidate-figure-empty]').forEach((empty) => {
+      empty.hidden =
+        !!selected && !!empty.dataset.candidateFigureEmpty?.split(',').includes(selected.dataset.frame ?? '');
+    });
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
     if (!selected || !image) {
       if (canvas) canvas.setAttribute('hidden', '');

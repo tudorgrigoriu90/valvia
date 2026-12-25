@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import type { InteractionDraft } from '../../core/interactions/manuscript';
 import type { ImagingManifest } from '../../core/imaging/views';
 import type { Intake } from '../../core/imaging/review-queue';
+import { validateDraftFigures } from '../../core/imaging/draft-figures';
 import { validateArtwork } from '../../core/imaging/artwork';
 export function isPrivateImaging(env: NodeJS.ProcessEnv = process.env) {
   return env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' && env.GITHUB_ACTIONS !== 'true';
@@ -75,7 +76,14 @@ export function privateAuthoring(): Intake | undefined {
     !('viewHolds' in raw)
   )
     throw new Error('Invalid private authoring data');
-  return raw as Intake;
+  const intake = raw as Intake;
+  const figurePath = join(process.cwd(), '.valvia-reports/private-imaging/draft-figures.json');
+  if (existsSync(figurePath)) {
+    const manifest = privateManifest();
+    if (!manifest) throw new Error('Missing private artwork manifest');
+    intake.draftFigures = validateDraftFigures(JSON.parse(readFileSync(figurePath, 'utf8')), manifest, intake.methods);
+  }
+  return intake;
 }
 
 export function privateAnnotations(manifest: ImagingManifest): AnnotationCatalogue {

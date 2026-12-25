@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { validateDraftFigures, type DraftFigure } from './draft-figures';
 import { buildReviewQueue, type Intake } from './review-queue';
 import type { ImagingManifest } from './views';
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
@@ -133,5 +134,64 @@ describe('shared private authoring graph', () => {
     expect(acquisition?.dependencies).toEqual(['frame:01A', 'source:ase-2019-comprehensive-tte-2019']);
     expect(acquisition?.status).toBe('held');
     expect(result.nodes.find((n) => n.id === 'source:ase-2019-comprehensive-tte-2019')?.status).toBe('held');
+  });
+});
+
+describe('actual candidate figure dependencies', () => {
+  const withEvidence: ImagingMethodV2 = {
+    ...method,
+    facts: [
+      {
+        field: 'geometry',
+        text: 'Synthetic unit-test wording',
+        condition: 'Test only',
+        evidence: [
+          {
+            source: 'synthetic',
+            edition: '2025',
+            locator: 'test',
+            role: 'review',
+            state: 'candidate',
+            rights: 'not-checked',
+          },
+        ],
+      },
+    ],
+  };
+  const draft: DraftFigure = {
+    id: 'candidate-one',
+    method: method.id,
+    frame: '01A',
+    renderSha256: 'test',
+    title: 'Synthetic candidate',
+    caption: 'Test only',
+    evidenceField: 'geometry',
+    status: 'draft',
+    mark: { kind: 'linear', start: { x: 20, y: 30 }, end: { x: 60, y: 30 }, bar: 8 },
+  };
+  it('validates exact frame hash, source field and coordinate bounds', () => {
+    expect(validateDraftFigures([draft], manifest, [withEvidence])).toEqual([draft]);
+    expect(() => validateDraftFigures([{ ...draft, renderSha256: 'stale' }], manifest, [withEvidence])).toThrow();
+    expect(() => validateDraftFigures([{ ...draft, evidenceField: 'missing' }], manifest, [withEvidence])).toThrow();
+    expect(() => validateDraftFigures([draft, draft], manifest, [withEvidence])).toThrow();
+    expect(() =>
+      validateDraftFigures(
+        [{ ...draft, mark: { kind: 'linear', start: { x: -1, y: 30 }, end: { x: 60, y: 30 }, bar: 8 } }],
+        manifest,
+        [withEvidence],
+      ),
+    ).toThrow();
+  });
+  it('updates figure and reference digest but does not approve any record', () => {
+    const before = buildReviewQueue(manifest, { ...intake, methods: [withEvidence] });
+    const after = buildReviewQueue(manifest, { ...intake, methods: [withEvidence], draftFigures: [draft] });
+    for (const id of ['figure:synthetic', 'edge:synthetic-1']) {
+      const row = after.items.find((i) => i.id === id);
+      expect(row?.digest).not.toBe(before.items.find((i) => i.id === id)?.digest);
+      expect(row?.state).toBe('held');
+    }
+    expect(after.items.find((i) => i.id === 'method:synthetic')?.digest).toBe(
+      before.items.find((i) => i.id === 'method:synthetic')?.digest,
+    );
   });
 });
