@@ -119,6 +119,151 @@ export function methodIntake(
   // Explicit source-specific method families, not associations inferred from parameter names or units.
   const additional = [
     createDraft(
+      'native-tr-cw-quant-adult',
+      'Native tricuspid regurgitation · CW integral for quantitation',
+      [],
+      'CW',
+      ['02', '09', '13'],
+      true,
+      ['TR VTI is not a pressure estimate or severity classification.'],
+    ),
+    createDraft(
+      'native-mr-vc-width-adult',
+      'Native mitral regurgitation \u00b7 2D colour vena contracta width',
+      ['vena-contracta-width'],
+      'colour',
+      ['01', '09', '11'],
+      false,
+    ),
+    createDraft(
+      'native-mr-vc-area-adult',
+      'Native mitral regurgitation \u00b7 3D colour vena contracta area',
+      ['vena-contracta-area'],
+      '3D',
+      ['01', '09', '11'],
+      true,
+    ),
+    createDraft(
+      'native-ar-vc-width-adult',
+      'Native aortic regurgitation \u00b7 2D colour vena contracta width',
+      ['vena-contracta-width'],
+      'colour',
+      ['01', '23'],
+      false,
+    ),
+    createDraft(
+      'native-tr-vc-width-adult',
+      'Native tricuspid regurgitation \u00b7 2D colour vena contracta width',
+      ['vena-contracta-width'],
+      'colour',
+      ['02', '09', '13'],
+      false,
+    ),
+    createDraft(
+      'native-tr-vc-area-adult',
+      'Native tricuspid regurgitation \u00b7 3D colour vena contracta area',
+      ['vena-contracta-area'],
+      '3D',
+      ['02', '09', '13'],
+      true,
+    ),
+    createDraft(
+      'native-ar-jet-ratios-adult',
+      'Native central aortic regurgitation \u00b7 jet/LVOT width and area',
+      ['ar-jet-width-to-lvot-width', 'ar-jet-area-to-lvot-area'],
+      'colour',
+      ['01', '04', '23'],
+      false,
+    ),
+    createDraft(
+      'native-pr-jet-width-adult',
+      'Native pulmonary regurgitation \u00b7 proximal jet width relative to annulus',
+      ['pr-jet-width-to-annulus', 'pr-jet-width-percent-annulus'],
+      'colour',
+      ['05', '26'],
+      false,
+    ),
+    createDraft(
+      'native-tr-jet-area-adult',
+      'Native tricuspid regurgitation \u00b7 distal colour jet area',
+      ['colour-jet-area'],
+      'colour',
+      ['02', '09', '13'],
+      false,
+    ),
+    createDraft(
+      'native-mr-pisa-quant-adult',
+      'Native mitral regurgitation \u00b7 PISA-derived EROA and regurgitant volume',
+      ['eroa', 'regurgitant-volume'],
+      'derived',
+      ['01', '09', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'native-ar-pisa-radius-adult',
+      'Native aortic regurgitation \u00b7 early diastolic PISA radius',
+      ['pisa-radius'],
+      'colour',
+      ['01', '10', '12'],
+      true,
+    ),
+    createDraft(
+      'native-ar-pisa-quant-adult',
+      'Native aortic regurgitation \u00b7 PISA-derived EROA and regurgitant volume',
+      ['eroa', 'regurgitant-volume'],
+      'derived',
+      ['01', '10', '12'],
+      false,
+    ),
+    createDraft(
+      'native-tr-pisa-radius-adult',
+      'Native tricuspid regurgitation \u00b7 PISA radius',
+      ['pisa-radius'],
+      'colour',
+      ['02', '09', '13'],
+      true,
+    ),
+    createDraft(
+      'native-tr-pisa-quant-adult',
+      'Native tricuspid regurgitation \u00b7 PISA-derived EROA and regurgitant volume',
+      ['eroa', 'regurgitant-volume'],
+      'derived',
+      ['02', '09', '13'],
+      false,
+    ),
+    createDraft(
+      'native-mr-volumetric-adult',
+      'Isolated native mitral regurgitation \u00b7 Doppler/volumetric volume, fraction and EROA',
+      ['eroa', 'regurgitant-volume', 'regurgitant-fraction'],
+      'derived',
+      ['01', '09', '10', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'native-ar-volumetric-adult',
+      'Isolated native aortic regurgitation \u00b7 Doppler/volumetric volume, fraction and EROA',
+      ['eroa', 'regurgitant-volume', 'regurgitant-fraction'],
+      'derived',
+      ['01', '09', '10', '11', '12'],
+      false,
+    ),
+    createDraft(
+      'native-pr-volumetric-adult',
+      'Native pulmonary regurgitation \u00b7 Doppler volume and fraction',
+      ['regurgitant-volume', 'regurgitant-fraction'],
+      'derived',
+      ['05', '26'],
+      false,
+    ),
+    createDraft(
+      'native-ar-descending-pw-adult',
+      'Native aortic regurgitation \u00b7 descending thoracic aorta PW reversal',
+      ['descending-aorta-end-diastolic-reversal-velocity'],
+      'PW',
+      ['21'],
+      true,
+    ),
+    createDraft(
       'mitral-e-e-prime-adult',
       'Mitral E/e′ · site-specific and average',
       ['e-over-e-prime-septal', 'e-over-e-prime-lateral', 'e-over-e-prime-average'],
@@ -427,7 +572,7 @@ export function methodIntake(
     createDraft(
       'native-pr-cw-adult',
       'Native pulmonary regurgitation · CW spectrum',
-      ['pr-early-diastolic-velocity', 'pr-end-diastolic-velocity'],
+      ['pr-early-diastolic-velocity', 'pr-end-diastolic-velocity', 'pr-deceleration-time', 'pr-index'],
       'CW',
       ['05'],
       true,
@@ -549,7 +694,74 @@ export function methodIntake(
       { role: 'end-systole', alternatives: ['46B'] },
     ],
   };
+  const regurgitationScopes: Record<string, string> = {
+    'native-tr-cw-quant-adult': 'Native TR only, for source-specific quantitative acquisition.',
+    'native-mr-vc-width-adult': 'Native MR only.',
+    'native-mr-vc-area-adult': 'Native MR colour-volume analysis only.',
+    'native-ar-vc-width-adult': 'Native AR only.',
+    'native-tr-vc-width-adult': 'Native TR only.',
+    'native-tr-vc-area-adult': 'Native TR colour-volume analysis only.',
+    'native-ar-jet-ratios-adult': 'Central single native AR jet only.',
+    'native-pr-jet-width-adult': 'Native PR only.',
+    'native-tr-jet-area-adult': 'Native TR only.',
+    'native-mr-pisa-quant-adult': 'Native MR; valid hemispheric approximation only.',
+    'native-ar-pisa-radius-adult': 'Native AR only.',
+    'native-ar-pisa-quant-adult': 'Native AR; valid hemispheric approximation only.',
+    'native-tr-pisa-radius-adult': 'Native TR only.',
+    'native-tr-pisa-quant-adult': 'Native TR; valid hemispheric approximation only.',
+    'native-mr-volumetric-adult': 'Isolated native MR; no shunt or interfering regurgitant lesion in the chosen flows.',
+    'native-ar-volumetric-adult': 'Isolated native AR; no shunt or interfering regurgitant lesion in chosen flows.',
+    'native-pr-volumetric-adult': 'Native PR only; limited validation.',
+    'native-ar-descending-pw-adult': 'Native AR, descending thoracic aorta only.',
+  };
+  const regurgitationHolds: Record<string, string> = {
+    'native-tr-cw-quant-adult':
+      'No actual TR colour-guided alignment or spectral recording provided; illustrative envelope only.',
+    'native-mr-vc-width-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-mr-vc-area-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-vc-width-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-tr-vc-width-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-tr-vc-area-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-jet-ratios-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-pr-jet-width-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-tr-jet-area-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-mr-pisa-quant-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-pisa-radius-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-pisa-quant-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-tr-pisa-radius-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-tr-pisa-quant-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-mr-volumetric-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-volumetric-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-pr-volumetric-adult':
+      'Actual lesion-specific acquisition, colour/volume dataset and phase are not supplied; no mark on normal anatomy.',
+    'native-ar-descending-pw-adult':
+      'No reviewed exact sampling plane, spectral recording or measured ECG timing; diagram only illustrates the distinction between forward systolic flow and late persistent reversal.',
+  };
   for (const method of additional) {
+    const regurgitationScope = regurgitationScopes[method.id];
+    const regurgitationHold = regurgitationHolds[method.id];
+    if (regurgitationScope && regurgitationHold) {
+      method.exclusions = [
+        regurgitationScope,
+        'No prosthetic, repair, paediatric, stress, CMR or other lesion transfer; no inferred clinical result.',
+      ];
+      method.holds.push(hold('lesion-acquisition', regurgitationHold));
+    }
     method.requiredFrames = groups[method.id] ?? [];
     if (method.id === 'lv-linear-2d-psax-paediatric') {
       method.population = 'paediatric';
@@ -568,6 +780,13 @@ export function methodIntake(
         ),
       );
     }
+    if (method.id === 'native-pr-cw-adult')
+      method.holds.push(
+        hold(
+          'decay-index-timing',
+          'The PR index requires the complete independently timed diastolic interval; no clinical ECG or exact deceleration fit is supplied. No invented timing or reference threshold.',
+        ),
+      );
     if (method.id === 'rvot-pw-adult')
       method.holds.push(
         hold(

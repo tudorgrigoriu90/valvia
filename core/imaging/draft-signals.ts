@@ -193,6 +193,12 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
           'TDI MPI requires the ordered preceding a prime, systolic S prime, and following e prime in one cycle',
         );
     }
+    if (
+      ['native-pr-cw-adult', 'native-ar-descending-pw-adult'].includes(s.method ?? '') &&
+      s.evidenceField === 'end-diastolic-velocity' &&
+      (s.marks.length !== 1 || s.marks[0]?.kind !== 'linear')
+    )
+      throw new Error('A timed end-diastolic velocity requires a single vertical sample mark');
     for (const mark of s.marks) {
       drawing(mark, s.bounds);
       if (mark.kind === 'peak' || mark.kind === 'deceleration') {
@@ -219,18 +225,41 @@ export function validateDraftSignals(input: unknown, methods: readonly ImagingMe
         )
           throw new Error('VTI must trace one complete envelope');
       } else if (mark.kind === 'linear') {
-        // The PR end-diastolic sample is a timed velocity, not necessarily the envelope peak.
-        // Use the last nonzero sample immediately before the end of the depicted diastolic signal.
+        // A timed late velocity is distinct from the peak. The descending-aortic
+        // schematic must mark the reverse envelope, with forward flow bracketing
+        // the represented diastolic interval; a PR trace uses its own convention.
+        const pr = s.method === 'native-pr-cw-adult' && method.technique === 'CW';
+        const descending = s.method === 'native-ar-descending-pw-adult' && method.technique === 'PW';
         if (
           s.kind !== 'spectral' ||
-          s.method !== 'native-pr-cw-adult' ||
+          (!pr && !descending) ||
           s.evidenceField !== 'end-diastolic-velocity' ||
           mark.start.y !== s.baselineY ||
           mark.start.x !== mark.end.x ||
           mark.end.y === s.baselineY ||
           !applicable.some((t) => equal(t.points.at(-2), mark.end))
         )
-          throw new Error('End-diastolic velocity must be bound to the last nonzero PR sample, not the peak');
+          throw new Error('End-diastolic velocity must be bound to the final nonzero sample, not the peak');
+        if (descending) {
+          const forward = applicable[0]?.points;
+          const reverse = applicable[1]?.points;
+          const next = applicable[2]?.points;
+          if (
+            applicable.length !== 3 ||
+            s.traces.length !== 3 ||
+            s.marks.length !== 1 ||
+            !polarity(forward, true) ||
+            !polarity(reverse, false) ||
+            !polarity(next, true) ||
+            !equal(last(forward), first(reverse)) ||
+            !equal(last(reverse), first(next)) ||
+            !equal(reverse?.at(-2), mark.end) ||
+            reverse?.slice(1, -1).some((p) => p.y <= baseline)
+          )
+            throw new Error(
+              'Descending-aortic end-diastolic reversal must belong to continuous reverse flow between consecutive forward envelopes',
+            );
+        }
       } else if (mark.kind === 'time-interval') {
         const pht =
           (s.method === 'native-ar-cw-adult' || s.method === 'rheumatic-ms-cw-adult') && s.evidenceField === 'pht';

@@ -778,3 +778,103 @@ describe('separate schematic pressure half-time and prosthetic ejection timing',
     expect(() => validateDraftSignals([{ ...timing, kind: 'mmode', baselineY: undefined }], [prosthetic])).toThrow();
   });
 });
+
+describe('descending-aortic late reverse velocity', () => {
+  const pw: ImagingMethodV2 = {
+    ...method,
+    id: 'native-ar-descending-pw-adult',
+    technique: 'PW',
+    analysisRequired: true,
+    facts: [
+      {
+        field: 'end-diastolic-velocity',
+        text: 'Test only',
+        condition: 'Test only',
+        evidence: [
+          {
+            source: 'synthetic',
+            edition: '2022',
+            locator: 'Test',
+            role: 'review',
+            state: 'candidate',
+            rights: 'not-checked',
+          },
+        ],
+      },
+    ],
+  };
+  const signal: DraftSignal = {
+    id: 'reverse-velocity',
+    method: pw.id,
+    title: 'Test',
+    caption: 'Test',
+    evidenceField: 'end-diastolic-velocity',
+    status: 'draft',
+    calibration: 'none',
+    kind: 'spectral',
+    bounds: [0, 0, 100, 100],
+    baselineY: 40,
+    traces: [
+      {
+        label: 'Forward',
+        kind: 'envelope',
+        points: [
+          { x: 5, y: 40 },
+          { x: 12, y: 15 },
+          { x: 25, y: 40 },
+        ],
+      },
+      {
+        label: 'Reverse',
+        kind: 'envelope',
+        points: [
+          { x: 25, y: 40 },
+          { x: 32, y: 75 },
+          { x: 45, y: 60 },
+          { x: 59, y: 52 },
+          { x: 60, y: 40 },
+        ],
+      },
+      {
+        label: 'Next',
+        kind: 'envelope',
+        points: [
+          { x: 60, y: 40 },
+          { x: 75, y: 15 },
+          { x: 90, y: 40 },
+        ],
+      },
+    ],
+    labels: [],
+    marks: [{ kind: 'linear', start: { x: 59, y: 40 }, end: { x: 59, y: 52 }, bar: 5 }],
+  };
+  it('marks only persistent late reversal, not early peak or forward flow', () => {
+    expect(validateDraftSignals([signal], [pw])).toEqual([signal]);
+    for (const point of [
+      { x: 32, y: 75 },
+      { x: 75, y: 15 },
+      { x: 45, y: 60 },
+    ]) {
+      expect(() =>
+        validateDraftSignals(
+          [{ ...signal, marks: [{ kind: 'linear', start: { x: point.x, y: 40 }, end: point, bar: 5 }] }],
+          [pw],
+        ),
+      ).toThrow();
+    }
+    const interrupted = {
+      ...signal,
+      traces: signal.traces.map((t, i) =>
+        i === 1 ? { ...t, points: t.points.map((p, j) => (j === 2 ? { ...p, y: 40 } : p)) } : t,
+      ),
+    };
+    const unbracketed = { ...signal, traces: signal.traces.slice(0, 2) };
+    const isolated = { ...signal, traces: signal.traces.slice(1, 2) };
+    for (const wrong of [interrupted, unbracketed, isolated])
+      expect(() => validateDraftSignals([wrong], [pw])).toThrow();
+    expect(() => validateDraftSignals([signal], [{ ...pw, technique: 'CW' }])).toThrow();
+    expect(() =>
+      validateDraftSignals([{ ...signal, marks: [{ kind: 'peak', point: { x: 32, y: 75 }, baselineY: 40 }] }], [pw]),
+    ).toThrow();
+  });
+});
