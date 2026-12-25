@@ -196,7 +196,9 @@ describe('actual candidate figure dependencies', () => {
     );
   });
   it('repositions only the candidate overlay, invalidating dependent review digests without changing anatomy or method identity', () => {
-    const frame = manifest.views[0]!.frames[0]!;
+    const view = manifest.views[0];
+    const frame = view?.frames[0];
+    if (!view || !frame) throw new Error('Missing synthetic frame fixture');
     const moved: DraftFigure = {
       ...draft,
       mark: { kind: 'linear', start: { x: 20, y: 45 }, end: { x: 60, y: 45 }, bar: 8 },
@@ -224,7 +226,7 @@ describe('actual candidate figure dependencies', () => {
     const alternate = { ...frame, id: '01B' };
     expect(() => renderDraftFigure(moved, alternate)).toThrow();
     expect(() => renderDraftFigure(moved, { ...frame, renderSha256: 'changed' })).toThrow();
-    const alternateManifest = { ...manifest, views: [{ ...manifest.views[0]!, frames: [frame, alternate] }] };
+    const alternateManifest = { ...manifest, views: [{ ...view, frames: [frame, alternate] }] };
     expect(() =>
       validateDraftFigures([{ ...moved, frame: alternate.id }], alternateManifest, [withEvidence]),
     ).toThrow();

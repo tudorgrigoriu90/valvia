@@ -81,11 +81,11 @@ test('measurement placement is the same editable artwork layer on method and exa
   const asset = await figure.locator('img').getAttribute('src');
   const svg = figure.locator('svg');
   const drawing = await svg.innerHTML();
-  expect(asset).toBeTruthy();
+  if (!asset) throw new Error('Missing candidate artwork');
   expect(drawing.length).toBeGreaterThan(100);
   await page.goto('echo-by-view/tte/09/?frame=09D&mode=measure');
   await expect(figure).toBeVisible();
-  await expect(figure.locator('img')).toHaveAttribute('src', asset!);
+  await expect(figure.locator('img')).toHaveAttribute('src', asset);
   expect(await figure.locator('svg').innerHTML()).toEqual(drawing);
   await page.locator('[data-frame="09A"]').click();
   await expect(figure).toBeHidden();
