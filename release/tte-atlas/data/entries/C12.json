@@ -1,0 +1,86 @@
+{
+  "id": "atrial-septum-excursion",
+  "title": "Interatrial septum — excursion",
+  "topics": [
+    "patent-foramen-ovale"
+  ],
+  "tech": "2D — cine",
+  "intro": "Distinguish maximum displacement to one side from the complete travel of mobile fossa ovalis tissue.",
+  "acquire": [
+    [
+      "View",
+      "Obtain a stable subcostal septal cine with sharp fixed margins and a visible mobile fossa. Confirm the motion in another plane."
+    ],
+    [
+      "Timing",
+      "Follow the same tissue throughout the cardiac and respiratory sequence. Save both extremes under comparable imaging conditions."
+    ]
+  ],
+  "measure": [
+    "Define a reference line through the fixed septal margins. Measure maximal perpendicular excursion towards each atrium with direction.",
+    "Record the greatest one-sided excursion separately from the difference between the two extreme signed positions. Add magnitudes only when the extremes are on opposite sides."
+  ],
+  "checks": [
+    "Separate true septal movement from translation of the heart or transducer. This finding alone cannot demonstrate a PFO or establish a treatment indication.",
+    "Adult descriptive definitions should not be applied to children."
+  ],
+  "sources": [
+    {
+      "title": "ASE / SCAI — ASD and PFO, 2015",
+      "url": "https://doi.org/10.1016/j.echo.2015.05.015",
+      "locator": "Atrial septal aneurysm and septal motion, pp. 916–917"
+    }
+  ],
+  "art": [
+    {
+      "frame": "33A",
+      "title": "Subcostal — interatrial septum",
+      "vb": "50 210 785 935",
+      "zoom": "139 366 609 642",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M341.00 747.00 L533.00 657.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M341.00 747.00 L533.00 657.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M462.00 821.00 L433.00 705.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M462.00 821.00 L433.00 705.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"433.00\" cy=\"705.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"372.12\" y=\"802.50\" width=\"179.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"462.0\" y=\"829.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">Septal plane</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"325.27\" y=\"515.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"357.0\" y=\"544.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"485.27\" y=\"875.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"517.0\" y=\"904.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M632.00 793.00 L485.00 682.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M632.00 793.00 L485.00 682.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"485.00\" cy=\"682.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"577.00\" y=\"774.50\" width=\"110.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"632.0\" y=\"801.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text></g>",
+      "note": "Optimise the subcostal plane so the beam meets the septum close to perpendicular. The standard view shows reference anatomy.",
+      "id": "view-1"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Displacement from one reference plane",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Septal excursion / paired extremes</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">CINE REVIEW  /  EXAMPLE</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"108\" width=\"524\" height=\"480\" rx=\"20\" fill=\"#102b40\" opacity=\"1\"/><text x=\"300\" y=\"157\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#a9bed1\">Towards RA</text><text x=\"109\" y=\"235\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a9bed1\">RA</text><text x=\"109\" y=\"493\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a9bed1\">LA</text><path d=\"M78 353 H147 C211 353 207 252 300 252 C393 252 389 353 453 353 H522\" fill=\"none\" stroke=\"#ef9b7c\" stroke-width=\"12\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"619\" y=\"108\" width=\"524\" height=\"480\" rx=\"20\" fill=\"#102b40\" opacity=\"1\"/><text x=\"881\" y=\"157\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#a9bed1\">Towards LA</text><text x=\"690\" y=\"235\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a9bed1\">RA</text><text x=\"690\" y=\"493\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a9bed1\">LA</text><path d=\"M659 353 H728 C792 353 788 421 881 421 C974 421 970 353 1034 353 H1103\" fill=\"none\" stroke=\"#ef9b7c\" stroke-width=\"12\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M357.00 502.00 L453.00 353.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M357.00 502.00 L453.00 353.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"453.00\" cy=\"353.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"285.17\" y=\"485.72\" width=\"143.66\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"357.0\" y=\"509.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Fixed edge</text><path d=\"M938.00 502.00 L1034.00 353.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M938.00 502.00 L1034.00 353.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"1034.00\" cy=\"353.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"866.17\" y=\"485.72\" width=\"143.66\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"938.0\" y=\"509.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Fixed edge</text></g>",
+      "panels": [
+        {
+          "title": "Opposite extremes",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120.00 353.00 L480.00 353.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.5\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M120.00 353.00 L480.00 353.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"2.5\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M300.00 353.00 L300.00 252.00M285.78 353.00 L314.22 353.00M285.78 252.00 L314.22 252.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M300.00 353.00 L300.00 252.00M285.78 353.00 L314.22 353.00M285.78 252.00 L314.22 252.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"342.68\" y=\"286.22\" width=\"68.64\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"377.0\" y=\"309.98\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">6 mm</text><path d=\"M701.00 353.00 L1061.00 353.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.5\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M701.00 353.00 L1061.00 353.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"2.5\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M881.00 353.00 L881.00 421.00M895.22 353.00 L866.78 353.00M895.22 421.00 L866.78 421.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M881.00 353.00 L881.00 421.00M895.22 353.00 L866.78 353.00M895.22 421.00 L866.78 421.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"923.68\" y=\"370.72\" width=\"68.64\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"958.0\" y=\"394.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">4 mm</text></g>",
+          "value": "6 mm towards RA + 4 mm towards LA = 10 mm total",
+          "note": "Both frames use the same fixed reference. Total excursion is the difference of the extreme signed positions.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "code": "C12",
+  "params": [],
+  "formula": "",
+  "population": "Congenital TTE",
+  "panels": [
+    {
+      "title": "Displacement from one reference plane / Opposite extremes",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "9067f171ea4ebc21",
+  "related": [],
+  "references": [
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/patent-foramen-ovale/",
+      "label": "Patent foramen ovale",
+      "topic": "patent-foramen-ovale",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/atrial-septum-excursion/"
+}

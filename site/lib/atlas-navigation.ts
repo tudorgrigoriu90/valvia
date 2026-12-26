@@ -161,12 +161,26 @@ export interface BrowseEntry extends VisibleAtlasEntry {
   technique: string[];
   aliases: string[];
 }
-export function navigationEntries(visible: readonly VisibleAtlasEntry[]): BrowseEntry[] {
+export interface AtlasNavigation {
+  categories: Record<Browse, readonly (readonly [string, string, string])[]>;
+  seed: readonly {
+    methodId: string;
+    clinicalTopicIds: readonly string[];
+    techniqueIds: readonly string[];
+    aliases: readonly string[];
+  }[];
+}
+export function navigationEntries(
+  visible: readonly VisibleAtlasEntry[],
+  navigation: AtlasNavigation = { categories, seed },
+): BrowseEntry[] {
+  const members = new Map(navigation.seed.map((record) => [record.methodId, record]));
+  if (members.size !== navigation.seed.length) throw new Error('Duplicate Atlas navigation key');
   const ids = new Set<string>();
   return visible.map((entry) => {
     if (ids.has(entry.id)) throw new Error('Duplicate visible Atlas method: ' + entry.id);
     ids.add(entry.id);
-    const match = seed.find((record) => record.methodId === entry.id);
+    const match = members.get(entry.id);
     if (!match || !entry.modalities.length || entry.modalities.some((m: unknown) => m !== 'TTE' && m !== 'TEE'))
       throw new Error('Unmapped visible Atlas method: ' + entry.id);
     for (const [tab, memberships] of [
@@ -176,10 +190,15 @@ export function navigationEntries(visible: readonly VisibleAtlasEntry[]): Browse
       if (
         !memberships.length ||
         new Set(memberships).size !== memberships.length ||
-        memberships.some((k) => !categories[tab].some((c) => c[0] === k))
+        memberships.some((k) => !navigation.categories[tab].some((c) => c[0] === k))
       )
         throw new Error('Invalid Atlas membership: ' + entry.id);
     }
-    return { ...entry, clinical: match.clinicalTopicIds, technique: match.techniqueIds, aliases: match.aliases };
+    return {
+      ...entry,
+      clinical: [...match.clinicalTopicIds],
+      technique: [...match.techniqueIds],
+      aliases: [...match.aliases],
+    };
   });
 }

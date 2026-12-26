@@ -1,0 +1,130 @@
+{
+  "id": "paed-lv-length-mass",
+  "title": "PHN LV area, length, volume and mass",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference",
+    "paediatric-ventricular-function"
+  ],
+  "tech": "2D — contour",
+  "intro": "Use a parasternal short-axis area and an apical length for each end-diastolic LV surface. Their volume difference supplies the myocardial shell.",
+  "art": [
+    {
+      "frame": "46A",
+      "vb": "5 0 921 885",
+      "title": "PSAX — endocardial area",
+      "note": "Trace the compact LV border, including papillary muscles within the cavity.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M281 494 C281 369.61 383.36 268.66 510 268.66 C634.35 268.66 739 366.69 739 494 C739 617.93 635.95 719.34 510 719.34 C381.76 719.34 281 616.58 281 494 Z\" fill=\"#E4D7FF\" fill-opacity=\".26\"/><path d=\"M281 494 C281 369.61 383.36 268.66 510 268.66 C634.35 268.66 739 366.69 739 494 C739 617.93 635.95 719.34 510 719.34 C381.76 719.34 281 616.58 281 494 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M281 494 C281 369.61 383.36 268.66 510 268.66 C634.35 268.66 739 366.69 739 494 C739 617.93 635.95 719.34 510 719.34 C381.76 719.34 281 616.58 281 494 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"400.83\" y=\"420.77\" width=\"127.31\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"464.49\" y=\"452.09\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">LVEDA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g></g>",
+      "zoom": null,
+      "id": "view-1"
+    },
+    {
+      "frame": "09A",
+      "vb": "-22 -4 1035 1285",
+      "title": "A4C — end-diastole — endocardial",
+      "note": "Use the same annular midpoint. End at the apical endocardium.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M501.00 763.00 L811.00 745.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M501.00 763.00 L811.00 745.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M656.00 754.00 L560.00 124.00M638.21 756.71 L673.79 751.29M542.21 126.71 L577.79 121.29\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M656.00 754.00 L560.00 124.00M638.21 756.71 L673.79 751.29M542.21 126.71 L577.79 121.29\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"640.36\" y=\"460.24\" width=\"83.28\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"682.0\" y=\"486.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Endo</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M769.00 148.00 L560.00 124.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M769.00 148.00 L560.00 124.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"560.00\" cy=\"124.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"722.15\" y=\"128.02\" width=\"93.69\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"769.0\" y=\"157.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Apex</text><path d=\"M631.00 855.00 L501.00 763.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.00 855.00 L501.00 763.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.00\" cy=\"763.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M631.00 855.00 L811.00 745.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.00 855.00 L811.00 745.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"811.00\" cy=\"745.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"523.48\" y=\"834.28\" width=\"215.04\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"631.0\" y=\"864.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">Mitral hinges</text></g>",
+      "zoom": "249 -2 721 936",
+      "id": "view-2"
+    },
+    {
+      "frame": "46A",
+      "vb": "5 0 921 885",
+      "title": "PSAX — epicardial area",
+      "note": "Follow the outer myocardium and RV-facing septal boundary. The illustration uses short joins at RV insertion sites.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M215 508 C245 194 554 128 720 251 Q768 286 789 337 C905 560 763 810 510 818 C365 824 248 751 203 609 Q198 556 215 508 Z\" fill=\"#E4D7FF\" fill-opacity=\".26\"/><path d=\"M215 508 C245 194 554 128 720 251 Q768 286 789 337 C905 560 763 810 510 818 C365 824 248 751 203 609 Q198 556 215 508 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M215 508 C245 194 554 128 720 251 Q768 286 789 337 C905 560 763 810 510 818 C365 824 248 751 203 609 Q198 556 215 508 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"373.86\" y=\"420.77\" width=\"181.25\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"464.49\" y=\"452.09\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">LVEDA epi</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g></g>",
+      "zoom": null,
+      "id": "view-3"
+    },
+    {
+      "frame": "09A",
+      "vb": "-22 -4 1035 1285",
+      "title": "A4C — end-diastole — epicardial",
+      "note": "Use the same annular midpoint. Extend to the outer apical surface.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M501.00 763.00 L811.00 745.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M501.00 763.00 L811.00 745.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M656.00 754.00 L541.00 48.00M638.23 756.89 L673.77 751.11M523.23 50.89 L558.77 45.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M656.00 754.00 L541.00 48.00M638.23 756.89 L673.77 751.11M523.23 50.89 L558.77 45.11\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"650.80\" y=\"460.24\" width=\"62.40\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"682.0\" y=\"486.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Epi</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M769.00 148.00 L541.00 48.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M769.00 148.00 L541.00 48.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"541.00\" cy=\"48.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"722.15\" y=\"128.02\" width=\"93.69\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"769.0\" y=\"157.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Apex</text><path d=\"M631.00 855.00 L501.00 763.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.00 855.00 L501.00 763.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.00\" cy=\"763.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M631.00 855.00 L811.00 745.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.00 855.00 L811.00 745.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"811.00\" cy=\"745.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"523.48\" y=\"834.28\" width=\"215.04\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"631.0\" y=\"864.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">Mitral hinges</text></g>",
+      "zoom": "249 -2 721 936",
+      "id": "view-4"
+    },
+    {
+      "frame": "46A",
+      "title": "Paediatric 2D LV diameter — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"430.90\" y=\"386.73\" width=\"116.37\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"489.09\" y=\"415.89\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVIDd</text></g>",
+      "note": "Use the inner cavity borders at maximal LV area. This papillary-muscle level illustrates the older-child approach.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>",
+      "id": "view-5"
+    },
+    {
+      "frame": "46A",
+      "title": "Paediatric posterior wall thickness — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M730.93 553.20 L820.48 577.19M735.12 537.55 L726.74 568.85M824.67 561.55 L816.29 592.84\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M730.93 553.20 L820.48 577.19M735.12 537.55 L726.74 568.85M824.67 561.55 L816.29 592.84\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"480.05\" y=\"426.20\" width=\"120.69\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"540.4\" y=\"455.36\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVPWd</text></g>",
+      "note": "Measure from the LV blood–tissue boundary to the outer myocardial border. Exclude pericardium.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>",
+      "id": "view-6"
+    }
+  ],
+  "acquire": [
+    [
+      "PSAX",
+      "Acquire a circular, perpendicular LV short axis at the protocol level. Retain the end-diastolic frame with both compact myocardial borders visible."
+    ],
+    [
+      "A4C",
+      "Obtain a nonforeshortened apical long axis at end-diastole. Show the annular plane and both endocardial and epicardial apical boundaries."
+    ]
+  ],
+  "measure": [
+    "Trace the LV cavity and outer myocardial area independently in cm². Measure the annulus-to-apex length in cm to each corresponding border.",
+    "Pair each surface with its own length. The PHN five-sixths volume is 5 × area × length / 6 for each surface. Mass in g is 1.05 × (outer volume − cavity volume) with volumes in mL.",
+    "Preserve mass / cavity volume, posterior wall thickness / LVEDD and endocardial length / LVEDD as separate PHN ratios. Use matched units and the same end-diastolic phase."
+  ],
+  "checks": [
+    "An apical area cannot replace the short-axis area. The apical biplane disk method uses a different geometry.",
+    "Do not invent an indistinct outer border. The same geometry cannot be assumed in a reconstructed or markedly distorted ventricle."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "Pediatric Heart Network echo z-score coefficient documentation",
+      "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/",
+      "locator": "PHN reference data and variable definitions"
+    },
+    {
+      "title": "ASE paediatric quantification 2010",
+      "url": "https://doi.org/10.1016/j.echo.2010.03.019",
+      "locator": "LV volume and mass — Area–length method"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P10",
+  "formula": "",
+  "panels": [],
+  "revision": "32e40a66621a3bd9",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/paediatric-ventricular-function/",
+      "label": "Ventricular systolic & diastolic function in children",
+      "topic": "paediatric-ventricular-function",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-lv-length-mass/"
+}

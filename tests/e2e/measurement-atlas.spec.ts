@@ -4,6 +4,7 @@ import { hasErrors, loadContent } from '../../core/content/loader';
 import { figureName, visibleMethods, publishedFigure, publicPreviewMethod } from '../../core/measurements/atlas';
 import { buildNavigation } from '../../core/navigation/tree';
 import { isPublishedDraft, releaseRehearsal } from '../../site/lib/release-rehearsal';
+import { approvedAtlas } from '../../site/lib/tte-atlas';
 import { analysisEducation } from '../../site/lib/analysis-education';
 
 const { bundle, problems } = loadContent(process.cwd());
@@ -13,10 +14,12 @@ const visible = visibleMethods(bundle.measurements.values(), false);
 const pending = visible.some(publicPreviewMethod);
 const directory = 'measurement-atlas/';
 
-const staged = isPublishedDraft() ? releaseRehearsal() : undefined;
-const analysis = analysisEducation();
+const approved = approvedAtlas();
+const publishedViews = isPublishedDraft() ? releaseRehearsal() : undefined;
+const staged = approved ? undefined : publishedViews;
+const analysis = approved ? undefined : analysisEducation();
 test.describe('Legacy standalone method layout', () => {
-  test.skip(!!staged, 'Replaced by exact staged draft projection tests below');
+  test.skip(approved || !!staged, 'This build uses a release catalogue instead of the legacy pilot');
   test('standalone Atlas emits only approved or exact authorized yellow-ribbon preview methods and never modifies reference pages', async ({
     request,
   }) => {
@@ -163,7 +166,7 @@ test.describe('Legacy standalone method layout', () => {
 
 test('private review routes, assets, search and caches are absent from production', async ({ request }) => {
   for (const path of [
-    ...(!staged ? ['echo-by-view/tte/29/'] : []),
+    ...(!publishedViews ? ['echo-by-view/tte/29/'] : []),
     'imaging-review/',
     'imaging-review/pulmonary-venous-flow-adult/',
     'visual-standard-review/',
@@ -184,8 +187,22 @@ test('private review routes, assets, search and caches are absent from productio
   }
 });
 
+// Echo by View remains independently available after the Atlas cutover.
+test('all released teaching views retain their visibility and offline behaviour', async ({ request }) => {
+  if (!publishedViews) return;
+  const sw = await (await request.get('sw.js')).text();
+  const sitemap = await (await request.get('sitemap.xml')).text();
+  expect(publishedViews.views).toHaveLength(46);
+  for (const view of publishedViews.views) {
+    const path = 'echo-by-view/tte/' + view.id + '/';
+    expect(sw).toContain(path);
+    expect(sitemap).not.toContain(path);
+    expect((await request.get(path)).status()).toBe(200);
+  }
+});
+
 test.describe('Authorized staged educational Atlas', () => {
-  test.skip(!staged, 'No staged publication decision present');
+  test.skip(!staged, 'These assertions apply only when serving the draft Atlas projection');
   test('exact projection, old reference scope, source independence, search and cache exclusions', async ({
     request,
   }) => {
@@ -194,7 +211,6 @@ test.describe('Authorized staged educational Atlas', () => {
     const sitemap = await (await request.get('sitemap.xml')).text();
     const home = await (await request.get('./')).text();
     const directoryHtml = await (await request.get(directory)).text();
-    expect(staged.views.length).toBe(46);
     expect(staged.methods.length).toBe(19);
     expect(home).toContain('id="atlas-home-review"');
     for (const method of staged.methods) {
@@ -217,18 +233,10 @@ test.describe('Authorized staged educational Atlas', () => {
       if (!staged.methods.some((m) => m.id === entry.method.id))
         expect(body).not.toContain(directory + entry.method.id);
     }
-    for (const view of staged.views) {
-      const path = 'echo-by-view/tte/' + view.id + '/';
-      expect(sw).toContain(path);
-      expect(sitemap).not.toContain(path);
-      expect((await request.get(path)).status()).toBe(200);
-    }
     for (const path of ['measurement-atlas/lv-gls-ste-adult/', 'imaging-review/', 'visual-standard-review/'])
       expect((await request.get(path)).status()).toBe(404);
   });
-  test('expanded staged Home and gallery teaching controls meet accessibility checks at narrow width', async ({
-    page,
-  }) => {
+  test('expanded staged Home meets accessibility checks at narrow width', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('./');
     await page.locator('[data-atlas-home] > summary').click();
@@ -237,17 +245,24 @@ test.describe('Authorized staged educational Atlas', () => {
       (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
         .violations,
     ).toEqual([]);
-    await page.goto('echo-by-view/');
-    expect(
-      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
-        .violations,
-    ).toEqual([]);
-    await page.goto('echo-by-view/tte/09/?frame=09D&mode=teaching&structure=lv');
-    expect(
-      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
-        .violations,
-    ).toEqual([]);
   });
+});
+
+test('the published teaching gallery remains accessible at narrow width', async ({ page }) => {
+  if (!publishedViews) return;
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('echo-by-view/');
+  expect(
+    (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+      .violations,
+  ).toEqual([]);
+  await page.goto('echo-by-view/tte/09/?frame=09D&mode=teaching&structure=lv');
+  expect(
+    (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+      .violations,
+  ).toEqual([]);
+});
+test.describe('Published draft method cards', () => {
   for (const method of staged?.methods ?? []) {
     test(
       method.id + ': direct Home card, draft marks, local preferences, print and accessibility',

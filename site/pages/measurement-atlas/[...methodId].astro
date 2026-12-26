@@ -1,4 +1,6 @@
 ---
+import { approvedAtlas, atlasIndex } from '../../lib/tte-atlas';
+import ApprovedAtlasPage from '../../components/ApprovedAtlasPage.astro';
 import ReleaseMeasurementPage from '../../components/ReleaseMeasurementPage.astro';
 import { releaseRehearsal } from '../../lib/release-rehearsal';
 import type { RehearsalPayload, RehearsalMethod } from '../../../core/imaging/release-projection';
@@ -16,6 +18,16 @@ import type { LoadedMethod } from '../../../core/measurements/atlas';
 
 // A rest route permits a conditional directory root. Zero approved records means no public route, not an empty page.
 export function getStaticPaths() {
+  if (approvedAtlas())
+    return [
+      { params: { methodId: undefined }, props: { approved: true, entries: [], entry: undefined } },
+      ...atlasIndex()
+        .filter((row) => !row.code.startsWith('S'))
+        .map((row) => ({
+          params: { methodId: row.id },
+          props: { approved: true, code: row.code, entries: [], entry: undefined },
+        })),
+    ];
   const release = releaseRehearsal();
   if (release)
     return [
@@ -32,6 +44,8 @@ export function getStaticPaths() {
   }));
 }
 interface Props {
+  approved?: boolean;
+  code?: string;
   release?: RehearsalPayload;
   releaseMethod?: RehearsalMethod;
   entries: LoadedMethod[];
@@ -46,7 +60,9 @@ const pending =
     : entry.method.review.status === 'draft';
 ---
 
-{release ? (
+{Astro.props.approved ? (
+  <ApprovedAtlasPage code={Astro.props.code} />
+) : release ? (
   <ReleaseMeasurementPage release={release} method={releaseMethod} />
 ) : (
   <Base

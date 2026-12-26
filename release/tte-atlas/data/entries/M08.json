@@ -1,0 +1,32 @@
+{
+  "id": "lvesd-2d-plax-adult",
+  "code": "M08",
+  "title": "LV end-systolic diameter",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "template": "linear",
+  "start": "esd",
+  "extra": [],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§1.1 and §2, pp.3,6; Table 1",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "70f31efd265fc2be",
+  "panels": [],
+  "related": [],
+  "params": [
+    "lvesd"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+  "templateFrames": [
+    "01A",
+    "01B",
+    "01E",
+    "01F"
+  ]
+}

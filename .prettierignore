@@ -17,3 +17,6 @@ test-results-webkit/
 
 release/atlas-draft/artwork/
 release/atlas-draft/manifest.json
+
+# The reviewed data uses byte-level digests.
+release/tte-atlas/

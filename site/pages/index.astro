@@ -4,6 +4,8 @@ import { HOME_SECTIONS } from '../../core/site/home-registry';
 import DevelopmentPreview from '../components/DevelopmentPreview.astro';
 import ValveExplorer from '../components/ValveExplorer.astro';
 import { withBase } from '../../core/site/base-path';
+import ApprovedAtlasBrowser from '../components/ApprovedAtlasBrowser.astro';
+import { approvedAtlas } from '../lib/tte-atlas';
 import AtlasHome from '../components/AtlasHome.astro';
 import { atlasEntries } from '../lib/measurements';
 import CategoryIcon from '../components/CategoryIcon.astro';
@@ -21,8 +23,11 @@ import { isPrivateImaging } from '../lib/private-imaging';
 const { navigation, bundle } = getContent();
 const base = import.meta.env.BASE_URL;
 const visible = navigation.visibleRoots();
-const measurements = atlasEntries();
-const release = releaseRehearsal();
+const approved = approvedAtlas();
+const measurements = approved ? [] : atlasEntries();
+// Echo by View still uses the staged frame inventory, even with approved Atlas articles.
+const views = releaseRehearsal();
+const release = approved ? undefined : views;
 const atlasPending = !!release || measurements.some(({ method }) => method.review.status === 'draft');
 
 const preview = (id: string): string => previewTitles(navigation.visibleChildren(id).map((child) => child.title));
@@ -35,7 +40,7 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
 >
   <h1 class="visually-hidden">Valvia</h1>
   {HOME_SECTIONS.map((section) => {
-    if (section.renderer === 'atlas' && measurements.length === 0 && !release) return null;
+    if (section.renderer === 'atlas' && !approved && measurements.length === 0 && !release) return null;
     return (
       <Fragment>
         {section.key === 'about' && <div class="home-divider home-divider--about" aria-hidden="true"></div>}
@@ -86,9 +91,15 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
             </ul>
           )}
           {section.renderer === 'atlas' &&
-            (release ? <ReleaseAtlasHome release={release} /> : <AtlasHome entries={measurements} />)}
+            (approved ? (
+              <ApprovedAtlasBrowser surface="home" />
+            ) : release ? (
+              <ReleaseAtlasHome release={release} />
+            ) : (
+              <AtlasHome entries={measurements} />
+            ))}
           {section.renderer === 'preview' &&
-            (release && section.key === 'echo-by-view' ? (
+            (views && section.key === 'echo-by-view' ? (
               <p>
                 <a class="ux-button" href={withBase(base, 'echo-by-view/')}>
                   Open Echo by View · Educational preview

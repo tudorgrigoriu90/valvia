@@ -1,0 +1,115 @@
+{
+  "id": "ivc-collapse-estimated-rap",
+  "title": "IVC diameter, inspiratory collapse and RAP",
+  "params": [
+    "ivc-diameter",
+    "ivc-collapse",
+    "rap"
+  ],
+  "topics": [
+    "inferior-vena-cava-and-ra-pressure-estimation",
+    "pa-pressure-and-pvr-estimation",
+    "echo-probability-of-ph"
+  ],
+  "tech": "2D — M-mode",
+  "intro": "Pair the end-expiratory inferior vena cava diameter with its response to inspiration to estimate right atrial pressure (RAP).",
+  "art": [
+    {
+      "frame": "18A",
+      "vb": "6 0 1170 781",
+      "title": "IVC — end-expiration",
+      "note": "Measure inner diameter across a straight segment. Check the hepatic vein junction in the live sweep.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M524.16 399.92 L505.31 554.45M542.03 402.10 L506.29 397.74M523.17 556.63 L487.44 552.27\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M524.16 399.92 L505.31 554.45M542.03 402.10 L506.29 397.74M523.17 556.63 L487.44 552.27\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"410.43\" y=\"632.54\" width=\"251.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"536.0\" y=\"663.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">End-expiration</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"291.52\" y=\"405.32\" width=\"96.96\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"340.0\" y=\"439.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">IVC</text><rect x=\"808.40\" y=\"420.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"846.0\" y=\"454.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><path d=\"M694.00 274.00 L687.00 351.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M694.00 274.00 L687.00 351.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"687.00\" cy=\"351.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"600.62\" y=\"253.28\" width=\"186.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"694.0\" y=\"283.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RA junction</text><path d=\"M260.00 654.00 L505.31 554.45\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M260.00 654.00 L505.31 554.45\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"505.31\" cy=\"554.45\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"124.34\" y=\"633.28\" width=\"271.32\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"260.0\" y=\"663.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">Near-RA segment</text></g>",
+      "zoom": "166 152 846 584",
+      "id": "view-1"
+    },
+    {
+      "frame": "18B",
+      "vb": "6 0 1170 781",
+      "title": "IVC — inspiration",
+      "note": "Follow the same lumen through respiration. This orientation frame and the separate sniff trace illustrate different degrees of collapse.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M521.24 423.82 L506.85 541.78M539.11 426.00 L503.38 421.64M524.72 543.96 L488.99 539.60\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M521.24 423.82 L506.85 541.78M539.11 426.00 L503.38 421.64M524.72 543.96 L488.99 539.60\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"436.53\" y=\"632.54\" width=\"198.94\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"536.0\" y=\"663.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">Inspiration</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"291.52\" y=\"405.32\" width=\"96.96\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"340.0\" y=\"439.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">IVC</text><rect x=\"808.40\" y=\"420.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"846.0\" y=\"454.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><path d=\"M694.00 274.00 L687.00 351.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M694.00 274.00 L687.00 351.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"687.00\" cy=\"351.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"600.62\" y=\"253.28\" width=\"186.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"694.0\" y=\"283.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RA junction</text><path d=\"M260.00 654.00 L506.85 541.78\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M260.00 654.00 L506.85 541.78\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"506.85\" cy=\"541.78\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"124.34\" y=\"633.28\" width=\"271.32\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"260.0\" y=\"663.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">Near-RA segment</text></g>",
+      "zoom": "166 152 846 584",
+      "id": "view-2"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "From a subcostal long axis, follow the IVC into the right atrium. Select a straight segment 0.5–3 cm from the RA ostium, clear of the hepatic vein confluence."
+    ],
+    [
+      "Breathing",
+      "Record quiet respiration followed by a brief sniff. Keep the walls in view. Use 2D-guided M-mode only if the sampling line stays perpendicular through the same level."
+    ]
+  ],
+  "measure": [
+    "Measure across the lumen at end-expiration and again at minimum diameter during a sniff. Calculate the fall as a percentage of the end-expiratory diameter.",
+    "In spontaneously breathing adults, ≤21 mm with ≥50% sniff collapse supports 3 mmHg. A diameter >21 mm with <50% collapse supports 15 mmHg.",
+    "With discordant findings, assess hepatic venous flow and right-sided filling indices. Use 8 mmHg if still indeterminate. Refer to the detailed RAP pathway for exceptional marked venous congestion."
+  ],
+  "checks": [
+    "Watch for translation out of plane during the sniff. Separate quiet-breathing observations from a true sniff response.",
+    "Positive-pressure ventilation invalidates routine sniff-based classification. Pregnancy and athletic adaptation can affect size. Record uncertainty explicitly."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Right heart and pulmonary hypertension (2025, corrected)",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf#page=20",
+      "locator": "Section C and Table 4 — RAP, pp. 160–161"
+    }
+  ],
+  "signals": [
+    {
+      "name": "IVC collapse",
+      "bg": "<rect width=\"1180\" height=\"630\" fill=\"#091827\"/><rect y=\"100\" width=\"1180\" height=\"480\" fill=\"#03080e\"/><text x=\"40\" y=\"47\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#f3f8fc\">IVC calibre during respiration</text><text x=\"40\" y=\"80\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">Simulated M-mode   /   Time runs left to right   /   Depth increases downwards</text><image x=\"56\" y=\"132\" width=\"1024\" height=\"413\" xlink:href=\"@@asset:d83f8095275fbc89dd0ef7c44b86cefee22e292bdcab0882ebf7e7f92bc452ee.png@@\"/><text x=\"40\" y=\"612\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"18\" font-weight=\"500\" fill=\"#a9bed1\">SIMULATED   /   SPONTANEOUS BREATHING</text><text x=\"1135\" y=\"612\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#a9bed1\">Depth scale in mm</text><path d=\"M1080 142h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"149\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">30</text><path d=\"M1080 242h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"249\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">40</text><path d=\"M1080 342h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"349\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">50</text><path d=\"M1080 442h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"449\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">60</text><path d=\"M1080 542h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"549\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">70</text>",
+      "labels": "<rect x=\"283.76\" y=\"162.68\" width=\"224.48\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"396\" y=\"189.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">End-expiration</text><rect x=\"598.83\" y=\"191.68\" width=\"102.35\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"650\" y=\"218.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Sniff</text><rect x=\"783.47\" y=\"478.68\" width=\"143.06\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"855\" y=\"505.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Far wall</text><rect x=\"137.83\" y=\"319.68\" width=\"102.35\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"189\" y=\"346.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Lumen</text>",
+      "panels": [
+        {
+          "title": "Sniff response",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M426.00 235.00 L426.00 435.00M441.84 235.00 L410.16 235.00M441.84 435.00 L410.16 435.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M426.00 235.00 L426.00 435.00M441.84 235.00 L410.16 235.00M441.84 435.00 L410.16 435.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"467.82\" y=\"315.68\" width=\"102.35\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"519\" y=\"342.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">20 mm</text><path d=\"M617.00 311.00 L617.00 391.00M632.84 311.00 L601.16 311.00M632.84 391.00 L601.16 391.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M617.00 311.00 L617.00 391.00M632.84 311.00 L601.16 311.00M632.84 391.00 L601.16 391.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"665.61\" y=\"331.68\" width=\"88.78\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"710\" y=\"358.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">8 mm</text><rect x=\"742.75\" y=\"163.00\" width=\"214.50\" height=\"41.0\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"850\" y=\"191.75\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#ffda48\">60% collapse</text></g>",
+          "value": "20 mm → 8 mm  |  60% collapse  |  RAP ≈ 3 mmHg",
+          "note": "20 − 8 = 12 mm. Divide 12 by the 20 mm end-expiratory diameter. This example assumes adequate effort and spontaneous breathing.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "IVC collapse (%) = 100 × (Dexp − Dmin) / Dexp",
+  "code": "R07",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "IVC collapse / Sniff response",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "607066f1229b7bb9",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/#p-ivc-diameter",
+      "label": "Inferior vena cava & RA pressure estimation · Inferior vena cava diameter",
+      "topic": "inferior-vena-cava-and-ra-pressure-estimation",
+      "kind": "row"
+    },
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rap",
+      "label": "Estimation of PA pressures and PVR · Right atrial pressure (estimated)",
+      "topic": "pa-pressure-and-pvr-estimation",
+      "kind": "row"
+    },
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-ivc-diameter",
+      "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · Inferior vena cava diameter",
+      "topic": "echo-probability-of-ph",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/ivc-collapse-estimated-rap/"
+}

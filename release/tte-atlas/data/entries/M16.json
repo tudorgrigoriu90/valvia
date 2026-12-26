@@ -1,0 +1,63 @@
+{
+  "id": "tricuspid-annulus-2d-adult",
+  "code": "M16",
+  "title": "Tricuspid annular diameter and index",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "tv-annulus-09a",
+      "frame": "09A",
+      "title": "Tricuspid annulus · end-diastole",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "28 277 807 755",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M136.00 695.00 L405.00 700.00M136.33 677.00 L135.67 713.00M405.33 682.00 L404.67 718.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M136.00 695.00 L405.00 700.00M136.33 677.00 L135.67 713.00M405.33 682.00 L404.67 718.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"169.16\" y=\"759.54\" width=\"191.69\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"265.0\" y=\"790.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">TV annulus</text></g>",
+      "note": "Join the septal and lateral tricuspid leaflet attachments at end-diastole. This is the native annular span.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"154.05\" y=\"512.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"194.0\" y=\"549.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"620.05\" y=\"369.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"660.0\" y=\"406.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><rect x=\"208.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"248.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"624.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"664.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M220.00 794.00 L136.00 695.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M220.00 794.00 L136.00 695.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"136.00\" cy=\"695.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M220.00 794.00 L405.00 700.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M220.00 794.00 L405.00 700.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"129.85\" y=\"771.80\" width=\"180.30\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"220.0\" y=\"804.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text></g>"
+    }
+  ],
+  "intro": "The septal-to-lateral span estimates native tricuspid annular size in one end-diastolic frame. The indexed diameter accounts for body surface area.",
+  "acquire": [
+    [
+      "Plane",
+      "Select a native tricuspid valve in the apical four-chamber view at end-diastole. Identify the septal and lateral leaflet attachments."
+    ]
+  ],
+  "measure": [
+    "Select the two leaflet attachments. Keep the calipers on the hinges as you check the span from the septal side to the lateral side.",
+    "Keep the measured linear annular diameter separate from the BSA-indexed diameter. The latter expresses millimetres per square metre."
+  ],
+  "checks": [
+    "The saddle-shaped annulus is dynamic and incompletely characterised by one 2D span. Do not equate this measure with a regurgitation severity grade or procedural indication."
+  ],
+  "sources": [
+    {
+      "title": "ASE native regurgitation 2017",
+      "edition": "2017",
+      "locator": "TR §C.1.a, p.345; Figure 26",
+      "url": "https://doi.org/10.1016/j.echo.2017.01.007"
+    },
+    {
+      "title": "ASE native regurgitation 2017",
+      "edition": "2017",
+      "locator": "TR §C.1.a, p.345",
+      "url": "https://doi.org/10.1016/j.echo.2017.01.007"
+    },
+    {
+      "title": "ASE native regurgitation 2017",
+      "edition": "2017",
+      "locator": "TR §V.A–C, pp.345–346",
+      "url": "https://doi.org/10.1016/j.echo.2017.01.007"
+    }
+  ],
+  "revision": "e7df999134f923d3",
+  "panels": [],
+  "related": [],
+  "params": [
+    "tricuspid-annulus-index",
+    "tricuspid-annulus-diameter"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/tricuspid-annulus-2d-adult/"
+}

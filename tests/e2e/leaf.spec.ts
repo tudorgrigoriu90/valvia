@@ -15,7 +15,7 @@ test('renders the quantitative grading table with grade columns and parameter ro
     'Moderate (grade III)',
     'Severe (grade IV)',
   ]);
-  const eroa = table.getByRole('row', { name: /EROA/ });
+  const eroa = table.getByRole('row', { name: /^EROA\b/ });
   await expect(eroa.getByRole('cell')).toHaveText([/^< 0\.20/, /^0\.20–0\.29/, /^0\.30–0\.39/, /^≥ 0\.40/]);
   await expect(eroa.getByRole('rowheader')).toContainText('cm²');
 });
@@ -51,7 +51,10 @@ test('shows caveats as numbered footnotes linked from the values', async ({ page
   const section = page.locator('#quantitative-grading');
   const notes = section.getByRole('list', { name: 'Notes for Quantitative grading of chronic MR' });
   await expect(notes).toContainText('May be lower in secondary MR with an elliptical regurgitant orifice.');
-  const eroaSevere = section.getByRole('row', { name: /EROA/ }).getByRole('cell').nth(3);
+  const eroaSevere = section
+    .getByRole('row', { name: /^EROA\b/ })
+    .getByRole('cell')
+    .nth(3);
   const marker = eroaSevere.getByRole('link', { name: /Footnote \d/ });
   await marker.click();
   await expect(page).toHaveURL(/#quantitative-grading-fn-\d$/);

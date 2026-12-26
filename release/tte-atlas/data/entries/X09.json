@@ -1,0 +1,142 @@
+{
+  "id": "exercise-pressure",
+  "title": "Exercise — pulmonary pressure and flow",
+  "params": [],
+  "topics": [
+    "exercise-echo-in-ph",
+    "haemodynamic-definitions-of-ph",
+    "pa-pressure-and-pvr-estimation"
+  ],
+  "tech": "Stress Doppler",
+  "intro": "Pair pulmonary pressure estimates and forward output at the same workload. Inspect the response across stages.",
+  "acquire": [
+    [
+      "Stages",
+      "Use a serial exercise protocol. Save workload, heart rate, rhythm and body position. At each stage retain the TR CW envelope, LVOT PW, blood pressure and the method and assumptions of the pressure estimate."
+    ],
+    [
+      "Context",
+      "Acquire filling indices, valve findings and RV performance at comparable stages. Use the same validated approach to estimate mean PA pressure throughout."
+    ]
+  ],
+  "measure": [
+    "Calculate forward cardiac output from LVOT stroke volume and heart rate. Plot estimated mean PA pressure against output.",
+    "Output rises from 5 to 8 L/min in both examples. Estimated mPAP rises from 18 to 24 mmHg in the expected response and from 18 to 33 mmHg in the steep response. The illustrative slopes are 2.0 and 5.0 mmHg/(L/min). Fit all stages using the selected protocol.",
+    "Document an incomplete study when flow or pressure estimates fail. A TR peak alone does not provide mean PA pressure."
+  ],
+  "checks": [
+    "Exercise echo findings can suggest a haemodynamic pattern. Do not apply a catheterisation threshold to these estimates or classify disease from a single peak sPAP.",
+    "The steeper pattern warrants further assessment in context. Age and flow matter. Exercise pulmonary hypertension is defined haemodynamically using invasive measurements."
+  ],
+  "sources": [
+    {
+      "title": "ASE right heart & PH 2025",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf",
+      "locator": "Exercise haemodynamics and contractile reserve"
+    },
+    {
+      "title": "ESC/ERS PH 2022",
+      "url": "https://doi.org/10.1093/eurheartj/ehac237",
+      "locator": "Exercise haemodynamics"
+    }
+  ],
+  "art": [
+    {
+      "frame": "13B",
+      "title": "Tricuspid jet — RV-focused A4C",
+      "vb": "-90 -192 1075 1443",
+      "zoom": "39 457 531 531",
+      "marks": "<g class=\"flow\"><image x=\"238\" y=\"543\" width=\"116\" height=\"397\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:3bf099b37deac3dfdf39a0d9f72e8b34a8e2aac1b72c1e57e8666633ea724c56.png@@\"/><path d=\"M154.55 499.42A661.84 661.84 0 0 0 377.69 480.50L494.31 928.57A1124.84 1124.84 0 0 1 115.06 960.74Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M154.55 499.42A661.84 661.84 0 0 0 377.69 480.50L494.31 928.57A1124.84 1124.84 0 0 1 115.06 960.74Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M-39.18 547.00 L211.00 -160.00 L975.00 422.15\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"211\" cy=\"-160\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(278.00 630.00) rotate(-4.8477)\"><path d=\"M0 -792.836V-24 M0 24V391\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -792.836V-24 M0 24V391\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\"/><circle cx=\"0\" cy=\"0\" r=\"24\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.3\"/></g></g>",
+      "note": "The illustrated systolic jet runs into the right atrium. Use colour to align the full CW line with the actual jet and compare windows.",
+      "labels": "<g><rect x=\"165.27\" y=\"300.48\" width=\"55.46\" height=\"41.04\" rx=\"8.64\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"193\" y=\"330.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#fafcff\">RV</text></g><g><rect x=\"215.19\" y=\"1007.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"246\" y=\"1040.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">RA</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "10B",
+      "title": "LVOT — A5C",
+      "vb": "-33 -98 1085 1323",
+      "zoom": "99 418 629 629",
+      "marks": "<g class=\"flow\"><image x=\"267\" y=\"508\" width=\"344\" height=\"424\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:b730fb14fdabcd6afa2ed47d8b834e0d6f90068a15097a08bf553fbec03f30b7.png@@\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M-23.00 150.11 L985.00 -66.00 L991.29 551.25\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"985\" cy=\"-66\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(482.34 661.00) rotate(34.6606)\"><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g></g>",
+      "note": "Centre the PW gate in the outflow tract just before the aortic valve. Check for a narrow envelope before tracing.",
+      "labels": "<g><rect x=\"566.19\" y=\"292.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"597\" y=\"325.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LV</text></g><g><rect x=\"709.19\" y=\"956.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"740\" y=\"989.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LA</text></g><g><rect x=\"212.30\" y=\"892.24\" width=\"53.40\" height=\"39.52\" rx=\"8.32\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"239\" y=\"920.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#fafcff\">Ao</text></g>",
+      "id": "view-2"
+    },
+    {
+      "id": "view-3",
+      "frame": "23B",
+      "title": "PLAX — LVOT diameter",
+      "vb": "-75 85 1252 971",
+      "zoom": "62 179 708 559",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"388.53\" y=\"421.82\" width=\"170.00\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"473.53\" y=\"458.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">LVOT</text></g>",
+      "note": "Annular-level example. Measure inner edge to inner edge, parallel to the valve plane in mid-systole. Check the PW sampling level separately.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"96.21\" y=\"487.22\" width=\"115.01\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"153.71\" y=\"520.7\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"289.10\" cy=\"389.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"325.36\" cy=\"575.61\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"397.14\" y=\"423.74\" width=\"132.00\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"463.14\" y=\"456.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">Hinges</text></g>"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Exercise",
+      "bg": "<rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#03080e\" fill-opacity=\"1\"/><rect x=\"0\" y=\"0\" width=\"1180\" height=\"100\" rx=\"0\" fill=\"#091827\" fill-opacity=\"1\"/><text x=\"38.00\" y=\"45.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"670\" fill=\"#f3f8fc\">Pulmonary pressure vs flow</text><text x=\"38.00\" y=\"78.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">Exercise   /   Same output at each stage</text><text x=\"1140.00\" y=\"58.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"620\" fill=\"#67dbc2\">Estimated mPAP</text><rect x=\"0\" y=\"580\" width=\"1180\" height=\"50\" rx=\"0\" fill=\"#091827\" fill-opacity=\"1\"/><text x=\"38.00\" y=\"612.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#b0c9d8\">Paired simulated studies   /   Echo estimates only</text><text x=\"105.00\" y=\"482.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">15</text><path d=\"M126.00 475.00L882.00 475.00\" stroke=\"#284054\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"105.00\" y=\"402.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">20</text><path d=\"M126.00 395.00L882.00 395.00\" stroke=\"#284054\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"105.00\" y=\"322.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">25</text><path d=\"M126.00 315.00L882.00 315.00\" stroke=\"#284054\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"105.00\" y=\"242.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">30</text><path d=\"M126.00 235.00L882.00 235.00\" stroke=\"#284054\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"105.00\" y=\"162.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">35</text><path d=\"M126.00 155.00L882.00 155.00\" stroke=\"#284054\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"55.00\" y=\"133.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"18\" font-weight=\"500\" fill=\"#b0c9d8\">mmHg</text><text x=\"490.00\" y=\"560.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#b0c9d8\">Cardiac output (L/min)</text><text x=\"155.00\" y=\"523.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#b0c9d8\">5</text><text x=\"381.00\" y=\"523.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#b0c9d8\">6</text><text x=\"607.00\" y=\"523.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#b0c9d8\">7</text><text x=\"833.00\" y=\"523.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#b0c9d8\">8</text><path d=\"M155.00 427.00L833.00 331.00\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><text x=\"907.00\" y=\"338.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#67dbc2\">Expected rise</text><circle cx=\"155\" cy=\"427\" r=\"8\" fill=\"#67dbc2\" fill-opacity=\"1\"/><circle cx=\"155\" cy=\"427\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"381\" cy=\"395\" r=\"8\" fill=\"#67dbc2\" fill-opacity=\"1\"/><circle cx=\"381\" cy=\"395\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"607\" cy=\"363\" r=\"8\" fill=\"#67dbc2\" fill-opacity=\"1\"/><circle cx=\"607\" cy=\"363\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"833\" cy=\"331\" r=\"8\" fill=\"#67dbc2\" fill-opacity=\"1\"/><circle cx=\"833\" cy=\"331\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><path d=\"M155.00 427.00L833.00 187.00\" stroke=\"#ffac7e\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"11 8\"/><text x=\"907.00\" y=\"194.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#ffac7e\">Steep rise</text><circle cx=\"155\" cy=\"427\" r=\"8\" fill=\"#ffac7e\" fill-opacity=\"1\"/><circle cx=\"155\" cy=\"427\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"381\" cy=\"347\" r=\"8\" fill=\"#ffac7e\" fill-opacity=\"1\"/><circle cx=\"381\" cy=\"347\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"607\" cy=\"267\" r=\"8\" fill=\"#ffac7e\" fill-opacity=\"1\"/><circle cx=\"607\" cy=\"267\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/><circle cx=\"833\" cy=\"187\" r=\"8\" fill=\"#ffac7e\" fill-opacity=\"1\"/><circle cx=\"833\" cy=\"187\" r=\"3\" fill=\"#06121e\" fill-opacity=\"1\"/>",
+      "labels": "<text x=\"155.00\" y=\"403.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#f3f8fc\">Rest</text><text x=\"381.00\" y=\"323.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#f3f8fc\">Stage 1</text><text x=\"607.00\" y=\"243.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#f3f8fc\">Stage 2</text><text x=\"833.00\" y=\"163.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#f3f8fc\">Peak</text>",
+      "panels": [
+        {
+          "title": "Expected rise",
+          "marks": "<path d=\"M155 427 H833 V331\" stroke=\"#ffe335\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"6 5\"/><rect x=\"448.79\" y=\"438.99\" width=\"98.42\" height=\"28.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"498.00\" y=\"459.70\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#ffe335\">+3 L/min</text><rect x=\"910.70\" y=\"363.20\" width=\"92.60\" height=\"30.00\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"957.00\" y=\"385.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#ffe335\">+6 mmHg</text><path d=\"M144.00 427.00h22M155.00 416.00v22\" stroke=\"#06121e\" stroke-width=\"7.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M144.00 427.00h22M155.00 416.00v22\" stroke=\"#ffe335\" stroke-width=\"3.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M822.00 331.00h22M833.00 320.00v22\" stroke=\"#06121e\" stroke-width=\"7.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M822.00 331.00h22M833.00 320.00v22\" stroke=\"#ffe335\" stroke-width=\"3.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/>",
+          "value": "24 − 18 = 6 mmHg over 3 L/min → 2.0 mmHg/(L/min)",
+          "note": "In this linear example estimated mean PA pressure rises from 18 to 24 mmHg at the same change in output. Compare the two lines at the same flow.",
+          "id": "panel-1"
+        },
+        {
+          "title": "Steep rise",
+          "marks": "<path d=\"M155 427 H833 V187\" stroke=\"#ffe335\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"6 5\"/><rect x=\"448.79\" y=\"438.99\" width=\"98.42\" height=\"28.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"498.00\" y=\"459.70\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"650\" fill=\"#ffe335\">+3 L/min</text><rect x=\"905.20\" y=\"291.20\" width=\"103.60\" height=\"30.00\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"957.00\" y=\"313.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#ffe335\">+15 mmHg</text><path d=\"M144.00 427.00h22M155.00 416.00v22\" stroke=\"#06121e\" stroke-width=\"7.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M144.00 427.00h22M155.00 416.00v22\" stroke=\"#ffe335\" stroke-width=\"3.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M822.00 187.00h22M833.00 176.00v22\" stroke=\"#06121e\" stroke-width=\"7.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M822.00 187.00h22M833.00 176.00v22\" stroke=\"#ffe335\" stroke-width=\"3.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/>",
+          "value": "33 − 18 = 15 mmHg over 3 L/min → 5.0 mmHg/(L/min)",
+          "note": "In this linear example estimated mean PA pressure rises from 18 to 33 mmHg at the same change in output. Compare the two lines at the same flow.",
+          "id": "panel-2"
+        }
+      ]
+    }
+  ],
+  "formula": "Pressure–flow slope = ΔmPAP / Δcardiac output",
+  "population": "Adult TTE",
+  "code": "X09",
+  "panels": [
+    {
+      "title": "Exercise / Expected rise",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    },
+    {
+      "title": "Exercise / Steep rise",
+      "id": "panel-2",
+      "plot": 0,
+      "panel": 1
+    }
+  ],
+  "revision": "00efb06e101fc271",
+  "related": [
+    "F01",
+    "R11",
+    "X07"
+  ],
+  "references": [
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/exercise-echo-in-ph/",
+      "label": "Exercise echo in PH",
+      "topic": "exercise-echo-in-ph",
+      "kind": "topic"
+    },
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/haemodynamic-definitions-of-ph/",
+      "label": "Haemodynamic definitions of PH (context for echo findings)",
+      "topic": "haemodynamic-definitions-of-ph",
+      "kind": "topic"
+    },
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+      "label": "Estimation of PA pressures and PVR",
+      "topic": "pa-pressure-and-pvr-estimation",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/exercise-pressure/"
+}

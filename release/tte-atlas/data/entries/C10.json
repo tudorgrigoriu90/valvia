@@ -1,0 +1,125 @@
+{
+  "id": "asd-diameter-rims",
+  "title": "Secundum ASD — diameter and rims",
+  "params": [
+    "asd-diameter",
+    "atrial-septal-rim"
+  ],
+  "topics": [
+    "atrial-septal-defect",
+    "achd-asd-papvc"
+  ],
+  "tech": "2D + colour",
+  "intro": "Determine true defect dimensions, then describe the surrounding tissue when an isolated secundum ASD is established.",
+  "acquire": [
+    [
+      "Anatomy",
+      "Identify the fossa ovalis, both caval connections, pulmonary venous drainage and AV junction. Define the defect type, number and shunt direction first."
+    ],
+    [
+      "Views",
+      "Sweep the subcostal septum in orthogonal planes. Add parasternal short-axis and right parasternal sagittal views where informative. Check a suspected gap with colour."
+    ],
+    [
+      "Timing",
+      "Review the full cine for the maximum opening and document phase. In a dynamic defect retain both maximum and minimum dimensions."
+    ]
+  ],
+  "measure": [
+    "Measure the true grey-scale gap from tissue edge to tissue edge. Record the longest diameter and its orthogonal counterpart in mm. Document additional fenestrations separately.",
+    "For a confirmed isolated secundum defect with normal pulmonary venous connections, measure the shortest visible tissue bridge towards each landmark in the appropriate plane.",
+    "Report the aortic, AV valve, SVC, IVC, posterior and right upper pulmonary vein rims separately. Mark each unvisualised rim as unassessed."
+  ],
+  "checks": [
+    "A beam parallel to thin septal tissue can create dropout. Colour blooming can exaggerate defect size. An apical view alone is insufficient.",
+    "TTE often cannot define the full rims in adults. Incomplete anatomy requires further specialist imaging. These measurements do not establish device suitability or operability."
+  ],
+  "sources": [
+    {
+      "title": "ASE / SCAI — ASD and PFO, 2015",
+      "url": "https://doi.org/10.1016/j.echo.2015.05.015",
+      "locator": "Rim definitions, TTE windows and assessment of ASD dimensions"
+    },
+    {
+      "title": "Echocardiographic assessment of left-to-right shunts, 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840804/",
+      "locator": "Atrial septal defects and pulmonary venous connections"
+    }
+  ],
+  "art": [
+    {
+      "frame": "33A",
+      "title": "Secundum defect — example",
+      "vb": "50 210 785 935",
+      "zoom": "139 366 609 642",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(422 708) rotate(-26) scale(1)\"><rect x=\"-55\" y=\"-26\" width=\"110\" height=\"52\" rx=\"5\" fill=\"#1b384a\" opacity=\"1\"/><path d=\"M-80 2 H-55 M55 0 H81\" fill=\"none\" stroke=\"#e9917d\" stroke-width=\"19\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g transform=\"translate(422 708) rotate(-26) scale(1)\"><path d=\"M-55.00 0.00 L55.00 0.00M-55.00 -16.20 L-55.00 16.20M55.00 -16.20 L55.00 16.20\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-55.00 0.00 L55.00 0.00M-55.00 -16.20 L-55.00 16.20M55.00 -16.20 L55.00 16.20\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"317.04\" y=\"623.24\" width=\"127.92\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"381.0\" y=\"649.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Diameter</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(422 708) rotate(-26) scale(1)\"><rect x=\"-55\" y=\"-26\" width=\"110\" height=\"52\" rx=\"5\" fill=\"#1b384a\" opacity=\"1\"/><path d=\"M-80 2 H-55 M55 0 H81\" fill=\"none\" stroke=\"#e9917d\" stroke-width=\"19\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"346.27\" y=\"479.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"378.0\" y=\"508.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"488.27\" y=\"886.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"520.0\" y=\"915.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M639.00 776.00 L429.00 708.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M639.00 776.00 L429.00 708.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"429.00\" cy=\"708.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"587.38\" y=\"757.50\" width=\"103.25\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"639.0\" y=\"784.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Defect</text></g>",
+      "note": "An illustrative gap is superimposed at the fossa. Use grey-scale tissue edges for size. Sweep through the septum to verify that the gap persists.",
+      "id": "view-1"
+    },
+    {
+      "frame": "44A",
+      "title": "Right parasternal — caval plane",
+      "vb": "66 35 1110 737",
+      "zoom": "192 63 858 666",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M470 446 Q507 363 596 364 Q646 363 675 356\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M470 446 Q507 363 596 364 Q646 363 675 356\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M530.00 250.00 L581.00 379.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M530.00 250.00 L581.00 379.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"581.00\" cy=\"379.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"479.40\" y=\"232.98\" width=\"101.20\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"530.0\" y=\"257.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Septum</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"482.27\" y=\"228.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"514.0\" y=\"257.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"572.27\" y=\"475.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"604.0\" y=\"504.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M904.00 449.00 L829.00 429.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M904.00 449.00 L829.00 429.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"829.00\" cy=\"429.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"808.74\" y=\"432.72\" width=\"190.52\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"904.0\" y=\"456.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Pulmonary vein</text></g>",
+      "note": "Follow both caval connections to the RA. Check pulmonary venous drainage and the superior septal margin. An intact fossa cannot exclude a sinus venosus defect.",
+      "id": "view-2"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Edges and adjacent structures",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">One defect / multiple sections</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">GREY SCALE  /  SCHEMATIC</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"34\" y=\"105\" width=\"532\" height=\"354\" rx=\"20\" fill=\"#163347\" opacity=\"1\"/><text x=\"300\" y=\"156\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">Caval</text><path d=\"M103 215 V339 M497 215 V339\" fill=\"none\" stroke=\"#bc695f\" stroke-width=\"25\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M103 273 H222 M378 273 H497\" fill=\"none\" stroke=\"#eea180\" stroke-width=\"21\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"110\" y=\"191\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">IVC</text><text x=\"477\" y=\"191\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">SVC</text><rect x=\"615\" y=\"105\" width=\"532\" height=\"354\" rx=\"20\" fill=\"#163347\" opacity=\"1\"/><text x=\"881\" y=\"156\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">Aortoposterior</text><path d=\"M684 215 V339 M1078 215 V339\" fill=\"none\" stroke=\"#bc695f\" stroke-width=\"25\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M684 273 H803 M959 273 H1078\" fill=\"none\" stroke=\"#eea180\" stroke-width=\"21\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"691\" y=\"191\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">Aorta</text><text x=\"1058\" y=\"191\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">Posterior</text><text x=\"588\" y=\"526\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">Further sweeps to the right upper pulmonary vein and AV valves</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M300.00 202.00 L300.00 273.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M300.00 202.00 L300.00 273.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"300.00\" cy=\"273.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"254.57\" y=\"185.72\" width=\"90.86\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"300.0\" y=\"209.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Defect</text><path d=\"M881.00 202.00 L881.00 273.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M881.00 202.00 L881.00 273.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"881.00\" cy=\"273.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"835.57\" y=\"185.72\" width=\"90.86\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"881.0\" y=\"209.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Defect</text></g>",
+      "panels": [
+        {
+          "title": "Defect and rims",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M222.00 273.00 L378.00 273.00M222.00 257.70 L222.00 288.30M378.00 257.70 L378.00 288.30\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.844999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M222.00 273.00 L378.00 273.00M222.00 257.70 L222.00 288.30M378.00 257.70 L378.00 288.30\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.845\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M115.00 329.00 L222.00 329.00M115.00 316.58 L115.00 341.42M222.00 316.58 L222.00 341.42\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M115.00 329.00 L222.00 329.00M115.00 316.58 L115.00 341.42M222.00 316.58 L222.00 341.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M378.00 329.00 L485.00 329.00M378.00 316.58 L378.00 341.42M485.00 316.58 L485.00 341.42\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M378.00 329.00 L485.00 329.00M378.00 316.58 L378.00 341.42M485.00 316.58 L485.00 341.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M222.00 276.00 L222.00 348.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"6.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M222.00 276.00 L222.00 348.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M378.00 276.00 L378.00 348.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"6.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M378.00 276.00 L378.00 348.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><rect x=\"241.37\" y=\"364.72\" width=\"117.26\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"300.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Diameter</text><rect x=\"130.40\" y=\"364.72\" width=\"57.20\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"159.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Rim</text><rect x=\"412.40\" y=\"364.72\" width=\"57.20\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"441.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Rim</text><path d=\"M803.00 273.00 L959.00 273.00M803.00 257.70 L803.00 288.30M959.00 257.70 L959.00 288.30\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.844999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M803.00 273.00 L959.00 273.00M803.00 257.70 L803.00 288.30M959.00 257.70 L959.00 288.30\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.845\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M696.00 329.00 L803.00 329.00M696.00 316.58 L696.00 341.42M803.00 316.58 L803.00 341.42\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M696.00 329.00 L803.00 329.00M696.00 316.58 L696.00 341.42M803.00 316.58 L803.00 341.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M959.00 329.00 L1066.00 329.00M959.00 316.58 L959.00 341.42M1066.00 316.58 L1066.00 341.42\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M959.00 329.00 L1066.00 329.00M959.00 316.58 L959.00 341.42M1066.00 316.58 L1066.00 341.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M803.00 276.00 L803.00 348.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"6.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M803.00 276.00 L803.00 348.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M959.00 276.00 L959.00 348.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"6.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M959.00 276.00 L959.00 348.00\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><rect x=\"822.37\" y=\"364.72\" width=\"117.26\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"881.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Diameter</text><rect x=\"711.40\" y=\"364.72\" width=\"57.20\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"740.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Rim</text><rect x=\"993.40\" y=\"364.72\" width=\"57.20\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"1022.0\" y=\"388.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">Rim</text></g>",
+          "value": "Two representative sections",
+          "note": "Measure tissue from each defect edge to its adjacent structure. The diagram separates the rim calipers vertically for clarity. Axes are schematic.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "code": "C10",
+  "formula": "",
+  "population": "Congenital TTE",
+  "panels": [
+    {
+      "title": "Edges and adjacent structures / Defect and rims",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "e932579b4ff93d52",
+  "related": [
+    "C13",
+    "C11"
+  ],
+  "references": [
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-asd-diameter",
+      "label": "Atrial septal defect · Atrial septal defect diameter",
+      "topic": "atrial-septal-defect",
+      "kind": "row"
+    },
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-atrial-septal-rim",
+      "label": "Atrial septal defect · Atrial septal defect rim length",
+      "topic": "atrial-septal-defect",
+      "kind": "row"
+    },
+    {
+      "href": "/adult-congenital-heart-disease/achd-asd-papvc/",
+      "label": "ASD and partial anomalous pulmonary venous connection",
+      "topic": "achd-asd-papvc",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/asd-diameter-rims/"
+}

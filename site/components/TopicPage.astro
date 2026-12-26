@@ -20,6 +20,7 @@ import ThresholdList from './ThresholdList.astro';
 import CategoryIcon from './CategoryIcon.astro';
 import CoverageBadge from './CoverageBadge.astro';
 import TopicList from './TopicList.astro';
+import AtlasReturnLinks from './AtlasReturnLinks.astro';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../../core/site/base-path';
 import { parameterAnchor, parameterAnchorBlocks, rowAnchors } from '../../core/navigation/anchors';
@@ -520,6 +521,7 @@ const reference = {
         />
       </nav>
     )}
+    <AtlasReturnLinks topic={topic.id} />
     {related.length > 0 && pointers.length === 0 && (
       <nav class="see-also" aria-labelledby="see-also-heading">
         <h2 id="see-also-heading">Related references</h2>

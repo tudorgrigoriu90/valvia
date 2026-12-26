@@ -1,0 +1,118 @@
+{
+  "id": "rv-indexed-diameters",
+  "title": "RV basal and mid-cavity diameter indices",
+  "params": [
+    "rv-basal-diameter-index",
+    "rv-mid-diameter-index"
+  ],
+  "topics": [
+    "rv-dimensions",
+    "tr-intervention-thresholds"
+  ],
+  "tech": "2D — indexed",
+  "intro": "Index two internal RV diameters to body surface area (BSA). The two Valvia reference rows use different length units.",
+  "art": [
+    {
+      "frame": "13A",
+      "title": "RV basal diameter — end-diastole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 731 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M122.00 695.00 L405.00 700.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M122.00 695.00 L405.00 700.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M78.55 632.22 L396.66 637.84M78.87 614.23 L78.23 650.22M396.98 619.85 L396.35 655.84\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M78.55 632.22 L396.66 637.84M78.87 614.23 L78.23 650.22M396.98 619.85 L396.35 655.84\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"135.95\" y=\"590.10\" width=\"106.40\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"189.15\" y=\"620.34\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#45F5DC\">Basal</text></g>",
+      "note": "Keep the basal calipers just ventricular to the tricuspid annulus and parallel to the dashed annular line.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"244.14\" cy=\"233.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"138.07\" cy=\"777.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"411.49\" cy=\"704.15\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"199.03\" y=\"805.53\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"283.17\" y=\"835.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"46.27\" cy=\"584.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text><path d=\"M470.47 478.13 L373.43 556.93\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M470.47 478.13 L373.43 556.93\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"373.43\" cy=\"556.93\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"406.67\" y=\"456.67\" width=\"127.60\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"470.47\" y=\"487.99\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "13A",
+      "title": "RV mid-cavity diameter — end-diastole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 731 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M122.00 695.00 L405.00 700.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M122.00 695.00 L405.00 700.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M374.00 201.00 L263.50 697.50\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M374.00 201.00 L263.50 697.50\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M98.40 445.36 L373.69 450.22M98.72 427.36 L98.08 463.35M374.01 432.22 L373.38 468.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M98.40 445.36 L373.69 450.22M98.72 427.36 L98.08 463.35M374.01 432.22 L373.38 468.22\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"167.95\" y=\"589.26\" width=\"77.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"206.59\" y=\"619.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#45F5DC\">Mid</text></g>",
+      "note": "Find the midpoint of the dashed longitudinal axis. Keep the span parallel to the tricuspid annular plane.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"244.14\" cy=\"233.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"138.07\" cy=\"777.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"411.49\" cy=\"704.15\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"199.03\" y=\"805.53\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"283.17\" y=\"835.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"46.27\" cy=\"584.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text><path d=\"M470.47 478.13 L373.43 556.93\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M470.47 478.13 L373.43 556.93\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"373.43\" cy=\"556.93\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"406.67\" y=\"456.67\" width=\"127.60\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"470.47\" y=\"487.99\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text></g>",
+      "id": "view-2"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "Open the RV-focused apical four-chamber view. Optimise the basal width while holding the true RV apex in plane."
+    ],
+    [
+      "Frame",
+      "Freeze at end-diastole with both tricuspid hinges, free wall and septum visible. Record BSA in m²."
+    ]
+  ],
+  "measure": [
+    "For RVD1, measure the inner span just apical to the annulus, parallel to its plane. Use cm for the ASE basal index.",
+    "For RVD2, measure halfway between the annular midpoint and apex, again parallel to the annulus. Use mm for the Valvia TR mid-cavity index.",
+    "Divide each original length by the same BSA. Preserve the unindexed diameters and their units."
+  ],
+  "checks": [
+    "Converting 3.2 cm to 32 mm changes the numeric index tenfold. Check the units before looking up a limit.",
+    "A mid-cavity index in a TR pathway has a different anatomical level and context from the basal index."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Right heart and pulmonary hypertension (2025, corrected)",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf#page=8",
+      "locator": "Tables 1–2 — RV linear dimensions, pp. 145 and 148"
+    },
+    {
+      "title": "Muraru et al. — Atrial secondary tricuspid regurgitation (2024)",
+      "url": "https://academic.oup.com/eurheartj/article/45/11/895/7619331",
+      "locator": "RV geometry and indexed midventricular diameter"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Index the correct RV span",
+      "bg": "<rect width=\"1180\" height=\"630\" fill=\"#091827\"/><rect y=\"100\" width=\"1180\" height=\"480\" fill=\"#03080e\"/><text x=\"40\" y=\"47\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#f3f8fc\">Index the correct RV span</text><text x=\"40\" y=\"80\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">RV-focused A4C   /   End-diastole   /   BSA 1.80 m²</text><text x=\"40\" y=\"611\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"17\" font-weight=\"500\" fill=\"#a9bed1\">SIMULATED EXAMPLE    /    VALUES INDEPENDENT OF ANATOMY SCALE</text><rect x=\"36\" y=\"120\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"156\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">Basal diameter</text><text x=\"65\" y=\"192\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">3.6 cm ÷ 1.80 m²</text><rect x=\"36\" y=\"224\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"260\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">Mid-cavity diameter</text><text x=\"65\" y=\"296\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">32 mm ÷ 1.80 m²</text>",
+      "labels": "<text x=\"1115\" y=\"178\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">RVD1 index in cm/m²</text><text x=\"1115\" y=\"282\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">RVD2 index in mm/m²</text>",
+      "panels": [
+        {
+          "title": "Worked example",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"1115\" y=\"179\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">2.00 cm/m²</text><text x=\"1115\" y=\"283\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">17.8 mm/m²</text></g>",
+          "value": "2.00 cm/m²  |  17.8 mm/m²",
+          "note": "These simulated lengths demonstrate the reference unit difference.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "Indexed diameter = measured diameter / BSA",
+  "code": "R01",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Index the correct RV span / Worked example",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "71c2cff937399edc",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-basal-diameter-index",
+      "label": "RV dimensions · RV basal diameter indexed to BSA",
+      "topic": "rv-dimensions",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-basal-diameter-index",
+      "label": "TR intervention thresholds, incl. at time of left-sided surgery (annulus size) · RV basal diameter indexed to BSA",
+      "topic": "tr-intervention-thresholds",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-mid-diameter-index",
+      "label": "TR intervention thresholds, incl. at time of left-sided surgery (annulus size) · RV mid-cavity diameter index",
+      "topic": "tr-intervention-thresholds",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/rv-indexed-diameters/"
+}

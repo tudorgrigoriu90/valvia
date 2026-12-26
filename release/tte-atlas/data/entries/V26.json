@@ -1,0 +1,103 @@
+{
+  "id": "pr-volume",
+  "title": "Pulmonary regurgitation — volume and fraction",
+  "params": [
+    "regurgitant-fraction"
+  ],
+  "topics": [
+    "pulmonary-regurgitation-grading"
+  ],
+  "tech": "Volume + PW",
+  "intro": "Compare matched stroke volumes in isolated PR. The difference estimates the amount returning per beat.",
+  "acquire": [
+    [
+      "Total flow",
+      "Measure the RVOT just below the pulmonary valve in early ejection from PSAX. Pair the diameter with PW VTI at the same level."
+    ],
+    [
+      "Reference flow",
+      "Obtain LVOT diameter and matched PW VTI for systemic forward volume."
+    ],
+    [
+      "Matching",
+      "Use representative beats with similar cycle lengths, rhythm and loading. Exclude shunts and interfering valve disease before subtraction."
+    ]
+  ],
+  "measure": [
+    "For each outflow site, use the internal diameter in cm and the integrated forward PW envelope in cm. Calculate stroke volume as π × (diameter / 2)² × VTI.",
+    "Subtract forward aortic volume from forward pulmonary volume in isolated PR.",
+    "Divide the difference by the total stroke volume in the top row and multiply by 100. Report both component volumes and the method."
+  ],
+  "checks": [
+    "This echo estimate has limited validation. Significant AR, a shunt, a patched RVOT or an uncertain diameter makes it unsuitable for precise quantification.",
+    "The difference compounds the errors of both inputs. Recheck a negative or physiologically implausible result. Do not convert an uncertain difference into a severity grade."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Native valvular regurgitation, 2017",
+      "url": "https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf",
+      "locator": "Quantitative Doppler, stroke-volume difference and pulmonary regurgitation"
+    }
+  ],
+  "art": [
+    {
+      "frame": "05B",
+      "title": "RVOT — PSAX",
+      "vb": "84 -189 699 983",
+      "zoom": "295 156 548 548",
+      "marks": "<g class=\"flow\"><image x=\"416\" y=\"246\" width=\"195\" height=\"358\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:b43e2ff95c770f80789c34609f33a7409dab0471d7e63ea57c77c65d2f2d44d9.png@@\"/><path d=\"M342.84 270.99A439.03 439.03 0 0 0 526.73 179.71L796.89 502.59A860.03 860.03 0 0 1 436.65 681.40Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M342.84 270.99A439.03 439.03 0 0 0 526.73 179.71L796.89 502.59A860.03 860.03 0 0 1 436.65 681.40Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M129.14 382.60 L245.00 -157.00 L773.00 375.48\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"245\" cy=\"-157\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(486.00 328.00) rotate(-26.4231)\"><path d=\"M0 -541.577V323\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -541.577V323\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.0h34M-17 9.0h34\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.0h34M-17 9.0h34\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g></g>",
+      "note": "Centre the gate in the RVOT just proximal to the pulmonary valve. Use the window with the best alignment.",
+      "labels": "<g><rect x=\"261.61\" y=\"166.48\" width=\"88.78\" height=\"41.04\" rx=\"8.64\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"306\" y=\"196.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#fafcff\">RVOT</text></g><g><rect x=\"508.19\" y=\"663.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"539\" y=\"696.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">PA</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "10B",
+      "title": "LVOT — A5C",
+      "vb": "-33 -98 1085 1323",
+      "zoom": "99 418 629 629",
+      "marks": "<g class=\"flow\"><image x=\"267\" y=\"508\" width=\"344\" height=\"424\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:b730fb14fdabcd6afa2ed47d8b834e0d6f90068a15097a08bf553fbec03f30b7.png@@\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M-23.00 150.11 L985.00 -66.00 L991.29 551.25\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"985\" cy=\"-66\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(482.34 661.00) rotate(34.6606)\"><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g></g>",
+      "note": "Centre the PW gate in the outflow tract just before the aortic valve. Check for a narrow envelope before tracing.",
+      "labels": "<g><rect x=\"566.19\" y=\"292.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"597\" y=\"325.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LV</text></g><g><rect x=\"709.19\" y=\"956.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"740\" y=\"989.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LA</text></g><g><rect x=\"212.30\" y=\"892.24\" width=\"53.40\" height=\"39.52\" rx=\"8.32\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"239\" y=\"920.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#fafcff\">Ao</text></g>",
+      "id": "view-2"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Paired stroke volumes",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">PR / Volume balance</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">ONE BEAT  /  EXAMPLE</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"106\" width=\"1126\" height=\"493\" rx=\"20\" fill=\"#0c2539\" opacity=\"1\"/><text x=\"66\" y=\"157\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">RVOT forward stroke volume</text><text x=\"66\" y=\"201\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">π × (2.70 cm / 2)² × 17.9 cm</text><text x=\"1106\" y=\"193\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">102.5 mL</text><text x=\"66\" y=\"269\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">LVOT forward stroke volume</text><text x=\"66\" y=\"313\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">π × (2.00 cm / 2)² × 22.0 cm</text><text x=\"1106\" y=\"305\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">69.1 mL</text><rect x=\"63\" y=\"362\" width=\"1055\" height=\"65\" rx=\"8\" fill=\"#614a49\" opacity=\"1\"/><rect x=\"63\" y=\"362\" width=\"711.4666911894304\" height=\"65\" rx=\"8\" fill=\"#1c6974\" opacity=\"1\"/></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"418.39615758941216\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Effective</text><text x=\"946.3961575894123\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Returned</text></g>",
+      "panels": [
+        {
+          "title": "Volume and fraction",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"418.39615758941216\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Effective</text><text x=\"946.3961575894123\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Returned</text><rect x=\"61\" y=\"462\" width=\"1058\" height=\"58\" rx=\"11\" fill=\"#113045\" opacity=\"1\"/><text x=\"81\" y=\"500\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#F4FFFF\">Regurgitant volume</text><text x=\"1099\" y=\"500\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">33.4 mL</text><rect x=\"61\" y=\"526\" width=\"1058\" height=\"58\" rx=\"11\" fill=\"#113045\" opacity=\"1\"/><text x=\"81\" y=\"564\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#F4FFFF\">Regurgitant fraction</text><text x=\"1099\" y=\"564\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">32.6%</text></g>",
+          "value": "102.5 − 69.1 ≈ 33.4 mL  |  RF 32.6%",
+          "note": "Calculations retain unrounded values. The length of each coloured segment represents its fraction of total stroke volume.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "RVol = total SV − effective SV\nRF = 100 × RVol / total SV",
+  "code": "V26",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Paired stroke volumes / Volume and fraction",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "3d8bfa595c0356fd",
+  "related": [],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-regurgitant-fraction",
+      "label": "Pulmonary regurgitation: grading · Regurgitant fraction",
+      "topic": "pulmonary-regurgitation-grading",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/pr-volume/"
+}

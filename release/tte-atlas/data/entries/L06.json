@@ -1,0 +1,89 @@
+{
+  "id": "compacted",
+  "title": "Hypertrabeculation — compacted layer",
+  "params": [
+    "compacted-layer-thickness"
+  ],
+  "topics": [
+    "lv-hypertrabeculation",
+    "athletes-heart-vs-cardiomyopathy"
+  ],
+  "tech": "2D + colour",
+  "intro": "Describe the compact outer layer and the recesses separately. Preserve the phase used by the source protocol.",
+  "acquire": [
+    [
+      "Sweep",
+      "Optimise non-foreshortened apical views and short-axis sections. Follow the interface through the cycle and use colour to assess communication with the cavity when visible."
+    ]
+  ],
+  "measure": [
+    "Identify the epicardial boundary and base of the recesses. Measure the compact component perpendicular to the wall in the documented phase.",
+    "Record segment, view, phase and image quality. If the interface is ambiguous, leave thickness unreported."
+  ],
+  "checks": [
+    "The end-diastolic caliper is a teaching example. Apply the phase specified by the source protocol.",
+    "Report the pattern in clinical context. Hypertrabeculation alone does not establish a cardiomyopathy."
+  ],
+  "sources": [
+    {
+      "title": "ASE young adult competitive athletes 2020",
+      "url": "https://www.asecho.org/wp-content/uploads/2020/05/YA-Competitive-Athlete_May2020.pdf",
+      "locator": "Hypertrabeculation in athletes, p. 538"
+    },
+    {
+      "title": "ESC cardiomyopathies 2023",
+      "url": "https://academic.oup.com/eurheartj/article/44/37/3503/7246608",
+      "locator": "Section 3.3.1 — left ventricular hypertrabeculation"
+    }
+  ],
+  "art": [
+    {
+      "frame": "09A",
+      "title": "A4C — apical trabeculations",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "307 7 631 416",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M548.60 48.00 L550.00 91.00M561.01 47.60 L536.19 48.40M562.41 90.60 L537.59 91.40\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M548.60 48.00 L550.00 91.00M561.01 47.60 L536.19 48.40M562.41 90.60 L537.59 91.40\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.933\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M777.00 58.00 L550.00 70.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M777.00 58.00 L550.00 70.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"550.00\" cy=\"70.00\" r=\"3.3\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"1.7\"/><rect x=\"684.31\" y=\"40.98\" width=\"185.38\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"777.0\" y=\"65.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Compact layer</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M428.00 143.00 L549.00 107.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M428.00 143.00 L549.00 107.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"549.00\" cy=\"107.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.63\" y=\"126.72\" width=\"102.74\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"428.0\" y=\"150.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Recess</text><path d=\"M811.00 131.00 L661.00 223.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M811.00 131.00 L661.00 223.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"661.00\" cy=\"223.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"739.70\" y=\"113.98\" width=\"142.60\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"811.0\" y=\"138.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Trabecula</text><rect x=\"595.45\" y=\"292.76\" width=\"61.10\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"626.0\" y=\"320.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">LV</text></g>",
+      "note": "Measure from the epicardial boundary to the base of a visible recess in the chosen phase. Exclude the trabecular projections.",
+      "use": "83be9c630735aaee",
+      "id": "view-1"
+    },
+    {
+      "frame": "custom",
+      "title": "Segment — wall layers",
+      "marks": "<path d=\"M407 340L407 414M392.0 340.0l30.0 0.0M392.0 414.0l30.0 0.0\" stroke=\"#06121e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M407 340L407 414M392.0 340.0l30.0 0.0M392.0 414.0l30.0 0.0\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"389.32\" y=\"443.0\" width=\"227.36\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"503\" y=\"473.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Compact only</text>",
+      "labels": "<rect x=\"347.94\" y=\"69.0\" width=\"176.12\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"436\" y=\"99.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">LV cavity</text><rect x=\"342.78\" y=\"356.0\" width=\"244.44\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"465\" y=\"386.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Compact layer</text><rect x=\"303.4\" y=\"179.0\" width=\"193.2\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"400\" y=\"209.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Trabeculae</text>",
+      "note": "Conceptual section through a recess. The compact layer ends at its base. Confirm the interface on cine.",
+      "vb": "0 0 900 580",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"580\" rx=\"12\" fill=\"#0a1e2b\"/><rect x=\"30\" y=\"111\" width=\"840\" height=\"310\" rx=\"12\" fill=\"#204154\"/><path d=\"M30 390 L30 273 Q73 350 115 231Q150 141 172 270T225 277 Q238 245 295 281T327 217 Q345 132 378 228T431 269 Q485 342 490 240 T535 247 Q553 293 595 295 L625 216 Q652 147 674 241 T721 245 Q755 156 770 278Q791 345 870 269V390Z\" fill=\"#c2795d\"/><rect x=\"30\" y=\"340\" width=\"840\" height=\"74\" rx=\"0\" fill=\"#df9772\"/><path d=\"M30 414H870\" stroke=\"#ffeccd\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/>",
+      "id": "view-2"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "L06",
+  "panels": [],
+  "revision": "4218485e381e24ac",
+  "related": [],
+  "compareDefault": false,
+  "pairs": [
+    null,
+    null
+  ],
+  "references": [
+    {
+      "href": "/cardiomyopathies-and-heart-failure/lv-hypertrabeculation/",
+      "label": "LV hypertrabeculation (non-compaction)",
+      "topic": "lv-hypertrabeculation",
+      "kind": "topic"
+    },
+    {
+      "href": "/cardiomyopathies-and-heart-failure/athletes-heart-vs-cardiomyopathy/#p-compacted-layer-thickness",
+      "label": "Athlete's heart vs cardiomyopathy (grey zone) · Compacted myocardial layer thickness",
+      "topic": "athletes-heart-vs-cardiomyopathy",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/compacted/"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lv-gls-ste-adult",
+  "code": "S13",
+  "title": "LV global longitudinal strain",
+  "population": "Adult TTE",
+  "tech": "strain",
+  "template": "gls",
+  "extra": [
+    "Default LV GLS reporting uses end-systolic longitudinal strain at aortic valve closure. Document an alternative timing explicitly rather than choosing a later minimum. Retain the negative sign for strain."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI strain consensus 2025",
+      "edition": "2025",
+      "locator": "Sections 2.A–B, pp. 988–990; Table 2",
+      "url": "https://doi.org/10.1016/j.echo.2025.07.007"
+    }
+  ],
+  "revision": "5130275885ad1e1b",
+  "panels": [],
+  "related": [],
+  "params": [
+    "lv-gls"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/analysis/lv-gls-ste-adult/",
+  "templateFrames": [
+    "09A",
+    "11A",
+    "12A"
+  ]
+}

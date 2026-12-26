@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-24
+> **Last updated:** 2026-12-27
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -12,8 +12,12 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-152: paediatric/CHD/ACHD expansion and deferred coverage UI |
-| Next up | CH-153 private intake, shared view/method engine, interaction catalogue, review workflow and release rehearsal; independent clinical and publication decisions remain mandatory. |
+| Last completed | CH-155 · Approved TTE Atlas replacement on the integration branch |
+| Next up | Review staging, run branch CI and obtain deployment approval. Production remains on the prior release. |
+
+### CH-155 · TTE Atlas
+
+Implementation is complete on the branch. [Release checks and rollback](safety/approved-tte-atlas.md) apply before any live cutover. The private CH-153 authoring workflow remains separate.
 
 ## Next up: R0 sequence
 
@@ -734,3 +738,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-23 | CH-150 | Compact homepage header and search panel, independent Nummulites disclosures, direct eligible Atlas cards with preview warnings, saved management route and compatibility, recent history recording suspended. | `CH-150: redesign homepage navigation and search` |
 
 | 2026-12-24 | CH-151 | Implement six agreed engineering goals, Goal 5 first; preserve clinical payload and anchors, local age choices, exact prosthetic suggestion/lookup, bidirectional Atlas links, six development previews, transparent About Us and empty directional Explorer. [Safety review](safety/ch151-six-goal-release.md). | `CH-151: implement six-goal Valvia release` |
+
+| 2026-12-27 | CH-155 | Prepared on the integration branch. Replace 43 existing routes, add 121 articles, preserve approved figures and 333 reference connections. No main-branch push or production deployment. | `CH-155: replace the complete TTE atlas with 164 clinically approved methods` |

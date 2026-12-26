@@ -1,0 +1,112 @@
+{
+  "id": "pfo-contrast",
+  "title": "PFO assessment — agitated saline contrast",
+  "topics": [
+    "patent-foramen-ovale"
+  ],
+  "tech": "Contrast TTE",
+  "intro": "Use an apical four-chamber view to track the first left atrial bubbles while dense right atrial contrast remains beside the left atrium.",
+  "acquire": [
+    [
+      "A4C",
+      "Optimise both atria and the interatrial septum with the ECG visible. Keep the opacified right heart out of the beam path to the left atrium. Use another window only if it preserves that separation and gives a clearer view."
+    ],
+    [
+      "Contrast",
+      "Follow the laboratory contrast protocol. Record at rest and, where appropriate, with effective provocation and release. Document dense RA opacification at the septum and leftward septal motion."
+    ],
+    [
+      "Capture",
+      "Save the baseline and a continuous sequence long enough to show both early and delayed appearance."
+    ]
+  ],
+  "measure": [
+    "Count cardiac cycles from adequate RA opacification to the first definite LA bubbles. Report rest and provoked studies separately.",
+    "Track the route. Early direct septal passage, typically within three cycles, supports an intracardiac shunt. Later bubbles entering from pulmonary veins suggest a transpulmonary route.",
+    "Describe the visible burden according to the stated local protocol. Document an indeterminate route if it cannot be resolved."
+  ],
+  "checks": [
+    "If dense right heart contrast shadows the left atrium, the study may be nondiagnostic. Reposition and obtain an interpretable loop before excluding a shunt.",
+    "Timing alone cannot establish the route or diagnose a PFO. Poor RA filling, streaming or ineffective provocation can give a false-negative result.",
+    "Use age-appropriate protocols. This teaching sequence supplies no numerical shunt-grade threshold."
+  ],
+  "sources": [
+    {
+      "title": "ASE / SCAI — ASD and PFO, 2015",
+      "url": "https://doi.org/10.1016/j.echo.2015.05.015",
+      "locator": "Agitated saline and PFO assessment, pp. 931–933"
+    },
+    {
+      "title": "BSE — Agitated saline contrast echocardiography, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13224608/",
+      "locator": "Image acquisition and preferred apical four-chamber window, alternative windows and image interpretation"
+    }
+  ],
+  "art": [
+    {
+      "frame": "09D",
+      "title": "A4C — baseline",
+      "marks": "<circle cx=\"439\" cy=\"881\" r=\"64\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"439\" cy=\"881\" r=\"64\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/>",
+      "labels": "<rect x=\"195.65\" y=\"865.75\" width=\"70.7\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"231\" y=\"903.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#f3f8fc\">RA</text><rect x=\"625.65\" y=\"894.75\" width=\"70.7\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"661\" y=\"932.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"259.65999999999997\" y=\"404.5\" width=\"68.68\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"294\" y=\"441.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#f3f8fc\">RV</text><rect x=\"590.66\" y=\"356.5\" width=\"68.68\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"625\" y=\"393.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text><path d=\"M439 848L668 707\" stroke=\"#06121e\" stroke-width=\"7.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M439 848L668 707\" stroke=\"#f3f8fc\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><circle cx=\"439\" cy=\"848\" r=\"5\" fill=\"#f3f8fc\" stroke=\"#06121e\" stroke-width=\"2\"/><rect x=\"545.78\" y=\"686.0\" width=\"244.44\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"668\" y=\"716.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">Atrial septum</text>",
+      "note": "The atria are side by side. Keep the entire left atrium and both sides of the atrial septum in view when the right heart fills with contrast.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "15 601 897 541",
+      "id": "view-1"
+    },
+    {
+      "frame": "09D",
+      "title": "A4C — early transit",
+      "marks": "<circle cx=\"487\" cy=\"868\" r=\"36\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"487\" cy=\"868\" r=\"36\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/>",
+      "labels": "<rect x=\"195.65\" y=\"865.75\" width=\"70.7\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"231\" y=\"903.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#f3f8fc\">RA</text><rect x=\"625.65\" y=\"894.75\" width=\"70.7\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"661\" y=\"932.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"259.65999999999997\" y=\"404.5\" width=\"68.68\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"294\" y=\"441.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#f3f8fc\">RV</text><rect x=\"590.66\" y=\"356.5\" width=\"68.68\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"625\" y=\"393.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text><path d=\"M498 841L670 716\" stroke=\"#06121e\" stroke-width=\"7.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M498 841L670 716\" stroke=\"#f3f8fc\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><circle cx=\"498\" cy=\"841\" r=\"5\" fill=\"#f3f8fc\" stroke=\"#06121e\" stroke-width=\"2\"/><rect x=\"532.72\" y=\"696.5\" width=\"274.56\" height=\"39.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"7.8\"/><text x=\"670\" y=\"724.58\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">First LA bubbles</text>",
+      "note": "Illustrative first cycle. Follow the leftward trail at the septum on cine. Dense right atrial contrast must leave the left atrium visible.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "15 601 897 541",
+      "use": "b683e5a4313e532c",
+      "id": "view-2"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Apical four-chamber transit",
+      "bg": "<rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051827\"/><text x=\"35.00\" y=\"51.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"700\" fill=\"#f3f8fc\">A4C / agitated saline</text><text x=\"1149.00\" y=\"50.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#b0c9d8\">ILLUSTRATIVE SEQUENCE</text><path d=\"M32.00 79.00L1151.00 79.00\" stroke=\"#325165\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"24\" y=\"105\" width=\"367\" height=\"454\" rx=\"18\" fill=\"#102b3e\"/><text x=\"44.00\" y=\"153.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">Reference</text><image x=\"27\" y=\"184\" width=\"360\" height=\"260\" xlink:href=\"@@asset:9cf57d2db8690dd2003b4aae1f0113d30f527b18f2073de188bf03bc22f06656.png@@\"/><rect x=\"406\" y=\"105\" width=\"367\" height=\"454\" rx=\"18\" fill=\"#102b3e\"/><text x=\"426.00\" y=\"153.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">Cycle 1</text><image x=\"409\" y=\"184\" width=\"360\" height=\"260\" xlink:href=\"@@asset:66f13a8eb6560425bccbaf7881bbf1715c83c701cdf3a69815089a07a04b1bc9.png@@\"/><rect x=\"788\" y=\"105\" width=\"367\" height=\"454\" rx=\"18\" fill=\"#102b3e\"/><text x=\"808.00\" y=\"153.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">Cycle 2</text><image x=\"791\" y=\"184\" width=\"360\" height=\"260\" xlink:href=\"@@asset:f77dddfededa623cdc6a3ffd634100fce5307d8edf9abdab321d41e9e6047034.png@@\"/>",
+      "labels": "<rect x=\"90.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"110.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">RA</text><rect x=\"290.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"310.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"472.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"492.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">RA</text><rect x=\"672.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"692.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"854.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"874.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">RA</text><rect x=\"1054.26\" y=\"346.41\" width=\"39.48\" height=\"31.50\" rx=\"7\" fill=\"#091827\" fill-opacity=\".92\"/><text x=\"1074.00\" y=\"369.30\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text>",
+      "panels": [
+        {
+          "title": "Route and timing",
+          "marks": "<text x=\"207.00\" y=\"515.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#67dbc2\">Dense RA contrast</text><text x=\"589.00\" y=\"515.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#67dbc2\">Direct septal passage</text><text x=\"971.00\" y=\"515.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#67dbc2\">More bubbles in LA</text><circle cx=\"601\" cy=\"311\" r=\"23\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"601\" cy=\"311\" r=\"23\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/><circle cx=\"1029\" cy=\"307\" r=\"47\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"1029\" cy=\"307\" r=\"47\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/><text x=\"590.00\" y=\"603.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#b0c9d8\">Count from adequate right atrial opacification. Confirm the route on cine.</text>",
+          "value": "First definite LA bubbles in cycle 1",
+          "note": "The first frame sets time zero. The first unequivocal bubbles on the LA side appear in the next cycle, adjacent to the septal flap.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "code": "C11",
+  "params": [],
+  "formula": "",
+  "population": "Congenital TTE",
+  "panels": [
+    {
+      "title": "Apical four-chamber transit / Route and timing",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "990dbe29c0eeee3a",
+  "related": [],
+  "pairs": [
+    0,
+    0
+  ],
+  "references": [
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/patent-foramen-ovale/",
+      "label": "Patent foramen ovale",
+      "topic": "patent-foramen-ovale",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/pfo-contrast/"
+}

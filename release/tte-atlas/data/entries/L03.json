@@ -1,0 +1,74 @@
+{
+  "id": "mass-shell",
+  "title": "3D LV mass index",
+  "params": [
+    "lv-mass-index-3d"
+  ],
+  "topics": [
+    "lv-wall-thickness-mass-and-geometry"
+  ],
+  "tech": "3D TTE",
+  "intro": "Estimate myocardial volume from endocardial and epicardial surfaces of the same LV.",
+  "acquire": [
+    [
+      "Volume",
+      "From an apical window include apex, mitral plane and the entire epicardium. Balance temporal and spatial resolution. Inspect for dropout or stitching."
+    ],
+    [
+      "Reconstruction",
+      "Identify end-diastole. Align two orthogonal long axes and scroll through short-axis sections."
+    ]
+  ],
+  "measure": [
+    "Edit inner and outer surfaces on the same frame. Use a validated package and its papillary muscle convention.",
+    "Subtract cavity from epicardial enclosed volume. Multiply mL by 1.05 g/mL for a method using that density and index to BSA. Record software and convention."
+  ],
+  "checks": [
+    "Use method-matched reference intervals. Withhold the result if the outer surface is incomplete."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003",
+      "locator": "LV mass — 3D methods"
+    }
+  ],
+  "art": [
+    {
+      "frame": "custom",
+      "title": "3D — nested surfaces",
+      "marks": "<ellipse cx=\"195\" cy=\"275\" rx=\"133\" ry=\"211\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/><ellipse cx=\"195\" cy=\"275\" rx=\"105\" ry=\"183\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><path d=\"M31.00 202.00L359.00 202.00\" stroke=\"#f3f8fc\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"9 8\"/><path d=\"M31.00 405.00L359.00 405.00\" stroke=\"#f3f8fc\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"9 8\"/><ellipse cx=\"503\" cy=\"275\" rx=\"118\" ry=\"116\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/><ellipse cx=\"503\" cy=\"275\" rx=\"90\" ry=\"88\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><ellipse cx=\"734\" cy=\"275\" rx=\"82\" ry=\"83\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/><ellipse cx=\"734\" cy=\"275\" rx=\"54\" ry=\"55\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><text x=\"634.00\" y=\"54.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#67dbc2\">Epicardium</text><text x=\"634.00\" y=\"96.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#ffe335\">Endocardium</text>",
+      "labels": "<text x=\"634.00\" y=\"54.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#67dbc2\">Epicardium</text><text x=\"634.00\" y=\"96.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#ffe335\">Endocardium</text>",
+      "note": "Simplified sections of one end-diastolic shell. Confirm borders in orthogonal planes.",
+      "vb": "0 0 900 570",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"570\" rx=\"12\" fill=\"#0c2132\"/><ellipse cx=\"195\" cy=\"275\" rx=\"133\" ry=\"211\" fill=\"#cc8067\" stroke=\"none\" stroke-width=\"1\"/><ellipse cx=\"195\" cy=\"275\" rx=\"105\" ry=\"183\" fill=\"#123e4b\" stroke=\"none\" stroke-width=\"1\"/><text x=\"195.00\" y=\"534.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#f3f8fc\">Long axis</text><ellipse cx=\"503\" cy=\"275\" rx=\"118\" ry=\"116\" fill=\"#cc8067\" stroke=\"none\" stroke-width=\"1\"/><ellipse cx=\"503\" cy=\"275\" rx=\"90\" ry=\"88\" fill=\"#123e4b\" stroke=\"none\" stroke-width=\"1\"/><text x=\"503.00\" y=\"534.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#f3f8fc\">Basal slice</text><ellipse cx=\"734\" cy=\"275\" rx=\"82\" ry=\"83\" fill=\"#cc8067\" stroke=\"none\" stroke-width=\"1\"/><ellipse cx=\"734\" cy=\"275\" rx=\"54\" ry=\"55\" fill=\"#123e4b\" stroke=\"none\" stroke-width=\"1\"/><text x=\"734.00\" y=\"534.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#f3f8fc\">Apical slice</text>",
+      "id": "view-1"
+    },
+    {
+      "frame": "09A",
+      "title": "A4C — ED",
+      "marks": "<path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g>",
+      "labels": "<path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"518.142782617166\" y=\"228.48938316363294\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"574.842782617166\" y=\"266.2893831636329\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"514.59\" y=\"857.5\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"663.0\" y=\"894.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"586.61\" y=\"425.75\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"626\" y=\"467.87\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "285 7 725 964",
+      "id": "view-2"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "L03",
+  "panels": [],
+  "revision": "5d0ee2a6f67c29af",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index-3d",
+      "label": "LV wall thickness, mass & geometry · LV mass index by 3D echocardiography",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/mass-shell/"
+}

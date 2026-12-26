@@ -1,0 +1,2907 @@
+{
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd": [
+    {
+      "code": "M01",
+      "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+      "title": "LV end-diastolic diameter",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-atrium/#p-la-volume-index": [
+    {
+      "code": "M03",
+      "route": "/measurement-atlas/lavi-biplane-adult/",
+      "title": "Biplane LA volume index",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#ase-2025-grading--tapse--1": [
+    {
+      "code": "M05",
+      "route": "/measurement-atlas/tapse-mmode-adult/",
+      "title": "TAPSE · M-mode",
+      "population": "Adult TTE",
+      "tech": "M-mode"
+    }
+  ],
+  "/pericardial-disease/constriction-vs-restriction/#p-flow-propagation-velocity": [
+    {
+      "code": "D01",
+      "route": "/measurement-atlas/flow-propagation/",
+      "title": "Colour M-mode propagation velocity and E/Vp",
+      "population": "Adult TTE",
+      "tech": "Colour M-mode + PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-vp-ratio": [
+    {
+      "code": "D01",
+      "route": "/measurement-atlas/flow-propagation/",
+      "title": "Colour M-mode propagation velocity and E/Vp",
+      "population": "Adult TTE",
+      "tech": "Colour M-mode + PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-pulmonary-vein-d-deceleration-time": [
+    {
+      "code": "D02",
+      "route": "/measurement-atlas/pulmonary-vein-timing/",
+      "title": "Pulmonary venous D deceleration and systolic filling fraction",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-pulmonary-vein-systolic-filling-fraction": [
+    {
+      "code": "D02",
+      "route": "/measurement-atlas/pulmonary-vein-timing/",
+      "title": "Pulmonary venous D deceleration and systolic filling fraction",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-ar-a-duration": [
+    {
+      "code": "D03",
+      "route": "/measurement-atlas/ar-minus-a/",
+      "title": "Pulmonary venous Ar minus mitral A duration",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-mitral-e-acceleration-rate": [
+    {
+      "code": "D04",
+      "route": "/measurement-atlas/mitral-e-acceleration/",
+      "title": "Mitral E peak acceleration in AF",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-mitral-annular-s-prime-lateral": [
+    {
+      "code": "D05",
+      "route": "/measurement-atlas/lateral-mitral-s/",
+      "title": "Lateral mitral annular s′",
+      "population": "Adult TTE",
+      "tech": "TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-septal": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-lateral": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-septal": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-lateral": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/pericardial-disease/constriction-vs-restriction/": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    },
+    {
+      "code": "D11",
+      "route": "/measurement-atlas/hepatic-vein-reversal/",
+      "title": "Hepatic vein flow and expiratory diastolic reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-dysfunction-grading/#p-e-over-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-dysfunction-grading/#p-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/hfpef-diagnosis/#p-e-over-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/hfpef-diagnosis/#p-e-prime-average": [
+    {
+      "code": "D06",
+      "route": "/measurement-atlas/e-e-prime/",
+      "title": "Septal, lateral and average E/e′",
+      "population": "Adult TTE",
+      "tech": "PW + TDI"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-ivrt-te-e-prime-ratio": [
+    {
+      "code": "D07",
+      "route": "/measurement-atlas/ivrt-te-e/",
+      "title": "Mitral E–e′ onset delay and IVRT ratio",
+      "population": "Adult TTE",
+      "tech": "PW + TDI + CW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-srivr-ratio": [
+    {
+      "code": "D08",
+      "route": "/measurement-atlas/e-srivr/",
+      "title": "Mitral E to isovolumic relaxation strain rate",
+      "population": "Adult TTE",
+      "tech": "Speckle tracking + PW"
+    }
+  ],
+  "/pericardial-disease/constriction-vs-restriction/#p-mitral-e-respiratory-variation": [
+    {
+      "code": "D09",
+      "route": "/measurement-atlas/mitral-e-respiration/",
+      "title": "Mitral E respiratory variation",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/pericardial-disease/cardiac-tamponade/#p-mitral-e-respiratory-variation": [
+    {
+      "code": "D09",
+      "route": "/measurement-atlas/mitral-e-respiration/",
+      "title": "Mitral E respiratory variation",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/pericardial-disease/constriction-vs-restriction/#p-tricuspid-e-respiratory-variation": [
+    {
+      "code": "D10",
+      "route": "/measurement-atlas/tricuspid-e-respiration/",
+      "title": "Tricuspid E respiratory variation",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/pericardial-disease/cardiac-tamponade/": [
+    {
+      "code": "D10",
+      "route": "/measurement-atlas/tricuspid-e-respiration/",
+      "title": "Tricuspid E respiratory variation",
+      "population": "Adult TTE",
+      "tech": "PW"
+    },
+    {
+      "code": "D11",
+      "route": "/measurement-atlas/hepatic-vein-reversal/",
+      "title": "Hepatic vein flow and expiratory diastolic reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    },
+    {
+      "code": "D12",
+      "route": "/measurement-atlas/pericardial-effusion-size/",
+      "title": "Pericardial effusion size",
+      "population": "Adult TTE",
+      "tech": "2D"
+    },
+    {
+      "code": "D13",
+      "route": "/measurement-atlas/pericardial-collapse/",
+      "title": "Right heart collapse and its timing",
+      "population": "Adult TTE",
+      "tech": "2D + M-mode"
+    }
+  ],
+  "/pericardial-disease/pericardial-effusion/#p-pericardial-effusion-size": [
+    {
+      "code": "D12",
+      "route": "/measurement-atlas/pericardial-effusion-size/",
+      "title": "Pericardial effusion size",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/pericardial-disease/pericarditis-and-myopericarditis/": [
+    {
+      "code": "D12",
+      "route": "/measurement-atlas/pericardial-effusion-size/",
+      "title": "Pericardial effusion size",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/pericardial-disease/pericardial-effusion/": [
+    {
+      "code": "D13",
+      "route": "/measurement-atlas/pericardial-collapse/",
+      "title": "Right heart collapse and its timing",
+      "population": "Adult TTE",
+      "tech": "2D + M-mode"
+    }
+  ],
+  "/pericardial-disease/constriction-vs-restriction/#p-mitral-annular-e-prime": [
+    {
+      "code": "D14",
+      "route": "/measurement-atlas/annulus-reversus/",
+      "title": "Annulus reversus and respiratory septal shift",
+      "population": "Adult TTE",
+      "tech": "TDI + M-mode"
+    }
+  ],
+  "/reference-and-methodology/key-formulas/": [
+    {
+      "code": "F01",
+      "route": "/measurement-atlas/lvot-flow/",
+      "title": "LVOT diameter, stroke volume and cardiac index",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    },
+    {
+      "code": "F02",
+      "route": "/measurement-atlas/ava/",
+      "title": "Aortic valve area, AVAi and velocity ratio",
+      "population": "Adult TTE",
+      "tech": "2D + PW + CW"
+    },
+    {
+      "code": "F03",
+      "route": "/measurement-atlas/gradients/",
+      "title": "Peak and mean gradients — proximal velocity",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    },
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/#p-stroke-volume-index": [
+    {
+      "code": "F01",
+      "route": "/measurement-atlas/lvot-flow/",
+      "title": "LVOT diameter, stroke volume and cardiac index",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/reference-and-methodology/units-and-indexation-conventions/": [
+    {
+      "code": "F01",
+      "route": "/measurement-atlas/lvot-flow/",
+      "title": "LVOT diameter, stroke volume and cardiac index",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    },
+    {
+      "code": "L01",
+      "route": "/measurement-atlas/dimensions/",
+      "title": "Fractional shortening and indexed dimensions",
+      "population": "Adult TTE",
+      "tech": "2D"
+    },
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-valve-area": [
+    {
+      "code": "F02",
+      "route": "/measurement-atlas/ava/",
+      "title": "Aortic valve area, AVAi and velocity ratio",
+      "population": "Adult TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-valve-area-index": [
+    {
+      "code": "F02",
+      "route": "/measurement-atlas/ava/",
+      "title": "Aortic valve area, AVAi and velocity ratio",
+      "population": "Adult TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-av-velocity-ratio": [
+    {
+      "code": "F02",
+      "route": "/measurement-atlas/ava/",
+      "title": "Aortic valve area, AVAi and velocity ratio",
+      "population": "Adult TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/paradoxical-low-flow-low-gradient-as/#p-aortic-valve-area": [
+    {
+      "code": "F02",
+      "route": "/measurement-atlas/ava/",
+      "title": "Aortic valve area, AVAi and velocity ratio",
+      "population": "Adult TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-mean-gradient": [
+    {
+      "code": "F03",
+      "route": "/measurement-atlas/gradients/",
+      "title": "Peak and mean gradients — proximal velocity",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-av-peak-velocity": [
+    {
+      "code": "F03",
+      "route": "/measurement-atlas/gradients/",
+      "title": "Peak and mean gradients — proximal velocity",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-ppm/#p-eoa-index": [
+    {
+      "code": "F05",
+      "route": "/measurement-atlas/aortic-eoa/",
+      "title": "Aortic prosthesis — EOA, DVI and mismatch",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/": [
+    {
+      "code": "F05",
+      "route": "/measurement-atlas/aortic-eoa/",
+      "title": "Aortic prosthesis — EOA, DVI and mismatch",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    },
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    },
+    {
+      "code": "F07",
+      "route": "/measurement-atlas/tricuspid-dvi/",
+      "title": "Tricuspid prosthesis — VTI ratio",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    },
+    {
+      "code": "F08",
+      "route": "/measurement-atlas/pulmonary-at/",
+      "title": "Pulmonary prosthesis and RVOT — Doppler timing",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-av-velocity-ratio": [
+    {
+      "code": "F05",
+      "route": "/measurement-atlas/aortic-eoa/",
+      "title": "Aortic prosthesis — EOA, DVI and mismatch",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    },
+    {
+      "code": "F11",
+      "route": "/measurement-atlas/tavi-pair/",
+      "title": "TAVI — matching diameter and PW sample",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-at-et-ratio": [
+    {
+      "code": "F05",
+      "route": "/measurement-atlas/aortic-eoa/",
+      "title": "Aortic prosthesis — EOA, DVI and mismatch",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-prosthetic-acceleration-time": [
+    {
+      "code": "F05",
+      "route": "/measurement-atlas/aortic-eoa/",
+      "title": "Aortic prosthesis — EOA, DVI and mismatch",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-ppm/#p-eoa-index": [
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-prosthetic-mitral-vti-ratio": [
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-mitral-peak-velocity": [
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-mitral-mean-gradient": [
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-prosthetic-eoa": [
+    {
+      "code": "F06",
+      "route": "/measurement-atlas/mitral-dvi/",
+      "title": "Mitral prosthesis — VTI ratio and EOA",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-prosthetic-tricuspid-vti-ratio": [
+    {
+      "code": "F07",
+      "route": "/measurement-atlas/tricuspid-dvi/",
+      "title": "Tricuspid prosthesis — VTI ratio",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-tricuspid-e-velocity": [
+    {
+      "code": "F07",
+      "route": "/measurement-atlas/tricuspid-dvi/",
+      "title": "Tricuspid prosthesis — VTI ratio",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-tricuspid-mean-gradient": [
+    {
+      "code": "F07",
+      "route": "/measurement-atlas/tricuspid-dvi/",
+      "title": "Tricuspid prosthesis — VTI ratio",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pulmonary-mean-gradient": [
+    {
+      "code": "F08",
+      "route": "/measurement-atlas/pulmonary-at/",
+      "title": "Pulmonary prosthesis and RVOT — Doppler timing",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pulmonary-peak-velocity": [
+    {
+      "code": "F08",
+      "route": "/measurement-atlas/pulmonary-at/",
+      "title": "Pulmonary prosthesis and RVOT — Doppler timing",
+      "population": "Adult TTE",
+      "tech": "PW + CW"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-lvad-outflow-sd-ratio": [
+    {
+      "code": "F10",
+      "route": "/measurement-atlas/graft/",
+      "title": "LVAD outflow — S/D and diastolic acceleration",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-lvad-outflow-diastolic-acceleration": [
+    {
+      "code": "F10",
+      "route": "/measurement-atlas/graft/",
+      "title": "LVAD outflow — S/D and diastolic acceleration",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/bioprosthetic-valve-dysfunction/": [
+    {
+      "code": "F11",
+      "route": "/measurement-atlas/tavi-pair/",
+      "title": "TAVI — matching diameter and PW sample",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/tavi-imaging/": [
+    {
+      "code": "F11",
+      "route": "/measurement-atlas/tavi-pair/",
+      "title": "TAVI — matching diameter and PW sample",
+      "population": "Adult TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-pisa-radius": [
+    {
+      "code": "V01",
+      "route": "/measurement-atlas/mr-pisa/",
+      "title": "Mitral regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-eroa": [
+    {
+      "code": "V01",
+      "route": "/measurement-atlas/mr-pisa/",
+      "title": "Mitral regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-regurgitant-volume": [
+    {
+      "code": "V01",
+      "route": "/measurement-atlas/mr-pisa/",
+      "title": "Mitral regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    },
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/#p-eroa": [
+    {
+      "code": "V01",
+      "route": "/measurement-atlas/mr-pisa/",
+      "title": "Mitral regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/#p-regurgitant-volume": [
+    {
+      "code": "V01",
+      "route": "/measurement-atlas/mr-pisa/",
+      "title": "Mitral regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    },
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-pisa-radius": [
+    {
+      "code": "V02",
+      "route": "/measurement-atlas/tr-pisa/",
+      "title": "Tricuspid regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-eroa": [
+    {
+      "code": "V02",
+      "route": "/measurement-atlas/tr-pisa/",
+      "title": "Tricuspid regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-volume": [
+    {
+      "code": "V02",
+      "route": "/measurement-atlas/tr-pisa/",
+      "title": "Tricuspid regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    },
+    {
+      "code": "V24",
+      "route": "/measurement-atlas/tr-volume/",
+      "title": "Tricuspid regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-eroa": [
+    {
+      "code": "V03",
+      "route": "/measurement-atlas/ar-pisa/",
+      "title": "Aortic regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-regurgitant-volume": [
+    {
+      "code": "V03",
+      "route": "/measurement-atlas/ar-pisa/",
+      "title": "Aortic regurgitation — PISA and EROA",
+      "population": "Adult TTE",
+      "tech": "Colour + CW"
+    },
+    {
+      "code": "V25",
+      "route": "/measurement-atlas/ar-volume/",
+      "title": "Aortic regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-eroa-increase-with-exercise": [
+    {
+      "code": "V04",
+      "route": "/measurement-atlas/mr-exercise-eroa/",
+      "title": "Exercise MR — change in EROA",
+      "population": "Adult TTE",
+      "tech": "Exercise — colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/exercise-echo-in-mr/": [
+    {
+      "code": "V04",
+      "route": "/measurement-atlas/mr-exercise-eroa/",
+      "title": "Exercise MR — change in EROA",
+      "population": "Adult TTE",
+      "tech": "Exercise — colour + CW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-vena-contracta-width": [
+    {
+      "code": "V05",
+      "route": "/measurement-atlas/mr-vena-contracta/",
+      "title": "Mitral regurgitation — vena contracta",
+      "population": "Adult TTE",
+      "tech": "Colour — 2D / 3D"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/": [
+    {
+      "code": "V05",
+      "route": "/measurement-atlas/mr-vena-contracta/",
+      "title": "Mitral regurgitation — vena contracta",
+      "population": "Adult TTE",
+      "tech": "Colour — 2D / 3D"
+    },
+    {
+      "code": "V28",
+      "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+      "title": "Pulmonary venous systolic flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-vena-contracta-width": [
+    {
+      "code": "V06",
+      "route": "/measurement-atlas/tr-vena-contracta/",
+      "title": "Tricuspid regurgitation — vena contracta",
+      "population": "Adult TTE",
+      "tech": "Colour — 2D / 3D"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-vena-contracta-area": [
+    {
+      "code": "V06",
+      "route": "/measurement-atlas/tr-vena-contracta/",
+      "title": "Tricuspid regurgitation — vena contracta",
+      "population": "Adult TTE",
+      "tech": "Colour — 2D / 3D"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-mechanism/": [
+    {
+      "code": "V06",
+      "route": "/measurement-atlas/tr-vena-contracta/",
+      "title": "Tricuspid regurgitation — vena contracta",
+      "population": "Adult TTE",
+      "tech": "Colour — 2D / 3D"
+    }
+  ],
+  "/valvular-heart-disease/rheumatic-heart-disease-criteria/#p-mr-jet-length": [
+    {
+      "code": "V07",
+      "route": "/measurement-atlas/mr-rheumatic-length/",
+      "title": "Rheumatic MR — colour jet length",
+      "population": "Adult TTE",
+      "tech": "Colour"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-mitral-lvot-vti-ratio": [
+    {
+      "code": "V08",
+      "route": "/measurement-atlas/mitral-lvot-vti/",
+      "title": "MR — mitral to LVOT VTI ratio",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tricuspid-stenosis-grading/#p-tricuspid-valve-area": [
+    {
+      "code": "V09",
+      "route": "/measurement-atlas/tv-continuity/",
+      "title": "Tricuspid stenosis — effective area",
+      "population": "Adult TTE",
+      "tech": "CW + PW"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-index": [
+    {
+      "code": "V10",
+      "route": "/measurement-atlas/pr-index-dt/",
+      "title": "Pulmonary regurgitation / index, PHT and DT",
+      "population": "Adult TTE",
+      "tech": "CW"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-deceleration-time": [
+    {
+      "code": "V10",
+      "route": "/measurement-atlas/pr-index-dt/",
+      "title": "Pulmonary regurgitation / index, PHT and DT",
+      "population": "Adult TTE",
+      "tech": "CW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/pulmonary-valve-rvot-lesions/": [
+    {
+      "code": "V10",
+      "route": "/measurement-atlas/pr-index-dt/",
+      "title": "Pulmonary regurgitation / index, PHT and DT",
+      "population": "Adult TTE",
+      "tech": "CW"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pressure-half-time": [
+    {
+      "code": "V10",
+      "route": "/measurement-atlas/pr-index-dt/",
+      "title": "Pulmonary regurgitation / index, PHT and DT",
+      "population": "Adult TTE",
+      "tech": "CW"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/": [
+    {
+      "code": "V11",
+      "route": "/measurement-atlas/pr-branch-reversal/",
+      "title": "PR — branch pulmonary artery flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/": [
+    {
+      "code": "V11",
+      "route": "/measurement-atlas/pr-branch-reversal/",
+      "title": "PR — branch pulmonary artery flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/atrial-secondary-mr/#p-mitral-annulus-ap-diameter": [
+    {
+      "code": "V12",
+      "route": "/measurement-atlas/mv-annulus-ap/",
+      "title": "Mitral annulus — AP diameter",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/mr-mechanism-and-aetiology/#p-mitral-leaflet-displacement": [
+    {
+      "code": "V13",
+      "route": "/measurement-atlas/mv-leaflet-displacement/",
+      "title": "Mitral leaflet displacement",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/secondary-mr-intervention-criteria/#p-mitral-tenting-area-index": [
+    {
+      "code": "V14",
+      "route": "/measurement-atlas/mv-tenting-index/",
+      "title": "Mitral leaflet tenting area index",
+      "population": "Adult TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/#p-mitral-valve-area": [
+    {
+      "code": "V15",
+      "route": "/measurement-atlas/mv-planimetry/",
+      "title": "Mitral valve area — 2D and 3D planimetry",
+      "population": "Adult TTE",
+      "tech": "2D / 3D — contour"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/degenerative-ms/": [
+    {
+      "code": "V15",
+      "route": "/measurement-atlas/mv-planimetry/",
+      "title": "Mitral valve area — 2D and 3D planimetry",
+      "population": "Adult TTE",
+      "tech": "2D / 3D — contour"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-annular-calcification/": [
+    {
+      "code": "V15",
+      "route": "/measurement-atlas/mv-planimetry/",
+      "title": "Mitral valve area — 2D and 3D planimetry",
+      "population": "Adult TTE",
+      "tech": "2D / 3D — contour"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-vena-contracta-width": [
+    {
+      "code": "V16",
+      "route": "/measurement-atlas/ar-central-jet/",
+      "title": "Aortic regurgitation — neck and central jet ratios",
+      "population": "Adult TTE",
+      "tech": "Colour — PLAX / PSAX"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-ar-jet-width-to-lvot-width": [
+    {
+      "code": "V16",
+      "route": "/measurement-atlas/ar-central-jet/",
+      "title": "Aortic regurgitation — neck and central jet ratios",
+      "population": "Adult TTE",
+      "tech": "Colour — PLAX / PSAX"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-ar-jet-area-to-lvot-area": [
+    {
+      "code": "V16",
+      "route": "/measurement-atlas/ar-central-jet/",
+      "title": "Aortic regurgitation — neck and central jet ratios",
+      "population": "Adult TTE",
+      "tech": "Colour — PLAX / PSAX"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-pvl-circumferential-extent": [
+    {
+      "code": "V17",
+      "route": "/measurement-atlas/prosthetic-ar-pvl/",
+      "title": "Aortic prosthesis — paravalvular extent",
+      "population": "Adult TTE",
+      "tech": "Colour — PSAX"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-colour-jet-area": [
+    {
+      "code": "V18",
+      "route": "/measurement-atlas/tr-colour-area/",
+      "title": "TR — colour jet area",
+      "population": "Adult TTE",
+      "tech": "Colour"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-jet-width-to-annulus": [
+    {
+      "code": "V19",
+      "route": "/measurement-atlas/pr-jet-annulus/",
+      "title": "Pulmonary regurgitation — jet to annulus",
+      "population": "Adult TTE",
+      "tech": "Colour"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pr-jet-width-percent-annulus": [
+    {
+      "code": "V19",
+      "route": "/measurement-atlas/pr-jet-annulus/",
+      "title": "Pulmonary regurgitation — jet to annulus",
+      "population": "Adult TTE",
+      "tech": "Colour"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-vena-contracta-width": [
+    {
+      "code": "V20",
+      "route": "/measurement-atlas/prosthetic-mr-colour/",
+      "title": "Mitral prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-colour-jet-area": [
+    {
+      "code": "V20",
+      "route": "/measurement-atlas/prosthetic-mr-colour/",
+      "title": "Mitral prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-pisa-radius": [
+    {
+      "code": "V20",
+      "route": "/measurement-atlas/prosthetic-mr-colour/",
+      "title": "Mitral prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-vena-contracta-width": [
+    {
+      "code": "V21",
+      "route": "/measurement-atlas/prosthetic-tr-colour/",
+      "title": "Tricuspid prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pisa-radius": [
+    {
+      "code": "V21",
+      "route": "/measurement-atlas/prosthetic-tr-colour/",
+      "title": "Tricuspid prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-vena-contracta-width": [
+    {
+      "code": "V22",
+      "route": "/measurement-atlas/prosthetic-ar-colour/",
+      "title": "Aortic prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-ar-jet-width-to-lvot-width": [
+    {
+      "code": "V22",
+      "route": "/measurement-atlas/prosthetic-ar-colour/",
+      "title": "Aortic prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-vena-contracta-area": [
+    {
+      "code": "V22",
+      "route": "/measurement-atlas/prosthetic-ar-colour/",
+      "title": "Aortic prosthesis — regurgitant jet geometry",
+      "population": "Adult TTE",
+      "tech": "Colour — prosthesis"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-regurgitant-volume": [
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-regurgitant-fraction": [
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-regurgitant-volume": [
+    {
+      "code": "V23",
+      "route": "/measurement-atlas/mr-volume/",
+      "title": "Mitral regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Biplane 2D + PW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V24",
+      "route": "/measurement-atlas/tr-volume/",
+      "title": "Tricuspid regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-regurgitant-volume": [
+    {
+      "code": "V24",
+      "route": "/measurement-atlas/tr-volume/",
+      "title": "Tricuspid regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/#p-regurgitant-volume": [
+    {
+      "code": "V24",
+      "route": "/measurement-atlas/tr-volume/",
+      "title": "Tricuspid regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V25",
+      "route": "/measurement-atlas/ar-volume/",
+      "title": "Aortic regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V25",
+      "route": "/measurement-atlas/ar-volume/",
+      "title": "Aortic regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-regurgitant-volume": [
+    {
+      "code": "V25",
+      "route": "/measurement-atlas/ar-volume/",
+      "title": "Aortic regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-regurgitant-fraction": [
+    {
+      "code": "V26",
+      "route": "/measurement-atlas/pr-volume/",
+      "title": "Pulmonary regurgitation — volume and fraction",
+      "population": "Adult TTE",
+      "tech": "Volume + PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-vena-contracta-width": [
+    {
+      "code": "V27",
+      "route": "/measurement-atlas/teer-residual-jets/",
+      "title": "After edge-to-edge repair — residual jets",
+      "population": "Adult TTE",
+      "tech": "Colour — follow-up"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/#p-vena-contracta-width": [
+    {
+      "code": "V27",
+      "route": "/measurement-atlas/teer-residual-jets/",
+      "title": "After edge-to-edge repair — residual jets",
+      "population": "Adult TTE",
+      "tech": "Colour — follow-up"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/": [
+    {
+      "code": "V28",
+      "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+      "title": "Pulmonary venous systolic flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/": [
+    {
+      "code": "V28",
+      "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+      "title": "Pulmonary venous systolic flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/": [
+    {
+      "code": "V29",
+      "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+      "title": "Hepatic venous systolic flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/": [
+    {
+      "code": "V29",
+      "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+      "title": "Hepatic venous systolic flow reversal",
+      "population": "Adult TTE",
+      "tech": "PW"
+    }
+  ],
+  "/valvular-heart-disease/rheumatic-heart-disease-criteria/": [
+    {
+      "code": "V30",
+      "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+      "title": "Anterior mitral leaflet thickness and morphology",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/": [
+    {
+      "code": "V30",
+      "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+      "title": "Anterior mitral leaflet thickness and morphology",
+      "population": "Adult TTE",
+      "tech": "2D"
+    },
+    {
+      "code": "V31",
+      "route": "/measurement-atlas/wilkins-score/",
+      "title": "Wilkins mitral morphology score",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/pmc-suitability/": [
+    {
+      "code": "V31",
+      "route": "/measurement-atlas/wilkins-score/",
+      "title": "Wilkins mitral morphology score",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd-index": [
+    {
+      "code": "L01",
+      "route": "/measurement-atlas/dimensions/",
+      "title": "Fractional shortening and indexed dimensions",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvesd-index": [
+    {
+      "code": "L01",
+      "route": "/measurement-atlas/dimensions/",
+      "title": "Fractional shortening and indexed dimensions",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-global-systolic-function/": [
+    {
+      "code": "L01",
+      "route": "/measurement-atlas/dimensions/",
+      "title": "Fractional shortening and indexed dimensions",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-index": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-height-index": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-height-index": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-relative-wall-thickness": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-posterior-wall-thickness": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-septal-wall-thickness": [
+    {
+      "code": "L02",
+      "route": "/measurement-atlas/mass/",
+      "title": "LV mass, indexation and relative wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index-3d": [
+    {
+      "code": "L03",
+      "route": "/measurement-atlas/mass-shell/",
+      "title": "3D LV mass index",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv-index": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv-index": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/cardio-oncology/ctrcd-definitions/#p-lvef-decrease-from-baseline": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/cardio-oncology/ctrcd-definitions/#p-lvef": [
+    {
+      "code": "L04",
+      "route": "/measurement-atlas/indexed-volume/",
+      "title": "Biplane volumes, indices and change in EF",
+      "population": "Adult TTE",
+      "tech": "2D — biplane"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/hypertrophic-cardiomyopathy/hcm-diagnostic-wall-thickness/#p-max-lv-wall-thickness": [
+    {
+      "code": "L05",
+      "route": "/measurement-atlas/max-wall/",
+      "title": "Maximum LV wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/hypertrophic-cardiomyopathy/hcm-sudden-death-risk-markers/#p-max-lv-wall-thickness": [
+    {
+      "code": "L05",
+      "route": "/measurement-atlas/max-wall/",
+      "title": "Maximum LV wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/genetic-cardiomyopathies-multimodality/": [
+    {
+      "code": "L05",
+      "route": "/measurement-atlas/max-wall/",
+      "title": "Maximum LV wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/lv-hypertrabeculation/": [
+    {
+      "code": "L06",
+      "route": "/measurement-atlas/compacted/",
+      "title": "Hypertrabeculation — compacted layer",
+      "population": "Adult TTE",
+      "tech": "2D + colour"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/athletes-heart-vs-cardiomyopathy/#p-compacted-layer-thickness": [
+    {
+      "code": "L06",
+      "route": "/measurement-atlas/compacted/",
+      "title": "Hypertrabeculation — compacted layer",
+      "population": "Adult TTE",
+      "tech": "2D + colour"
+    }
+  ],
+  "/chamber-size-and-function/contrast-echocardiography/#p-nonvisualised-lv-segments": [
+    {
+      "code": "L07",
+      "route": "/measurement-atlas/lv-visibility/",
+      "title": "Endocardial visibility and apical mass assessment",
+      "population": "Adult TTE",
+      "tech": "2D — image quality"
+    }
+  ],
+  "/cardiac-masses-and-embolic-sources/lv-thrombus/": [
+    {
+      "code": "L07",
+      "route": "/measurement-atlas/lv-visibility/",
+      "title": "Endocardial visibility and apical mass assessment",
+      "population": "Adult TTE",
+      "tech": "2D — image quality"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/restrictive-cardiomyopathy-and-amyloidosis/#p-apical-sparing-ratio": [
+    {
+      "code": "L08",
+      "route": "/measurement-atlas/sparing/",
+      "title": "Relative apical sparing",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/chamber-size-and-function/myocardial-deformation/": [
+    {
+      "code": "L08",
+      "route": "/measurement-atlas/sparing/",
+      "title": "Relative apical sparing",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/cardio-oncology/baseline-and-surveillance-echo-parameters/": [
+    {
+      "code": "L09",
+      "route": "/measurement-atlas/gls-relative/",
+      "title": "GLS — relative decline",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/cardio-oncology/ctrcd-definitions/#p-gls-relative-decline": [
+    {
+      "code": "L09",
+      "route": "/measurement-atlas/gls-relative/",
+      "title": "GLS — relative decline",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/cardio-oncology/ctrcd-definitions/#p-lv-gls": [
+    {
+      "code": "L09",
+      "route": "/measurement-atlas/gls-relative/",
+      "title": "GLS — relative decline",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/chamber-size-and-function/myocardial-deformation/#p-lv-gls": [
+    {
+      "code": "L09",
+      "route": "/measurement-atlas/gls-relative/",
+      "title": "GLS — relative decline",
+      "population": "Adult TTE",
+      "tech": "2D strain"
+    }
+  ],
+  "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-length": [
+    {
+      "code": "L10",
+      "route": "/measurement-atlas/vegetation/",
+      "title": "Vegetation — maximal length",
+      "population": "Adult TTE",
+      "tech": "2D — multiplane"
+    }
+  ],
+  "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-size": [
+    {
+      "code": "L10",
+      "route": "/measurement-atlas/vegetation/",
+      "title": "Vegetation — maximal length",
+      "population": "Adult TTE",
+      "tech": "2D — multiplane"
+    }
+  ],
+  "/cardiac-masses-and-embolic-sources/cardiac-masses/#p-vegetation-length": [
+    {
+      "code": "L10",
+      "route": "/measurement-atlas/vegetation/",
+      "title": "Vegetation — maximal length",
+      "population": "Adult TTE",
+      "tech": "2D — multiplane"
+    }
+  ],
+  "/valvular-heart-disease/infective-endocarditis/endocarditis-tte-tee-indications/": [
+    {
+      "code": "L10",
+      "route": "/measurement-atlas/vegetation/",
+      "title": "Vegetation — maximal length",
+      "population": "Adult TTE",
+      "tech": "2D — multiplane"
+    }
+  ],
+  "/valvular-heart-disease/infective-endocarditis/endocarditis-diagnostic-criteria/": [
+    {
+      "code": "L10",
+      "route": "/measurement-atlas/vegetation/",
+      "title": "Vegetation — maximal length",
+      "population": "Adult TTE",
+      "tech": "2D — multiplane"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-basal-diameter-index": [
+    {
+      "code": "R01",
+      "route": "/measurement-atlas/rv-indexed-diameters/",
+      "title": "RV basal and mid-cavity diameter indices",
+      "population": "Adult TTE",
+      "tech": "2D — indexed"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-basal-diameter-index": [
+    {
+      "code": "R01",
+      "route": "/measurement-atlas/rv-indexed-diameters/",
+      "title": "RV basal and mid-cavity diameter indices",
+      "population": "Adult TTE",
+      "tech": "2D — indexed"
+    }
+  ],
+  "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-mid-diameter-index": [
+    {
+      "code": "R01",
+      "route": "/measurement-atlas/rv-indexed-diameters/",
+      "title": "RV basal and mid-cavity diameter indices",
+      "population": "Adult TTE",
+      "tech": "2D — indexed"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda": [
+    {
+      "code": "R02",
+      "route": "/measurement-atlas/rv-indexed-areas/",
+      "title": "RV end-diastolic and end-systolic area indices",
+      "population": "Adult TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa": [
+    {
+      "code": "R02",
+      "route": "/measurement-atlas/rv-indexed-areas/",
+      "title": "RV end-diastolic and end-systolic area indices",
+      "population": "Adult TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda-index": [
+    {
+      "code": "R02",
+      "route": "/measurement-atlas/rv-indexed-areas/",
+      "title": "RV end-diastolic and end-systolic area indices",
+      "population": "Adult TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa-index": [
+    {
+      "code": "R02",
+      "route": "/measurement-atlas/rv-indexed-areas/",
+      "title": "RV end-diastolic and end-systolic area indices",
+      "population": "Adult TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-ratio": [
+    {
+      "code": "R03",
+      "route": "/measurement-atlas/rv-lv-area-ratio/",
+      "title": "RV/LV area ratio and basal diameter ratio",
+      "population": "Adult TTE",
+      "tech": "2D — contour and linear"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-basal-ratio": [
+    {
+      "code": "R03",
+      "route": "/measurement-atlas/rv-lv-area-ratio/",
+      "title": "RV/LV area ratio and basal diameter ratio",
+      "population": "Adult TTE",
+      "tech": "2D — contour and linear"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-wall-thickness": [
+    {
+      "code": "R04",
+      "route": "/measurement-atlas/rv-inflow-wall-thickness/",
+      "title": "RV free-wall thickness",
+      "population": "Adult TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rvot-proximal-diameter": [
+    {
+      "code": "R05",
+      "route": "/measurement-atlas/rvot-psax-diameters/",
+      "title": "RVOT diameters in parasternal short axis",
+      "population": "Adult TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rvot-distal-diameter": [
+    {
+      "code": "R05",
+      "route": "/measurement-atlas/rvot-psax-diameters/",
+      "title": "RVOT diameters in parasternal short axis",
+      "population": "Adult TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-pa-diameter": [
+    {
+      "code": "R06",
+      "route": "/measurement-atlas/main-pa-width/",
+      "title": "Main pulmonary artery diameter",
+      "population": "Adult TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pa-diameter": [
+    {
+      "code": "R06",
+      "route": "/measurement-atlas/main-pa-width/",
+      "title": "Main pulmonary artery diameter",
+      "population": "Adult TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/#p-ivc-diameter": [
+    {
+      "code": "R07",
+      "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+      "title": "IVC diameter, inspiratory collapse and RAP",
+      "population": "Adult TTE",
+      "tech": "2D — M-mode"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rap": [
+    {
+      "code": "R07",
+      "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+      "title": "IVC diameter, inspiratory collapse and RAP",
+      "population": "Adult TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "R09",
+      "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+      "title": "RV systolic pressure and estimated sPAP",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-ivc-diameter": [
+    {
+      "code": "R07",
+      "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+      "title": "IVC diameter, inspiratory collapse and RAP",
+      "population": "Adult TTE",
+      "tech": "2D — M-mode"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-mpi-pulsed-doppler": [
+    {
+      "code": "R08",
+      "route": "/measurement-atlas/rv-pw-mpi/",
+      "title": "RV myocardial performance index by PW Doppler",
+      "population": "Adult TTE",
+      "tech": "PW — timing"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-mpi": [
+    {
+      "code": "R08",
+      "route": "/measurement-atlas/rv-pw-mpi/",
+      "title": "RV myocardial performance index by PW Doppler",
+      "population": "Adult TTE",
+      "tech": "PW — timing"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rvsp": [
+    {
+      "code": "R09",
+      "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+      "title": "RV systolic pressure and estimated sPAP",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-tr-velocity": [
+    {
+      "code": "R09",
+      "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+      "title": "RV systolic pressure and estimated sPAP",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-tr-velocity": [
+    {
+      "code": "R09",
+      "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+      "title": "RV systolic pressure and estimated sPAP",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/": [
+    {
+      "code": "R09",
+      "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+      "title": "RV systolic pressure and estimated sPAP",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    },
+    {
+      "code": "R15",
+      "route": "/measurement-atlas/rap-secondary-doppler/",
+      "title": "Tricuspid E/e′ and hepatic systolic filling fraction",
+      "population": "Adult TTE",
+      "tech": "PW — TDI"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/rv-pa-coupling/#p-tapse-pasp-ratio": [
+    {
+      "code": "R10",
+      "route": "/measurement-atlas/tapse-pasp-coupling/",
+      "title": "TAPSE/PASP ratio",
+      "population": "Adult TTE",
+      "tech": "M-mode — CW"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/": [
+    {
+      "code": "R10",
+      "route": "/measurement-atlas/tapse-pasp-coupling/",
+      "title": "TAPSE/PASP ratio",
+      "population": "Adult TTE",
+      "tech": "M-mode — CW"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/": [
+    {
+      "code": "R10",
+      "route": "/measurement-atlas/tapse-pasp-coupling/",
+      "title": "TAPSE/PASP ratio",
+      "population": "Adult TTE",
+      "tech": "M-mode — CW"
+    },
+    {
+      "code": "R11",
+      "route": "/measurement-atlas/pr-derived-pap/",
+      "title": "Mean and end-diastolic pulmonary artery pressures",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    },
+    {
+      "code": "R12",
+      "route": "/measurement-atlas/pvr-doppler-estimate/",
+      "title": "Doppler estimate of pulmonary vascular resistance",
+      "population": "Adult TTE",
+      "tech": "CW — PW"
+    },
+    {
+      "code": "R15",
+      "route": "/measurement-atlas/rap-secondary-doppler/",
+      "title": "Tricuspid E/e′ and hepatic systolic filling fraction",
+      "population": "Adult TTE",
+      "tech": "PW — TDI"
+    },
+    {
+      "code": "X09",
+      "route": "/measurement-atlas/exercise-pressure/",
+      "title": "Exercise — pulmonary pressure and flow",
+      "population": "Adult TTE",
+      "tech": "Stress Doppler"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pr-early-diastolic-velocity": [
+    {
+      "code": "R11",
+      "route": "/measurement-atlas/pr-derived-pap/",
+      "title": "Mean and end-diastolic pulmonary artery pressures",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pr-end-diastolic-velocity": [
+    {
+      "code": "R11",
+      "route": "/measurement-atlas/pr-derived-pap/",
+      "title": "Mean and end-diastolic pulmonary artery pressures",
+      "population": "Adult TTE",
+      "tech": "CW — derived"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/haemodynamic-definitions-of-ph/": [
+    {
+      "code": "R12",
+      "route": "/measurement-atlas/pvr-doppler-estimate/",
+      "title": "Doppler estimate of pulmonary vascular resistance",
+      "population": "Adult TTE",
+      "tech": "CW — PW"
+    },
+    {
+      "code": "X09",
+      "route": "/measurement-atlas/exercise-pressure/",
+      "title": "Exercise — pulmonary pressure and flow",
+      "population": "Adult TTE",
+      "tech": "Stress Doppler"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-free-wall-strain": [
+    {
+      "code": "R13",
+      "route": "/measurement-atlas/rv-strain-three-six/",
+      "title": "RV free-wall and four-chamber strain",
+      "population": "Adult TTE",
+      "tech": "2D — strain"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-global-longitudinal-strain": [
+    {
+      "code": "R13",
+      "route": "/measurement-atlas/rv-strain-three-six/",
+      "title": "RV free-wall and four-chamber strain",
+      "population": "Adult TTE",
+      "tech": "2D — strain"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/rv-pa-coupling/": [
+    {
+      "code": "R13",
+      "route": "/measurement-atlas/rv-strain-three-six/",
+      "title": "RV free-wall and four-chamber strain",
+      "population": "Adult TTE",
+      "tech": "2D — strain"
+    }
+  ],
+  "/cardiomyopathies-and-heart-failure/arrhythmogenic-cardiomyopathy/": [
+    {
+      "code": "R13",
+      "route": "/measurement-atlas/rv-strain-three-six/",
+      "title": "RV free-wall and four-chamber strain",
+      "population": "Adult TTE",
+      "tech": "2D — strain"
+    }
+  ],
+  "/aortic-disease/normal-aortic-dimensions/": [
+    {
+      "code": "R14",
+      "route": "/measurement-atlas/tte-distal-aorta-survey/",
+      "title": "Arch, descending and upper abdominal aorta",
+      "population": "Adult TTE",
+      "tech": "2D — survey"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-edv-3d": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esv-3d": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-edv-index": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esv-index": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-3d-ef": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/repaired-tetralogy-of-fallot/": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-repaired-tof-conduits/": [
+    {
+      "code": "R16",
+      "route": "/measurement-atlas/rv3d/",
+      "title": "3D RV volumes, indices and EF",
+      "population": "Adult TTE",
+      "tech": "3D TTE"
+    }
+  ],
+  "/chamber-size-and-function/right-atrium/#p-ra-esv-index-3d": [
+    {
+      "code": "R17",
+      "route": "/measurement-atlas/ra3d/",
+      "title": "RA volume — 2D methods and 3D phases",
+      "population": "Adult TTE",
+      "tech": "2D + 3D"
+    }
+  ],
+  "/chamber-size-and-function/right-atrium/#p-ra-edv-index-3d": [
+    {
+      "code": "R17",
+      "route": "/measurement-atlas/ra3d/",
+      "title": "RA volume — 2D methods and 3D phases",
+      "population": "Adult TTE",
+      "tech": "2D + 3D"
+    }
+  ],
+  "/chamber-size-and-function/right-atrium/#p-ra-volume-index-disks": [
+    {
+      "code": "R17",
+      "route": "/measurement-atlas/ra3d/",
+      "title": "RA volume — 2D methods and 3D phases",
+      "population": "Adult TTE",
+      "tech": "2D + 3D"
+    }
+  ],
+  "/chamber-size-and-function/right-atrium/#p-ra-volume-index-area-length": [
+    {
+      "code": "R17",
+      "route": "/measurement-atlas/ra3d/",
+      "title": "RA volume — 2D methods and 3D phases",
+      "population": "Adult TTE",
+      "tech": "2D + 3D"
+    }
+  ],
+  "/cardiac-masses-and-embolic-sources/aortic-atheroma-grading/#p-aortic-plaque-thickness": [
+    {
+      "code": "R18",
+      "route": "/measurement-atlas/aortic-plaque/",
+      "title": "Visible aortic plaque — thickness",
+      "population": "Adult TTE",
+      "tech": "2D — limited survey"
+    }
+  ],
+  "/aortic-disease/acute-aortic-syndromes/#p-aortic-wall-thickness": [
+    {
+      "code": "R19",
+      "route": "/measurement-atlas/aortic-wall/",
+      "title": "Aortic wall thickening — TTE limits",
+      "population": "Adult TTE",
+      "tech": "2D — limited survey"
+    }
+  ],
+  "/stress-echocardiography/ischaemia-and-viability-criteria/#p-diastolic-wall-thickness": [
+    {
+      "code": "X01",
+      "route": "/measurement-atlas/segment-score/",
+      "title": "Segmental thickening and LV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segmental-systolic-thickening": [
+    {
+      "code": "X01",
+      "route": "/measurement-atlas/segment-score/",
+      "title": "Segmental thickening and LV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/ischaemia-and-viability-criteria/#p-peak-wmsi": [
+    {
+      "code": "X01",
+      "route": "/measurement-atlas/segment-score/",
+      "title": "Segmental thickening and LV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segments-with-contractile-reserve": [
+    {
+      "code": "X01",
+      "route": "/measurement-atlas/segment-score/",
+      "title": "Segmental thickening and LV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-wmsi-change-with-stress": [
+    {
+      "code": "X01",
+      "route": "/measurement-atlas/segment-score/",
+      "title": "Segmental thickening and LV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/ischaemia-and-viability-criteria/#p-peak-rv-wmsi": [
+    {
+      "code": "X02",
+      "route": "/measurement-atlas/rv-wall-score/",
+      "title": "Peak RV wall motion score",
+      "population": "Adult TTE",
+      "tech": "Stress 2D"
+    }
+  ],
+  "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-lvef-change-with-stress": [
+    {
+      "code": "X04",
+      "route": "/measurement-atlas/stress-volume/",
+      "title": "Stress response — EF and strain",
+      "population": "Adult TTE",
+      "tech": "2D + strain"
+    }
+  ],
+  "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-lvef-change-with-stress": [
+    {
+      "code": "X04",
+      "route": "/measurement-atlas/stress-volume/",
+      "title": "Stress response — EF and strain",
+      "population": "Adult TTE",
+      "tech": "2D + strain"
+    }
+  ],
+  "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-gls-change-with-exercise": [
+    {
+      "code": "X04",
+      "route": "/measurement-atlas/stress-volume/",
+      "title": "Stress response — EF and strain",
+      "population": "Adult TTE",
+      "tech": "2D + strain"
+    }
+  ],
+  "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-aortic-mean-gradient-increase": [
+    {
+      "code": "X05",
+      "route": "/measurement-atlas/stress-grad/",
+      "title": "Valve gradients — rest to exercise",
+      "population": "Adult TTE",
+      "tech": "Exercise CW"
+    }
+  ],
+  "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-mitral-mean-gradient-increase": [
+    {
+      "code": "X05",
+      "route": "/measurement-atlas/stress-grad/",
+      "title": "Valve gradients — rest to exercise",
+      "population": "Adult TTE",
+      "tech": "Exercise CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/#p-aortic-mean-gradient-increase": [
+    {
+      "code": "X05",
+      "route": "/measurement-atlas/stress-grad/",
+      "title": "Valve gradients — rest to exercise",
+      "population": "Adult TTE",
+      "tech": "Exercise CW"
+    }
+  ],
+  "/stress-echocardiography/low-flow-as-dobutamine-stress/#p-stroke-volume-increase-with-stress": [
+    {
+      "code": "X06",
+      "route": "/measurement-atlas/dse/",
+      "title": "Low-flow AS — stroke volume and projected AVA",
+      "population": "Adult TTE",
+      "tech": "Dobutamine — PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/classical-low-flow-low-gradient-as/#p-dse-stroke-volume-increase": [
+    {
+      "code": "X06",
+      "route": "/measurement-atlas/dse/",
+      "title": "Low-flow AS — stroke volume and projected AVA",
+      "population": "Adult TTE",
+      "tech": "Dobutamine — PW + CW"
+    }
+  ],
+  "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/classical-low-flow-low-gradient-as/#p-stroke-volume-increase-with-stress": [
+    {
+      "code": "X06",
+      "route": "/measurement-atlas/dse/",
+      "title": "Low-flow AS — stroke volume and projected AVA",
+      "population": "Adult TTE",
+      "tech": "Dobutamine — PW + CW"
+    }
+  ],
+  "/stress-echocardiography/low-flow-as-dobutamine-stress/#p-aortic-valve-area": [
+    {
+      "code": "X06",
+      "route": "/measurement-atlas/dse/",
+      "title": "Low-flow AS — stroke volume and projected AVA",
+      "population": "Adult TTE",
+      "tech": "Dobutamine — PW + CW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-stress-echocardiography/#p-e-over-e-prime-average": [
+    {
+      "code": "X07",
+      "route": "/measurement-atlas/stress-filling/",
+      "title": "Diastolic stress — E/e′ and TR",
+      "population": "Adult TTE",
+      "tech": "Exercise PW + TDI + CW"
+    }
+  ],
+  "/diastolic-function-and-filling-pressures/diastolic-stress-echocardiography/#p-tr-velocity": [
+    {
+      "code": "X07",
+      "route": "/measurement-atlas/stress-filling/",
+      "title": "Diastolic stress — E/e′ and TR",
+      "population": "Adult TTE",
+      "tech": "Exercise PW + TDI + CW"
+    }
+  ],
+  "/stress-echocardiography/diastolic-stress-test/#p-e-over-e-prime-average": [
+    {
+      "code": "X07",
+      "route": "/measurement-atlas/stress-filling/",
+      "title": "Diastolic stress — E/e′ and TR",
+      "population": "Adult TTE",
+      "tech": "Exercise PW + TDI + CW"
+    }
+  ],
+  "/stress-echocardiography/diastolic-stress-test/#p-tr-velocity": [
+    {
+      "code": "X07",
+      "route": "/measurement-atlas/stress-filling/",
+      "title": "Diastolic stress — E/e′ and TR",
+      "population": "Adult TTE",
+      "tech": "Exercise PW + TDI + CW"
+    }
+  ],
+  "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-coronary-flow-reserve": [
+    {
+      "code": "X08",
+      "route": "/measurement-atlas/lad-cfvr/",
+      "title": "LAD flow velocity reserve",
+      "population": "Adult TTE",
+      "tech": "Colour + PW"
+    }
+  ],
+  "/pulmonary-hypertension-and-right-heart/exercise-echo-in-ph/": [
+    {
+      "code": "X09",
+      "route": "/measurement-atlas/exercise-pressure/",
+      "title": "Exercise — pulmonary pressure and flow",
+      "population": "Adult TTE",
+      "tech": "Stress Doppler"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-paat-to-rvet-ratio": [
+    {
+      "code": "C01",
+      "route": "/measurement-atlas/neonatal-timing/",
+      "title": "Neonatal PAAT/RVET and its reciprocal",
+      "population": "Neonatal TTE",
+      "tech": "PW"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-rvet-to-paat-ratio": [
+    {
+      "code": "C01",
+      "route": "/measurement-atlas/neonatal-timing/",
+      "title": "Neonatal PAAT/RVET and its reciprocal",
+      "population": "Neonatal TTE",
+      "tech": "PW"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-rv-fac-fraction": [
+    {
+      "code": "C02",
+      "route": "/measurement-atlas/neonatal-function/",
+      "title": "Neonatal FAC, eccentricity and shortening",
+      "population": "Neonatal TTE",
+      "tech": "2D"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-systolic-eccentricity-index": [
+    {
+      "code": "C02",
+      "route": "/measurement-atlas/neonatal-function/",
+      "title": "Neonatal FAC, eccentricity and shortening",
+      "population": "Neonatal TTE",
+      "tech": "2D"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-fractional-shortening": [
+    {
+      "code": "C02",
+      "route": "/measurement-atlas/neonatal-function/",
+      "title": "Neonatal FAC, eccentricity and shortening",
+      "population": "Neonatal TTE",
+      "tech": "2D"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/": [
+    {
+      "code": "C03",
+      "route": "/measurement-atlas/neonatal-output/",
+      "title": "Weight-indexed ventricular output",
+      "population": "Neonatal TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-la-to-aorta-ratio": [
+    {
+      "code": "C04",
+      "route": "/measurement-atlas/la-ao/",
+      "title": "LA/Ao — neonatal M-mode",
+      "population": "Neonatal TTE",
+      "tech": "M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-branch-pa-diastolic-velocity": [
+    {
+      "code": "C05",
+      "route": "/measurement-atlas/branch-flow/",
+      "title": "Branch PA — neonatal diastolic velocity",
+      "population": "Neonatal TTE",
+      "tech": "PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/patent-ductus-arteriosus/": [
+    {
+      "code": "C05",
+      "route": "/measurement-atlas/branch-flow/",
+      "title": "Branch PA — neonatal diastolic velocity",
+      "population": "Neonatal TTE",
+      "tech": "PW"
+    },
+    {
+      "code": "C07",
+      "route": "/measurement-atlas/ductus/",
+      "title": "PDA — size and direction of flow",
+      "population": "Neonatal TTE",
+      "tech": "2D + colour + PW + CW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/transposition/#p-branch-pa-peak-velocity": [
+    {
+      "code": "C06",
+      "route": "/measurement-atlas/post-switch/",
+      "title": "Branch PA velocity after arterial switch",
+      "population": "Congenital TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-arterial-switch-rastelli/": [
+    {
+      "code": "C06",
+      "route": "/measurement-atlas/post-switch/",
+      "title": "Branch PA velocity after arterial switch",
+      "population": "Congenital TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/congenital-pulmonary-obstruction/": [
+    {
+      "code": "C06",
+      "route": "/measurement-atlas/post-switch/",
+      "title": "Branch PA velocity after arterial switch",
+      "population": "Congenital TTE",
+      "tech": "2D + PW + CW"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-pda-right-to-left-flow": [
+    {
+      "code": "C07",
+      "route": "/measurement-atlas/ductus/",
+      "title": "PDA — size and direction of flow",
+      "population": "Neonatal TTE",
+      "tech": "2D + colour + PW + CW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/anomalous-pulmonary-veins/": [
+    {
+      "code": "C08",
+      "route": "/measurement-atlas/pv-connection/",
+      "title": "Pulmonary venous drainage and peak velocity",
+      "population": "Congenital & neonatal TTE",
+      "tech": "Colour + PW"
+    }
+  ],
+  "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-pulmonary-vein-velocity": [
+    {
+      "code": "C08",
+      "route": "/measurement-atlas/pv-connection/",
+      "title": "Pulmonary venous drainage and peak velocity",
+      "population": "Congenital & neonatal TTE",
+      "tech": "Colour + PW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-asd-papvc/": [
+    {
+      "code": "C08",
+      "route": "/measurement-atlas/pv-connection/",
+      "title": "Pulmonary venous drainage and peak velocity",
+      "population": "Congenital & neonatal TTE",
+      "tech": "Colour + PW"
+    },
+    {
+      "code": "C10",
+      "route": "/measurement-atlas/asd-diameter-rims/",
+      "title": "Secundum ASD — diameter and rims",
+      "population": "Congenital TTE",
+      "tech": "2D + colour"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/coarctation-of-the-aorta/": [
+    {
+      "code": "C09",
+      "route": "/measurement-atlas/arch-flow/",
+      "title": "Coarctation — arch and abdominal Doppler",
+      "population": "Congenital TTE",
+      "tech": "2D + colour + CW + PW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-coarctation/": [
+    {
+      "code": "C09",
+      "route": "/measurement-atlas/arch-flow/",
+      "title": "Coarctation — arch and abdominal Doppler",
+      "population": "Congenital TTE",
+      "tech": "2D + colour + CW + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/congenital-left-heart-obstruction/": [
+    {
+      "code": "C09",
+      "route": "/measurement-atlas/arch-flow/",
+      "title": "Coarctation — arch and abdominal Doppler",
+      "population": "Congenital TTE",
+      "tech": "2D + colour + CW + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-asd-diameter": [
+    {
+      "code": "C10",
+      "route": "/measurement-atlas/asd-diameter-rims/",
+      "title": "Secundum ASD — diameter and rims",
+      "population": "Congenital TTE",
+      "tech": "2D + colour"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-atrial-septal-rim": [
+    {
+      "code": "C10",
+      "route": "/measurement-atlas/asd-diameter-rims/",
+      "title": "Secundum ASD — diameter and rims",
+      "population": "Congenital TTE",
+      "tech": "2D + colour"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/patent-foramen-ovale/": [
+    {
+      "code": "C11",
+      "route": "/measurement-atlas/pfo-contrast/",
+      "title": "PFO assessment — agitated saline contrast",
+      "population": "Congenital TTE",
+      "tech": "Contrast TTE"
+    },
+    {
+      "code": "C12",
+      "route": "/measurement-atlas/atrial-septum-excursion/",
+      "title": "Interatrial septum — excursion",
+      "population": "Congenital TTE",
+      "tech": "2D — cine"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/shunt-quantification/": [
+    {
+      "code": "C13",
+      "route": "/measurement-atlas/shunt-flow-ratio/",
+      "title": "Pulmonary to systemic flow — Qp/Qs",
+      "population": "Congenital TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/": [
+    {
+      "code": "C13",
+      "route": "/measurement-atlas/shunt-flow-ratio/",
+      "title": "Pulmonary to systemic flow — Qp/Qs",
+      "population": "Congenital TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/ventricular-septal-defect/": [
+    {
+      "code": "C13",
+      "route": "/measurement-atlas/shunt-flow-ratio/",
+      "title": "Pulmonary to systemic flow — Qp/Qs",
+      "population": "Congenital TTE",
+      "tech": "2D + PW"
+    },
+    {
+      "code": "C14",
+      "route": "/measurement-atlas/vsd-peak-gradient/",
+      "title": "VSD — shunt direction and peak gradient",
+      "population": "Congenital TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-shunts-and-pulmonary-vascular-disease/": [
+    {
+      "code": "C13",
+      "route": "/measurement-atlas/shunt-flow-ratio/",
+      "title": "Pulmonary to systemic flow — Qp/Qs",
+      "population": "Congenital TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/eisenmenger-and-chd-associated-pah/": [
+    {
+      "code": "C13",
+      "route": "/measurement-atlas/shunt-flow-ratio/",
+      "title": "Pulmonary to systemic flow — Qp/Qs",
+      "population": "Congenital TTE",
+      "tech": "2D + PW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-vsd-pda-avsd/": [
+    {
+      "code": "C14",
+      "route": "/measurement-atlas/vsd-peak-gradient/",
+      "title": "VSD — shunt direction and peak gradient",
+      "population": "Congenital TTE",
+      "tech": "Colour + CW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/atrioventricular-septal-defect/": [
+    {
+      "code": "C15",
+      "route": "/measurement-atlas/avsd-balance/",
+      "title": "AVSD — modified AV valve index",
+      "population": "Congenital TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/ebstein-anomaly/": [
+    {
+      "code": "C16",
+      "route": "/measurement-atlas/ebstein-offset/",
+      "title": "Ebstein anomaly — septal leaflet displacement",
+      "population": "Congenital TTE",
+      "tech": "2D — indexed length"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-pulmonary-valve-and-ebstein/": [
+    {
+      "code": "C16",
+      "route": "/measurement-atlas/ebstein-offset/",
+      "title": "Ebstein anomaly — septal leaflet displacement",
+      "population": "Congenital TTE",
+      "tech": "2D — indexed length"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/fontan-circulation/": [
+    {
+      "code": "C17",
+      "route": "/measurement-atlas/fontan-flow/",
+      "title": "Fontan pathway — serial flow assessment",
+      "population": "Congenital TTE",
+      "tech": "Congenital colour + PW"
+    }
+  ],
+  "/adult-congenital-heart-disease/achd-fontan/": [
+    {
+      "code": "C17",
+      "route": "/measurement-atlas/fontan-flow/",
+      "title": "Fontan pathway — serial flow assessment",
+      "population": "Congenital TTE",
+      "tech": "Congenital colour + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/single-ventricle-palliation-before-fontan/": [
+    {
+      "code": "C17",
+      "route": "/measurement-atlas/fontan-flow/",
+      "title": "Fontan pathway — serial flow assessment",
+      "population": "Congenital TTE",
+      "tech": "Congenital colour + PW"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/congenital-residual-lesions/": [
+    {
+      "code": "C17",
+      "route": "/measurement-atlas/fontan-flow/",
+      "title": "Fontan pathway — serial flow assessment",
+      "population": "Congenital TTE",
+      "tech": "Congenital colour + PW"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-quantification-methods/#p-measurement-z-score": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-reference-model-selection/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/lv-dimensions-and-z-scores/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "P02",
+      "route": "/measurement-atlas/paed-mmode-lv/",
+      "title": "Short-axis LV M-mode in children and preterm infants",
+      "population": "Paediatric TTE",
+      "tech": "M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/phn-2017-paediatric-reference/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "P04",
+      "route": "/measurement-atlas/paed-av-annuli/",
+      "title": "Mitral and tricuspid annuli in two planes",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P05",
+      "route": "/measurement-atlas/paed-semilunar-annuli/",
+      "title": "Aortic and pulmonary annuli in systole",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P06",
+      "route": "/measurement-atlas/paed-aortic-root/",
+      "title": "Paediatric root, STJ and ascending aorta",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P07",
+      "route": "/measurement-atlas/paed-arch-preterm/",
+      "title": "Transverse arch, isthmus and preterm aortic survey",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P08",
+      "route": "/measurement-atlas/paed-pulmonary-arteries/",
+      "title": "Main and branch pulmonary artery diameters",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P09",
+      "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+      "title": "Proximal coronary dimensions and Kawasaki follow-up",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P10",
+      "route": "/measurement-atlas/paed-lv-length-mass/",
+      "title": "PHN LV area, length, volume and mass",
+      "population": "Paediatric TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "P02",
+      "route": "/measurement-atlas/paed-mmode-lv/",
+      "title": "Short-axis LV M-mode in children and preterm infants",
+      "population": "Paediatric TTE",
+      "tech": "M-mode"
+    },
+    {
+      "code": "P11",
+      "route": "/measurement-atlas/paed-atrial-area/",
+      "title": "Paediatric atrial areas and biplane LA contours",
+      "population": "Paediatric TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/paediatric-echocardiography/preterm-lv-reference/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "P02",
+      "route": "/measurement-atlas/paed-mmode-lv/",
+      "title": "Short-axis LV M-mode in children and preterm infants",
+      "population": "Paediatric TTE",
+      "tech": "M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/detroit-2008-reference/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    }
+  ],
+  "/paediatric-echocardiography/italian-2017-valve-reference/": [
+    {
+      "code": "P01",
+      "route": "/measurement-atlas/paed-reference-selection/",
+      "title": "Paediatric measurement and z-score selection",
+      "population": "Paediatric TTE",
+      "tech": "2D — M-mode"
+    },
+    {
+      "code": "P04",
+      "route": "/measurement-atlas/paed-av-annuli/",
+      "title": "Mitral and tricuspid annuli in two planes",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P05",
+      "route": "/measurement-atlas/paed-semilunar-annuli/",
+      "title": "Aortic and pulmonary annuli in systole",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-cardiomyopathies/#p-lv-wall-thickness-z-score": [
+    {
+      "code": "P03",
+      "route": "/measurement-atlas/paed-max-wall/",
+      "title": "Maximum paediatric LV wall thickness",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-quantification-methods/": [
+    {
+      "code": "P03",
+      "route": "/measurement-atlas/paed-max-wall/",
+      "title": "Maximum paediatric LV wall thickness",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/preterm-valve-reference/": [
+    {
+      "code": "P04",
+      "route": "/measurement-atlas/paed-av-annuli/",
+      "title": "Mitral and tricuspid annuli in two planes",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    },
+    {
+      "code": "P05",
+      "route": "/measurement-atlas/paed-semilunar-annuli/",
+      "title": "Aortic and pulmonary annuli in systole",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-aortopathy/": [
+    {
+      "code": "P06",
+      "route": "/measurement-atlas/paed-aortic-root/",
+      "title": "Paediatric root, STJ and ascending aorta",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/preterm-arch-reference/": [
+    {
+      "code": "P07",
+      "route": "/measurement-atlas/paed-arch-preterm/",
+      "title": "Transverse arch, isthmus and preterm aortic survey",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-coronary-dimensions/": [
+    {
+      "code": "P09",
+      "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+      "title": "Proximal coronary dimensions and Kawasaki follow-up",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-kawasaki-disease/": [
+    {
+      "code": "P09",
+      "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+      "title": "Proximal coronary dimensions and Kawasaki follow-up",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/congenital-heart-disease-paediatric-and-adult/congenital-coronary-anomalies/": [
+    {
+      "code": "P09",
+      "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+      "title": "Proximal coronary dimensions and Kawasaki follow-up",
+      "population": "Paediatric TTE",
+      "tech": "2D — linear"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-ventricular-function/": [
+    {
+      "code": "P10",
+      "route": "/measurement-atlas/paed-lv-length-mass/",
+      "title": "PHN LV area, length, volume and mass",
+      "population": "Paediatric TTE",
+      "tech": "2D — contour"
+    },
+    {
+      "code": "P15",
+      "route": "/measurement-atlas/paed-tapse/",
+      "title": "TAPSE and childhood growth",
+      "population": "Paediatric TTE",
+      "tech": "M-mode"
+    },
+    {
+      "code": "P16",
+      "route": "/measurement-atlas/paed-ste-platform/",
+      "title": "Paediatric ventricular strain and software conventions",
+      "population": "Paediatric TTE",
+      "tech": "2D — strain"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-atrial-inflow-tdi/": [
+    {
+      "code": "P11",
+      "route": "/measurement-atlas/paed-atrial-area/",
+      "title": "Paediatric atrial areas and biplane LA contours",
+      "population": "Paediatric TTE",
+      "tech": "2D — contour"
+    }
+  ],
+  "/paediatric-echocardiography/paediatric-platform-strain/": [
+    {
+      "code": "P16",
+      "route": "/measurement-atlas/paed-ste-platform/",
+      "title": "Paediatric ventricular strain and software conventions",
+      "population": "Paediatric TTE",
+      "tech": "2D — strain"
+    }
+  ]
+}

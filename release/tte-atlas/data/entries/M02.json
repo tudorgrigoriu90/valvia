@@ -1,0 +1,86 @@
+{
+  "id": "aortic-dimensions-adult",
+  "code": "M02",
+  "title": "Aortic root and ascending aorta",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "aorta-sinus-23a",
+      "frame": "23A",
+      "title": "Sinuses of Valsalva · diastole",
+      "vb": "-75 85 1252 971",
+      "zoom": "62 179 708 559",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M418.91 290.51 L418.91 576.31M439.07 290.51 L398.75 290.51M439.07 576.31 L398.75 576.31\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M418.91 290.51 L418.91 576.31M439.07 290.51 L398.75 290.51M439.07 576.31 L398.75 576.31\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"509.93\" y=\"385.89\" width=\"129.20\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"574.53\" y=\"422.61\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Sinus</text></g>",
+      "note": "Use the widest sinus span at end-diastole. Include the anterior wall and stop at the blood-facing edge of the posterior wall.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"96.21\" y=\"487.22\" width=\"115.01\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"153.71\" y=\"520.7\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><rect x=\"363.81\" y=\"520.96\" width=\"98.80\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"413.21\" y=\"549.04\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Sinus</text><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"448.86\" cy=\"330.55\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"505.75\" y=\"333.31\" width=\"84.84\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"548.17\" y=\"363.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">STJ</text></g>"
+    },
+    {
+      "id": "aorta-stj-23a",
+      "frame": "23A",
+      "title": "Sinotubular junction · diastole",
+      "vb": "-75 85 1252 971",
+      "zoom": "62 179 708 559",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M488.00 301.00 L489.00 554.00M508.16 300.92 L467.84 301.08M509.16 553.92 L468.84 554.08\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M488.00 301.00 L489.00 554.00M508.16 300.92 L467.84 301.08M509.16 553.92 L468.84 554.08\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"564.63\" y=\"379.84\" width=\"103.02\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"616.14\" y=\"416.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">STJ</text></g>",
+      "note": "At end-diastole, identify where the sinuses meet the tubular aorta. Use leading edges across the vessel axis.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"96.21\" y=\"487.22\" width=\"115.01\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"153.71\" y=\"520.7\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><rect x=\"363.81\" y=\"520.96\" width=\"98.80\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"413.21\" y=\"549.04\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Sinus</text><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"448.86\" cy=\"330.55\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"505.75\" y=\"333.31\" width=\"84.84\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"548.17\" y=\"363.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">STJ</text></g>"
+    },
+    {
+      "id": "aorta-asc-23a",
+      "frame": "23A",
+      "title": "Proximal ascending aorta · diastole",
+      "vb": "-75 85 1252 971",
+      "zoom": "335 143 740 487",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M757.66 309.29 L735.86 558.49M777.75 311.04 L737.58 307.53M755.94 560.25 L715.78 556.73\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M757.66 309.29 L735.86 558.49M777.75 311.04 L737.58 307.53M755.94 560.25 L715.78 556.73\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"803.90\" y=\"354.00\" width=\"152.32\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"880.06\" y=\"390.72\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Asc Ao</text></g>",
+      "note": "Measure the widest visible proximal tubular segment perpendicular to its local axis at end-diastole. Use leading edges.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"760.34\" y=\"370.07\" width=\"138.88\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"829.78\" y=\"403.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">Asc Ao</text><rect x=\"363.81\" y=\"520.96\" width=\"98.80\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"413.21\" y=\"549.04\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Sinus</text><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M548.17 354.03 L448.86 330.55\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"448.86\" cy=\"330.55\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"505.75\" y=\"333.31\" width=\"84.84\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"548.17\" y=\"363.55\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">STJ</text></g>"
+    },
+    {
+      "id": "aorta-annulus-23b",
+      "frame": "23B",
+      "title": "Aortic annulus · ejection",
+      "vb": "-75 85 1252 971",
+      "zoom": "62 179 708 559",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"388.53\" y=\"421.82\" width=\"170.00\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"473.53\" y=\"458.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Annulus</text></g>",
+      "note": "Freeze in midsystole with the leaflets open. Join their hinge points from inner edge to inner edge.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"96.21\" y=\"487.22\" width=\"115.01\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"153.71\" y=\"520.7\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"289.10\" cy=\"389.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"325.36\" cy=\"575.61\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"397.14\" y=\"423.74\" width=\"132.00\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"463.14\" y=\"456.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">Hinges</text></g>"
+    }
+  ],
+  "intro": "Four diameters describe the aortic annulus, root and proximal ascending aorta. Each site has its own landmarks, and the annulus uses a different cardiac phase.",
+  "acquire": [
+    [
+      "View",
+      "Acquire a true parasternal long-axis view of the root. Keep the annulus, sinuses and tubular aorta in plane and check each diameter perpendicular to the local vessel axis."
+    ],
+    [
+      "Timing",
+      "Use end-diastole for the sinuses, sinotubular junction and ascending aorta. For the annulus, select a midsystolic frame with the valve open."
+    ]
+  ],
+  "measure": [
+    "Use separate site-specific measurements at the widest sinus of Valsalva, the sinotubular transition and the widest proximal tubular ascending aortic segment.",
+    "For the sinus, sinotubular and ascending aortic sites, measure at end-diastole across the vessel axis using leading edges.",
+    "Do not reuse root calipers for annular assessment. Annular diameter uses leaflet hinge points, inner edges and midsystolic timing."
+  ],
+  "checks": [
+    "The annulus uses inner edges at the leaflet attachments. Reposition both calipers when changing levels."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "Section IV, Aortic annulus and aortic root, Figure 10 and Recommendations",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "5aa0ee309d04b018",
+  "panels": [],
+  "related": [],
+  "params": [
+    "aortic-root-diameter",
+    "ascending-aorta-diameter"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/aortic-dimensions-adult/"
+}

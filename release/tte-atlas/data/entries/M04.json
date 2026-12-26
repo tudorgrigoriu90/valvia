@@ -1,0 +1,69 @@
+{
+  "id": "rv-fac-adult",
+  "code": "M04",
+  "title": "RV fractional area change",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "rvfac-ed-13a",
+      "frame": "13A",
+      "title": "RV-focused A4C · end-diastole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the end-diastolic cavity from lateral hinge to apex to septal hinge. Include trabeculations and the moderator band in cavity area.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"244.14\" cy=\"233.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"138.07\" cy=\"777.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"411.49\" cy=\"704.15\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"199.03\" y=\"805.53\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"283.17\" y=\"835.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"46.27\" cy=\"584.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>"
+    },
+    {
+      "id": "rvfac-es-13c",
+      "frame": "13C",
+      "title": "RV-focused A4C · end-systole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the smallest RV cavity separately. Follow the compact wall through the apex and close along the systolic annular plane.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"246.62\" cy=\"234.39\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"151.83\" cy=\"662.09\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"375.67\" cy=\"601.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"171.47\" y=\"709.40\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"255.61\" y=\"739.64\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"85.39\" cy=\"557.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>"
+    }
+  ],
+  "intro": "Fractional area change (FAC) measures the proportional fall in RV cavity area from end-diastole to end-systole.",
+  "acquire": [
+    [
+      "Plane",
+      "Optimize a dedicated RV-focused apical four-chamber projection for RV area and clearly defined borders through the cycle."
+    ]
+  ],
+  "measure": [
+    "Create independent end-diastolic and end-systolic RV area tracings. The contour follows the endocardium from lateral annulus towards apex then septum to medial annulus. Include trabeculations and moderator band within the cavity.",
+    "Calculate FAC as 100 × (end-diastolic area − end-systolic area) / end-diastolic area. Use matching area units and report the result as a percentage.",
+    "Retain both component areas. Label any BSA-indexed values separately."
+  ],
+  "checks": [
+    "The standard four-chamber view excludes most of the RV outflow tract. FAC may miss clinically important outflow dysfunction, particularly in congenital heart disease."
+  ],
+  "sources": [
+    {
+      "title": "ASE right heart & PH 2025",
+      "edition": "2025",
+      "locator": "Section B, Fractional Area Change, journal p. 158, corrected May 2025 PDF",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+    },
+    {
+      "title": "ASE right heart & PH 2025",
+      "edition": "2025",
+      "locator": "Table 1, journal p.145 (corrected table); Table 2, journal p.148",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+    }
+  ],
+  "revision": "cca927e4dd1c8b7c",
+  "panels": [],
+  "related": [],
+  "params": [
+    "rv-eda",
+    "rv-esa",
+    "rv-fractional-area-change"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/rv-fac-adult/"
+}

@@ -1,4 +1,5 @@
 ---
+import { approvedAtlas, atlasIndex, atlasViews } from '../lib/tte-atlas';
 import Base from '../layouts/Base.astro';
 import ReviewBanner from './ReviewBanner.astro';
 import DraftAnatomyOverlay from './DraftAnatomyOverlay.astro';
@@ -20,11 +21,26 @@ const labels = release.views.flatMap((v) => v.labels);
 const structures = [...new Map(labels.map((l) => [l.structure, l])).values()].sort((a, b) =>
   a.term.localeCompare(b.term),
 );
-const candidates = view
-  ? release.methods.flatMap((m) =>
-      m.figures.filter((f) => view.frames.some((fr) => fr.id === f.frame)).map((f) => ({ m, f })),
-    )
-  : [];
+const reviewed = approvedAtlas();
+const approved =
+  reviewed && view
+    ? view.frames.flatMap((frame) => {
+        const codes = new Set(
+          atlasViews()
+            .filter((v) => v.frame === frame.id)
+            .map((v) => v.code),
+        );
+        return atlasIndex()
+          .filter((m) => codes.has(m.code))
+          .map((method) => ({ frame: frame.id, method }));
+      })
+    : [];
+const candidates =
+  view && !reviewed
+    ? release.methods.flatMap((m) =>
+        m.figures.filter((f) => view.frames.some((fr) => fr.id === f.frame)).map((f) => ({ m, f })),
+      )
+    : [];
 ---
 
 <Base title={view ? view.title + ' · Echo by View' : 'Echo by View'} noindex ownReviewBanner>
@@ -36,8 +52,8 @@ const candidates = view
     </nav>
     <h1>{view ? view.id + ' · ' + view.title : 'Echo by View'}</h1>
     <p>
-      Educational preview · Approved base anatomy; new teaching labels, acquisition guidance and measurement
-      illustrations are not clinically reviewed. No clinical quiz or patient calculation.
+      Educational preview · The base anatomy is approved. The teaching labels and view guidance still await clinical
+      review.
     </p>
     {view && first ? (
       <section data-release-view data-default-frame={first.id}>
@@ -171,29 +187,49 @@ const candidates = view
           ))}
         </section>
         <section data-release-panel="measurement" hidden>
-          <h2>Draft measurement illustrations</h2>
-          <p>
-            No schematic distance or signal is a clinical measurement. Each linked method lists every required
-            acquisition.
-          </p>
-          <p data-release-method-empty hidden>
-            No staged measurement illustration on this exact frame.
-          </p>
-          {candidates.map(({ m, f }) => {
-            const frame = view.frames.find((x) => x.id === f.frame);
-            return (
-              frame && (
-                <section data-release-method-frame={f.frame} data-release-method-id={m.id} hidden>
-                  <DraftMeasurementFigure figure={f} frame={frame} rehearsal />
-                  <p>
-                    <a href={withBase(base, 'measurement-atlas/' + m.id + '/?fromview=' + f.frame)}>
-                      Open {m.title} · {m.population}, {m.technique}
-                    </a>
-                  </p>
-                </section>
-              )
-            );
-          })}
+          {reviewed ? (
+            <>
+              <h2>Measurement Atlas</h2>
+              <p data-release-method-empty hidden>
+                No Atlas entry uses this frame.
+              </p>
+              {approved.map(({ frame, method }) => (
+                <p data-release-method-frame={frame} data-release-method-id={method.id} hidden>
+                  <a href={withBase(base, method.route + '?fromview=' + frame)}>{method.title}</a>
+                  <br />
+                  <small>
+                    {method.population} · {method.tech}
+                  </small>
+                </p>
+              ))}
+            </>
+          ) : (
+            <>
+              <h2>Draft measurement illustrations</h2>
+              <p>
+                No schematic distance or signal is a clinical measurement. Each linked method lists every required
+                acquisition.
+              </p>
+              <p data-release-method-empty hidden>
+                No staged measurement illustration on this exact frame.
+              </p>
+              {candidates.map(({ m, f }) => {
+                const frame = view.frames.find((x) => x.id === f.frame);
+                return (
+                  frame && (
+                    <section data-release-method-frame={f.frame} data-release-method-id={m.id} hidden>
+                      <DraftMeasurementFigure figure={f} frame={frame} rehearsal />
+                      <p>
+                        <a href={withBase(base, 'measurement-atlas/' + m.id + '/?fromview=' + f.frame)}>
+                          Open {m.title} · {m.population}, {m.technique}
+                        </a>
+                      </p>
+                    </section>
+                  )
+                );
+              })}
+            </>
+          )}
         </section>
         <section aria-label="Acquisition guidance">
           <h2>View acquisition guidance · not clinically reviewed</h2>
@@ -282,7 +318,9 @@ const candidates = view
       </section>
     )}
     <p>
-      <a href={withBase(base, 'measurement-atlas/')}>Measurement Atlas educational preview</a>
+      <a href={withBase(base, 'measurement-atlas/')}>
+        {reviewed ? 'Measurement Atlas' : 'Measurement Atlas educational preview'}
+      </a>
     </p>
   </article>
 </Base>

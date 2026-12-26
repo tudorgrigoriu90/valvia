@@ -1,0 +1,125 @@
+{
+  "id": "paed-arch-preterm",
+  "title": "Transverse arch, isthmus and preterm aortic survey",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference",
+    "preterm-arch-reference"
+  ],
+  "tech": "2D — linear",
+  "intro": "Map branch origins before naming a transverse arch diameter. The preterm day-two study uses its own four-segment survey.",
+  "art": [
+    {
+      "frame": "21A",
+      "vb": "-38 8 1081 967",
+      "title": "Suprasternal — Proximal arch",
+      "note": "Between the brachiocephalic artery and the left common carotid artery.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M530.00 204.00 L530.00 461.48M546.38 204.00 L513.62 204.00M546.38 461.48 L513.62 461.48\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.187000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M530.00 204.00 L530.00 461.48M546.38 204.00 L513.62 204.00M546.38 461.48 L513.62 461.48\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.187\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"230.22\" y=\"345.76\" width=\"209.56\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"335.0\" y=\"373.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">Proximal arch</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"438.00\" cy=\"170.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"228.12\" y=\"106.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"266.0\" y=\"133.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">BCA</text><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"609.00\" cy=\"141.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"537.62\" y=\"31.50\" width=\"92.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"584.0\" y=\"58.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LCCA</text><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"785.00\" cy=\"244.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"862.12\" y=\"133.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"900.0\" y=\"160.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LSA</text><rect x=\"437.12\" y=\"642.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"475.0\" y=\"669.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text></g>",
+      "zoom": null,
+      "id": "view-1"
+    },
+    {
+      "frame": "21A",
+      "vb": "-38 8 1081 967",
+      "title": "Suprasternal — Distal arch",
+      "note": "Between left common carotid and left subclavian origins.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M674.00 254.00 L554.09 472.02M688.35 261.89 L659.65 246.11M568.44 479.91 L539.74 464.13\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.187000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M674.00 254.00 L554.09 472.02M688.35 261.89 L659.65 246.11M568.44 479.91 L539.74 464.13\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.187\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"321.33\" y=\"329.76\" width=\"171.34\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"407.0\" y=\"357.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">Distal arch</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"438.00\" cy=\"170.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"228.12\" y=\"106.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"266.0\" y=\"133.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">BCA</text><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"609.00\" cy=\"141.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"537.62\" y=\"31.50\" width=\"92.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"584.0\" y=\"58.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LCCA</text><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"785.00\" cy=\"244.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"862.12\" y=\"133.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"900.0\" y=\"160.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LSA</text><rect x=\"437.12\" y=\"642.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"475.0\" y=\"669.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text></g>",
+      "zoom": null,
+      "id": "view-2"
+    },
+    {
+      "frame": "21A",
+      "vb": "-38 8 1081 967",
+      "title": "Suprasternal — Isthmus",
+      "note": "Beyond the left subclavian artery. Confirm the ductal insertion in the live sweep.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M824.20 448.41 L630.70 560.63M832.41 462.58 L815.98 434.24M638.92 574.80 L622.48 546.46\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.187000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M824.20 448.41 L630.70 560.63M832.41 462.58 L815.98 434.24M638.92 574.80 L622.48 546.46\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.187\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"484.00\" y=\"306.76\" width=\"130.00\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"549.0\" y=\"334.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">Isthmus</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"438.00\" cy=\"170.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"228.12\" y=\"106.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"266.0\" y=\"133.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">BCA</text><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"609.00\" cy=\"141.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"537.62\" y=\"31.50\" width=\"92.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"584.0\" y=\"58.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LCCA</text><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"785.00\" cy=\"244.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"862.12\" y=\"133.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"900.0\" y=\"160.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LSA</text><rect x=\"437.12\" y=\"642.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"475.0\" y=\"669.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text></g>",
+      "zoom": null,
+      "id": "view-3"
+    },
+    {
+      "frame": "21A",
+      "vb": "-38 8 1081 967",
+      "title": "Suprasternal — Ascending",
+      "note": "Ascending segment proximal to the brachiocephalic artery. This plate shows the preterm survey plane.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M144.19 429.88 L332.66 569.35M153.93 416.71 L134.45 443.05M342.41 556.18 L322.92 582.52\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.187000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M144.19 429.88 L332.66 569.35M153.93 416.71 L134.45 443.05M342.41 556.18 L322.92 582.52\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.187\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"102.40\" y=\"297.76\" width=\"161.20\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"183.0\" y=\"325.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">Ascending</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"438.00\" cy=\"170.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"228.12\" y=\"106.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"266.0\" y=\"133.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">BCA</text><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"609.00\" cy=\"141.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"537.62\" y=\"31.50\" width=\"92.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"584.0\" y=\"58.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LCCA</text><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"785.00\" cy=\"244.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"862.12\" y=\"133.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"900.0\" y=\"160.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LSA</text><rect x=\"437.12\" y=\"642.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"475.0\" y=\"669.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text></g>",
+      "zoom": null,
+      "id": "view-4"
+    },
+    {
+      "frame": "21A",
+      "vb": "-38 8 1081 967",
+      "title": "Suprasternal — Descending",
+      "note": "Descending thoracic segment shown for orientation. Verify the study landmark below the isthmus.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M903.71 675.05 L707.07 739.95M908.85 690.61 L898.58 659.50M712.21 755.50 L701.94 724.39\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.187000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M903.71 675.05 L707.07 739.95M908.85 690.61 L898.58 659.50M712.21 755.50 L701.94 724.39\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.187\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"730.60\" y=\"824.76\" width=\"176.80\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"819.0\" y=\"852.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">Descending</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M266.00 125.00 L438.00 170.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"438.00\" cy=\"170.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"228.12\" y=\"106.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"266.0\" y=\"133.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">BCA</text><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M584.00 50.00 L609.00 141.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"609.00\" cy=\"141.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"537.62\" y=\"31.50\" width=\"92.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"584.0\" y=\"58.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LCCA</text><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M900.00 152.00 L785.00 244.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"785.00\" cy=\"244.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"862.12\" y=\"133.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"900.0\" y=\"160.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">LSA</text><rect x=\"437.12\" y=\"642.50\" width=\"75.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"475.0\" y=\"669.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text></g>",
+      "zoom": null,
+      "id": "view-5"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "From a suprasternal long axis, follow the ascending aorta through the arch and isthmus into the descending aorta. Verify branching pattern, ductal relationship and any shelf."
+    ],
+    [
+      "Phase",
+      "Review maximal systolic calibre. Use perpendicular inner-edge spans away from branch flares."
+    ]
+  ],
+  "measure": [
+    "For a usual left arch, place the proximal transverse span between brachiocephalic and left common carotid origins. Place the distal span between left common carotid and left subclavian arteries.",
+    "Identify the isthmus after the left subclavian and before ductal insertion. Preserve the three PHN site names and raw cm.",
+    "For Dijkema’s preterm reference retain ascending, transverse, isthmus and descending measurements in mm, day of life and birth weight in grams. Match the study landmarks before any comparison."
+  ],
+  "checks": [
+    "The preterm rows are descriptive day-two birth-weight groups. Do not equate their transverse label automatically to either PHN span. The corrected regression table remains withheld.",
+    "A common branch origin or a reconstructed arch may invalidate these sites. The illustration lacks a ductal insertion, so confirm this on the patient scan."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "ASE paediatric quantification 2010",
+      "url": "https://doi.org/10.1016/j.echo.2010.03.019",
+      "locator": "Table 7 and Figs 14–16 — Aortic, coronary and pulmonary measurements"
+    },
+    {
+      "title": "Dijkema et al. aortic arch structures in premature infants, 2017",
+      "url": "https://doi.org/10.1016/j.echo.2016.11.016",
+      "locator": "Methods and descriptive birth-weight groups"
+    },
+    {
+      "title": "Correction to Normative Values of Aortic Arch Structures in Premature Infants",
+      "url": "https://doi.org/10.1016/j.echo.2017.03.001",
+      "locator": "Table 3 correction"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P07",
+  "formula": "",
+  "panels": [],
+  "revision": "c2bcae4fda8bf5e9",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/preterm-arch-reference/",
+      "label": "Preterm aortic arch — correction record",
+      "topic": "preterm-arch-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-arch-preterm/"
+}

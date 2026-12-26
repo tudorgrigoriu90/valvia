@@ -1,0 +1,95 @@
+{
+  "id": "dimensions",
+  "title": "Fractional shortening and indexed dimensions",
+  "params": [
+    "lv-fractional-shortening",
+    "lvedd-index",
+    "lvesd-index"
+  ],
+  "topics": [
+    "lv-dimensions-and-volumes",
+    "lv-global-systolic-function",
+    "units-and-indexation-conventions"
+  ],
+  "tech": "2D",
+  "intro": "Compare internal diameters at the same LV level and retain the body-size denominator.",
+  "acquire": [
+    [
+      "Axis",
+      "Centre PLAX. Align the line perpendicular to the long axis at mitral leaflet tips. Confirm ED and ES separately."
+    ],
+    [
+      "Matching",
+      "Follow the same anatomical level through the cycle. Check the BSA calculation and reference population."
+    ]
+  ],
+  "measure": [
+    "Fractional shortening = 100 × (LVIDd − LVIDs) / LVIDd. Example 50 to 32 mm gives 36%.",
+    "Index each diameter separately. At 1.80 m² the same values give 27.8 and 17.8 mm/m²."
+  ],
+  "checks": [
+    "Linear shortening may be misleading in regional dysfunction or altered geometry. Preserve raw dimensions. Paediatric reference models can require a different plane."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003",
+      "locator": "LV size, systolic function and mass — Tables 1 and 5"
+    }
+  ],
+  "art": [
+    {
+      "frame": "01A",
+      "title": "PLAX — end-diastole",
+      "marks": "<path d=\"M512.030660508145 228.1437721317214L506.33301885767605 291.45090158137737L476.5016279365713 622.9108007047676L470.831042858916 685.9173015676002M493.03066050814505 226.43377213172138l38 3.42M487.33301885767605 289.7409015813774l38 3.42M457.5016279365713 621.2008007047675l38 3.42M451.831042858916 684.2073015676002l38 3.42\" fill=\"none\" stroke=\"#082237\" stroke-width=\"9.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M512.030660508145 228.1437721317214L506.33301885767605 291.45090158137737L476.5016279365713 622.9108007047676L470.831042858916 685.9173015676002M493.03066050814505 226.43377213172138l38 3.42M487.33301885767605 289.7409015813774l38 3.42M457.5016279365713 621.2008007047675l38 3.42M451.831042858916 684.2073015676002l38 3.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"340.3418396829105\" y=\"235.79733685654935\" width=\"103.68\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"392.18183968291055\" y=\"270.35733685654935\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">IVSd</text><rect x=\"312.8173233971237\" y=\"433.18085114307246\" width=\"123.19999999999999\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"374.4173233971237\" y=\"467.74085114307246\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">LVEDD</text><rect x=\"295.0663353977436\" y=\"630.4140511361838\" width=\"123.19999999999999\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"356.66633539774364\" y=\"664.9740511361838\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">LVPWd</text>",
+      "labels": "<rect x=\"448.73\" y=\"133.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"476\" y=\"162.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">RV</text><rect x=\"295.73\" y=\"374.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"323\" y=\"403.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text><rect x=\"877.73\" y=\"493.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"905\" y=\"522.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"360.71\" y=\"228.75\" width=\"102.58\" height=\"34.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"6.8999999999999995\"/><text x=\"412\" y=\"253.59\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Septum</text><rect x=\"311.26\" y=\"630.5\" width=\"205.48\" height=\"33.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"6.6\"/><text x=\"414\" y=\"654.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#f3f8fc\">Posterior wall</text>",
+      "note": "Use a section perpendicular to the LV long axis at the leaflet tips. Confirm the phase on cine.",
+      "vb": "-51 -4 1260 888",
+      "zoom": "250 136 526 614",
+      "id": "view-1"
+    },
+    {
+      "frame": "01E",
+      "title": "PLAX — end-systole",
+      "marks": "<path d=\"M452.5747477339051 323.06902517883265L433.35252175071275 536.6493138809694M433.5747477339051 321.35902517883267l38 3.42M414.35252175071275 534.9393138809694l38 3.42\" fill=\"none\" stroke=\"#082237\" stroke-width=\"9.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M452.5747477339051 323.06902517883265L433.35252175071275 536.6493138809694M433.5747477339051 321.35902517883267l38 3.42M414.35252175071275 534.9393138809694l38 3.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"264.36363474230893\" y=\"405.859169529901\" width=\"123.19999999999999\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"325.96363474230895\" y=\"440.419169529901\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">LVESD</text>",
+      "labels": "<rect x=\"467.73\" y=\"140.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"495\" y=\"169.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">RV</text><rect x=\"278.73\" y=\"391.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"306\" y=\"420.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text><rect x=\"842.73\" y=\"507.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"870\" y=\"536.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text>",
+      "note": "Use a section perpendicular to the LV long axis at the leaflet tips. Confirm the phase on cine.",
+      "vb": "-51 -4 1260 888",
+      "zoom": "250 172 514 568",
+      "id": "view-2"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "L01",
+  "panels": [],
+  "revision": "231274e51d3094ac",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd-index",
+      "label": "LV dimensions & volumes · LV end-diastolic diameter indexed to BSA",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvesd-index",
+      "label": "LV dimensions & volumes · LV end-systolic diameter indexed to BSA",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-global-systolic-function/",
+      "label": "LV global systolic function",
+      "topic": "lv-global-systolic-function",
+      "kind": "topic"
+    },
+    {
+      "href": "/reference-and-methodology/units-and-indexation-conventions/",
+      "label": "Units & indexation conventions",
+      "topic": "units-and-indexation-conventions",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/dimensions/"
+}

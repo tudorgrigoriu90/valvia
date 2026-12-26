@@ -1,0 +1,51 @@
+{
+  "id": "lv-wall-thickness-2d-plax-adult",
+  "code": "M09",
+  "title": "LV septal and posterior wall thickness",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "template": "linear",
+  "start": "all",
+  "extra": [
+    "Record septal thickness, posterior wall thickness and internal dimension separately. A linear LV mass method assumes an approximately symmetric LV shape. Geometric distortion or regional hypertrophy may invalidate it.",
+    "The adult linear convention uses twice posterior-wall thickness divided by end-diastolic internal diameter. Do not substitute the paediatric sum-of-walls convention.",
+    "The adult linear cube formula is 0.8 × 1.04 × [(IVSd + LVIDd + PWTd)³ − LVIDd³] + 0.6 g, using centimetres for the three dimensions. The corresponding BSA-indexed mass uses the separately assessed BSA. Small caliper errors are amplified by cubing. This is a teaching formula, not a calculator."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§1.1 and §3, journal pp.3,13–15; Tables 1,5",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§3, journal p.16, Figure 6",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§3, journal pp.13–16, Table 5",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "e1d7ab1d64686a75",
+  "panels": [],
+  "related": [],
+  "params": [
+    "septal-wall-thickness",
+    "lv-mass",
+    "posterior-wall-thickness",
+    "relative-wall-thickness"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+  "templateFrames": [
+    "01A",
+    "01B",
+    "01E",
+    "01F"
+  ]
+}

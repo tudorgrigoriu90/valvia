@@ -1,0 +1,82 @@
+{
+  "id": "neonatal-output",
+  "title": "Weight-indexed ventricular output",
+  "params": [],
+  "topics": [
+    "neonatal-targeted-echocardiography"
+  ],
+  "tech": "2D + PW",
+  "intro": "Express measured ventricular outflow per minute and per kilogram.",
+  "acquire": [
+    [
+      "Pair",
+      "Measure systolic internal diameter at the chosen outflow level and record a matching PW VTI. Document side, location, heart rate and weight at examination."
+    ]
+  ],
+  "measure": [
+    "Compute cross-sectional area from diameter in cm. Multiply by VTI in cm and heart rate, then divide by weight in kg.",
+    "For d 0.60 cm, VTI 10 cm, rate 140/min and weight 2.0 kg, estimated output is 198 mL/min/kg."
+  ],
+  "checks": [
+    "Measure right and left outputs separately. Ductal and atrial shunts can decouple them from effective systemic and pulmonary flows. The locators illustrate the principle only."
+  ],
+  "sources": [
+    {
+      "title": "ASE targeted neonatal echo 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.016",
+      "locator": "Pulmonary haemodynamics, ductal shunting and ventricular performance"
+    },
+    {
+      "title": "Echocardiographic evaluation of PDA in preterm infants",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5478876/",
+      "locator": "Left ventricular output"
+    }
+  ],
+  "art": [
+    {
+      "id": "view-1",
+      "frame": "23B",
+      "title": "PLAX — LVOT diameter",
+      "vb": "-75 85 1252 971",
+      "zoom": "62 179 708 559",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.384\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M320.00 348.00 L320.00 538.00M340.16 348.00 L299.84 348.00M340.16 538.00 L299.84 538.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.384000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"388.53\" y=\"421.82\" width=\"170.00\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"473.53\" y=\"458.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">LVOT</text></g>",
+      "note": "Annular-level example. Measure inner edge to inner edge, parallel to the valve plane in mid-systole. Check the PW sampling level separately.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"96.21\" y=\"487.22\" width=\"115.01\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"153.71\" y=\"520.7\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L289.10 389.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"289.10\" cy=\"389.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.14 445.94 L325.36 575.61\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"325.36\" cy=\"575.61\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"397.14\" y=\"423.74\" width=\"132.00\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"463.14\" y=\"456.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">Hinges</text></g>"
+    },
+    {
+      "frame": "10B",
+      "title": "A5C — LVOT PW",
+      "vb": "-33 -98 1085 1323",
+      "zoom": "99 418 629 629",
+      "marks": "<g class=\"flow\"><image x=\"267\" y=\"508\" width=\"344\" height=\"424\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:b730fb14fdabcd6afa2ed47d8b834e0d6f90068a15097a08bf553fbec03f30b7.png@@\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M482.53 441.98A714.51 714.51 0 0 0 687.18 583.48L485.02 1024.34A1199.51 1199.51 0 0 1 141.46 786.79Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M-23.00 150.11 L985.00 -66.00 L991.29 551.25\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"985\" cy=\"-66\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(482.34 661.00) rotate(34.6606)\"><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -883.853V263\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.5h34M-17 9.5h34\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g></g>",
+      "note": "Centre the PW gate in the outflow tract just before the aortic valve. Check for a narrow envelope before tracing.",
+      "labels": "<g><rect x=\"566.19\" y=\"292.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"597\" y=\"325.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LV</text></g><g><rect x=\"709.19\" y=\"956.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"740\" y=\"989.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">LA</text></g><g><rect x=\"212.30\" y=\"892.24\" width=\"53.40\" height=\"39.52\" rx=\"8.32\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"239\" y=\"920.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#fafcff\">Ao</text></g>",
+      "id": "view-2"
+    },
+    {
+      "frame": "05B",
+      "title": "PSAX — leaflet tips",
+      "marks": "<g transform=\"translate(556 544) rotate(-13.245704115273771)\"><g class=\"flow\"><rect x=\"-88.5\" y=\"-129.0\" width=\"177\" height=\"258\" rx=\"1\" fill=\"#09233c22\"/><path d=\"M-88.5 -129.0h177v258h-177Z\" stroke=\"#87e7f7\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M-9 -92.88Q-30 0 -7 92.88L13 82.56Q27 0 13 -92.88Z\" fill=\"#1485fb\" opacity=\".8\"/></g><g class=\"cursor\"><path d=\"M-325 -80L0 -632.84L255 -80\" stroke=\"#7B96AA\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><circle cx=\"0\" cy=\"-632.84\" r=\"6\" fill=\"#172b39\"/><path d=\"M0.00 -632.84L0.00 136.74\" stroke=\"#06121e\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M0.00 -632.84L0.00 136.74\" stroke=\"#ffe335\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M0 -10.0L0 10.0M-19.0 -10.0l38.0 0.0M-19.0 10.0l38.0 0.0\" stroke=\"#06121e\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M0 -10.0L0 10.0M-19.0 -10.0l38.0 0.0M-19.0 10.0l38.0 0.0\" stroke=\"#ffe335\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g></g>",
+      "labels": "<rect x=\"320.64\" y=\"249.0\" width=\"90.72\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"366\" y=\"279.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">RVOT</text><rect x=\"525.18\" y=\"660.0\" width=\"73.64\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"562\" y=\"690.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">MPA</text>",
+      "note": "The sampling point differs from the adult pre-valvar RVOT site. This standard frame is a locator only.",
+      "vb": "84 -91 699 885",
+      "zoom": null,
+      "id": "view-3"
+    }
+  ],
+  "formula": "",
+  "population": "Neonatal TTE",
+  "code": "C03",
+  "panels": [],
+  "revision": "cf287d7c6beee82a",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/",
+      "label": "Neonates: targeted neonatal echocardiography (NICU)",
+      "topic": "neonatal-targeted-echocardiography",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/neonatal-output/"
+}

@@ -1,13 +1,25 @@
 ---
 import CategoryIcon from './CategoryIcon.astro';
 import AtlasBrowseRow from './AtlasBrowseRow.astro';
-import { categories, navigationEntries, type VisibleAtlasEntry, type Browse } from '../lib/atlas-navigation';
+import {
+  categories as legacyCategories,
+  navigationEntries,
+  type VisibleAtlasEntry,
+  type Browse,
+  type AtlasNavigation,
+} from '../lib/atlas-navigation';
 interface Props {
   entries: VisibleAtlasEntry[];
+  navigation?: AtlasNavigation;
   surface: 'home' | 'atlas';
 }
-const { entries, surface } = Astro.props;
-const records = navigationEntries(entries);
+const { entries, surface, navigation } = Astro.props;
+const records = navigationEntries(entries, navigation);
+const categories = navigation?.categories ?? legacyCategories;
+// Keep one static Home link per approved method. The directory retains both complete no-script listings.
+const compact = surface === 'home' && !!navigation;
+const slots = new Map(records.map((row, index) => [row.id, index]));
+const listSlots = (rows: typeof records) => (compact ? rows.map((row) => slots.get(row.id)).join(' ') : undefined);
 const prefix = surface + '-atlas';
 const tabs = ['clinical', 'technique'] as const;
 const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 'Measurement technique' };
@@ -17,9 +29,18 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
   class="atlas-browser"
   data-atlas-browser={surface}
   data-pagefind-ignore="all"
-  data-atlas-data={JSON.stringify(
-    records.map(({ id, title, aliases, modalities }) => ({ id, title, aliases, modalities })),
-  )}
+  data-atlas-data={
+    compact
+      ? undefined
+      : JSON.stringify(
+          records.map(({ id, title, aliases, modalities, context }) => ({
+            id,
+            title,
+            aliases: navigation ? [...aliases, context] : aliases,
+            modalities,
+          })),
+        )
+  }
 >
   <div data-atlas-controls hidden>
     <div class="atlas-query">
@@ -67,13 +88,24 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
     <p role="status" data-atlas-status></p>
   </div>
   {tabs.map((tab) => (
-    <section id={prefix + '-panel-' + tab} data-atlas-panel={tab} aria-label={labels[tab]}>
+    <section
+      id={prefix + '-panel-' + tab}
+      data-atlas-panel={tab}
+      hidden={compact && tab === 'technique'}
+      aria-label={labels[tab]}
+    >
       <h3 data-atlas-fallback-heading>{labels[tab]}</h3>
       {categories[tab].map(([key, title, icon]) => {
         const members = records.filter((entry) => entry[tab].includes(key));
+        const initial = compact ? members.filter((entry) => tab === 'clinical' && entry.clinical[0] === key) : members;
         return (
           members.length > 0 && (
-            <details data-atlas-group={key} id={prefix + '-' + tab + '-' + key} class="atlas-browse-group">
+            <details
+              data-atlas-group={key}
+              hidden={initial.length === 0}
+              id={prefix + '-' + tab + '-' + key}
+              class="atlas-browse-group"
+            >
               <summary>
                 <CategoryIcon id={icon} />
                 <span>{title}</span>
@@ -90,14 +122,23 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <ul class="atlas-method-list">
-                {members.map((entry) => (
-                  <AtlasBrowseRow
-                    entry={entry}
-                    occurrence={prefix + '-' + tab + '-' + key}
-                    canonical={tab === 'clinical' && entry.clinical[0] === key}
-                  />
-                ))}
+              <ul class="atlas-method-list" data-atlas-members={listSlots(members)}>
+                {initial.map((entry) =>
+                  compact ? (
+                    <li data-atlas-row={entry.id} data-slot={slots.get(entry.id)} data-terms={entry.aliases.join('|')}>
+                      <a class="atlas-method-link" id={'atlas-card-' + entry.id} href={entry.href}>
+                        <strong>{entry.title}</strong>
+                        <span class="atlas-method-context">{entry.context}</span>
+                      </a>
+                    </li>
+                  ) : (
+                    <AtlasBrowseRow
+                      entry={entry}
+                      occurrence={prefix + '-' + tab + '-' + key}
+                      canonical={tab === 'clinical' && entry.clinical[0] === key}
+                    />
+                  ),
+                )}
               </ul>
             </details>
           )
@@ -106,14 +147,15 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
     </section>
   ))}
   <div data-atlas-search-results hidden>
-    <ul class="atlas-method-list">
-      {records.map((entry) => (
-        <AtlasBrowseRow
-          entry={entry}
-          occurrence={prefix + '-search'}
-          context={entry.clinical.map((key) => categories.clinical.find((c) => c[0] === key)?.[1]).join(' · ')}
-        />
-      ))}
+    <ul class="atlas-method-list" data-atlas-members={listSlots(records)}>
+      {!compact &&
+        records.map((entry) => (
+          <AtlasBrowseRow
+            entry={entry}
+            occurrence={prefix + '-search'}
+            context={entry.clinical.map((key) => categories.clinical.find((c) => c[0] === key)?.[1]).join(' · ')}
+          />
+        ))}
     </ul>
   </div>
   <div data-atlas-empty hidden>

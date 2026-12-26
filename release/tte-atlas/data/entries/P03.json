@@ -1,0 +1,86 @@
+{
+  "id": "paed-max-wall",
+  "title": "Maximum paediatric LV wall thickness",
+  "params": [
+    "lv-wall-thickness-z-score"
+  ],
+  "topics": [
+    "paediatric-cardiomyopathies",
+    "paediatric-quantification-methods"
+  ],
+  "tech": "2D — linear",
+  "intro": "Survey LV wall thickness segment by segment. A single fixed septal level can miss focal hypertrophy.",
+  "art": [
+    {
+      "frame": "46A",
+      "title": "Septal example — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L288.98 434.78M236.62 403.98 L228.24 435.27M293.18 419.13 L284.79 450.43\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L288.98 434.78M236.62 403.98 L228.24 435.27M293.18 419.13 L284.79 450.43\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"396.48\" y=\"373.34\" width=\"98.01\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"445.49\" y=\"402.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">IVSd</text></g>",
+      "note": "One orthogonal example in a midventricular slice. Survey other levels and record the actual thickest compact segment.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "46A",
+      "title": "Posterior example — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M730.93 553.20 L820.48 577.19M735.12 537.55 L726.74 568.85M824.67 561.55 L816.29 592.84\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M730.93 553.20 L820.48 577.19M735.12 537.55 L726.74 568.85M824.67 561.55 L816.29 592.84\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"480.05\" y=\"426.20\" width=\"120.69\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"540.4\" y=\"455.36\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVPWd</text></g>",
+      "note": "One orthogonal example in a midventricular slice. Survey other levels and record the actual thickest compact segment.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>",
+      "id": "view-2"
+    }
+  ],
+  "acquire": [
+    [
+      "Survey",
+      "Acquire basal, midventricular and apical short-axis sweeps through the LV. Use long-axis and apical views to check the location and avoid foreshortening."
+    ],
+    [
+      "Timing",
+      "Choose end-diastole. Enlarge any candidate segment to separate myocardium from papillary muscles, trabeculations and pericardium."
+    ]
+  ],
+  "measure": [
+    "Measure perpendicular to each local wall and retain the largest reproducible compact thickness with its exact segment and view.",
+    "Record raw thickness, body-size variables and the reference model for that exact site. The illustrated normal geometry demonstrates the caliper direction only."
+  ],
+  "checks": [
+    "The ESC childhood HCM criterion uses z >2 with an appropriate reference. Interpret in context of loading, family history, ECG, phenotype and alternative causes.",
+    "A fixed PSAX septal z score cannot be assigned to an unrelated apical or lateral maximum. Leave the score unassigned if a valid site-specific model is unavailable."
+  ],
+  "sources": [
+    {
+      "title": "ESC — Cardiomyopathies (2023)",
+      "url": "https://doi.org/10.1093/eurheartj/ehad194",
+      "locator": "Hypertrophic cardiomyopathy — Diagnostic criteria in children and imaging"
+    },
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "LV geometry and chamber quantification"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P03",
+  "formula": "",
+  "panels": [],
+  "revision": "37fd0a8fa901b62c",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/paediatric-cardiomyopathies/#p-lv-wall-thickness-z-score",
+      "label": "Paediatric cardiomyopathies (incl. HCM thresholds in children) · LV wall thickness z score",
+      "topic": "paediatric-cardiomyopathies",
+      "kind": "row"
+    },
+    {
+      "href": "/paediatric-echocardiography/paediatric-quantification-methods/",
+      "label": "Quantification methods & indexing in children (BSA, z-scores)",
+      "topic": "paediatric-quantification-methods",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-max-wall/"
+}

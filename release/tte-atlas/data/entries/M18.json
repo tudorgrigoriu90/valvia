@@ -1,0 +1,61 @@
+{
+  "id": "rvot-plax-2d-adult",
+  "code": "M18",
+  "title": "Proximal RVOT diameter · PLAX",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "rvot-plax-ed-01a",
+      "frame": "01A",
+      "title": "Acquisition PLAX · proximal RVOT · end-diastole",
+      "vb": "-51 -4 1260 888",
+      "zoom": "212 -2 698 452",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M533.96 86.23 L554.00 228.79M552.50 83.63 L515.43 88.84M572.54 226.19 L535.46 231.40\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.928\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.96 86.23 L554.00 228.79M552.50 83.63 L515.43 88.84M572.54 226.19 L535.46 231.40\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.928000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"384.20\" y=\"131.54\" width=\"107.59\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"438.0\" y=\"162.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">RVOT</text></g>",
+      "note": "Measure across the body of the visible outflow tract, from the inner free wall to the RV side of the septum, proximal to the aortic valve.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"368.06\" y=\"134.28\" width=\"103.88\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"420.0\" y=\"164.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RVOT</text><rect x=\"776.82\" y=\"268.06\" width=\"70.37\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"812.0\" y=\"301.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><rect x=\"357.40\" y=\"348.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"395.0\" y=\"382.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M447.00 39.00 L533.96 86.23\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M447.00 39.00 L533.96 86.23\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"533.96\" cy=\"86.23\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"373.42\" y=\"19.76\" width=\"147.16\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"447.0\" y=\"47.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text><path d=\"M582.00 338.00 L554.00 228.79\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M582.00 338.00 L554.00 228.79\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"554.00\" cy=\"228.79\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"539.58\" y=\"317.28\" width=\"84.84\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"582.0\" y=\"347.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">IVS</text></g>"
+    },
+    {
+      "id": "rvot-plax-ed-01a-teaching",
+      "frame": "01B",
+      "title": "Teaching PLAX · proximal RVOT · end-diastole",
+      "vb": "-51 -4 1260 888",
+      "zoom": "212 -2 698 452",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g opacity=\".76\"><path d=\"M533.96 86.23 L554.00 228.79M552.50 83.63 L515.43 88.84M572.54 226.19 L535.46 231.40\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.432\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/><path d=\"M533.96 86.23 L554.00 228.79M552.50 83.63 L515.43 88.84M572.54 226.19 L535.46 231.40\" fill=\"none\" stroke=\"#d7e8ef\" stroke-width=\"3.432\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/></g><rect x=\"384.20\" y=\"131.54\" width=\"107.59\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"438.0\" y=\"162.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">RVOT</text></g>",
+      "note": "The dashed guide projects the same reference span onto this teaching frame. The muscle insertion can obscure the septal border. Reacquire if you cannot see the interface.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"368.06\" y=\"134.28\" width=\"103.88\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"420.0\" y=\"164.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RVOT</text><rect x=\"776.82\" y=\"268.06\" width=\"70.37\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"812.0\" y=\"301.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><rect x=\"357.40\" y=\"348.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"395.0\" y=\"382.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M447.00 39.00 L533.96 86.23\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M447.00 39.00 L533.96 86.23\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"533.96\" cy=\"86.23\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"373.42\" y=\"19.76\" width=\"147.16\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"447.0\" y=\"47.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text><path d=\"M582.00 338.00 L554.00 228.79\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M582.00 338.00 L554.00 228.79\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"554.00\" cy=\"228.79\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"539.58\" y=\"317.28\" width=\"84.84\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"582.0\" y=\"347.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">IVS</text><path d=\"M721.00 49.00 L576.00 204.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M721.00 49.00 L576.00 204.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"576.00\" cy=\"204.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"652.81\" y=\"31.98\" width=\"136.39\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"721.0\" y=\"56.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Insertion</text></g>"
+    }
+  ],
+  "intro": "The proximal RV outflow tract diameter spans the blood pool anterior to the aortic root in the parasternal long-axis view.",
+  "acquire": [
+    [
+      "View",
+      "In standard PLAX at end-diastole, show the RV free wall, interventricular septum and aortic valve in the same frame."
+    ]
+  ],
+  "measure": [
+    "Measure from the inner RV free wall to the RV side of the interventricular septum, proximal to the aortic valve. Cross the cavity without drifting into the taper beside the aortic root.",
+    "Report the PLAX site and phase. ASE also calls this PLAX diameter RVIDD."
+  ],
+  "checks": [
+    "The PLAX span describes the proximal RVOT. It cannot establish overall RV size. Evaluate RV chamber dimensions in a dedicated RV-focused apical view.",
+    "Keep the septal endpoint distinct from the anterior aortic wall used in the short-axis convention. Do not search for the widest line or extend across free-wall muscle."
+  ],
+  "sources": [
+    {
+      "title": "ASE right heart & PH 2025",
+      "edition": "2025",
+      "locator": "Table 2, p. 149 · proximal RVOT diameter in PLAX and short axis",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf#page=9"
+    }
+  ],
+  "revision": "2397f186b317ba0f",
+  "panels": [],
+  "related": [],
+  "params": [
+    "rvot-plax-diameter"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/rvot-plax-2d-adult/"
+}

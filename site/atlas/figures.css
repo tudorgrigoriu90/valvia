@@ -1,0 +1,238 @@
+/* The host controls article spacing, headings and typeface. Keep SVG text at authored sizes. */
+.vf-figures {
+  --vf-ink: #14324a;
+  --vf-sea: #096760;
+  --vf-light: #edf7f5;
+  --vf-line: #c9dadd;
+  color: var(--vf-ink);
+  background: #fff;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  container-type: inline-size;
+}
+.vf-figures :where(figure, figcaption, div) {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.vf-figures h2 {
+  margin: 0 0 0.85rem;
+  color: var(--vf-ink);
+  line-height: 1.24;
+}
+.vf-figures .vf-title h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.42;
+  color: var(--vf-ink);
+}
+.vf-figures p {
+  font-size: 0.96rem;
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
+  color: #2e5062;
+}
+.vf-figures :is(.vf-title, .vf-meta, .vf-controls, .vf-set, .vf-value) {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.vf-figures :is(.vf-title, .vf-meta, .vf-controls) {
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.vf-figures :is(.vf-title, .vf-meta) {
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin-top: 0.65rem;
+}
+.vf-figures :is(.vf-title small, .vf-meta, .vf-tip) {
+  color: #4a6575;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.vf-figures .vf-title small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vf-figures a {
+  color: var(--vf-sea);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.vf-figures :is(.vf-controls, .vf-views, .vf-planes, .vf-with) {
+  margin: 0.8rem 0;
+}
+.vf-figures :is(.vf-planes, .vf-with) {
+  font-size: 0.86rem;
+  background: #f1f7f8;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.75rem;
+}
+.vf-figures .vf-planes strong {
+  margin-right: 0.4rem;
+}
+.vf-figures .vf-with .vf-views {
+  margin: 0.4rem 0 0;
+}
+.vf-figures button[data-vf] {
+  margin: 0;
+  display: inline-block;
+  max-width: 100%;
+  min-height: 2.45rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--vf-line);
+  background: #fff;
+  box-shadow: none;
+  padding: 0.42rem 0.68rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.87rem;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  color: var(--vf-ink);
+  cursor: pointer;
+}
+.vf-figures button[data-vf]:hover {
+  border-color: var(--vf-sea);
+  background: #f3fbf9;
+}
+.vf-figures button[data-vf][aria-pressed='true'] {
+  border-color: #39978c;
+  background: #e3f5f1;
+  color: #07524b;
+}
+.vf-figures :is(.vf-modes, .vf-planes) button[data-vf][aria-pressed='true'] {
+  background: var(--vf-sea);
+  border-color: var(--vf-sea);
+  color: #fff;
+}
+.vf-figures :focus-visible {
+  outline: 3px solid #2362af;
+  outline-offset: 3px;
+}
+.vf-figures :is(.vf-window, .vf-trace) {
+  overflow: auto;
+  margin: 0.85rem 0 0.55rem;
+  border-radius: 0.8rem;
+  background: #091827;
+}
+.vf-figures .vf-window {
+  padding: 0.5rem 0.3rem;
+  background: white;
+  border: 1px solid #dde8eb;
+}
+.vf-figures :is(.vf-window, .vf-trace) > svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  font-variant-numeric: normal;
+}
+.vf-figures .vf-window > svg {
+  height: clamp(17rem, 55vh, 33rem);
+}
+.vf-figures svg text {
+  letter-spacing: normal;
+  font-variant-numeric: normal;
+}
+.vf-figures .vf-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.vf-figures .vf-pair .vf-window > svg {
+  height: clamp(15rem, 42vh, 25rem);
+}
+.vf-figures .vf-window.vf-enlarged {
+  max-height: 76vh;
+}
+.vf-figures .vf-window.vf-enlarged > svg {
+  min-width: max(125%, 865px);
+  height: 800px;
+}
+.vf-figures .vf-trace.vf-enlarged > svg {
+  width: max(138%, 960px);
+}
+.vf-figures .vf-no-cursor .cursor,
+.vf-figures .vf-no-colour :is(.flow, .vc-ref) {
+  display: none;
+}
+.vf-figures .vf-value {
+  margin: 0.75rem 0;
+  gap: 0.5rem 1rem;
+  color: var(--vf-sea);
+  font-variant-numeric: tabular-nums;
+}
+.vf-figures .vf-value > span {
+  font-size: 0.78rem;
+  font-weight: 650;
+  padding: 0.28rem 0.7rem;
+  border-radius: 2rem;
+  background: var(--vf-light);
+}
+.vf-figures .vf-value b {
+  display: inline-block;
+  font-size: 1.14em;
+}
+.vf-figures .vf-estimate {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.92em;
+  color: #2e5062;
+}
+.vf-figures .vf-guidance {
+  margin-top: 0.8rem;
+  color: #284f50;
+  background: var(--vf-light);
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 0.92rem;
+}
+:is([data-acquisition], [data-signal]):not([data-vf-active]) .vf-figures :is(.vf-controls, .vf-set, .vf-with) {
+  display: none;
+}
+@container (max-width: 39rem) {
+  .vf-figures .vf-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vf-figures .vf-modes {
+    gap: 0.25rem;
+  }
+  .vf-figures .vf-modes button[data-vf] {
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+  }
+  .vf-figures :is(.vf-single, .vf-pair) .vf-window:not(.vf-enlarged) > svg {
+    height: clamp(16rem, 99cqw, 26rem);
+  }
+}
+@media (pointer: coarse) {
+  .vf-figures button[data-vf] {
+    min-height: 44px;
+  }
+}
+@media print {
+  .vf-figures :is(.vf-controls, .vf-set, .vf-with) {
+    display: none;
+  }
+  .vf-figures figure {
+    break-inside: avoid;
+  }
+  .vf-figures .vf-window.vf-enlarged,
+  .vf-figures .vf-trace.vf-enlarged {
+    max-height: none;
+    overflow: visible;
+  }
+  .vf-figures :is(.vf-window, .vf-trace).vf-enlarged > svg {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+}

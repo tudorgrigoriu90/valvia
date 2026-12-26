@@ -1,0 +1,64 @@
+{
+  "id": "mv-annulus-ap",
+  "title": "Mitral annulus — AP diameter",
+  "params": [
+    "mitral-annulus-ap-diameter"
+  ],
+  "topics": [
+    "atrial-secondary-mr"
+  ],
+  "tech": "2D",
+  "intro": "Measure the anteroposterior annular span in a central parasternal long-axis section.",
+  "acquire": [
+    [
+      "View",
+      "Use a true PLAX plane showing the aortic root, mitral valve and LV long axis. Enlarge the two leaflet insertions."
+    ],
+    [
+      "Timing",
+      "Use end-systole for the illustrated convention. Record phase explicitly when comparing serial measurements."
+    ]
+  ],
+  "measure": [
+    "Place one endpoint at the anterior leaflet insertion near aortomitral continuity and the other at the posterior leaflet hinge.",
+    "Report the hinge-to-hinge span in mm. Keep the anteroposterior and intercommissural dimensions separate."
+  ],
+  "checks": [
+    "An oblique plane changes the span. Do not substitute a diastolic diameter measured for calculation of forward flow.",
+    "Annular enlargement alone cannot establish the mechanism of MR."
+  ],
+  "sources": [
+    {
+      "title": "BSE — Mitral valve disease, 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8495880/",
+      "locator": "Mitral valve reparability, annular assessment and Table 1"
+    }
+  ],
+  "art": [
+    {
+      "frame": "01E",
+      "title": "Annular plane — PLAX",
+      "vb": "-51 -4 1260 888",
+      "zoom": "320 220 594 475",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M681.00 390.00 L564.00 540.00M694.34 400.41 L667.66 379.59M577.34 550.41 L550.66 529.59\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M681.00 390.00 L564.00 540.00M694.34 400.41 L667.66 379.59M577.34 550.41 L550.66 529.59\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"655.80\" y=\"460.24\" width=\"56.40\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"684.0\" y=\"486.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">AP</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"759.27\" y=\"484.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"791.0\" y=\"513.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><rect x=\"346.27\" y=\"325.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"378.0\" y=\"354.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M791.00 333.00 L681.00 390.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M791.00 333.00 L681.00 390.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"681.00\" cy=\"390.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"729.71\" y=\"315.98\" width=\"122.59\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"791.0\" y=\"340.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior</text><path d=\"M651.00 606.00 L564.00 540.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M651.00 606.00 L564.00 540.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"564.00\" cy=\"540.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"582.81\" y=\"588.98\" width=\"136.39\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"651.0\" y=\"613.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior</text></g>",
+      "note": "At end-systole join the anterior and posterior leaflet hinges in a true long axis.",
+      "id": "view-1"
+    }
+  ],
+  "code": "V12",
+  "formula": "",
+  "population": "Adult TTE",
+  "panels": [],
+  "revision": "131b335b998f4487",
+  "related": [],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/atrial-secondary-mr/#p-mitral-annulus-ap-diameter",
+      "label": "Atrial secondary MR: defining features · Mitral annulus anteroposterior diameter",
+      "topic": "atrial-secondary-mr",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/mv-annulus-ap/"
+}
