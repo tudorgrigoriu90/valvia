@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 import { joinReferences, type Binding, type ReferenceOccurrence } from '../../core/measurements/reference-join';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { parameterAnchorBlocks, rowAnchors } from '../../core/navigation/anchors';
@@ -56,7 +57,7 @@ const conventions = new Map([
   ['lavi-biplane-adult', 'biplane-disk-summation'],
   ['tapse-mmode-adult', 'lateral-annular-longitudinal-excursion'],
 ]);
-const unique = (values: string[]) => [...new Set(values)].sort();
+const unique = (values: string[]) => [...new Set(values)].sort(compareText);
 let cached: ReturnType<typeof build> | undefined;
 function build() {
   const { bundle, navigation } = getContent();

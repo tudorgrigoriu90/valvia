@@ -2,6 +2,13 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
+/** @param {string} a @param {string} b */
+function compareText(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 const privateMarker =
   /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-signal|candidate-frame|draft-acquisition-schematic|draft-colour-figure|draft-label-frame|draft-label-mode|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
 const privateEntry = /^(?:PrivateValveExplorer|PrivateMeasurementReturn|ReviewedAnatomy|_\.\.\.record_|_\.\.\.view_)\./;
@@ -62,5 +69,5 @@ export function excludePrivateAssets(root, rehearsal = false) {
   for (const f of seeds) if (keep.has(f)) throw new Error('Public output references private review chunk: ' + local(f));
   const removed = [...closure].filter((f) => !keep.has(f));
   for (const f of removed) rmSync(f);
-  return removed.map(local).sort();
+  return removed.map(local).sort(compareText);
 }

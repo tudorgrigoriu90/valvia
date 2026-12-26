@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Local-only, sanitized educational rehearsal. Never clinical approval or release authorization. */
 import { createHash } from 'node:crypto';
 import type { ImagingFrame, ImagingManifest, ImagingView } from './views';
@@ -149,8 +150,8 @@ export function verifyRehearsal(raw: unknown): SealedRehearsal {
     typeof payload.baseline !== 'string' ||
     !/^[a-f0-9]{40}$/.test(payload.baseline) ||
     typeof raw.digest !== 'string' ||
-    Object.keys(raw).sort().join(',') !== 'digest,payload' ||
-    Object.keys(payload).sort().join(',') !== 'baseline,methods,mode,schemaVersion,views'
+    Object.keys(raw).sort(compareText).join(',') !== 'digest,payload' ||
+    Object.keys(payload).sort(compareText).join(',') !== 'baseline,methods,mode,schemaVersion,views'
   )
     throw new Error('Rehearsal seal or scope mismatch');
   const r = raw as SealedRehearsal;

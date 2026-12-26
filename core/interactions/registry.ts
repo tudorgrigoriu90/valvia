@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 import { createHash } from 'node:crypto';
 import {
   EFFECTS,
@@ -38,7 +39,7 @@ function claims(record: Interaction): Claim[] {
 }
 export function interactionDigest(record: Interaction, sources: ReadonlyMap<string, InteractionSource>): string {
   const content = Object.fromEntries(Object.entries(record).filter(([key]) => key !== 'review'));
-  const ids = [...new Set(claims(record).flatMap((c) => c.citations.map((cite) => cite.sourceId)))].sort();
+  const ids = [...new Set(claims(record).flatMap((c) => c.citations.map((cite) => cite.sourceId)))].sort(compareText);
   return createHash('sha256')
     .update(JSON.stringify([content, ids.map((id) => sources.get(id))]))
     .digest('hex');

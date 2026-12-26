@@ -39,14 +39,14 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Check out the base content
         run: git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
 
       - name: Build the summary
         run: |
-          npx tsx pipeline/summary/cli.ts "$RUNNER_TEMP/base" . > "$RUNNER_TEMP/summary.md"
+          ./node_modules/.bin/tsx pipeline/summary/cli.ts "$RUNNER_TEMP/base" . > "$RUNNER_TEMP/summary.md"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Post or update the summary comment

@@ -25,7 +25,7 @@ export function siteRoot(env: Env): string {
 }
 
 const escapeXml = (text: string): string =>
-  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 /** sitemaps.org XML with one absolute URL per page. */
 export function sitemapXml(root: string, paths: readonly string[]): string {

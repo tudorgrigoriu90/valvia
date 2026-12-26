@@ -39,10 +39,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run watcher
-        run: npx tsx pipeline/watch/cli.ts "$RUNNER_TEMP/watch"
+        run: ./node_modules/.bin/tsx pipeline/watch/cli.ts
 
       - name: Ensure labels
         run: |
@@ -52,11 +52,11 @@ jobs:
 
       - name: Open one issue per candidate
         run: |
-          jq -c '.[]' "$RUNNER_TEMP/watch/issues.json" | while read -r issue; do
+          jq -c '.[]' ".valvia-reports/source-watch/issues.json" | while read -r issue; do
             title=$(jq -r '.title' <<<"$issue")
             labels=$(jq -r '.labels | join(",")' <<<"$issue")
-            jq -r '.body' <<<"$issue" > "$RUNNER_TEMP/watch/body.md"
-            gh issue create --title "$title" --label "$labels" --body-file "$RUNNER_TEMP/watch/body.md"
+            jq -r '.body' <<<"$issue" > ".valvia-reports/source-watch/body.md"
+            gh issue create --title "$title" --label "$labels" --body-file ".valvia-reports/source-watch/body.md"
             sleep 2
           done
 

@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 /** Offline internal link checker for Markdown docs and the built site (CH-2). */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix, relative, sep } from 'node:path';
@@ -37,7 +38,7 @@ function listFiles(directory: string, extension: string, skip: ReadonlySet<strin
       files.push(join(directory, entry.name));
     }
   }
-  return files.sort();
+  return files.sort(compareText);
 }
 
 const toPosix = (path: string): string => path.split(sep).join('/');

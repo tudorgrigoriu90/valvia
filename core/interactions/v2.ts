@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Versioned pair contract. No patient inputs, severity corrections or reciprocal inference. */
 import { createHash } from 'node:crypto';
 import { stableKey } from '../values/topic-rules';
@@ -166,7 +167,7 @@ function validateClaim(claim: ClaimV2, sources: ReadonlyMap<string, EditionSourc
 }
 function sourceDependencies(claims: readonly ClaimV2[], sources: ReadonlyMap<string, EditionSource>) {
   return [...new Set(claims.flatMap((c) => c.citations.map((ref) => key(ref.source, ref.edition))))]
-    .sort()
+    .sort(compareText)
     .map((k) => sources.get(k));
 }
 const hash = (v: unknown) => createHash('sha256').update(stableKey(v)).digest('hex');

@@ -1,5 +1,6 @@
 /** Private authoring utility; never overwrite a reviewed catalogue or a prior draft. */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { privateInput, privateOutput } from '../paths/private-stage';
 import { annotationDraft } from '../../core/imaging/annotation-proposals';
 import { indexReview, digestRecord } from '../../core/imaging/review';
 import type { ImagingManifest } from '../../core/imaging/views';
@@ -16,8 +17,8 @@ if (
 const manifest = JSON.parse(
   readFileSync('.valvia-reports/private-imaging/artwork/manifest.json', 'utf8'),
 ) as ImagingManifest;
-const result = annotationDraft(JSON.parse(readFileSync(source, 'utf8')) as unknown, manifest);
-writeFileSync(output, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
+const result = annotationDraft(JSON.parse(readFileSync(privateInput(source), 'utf8')) as unknown, manifest);
+writeFileSync(privateOutput(output), JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
 const graph = indexReview(result.reviewNodes);
 process.stdout.write(
   JSON.stringify({

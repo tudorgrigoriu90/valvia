@@ -40,8 +40,9 @@ export function normalizeAtlas(value: string) {
     .toLowerCase()
     .replace(/[′’‘`]/g, "'")
     .replace(/[‐‑‒–—−]/g, '-')
-    .replace(/\s*\/\s*/g, '/')
     .replace(/\s+/g, ' ')
+    .replaceAll(' /', '/')
+    .replaceAll('/ ', '/')
     .trim();
 }
 export function searchRank(record: Pick<SearchRecord, 'title' | 'aliases'>, query: string) {

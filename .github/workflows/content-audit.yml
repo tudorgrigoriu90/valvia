@@ -36,7 +36,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Fetch pull request, reviews and files
         env:
@@ -49,7 +49,7 @@ jobs:
           gh api --paginate --slurp "repos/$REPOSITORY/pulls/$PR_NUMBER/files" | jq 'add // []' > "$RUNNER_TEMP/files.json"
 
       - name: Add the audit row to CHANGELOG.md
-        run: npx tsx pipeline/audit/cli.ts "$RUNNER_TEMP/pr.json" "$RUNNER_TEMP/reviews.json" "$RUNNER_TEMP/files.json"
+        run: ./node_modules/.bin/tsx pipeline/audit/cli.ts "$RUNNER_TEMP/pr.json" "$RUNNER_TEMP/reviews.json" "$RUNNER_TEMP/files.json"
 
       - name: Commit and push
         env:

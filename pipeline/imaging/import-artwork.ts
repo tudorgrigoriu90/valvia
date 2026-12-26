@@ -1,8 +1,9 @@
+import { privateInput, privateDirectory, privateOutput } from '../paths/private-stage';
 /** Import only the exact v4 anatomically approved source, into a private staging directory.
  * Do not put source archives, review logs or TIFFs in site/public. */
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync, realpathSync } from 'node:fs';
-import { resolve, relative, isAbsolute, sep, join } from 'node:path';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { resolve, isAbsolute, sep, join } from 'node:path';
 import { validateArtwork } from '../../core/imaging/artwork';
 
 const EXPECTED_INDEX = 'c74e8debd63014e2744cf96a3dfe1050c9da56f5275dac1adaab489f44408582';
@@ -38,19 +39,11 @@ function within(root: string, child: string) {
   return real;
 }
 export function importApprovedArt(indexPath: string, artworkDir: string, outputDir: string) {
-  const input = readFileSync(indexPath);
+  const input = readFileSync(privateInput(indexPath));
   if (sha(input) !== EXPECTED_INDEX) throw new Error('Unapproved source intake index');
-  const root = realpathSync(artworkDir);
-  // The output is confined to the ignored private preview directory, including via symlinks.
-  const destination = resolve(outputDir);
-  const privateRoot = resolve('.valvia-reports');
-  if (destination !== privateRoot && !destination.startsWith(privateRoot + sep))
-    throw new Error('Output must remain private');
-  mkdirSync(destination, { recursive: true });
-  const realDest = realpathSync(destination);
-  if (relative(resolve('.'), realDest).split(sep)[0] !== '.valvia-reports')
-    throw new Error('Private directory resolves outside workspace');
-  const checks = readFileSync(join(root, 'SHA256SUMS.txt'), 'utf8').trim().split(/\r?\n/);
+  const root = privateInput(artworkDir, 'directory');
+  const realDest = privateDirectory(outputDir);
+  const checks = readFileSync(within(root, 'SHA256SUMS.txt'), 'utf8').trim().split(/\r?\n/);
   if (checks.length !== 199) throw new Error('Expected 199 source checksum entries');
   const checksumMap = new Map<string, string>();
   for (const entry of checks) {
@@ -85,7 +78,7 @@ export function importApprovedArt(indexPath: string, artworkDir: string, outputD
         throw new Error('Changed viewBox ' + f.Code);
       const asset = f.renderSHA256 + '.svg';
       renderNames.add(asset);
-      writeFileSync(join(realDest, asset), bytes);
+      writeFileSync(privateOutput(join(realDest, asset)), bytes);
       return {
         id: f.Code,
         view: f.View,
@@ -112,7 +105,7 @@ export function importApprovedArt(indexPath: string, artworkDir: string, outputD
     counts: { views: views.length, frames: used.size, drawings: renderNames.size },
     clinicalReview: 'Anatomy only; no separate measurement, labels, quiz or acquisition approval.',
   };
-  writeFileSync(join(realDest, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(privateOutput(join(realDest, 'manifest.json')), JSON.stringify(manifest, null, 2) + '\n');
   return manifest;
 }
 if (process.argv[2] && process.argv[3] && process.argv[4]) {

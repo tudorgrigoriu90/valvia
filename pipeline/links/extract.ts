@@ -1,14 +1,14 @@
 /** Link and anchor extraction for Markdown and HTML (CH-2). Pure functions, no I/O. */
 
+import { nextBracketSpan } from '../../core/bracket-spans';
+
 export interface ExtractedLink {
   target: string;
   line: number;
 }
 
 const FENCE = /^\s{0,3}(```|~~~)/;
-const INLINE_LINK = /!?\[(?:[^\]\\]|\\.)*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
 const REFERENCE_DEFINITION = /^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)/;
-const HEADING = /^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$/;
 
 /** Yields the lines of a Markdown document that are outside fenced code blocks, with 1-based numbers. */
 function* proseLines(markdown: string): Generator<{ text: string; line: number }> {
@@ -27,6 +27,92 @@ const stripInlineCode = (text: string): string => text.replace(/`[^`]*`/g, (code
 const unwrapAngle = (target: string): string =>
   target.startsWith('<') && target.endsWith('>') ? target.slice(1, -1) : target;
 
+/** Cached forward lookahead. Repeated malformed candidates share the same next delimiter. */
+function lookahead(text: string, predicate: (character: string) => boolean) {
+  let previous = -1;
+  let stop = -1;
+  return (start: number): number => {
+    if (start >= previous && start <= stop) return stop;
+    previous = start;
+    stop = start;
+    while (stop < text.length && !predicate(text[stop] ?? '')) stop++;
+    return stop;
+  };
+}
+
+function markdownTargets(prose: string): string[] {
+  const ws = (c: string) => /\s/.test(c);
+  const nonspace = lookahead(prose, (c) => !ws(c));
+  const destinationEnd = lookahead(prose, (c) => ws(c) || c === ')');
+  const angleEnd = lookahead(prose, (c) => c === '>');
+  const doubleEnd = lookahead(prose, (c) => c === '"');
+  const singleEnd = lookahead(prose, (c) => c === "'");
+  function closing(end: number): number | undefined {
+    const next = nonspace(end);
+    if (prose[next] === ')') return next;
+    if (next === end) return undefined;
+    const quote = prose[next];
+    if (quote !== '"' && quote !== "'") return undefined;
+    const titleEnd = (quote === '"' ? doubleEnd : singleEnd)(next + 1);
+    const close = nonspace(titleEnd + 1);
+    return prose[titleEnd] === quote && prose[close] === ')' ? close : undefined;
+  }
+  const targets: string[] = [];
+  let cursor = 0;
+  while (cursor < prose.length) {
+    const span = nextBracketSpan(prose, cursor, true);
+    if (!span) break;
+    cursor = span.end;
+    if (prose[cursor] !== '(') continue;
+    const start = nonspace(cursor + 1);
+    // Angle-bracket destinations support spaces. Preserve the plain alternative when angle syntax is malformed.
+    const ends = [];
+    if (prose[start] === '<') {
+      const end = angleEnd(start + 1);
+      if (prose[end] === '>') ends.push(end + 1);
+    }
+    const plainEnd = destinationEnd(start);
+    if (plainEnd > start) ends.push(plainEnd);
+    for (const end of ends) {
+      const close = closing(end);
+      if (close === undefined) continue;
+      targets.push(unwrapAngle(prose.slice(start, end)));
+      cursor = close + 1;
+      break;
+    }
+  }
+  return targets;
+}
+
+function headingText(text: string): string | undefined {
+  const prefix = /^\s{0,3}#{1,6}\s+/.exec(text);
+  if (!prefix) return undefined;
+  const body = text.slice(prefix[0].length).trimEnd();
+  let end = body.length;
+  while (body[end - 1] === '#') end--;
+  return body.slice(0, end).trimEnd();
+}
+
+function stripMarkdownLinkTargets(text: string): string {
+  const parts: string[] = [];
+  const closeParen = lookahead(text, (c) => c === ')');
+  let offset = 0;
+  let cursor = 0;
+  while (cursor < text.length) {
+    const span = nextBracketSpan(text, cursor);
+    if (!span) break;
+    cursor = span.end;
+    if (text[cursor] !== '(') continue;
+    const end = closeParen(cursor + 1);
+    if (text[end] !== ')') break;
+    parts.push(text.slice(offset, span.start), span.inside);
+    offset = end + 1;
+    cursor = offset;
+  }
+  parts.push(text.slice(offset));
+  return parts.join('');
+}
+
 export function extractMarkdownLinks(markdown: string): ExtractedLink[] {
   const links: ExtractedLink[] = [];
   for (const { text, line } of proseLines(markdown)) {
@@ -36,17 +122,14 @@ export function extractMarkdownLinks(markdown: string): ExtractedLink[] {
       links.push({ target: unwrapAngle(definition[1]), line });
       continue;
     }
-    for (const match of prose.matchAll(INLINE_LINK)) {
-      if (match[1] !== undefined) links.push({ target: unwrapAngle(match[1]), line });
-    }
+    for (const target of markdownTargets(prose)) links.push({ target, line });
   }
   return links;
 }
 
 /** GitHub-compatible heading anchor (github-slugger rules, without duplicate numbering). */
 export function githubSlug(heading: string): string {
-  return heading
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  return stripMarkdownLinkTargets(heading)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, '')
     .replace(/\s/g, '-');
@@ -57,9 +140,9 @@ export function extractMarkdownHeadingSlugs(markdown: string): Set<string> {
   const slugs = new Set<string>();
   const seen = new Map<string, number>();
   for (const { text } of proseLines(markdown)) {
-    const heading = HEADING.exec(text);
-    if (heading?.[1] === undefined) continue;
-    const slug = githubSlug(heading[1]);
+    const heading = headingText(text);
+    if (heading === undefined) continue;
+    const slug = githubSlug(heading);
     const count = seen.get(slug) ?? 0;
     seen.set(slug, count + 1);
     slugs.add(count === 0 ? slug : `${slug}-${String(count)}`);

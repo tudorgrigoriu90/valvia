@@ -92,5 +92,5 @@ export function medicalWebPage(input: MedicalWebPageInput) {
 
 /** JSON for a script data block: `<`, `>` and `&` are escaped so the text can never close the element. */
 export function jsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+  return JSON.stringify(data).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026');
 }

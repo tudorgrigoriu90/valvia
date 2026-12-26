@@ -25,12 +25,13 @@ export function parseDiagram(source: string): Diagram {
   };
   for (const line of lines) {
     if (!line) continue;
-    const match = /^(.*?)\s*-->\s*(?:\|([AB])\|\s*)?(.*)$/.exec(line);
-    if (match) {
-      const from = parse(match[1] ?? ''),
-        to = parse(match[3] ?? '');
-      const path = match[2];
-      edges.push({ from, to, ...(path === 'A' || path === 'B' ? { path } : {}) });
+    const arrow = line.indexOf('-->');
+    if (arrow >= 0) {
+      const from = parse(line.slice(0, arrow));
+      const target = line.slice(arrow + 3).trimStart();
+      const path = target.startsWith('|A|') ? 'A' : target.startsWith('|B|') ? 'B' : undefined;
+      const to = parse(path ? target.slice(3) : target);
+      edges.push({ from, to, ...(path ? { path } : {}) });
     } else parse(line);
   }
   if (!nodes.size || edges.some((e) => !nodes.has(e.from) || !nodes.has(e.to) || e.from === e.to))

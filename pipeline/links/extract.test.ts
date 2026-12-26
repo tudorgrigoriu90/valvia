@@ -66,3 +66,20 @@ describe('extractHtmlLinks', () => {
     expect(extractHtmlLinks('<a href="/a/?x=1&amp;y=2">x</a>')).toEqual([{ target: '/a/?x=1&y=2', line: 1 }]);
   });
 });
+
+describe('malformed and adversarial Markdown', () => {
+  it('preserves escaped titles, valid targets, and heading suffix behavior', () => {
+    const md = '[x \\] y](file.md) [bad](no close [good](next.md)\n# Heading [link](ref.md) ###\n';
+    expect(extractMarkdownLinks(md)).toEqual([
+      { target: 'file.md', line: 1 },
+      { target: 'next.md', line: 1 },
+      { target: 'ref.md', line: 2 },
+    ]);
+    expect(extractMarkdownHeadingSlugs(md)).toEqual(new Set(['heading-link']));
+  });
+
+  it('does not retry every unmatched opening bracket or whitespace sequence', () => {
+    const input = '['.repeat(100_000) + '\n' + '# ' + ' '.repeat(100_000) + '\n';
+    expect(extractMarkdownLinks(input)).toEqual([]);
+  });
+});

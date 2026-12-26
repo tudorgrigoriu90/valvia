@@ -1,13 +1,14 @@
+import { privateInput, privateDirectory, privateOutput } from '../paths/private-stage';
 /** Read the exact unified clinical draft privately; never populate the public record registry from it. */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
-import { resolve, join, relative, sep } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseComparison, parseDiagram, tableRows } from '../../core/interactions/manuscript';
 import { allCataloguePairs, catalogueKey } from '../../core/interactions/catalogue';
 import { lesion } from '../../core/interactions/model';
 const expected = 'adf36770e288499bf7085ab193537fd24372b6989cfd5f444c4c36a51c6542ef';
 export function importInteractionDraft(path: string, outputDir: string) {
-  const bytes = readFileSync(path);
+  const bytes = readFileSync(privateInput(path));
   if (createHash('sha256').update(bytes).digest('hex') !== expected) throw new Error('Unapproved manuscript revision');
   const source = bytes.toString('utf8');
   const cards = [...source.matchAll(/^## (VI\d{2})\n([\s\S]*?)(?=^## )/gm)];
@@ -103,14 +104,8 @@ export function importInteractionDraft(path: string, outputDir: string) {
       fixtures: fixtures.length,
     },
   };
-  const destination = resolve(outputDir),
-    privateRoot = resolve('.valvia-reports');
-  if (!destination.startsWith(privateRoot + sep)) throw new Error('Draft output must remain private');
-  mkdirSync(destination, { recursive: true });
-  const actual = realpathSync(destination);
-  if (relative(resolve('.'), actual).split(sep)[0] !== '.valvia-reports')
-    throw new Error('Draft output resolves outside private directory');
-  writeFileSync(join(actual, 'interactions.json'), JSON.stringify(result, null, 2) + '\n');
+  const destination = privateDirectory(outputDir);
+  writeFileSync(privateOutput(join(destination, 'interactions.json')), JSON.stringify(result, null, 2) + '\n');
   return result.counts;
 }
 if (process.argv[2] && process.argv[3])

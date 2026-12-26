@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 /** Dry-run proposal only (PO-12 remains open). Never used by site rendering or deployment. */
 import { createHash } from 'node:crypto';
 import type { ContentBundle } from '../../core/content/types';
@@ -25,9 +26,9 @@ export function inventory(bundle: ContentBundle, revision: string, approvals: re
     return { kind, id, digest: value === undefined ? null : digestOf(value) };
   };
   const dependencies = (sourceIds: string[], parameterIds: string[], linkedIds: string[] = []) => [
-    ...[...new Set(sourceIds)].sort().map((id) => dependency('source', id)),
-    ...[...new Set(parameterIds)].sort().map((id) => dependency('parameter', id)),
-    ...[...new Set(linkedIds)].sort().map((id) => dependency('topic', id)),
+    ...[...new Set(sourceIds)].sort(compareText).map((id) => dependency('source', id)),
+    ...[...new Set(parameterIds)].sort(compareText).map((id) => dependency('parameter', id)),
+    ...[...new Set(linkedIds)].sort(compareText).map((id) => dependency('topic', id)),
   ];
   const rows = [
     ...[...bundle.topics.values()]

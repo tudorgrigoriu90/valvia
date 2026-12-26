@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 /**
  * Page-change watchers (TS-06.1.3): the society guideline pages are read for links to individual documents. A link not
  * seen before becomes a candidate. The first time a page is watched, its current links are recorded as a baseline
@@ -41,8 +42,24 @@ export const decodeEntities = (text: string): string =>
 const attribute = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}="([^"]*)"`, 'i').exec(tag)?.[1];
 
+/** Replace complete tags in a single forward scan; preserve an incomplete trailing tag. */
+function stripTags(text: string): string {
+  let cursor = 0;
+  const parts: string[] = [];
+  while (cursor < text.length) {
+    const start = text.indexOf('<', cursor);
+    if (start < 0) break;
+    const end = text.indexOf('>', start + 1);
+    if (end < 0) break;
+    parts.push(text.slice(cursor, start), ' ');
+    cursor = end + 1;
+  }
+  parts.push(text.slice(cursor));
+  return parts.join('');
+}
+
 const clean = (text: string): string =>
-  decodeEntities(text.replace(/<[^>]*>/g, ' '))
+  decodeEntities(stripTags(text))
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^Read /, '');
@@ -59,7 +76,7 @@ export function extractLinks(html: string, page: WatchedPage): PageLink[] {
     if (href === undefined || !page.link.test(decodeEntities(href))) continue;
     const url = new URL(decodeEntities(href), page.url).href;
     const titles = [attribute(tag, 'title'), attribute(tag, 'aria-label'), inner].map((t) => clean(t ?? ''));
-    const best = [...titles, links.get(url) ?? ''].reduce((a, b) => (b.length > a.length ? b : a));
+    const best = [...titles, links.get(url) ?? ''].reduce((a, b) => (b.length > a.length ? b : a), '');
     links.set(url, best);
   }
   return [...links].map(([url, title]) => ({ url, title }));
@@ -70,7 +87,7 @@ const linkHash = (links: readonly PageLink[]): string =>
     .update(
       links
         .map((l) => l.url)
-        .sort()
+        .sort(compareText)
         .join('\n'),
     )
     .digest('hex');

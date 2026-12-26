@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** View model of a leaf page (TS-04.7.2): per block, current values and "Previous recommendations". */
 import type { AgeGroup } from '../population/applicability';
 import type { ContentBundle, LoadedBlock, LoadedTopic, LoadedValue } from '../content/types';
@@ -62,7 +63,7 @@ export function pageComparisons(sections: readonly LeafSection[]): Comparison[] 
       const key = JSON.stringify([
         comparison.label,
         comparison.ageGroup,
-        entries.map((entry) => JSON.stringify([entry.source, entry.display])).sort(),
+        entries.map((entry) => JSON.stringify([entry.source, entry.display])).sort(compareText),
       ]);
       unique.set(key, { ...comparison, entries });
     }

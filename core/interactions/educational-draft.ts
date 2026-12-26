@@ -1,3 +1,4 @@
+import { bracketSpans } from '../bracket-spans';
 /** Explicit educational projection. Private source manuscript and review records never enter the public payload. */
 import { createHash } from 'node:crypto';
 import { stableKey } from '../values/topic-rules';
@@ -153,10 +154,10 @@ function citationParts(raw: string): EducationalInline[] {
       continue;
     }
     let offset = 0;
-    for (const m of i.text.matchAll(/\[([^\]]+)\]/g)) {
-      const inside = m[1] ?? '';
+    for (const span of bracketSpans(i.text)) {
+      const inside = span.inside;
       if (!sourcesIn(inside).length) continue;
-      if (m.index > offset) out.push({ text: i.text.slice(offset, m.index) });
+      if (span.start > offset) out.push({ text: i.text.slice(offset, span.start) });
       out.push({ text: ' [' });
       let cursor = 0;
       for (const match of inside.matchAll(sourcePattern)) {
@@ -168,7 +169,7 @@ function citationParts(raw: string): EducationalInline[] {
       }
       if (cursor < inside.length) out.push({ text: inside.slice(cursor) });
       out.push({ text: ']' });
-      offset = m.index + m[0].length;
+      offset = span.end;
     }
     if (offset < i.text.length) out.push({ text: i.text.slice(offset) });
   }
@@ -198,7 +199,11 @@ export function projectEducational(draft: InteractionDraft, baseline: string): E
     throw new Error('Invalid original private inventory');
   const cards = draft.records.map((card) => {
     const sourceKeys = [
-      ...new Set([...card.body.matchAll(/\[([^\]]+)\](?!\()/g)].flatMap((m) => sourcesIn(m[1] ?? ''))),
+      ...new Set(
+        [...bracketSpans(card.body)]
+          .filter((span) => card.body[span.end] !== '(')
+          .flatMap((span) => sourcesIn(span.inside)),
+      ),
     ];
     // VI05 has no individual inline locators in the two directional paragraphs; preserve its explicit adjacent sources.
     if (card.id === 'VI05') sourceKeys.push('S', 'E', 'G', 'P');

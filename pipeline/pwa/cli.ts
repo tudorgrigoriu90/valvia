@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 /** Post-build step: writes dist/sw.js with the precache list (run by `npm run build`). */
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
@@ -17,7 +18,7 @@ function walk(directory: string): string[] {
   });
 }
 
-const files = walk(dist).sort();
+const files = walk(dist).sort(compareText);
 const version = versionOf(files.map((file) => [file, readFileSync(join(dist, file), 'utf8')] as const));
 const urls = precacheUrls(files, base);
 writeFileSync(join(dist, 'sw.js'), renderServiceWorker(urls, version, base));

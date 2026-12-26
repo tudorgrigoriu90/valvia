@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 import { createHash } from 'node:crypto';
 import { stableKey } from '../values/topic-rules';
 export type Kind =
@@ -72,7 +73,7 @@ export function digestRecord(id: string, map: ReadonlyMap<string, ReviewNode>): 
           id: n.id,
           kind: n.kind,
           payload: n.payload,
-          dependencies: [...n.dependencies].sort().map((k) => [k, digest(k)]),
+          dependencies: [...n.dependencies].sort(compareText).map((k) => [k, digest(k)]),
         }),
       )
       .digest('hex');

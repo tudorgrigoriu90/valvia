@@ -1,6 +1,6 @@
 /** Static redirect page for a renamed slug (TS-02.1.3, ADR 0002: no server redirects on GitHub Pages). */
 const escape = (value: string): string =>
-  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function redirectPage(site: string, target: string): string {
   const url = escape(target);
