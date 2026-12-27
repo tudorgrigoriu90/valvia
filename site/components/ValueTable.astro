@@ -4,7 +4,6 @@ import type { LoadedValue } from '../../core/content/types';
 import { rowAnchors } from '../../core/navigation/anchors';
 import type { ValueTable } from '../../core/values/table';
 import Footnotes from './Footnotes.astro';
-import GlossaryLink from './GlossaryLink.astro';
 import AtlasReturnLinks from './AtlasReturnLinks.astro';
 import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
@@ -51,9 +50,9 @@ const rowIds = rowAnchors(
           data-age-content={ageApplicabilityOf(row.cells.flat().map((entry) => entry.value.population.ageGroup))}
         >
           <th scope="row">
-            <abbr title={row.name}>{row.label}</abbr>
-            <GlossaryLink parameter={row.parameter.id} />
             <AtlasReturnLinks
+              name={row.name}
+              parameter={row.parameter.id}
               topic={topic}
               block={blockId}
               anchor={rowId(blockId, row.parameter.id, index, rowIds[index])}

@@ -1,16 +1,27 @@
 import { societyContext, showSocietyTemporarily } from './society-filter';
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-measure-reference]')];
 const build = document.documentElement.dataset.build;
+export function rememberReference(link: HTMLAnchorElement, scroll = window.scrollY) {
+  history.replaceState(
+    {
+      ...(history.state as object | null),
+      valviaMeasureReturn: { key: link.dataset.measureReference, build, scroll, ...societyContext() },
+    },
+    '',
+  );
+}
 for (const link of links)
   link.addEventListener('click', (event) => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    history.replaceState(
-      {
-        ...(history.state as object | null),
-        valviaMeasureReturn: { key: link.dataset.measureReference, build, scroll: window.scrollY, ...societyContext() },
-      },
-      '',
-    );
+    if (
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.dataset.methodGuides
+    )
+      return;
+    rememberReference(link);
   });
 window.addEventListener('pageshow', () => {
   const state: unknown = history.state;
@@ -38,7 +49,7 @@ window.addEventListener('pageshow', () => {
   delete next.valviaMeasureReturn;
   history.replaceState(next, '');
 });
-const back = document.querySelector<HTMLAnchorElement>('[data-return-reference]');
+const backs = document.querySelectorAll<HTMLAnchorElement>('[data-return-reference]');
 const from = new URL(location.href).searchParams.getAll('from');
 const target =
   from.length === 1
@@ -46,20 +57,21 @@ const target =
         (l) => l.dataset.relatedReference === from[0],
       )
     : undefined;
-if (back && target) {
-  back.href = target.href;
-  back.hidden = false;
-  back.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    try {
-      const prior = new URL(document.referrer);
-      const expected = new URL(target.href);
-      if (prior.origin === expected.origin && prior.pathname === expected.pathname && history.length > 1) {
-        event.preventDefault();
-        history.back();
+if (target)
+  for (const back of backs) {
+    back.href = target.href;
+    back.hidden = false;
+    back.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      try {
+        const prior = new URL(document.referrer);
+        const expected = new URL(target.href);
+        if (prior.origin === expected.origin && prior.pathname === expected.pathname && history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      } catch {
+        /* canonical anchor fallback */
       }
-    } catch {
-      /* canonical anchor fallback */
-    }
-  });
-}
+    });
+  }

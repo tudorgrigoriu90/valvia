@@ -204,6 +204,17 @@ function inspect(html, path) {
     if (url.origin !== origin.origin || !url.pathname.startsWith(base + '/')) continue;
     if (
       url.search &&
+      !(
+        attr['data-method-guides'] &&
+        attr['data-measure-reference'] &&
+        url.searchParams.get('from') === attr['data-measure-reference'] &&
+        JSON.parse(attr['data-method-guides']).some(
+          (g) =>
+            g.url === attr.href &&
+            byCode.get(g.target.code) === url.pathname.slice(base.length) &&
+            g.target.id === url.searchParams.get('method'),
+        )
+      ) &&
       !links.some(
         (l) =>
           l.originalKey &&
@@ -213,6 +224,24 @@ function inspect(html, path) {
       )
     )
       continue;
+    // A row with two valid techniques exposes its alternatives in the guide and in a noscript fallback.
+    // The full audit independently checks each pair, the fallback and the exact row origin.
+    if (attr['data-method-guides']) {
+      for (const guide of JSON.parse(attr['data-method-guides']).slice(1)) {
+        const to = new URL(guide.url, address(path));
+        const alternate = byCode.get(guide.target.code);
+        if (
+          !alternate ||
+          to.origin !== origin.origin ||
+          to.pathname !== base + alternate ||
+          to.searchParams.get('from') !== attr['data-measure-reference'] ||
+          to.searchParams.get('method') !== guide.target.id
+        )
+          continue;
+        if (!anchors.has(alternate)) anchors.set(alternate, new Set());
+        anchors.get(alternate).add(to.hash);
+      }
+    }
     const target = url.pathname.slice(base.length);
     if (target.startsWith(directory)) homeLink = true;
     if (!anchors.has(target)) anchors.set(target, new Set());

@@ -1,4 +1,5 @@
 ---
+import type { AtlasMethodSearch } from '../lib/atlas-method-search';
 import CategoryIcon from './CategoryIcon.astro';
 import AtlasBrowseRow from './AtlasBrowseRow.astro';
 import {
@@ -10,10 +11,11 @@ import {
 } from '../lib/atlas-navigation';
 interface Props {
   entries: VisibleAtlasEntry[];
+  methods?: AtlasMethodSearch;
   navigation?: AtlasNavigation;
   surface: 'home' | 'atlas';
 }
-const { entries, surface, navigation } = Astro.props;
+const { entries, surface, navigation, methods } = Astro.props;
 const records = navigationEntries(entries, navigation);
 const categories = navigation?.categories ?? legacyCategories;
 // Keep one static Home link per approved method. The directory retains both complete no-script listings.
@@ -28,6 +30,7 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
 <div
   class="atlas-browser"
   data-atlas-browser={surface}
+  data-atlas-methods={methods && JSON.stringify(methods)}
   data-pagefind-ignore="all"
   data-atlas-data={
     compact
@@ -51,32 +54,38 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
           type="search"
           data-atlas-query
           autocomplete="off"
-          placeholder="e.g. LAVI, LVEDD, TAPSE"
+          placeholder={methods ? 'e.g. PHT, jet width, IVRT' : 'e.g. LAVI, LVEDD, TAPSE'}
+          maxlength="200"
         />
         <button type="button" data-atlas-clear>
           Clear search
         </button>
       </div>
     </div>
-    <div class="atlas-control-label" id={prefix + '-browse-label'}>
-      Browse by
+    <div data-atlas-options>
+      <div class="atlas-control-label" id={prefix + '-browse-label'}>
+        Browse by
+      </div>
+      <div role="tablist" aria-labelledby={prefix + '-browse-label'} class="atlas-tabs">
+        {tabs.map((tab) => (
+          <button
+            type="button"
+            role="tab"
+            id={prefix + '-tab-' + tab}
+            aria-controls={prefix + '-panel-' + tab}
+            aria-selected={tab === 'clinical' ? 'true' : 'false'}
+            tabindex={tab === 'clinical' ? 0 : -1}
+            data-atlas-tab={tab}
+          >
+            {labels[tab]}
+          </button>
+        ))}
+      </div>
     </div>
-    <div role="tablist" aria-labelledby={prefix + '-browse-label'} class="atlas-tabs">
-      {tabs.map((tab) => (
-        <button
-          type="button"
-          role="tab"
-          id={prefix + '-tab-' + tab}
-          aria-controls={prefix + '-panel-' + tab}
-          aria-selected={tab === 'clinical' ? 'true' : 'false'}
-          tabindex={tab === 'clinical' ? 0 : -1}
-          data-atlas-tab={tab}
-        >
-          {labels[tab]}
-        </button>
-      ))}
-    </div>
-    <fieldset class="atlas-modality">
+    <fieldset
+      class="atlas-modality"
+      hidden={!!methods && surface === 'atlas' && records.every((r) => !r.modalities.includes('TEE'))}
+    >
       <legend>Modality</legend>
       {(['all', 'TTE', 'TEE'] as const).map((mode) => (
         <label>
@@ -108,7 +117,14 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
             >
               <summary>
                 <CategoryIcon id={icon} />
-                <span>{title}</span>
+                <span>
+                  {title}
+                  {methods && (
+                    <small class="atlas-total" aria-hidden="true">
+                      {members.length}
+                    </small>
+                  )}
+                </span>
                 <svg
                   aria-hidden="true"
                   focusable="false"
@@ -291,6 +307,54 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
     background: var(--color-warning-bg);
     border-radius: var(--radius);
     padding: 0.15rem 0.4rem;
+  }
+  .atlas-total {
+    margin-inline-start: 0.55rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .atlas-browser[data-atlas-methods] .atlas-query input {
+    min-height: 46px;
+    padding-inline: 0.85rem;
+  }
+  .atlas-browser[data-atlas-methods] [data-atlas-status] {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-block: 0.9rem 0.35rem;
+  }
+  .atlas-browser[data-atlas-methods] [data-atlas-search-results] {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+  }
+  .atlas-browser[data-atlas-methods] [data-atlas-search-results] li:nth-child(1 of :not([hidden])) > a:first-child {
+    border-top: 0;
+  }
+  .atlas-browser[data-atlas-methods] [data-atlas-search-results] .atlas-method-link {
+    padding: 0.8rem 1rem;
+    gap: 0.25rem;
+  }
+  .atlas-browser[data-atlas-methods] [data-atlas-search-results] .atlas-method-link:is(:hover, :focus-visible) {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  .atlas-browser[data-atlas-methods] .atlas-modality {
+    display: flex;
+    align-items: center;
+    border: none;
+    padding: 0;
+    gap: 0.45rem;
+    margin-block: 0.4rem;
+  }
+  .atlas-browser[data-atlas-methods] .atlas-modality legend {
+    float: left;
+    line-height: 44px;
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+  .atlas-browser[data-atlas-methods] .atlas-modality input {
+    accent-color: var(--color-accent);
   }
   .atlas-browser :focus-visible {
     outline: 2px solid var(--color-accent);

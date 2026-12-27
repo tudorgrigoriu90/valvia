@@ -356,3 +356,65 @@ describe('history entry utilities', () => {
     scroll.mockRestore();
   });
 });
+
+describe('direct method links', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+  it('preserves the base, switches the specific target and restores the original article on a broad search', () => {
+    document.body.innerHTML = `
+      <section data-atlas-browser="atlas">
+        <div data-atlas-controls hidden>
+          <input data-atlas-query><button data-atlas-clear>Clear</button>
+          <div data-atlas-options>
+            <button data-atlas-tab="clinical" id="clinical">Clinical topic</button>
+            <button data-atlas-tab="technique" id="technique">Measurement technique</button>
+          </div>
+          <fieldset class="atlas-modality" hidden></fieldset>
+          <p data-atlas-status></p>
+        </div>
+        <section data-atlas-panel="clinical"><h3 data-atlas-fallback-heading>Clinical</h3></section>
+        <section data-atlas-panel="technique"><h3 data-atlas-fallback-heading>Technique</h3></section>
+        <div data-atlas-search-results hidden>
+          <ul><li data-atlas-row="ar"><a href="/prefix/ar/" id="ar">
+            <span class="atlas-method-title">AR colour</span><span class="atlas-method-context">Adult TTE · Colour</span>
+          </a></li></ul>
+        </div>
+        <div data-atlas-empty hidden><p data-atlas-empty-text></p>
+          <button data-atlas-reset-modality></button><button data-atlas-reset-search></button>
+        </div>
+      </section>`;
+    const root = document.querySelector<HTMLElement>('[data-atlas-browser]');
+    if (!root) throw new Error('Missing fixture');
+    root.dataset.atlasData = JSON.stringify([{ id: 'ar', title: 'AR colour', aliases: ['V16'], modalities: ['TTE'] }]);
+    root.dataset.atlasMethods = JSON.stringify([
+      [
+        ['vc', 'Vena contracta width', 'VCW'],
+        ['jet', 'Jet width', ''],
+        ['a', 'Site A', 'test'],
+        ['b', 'Site B', 'test'],
+      ],
+    ]);
+    const controller = mountAtlas(root, vi.fn());
+    const result = () => document.querySelector('#ar');
+    controller.restore({ query: 'jet width', modality: 'TEE' });
+    expect(controller.snapshot().modality).toBe('all');
+    expect(result()?.getAttribute('href')).toBe('/prefix/ar/?method=jet');
+    expect(result()?.textContent).toContain('Jet width');
+    expect(document.querySelector('[data-atlas-options]')?.hasAttribute('hidden')).toBe(true);
+    controller.restore({ query: 'VCW' });
+    expect(result()?.getAttribute('href')).toBe('/prefix/ar/?method=vc');
+    expect(result()?.textContent).toContain('Vena contracta width · VCW');
+    controller.restore({ query: 'test' });
+    expect(document.querySelector('#ar-b')?.getAttribute('href')).toBe('/prefix/ar/?method=b');
+    expect(document.querySelector('[data-atlas-status]')?.textContent).toBe('2 matching measurements');
+    controller.restore({ query: 'V16' });
+    expect(result()?.getAttribute('href')).toBe('/prefix/ar/');
+    expect(result()?.textContent).toContain('AR colour');
+    expect(document.querySelector('#ar-b')).toBeNull();
+    controller.restore({ query: 'DT' });
+    expect(document.querySelector('[data-atlas-search-results]')?.hasAttribute('hidden')).toBe(true);
+    controller.restore({ query: '' });
+    expect(document.querySelector('[data-atlas-options]')?.hasAttribute('hidden')).toBe(false);
+  });
+});

@@ -1,4 +1,5 @@
 import type { Browse, Modality } from '../lib/atlas-navigation';
+import { matchAtlasMethod, type AtlasMethodSlot, type AtlasMethodSearch } from '../lib/atlas-method-search';
 export interface AtlasSnapshot {
   browse: Browse;
   modality: Modality;
@@ -94,6 +95,54 @@ export function expandAtlasRows(root: HTMLElement, records: readonly Pick<Search
     delete list.dataset.atlasMembers;
   }
 }
+// The same result link and occurrence ID survive new queries and Back navigation.
+// Never construct a destination from the query itself or change the canonical browse links.
+const originalResults = new WeakMap<HTMLElement, { href: string; title: string; context: string }>();
+function focusMethod(row: HTMLElement, target: AtlasMethodSlot | undefined, alternatives: AtlasMethodSlot[] = []) {
+  for (const extra of row.querySelectorAll('[data-atlas-alternative]')) extra.remove();
+  const link = required(row.querySelector('a'));
+  const title = required(link.querySelector('strong, .atlas-method-title'));
+  const context = required(link.querySelector('.atlas-method-context'));
+  const original = originalResults.get(link) ?? {
+    href: required(link.getAttribute('href')),
+    title: title.textContent.trim(),
+    context: context.textContent.trim(),
+  };
+  originalResults.set(link, original);
+  if (!target) {
+    link.setAttribute('href', original.href);
+    title.textContent = original.title;
+    context.textContent = original.context;
+    return;
+  }
+  function describe(destination: HTMLAnchorElement, heading: Element, detail: Element, slot: AtlasMethodSlot) {
+    const [id, label, abbreviation] = slot;
+    destination.setAttribute('href', original.href + '?method=' + encodeURIComponent(id));
+    heading.textContent =
+      abbreviation && !normalizeAtlas(label).includes(normalizeAtlas(abbreviation))
+        ? label + ' · ' + abbreviation
+        : label;
+    const technique = original.context.split(' · ').slice(0, 2);
+    const article = original.title === label ? [] : original.title.split(' · ').filter((s) => !technique.includes(s));
+    detail.textContent = [...article, ...technique].join(' · ');
+  }
+  describe(link, title, context, target);
+  for (const method of alternatives) {
+    // Preserve the single parent row and unique focus IDs even for two targets
+    // of the same name, e.g. tricuspid versus mitral post-TEER vena contracta.
+    const extra = document.createElement('a');
+    extra.className = link.className;
+    extra.id = link.id + '-' + method[0];
+    extra.dataset.atlasAlternative = '';
+    const heading = document.createElement('strong');
+    const detail = document.createElement('span');
+    detail.className = 'atlas-method-context';
+    extra.append(heading, detail);
+    describe(extra, heading, detail, method);
+    row.append(extra);
+  }
+}
+
 export function mountAtlas(root: HTMLElement, changed: () => void): AtlasController {
   const query = required(root.querySelector<HTMLInputElement>('[data-atlas-query]'));
   const panels = new Map(
@@ -105,6 +154,11 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   const empty = required(root.querySelector<HTMLElement>('[data-atlas-empty]'));
   const status = required(root.querySelector<HTMLElement>('[data-atlas-status]'));
   const records = JSON.parse(root.getAttribute('data-atlas-data') ?? '[]') as SearchRecord[];
+  // Decode the optional method slots on the first search, never on a closed Home section.
+  let targets: AtlasMethodSearch | undefined;
+  const indexed = root.hasAttribute('data-atlas-methods');
+  const options = root.querySelector<HTMLElement>('[data-atlas-options]');
+  const standalone = indexed && root.dataset.atlasBrowser === 'atlas';
   // Keep the compact Home payload searchable without a second copy of every title or route.
   const home = root.closest<HTMLDetailsElement>('[data-atlas-home]');
   let compact = !root.hasAttribute('data-atlas-data') && !!home;
@@ -146,6 +200,8 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
       records.filter((r) => state.modality === 'all' || r.modalities.includes(state.modality)).map((r) => r.id),
     );
     const searching = normalizeAtlas(state.query) !== '';
+    if (standalone && options) options.hidden = searching;
+    if (searching && indexed) targets ??= JSON.parse(required(root.dataset.atlasMethods)) as AtlasMethodSearch;
     for (const [tab, panel] of panels) {
       panel.hidden = tab !== state.browse || searching || !eligible.size;
       for (const group of allGroups(tab)) {
@@ -162,36 +218,45 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
     for (const input of radio) input.checked = input.value === state.modality;
     const matches = searching
       ? records
-          .map((record, index) => ({ record, index, rank: searchRank(record, state.query) }))
+          .map((record, index) => {
+            const rank = searchRank(record, state.query);
+            const methods = targets?.[index];
+            const hit = methods ? matchAtlasMethod(methods, record.title, state.query, rank) : { rank };
+            return { record, index, ...hit };
+          })
           .filter((x) => eligible.has(x.record.id) && Number.isFinite(x.rank))
           .sort((a, b) => a.rank - b.rank || a.index - b.index)
       : [];
+    // Exact selectors outrank loose combinations of unrelated article aliases.
+    const direct = matches.some((m) => m.method && m.rank === 0);
+    const visible = direct ? matches.filter((m) => m.method !== undefined || m.rank < 3) : matches;
+    const count = visible.reduce((n, hit) => n + 1 + (hit.alternatives?.length ?? 0), 0);
     if (searching) {
       const results = [...search.querySelectorAll<HTMLElement>('[data-atlas-row]')];
       const byId = new Map(results.map((row) => [row.dataset.atlasRow, row]));
       for (const row of results) row.hidden = true;
-      for (const { record } of matches) {
+      for (const { record, method, alternatives } of visible) {
         const row = byId.get(record.id);
         if (row) {
+          if (indexed) focusMethod(row, method, alternatives);
           row.hidden = false;
           row.parentElement?.append(row);
         }
       }
     }
-    search.hidden = !searching || !matches.length;
-    empty.hidden = eligible.size > 0 && (!searching || matches.length > 0);
+    search.hidden = !searching || !count;
+    empty.hidden = eligible.size > 0 && (!searching || count > 0);
     required(empty.querySelector<HTMLElement>('[data-atlas-empty-text]')).textContent = eligible.size
       ? 'No matching measurements'
       : 'No TEE measurements are available in this collection.';
     required(empty.querySelector<HTMLElement>('[data-atlas-reset-modality]')).hidden = !!eligible.size;
     required(empty.querySelector<HTMLElement>('[data-atlas-reset-search]')).hidden = !eligible.size;
     status.textContent =
-      searching && eligible.size
-        ? String(matches.length) + ' matching measurement' + (matches.length === 1 ? '' : 's')
-        : '';
+      searching && eligible.size ? String(count) + ' matching measurement' + (count === 1 ? '' : 's') : '';
   }
   function restore(value: unknown) {
     state = parseAtlas(value);
+    if (standalone && root.querySelector('.atlas-modality[hidden]')) state.modality = 'all';
     query.value = state.query;
     for (const tab of tabs)
       for (const group of allGroups(tab)) group.open = state.expanded[tab].includes(required(group.dataset.atlasGroup));

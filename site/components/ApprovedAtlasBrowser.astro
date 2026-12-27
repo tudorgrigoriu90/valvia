@@ -1,6 +1,9 @@
 ---
 import { withBase } from '../../core/site/base-path';
 import { atlasIndex, atlasNavigation } from '../lib/tte-atlas';
+import { getContent } from '../lib/content';
+import { methodTargets } from '../lib/method-targets';
+import { buildAtlasMethodSearch } from '../lib/atlas-method-search';
 import AtlasBrowser from './AtlasBrowser.astro';
 
 interface Props {
@@ -9,7 +12,9 @@ interface Props {
 
 const { surface } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const entries = atlasIndex().map(({ id, title, population, tech, route }) => ({
+const index = atlasIndex();
+const methods = buildAtlasMethodSearch(index, methodTargets(), getContent().bundle.parameters);
+const entries = index.map(({ id, title, population, tech, route }) => ({
   id,
   title,
   context: population + ' · ' + tech,
@@ -29,7 +34,7 @@ const entries = atlasIndex().map(({ id, title, population, tech, route }) => ({
     Signal analysis
   </a>
 </nav>
-<AtlasBrowser entries={entries} surface={surface} navigation={atlasNavigation()} />
+<AtlasBrowser entries={entries} surface={surface} navigation={atlasNavigation()} methods={methods} />
 <style>
   .approved-atlas-links {
     display: flex;

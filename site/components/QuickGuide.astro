@@ -1,0 +1,49 @@
+---
+import '../styles/quick-guide.css';
+---
+
+<template id="method-reader">
+  <dialog class="method-reader" aria-labelledby="reader-title" data-pagefind-ignore>
+    <div class="mr-head">
+      <div>
+        <p data-kicker></p>
+        <h2 tabindex="-1" id="reader-title"></h2>
+      </div>
+      <button type="button" class="mr-close" aria-label="Close measurement guide" data-close-reader>
+        ×
+      </button>
+    </div>
+    <div class="mr-body">
+      <div class="mr-options" role="group" aria-label="Measurement methods" data-options hidden></div>
+      <p class="mr-type" data-type></p>
+      <p class="mr-context" data-context hidden></p>
+      <div class="mr-options" role="group" aria-label="Measurement illustrations" data-switch hidden></div>
+      <p role="status" data-status>
+        Loading the illustration…
+      </p>
+      <div data-picture></div>
+      <div class="mr-caption" hidden>
+        <span data-kind></span>
+        <button type="button" data-enlarge aria-pressed="false">
+          Enlarge
+        </button>
+      </div>
+      <div data-reading></div>
+      <p class="mr-formula" data-formula hidden></p>
+      <p data-how></p>
+      <p class="mr-note" data-check></p>
+      <div class="mr-glossary">
+        <a data-define>Glossary</a>
+        <span data-alias></span>
+      </div>
+    </div>
+    <div class="mr-footer">
+      <button type="button" data-close-reader>
+        Back to table
+      </button>
+      <a data-open-method>
+        Open in Atlas <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </dialog>
+</template>
