@@ -5,7 +5,14 @@ import ApprovedAtlasBrowser from './ApprovedAtlasBrowser.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
 import AtlasIcon from './AtlasIcon.astro';
 import { withBase } from '../../core/site/base-path';
-import { atlasIndex, atlasEntry, atlasViews, atlasFigures, atlasPayloadDigest } from '../lib/tte-atlas';
+import {
+  atlasIndex,
+  atlasEntry,
+  atlasViews,
+  atlasFigures,
+  atlasPayloadDigest,
+  atlasTemplateSummary,
+} from '../lib/tte-atlas';
 import { methodTargets } from '../lib/method-targets';
 import { returnRows } from '../lib/method-guide';
 import { renderFigures } from '../atlas/figures.mjs';
@@ -21,6 +28,7 @@ const directory = url('measurement-atlas/');
 const hub = directory + 'analysis/';
 const e = code ? atlasEntry(code, base) : undefined;
 const rows = atlasIndex();
+const templateSummary = e ? atlasTemplateSummary(e) : undefined;
 const title = e?.title ?? (analysis ? 'Signal analysis' : 'Measurement Atlas');
 const views = MVP_LOCKED
   ? []
@@ -50,6 +58,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
   clinicallyReviewedTopic={true}
   description={
     e?.intro ??
+    templateSummary ??
     (e
       ? e.population + ' · ' + e.title + ' · Illustrated guide to acquisition and measurement.'
       : 'Illustrated transthoracic echocardiography methods, signal analysis and measurement guidance.')
@@ -143,6 +152,11 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
         {code === 'M01' && (
           <p>
             <PaediatricLvLink />
+          </p>
+        )}
+        {templateSummary && (
+          <p class="lead" data-template-summary>
+            {templateSummary} <a href="#sources">Clinical sources</a>
           </p>
         )}
         {e.caveat && <p class="callout">{e.caveat}</p>}

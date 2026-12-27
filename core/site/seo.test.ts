@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogueDescription, sourceLabel, topicDescription } from './seo';
+import { catalogueDescription, catalogueSearchTitle, sourceLabel, topicDescription, topicSearchTitle } from './seo';
 
 const ase2017 = { issuers: ['ASE', 'EACVI'], year: 2017 };
 const esc2025 = { issuers: ['ESC', 'EACTS'], year: 2025 };
@@ -82,5 +82,22 @@ describe('catalogueDescription', () => {
       'Mitral prostheses: Bioprosthetic and Mechanical. Normal prosthetic valve Doppler values by model and size from ' +
         'ESC/EACVI and ASE documents. Verify every value against the original guideline.',
     );
+  });
+});
+
+describe('search-facing titles', () => {
+  it('distinguishes a model used at more than one valve position without changing other titles', () => {
+    expect(catalogueSearchTitle('Abbott Epic', 'aortic', ['aortic', 'mitral'])).toBe(
+      'Abbott Epic (aortic) | Doppler data by size · Valvia',
+    );
+    expect(catalogueSearchTitle('Magna Ease', 'aortic', ['aortic'])).toBeUndefined();
+  });
+
+  it('keeps reference headings separate from the two contextual search titles', () => {
+    expect(topicSearchTitle('diastolic-special-populations')).toBe(
+      'Diastolic function in special populations · Valvia',
+    );
+    expect(topicSearchTitle('special-populations')).toBe('Echo in special populations and athletes · Valvia');
+    expect(topicSearchTitle('aortic-stenosis')).toBeUndefined();
   });
 });

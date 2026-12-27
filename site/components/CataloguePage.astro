@@ -4,7 +4,7 @@ import type { CataloguePage, ModelCell, ModelRow } from '../../core/prosthetics/
 import { modelTable, sizeIndex, tableSections } from '../../core/prosthetics/catalogue';
 import { isProstheticEvidence } from '../../core/sources/registry-rules';
 import { withBase } from '../../core/site/base-path';
-import { catalogueDescription } from '../../core/site/seo';
+import { catalogueDescription, catalogueSearchTitle } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
 import { describeLocator } from '../../core/values/criteria';
 import Base from '../layouts/Base.astro';
@@ -51,6 +51,13 @@ const title =
       : page.kind === 'manufacturer'
         ? `${manufacturer?.label ?? ''}: ${position.label.toLowerCase()} ${group?.label.toLowerCase() ?? ''} prostheses`
         : (valve?.name ?? '');
+const searchTitle = valve
+  ? catalogueSearchTitle(
+      valve.name,
+      position.id,
+      catalogue.pages.flatMap((candidate) => (candidate.valve?.name === valve.name ? [candidate.position.id] : [])),
+    )
+  : undefined;
 const slugOf = (id: string): string =>
   catalogue.pages.find((p) => p.kind === 'model' && p.valve?.id === id)?.segments.at(-1) ?? id;
 const table = valve === undefined ? undefined : modelTable(valve, bundle.parameters);
@@ -207,6 +214,7 @@ const reference = {
 
 <Base
   title={title}
+  searchTitle={searchTitle}
   description={description}
   reference={reference}
   clinicallyReviewedTopic={page.kind === 'model' && review.reviewed}

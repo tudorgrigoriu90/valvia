@@ -61,9 +61,13 @@ test('the reviewed Home page retains the site disclaimer and has no draft banner
   await expect(page.locator('.review-banner')).toHaveCount(0);
   await expect(page.locator('meta[name=description]')).toHaveAttribute(
     'content',
-    /Current reference values clinically reviewed/,
+    'Look up echo reference values, find prosthetic valve data by model and size, and explore illustrated measurement guides. Free, with links to sources.',
   );
   await expect(page.getByRole('contentinfo')).toContainText('not validated to direct individual care');
+  // The actual release inventory, rather than a legacy SEO phrase, verifies the clinical review scope.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Content status' }).click();
+  await expect(page.locator('p.lead')).toContainText(/\d+ reviewed, 0 in review, 0 draft\./);
+  await expect(page.locator('main')).toContainText(/\d+ clinically reviewed TTE articles/);
 });
 
 test('follows the system dark mode', async ({ page }) => {

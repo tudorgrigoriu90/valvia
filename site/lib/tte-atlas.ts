@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
+import { createRequire } from 'node:module';
 import { publicBuild as approvedAtlas } from '../../core/site/mvp';
 import { withBase } from '../../core/site/base-path';
 import { contentSecurityPolicy } from '../../core/site/analytics';
@@ -187,6 +188,29 @@ export const atlasFiles = () => [
   ...atlasIndex().map((r) => r.code + (templates.has(r.code) ? '.html' : '.json')),
 ];
 const strainScript = /<script>([\s\S]*?)<\/script>/;
+
+/** Expose short, exact wording from the sealed approved template on its indexable host.
+ * No clinical text is independently authored or stored here. The template remains noindex.
+ */
+export function atlasTemplateSummary(entry: Entry): string | undefined {
+  if (!entry.template) return undefined;
+  const { JSDOM } = createRequire(import.meta.url)('jsdom') as {
+    JSDOM: { fragment: (html: string) => DocumentFragment };
+  };
+  const doc = getTemplate(entry, read('data/templates/' + entry.template + '.html').toString());
+  // Extract only the small text elements, not the embedded megabytes of reviewed artwork.
+  const branch = entry.start;
+  const marker = branch ? '<div class="for-' + branch + '"><div class="steps">' : '';
+  const position = branch ? doc.indexOf(marker) : -1;
+  const list = position < 0 ? undefined : /<ol>([\s\S]*?)<\/ol>/.exec(doc.slice(position + marker.length))?.[1];
+  const text = branch
+    ? [...(list ?? '').matchAll(/<li>([^<]+)<\/li>/g)].slice(0, 2).map((match) => match[1])
+    : [/<p class="intro">([^<]+)<\/p>/.exec(doc)?.[1], /<dl><div><dt>[^<]+<\/dt><dd>([^<]+)<\/dd>/.exec(doc)?.[1]];
+  if (text.length !== 2 || text.some((part) => !part?.trim()))
+    throw new Error('Missing reviewed template summary text: ' + entry.code);
+  return JSDOM.fragment(text.join(' ')).textContent;
+}
+
 function templateDocument(code: string) {
   const entry = atlasEntry(code);
   if (!entry.template) throw new Error('TTE layout missing');
