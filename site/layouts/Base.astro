@@ -15,6 +15,8 @@ import { jsonLd, medicalWebPage, website, type MedicalWebPageInput } from '../..
 
 interface Props {
   title: string;
+  /** Optional complete search title, without changing the displayed heading or structured clinical title. */
+  searchTitle?: string | undefined;
   description?: string;
   /** Keep this page out of search engines (404 only; every other page is indexable, decision PO-10). */
   noindex?: boolean;
@@ -29,6 +31,7 @@ interface Props {
 
 const {
   title,
+  searchTitle,
   description = 'Echocardiography reference and cut-off values from ESC/EACVI and ASE documents.',
   noindex: requestedNoindex = false,
   website: isHome = false,
@@ -45,7 +48,7 @@ const showReviewBanner = !clinicallyReviewedTopic && !ownReviewBanner && hasUnre
 const builtOn = new Date().toISOString().slice(0, 10);
 const analytics = privateAtlas ? undefined : analyticsConfig(process.env);
 const csp = contentSecurityPolicy(analytics);
-const pageTitle = title === 'Valvia' ? title : `${title} · Valvia`;
+const pageTitle = searchTitle ?? (title === 'Valvia' ? title : `${title} · Valvia`);
 // CH-96: canonical URL and link previews; Astro.site comes from VALVIA_SITE (astro.config.mjs).
 const site = Astro.site ?? new URL('https://tudorgrigoriu90.github.io');
 const canonical = noindex ? undefined : new URL(Astro.url.pathname, site).href;
@@ -82,6 +85,9 @@ const structuredData = privateAtlas
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     {canonical !== undefined && <link rel="canonical" href={canonical} />}
+    {isHome && canonical === 'https://valvia-echo.se/' && (
+      <meta name="google-site-verification" content="wf-_5RJjaBxLn6tIs__fclJfoZYUmrAz746BYmL8yIA" />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Valvia" />
     <meta property="og:locale" content="en_GB" />

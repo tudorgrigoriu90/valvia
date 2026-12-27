@@ -8,6 +8,7 @@ import {
   atlasViews,
   atlasFigures,
   atlasPayloadDigest,
+  atlasTemplateSummary,
   atlasAsset,
   approvedAtlas,
 } from './tte-atlas';
@@ -93,4 +94,23 @@ test('sealed specialised layouts keep accessible scroll regions and never emit e
   expect(String(atlasAsset('M06.html'))).toContain('class="plot" role="region" tabindex="0"');
   expect(String(atlasAsset('M05.html'))).toContain('class="chart" role="region" tabindex="0"');
   expect(String(atlasAsset('M10.html'))).not.toMatch(/display:\s*[;}"]/);
+});
+
+test('seven indexable parent articles reuse text from their sealed templates', () => {
+  const summaries = atlasIndex().flatMap((row) => {
+    const entry = atlasEntry(row.code);
+    const summary = atlasTemplateSummary(entry);
+    if (!entry.template) {
+      expect(summary).toBeUndefined();
+      return [];
+    }
+    expect(summary).toBeTruthy();
+    expect(String(atlasAsset(row.code + '.html'))).toContain('noindex');
+    return [summary];
+  });
+  expect(summaries).toHaveLength(7);
+  expect(new Set(summaries).size).toBe(7);
+  expect(atlasTemplateSummary(atlasEntry('M06'))).toContain('between the open mitral leaflet tips during diastole');
+  expect(atlasTemplateSummary(atlasEntry('M01'))).toContain('first frame after mitral closure');
+  expect(atlasTemplateSummary(atlasEntry('M08'))).toContain('smallest cavity');
 });

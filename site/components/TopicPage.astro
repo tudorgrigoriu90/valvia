@@ -27,7 +27,7 @@ import { withBase } from '../../core/site/base-path';
 import { parameterAnchor, parameterAnchorBlocks, rowAnchors } from '../../core/navigation/anchors';
 import { blockHeading } from '../../core/navigation/block-heading';
 import { searchTerms } from '../../core/navigation/search-terms';
-import { topicDescription } from '../../core/site/seo';
+import { topicDescription, topicSearchTitle } from '../../core/site/seo';
 import { reviewStatus } from '../../core/site/version';
 import { blockCitations } from '../../core/values/citations';
 import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
@@ -217,6 +217,7 @@ const reference = {
 
 <Base
   title={topic.title}
+  searchTitle={topicSearchTitle(topic.id)}
   description={description}
   reference={reference}
   clinicallyReviewedTopic={blocks.length > 0 && review.reviewed}

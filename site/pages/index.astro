@@ -1,6 +1,7 @@
 ---
 import '../styles/home.css';
 import { MVP_LOCKED } from '../../core/site/mvp';
+import { HOME_SEARCH_TITLE, HOME_SEARCH_HEADING, HOME_SEARCH_DESCRIPTION } from '../../core/site/seo';
 import LockedSection from '../components/LockedSection.astro';
 import { HOME_SECTIONS } from '../../core/site/home-registry';
 import DevelopmentPreview from '../components/DevelopmentPreview.astro';
@@ -37,10 +38,15 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
 
 <Base
   title="Valvia"
+  searchTitle={MVP_LOCKED ? HOME_SEARCH_TITLE : undefined}
   website
-  description={`Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. ${hasUnreviewedContent(bundle) ? 'Some content remains draft. ' : 'Current reference values clinically reviewed. '}${atlasPending ? 'Measurement Atlas is an unreviewed educational preview. ' : ''}Verify every value against the original guideline.`}
+  description={
+    MVP_LOCKED && !hasUnreviewedContent(bundle) && !atlasPending
+      ? HOME_SEARCH_DESCRIPTION
+      : `Echocardiography reference and cut-off values for adults, children, TEE and stress echo from ESC (incl. EACVI) and ASE documents, each with its source; disagreements between societies side by side. Free, works offline. ${hasUnreviewedContent(bundle) ? 'Some content remains draft. ' : 'Current reference values clinically reviewed. '}${atlasPending ? 'Measurement Atlas is an unreviewed educational preview. ' : ''}Verify every value against the original guideline.`
+  }
 >
-  <h1 class="visually-hidden">Valvia</h1>
+  <h1 class="visually-hidden">{MVP_LOCKED ? HOME_SEARCH_HEADING : 'Valvia'}</h1>
   {HOME_SECTIONS.map((section) => {
     if (MVP_LOCKED && section.lifecycle === 'development') return <LockedSection section={section} />;
     if (section.renderer === 'atlas' && !approved && measurements.length === 0 && !release) return null;

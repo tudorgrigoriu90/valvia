@@ -106,3 +106,72 @@ test('llms.txt summarises the site for AI assistants with absolute links to serv
     expect((await request.get(`${baseURL ?? ''}${link.slice(root.length)}`)).status()).toBe(200);
   }
 });
+
+test('home search metadata describes Valvia without changing its visible identity', async ({ page }) => {
+  await page.goto('./');
+  await expect(page).toHaveTitle('Valvia | Free Echocardiography Reference & Measurement Atlas');
+  await expect(page.locator(meta('property="og:title"'))).toHaveAttribute('content', await page.title());
+  await expect(page.locator('h1')).toHaveText('Valvia echocardiography reference and measurement atlas');
+  await expect(page.locator('.wordmark__text')).toHaveText('Valvia');
+  await expect(page.locator('.wordmark__motto')).toHaveText('Echocardiography knowledge for everyone.');
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+  const verification = page.locator('meta[name="google-site-verification"]');
+  if (canonical === 'https://valvia-echo.se/')
+    await expect(verification).toHaveAttribute('content', 'wf-_5RJjaBxLn6tIs__fclJfoZYUmrAz746BYmL8yIA');
+  else await expect(verification).toHaveCount(0);
+  await page.goto(LEAF);
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(0);
+});
+
+test('same-name valve models and topics have context-specific browser titles and unchanged headings', async ({
+  page,
+}) => {
+  for (const [path, title, heading] of [
+    [MODEL, 'Abbott Epic (aortic) | Doppler data by size · Valvia', 'Abbott Epic'],
+    [MODEL.replace('/aortic/', '/mitral/'), 'Abbott Epic (mitral) | Doppler data by size · Valvia', 'Abbott Epic'],
+    [
+      'diastolic-function-and-filling-pressures/diastolic-special-populations/',
+      'Diastolic function in special populations · Valvia',
+      'Special populations',
+    ],
+    ['special-populations/', 'Echo in special populations and athletes · Valvia', 'Special populations'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('h1')).toHaveText(heading);
+  }
+});
+
+test('template parents include reviewed text outside the noindex illustration', async ({ page, request }) => {
+  await page.goto('measurement-atlas/mitral-e-a-adult/');
+  await expect(page.locator('[data-template-summary]')).toContainText(
+    'between the open mitral leaflet tips during diastole',
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  const asset = await request.get('atlas-assets/M06.html');
+  expect(await asset.text()).toContain('noindex');
+});
+
+test('priority advertising destinations have useful static content and clean canonicals with tracking parameters', async ({
+  browser,
+  baseURL,
+}) => {
+  if (baseURL === undefined) throw new Error('Missing test base URL');
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    for (const path of [
+      'prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/',
+      'measurement-atlas/analysis/lvot-vti-adult/',
+      'diastolic-function-and-filling-pressures/diastolic-dysfunction-grading/',
+    ]) {
+      const response = await page.goto(path + '?utm_source=google&utm_medium=cpc');
+      expect(response?.status()).toBe(200);
+      await expect(page.locator('h1')).not.toBeEmpty();
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(path + '$'));
+      expect(await page.locator('main').innerText()).not.toContain('Page not found');
+    }
+  } finally {
+    await context.close();
+  }
+});

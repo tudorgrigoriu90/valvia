@@ -75,3 +75,27 @@ export function catalogueDescription(input: CatalogueDescriptionInput): string {
     : `${subject(input.title, input.context)}: ${items(input.items)}. Normal prosthetic valve Doppler values by model and size from ${from}.`;
   return `${lead} ${review(input.reviewed)}`;
 }
+
+/** Search-facing titles are separate from the visible clinical heading and catalogue identity. */
+export const HOME_SEARCH_TITLE = 'Valvia | Free Echocardiography Reference & Measurement Atlas';
+export const HOME_SEARCH_HEADING = 'Valvia echocardiography reference and measurement atlas';
+export const HOME_SEARCH_DESCRIPTION =
+  'Look up echo reference values, find prosthetic valve data by model and size, and explore illustrated measurement guides. Free, with links to sources.';
+
+export function topicSearchTitle(id: string): string | undefined {
+  switch (id) {
+    case 'diastolic-special-populations':
+      return 'Diastolic function in special populations · Valvia';
+    case 'special-populations':
+      return 'Echo in special populations and athletes · Valvia';
+    default:
+      return undefined;
+  }
+}
+
+/** Only disambiguate models whose displayed names recur across different valve positions. */
+export function catalogueSearchTitle(name: string, position: string, positions: readonly string[]): string | undefined {
+  return positions.some((other) => other !== position)
+    ? `${name} (${position}) | Doppler data by size · Valvia`
+    : undefined;
+}
