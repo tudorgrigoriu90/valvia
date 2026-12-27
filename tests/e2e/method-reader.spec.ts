@@ -96,3 +96,65 @@ test('failed payload never presents the previous or default tracing as the reque
   await expect(page.locator('[data-signal]')).toContainText('could not be loaded');
   await expect(page.locator('[data-signal] svg')).toHaveCount(0);
 });
+
+test.describe('fresh reader chunk', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('measurement reader code loads on first intent and preserves the latest row during a slow load', async ({
+    page,
+  }) => {
+    let requested = false;
+    let release!: () => void;
+    const paused = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/_astro/quick-guide.*.js', async (route) => {
+      requested = true;
+      await paused;
+      await route.continue();
+    });
+    await page.goto(ms + '#p-pressure-half-time');
+    expect(requested).toBe(false);
+    const pht = page.locator('#p-pressure-half-time .method-link');
+    const gradient = page.locator('#p-mitral-mean-gradient .method-link');
+    try {
+      await pht.click();
+      await expect(pht).toHaveAttribute('aria-busy', 'true');
+      await expect.poll(() => requested).toBe(true);
+      await gradient.click();
+      await expect(gradient).toHaveAttribute('aria-busy', 'true');
+      await expect(pht).not.toHaveAttribute('aria-busy', 'true');
+    } finally {
+      release();
+    }
+    await expect(page.locator('.method-reader [data-reading]')).toContainText('8.3 mmHg');
+    await expect(page.locator('.method-reader')).toHaveCount(1);
+    await expect(gradient).not.toHaveAttribute('aria-busy', 'true');
+    await page.keyboard.press('Escape');
+    await expect(gradient).toBeFocused();
+  });
+});
+
+test('an uncached reader interaction and reload restore the correct guide offline', async ({ page, context }) => {
+  await page.goto(ms + '#p-pressure-half-time');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  try {
+    const link = page.locator('#p-pressure-half-time .method-link');
+    const reader = page.locator('.method-reader');
+    await link.click();
+    await expect(reader.locator('[data-reading]')).toContainText('PHT 154 ms');
+    await page.reload();
+    await expect(reader.locator('[data-reading]')).toContainText('PHT 154 ms');
+    await reader.locator('[data-open-method]').click();
+    await expect(page.locator('[data-signal][data-vf-active] .vf-value')).toContainText('PHT 154 ms');
+    await page.locator('[data-focus-header] a[data-return-reference]').click();
+    await expect(link).toBeFocused();
+    await expect(reader).toHaveCount(0);
+  } finally {
+    await context.setOffline(false);
+  }
+});

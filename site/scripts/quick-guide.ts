@@ -364,6 +364,11 @@ function openReader(link: HTMLAnchorElement, push: boolean) {
   display(reader, first);
 }
 
+export function activateMeasurement(link: HTMLAnchorElement) {
+  if (active?.link === link) close();
+  else openReader(link, true);
+}
+
 const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-method-guides]')];
 if (links.length && typeof HTMLDialogElement !== 'undefined' && document.querySelector('#method-reader')) {
   for (const link of links) {
@@ -372,8 +377,7 @@ if (links.length && typeof HTMLDialogElement !== 'undefined' && document.querySe
     link.addEventListener('click', (e) => {
       if (!plain(e) || e.defaultPrevented) return;
       e.preventDefault();
-      if (active?.link === link) close();
-      else openReader(link, true);
+      activateMeasurement(link);
     });
   }
   compact.addEventListener('change', resize);
@@ -384,34 +388,35 @@ if (links.length && typeof HTMLDialogElement !== 'undefined' && document.querySe
       else close();
     }
   });
-  const restore = () => {
-    const state = history.state as { valviaGuide?: unknown } | null;
-    const trigger = links.find((l) => l.dataset.measureReference === state?.valviaGuide);
-    if (trigger) {
-      if (trigger !== active?.link) openReader(trigger, false);
-      return;
-    }
-    const previous = active;
-    if (!previous) return;
-    dispose();
-    const { link, scroll } = previous;
-    if (leaving) {
-      const dest = leaving;
-      leaving = undefined;
-      rememberReference(link, scroll);
-      location.assign(dest);
-      return;
-    }
-    // The topic's fragment recovery also runs on history traversal. Restore the exact
-    // initiating control after the row anchor has been processed.
+  window.addEventListener('popstate', restoreMeasurement);
+  window.addEventListener('pageshow', restoreMeasurement);
+}
+
+export function restoreMeasurement() {
+  const state = history.state as { valviaGuide?: unknown } | null;
+  const trigger = links.find((l) => l.dataset.measureReference === state?.valviaGuide);
+  if (trigger) {
+    if (trigger !== active?.link) openReader(trigger, false);
+    return;
+  }
+  const previous = active;
+  if (!previous) return;
+  dispose();
+  const { link, scroll } = previous;
+  if (leaving) {
+    const dest = leaving;
+    leaving = undefined;
+    rememberReference(link, scroll);
+    location.assign(dest);
+    return;
+  }
+  // The topic's fragment recovery also runs on history traversal. Restore the exact
+  // initiating control after the row anchor has been processed.
+  requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (active) return;
-        window.scrollTo(0, scroll);
-        link.focus({ preventScroll: true });
-      });
+      if (active) return;
+      window.scrollTo(0, scroll);
+      link.focus({ preventScroll: true });
     });
-  };
-  window.addEventListener('popstate', restore);
-  window.addEventListener('pageshow', restore);
+  });
 }
