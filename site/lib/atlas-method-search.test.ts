@@ -20,7 +20,7 @@ describe.runIf(approvedAtlas())('approved Atlas method search', () => {
 
   it('resolves shared names to the proper measurement for each clinical setting', () => {
     const hits = catalogue();
-    for (const q of ['PHT', 'P1/2', 'P½', 'pressure half time']) {
+    for (const q of ['PHT', 'P1/2', 'P½', 'P1 / 2', 'P1\t⁄\t2', 'pressure half time']) {
       expect(hits(q)).toEqual(['mitral-pressure-half-time', 'ar-pressure-half-time', 'pr-pressure-half-time']);
     }
     expect(hits('PHT MS')).toEqual(['mitral-pressure-half-time']);

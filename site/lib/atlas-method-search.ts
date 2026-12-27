@@ -57,9 +57,10 @@ function clean(value: string) {
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[′’‘`]/g, "'")
-    .replace(/⁄/g, '/')
+    .replaceAll('⁄', '/')
     .replace(/[^\p{L}\d'/]+/gu, ' ')
-    .replace(/\s*\/\s*/g, '/')
+    .replaceAll(' /', '/')
+    .replaceAll('/ ', '/')
     .trim();
 }
 interface Hit {

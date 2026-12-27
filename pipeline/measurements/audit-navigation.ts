@@ -7,6 +7,7 @@ import { deepStrictEqual, ok } from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { compareText } from '../../core/compare-text';
 import { withBase } from '../../core/site/base-path';
 import { methodBindings } from '../../site/lib/method-bindings';
 import { methodOccurrences } from '../../site/lib/method-coverage';
@@ -42,7 +43,9 @@ function inventory() {
     links: linked.reduce((n, r) => n + r.targets.length, 0),
     articles: codes.size,
     byStatus: Object.fromEntries(
-      [...new Set(rows.map((r) => r.status))].sort().map((key) => [key, rows.filter((r) => r.status === key).length]),
+      [...new Set(rows.map((r) => r.status))]
+        .sort(compareText)
+        .map((key) => [key, rows.filter((r) => r.status === key).length]),
     ),
   };
   const seen = new Set(rows.map((r) => r.key));
