@@ -5,6 +5,8 @@ import PaediatricLvLink from './PaediatricLvLink.astro';
 import AtlasIcon from './AtlasIcon.astro';
 import { withBase } from '../../core/site/base-path';
 import { atlasIndex, atlasEntry, atlasViews, atlasFigures, atlasPayloadDigest } from '../lib/tte-atlas';
+import { methodTargets } from '../lib/method-targets';
+import { returnRows } from '../lib/method-guide';
 import { renderFigures } from '../atlas/figures.mjs';
 import '../atlas/figures.css';
 interface Props {
@@ -30,6 +32,9 @@ const data = e && !e.template ? atlasFigures(e.code, base) : undefined;
 const figures = data ? renderFigures(data.entry, data.images, { base, id: 'initial' }) : null;
 const contextLink = (r: { topic: string; href: string }) =>
   r.topic === 'ctrcd-definitions' && ['L04', 'L09'].includes(code ?? '') && /#p-(?:lvef|lv-gls)$/.test(r.href);
+const destinations = code ? methodTargets().filter((t) => t.code === code) : [];
+const reverse = code ? returnRows(code) : [];
+const additions = reverse.filter((r) => !e?.references.some((l) => l.originalKey === r.key));
 const relevant = e?.references.filter((r) => !e.topics || e.topics.includes(r.topic)) ?? [];
 const extra = e?.references.filter((r) => !relevant.includes(r)) ?? [];
 const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [];
@@ -48,6 +53,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
   <article
     data-atlas-page
     data-atlas-code={code}
+    data-method-targets={code ? JSON.stringify(destinations) : undefined}
     data-pagefind-meta={e ? 'context:Measurement Atlas · ' + e.population + ' · ' + e.tech : undefined}
     data-pagefind-body={e ? '' : undefined}
     data-pagefind-ignore={e ? undefined : 'all'}
@@ -116,7 +122,19 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
     )}
     {e && (
       <>
-        {e.intro && <p class="lead">{e.intro}</p>}
+        <div data-focus-header hidden data-pagefind-ignore>
+          <a class="ux-button" data-return-reference hidden>
+            ← Back to table
+          </a>
+          <strong data-method-name></strong>
+          <a href={url(e.route)}>All illustrations</a>
+        </div>
+        <p data-method-note class="callout" hidden></p>
+        {e.intro && (
+          <p class="lead" data-intro>
+            {e.intro}
+          </p>
+        )}
         {code === 'M01' && (
           <p>
             <PaediatricLvLink />
@@ -165,7 +183,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
                 data-pagefind-ignore
                 set:html={figures.acquisition}
               />
-              <section class="block">
+              <section class="block" data-acquire-guide>
                 <h2>How to acquire</h2>
                 <dl>
                   {e.acquire.map(([k, t]) => (
@@ -177,7 +195,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
                 </dl>
               </section>
               {figures.signal && <section class="plate" data-signal data-pagefind-ignore set:html={figures.signal} />}
-              <section class="block">
+              <section class="block" data-measure-guide>
                 <h2>How to measure</h2>
                 {e.formula && <p class="formula">{e.formula}</p>}
                 <ol>
@@ -214,7 +232,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
               </ul>
             </details>
           )}
-          {e.references.length > 0 && (
+          {(e.references.length > 0 || additions.length > 0) && (
             <section class="block" aria-label="Related reference values">
               <h2>Related reference values</h2>
               <a class="ux-button" data-return-reference hidden>
@@ -223,13 +241,31 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
               <ul>
                 {(relevant.length ? relevant : extra).map((r) => (
                   <li>
-                    <a href={url(r.href)} data-related-reference={r.originalKey}>
+                    <a
+                      href={url(r.href)}
+                      data-related-reference={r.originalKey}
+                      data-reference-context={reverse.find((m) => m.key === r.originalKey)?.context}
+                    >
                       {r.label}
                       {contextLink(r) ? ' · Paediatric reference context only' : ''}
                     </a>
                   </li>
                 ))}
               </ul>
+              {additions.length > 0 && (
+                <details>
+                  <summary>Reference tables for individual measurements ({additions.length})</summary>
+                  <ul>
+                    {additions.map((r) => (
+                      <li>
+                        <a href={url(r.href)} data-related-reference={r.key} data-reference-context={r.context}>
+                          {r.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
               {extra.length > 0 && relevant.length > 0 && (
                 <details>
                   <summary>Other uses of these parameters ({extra.length})</summary>
@@ -237,7 +273,11 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
                   <ul>
                     {extra.map((r) => (
                       <li>
-                        <a href={url(r.href)}>
+                        <a
+                          href={url(r.href)}
+                          data-related-reference={r.originalKey}
+                          data-reference-context={reverse.find((m) => m.key === r.originalKey)?.context}
+                        >
                           {r.label}
                           {contextLink(r) ? ' · Paediatric reference context only' : ''}
                         </a>
@@ -299,6 +339,53 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
   import '../scripts/approved-tte';
 </script>
 <style>
+  [data-focus-header]:not([hidden]) {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.45rem 0.7rem;
+    position: sticky;
+    top: 0.25rem;
+    z-index: 5;
+    font-size: 0.94rem;
+  }
+  .sticky-context {
+    position: sticky;
+    top: 4.7rem;
+    z-index: 4;
+    font-size: 0.88rem;
+    margin: 0;
+    padding: 0.6rem;
+  }
+  @media (max-width: 550px) {
+    .sticky-context {
+      top: 6.25rem;
+    }
+  }
+  [data-focus-header] strong {
+    flex: 1 1 11rem;
+  }
+  [data-focus-header] a:last-child {
+    font-size: 0.875rem;
+  }
+  @media (max-width: 550px) {
+    [data-focus-header] strong {
+      order: 3;
+      flex: 0 0 100%;
+    }
+    [data-focus-header] a:last-child {
+      margin-left: auto;
+    }
+  }
+  @media print {
+    [data-focus-header]:not([hidden]) {
+      display: none;
+    }
+  }
   article {
     min-width: 0;
     overflow-wrap: anywhere;

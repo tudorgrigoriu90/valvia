@@ -19,6 +19,8 @@ test('U13: filter glossary, normalize primes and reveal filtered hash', async ({
 });
 test('U13: glossary panel opens from row and closes back to its link', async ({ page }) => {
   await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/');
+  const shortcut = page.locator('#p-eroa a[data-method-guides]');
+  if (await shortcut.count()) await shortcut.click();
   const link = page.getByRole('link', { name: 'Glossary: EROA', exact: true }).first();
   await link.click();
   const panel = page.getByRole('dialog', { name: 'Glossary definition' });

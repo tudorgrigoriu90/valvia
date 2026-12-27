@@ -2,74 +2,80 @@
 import type { LoadedValue } from '../../core/content/types';
 import { withBase } from '../../core/site/base-path';
 import { occurrenceKey } from '../lib/measurement-links';
-import { approvedAtlas, atlasReturns } from '../lib/tte-atlas';
+import { approvedAtlas } from '../lib/tte-atlas';
+import { contextualArticles, guidesFor } from '../lib/method-guide';
+import GlossaryLink from './GlossaryLink.astro';
+import QuickGuide from './QuickGuide.astro';
 import ParameterMeasureLink from './ParameterMeasureLink.astro';
 
 interface Props {
   topic: string;
   block?: string;
   anchor?: string;
+  parameter?: string;
+  name?: string;
   label?: string;
   values?: LoadedValue[];
 }
-
-const { topic, block, anchor, label, values = [] } = Astro.props;
+const { topic, block, anchor, label, name, parameter, values = [] } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const approved = approvedAtlas();
 const key = block && anchor ? occurrenceKey(topic, block, anchor) : undefined;
-const eligible = values.length > 0 && values.every((v) => v.modality === 'Echo' && v.technique !== 'TEE');
-const methods = atlasReturns(topic, anchor);
-const rows = eligible
-  ? methods.filter((method) =>
-      values.every(({ population }) =>
-        method.population === 'Adult TTE'
-          ? population.ageGroup === 'adult'
-          : method.population === 'Paediatric TTE' || method.population === 'Neonatal TTE'
-            ? population.ageGroup === 'paediatric'
-            : true,
-      ),
-    )
-  : [];
-// At these two anchors the first reference row is paediatric. The reviewed adult methods
-// belong in the surrounding topic, never on a child-specific criterion.
-const contextual =
-  !anchor && topic === 'ctrcd-definitions' ? ['p-lvef', 'p-lv-gls'].flatMap((id) => atlasReturns(topic, id)) : [];
-const related = !anchor ? [...methods, ...contextual] : [];
+const eligible =
+  values.length > 0 && values.every((v) => v.parameter === parameter && v.modality === 'Echo' && v.technique !== 'TEE');
+const guides =
+  approved && parameter && block && anchor && eligible ? guidesFor(topic, block, anchor, parameter, base) : [];
+const primary = guides[0];
+const related = !anchor ? contextualArticles(topic) : [];
 ---
 
-{!approved && block && anchor && label && (
-  <ParameterMeasureLink topic={topic} block={block} anchor={anchor} label={label} />
-)}
-{key &&
-  rows.map((method) => {
-    const hasReturn = ['M01', 'M03', 'M05'].includes(method.code);
-    const title = 'How to measure ' + label + ' · ' + method.title + ' · ' + method.population + ' · ' + method.tech;
-    return (
+{parameter &&
+  (primary ? (
+    <>
       <a
-        class="measure-link atlas-row-link"
-        data-pagefind-ignore
-        data-measure-reference={hasReturn ? key : key + '/' + method.code}
-        href={withBase(base, method.route) + (hasReturn ? '?from=' + encodeURIComponent(key) : '')}
-        aria-label={title}
-        title={title}
+        class="method-link"
+        data-measure-reference={key}
+        href={primary.url}
+        data-method-guides={JSON.stringify(guides)}
+        title={'How to measure ' + primary.title}
+        aria-label={(label ?? primary.title) + ' · How to measure ' + primary.title}
       >
         <svg
           viewBox="0 0 32 32"
-          width="18"
-          height="18"
+          width="19"
+          height="19"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.65"
+          stroke-width="1.85"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
         >
           <path d="M4 7h24M7 4v21l5 3M25 4v21l-5 3M12 7v5M16 7v3M20 7v5" />
         </svg>
-        <span>{rows.length === 1 ? 'How to measure' : method.title}</span>
+        <abbr title={name}>{label}</abbr>
       </a>
-    );
-  })}
+      {guides.length > 1 && (
+        <noscript>
+          {guides.slice(1).map((g) => (
+            <a href={g.url}>
+              {g.title} · {g.type}
+            </a>
+          ))}
+        </noscript>
+      )}
+    </>
+  ) : (
+    <>
+      <abbr title={name}>{label}</abbr>
+      <GlossaryLink parameter={parameter} />
+      {!approved && block && anchor && label && (
+        <ParameterMeasureLink topic={topic} block={block} anchor={anchor} label={label} />
+      )}
+    </>
+  ))}
+
+{!anchor && approved && <QuickGuide />}
 {related.length > 0 && (
   <nav class="see-also atlas-related" aria-label="Measurement Atlas" data-pagefind-ignore>
     <h2>Measurement Atlas</h2>
@@ -89,22 +95,48 @@ const related = !anchor ? [...methods, ...contextual] : [];
 )}
 <script>
   import '../scripts/measurement-return';
+  import '../scripts/quick-guide';
 </script>
 <style>
-  .atlas-row-link {
-    display: flex;
-    width: fit-content;
-    max-width: 13rem;
-    margin-inline: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.3;
+  .method-link {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-weight: 675;
     text-decoration: underline;
-    text-underline-offset: 0.18em;
-    flex-wrap: nowrap;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 54%, transparent);
+    color: #086760;
   }
-  .atlas-row-link svg {
+  .method-link abbr {
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .method-link svg {
     flex-shrink: 0;
+  }
+  .method-link:hover,
+  .method-link:focus-visible {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .method-link {
+      color: #86e2d6;
+    }
+  }
+  @media print {
+    .method-link {
+      display: inline;
+      color: inherit;
+      text-decoration: none;
+    }
+    .method-link svg {
+      display: none;
+    }
   }
   .atlas-related ul {
     display: grid;

@@ -32,9 +32,10 @@ const modes = (key, selected, title) =>
 
 function initial(entry) {
   const v21 = entry.code === 'V21';
+  const view = entry.firstView ?? (v21 ? 1 : 0);
   return {
-    view: v21 ? 1 : (entry.firstView ?? 0),
-    partner: v21 ? 0 : 1,
+    view,
+    partner: entry.code === 'M14' ? phasePartners[view] : view === 0 ? 1 : 0,
     compare: !!entry.compareDefault,
     plane: 'rotated',
     shadow: v21,
@@ -353,6 +354,28 @@ export function mountFigures(root, entry, images, options = {}) {
   if (!art) throw new Error('Missing [data-acquisition] slot');
   mounted.get(root)?.();
   const ctx = context(entry, images, options);
+  // Keep the selected illustration and enlargement visible. Extra controls remain keyboard accessible.
+  function tools(fragment, oldSlot) {
+    if (!fragment || !options.focused) return;
+    const controls = fragment.querySelector('.vf-controls');
+    if (!controls) return;
+    const details = root.ownerDocument.createElement('details');
+    details.className = 'vf-tools';
+    details.open = Boolean(oldSlot.querySelector('.vf-tools[open]'));
+    const summary = root.ownerDocument.createElement('summary');
+    summary.textContent = 'Illustration tools';
+    details.append(summary);
+    const size = controls.querySelector('[data-vf="large"],[data-vf="wide"]');
+    const bar = root.ownerDocument.createElement('div');
+    bar.className = 'vf-toolbar';
+    controls.before(bar);
+    bar.append(details);
+    if (size) bar.append(size);
+    // Changing the primary method would invalidate the selected instructions.
+    // The full article remains available via All illustrations.
+    for (const choice of fragment.querySelectorAll('.vf-figures > .vf-views')) choice.remove();
+    details.append(controls);
+  }
   function draw(key) {
     const nextArt = !['panel', 'signal', 'large'].includes(key)
       ? checkedFragment(acquisition(ctx), ctx.base, root.ownerDocument)
@@ -361,6 +384,8 @@ export function mountFigures(root, entry, images, options = {}) {
       signal && (!key || ['view', 'shadow', 'panel', 'signal', 'large'].includes(key))
         ? checkedFragment(recording(ctx), ctx.base, root.ownerDocument)
         : null;
+    tools(nextArt, art);
+    tools(nextSignal, signal);
     // Validate both slots before changing either one.
     if (nextArt) art.replaceChildren(nextArt);
     if (signal && nextSignal) {

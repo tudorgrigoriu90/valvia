@@ -18,6 +18,8 @@ const sha = (data: Buffer) => createHash('sha256').update(data).digest('hex');
 const read = (path: string) => readFileSync(join(dir, path));
 const json = (path: string): unknown => JSON.parse(read('data/' + path + '.json').toString());
 interface Row {
+  params: string[];
+  aliases: string[];
   code: string;
   id: string;
   title: string;
@@ -193,7 +195,23 @@ function templateDocument(code: string) {
   if (!entry.template) throw new Error('TTE layout missing');
   const doc = getTemplate(entry, read('data/templates/' + entry.template + '.html').toString());
   // Keep the site CSP. Move inline rules into the hashed stylesheet, and serve the strain script separately.
-  const rules: string[] = [];
+  // The reader can isolate one selected drawing inside the original template document.
+  // Keep the template CSS cascade and its clinical overlays intact.
+  const rules: string[] = [
+    `
+    body[data-guide-branch] [data-guide-branch] > :not([data-guide-branch],[data-guide-picture]),
+    body[data-guide-branch] > :not([data-guide-branch]) { display:none !important }
+    body[data-guide-branch],body[data-guide-branch] [data-guide-branch] {
+      display:block!important;float:none!important;background:transparent!important;
+      margin:0!important;padding:0!important;border:none!important;
+      min-height:0!important;min-width:0!important;max-width:none!important;
+      width:100%!important;height:auto!important;overflow:hidden!important
+    }
+    body[data-guide-branch] svg[data-guide-picture] {
+      display:block!important;min-width:0!important;width:100%!important;
+      height:100vh!important;max-height:none!important;margin:0!important
+    }`,
+  ];
   const full = doc.includes('<head>')
     ? doc
     : doc.replace('<html lang="en">', '<html lang="en"><head>').replace('<main', '</head><body><main') +

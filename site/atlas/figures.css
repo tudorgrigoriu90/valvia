@@ -236,3 +236,28 @@
     height: auto;
   }
 }
+
+.vf-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.vf-tools {
+  min-width: 0;
+  flex: 1;
+}
+.vf-tools summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.55rem 0.25rem;
+  font-weight: 650;
+  color: var(--vf-sea);
+}
+
+.plate.loading-method .vf-figures {
+  visibility: hidden;
+}
+.plate.loading-method::before {
+  content: 'Loading selected measurement…';
+}

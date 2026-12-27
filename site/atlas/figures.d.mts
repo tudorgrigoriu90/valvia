@@ -2,6 +2,7 @@ import type { Figures } from '../lib/tte-atlas';
 interface Options {
   base: string;
   id?: string;
+  focused?: boolean;
 }
 export function renderFigures(
   entry: Figures['entry'],
