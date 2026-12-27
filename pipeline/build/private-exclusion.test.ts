@@ -66,3 +66,25 @@ it('allows only local rehearsal routes and scripts under the separate build prof
     rmSync(root, { recursive: true, force: true });
   }
 });
+it('removes locked view and explorer scripts without dropping a shared Atlas dependency', () => {
+  const { root, put } = fixture();
+  try {
+    put('_astro/ReleaseEchoView.astro_hash.js', 'import "./shared.js";');
+    put('_astro/EducationalValveExplorer.astro_hash.js', 'import "./pairs.js";');
+    put('_astro/pairs.js', 'export const pairs = [];');
+    put('_astro/entry.js', 'document.querySelector("[data-valve-explorer]")');
+    expect(excludePrivateAssets(root, true, true)).toEqual(
+      expect.arrayContaining([
+        '_astro/ReleaseEchoView.astro_hash.js',
+        '_astro/EducationalValveExplorer.astro_hash.js',
+        '_astro/pairs.js',
+        '_astro/entry.js',
+      ]),
+    );
+    expect(existsSync(join(root, '_astro/shared.js'))).toBe(true);
+    put('index.html', '<div data-explorer-records="[]"></div>');
+    expect(() => excludePrivateAssets(root, true, true)).toThrow('Locked section content');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

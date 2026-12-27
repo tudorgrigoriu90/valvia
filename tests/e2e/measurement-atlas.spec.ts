@@ -1,3 +1,4 @@
+import { MVP_LOCKED } from '../../core/site/mvp';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { hasErrors, loadContent } from '../../core/content/loader';
@@ -187,17 +188,24 @@ test('private review routes, assets, search and caches are absent from productio
   }
 });
 
-// Echo by View remains independently available after the Atlas cutover.
-test('all released teaching views retain their visibility and offline behaviour', async ({ request }) => {
+// All 46 legacy bookmarks and their offline cache entries must respect the same release policy.
+test('teaching view availability follows the public release policy', async ({ request }) => {
   if (!publishedViews) return;
   const sw = await (await request.get('sw.js')).text();
   const sitemap = await (await request.get('sitemap.xml')).text();
   expect(publishedViews.views).toHaveLength(46);
   for (const view of publishedViews.views) {
     const path = 'echo-by-view/tte/' + view.id + '/';
-    expect(sw).toContain(path);
+    expect(sw.includes(path), path).toBe(!MVP_LOCKED);
     expect(sitemap).not.toContain(path);
-    expect((await request.get(path)).status()).toBe(200);
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(MVP_LOCKED ? 404 : 200);
+    await response.dispose();
+  }
+  if (MVP_LOCKED) {
+    const asset = publishedViews.views[0]?.frames[0]?.asset;
+    if (!asset) throw new Error('Missing gallery asset for route check');
+    expect((await request.get('rehearsal-artwork/' + asset)).status()).toBe(404);
   }
 });
 
@@ -249,7 +257,7 @@ test.describe('Authorized staged educational Atlas', () => {
 });
 
 test('the published teaching gallery remains accessible at narrow width', async ({ page }) => {
-  if (!publishedViews) return;
+  test.skip(MVP_LOCKED || !publishedViews, 'The public MVP excludes the educational gallery.');
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('echo-by-view/');
   expect(

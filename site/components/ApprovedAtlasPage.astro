@@ -1,4 +1,5 @@
 ---
+import { MVP_LOCKED } from '../../core/site/mvp';
 import Base from '../layouts/Base.astro';
 import ApprovedAtlasBrowser from './ApprovedAtlasBrowser.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
@@ -21,15 +22,19 @@ const hub = directory + 'analysis/';
 const e = code ? atlasEntry(code, base) : undefined;
 const rows = atlasIndex();
 const title = e?.title ?? (analysis ? 'Signal analysis' : 'Measurement Atlas');
-const views = [
-  ...new Map(
-    atlasViews()
-      .filter((v) => v.code === code)
-      .map((v) => [v.frame, v]),
-  ).values(),
-];
+const views = MVP_LOCKED
+  ? []
+  : [
+      ...new Map(
+        atlasViews()
+          .filter((v) => v.code === code)
+          .map((v) => [v.frame, v]),
+      ).values(),
+    ];
 const data = e && !e.template ? atlasFigures(e.code, base) : undefined;
-const figures = data ? renderFigures(data.entry, data.images, { base, id: 'initial' }) : null;
+const figures = data
+  ? renderFigures(data.entry, data.images, { base, id: 'initial', viewLinks: views.length > 0 })
+  : null;
 const contextLink = (r: { topic: string; href: string }) =>
   r.topic === 'ctrcd-definitions' && ['L04', 'L09'].includes(code ?? '') && /#p-(?:lvef|lv-gls)$/.test(r.href);
 const destinations = code ? methodTargets().filter((t) => t.code === code) : [];
@@ -141,14 +146,16 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
           </p>
         )}
         {e.caveat && <p class="callout">{e.caveat}</p>}
-        <a
-          class="ux-button"
-          data-release-return-view
-          data-release-origin-frames={views.map((v) => v.frame).join(',')}
-          hidden
-        >
-          Return to originating view
-        </a>
+        {views.length > 0 && (
+          <a
+            class="ux-button"
+            data-release-return-view
+            data-release-origin-frames={views.map((v) => v.frame).join(',')}
+            hidden
+          >
+            Return to originating view
+          </a>
+        )}
         {e.template ? (
           <div>
             <iframe title={e.title} src={url('atlas-assets/' + e.code + '.html')} height="1180"></iframe>

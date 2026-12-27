@@ -217,13 +217,6 @@ export function checkIntegrity(
       }
 
       const reference = block.type === 'reference-note' || block.type === 'reference-table';
-      if (reference && topic.status === 'published')
-        findings.push({
-          topicId: topic.id,
-          path: ['status'],
-          rule: 'citation-reference',
-          message: 'Reference blocks require fresh clinical review; only draft presentation permitted',
-        });
       if (block.type === 'reference-table') {
         if (block.model?.zScoreReference && sources.get(block.model.zScoreReference)?.type !== 'z-score-dataset') {
           findings.push({
@@ -269,12 +262,20 @@ export function checkIntegrity(
           });
         }
         const source = sources.get(citation.source);
-        if (source && isReferenceEvidence(source) && !reference)
+        // File validation checks the exact topic and source approvals. Cross-check their status here
+        // so returning a source to draft cannot leave a reviewed topic citing unreviewed evidence.
+        if (
+          source &&
+          isReferenceEvidence(source) &&
+          (!reference || (topic.status === 'published' && source.reviewStatus !== 'reviewed'))
+        )
           findings.push({
             topicId: topic.id,
             path: citation.path,
             rule: 'citation-reference',
-            message: 'Draft reference evidence is not permitted in clinical rules',
+            message: reference
+              ? 'Published reference blocks require reviewed reference evidence'
+              : 'Static reference evidence is not permitted in clinical rules',
           });
         if (reference && source)
           for (const correction of sources.values())

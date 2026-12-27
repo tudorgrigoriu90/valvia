@@ -6,8 +6,8 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 3
 population: both
 wave: W2
-status: draft
-lastReviewed: '2026-12-23'
+status: published
+lastReviewed: '2026-12-27'
 seeAlso: [congenital-residual-lesions]
 blocks:
   - id: asa

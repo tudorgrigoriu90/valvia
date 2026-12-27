@@ -4,6 +4,7 @@ import type { Problem } from './problem';
 import { getDefinitionValidator, getValidator, type ContentKind, type DefinitionName } from './schemas';
 import { schemaProblems } from './schema-errors';
 import { parseYaml, type ParsedYaml, type Position } from './yaml';
+import { unmatchedReview } from './reference-review';
 
 const syntaxProblems = (file: string, errors: readonly { message: string; position: Position }[]): Problem[] =>
   errors.map(({ message, position }) => ({ file, ...position, severity: 'error', rule: 'yaml-syntax', message }));
@@ -30,6 +31,16 @@ export function validateContentFile(kind: ContentKind, file: string, text: strin
   const { data } = parsed.value;
   const validate = getValidator(kind);
   const problems: Problem[] = validate(data) ? [] : schemaProblems(validate.errors ?? [], parsed.value, file, kind);
+  const field = problems.length === 0 ? unmatchedReview(kind, data, text) : undefined;
+  if (field) {
+    problems.push({
+      file,
+      ...parsed.value.locate([field]),
+      severity: 'error',
+      rule: 'reference-review',
+      message: 'No matching clinical approval for this reference revision. Return it to draft for fresh review.',
+    });
+  }
 
   if (data !== null && typeof data === 'object' && 'id' in data && typeof data.id === 'string') {
     const expected = `${data.id}.yaml`;

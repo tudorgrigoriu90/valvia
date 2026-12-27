@@ -1,7 +1,12 @@
+import { MVP_LOCKED } from '../../core/site/mvp';
 import { expect, test } from '@playwright/test';
 import { LESIONS, orderedPairs } from '../../core/interactions/model';
 const route = 'valve-interaction-explorer/';
 import { existsSync } from 'node:fs';
+test.skip(
+  MVP_LOCKED,
+  'Interaction previews are checked in unlocked builds. Public route exclusions are checked in next-release-home.',
+);
 const educational = existsSync('release/interaction-draft/publication.json');
 
 for (const [initial] of LESIONS)

@@ -27,10 +27,13 @@ describe('reviewStatus', () => {
 
 describe('hasUnreviewedContent', () => {
   const bundle = loadContent(process.cwd()).bundle;
-  it('recognises the renewed draft and preserves unaffected review status', () => {
-    expect(hasUnreviewedContent(bundle)).toBe(true);
-    expect(bundle.topics.get('transposition')?.status).toBe('draft');
-    expect([...bundle.topics.values()].filter((topic) => (topic.blocks?.length ?? 0) > 0)).toHaveLength(162);
+  it('recognises the reviewed release while ignoring empty taxonomy nodes', () => {
+    expect(hasUnreviewedContent(bundle)).toBe(false);
+    const populated = [...bundle.topics.values()].filter((topic) => (topic.blocks?.length ?? 0) > 0);
+    expect(populated).toHaveLength(162);
+    expect(populated.every((topic) => topic.status === 'published')).toBe(true);
+    expect(populated.filter((topic) => topic.lastReviewed === '2026-12-27')).toHaveLength(57);
+    expect([...bundle.sources.values()].filter((source) => source.reviewStatus === 'reviewed')).toHaveLength(51);
     expect(
       [...bundle.topics.values()]
         .filter((topic) => (topic.blocks?.length ?? 0) === 0)

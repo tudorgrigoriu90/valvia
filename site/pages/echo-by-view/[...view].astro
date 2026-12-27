@@ -1,9 +1,11 @@
 ---
+import { MVP_LOCKED } from '../../../core/site/mvp';
 import { privateManifest } from '../../lib/private-imaging';
 import { releaseRehearsal } from '../../lib/release-rehearsal';
 import type { ImagingManifest, ImagingView } from '../../../core/imaging/views';
 import type { RehearsalPayload, RehearsalView } from '../../../core/imaging/release-projection';
 export function getStaticPaths() {
+  if (MVP_LOCKED) return [];
   const release = releaseRehearsal();
   if (release)
     return [

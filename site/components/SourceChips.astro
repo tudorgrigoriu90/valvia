@@ -56,9 +56,10 @@ const uses = sourceUses();
               </p>
             )}
             {source.status !== 'current' && <p>Status: {source.status}</p>}
-            {source.reviewStatus === 'draft' && (
+            {source.reviewStatus !== undefined && (
               <p>
-                Draft reference evidence · {source.type}. {source.limitations}
+                {source.reviewStatus === 'draft' ? 'Draft reference evidence' : 'Reference evidence'} · {source.type}.{' '}
+                {source.limitations}
               </p>
             )}
           </div>

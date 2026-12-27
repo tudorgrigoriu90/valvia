@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
+import { MVP_LOCKED } from './core/site/mvp.ts';
 import { excludePrivateAssets } from './pipeline/build/private-exclusion.mjs';
 
 /**
@@ -50,6 +51,7 @@ export default defineConfig({
               const removed = excludePrivateAssets(
                 fileURLToPath(dir),
                 releaseRehearsal || releaseCandidate || publishedDraft,
+                MVP_LOCKED,
               );
               logger.info(`Excluded ${String(removed.length)} private-only bundles before production indexing`);
             },

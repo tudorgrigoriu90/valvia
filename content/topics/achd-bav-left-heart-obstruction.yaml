@@ -6,7 +6,8 @@ parent: adult-congenital-heart-disease
 order: 4
 population: adult
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-27'
 synonyms:
   - BAV
   - aortic root

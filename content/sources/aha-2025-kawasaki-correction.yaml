@@ -7,7 +7,7 @@ type: correction
 year: 2025
 status: current
 url: https://doi.org/10.1161/CIR.0000000000001313
-limitations: Draft evidence, source-specific reference only.
+limitations: Source-specific reference only.
 doi: 10.1161/CIR.0000000000001313
-reviewStatus: draft
+reviewStatus: reviewed
 corrects: aha-2024-kawasaki

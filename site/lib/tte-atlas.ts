@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
+import { publicBuild as approvedAtlas } from '../../core/site/mvp';
 import { withBase } from '../../core/site/base-path';
 import { contentSecurityPolicy } from '../../core/site/analytics';
 import type { AtlasNavigation } from './atlas-navigation';
@@ -9,11 +10,7 @@ import { getTemplate } from '../atlas/foundation.mjs';
 
 export const TTE_DIGEST = 'a88fa6877617454072ae94ed7613038e5d870f9d5ae139b0a6adea8117560be1';
 const dir = join(process.cwd(), 'release/tte-atlas');
-export function approvedAtlas(env: NodeJS.ProcessEnv = process.env) {
-  return !['VALVIA_ATLAS_PRIVATE_PREVIEW', 'VALVIA_DRAFT_RELEASE_REHEARSAL', 'VALVIA_DRAFT_RELEASE_CANDIDATE'].some(
-    (key) => env[key] === '1',
-  );
-}
+export { approvedAtlas };
 const sha = (data: Buffer) => createHash('sha256').update(data).digest('hex');
 const read = (path: string) => readFileSync(join(dir, path));
 const json = (path: string): unknown => JSON.parse(read('data/' + path + '.json').toString());

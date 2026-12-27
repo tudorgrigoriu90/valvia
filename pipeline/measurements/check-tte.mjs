@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
+import { MVP_LOCKED } from '../../core/site/mvp.ts';
+import { HOME_SECTIONS } from '../../core/site/home-registry.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -190,6 +192,13 @@ function inspect(html, path) {
       else if (!outside) ids.set(id, 1);
       seen.add(id);
     }
+    if (MVP_LOCKED && (attr.href || 'data-release-return-view' in attr || 'data-release-origin' in attr)) {
+      check(
+        !('data-release-return-view' in attr || 'data-release-origin' in attr) &&
+          !/\/(?:echo-by-view|valve-interaction-explorer)(?:[/?#]|$)/.test(attr.href || ''),
+        path + ' links to a locked section',
+      );
+    }
     if (outside) continue;
     // Echo by View reveals the appropriate return links when its frame is selected.
     if (tag === 'a' && attr.href && (attr.href.includes('?fromview=') || 'data-release-origin' in attr))
@@ -315,6 +324,11 @@ if (existsSync(atlasFolder)) {
     check(allowedRoutes.has(candidate), 'Extra Atlas page outside the approved catalogue ' + candidate);
   }
 }
+if (MVP_LOCKED) {
+  const locked = HOME_SECTIONS.filter((s) => s.lifecycle === 'development').map((s) => s.key);
+  for (const key of [...locked, 'rehearsal-artwork'])
+    check(!existsSync(join(dist, key)), 'Locked MVP directory was emitted: ' + key);
+}
 page(home);
 page(analysis);
 check(reaches(directory, analysis), 'Atlas directory must link to the analysis hub');
@@ -337,6 +351,12 @@ for (const { code, route, href } of links) {
 }
 for (const { code, frame, route, viewRoute } of viewLinks) {
   assert.equal(byCode.get(code), route, 'Wrong acquisition route for ' + code);
+  // Keep the entire sealed collection of associations intact, even when its destination is withheld.
+  check(
+    viewRoute.startsWith('/echo-by-view/tte/' + frame.slice(0, 2) + '/?frame=' + frame + '&'),
+    code + ' invalid acquisition frame ' + frame,
+  );
+  if (MVP_LOCKED) continue;
   const target = viewRoute.split('?')[0];
   check(page(route).views.has(base + viewRoute), code + ' missing Echo by View link for ' + frame);
   check(
@@ -364,7 +384,9 @@ if (failures.length) {
       links.length +
       ' two-way reference relations and ' +
       viewLinks.length +
-      ' acquisition associations (' +
+      (MVP_LOCKED
+        ? ' acquisition associations retained offline with view routes locked ('
+        : ' acquisition associations (') +
       cache.size +
       ' pages).\n',
   );

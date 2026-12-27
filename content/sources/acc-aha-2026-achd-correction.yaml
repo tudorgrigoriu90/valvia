@@ -7,7 +7,7 @@ type: correction
 year: 2026
 status: current
 url: https://doi.org/10.1161/CIR.0000000000001432
-limitations: Draft evidence, source-specific reference only.
+limitations: Source-specific reference only.
 doi: 10.1161/CIR.0000000000001432
-reviewStatus: draft
+reviewStatus: reviewed
 corrects: acc-aha-2025-achd

@@ -3,6 +3,7 @@ interface Options {
   base: string;
   id?: string;
   focused?: boolean;
+  viewLinks?: boolean;
 }
 export function renderFigures(
   entry: Figures['entry'],

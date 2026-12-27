@@ -6,7 +6,8 @@ parent: paediatric-echocardiography
 order: 14
 population: paediatric
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-27'
 blocks:
   - id: strain-platform
     type: reference-note

@@ -12,6 +12,8 @@ function compareText(a, b) {
 const privateMarker =
   /data-(?:private-explorer|private-echo-view|private-view-return|candidate-figure|candidate-signal|candidate-frame|draft-acquisition-schematic|draft-colour-figure|draft-label-frame|draft-label-mode|geometry-editor|geometry-export-complete|reviewed-anatomy|authoring-queue|view-comparison|practice-highlight)/;
 const privateEntry = /^(?:PrivateValveExplorer|PrivateMeasurementReturn|ReviewedAnatomy|_\.\.\.record_|_\.\.\.view_)\./;
+const lockedEntry = /^(?:EducationalValveExplorer|ValveExplorer|ReleaseEchoView|ReleaseMeasurementPage)\./;
+const lockedMarker = /data-(?:valve-explorer|educational-explorer|release-frame|release-view|explorer-records)\b/;
 const privateRoute = /^(?:imaging-review|imaging-artwork|visual-standard-review)(?:\/|$)/;
 const rehearsalRoute = /^(?:echo-by-view\/tte|rehearsal-artwork)(?:\/|$)/;
 const rehearsalMarker = /data-release-/;
@@ -29,10 +31,11 @@ function walk(directory) {
  * A public reference to a private entry or route fails the build, rather than silently breaking it.
  * Called before CSP, search and service-worker generation.
  * @param {string} root
- * @param {boolean} [rehearsal] only the isolated local projection build
+ * @param {boolean} [rehearsal] allow an authorized projection
+ * @param {boolean} [locked] exclude MVP-inaccessible explorer and view bundles
  * @returns {string[]}
  */
-export function excludePrivateAssets(root, rehearsal = false) {
+export function excludePrivateAssets(root, rehearsal = false, locked = false) {
   if (!existsSync(root)) throw new Error('Production output missing');
   const files = walk(root);
   const local = (/** @type {string} */ f) => relative(root, f).split(sep).join('/');
@@ -48,6 +51,7 @@ export function excludePrivateAssets(root, rehearsal = false) {
   const seeds = new Set(
     assets.filter(
       (f) =>
+        (locked && (lockedEntry.test(local(f).split('/').at(-1) ?? '') || lockedMarker.test(texts.get(f) ?? ''))) ||
         privateEntry.test(local(f).split('/').at(-1) ?? '') ||
         privateMarker.test(texts.get(f) ?? '') ||
         (!rehearsal && rehearsalMarker.test(texts.get(f) ?? '')),
@@ -61,6 +65,8 @@ export function excludePrivateAssets(root, rehearsal = false) {
   const keep = new Set();
   for (const f of texts.keys()) {
     if (closure.has(f)) continue;
+    if (locked && lockedMarker.test(texts.get(f) ?? ''))
+      throw new Error('Locked section content in public output: ' + local(f));
     if (privateMarker.test(texts.get(f) ?? '') || (!rehearsal && rehearsalMarker.test(texts.get(f) ?? '')))
       throw new Error('Private review marker in public output: ' + local(f));
     for (const dep of references(f)) if (closure.has(dep)) keep.add(dep);

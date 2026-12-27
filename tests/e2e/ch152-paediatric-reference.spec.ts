@@ -23,7 +23,8 @@ for (const [path, id, terms] of cases) {
     const section = page.locator('#' + id);
     await expect(section).toBeVisible();
     for (const term of terms) await expect(section).toContainText(term);
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-27');
     await expect(section.locator('input')).toHaveCount(0);
   });
 }
@@ -69,6 +70,7 @@ test('index lists nine distinct reference destinations with exact method context
     const response = await page.goto(href);
     expect(response?.ok()).toBe(true);
     await expect(page.locator('#' + (href.split('#')[1] ?? 'missing'))).toBeVisible();
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
+    await expect(page.locator('.review-status')).toHaveText('Last reviewed: 2026-12-27');
   }
 });

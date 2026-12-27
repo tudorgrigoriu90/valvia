@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { getContent } from '../../site/lib/content';
 
 const CATALOGUE = 'prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/';
 
@@ -25,7 +26,13 @@ test('SME approval includes the amended clinical content', async ({ page }) => {
 });
 
 test('all sitemap pages serve and reviewed clinical pages retain approval', async ({ request, baseURL }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(90_000);
+  const { navigation } = getContent();
+  const topics = navigation.visibleNodes().filter((topic) => navigation.hasContent(topic.id));
+  const pending = new Map(topics.map((topic) => [navigation.urlPath(topic.id), topic]));
+  expect(pending.size).toBe(162);
+  expect(topics.filter((topic) => topic.lastReviewed === '2026-12-23')).toHaveLength(105);
+  expect(topics.filter((topic) => topic.lastReviewed === '2026-12-27')).toHaveLength(57);
   const robots = await (await request.get('robots.txt')).text();
   const sitemapUrl = /^Sitemap: (\S+)$/m.exec(robots)?.[1];
   if (!sitemapUrl) throw new Error('Missing sitemap');
@@ -39,15 +46,18 @@ test('all sitemap pages serve and reviewed clinical pages retain approval', asyn
         const response = await request.get(`${baseURL ?? ''}${loc.slice(root.length)}`);
         expect(response.status(), loc).toBe(200);
         const html = await response.text();
-        if (loc.includes('/transposition/')) expect(html, loc).toContain('Draft: not yet clinically reviewed');
-        if (
-          /Last reviewed: 2026-12-23|Supplemental study observations reviewed by SME/.test(html) &&
-          !loc.includes('/transposition/')
-        ) {
-          expect(html, loc).not.toMatch(/class="[^"]*\breview-status--draft\b[^"]*"/);
+        await response.dispose();
+        expect(html, loc).not.toMatch(/class="[^"]*\b(?:review-banner|review-status--draft)\b[^"]*"/);
+        const path = loc.slice(root.length);
+        const topic = pending.get(path);
+        if (topic) {
+          expect(topic.status, path).toBe('published');
+          expect(html, path).toContain('Last reviewed: ' + (topic.lastReviewed ?? 'missing'));
+          pending.delete(path);
         }
         expect(html, loc).toContain('not validated to direct individual care');
       }),
     );
   }
+  expect([...pending.keys()]).toEqual([]);
 });

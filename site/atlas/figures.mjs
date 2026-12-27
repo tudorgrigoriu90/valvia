@@ -99,9 +99,10 @@ function anatomy(view, index, ctx) {
   const classes = [!state.colour && 'vf-no-colour', !state.cursor && 'vf-no-cursor'].filter(Boolean).join(' ');
   const alt = view.title + ' / ' + view.note;
   const frame = view.frame;
-  const link = view.base
-    ? ''
-    : `<a href="${esc(base)}echo-by-view/tte/${frame.slice(0, 2)}/?frame=${frame}&amp;mode=measurement">Echo by View · ${frame}</a>`;
+  const link =
+    view.base || !ctx.viewLinks
+      ? ''
+      : `<a href="${esc(base)}echo-by-view/tte/${frame.slice(0, 2)}/?frame=${frame}&amp;mode=measurement">Echo by View · ${frame}</a>`;
   const kind = view.base ? 'Teaching schematic' : view.use ? 'Adapted teaching view' : 'Unscaled illustration';
   return `<figure>
     <div class="vf-window${state.wide ? ' vf-enlarged' : ''}"${state.wide ? ' tabindex="0"' : ''}>
@@ -212,7 +213,14 @@ function context(entry, images, options) {
   const base = rawBase.slice(0, end) + '/';
   if (!/^(?:\/(?!\/)|https?:\/\/)/.test(base)) throw new Error('Use an absolute site base');
   const id = String(options.id ?? ++instance).replace(/[^a-zA-Z0-9_-]/g, '-');
-  return { entry, images, state: initial(entry), prefix: 'vf-' + entry.code + '-' + id, base };
+  return {
+    entry,
+    images,
+    state: initial(entry),
+    prefix: 'vf-' + entry.code + '-' + id,
+    base,
+    viewLinks: options.viewLinks,
+  };
 }
 
 /** Initial static markup. Hide inactive controls when scripting is unavailable. */

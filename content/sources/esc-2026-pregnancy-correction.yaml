@@ -7,7 +7,7 @@ type: correction
 year: 2026
 status: current
 url: https://doi.org/10.1093/eurheartj/ehaf1011
-limitations: Draft evidence, source-specific reference only.
+limitations: Source-specific reference only.
 doi: 10.1093/eurheartj/ehaf1011
-reviewStatus: draft
+reviewStatus: reviewed
 corrects: esc-2025-pregnancy

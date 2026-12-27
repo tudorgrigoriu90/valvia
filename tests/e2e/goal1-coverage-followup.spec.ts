@@ -16,7 +16,7 @@ test('coverage badges agree between References and root headers', async ({ page 
     await page.keyboard.press('Enter');
     if (label) await expect(page.locator('.page-head [data-coverage-badge]')).toHaveText(label);
     else await expect(page.locator('.page-head [data-coverage-badge]')).toHaveCount(0);
-    await expect(page.locator('.review-banner')).toBeVisible();
+    await expect(page.locator('.review-banner')).toHaveCount(0);
     await page.goBack();
     await expect(card).toBeVisible();
   }
