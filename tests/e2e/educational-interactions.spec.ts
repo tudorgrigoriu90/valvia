@@ -1,8 +1,13 @@
+import { MVP_LOCKED } from '../../core/site/mvp';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { existsSync } from 'node:fs';
 import { allCataloguePairs } from '../../core/interactions/catalogue';
 const path = 'valve-interaction-explorer/';
+test.skip(
+  MVP_LOCKED,
+  'Interaction previews are checked in unlocked builds. Public route exclusions are checked in next-release-home.',
+);
 const live = existsSync('release/interaction-draft/publication.json');
 test.skip(!live, 'No explicitly released educational interaction projection');
 for (const pair of allCataloguePairs())

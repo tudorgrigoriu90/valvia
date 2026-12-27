@@ -2,7 +2,7 @@
 import { createHash, webcrypto } from 'node:crypto';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { atlasEntry, atlasFigures, atlasIndex, atlasPayloadDigest } from '../lib/tte-atlas';
-import { mountFigures } from '../atlas/figures.mjs';
+import { mountFigures, renderFigures } from '../atlas/figures.mjs';
 import { methodTargets, targetFor, type MethodTarget } from '../lib/method-targets';
 
 afterEach(() => {
@@ -118,6 +118,17 @@ test('unexpected active SVG markup fails closed even when a payload digest match
   expect(document.querySelector('[data-acquisition] script')).toBeNull();
 });
 
+test('Echo by View links require a published destination and leave the underlying drawing intact', () => {
+  const { entry, images } = atlasFigures('V08', '/valvia/');
+  const options = { base: '/valvia/', id: 'public' };
+  const closed = renderFigures(entry, images, options);
+  const open = renderFigures(entry, images, { ...options, viewLinks: true });
+  expect(open.acquisition).toContain('href="/valvia/echo-by-view/tte/');
+  expect(closed.acquisition).not.toContain('echo-by-view');
+  expect(closed.acquisition).toBe(open.acquisition.replace(/<a href="[^"]+">Echo by View[^<]+<\/a>/g, ''));
+  expect(closed.signal).toBe(open.signal);
+});
+
 // The immutable clinical payloads need to survive the strict dynamic rendering boundary.
 test('all approved non-template entries retain every initial figure through the checked DOM renderer', () => {
   let count = 0;
@@ -137,6 +148,7 @@ test('all approved non-template entries retain every initial figure through the 
       button?.click();
     }
     expect(art.querySelector('svg[role=img]'), row.code).not.toBeNull();
+    expect(art.querySelector('a[href*="echo-by-view"]'), row.code).toBeNull();
     dispose();
     count++;
   }

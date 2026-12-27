@@ -1,4 +1,5 @@
 ---
+import { MVP_LOCKED } from '../../core/site/mvp';
 import { isEducationalInteractionRelease } from '../lib/educational-interactions';
 /** A topic page (TS-04.2.2, TS-04.7.2): category or leaf with its blocks. */
 import type { LoadedTopic } from '../../core/content/types';
@@ -309,7 +310,7 @@ const reference = {
       <p class="society-empty" data-society-empty={group}>
         No {SOCIETY_LABELS[group]} content on this page.{' '}
         {blocks.some((b) => b.type === 'reference-note' || b.type === 'reference-table')
-          ? 'Draft reference sections are available under All sources.'
+          ? 'Reference sections are available under All sources.'
           : 'Choose All to see other source sections.'}{' '}
         <button type="button" data-society-choice="all">
           Show all
@@ -497,7 +498,7 @@ const reference = {
         </section>
       );
     })}
-    {topic.id === 'multiple-and-mixed-valve-disease' && (
+    {!MVP_LOCKED && topic.id === 'multiple-and-mixed-valve-disease' && (
       <nav class="see-also" aria-label="Related development feature" data-pagefind-ignore>
         <h2>Valve Interaction Explorer</h2>
         <p>

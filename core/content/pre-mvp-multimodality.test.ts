@@ -120,8 +120,9 @@ describe('Pre-MVP multimodality safety and source boundaries', () => {
       expect(v.caveats?.join(' ')).toContain('exactly 10 mm fits neither printed band');
     }
   });
-  it('records unaffected clinical approvals and renewed draft transposition', () => {
-    expect(topic('transposition').status).toBe('draft');
+  it('records the fresh transposition review and preserves unaffected approvals', () => {
+    expect(topic('transposition').status).toBe('published');
+    expect(topic('transposition').lastReviewed).toBe('2026-12-27');
     for (const id of [
       'left-ventricular-assist-devices',
       'hcm-sudden-death-risk-markers',

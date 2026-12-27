@@ -1,13 +1,14 @@
 ---
-import { atlasEntries } from '../lib/measurements';
-import { atlasPath } from '../lib/measurements';
+import { atlasEntries, atlasPath } from '../lib/measurements';
+import { approvedAtlas, atlasIndex } from '../lib/tte-atlas';
 import { contentStatus } from '../../core/view/status';
 import Base from '../layouts/Base.astro';
 import TableScroll from '../components/TableScroll.astro';
 import { getContent } from '../lib/content';
 
 const { navigation } = getContent();
-const measurements = atlasEntries();
+const approved = approvedAtlas();
+const measurements = approved ? [] : atlasEntries();
 const reviewedMethods = measurements.filter(({ method }) => method.review.status === 'approved').length;
 const { categories, totals } = contentStatus(navigation);
 const percent = (part: number, whole: number): string =>
@@ -20,6 +21,12 @@ const percent = (part: number, whole: number): string =>
     {totals.populated} of {totals.leaves} topics have content ({percent(totals.populated, totals.leaves)}).
     {totals.published} reviewed, {totals.inReview} in review, {totals.draft} draft.
   </p>
+  {approved && (
+    <p>
+      The <a href={atlasPath(import.meta.env.BASE_URL)}>Measurement Atlas</a> contains {atlasIndex().length} clinically
+      reviewed TTE articles, counted separately from the reference topics.
+    </p>
+  )}
   {measurements.length > 0 && (
     <p>
       <a href={atlasPath(import.meta.env.BASE_URL)}>Measurement Atlas</a>: {reviewedMethods} clinically reviewed,{' '}

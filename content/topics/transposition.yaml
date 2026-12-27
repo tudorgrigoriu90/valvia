@@ -6,7 +6,7 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 9
 population: both
 wave: W2
-status: draft
+status: published
 synonyms:
   - TGA
   - ASO arterial switch
@@ -17,7 +17,7 @@ synonyms:
   - ccTGA
   - double discordance
   - Rastelli
-lastReviewed: '2026-12-23'
+lastReviewed: '2026-12-27'
 seeAlso: [congenital-residual-lesions, achd-systemic-right-ventricle, achd-arterial-switch-rastelli]
 blocks:
   - id: after-arterial-switch

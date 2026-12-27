@@ -7,7 +7,8 @@ parent: paediatric-echocardiography
 order: 1
 population: paediatric
 wave: W2
-status: draft
+status: published
+lastReviewed: '2026-12-27'
 synonyms:
   - Children LVEDD
   - LV end-diastolic diameter

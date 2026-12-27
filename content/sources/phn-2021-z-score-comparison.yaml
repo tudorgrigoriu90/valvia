@@ -7,6 +7,6 @@ type: observational-study
 year: 2021
 status: current
 url: https://doi.org/10.1016/j.echo.2020.09.019
-limitations: Draft evidence, source-specific reference only.
+limitations: Source-specific reference only.
 doi: 10.1016/j.echo.2020.09.019
-reviewStatus: draft
+reviewStatus: reviewed

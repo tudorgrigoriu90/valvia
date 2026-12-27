@@ -84,7 +84,10 @@ export type SourceDocument = {
    * Evidence-specific limitations, displayed for supplemental prosthetic studies; not society recommendations.
    */
   limitations?: string;
-  reviewStatus?: 'draft';
+  /**
+   * Review of the displayed static reference evidence only. This does not imply society endorsement or permission to use a source in clinical rules.
+   */
+  reviewStatus?: 'draft' | 'reviewed';
   /**
    * Stable identifier: lowercase kebab-case, never changed or reused (ADR 0003).
    */

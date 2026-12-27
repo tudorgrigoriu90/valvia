@@ -153,8 +153,8 @@ describe('B15/B16: mixed valve disease and ASD anatomy boundaries', () => {
         expect(row.caveats?.join(' ')).toContain('normal pulmonary venous connections');
         expect(row.value).toBe(5);
       }
-      // The expanded congenital ASD leaf requires renewed specialist review; the unchanged TEE page retains approval.
-      expect(t.status).toBe(slug === 'atrial-septal-defect' ? 'draft' : 'published');
+      expect(t.status).toBe('published');
+      expect(t.lastReviewed).toBe(slug === 'atrial-septal-defect' ? '2026-12-27' : '2026-12-23');
     }
   });
 });

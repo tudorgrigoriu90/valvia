@@ -6,11 +6,11 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 6
 population: both
 wave: W2
-status: draft
+status: published
 synonyms:
   - CoA
   - recoarctation
-lastReviewed: '2026-12-23'
+lastReviewed: '2026-12-27'
 seeAlso: [congenital-residual-lesions, achd-coarctation]
 blocks:
   - id: coarctation-points

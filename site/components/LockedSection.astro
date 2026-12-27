@@ -1,0 +1,134 @@
+---
+import type { HOME_SECTIONS } from '../../core/site/home-registry';
+import CategoryIcon from './CategoryIcon.astro';
+
+interface Props {
+  section: Extract<(typeof HOME_SECTIONS)[number], { lifecycle: 'development' }>;
+}
+const { section } = Astro.props;
+---
+
+<section data-locked-section={section.key} class="locked-section" data-pagefind-ignore="all">
+  <span class="locked-icon" aria-hidden="true">
+    <CategoryIcon id={section.key} />
+  </span>
+  <h2 id={section.key + '-heading'}>{section.title}</h2>
+  <span class="construction-tape">
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="14"
+      height="14"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+    >
+      <rect x="3.5" y="8.5" width="13" height="9.5" rx="1.75" />
+      <path d="M6 8.5V6a4 4 0 0 1 8 0v2.5M10 12.5V14" />
+    </svg>
+    Under construction
+  </span>
+</section>
+<style>
+  .locked-section {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.45rem 0.95rem;
+    padding: 1.12rem 0.4rem 1.12rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+  .locked-section h2 {
+    color: inherit;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 580;
+    overflow-wrap: anywhere;
+  }
+  .locked-icon {
+    display: flex;
+    justify-content: center;
+    color: inherit;
+  }
+  .locked-icon :global(svg) {
+    width: 1.85rem;
+    height: auto;
+  }
+  .construction-tape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 0.36rem;
+    color: #242311;
+    background: #ffda56;
+    font-size: 0.6875rem;
+    font-weight: 780;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    padding: 0.38rem 2.45rem;
+    text-align: center;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    border-block: 1px solid #dcb434;
+    transform: rotate(-1.5deg);
+  }
+  .construction-tape svg {
+    flex-shrink: 0;
+  }
+  .construction-tape::before,
+  .construction-tape::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 1.9rem;
+    background: repeating-linear-gradient(-60deg, transparent 0 0.32rem, #312f21 0.32rem 0.62rem);
+  }
+  .construction-tape::before {
+    left: 0;
+  }
+  .construction-tape::after {
+    right: 0;
+  }
+  @media (max-width: 38rem) {
+    .locked-section {
+      grid-template-columns: 1.65rem minmax(0, 1fr);
+      gap: 0.55rem 0.65rem;
+      padding-block: 0.9rem;
+    }
+    .locked-section h2 {
+      font-size: 1.0625rem;
+    }
+    .locked-icon :global(svg) {
+      width: 1.6rem;
+    }
+    .construction-tape {
+      grid-column: 2;
+      font-size: 0.625rem;
+      padding: 0.25rem 1.9rem;
+      transform: rotate(-1deg);
+    }
+    .construction-tape::before,
+    .construction-tape::after {
+      width: 1.45rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .construction-tape {
+      border: 1px solid CanvasText;
+      transform: none;
+    }
+  }
+  @media print {
+    .locked-section {
+      display: none;
+    }
+  }
+</style>

@@ -1,3 +1,4 @@
+import { MVP_LOCKED } from '../../core/site/mvp';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { approvedAtlas } from '../../site/lib/tte-atlas';
@@ -194,11 +195,12 @@ test.describe('failed Home search recovery', () => {
 test('original nummulites flank titles on the left, with distinct pictograms on the right', async ({ page }) => {
   await page.goto('./');
   const headings = page.locator('[data-home-section] > summary > .home-section__heading');
-  await expect(headings).toHaveCount(10);
-  await expect(headings.locator('.home-section__marker > .home-marker[aria-hidden=true]')).toHaveCount(10);
+  const count = MVP_LOCKED ? 3 : 10;
+  await expect(headings).toHaveCount(count);
+  await expect(headings.locator('.home-section__marker > .home-marker[aria-hidden=true]')).toHaveCount(count);
   const icons = headings.locator('.home-section__pictogram > .category-icon[aria-hidden=true]');
-  await expect(icons).toHaveCount(10);
-  expect(new Set(await icons.evaluateAll((nodes) => nodes.map((node) => node.innerHTML))).size).toBe(10);
+  await expect(icons).toHaveCount(count);
+  expect(new Set(await icons.evaluateAll((nodes) => nodes.map((node) => node.innerHTML))).size).toBe(count);
 
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -250,5 +252,5 @@ test('approved Atlas opens both hubs and finds an expansion article by code', as
   const hit = atlas.locator('[data-atlas-search-results] [data-atlas-row=prosthetic-tr-colour] a');
   await expect(hit).toBeVisible();
   await expect(hit).toHaveAttribute('href', /measurement-atlas\/prosthetic-tr-colour\/$/);
-  await expect(page.locator('[data-home-section=echo-by-view] a[href$="/echo-by-view/"]')).toHaveCount(1);
+  await expect(page.locator('a[href$="/echo-by-view/"]')).toHaveCount(MVP_LOCKED ? 0 : 1);
 });

@@ -6,7 +6,7 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 7
 population: both
 wave: W2
-status: draft
+status: published
 synonyms:
   - TOF
   - Fallot
@@ -16,7 +16,7 @@ synonyms:
   - pulmonary valve replacement
   - RVOT
   - RVOTO
-lastReviewed: '2026-12-23'
+lastReviewed: '2026-12-27'
 seeAlso: [congenital-residual-lesions, achd-repaired-tof-conduits]
 blocks:
   - id: rvot-obstruction

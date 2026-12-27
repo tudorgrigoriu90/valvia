@@ -6,12 +6,12 @@ parent: congenital-heart-disease-paediatric-and-adult
 order: 2
 population: both
 wave: W2
-status: draft
+status: published
 synonyms:
   - ASD
   - ASO atrial septal occluder
   - atrial septal occluder
-lastReviewed: '2026-12-23'
+lastReviewed: '2026-12-27'
 seeAlso: [congenital-residual-lesions, achd-asd-papvc]
 blocks:
   - id: anatomy-before-rims

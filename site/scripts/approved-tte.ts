@@ -74,7 +74,11 @@ if (root && slot && payload) {
   void fetchFigures(payload, root.dataset.atlasCode, slot.dataset.payloadSha)
     .then(({ entry, images }) => {
       const choice = selected ? selectFigures(entry, selected) : entry;
-      mountFigures(root, choice, images, { base: import.meta.env.BASE_URL, focused: !!selected });
+      mountFigures(root, choice, images, {
+        base: import.meta.env.BASE_URL,
+        focused: !!selected,
+        viewLinks: !!root.querySelector('[data-release-origin]'),
+      });
       for (const plate of root.querySelectorAll<HTMLElement>('.plate')) plate.classList.remove('loading-method');
       const from = params.getAll('fromview');
       if (!selected && from.length === 1) {

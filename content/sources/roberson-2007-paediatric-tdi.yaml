@@ -7,5 +7,5 @@ year: 2007
 status: current
 url: https://doi.org/10.1016/j.echo.2007.02.023
 doi: 10.1016/j.echo.2007.02.023
-reviewStatus: draft
+reviewStatus: reviewed
 limitations: Site-specific reference functions held pending full source tables, predictors, units, interpolation and worked examples.

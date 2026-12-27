@@ -1,11 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
-import ValveExplorer from '../components/ValveExplorer.astro';
-import EducationalValveExplorer from '../components/EducationalValveExplorer.astro';
-import { educationalInteractions } from '../lib/educational-interactions';
-import PrivateValveExplorer from '../components/PrivateValveExplorer.astro';
-import { isPrivateImaging } from '../lib/private-imaging';
-import { withBase } from '../../core/site/base-path';
+import { MVP_LOCKED } from '../../../core/site/mvp';
+import Base from '../../layouts/Base.astro';
+import ValveExplorer from '../../components/ValveExplorer.astro';
+import EducationalValveExplorer from '../../components/EducationalValveExplorer.astro';
+import { educationalInteractions } from '../../lib/educational-interactions';
+import PrivateValveExplorer from '../../components/PrivateValveExplorer.astro';
+import { isPrivateImaging } from '../../lib/private-imaging';
+import { withBase } from '../../../core/site/base-path';
+
+export function getStaticPaths() {
+  return MVP_LOCKED ? [] : [{ params: { path: undefined } }];
+}
 const educational = educationalInteractions();
 ---
 
