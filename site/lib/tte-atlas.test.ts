@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, test } from 'vitest';
 import {
   atlasIndex,
@@ -6,6 +7,7 @@ import {
   atlasNavigation,
   atlasViews,
   atlasFigures,
+  atlasPayloadDigest,
   atlasAsset,
   approvedAtlas,
 } from './tte-atlas';
@@ -74,4 +76,21 @@ test('public assets serve only the approved catalogue and keep template and JSON
     if (file === 'V21.json') expect(await response.json()).toMatchObject({ entry: { code: 'V21' } });
     else expect((await response.arrayBuffer()).byteLength).toBeGreaterThan(100);
   }
+});
+
+test('generated payload digests identify the exact bytes for each supported base', () => {
+  for (const base of ['/', '/nested/']) {
+    for (const row of atlasIndex()) {
+      if (atlasEntry(row.code).template) continue;
+      const payload = atlasAsset(row.code + '.json', base);
+      if (typeof payload !== 'string') throw new Error('Missing JSON payload');
+      expect(atlasPayloadDigest(atlasFigures(row.code, base))).toBe(createHash('sha256').update(payload).digest('hex'));
+    }
+  }
+});
+
+test('sealed specialised layouts keep accessible scroll regions and never emit empty display declarations', () => {
+  expect(String(atlasAsset('M06.html'))).toContain('class="plot" role="region" tabindex="0"');
+  expect(String(atlasAsset('M05.html'))).toContain('class="chart" role="region" tabindex="0"');
+  expect(String(atlasAsset('M10.html'))).not.toMatch(/display:\s*[;}"]/);
 });

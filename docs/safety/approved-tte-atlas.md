@@ -35,3 +35,9 @@ The standard public build now ends with `node pipeline/measurements/check-tte.mj
 The first root build contains 1,619 service-worker URLs with approximately 93.8 MB of uncompressed precache input, up from 935 URLs and 49.3 MB. This is a storage and first-install cost. Verify a device with limited available storage and a slow connection. Keep media and controls available offline. Do not silently drop parts of the Atlas when installation fails.
 
 Deploy only after the branch passes the repository's checks and the owner authorizes a live release. Keep a complete previous build with its matching service worker. For rollback, restore both together and verify the prior cache activates. Do not combine old article HTML with new figures or reverse individual clinical changes separately.
+
+## Interactive rendering integrity
+
+The page carries the SHA-256 of its exact generated interactive JSON, including the hosting base. The browser verifies those bytes before decoding any clinical figure payload and accepts only the renderer's explicit HTML/SVG element, attribute, and same-origin artwork/route vocabulary. Both output slots are validated before replacing the initial static figure. A changed or unavailable payload preserves the approved initial display; the warning is an operational reload notice, not a change to clinical review status.
+
+The sealed specialised HTML files are immutable review inputs rather than standalone production documents. The projection deliberately removes the empty display declaration in the original GLS template and extracts the controller under the site's CSP. Inflow and TAPSE scroll containers retain keyboard focus and are explicitly exposed as named regions in the projection. These technical transformations preserve the reviewed drawing bytes. Tests verify the emitted markup, not a modification to the sealed inputs.

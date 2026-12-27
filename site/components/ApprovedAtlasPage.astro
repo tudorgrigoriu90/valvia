@@ -4,7 +4,7 @@ import ApprovedAtlasBrowser from './ApprovedAtlasBrowser.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
 import AtlasIcon from './AtlasIcon.astro';
 import { withBase } from '../../core/site/base-path';
-import { atlasIndex, atlasEntry, atlasViews, atlasFigures } from '../lib/tte-atlas';
+import { atlasIndex, atlasEntry, atlasViews, atlasFigures, atlasPayloadDigest } from '../lib/tte-atlas';
 import { renderFigures } from '../atlas/figures.mjs';
 import '../atlas/figures.css';
 interface Props {
@@ -161,6 +161,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
                 class="plate"
                 data-acquisition
                 data-payload={url('atlas-assets/' + e.code + '.json')}
+                data-payload-sha={data && atlasPayloadDigest(data)}
                 data-pagefind-ignore
                 set:html={figures.acquisition}
               />

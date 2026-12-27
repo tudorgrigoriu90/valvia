@@ -200,6 +200,11 @@ function templateDocument(code: string) {
       '</body></html>';
   const html = full
     .replace(strainScript, '<script src="./strain.js"></script>')
+    // These are keyboard-scrollable chart containers, not extra tab stops on decorative artwork.
+    .replace(
+      /<div class="(plot|chart)" tabindex="0" aria-label=/g,
+      '<div class="$1" role="region" tabindex="0" aria-label=',
+    )
     .replace(/ style="([^"]*)"/g, (_, style: string) => {
       if (style === 'display:') return '';
       const key = 't' + String(rules.length);
@@ -215,6 +220,10 @@ function templateDocument(code: string) {
     )
     .replace('</head>', '<style>' + rules.join('') + '</style></head>')
     .replace('<body>', '<body data-pagefind-ignore="all">');
+}
+/** The browser verifies the exact generated JSON against this page-bound digest before using it. */
+export function atlasPayloadDigest(figures: Figures): string {
+  return sha(Buffer.from(JSON.stringify(figures)));
 }
 export function atlasAsset(file: string, base = '/') {
   if (current().assets.has(file)) return new Uint8Array(read('data/assets/' + file));

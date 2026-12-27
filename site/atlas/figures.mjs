@@ -205,7 +205,10 @@ function recording(ctx) {
 
 let instance = 0;
 function context(entry, images, options) {
-  const base = (options.base || '/').replace(/\/+$/, '') + '/';
+  const rawBase = options.base || '/';
+  let end = rawBase.length;
+  while (rawBase[end - 1] === '/') end--;
+  const base = rawBase.slice(0, end) + '/';
   if (!/^(?:\/(?!\/)|https?:\/\/)/.test(base)) throw new Error('Use an absolute site base');
   const id = String(options.id ?? ++instance).replace(/[^a-zA-Z0-9_-]/g, '-');
   return { entry, images, state: initial(entry), prefix: 'vf-' + entry.code + '-' + id, base };
@@ -215,6 +218,130 @@ function context(entry, images, options) {
 export function renderFigures(entry, images, options = {}) {
   const ctx = context(entry, images, options);
   return { acquisition: acquisition(ctx), signal: recording(ctx) };
+}
+
+// Only the approved renderer vocabulary may enter the active document. The fetched payload
+// is independently digest-checked; this boundary rejects unexpected markup rather than silently
+// stripping geometry or labels from any drawing. No HTML insertion sink is used.
+const htmlTags = new Set([
+  'div',
+  'h2',
+  'h3',
+  'button',
+  'strong',
+  'span',
+  'p',
+  'small',
+  'figure',
+  'figcaption',
+  'a',
+  'b',
+]);
+const svgTags = new Set([
+  'svg',
+  'title',
+  'path',
+  'ellipse',
+  'text',
+  'rect',
+  'g',
+  'circle',
+  'image',
+  'stop',
+  'linearGradient',
+  'defs',
+  'clipPath',
+  'tspan',
+]);
+const commonAttrs = new Set([
+  'class',
+  'role',
+  'aria-label',
+  'aria-pressed',
+  'data-vf',
+  'data-option',
+  'type',
+  'tabindex',
+]);
+const svgAttrs = new Set([
+  'xmlns',
+  'xmlns:xlink',
+  'viewBox',
+  'preserveAspectRatio',
+  'fill',
+  'stroke',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'transform',
+  'clip-path',
+  'id',
+  'opacity',
+  'd',
+  'stroke-width',
+  'stroke-dasharray',
+  'fill-opacity',
+  'stroke-opacity',
+  'data-seg',
+  'x',
+  'y',
+  'width',
+  'height',
+  'rx',
+  'ry',
+  'cx',
+  'cy',
+  'r',
+  'text-anchor',
+  'font-family',
+  'font-size',
+  'font-weight',
+  'x1',
+  'x2',
+  'y1',
+  'y2',
+  'offset',
+  'stop-color',
+]);
+function safeAtlasUrl(value, base, image, doc) {
+  const local = new URL(base, doc.URL);
+  const target = new URL(value, local);
+  if (target.origin !== new URL(doc.URL).origin || !target.pathname.startsWith(local.pathname)) return false;
+  const path = target.pathname.slice(local.pathname.length);
+  if (image) return /^atlas-assets\/[0-9a-f]{64}\.(?:svg|png)$/.test(path) && !target.search && !target.hash;
+  return (
+    /^echo-by-view\/tte\/\d{2}\/$/.test(path) &&
+    !target.hash &&
+    [...target.searchParams.keys()].every((key) => key === 'frame' || key === 'mode')
+  );
+}
+function checkedFragment(markup, base, doc) {
+  if (!doc.defaultView) throw new Error('Missing Atlas document');
+  const parsed = new doc.defaultView.DOMParser().parseFromString(markup, 'text/html');
+  if (parsed.head.children.length) throw new Error('Unexpected Atlas document markup');
+  for (const element of parsed.body.querySelectorAll('*')) {
+    const vector = element.namespaceURI === 'http://www.w3.org/2000/svg';
+    if (
+      !(vector ? svgTags : htmlTags).has(element.localName) ||
+      (!vector && element.namespaceURI !== 'http://www.w3.org/1999/xhtml')
+    )
+      throw new Error('Unexpected Atlas element');
+    for (const attribute of element.attributes) {
+      const name = attribute.name,
+        value = attribute.value;
+      if (name === 'href' || name === 'xlink:href') {
+        const image = vector && element.localName === 'image';
+        if ((!image && (vector || element.localName !== 'a')) || !safeAtlasUrl(value, base, image, doc))
+          throw new Error('Unexpected Atlas URL');
+        continue;
+      }
+      if (!commonAttrs.has(name) && !(vector && svgAttrs.has(name))) throw new Error('Unexpected Atlas attribute');
+      if (/url\s*\(/i.test(value) && !/^url\(#[a-zA-Z0-9_.-]+\)$/.test(value))
+        throw new Error('Unexpected Atlas paint reference');
+    }
+  }
+  const fragment = doc.createDocumentFragment();
+  for (const child of parsed.body.childNodes) fragment.append(doc.importNode(child, true));
+  return fragment;
 }
 
 const mounted = new WeakMap();
@@ -227,9 +354,17 @@ export function mountFigures(root, entry, images, options = {}) {
   mounted.get(root)?.();
   const ctx = context(entry, images, options);
   function draw(key) {
-    if (!['panel', 'signal', 'large'].includes(key)) art.innerHTML = acquisition(ctx);
-    if (signal && (!key || ['view', 'shadow', 'panel', 'signal', 'large'].includes(key))) {
-      signal.innerHTML = recording(ctx);
+    const nextArt = !['panel', 'signal', 'large'].includes(key)
+      ? checkedFragment(acquisition(ctx), ctx.base, root.ownerDocument)
+      : null;
+    const nextSignal =
+      signal && (!key || ['view', 'shadow', 'panel', 'signal', 'large'].includes(key))
+        ? checkedFragment(recording(ctx), ctx.base, root.ownerDocument)
+        : null;
+    // Validate both slots before changing either one.
+    if (nextArt) art.replaceChildren(nextArt);
+    if (signal && nextSignal) {
+      signal.replaceChildren(nextSignal);
       signal.hidden = !entry.panels?.length;
     }
   }

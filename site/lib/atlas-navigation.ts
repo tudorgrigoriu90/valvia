@@ -170,9 +170,11 @@ export interface AtlasNavigation {
     aliases: readonly string[];
   }[];
 }
+const defaultNavigation: AtlasNavigation = { categories, seed };
+
 export function navigationEntries(
   visible: readonly VisibleAtlasEntry[],
-  navigation: AtlasNavigation = { categories, seed },
+  navigation: AtlasNavigation = defaultNavigation,
 ): BrowseEntry[] {
   const members = new Map(navigation.seed.map((record) => [record.methodId, record]));
   if (members.size !== navigation.seed.length) throw new Error('Duplicate Atlas navigation key');

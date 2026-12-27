@@ -3,6 +3,7 @@
 // Handles well-formed generated HTML, not arbitrary malformed documents or runtime DOM changes.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import assert from 'node:assert/strict';
 
@@ -25,13 +26,15 @@ assert(
   /^https?:$/.test(origin.protocol) && origin.href === origin.origin + '/',
   'Use a bare site origin, without a path',
 );
-const base = values.base.replace(/\/+$/, '');
+let baseEnd = values.base.length;
+while (values.base[baseEnd - 1] === '/') baseEnd--;
+const base = values.base.slice(0, baseEnd);
 assert(/^([/][\w.-]+)*$/.test(base) && !base.split('/').some((s) => s === '.' || s === '..'), 'Invalid --base');
 const home = '/',
   directory = '/measurement-atlas/',
   analysis = directory + 'analysis/';
-const root = resolve(positionals[0]);
-const dist = existsSync(join(root, directory, 'index.html')) ? root : join(root, base);
+const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
+assert.equal(resolve(positionals[0]), resolve(dist), 'Check only the repository production output directory');
 const read = (name) =>
   JSON.parse(readFileSync(new URL('../../release/tte-atlas/data/' + name + '.json', import.meta.url), 'utf8'));
 const atlas = read('index'),
@@ -52,7 +55,7 @@ const chars = { amp: '&', lt: '<', gt: '>', apos: "'", quot: '"', nbsp: ' ', col
 const decode = (s) =>
   s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (whole, entity) => {
     if (entity[0] !== '#') return chars[entity.toLowerCase()] ?? whole;
-    const n = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));
+    const n = entity[1].toLowerCase() === 'x' ? Number.parseInt(entity.slice(2), 16) : Number(entity.slice(1));
     return n <= 0x10ffff ? String.fromCodePoint(n) : whole;
   });
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
@@ -61,6 +64,39 @@ const stale =
   /\b(?:drafts?|unreviewed|not (?:yet )?(?:clinically |SME[- ])?(?:reviewed|approved|validated)|awaiting (?:clinical |SME )?(?:review|approval)|pending (?:expert |clinical |SME )?(?:review|approval)|(?:analysis|atlas|measurement|signal) previews?|preview only|analysis[- ]only|educational preview|staged method families|private (?:method|imaging) authoring|incomplete acquisition methods|under development)\b/i;
 const controls =
   /\b(?:approve (?:& next|V21|this entry)|request changes|next pending|export review|import JSON|proposed convention|previous notes|revised entries|review V21|revision list|round [123] version|opening the atlas)\b/i;
+/** Tokenize generated HTML in one forward scan, respecting quoted attribute values. */
+function* htmlTokens(html) {
+  let cursor = 0;
+  while (cursor < html.length) {
+    if (html[cursor] !== '<') {
+      const next = html.indexOf('<', cursor);
+      const end = next < 0 ? html.length : next;
+      yield html.slice(cursor, end);
+      cursor = end;
+      continue;
+    }
+    if (!/^<\/?[a-zA-Z]/.test(html.slice(cursor, cursor + 3))) {
+      // Ignore document declarations, or a lone angle bracket.
+      if (html.startsWith('<!', cursor)) {
+        const end = html.indexOf('>', cursor + 2);
+        cursor = end < 0 ? html.length : end + 1;
+      } else cursor++;
+      continue;
+    }
+    let quote = '';
+    let end = cursor + 1;
+    for (; end < html.length; end++) {
+      const char = html[end];
+      if (quote) {
+        if (char === quote) quote = '';
+      } else if (char === '"' || char === "'") quote = char;
+      else if (char === '>') break;
+    }
+    if (end === html.length) throw new Error('Unterminated generated HTML tag');
+    yield html.slice(cursor, end + 1);
+    cursor = end + 1;
+  }
+}
 function inspect(html, path) {
   const isAtlas = path.startsWith(directory),
     isHome = path === home;
@@ -80,7 +116,7 @@ function inspect(html, path) {
   const clean = html.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   const expectMain = /<main\b/i.test(clean);
   // Respect quoted attributes, e.g. serialized data-atlas-data and inline SVG.
-  for (const [token] of clean.matchAll(/<\/?[a-zA-Z][\w:-]*(?:[^"'<>]|"[^"]*"|'[^']*')*>|[^<]+/g)) {
+  for (const token of htmlTokens(clean)) {
     const parent = stack.at(-1);
     const match = /^<(\/?)([\w:-]+)/.exec(token);
     if (!match) {
@@ -207,7 +243,7 @@ function inspect(html, path) {
     check(!reviewer && !controls.test(text), path + ' exposes review controls');
     if (isHome) {
       check(homeLink, 'Home has no static Atlas link');
-      const outside = clean.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+      const outside = normal([...htmlTokens(clean)].filter((token) => !token.startsWith('<')));
       check(
         !/(?:measurement atlas|signal analysis)(?: is| remains)?(?: an?)? (?:unreviewed|(?:educational )?previews?|draft|not (?:yet )?clinically reviewed)\b/i.test(
           outside,

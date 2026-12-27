@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
+import { createHash, webcrypto } from 'node:crypto';
 import { afterEach, expect, test, vi } from 'vitest';
-import { atlasFigures } from '../lib/tte-atlas';
+import { atlasEntry, atlasFigures, atlasIndex } from '../lib/tte-atlas';
+import { mountFigures } from '../atlas/figures.mjs';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -9,10 +11,14 @@ afterEach(() => {
   vi.resetModules();
 });
 
-async function start(query: string, data: unknown, status = 200) {
+async function start(query: string, data: unknown, status = 200, approved: unknown = data) {
   history.replaceState(null, '', '/measurement-atlas/mitral-lvot-vti/' + query);
   document.body.innerHTML =
     '<main data-atlas-code="V08"><section data-acquisition data-payload="/atlas-assets/V08.json">Static image</section><section data-signal></section></main>';
+  const slot = document.querySelector<HTMLElement>('[data-payload]');
+  if (!slot) throw new Error('Missing fixture');
+  slot.dataset.payloadSha = createHash('sha256').update(JSON.stringify(approved)).digest('hex');
+  vi.stubGlobal('crypto', webcrypto);
   const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(data), { status }));
   vi.stubGlobal('fetch', fetcher);
   await import('./approved-tte');
@@ -83,3 +89,55 @@ test('special layouts resize and follow only local targets without rerunning obs
   expect(child.querySelector('details')?.open).toBe(true);
   expect(scroll).toHaveBeenCalledTimes(1);
 });
+
+test('a same-code payload with altered review bytes cannot replace the original figure', async () => {
+  const data = atlasFigures('V08', '/');
+  const changed = structuredClone(data);
+  const first = changed.entry.art[0];
+  if (!first) throw new Error('Missing fixture figure');
+  first.title = 'Altered title';
+  await start('', changed, 200, data);
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('Showing the initial illustration');
+  });
+  expect(document.body.textContent).toContain('Static image');
+  expect(document.body.textContent).not.toContain('Altered title');
+});
+
+test('unexpected active SVG markup fails closed even when a payload digest matches', async () => {
+  const data = atlasFigures('V08', '/');
+  const first = data.entry.art[0];
+  if (!first) throw new Error('Missing fixture figure');
+  Object.assign(first, { base: '<svg><script>alert(1)</script></svg>' });
+  await start('', data);
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('Showing the initial illustration');
+  });
+  expect(document.body.textContent).toContain('Static image');
+  expect(document.querySelector('[data-acquisition] script')).toBeNull();
+});
+
+// The immutable clinical payloads need to survive the strict dynamic rendering boundary.
+test('all approved non-template entries retain every initial figure through the checked DOM renderer', () => {
+  let count = 0;
+  for (const row of atlasIndex()) {
+    if (atlasEntry(row.code, '/').template) continue;
+    const { entry, images } = atlasFigures(row.code, '/');
+    const root = document.createElement('article');
+    const art = document.createElement('section');
+    art.dataset.acquisition = '';
+    const signal = document.createElement('section');
+    signal.dataset.signal = '';
+    root.append(art, signal);
+    const dispose = mountFigures(root, entry, images, { base: '/', id: 'checked' });
+    expect(art.querySelector('svg[role=img]'), row.code).not.toBeNull();
+    for (const key of ['view', 'layer', 'panel', 'signal', 'shadow', 'wide', 'large']) {
+      const button = root.querySelector<HTMLButtonElement>('[data-vf="' + key + '"][aria-pressed=false]');
+      button?.click();
+    }
+    expect(art.querySelector('svg[role=img]'), row.code).not.toBeNull();
+    dispose();
+    count++;
+  }
+  expect(count).toBe(157);
+}, 90_000);

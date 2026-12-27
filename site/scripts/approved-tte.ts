@@ -8,7 +8,13 @@ if (root && slot && payload) {
   void fetch(payload)
     .then(async (response) => {
       if (!response.ok) throw new Error('Missing Atlas illustration');
-      const { entry, images } = (await response.json()) as Figures;
+      const bytes = await response.arrayBuffer();
+      const expected = slot.dataset.payloadSha;
+      if (!expected) throw new Error('Missing Atlas payload integrity check');
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const actual = Array.from(hash, (byte) => byte.toString(16).padStart(2, '0')).join('');
+      if (actual !== expected) throw new Error('Atlas illustration integrity mismatch');
+      const { entry, images } = JSON.parse(new TextDecoder().decode(bytes)) as Figures;
       if (entry.code !== root.dataset.atlasCode) throw new Error('Atlas illustration mismatch');
       mountFigures(root, entry, images, { base: import.meta.env.BASE_URL });
       const from = new URLSearchParams(location.search).getAll('fromview');
