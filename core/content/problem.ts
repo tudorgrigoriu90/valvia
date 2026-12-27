@@ -14,7 +14,8 @@ export interface Problem {
 export const formatProblem = (p: Problem): string =>
   `${p.file}:${String(p.line)}:${String(p.column)} ${p.severity} ${p.rule} ${p.message}`;
 
-const escapeData = (value: string): string => value.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escapeData = (value: string): string =>
+  value.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
 
 /** GitHub Actions workflow command, shown as an annotation on the file in the run and PR. */
 export const formatGithubAnnotation = (p: Problem): string =>

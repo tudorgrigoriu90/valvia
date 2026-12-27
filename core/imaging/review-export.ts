@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 import type { QueueItem } from './review-queue';
 export interface ReviewNote {
   id: string;
@@ -17,7 +18,7 @@ function object(v: unknown): v is Record<string, unknown> {
   return !!v && typeof v === 'object' && !Array.isArray(v);
 }
 function exactKeys(v: Record<string, unknown>, keys: string[]) {
-  return Object.keys(v).sort().join(',') === keys.sort().join(',');
+  return Object.keys(v).sort(compareText).join(',') === keys.sort(compareText).join(',');
 }
 function dateValid(value: unknown): value is string {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

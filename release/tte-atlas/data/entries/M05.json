@@ -1,0 +1,43 @@
+{
+  "id": "tapse-mmode-adult",
+  "code": "M05",
+  "title": "TAPSE · M-mode",
+  "population": "Adult TTE",
+  "tech": "M-mode",
+  "template": "tapse",
+  "extra": [],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "Table 9, TAPSE row",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE right heart & PH 2025",
+      "edition": "2025",
+      "locator": "Table 3, p. 154 (corrected guideline)",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+    }
+  ],
+  "revision": "b2761258b2f7ed02",
+  "panels": [],
+  "related": [],
+  "params": [
+    "tapse"
+  ],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#ase-2025-grading--tapse--1",
+      "label": "RV systolic function · TAPSE",
+      "topic": "rv-systolic-function",
+      "kind": "row",
+      "originalKey": "rv-systolic-function/ase-2025-grading/ase-2025-grading--tapse--1"
+    }
+  ],
+  "route": "/measurement-atlas/tapse-mmode-adult/",
+  "templateFrames": [
+    "13A",
+    "13C"
+  ]
+}

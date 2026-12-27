@@ -1,0 +1,78 @@
+{
+  "id": "lavi-biplane-adult",
+  "code": "M03",
+  "title": "Biplane LA volume index",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "lavi-a4c-15b",
+      "frame": "15B",
+      "title": "LA-focused A4C · end-systole",
+      "vb": "165 304 853 1021",
+      "zoom": "342 523 673 774",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C693 1167 654 1174 610 1170 L491 1130 Q471 1125 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C693 1167 654 1174 610 1170 L491 1130 Q471 1125 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Close the atrial contour across the two mitral hinges. Bridge both visible pulmonary vein openings and exclude the appendage.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M637.00 583.00 L511.00 689.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M637.00 583.00 L511.00 689.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M637.00 583.00 L775.00 665.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M637.00 583.00 L775.00 665.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"550.62\" y=\"562.28\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"637.0\" y=\"592.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text><rect x=\"588.88\" y=\"885.10\" width=\"82.25\" height=\"51.80\" rx=\"12.25\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"630.0\" y=\"922.9\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M919.00 722.00 L901.00 830.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M919.00 722.00 L901.00 830.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"901.00\" cy=\"830.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"879.61\" y=\"702.76\" width=\"78.78\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"919.0\" y=\"730.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">LAA</text><path d=\"M860.00 1164.00 L783.00 1105.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M860.00 1164.00 L783.00 1105.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"783.00\" cy=\"1105.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"828.27\" y=\"1144.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"860.0\" y=\"1173.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text><path d=\"M466.00 1226.00 L553.00 1159.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M466.00 1226.00 L553.00 1159.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"553.00\" cy=\"1159.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"434.27\" y=\"1206.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"466.0\" y=\"1235.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text></g>"
+    },
+    {
+      "id": "lavi-a2c-16b",
+      "frame": "16B",
+      "title": "LA-focused A2C · end-systole",
+      "vb": "227 290 900 1016",
+      "zoom": "388 463 727 805",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9876883406 -0.156434465 0.156434465 0.9876883406 -89.16277005 105.0795889)\"><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C651 1188 528 1178 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C651 1188 528 1178 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Use the matching maximum-size frame just before mitral opening. Exclude the appendage and bridge the visible pulmonary vein entrance.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M631.20 581.25 L523.33 705.66\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.20 581.25 L523.33 705.66\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"523.33\" cy=\"705.66\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M631.20 581.25 L780.32 640.66\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.20 581.25 L780.32 640.66\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"780.32\" cy=\"640.66\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"544.82\" y=\"560.53\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"631.2\" y=\"590.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text><rect x=\"634.47\" y=\"880.41\" width=\"82.25\" height=\"51.80\" rx=\"12.25\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"675.59\" y=\"918.21\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M931.47 674.43 L930.59 783.91\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M931.47 674.43 L930.59 783.91\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"930.59\" cy=\"783.91\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"892.08\" y=\"655.19\" width=\"78.78\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"931.47\" y=\"683.27\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">LAA</text><path d=\"M942.34 1120.22 L857.06 1073.99\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M942.34 1120.22 L857.06 1073.99\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"857.06\" cy=\"1073.99\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"910.61\" y=\"1100.24\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"942.34\" y=\"1129.4\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text></g>"
+    }
+  ],
+  "intro": "Left atrial volume index (LAVi) relates maximum LA volume from two dedicated apical views to body surface area.",
+  "acquire": [
+    [
+      "View",
+      "Maximise LA length and annular width separately in four- and two-chamber views. An anterior tilt can help expose the roof."
+    ],
+    [
+      "Timing",
+      "In each view select the maximal LA frame immediately before mitral opening."
+    ]
+  ],
+  "measure": [
+    "Trace the atrial blood–tissue boundary. Bridge pulmonary vein entrances and exclude the atrial appendage. Close the contour with a straight segment between the two mitral annular hinge points.",
+    "Measure from the annular midpoint to the middle of the atrial roof. Check that the two long-axis lengths differ by no more than 5 mm.",
+    "Use biplane disk summation to obtain maximum LA volume. Divide volume in mL by body surface area in m² to obtain LAVi in mL/m²."
+  ],
+  "checks": [
+    "Keep the closure line at the annulus, clear of the leaflet tips. Pulmonary vein openings vary between views."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "Sections 9.1–9.3 and Table 11",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE · LV diastolic function and HFpEF (2025)",
+      "url": "https://asecho.org/wp-content/uploads/2025/07/Left-Ventricular-Diastolic-Function.pdf#page=6",
+      "locator": "Table 3, LAVi, p. 542 · view optimisation and long-axis agreement"
+    }
+  ],
+  "revision": "151c9fdc9393b575",
+  "panels": [],
+  "related": [],
+  "params": [
+    "la-volume-index"
+  ],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/left-atrium/#p-la-volume-index",
+      "label": "Left atrium · LAVi",
+      "topic": "left-atrium",
+      "kind": "row",
+      "originalKey": "left-atrium/la-volume-grading/p-la-volume-index"
+    }
+  ],
+  "route": "/measurement-atlas/lavi-biplane-adult/"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "mv-planimetry",
+  "title": "Mitral valve area — 2D and 3D planimetry",
+  "params": [
+    "mitral-valve-area"
+  ],
+  "topics": [
+    "rheumatic-ms-severity-grading",
+    "degenerative-ms",
+    "mitral-annular-calcification"
+  ],
+  "tech": "2D / 3D — contour",
+  "intro": "Identify the smallest anatomical orifice at maximal diastolic opening in rheumatic mitral stenosis.",
+  "acquire": [
+    [
+      "2D TTE",
+      "From PSAX, sweep from annulus to leaflet tips and below. Zoom the valve. Reduce gain enough to resolve the inner edge without losing the commissures."
+    ],
+    [
+      "3D TTE",
+      "Acquire a volume containing the valve and both commissures. Reformat two orthogonal long axes through the orifice and align the short-axis plane at the tips in both."
+    ],
+    [
+      "Timing",
+      "Review the cine loop for maximal diastolic opening at the correct anatomical level."
+    ]
+  ],
+  "measure": [
+    "Find the narrowest cross-section along the inflow funnel at the leaflet tips. Confirm that the plane is perpendicular to inflow.",
+    "Trace the inner boundary of the opening, including open commissures. Report area in cm² with the method. Check against mean gradient at the recorded heart rate."
+  ],
+  "checks": [
+    "An annular cut, an oblique plane or excessive gain can distort the area. Avoid planimetry when calcification obscures the edge.",
+    "Degenerative calcific stenosis can have a different limiting level. The leaflet-tip approach illustrated here is for rheumatic disease."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Rheumatic heart disease, 2023",
+      "url": "https://www.asecho.org/wp-content/uploads/2023/01/PIIS0894731722005211.pdf",
+      "locator": "Rheumatic MS, Figs. 5–6 and Table 1"
+    }
+  ],
+  "art": [
+    {
+      "frame": "06A",
+      "title": "PSAX — at leaflet tips",
+      "vb": "45 -1 854 884",
+      "zoom": "156 260 667 454",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(510 494) rotate(-18) scale(1 1.04)\"><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10\" stroke-dasharray=\"5 10\" stroke-linejoin=\"round\"/><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5\" stroke-dasharray=\"5 10\" stroke-linejoin=\"round\"/></g><path d=\"M460.00 666.00 L524.78 539.50\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M460.00 666.00 L524.78 539.50\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"524.78\" cy=\"539.50\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"381.80\" y=\"648.98\" width=\"156.40\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"460.0\" y=\"673.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#ffda48\">Inner edge</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M403.00 327.00 L486.34 450.29\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M403.00 327.00 L486.34 450.29\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"486.34\" cy=\"450.29\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"306.42\" y=\"310.72\" width=\"193.16\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"403.0\" y=\"334.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><path d=\"M590.00 662.00 L560.75 562.81\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M590.00 662.00 L560.75 562.81\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"560.75\" cy=\"562.81\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"486.82\" y=\"645.72\" width=\"206.36\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"590.0\" y=\"669.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><path d=\"M256.00 561.00 L463.77 523.24\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M256.00 561.00 L463.77 523.24\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"463.77\" cy=\"523.24\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"203.50\" y=\"545.46\" width=\"105.00\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"256.0\" y=\"568.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">Opening</text></g>",
+      "note": "At maximal opening, follow the inner edge of the residual lumen. Exclude fused tissue at each commissure.",
+      "use": "6bd1549cbc76828d",
+      "id": "view-1"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Correct and high sections",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Mitral area / selecting the plane</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">DIASTOLE  /  SAME VALVE</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"322\" y=\"117\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Long axis</text><text x=\"856\" y=\"117\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Matched short axis</text><rect x=\"24\" y=\"135\" width=\"539\" height=\"231\" rx=\"20\" fill=\"#0e293d\" opacity=\"1\"/><rect x=\"583\" y=\"135\" width=\"572\" height=\"231\" rx=\"20\" fill=\"#0e293d\" opacity=\"1\"/><text x=\"95\" y=\"172\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#5ae3d2\">At tips</text><g transform=\"translate(196 183) scale(1.17 -1.17)\"><path d=\"M -11 0 C-11 -27 -1 -64 34 -100 Q50 -116 62 -104 Q73 -92 58 -83 C26 -64 15 -31 12 1\" fill=\"#ffdcad\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M 214 -3 C205 -33 211 -110 168 -127 C136 -141 93 -122 96 -98 Q96 -83 113 -83 C121 -85 126 -99 142 -103 C185 -114 182 -31 206 -8 Q211 4 233 4\" fill=\"#ffdcad\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M 46 -92 Q 25 -78 19 -60 M 107 -100 C 124 -126 160 -132 178 -109\" fill=\"none\" stroke=\"#fff9db\" stroke-width=\"4.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M -37 -2 L-5 0 M224 0 L257 -9\" fill=\"none\" stroke=\"#df8167\" stroke-width=\"17\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M15 -148 L49 -105 M92 -148 L105 -110\" fill=\"none\" stroke=\"#dfc39d\" stroke-width=\"3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><text x=\"97\" y=\"242\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a3c6d3\">LA</text><text x=\"97\" y=\"328\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a3c6d3\">LV</text><path d=\"M145 292.98 H507\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.1\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M145 292.98 H507\" fill=\"none\" stroke=\"#5ae3d2\" stroke-width=\"3.1\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><g transform=\"translate(758 246) rotate(0) scale(0.68)\"><path d=\"M -196 -12 C -170 -104 -52 -151 46 -137 C 141 -123 199 -71 198 3 C 196 80 121 144 15 153 C -112 165 -215 81 -196 -12 Z\" fill=\"#547786\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M -196 -12 C -170 -104 -52 -151 46 -137 C 141 -123 199 -71 198 3 C 196 80 121 144 15 153 C -112 165 -215 81 -196 -12 Z\" fill=\"none\" stroke=\"#d7ad8a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-191 -8 Q-136 -85 -16 -73 Q111 -91 194 -5 Q162 54 88 90 Q33 113 -15 106 Q-157 93 -191 -8Z\" fill=\"#ac8c75\" opacity=\"0.54\"/><path d=\"M-151 -34 Q-30 -89 126 -45\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-112 -27 Q-13 -50 81 -36\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-91 57 Q15 94 104 48\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-112 33 Q-123 65 -131 99\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M89 40 L108 129\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-187 -3 Q-156 0 -115 15 M119 13 L193 0\" fill=\"none\" stroke=\"#ddbe9a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M -183 -3 Q-131 5 -94 13 M100 14 Q168 -3 193 -3\" fill=\"none\" stroke=\"#efd7ae\" stroke-width=\"10\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#203c49\" stroke-width=\"29\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#f7d498\" stroke-width=\"22\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"#0b2538\" stroke=\"#192f3a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M-100 -5 Q-40 -26 4 -20 Q74 -17 104 -6 M-75 44 Q2 71 74 43\" fill=\"none\" stroke=\"#ffefcc\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><text x=\"1022\" y=\"230\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#5ae3d2\">Tip opening</text><rect x=\"24\" y=\"379\" width=\"539\" height=\"231\" rx=\"20\" fill=\"#0e293d\" opacity=\"1\"/><rect x=\"583\" y=\"379\" width=\"572\" height=\"231\" rx=\"20\" fill=\"#0e293d\" opacity=\"1\"/><text x=\"95\" y=\"416\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#ffb88d\">Too high</text><g transform=\"translate(196 427) scale(1.17 -1.17)\"><path d=\"M -11 0 C-11 -27 -1 -64 34 -100 Q50 -116 62 -104 Q73 -92 58 -83 C26 -64 15 -31 12 1\" fill=\"#ffdcad\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M 214 -3 C205 -33 211 -110 168 -127 C136 -141 93 -122 96 -98 Q96 -83 113 -83 C121 -85 126 -99 142 -103 C185 -114 182 -31 206 -8 Q211 4 233 4\" fill=\"#ffdcad\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M 46 -92 Q 25 -78 19 -60 M 107 -100 C 124 -126 160 -132 178 -109\" fill=\"none\" stroke=\"#fff9db\" stroke-width=\"4.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M -37 -2 L-5 0 M224 0 L257 -9\" fill=\"none\" stroke=\"#df8167\" stroke-width=\"17\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M15 -148 L49 -105 M92 -148 L105 -110\" fill=\"none\" stroke=\"#dfc39d\" stroke-width=\"3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><text x=\"97\" y=\"486\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a3c6d3\">LA</text><text x=\"97\" y=\"572\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#a3c6d3\">LV</text><path d=\"M145 467.95 H507\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.1\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M145 467.95 H507\" fill=\"none\" stroke=\"#ffb88d\" stroke-width=\"3.1\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><g transform=\"translate(758 490) rotate(0) scale(0.68)\"><path d=\"M -196 -12 C -170 -104 -52 -151 46 -137 C 141 -123 199 -71 198 3 C 196 80 121 144 15 153 C -112 165 -215 81 -196 -12 Z\" fill=\"#547786\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M -196 -12 C -170 -104 -52 -151 46 -137 C 141 -123 199 -71 198 3 C 196 80 121 144 15 153 C -112 165 -215 81 -196 -12 Z\" fill=\"none\" stroke=\"#d7ad8a\" stroke-width=\"5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-153 0 C-119 -51 -60 -91 6 -83 C72 -80 126 -51 154 -12 Q163 0 154 12 C115 74 75 101 0 100 C-69 99 -121 58 -153 7 Z\" fill=\"none\" stroke=\"#203c49\" stroke-width=\"18\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-153 0 C-119 -51 -60 -91 6 -83 C72 -80 126 -51 154 -12 Q163 0 154 12 C115 74 75 101 0 100 C-69 99 -121 58 -153 7 Z\" fill=\"none\" stroke=\"#efd5ae\" stroke-width=\"13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-153 0 C-119 -51 -60 -91 6 -83 C72 -80 126 -51 154 -12 Q163 0 154 12 C115 74 75 101 0 100 C-69 99 -121 58 -153 7 Z\" fill=\"#0b2538\" stroke=\"#192f3a\" stroke-width=\"3\" stroke-linejoin=\"round\"/></g><text x=\"1022\" y=\"474\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#ffb88d\">Wider slice</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"1022\" y=\"269\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Smallest lumen</text><text x=\"1022\" y=\"513\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Above tips</text></g>",
+      "panels": [
+        {
+          "title": "Compare cut levels",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"1022\" y=\"269\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Trace here</text><g transform=\"translate(758 246) rotate(0) scale(0.68)\"><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"12.5\" stroke-dasharray=\"7 10\" stroke-linejoin=\"round\"/><path d=\"M-117 11 C-93 -6 -37 -14 5 -11 C56 -8 91 -8 119 11 Q129 16 115 19 C75 33 46 45 4 46 C-43 46 -91 31 -116 18 Q-123 15 -117 11 Z\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"7.5\" stroke-dasharray=\"7 10\" stroke-linejoin=\"round\"/></g><text x=\"1022\" y=\"513\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Exclude</text></g>",
+          "value": "Planimeter the tip opening in cm²",
+          "note": "Both rows use the same long axis at maximal opening. The upper row cuts through the tips. The lower cut lies closer to the annulus and overestimates area.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "code": "V15",
+  "formula": "",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Correct and high sections / Compare cut levels",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "032493696be4e4d7",
+  "related": [],
+  "compareDefault": false,
+  "pairs": [
+    0
+  ],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/#p-mitral-valve-area",
+      "label": "Rheumatic MS: severity grading · Mitral valve area",
+      "topic": "rheumatic-ms-severity-grading",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/degenerative-ms/",
+      "label": "Degenerative / MAC-related MS",
+      "topic": "degenerative-ms",
+      "kind": "topic"
+    },
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-annular-calcification/",
+      "label": "Mitral annular calcification: implications for transcatheter therapy",
+      "topic": "mitral-annular-calcification",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/mv-planimetry/"
+}

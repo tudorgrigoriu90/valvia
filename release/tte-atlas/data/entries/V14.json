@@ -1,0 +1,64 @@
+{
+  "id": "mv-tenting-index",
+  "title": "Mitral leaflet tenting area index",
+  "params": [
+    "mitral-tenting-area-index"
+  ],
+  "topics": [
+    "secondary-mr-intervention-criteria"
+  ],
+  "tech": "2D — contour",
+  "intro": "Quantify the systolic area enclosed by the annular plane and the tethered leaflets, normalised to body surface area.",
+  "acquire": [
+    [
+      "View",
+      "Use a central PLAX or apical long-axis section with both hinges and the coaptation point visible."
+    ],
+    [
+      "Timing",
+      "Freeze in mid-systole and record the selected plane. Use the same timing and plane on follow-up."
+    ]
+  ],
+  "measure": [
+    "Join the two hinges. Return along the atrial surfaces of both closed leaflets through the coaptation point. Close the contour at the starting hinge.",
+    "Divide planimetered area by body surface area. For example, 2.70 cm² / 1.80 m² = 1.50 cm²/m²."
+  ],
+  "checks": [
+    "Area changes with imaging plane and loading. Avoid tracing chordae or bridging an unresolved coaptation gap.",
+    "The figure shows the boundaries. The numerical example is independent of the unscaled illustration."
+  ],
+  "sources": [
+    {
+      "title": "Mitral apparatus in dilated cardiomyopathy, 2023",
+      "url": "https://journals.sagepub.com/doi/10.1177/03000605231218645",
+      "locator": "Methods, mitral apparatus measurements and tenting area"
+    }
+  ],
+  "art": [
+    {
+      "frame": "01E",
+      "title": "Leaflet tethering — PLAX",
+      "vb": "-51 -4 1260 888",
+      "zoom": "320 220 594 475",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M681 390 Q668 401 652 419 C611 428 585 464 531 467 L520 467 Q540 469 547 486 Q553 507 564 540 Z\" fill=\"#E4D7FF\" opacity=\"0.33\"/><path d=\"M681 390 Q668 401 652 419 C611 428 585 464 531 467 L520 467 Q540 469 547 486 Q553 507 564 540 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M681 390 Q668 401 652 419 C611 428 585 464 531 467 L520 467 Q540 469 547 486 Q553 507 564 540 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"3.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"681.00\" cy=\"390.00\" r=\"11\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"681.00\" cy=\"390.00\" r=\"7\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"564.00\" cy=\"540.00\" r=\"11\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"564.00\" cy=\"540.00\" r=\"7\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M759.00 501.00 L585.00 468.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M759.00 501.00 L585.00 468.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"585.00\" cy=\"468.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"704.61\" y=\"483.98\" width=\"108.79\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"759.0\" y=\"508.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Tenting</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"759.27\" y=\"484.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"791.0\" y=\"513.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><rect x=\"346.27\" y=\"325.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"378.0\" y=\"354.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M791.00 333.00 L681.00 390.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M791.00 333.00 L681.00 390.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"681.00\" cy=\"390.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"729.71\" y=\"315.98\" width=\"122.59\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"791.0\" y=\"340.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior</text><path d=\"M651.00 606.00 L564.00 540.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M651.00 606.00 L564.00 540.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"564.00\" cy=\"540.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"582.81\" y=\"588.98\" width=\"136.39\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"651.0\" y=\"613.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior</text></g>",
+      "note": "Systolic orientation only. In the cine loop, reselect mid-systole before tracing the atrial leaflet surfaces and annular plane.",
+      "id": "view-1"
+    }
+  ],
+  "formula": "Tenting area index = tenting area / BSA",
+  "code": "V14",
+  "population": "Adult TTE",
+  "panels": [],
+  "revision": "ad89ba545a193eb7",
+  "related": [],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/secondary-mr-intervention-criteria/#p-mitral-tenting-area-index",
+      "label": "Secondary MR: intervention & patient-selection criteria · Mitral leaflet tenting area index",
+      "topic": "secondary-mr-intervention-criteria",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/mv-tenting-index/"
+}

@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Strict importer for the approved anatomy collection; not a general-purpose SVG sanitizer.
  * Isolate render bytes as img resources, never inject SVG markup into DOM.
  */
@@ -107,5 +108,5 @@ export function validateArtwork(svg: string): { viewBox: ViewBox; ids: string[] 
   for (const ref of refs)
     if (!ref.allowed.includes(ids.get(ref.value) ?? '')) fail('unresolved or incompatible fragment: ' + ref.value);
   if (!viewBox) return fail('missing root');
-  return { viewBox, ids: [...ids.keys()].sort() };
+  return { viewBox, ids: [...ids.keys()].sort(compareText) };
 }

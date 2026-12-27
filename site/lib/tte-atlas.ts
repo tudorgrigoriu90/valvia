@@ -1,0 +1,242 @@
+/** Server-only projection. Validate the entire reviewed snapshot before exposing any of it. */
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, sep } from 'node:path';
+import { withBase } from '../../core/site/base-path';
+import { contentSecurityPolicy } from '../../core/site/analytics';
+import type { AtlasNavigation } from './atlas-navigation';
+import { getTemplate } from '../atlas/foundation.mjs';
+
+export const TTE_DIGEST = 'a88fa6877617454072ae94ed7613038e5d870f9d5ae139b0a6adea8117560be1';
+const dir = join(process.cwd(), 'release/tte-atlas');
+export function approvedAtlas(env: NodeJS.ProcessEnv = process.env) {
+  return !['VALVIA_ATLAS_PRIVATE_PREVIEW', 'VALVIA_DRAFT_RELEASE_REHEARSAL', 'VALVIA_DRAFT_RELEASE_CANDIDATE'].some(
+    (key) => env[key] === '1',
+  );
+}
+const sha = (data: Buffer) => createHash('sha256').update(data).digest('hex');
+const read = (path: string) => readFileSync(join(dir, path));
+const json = (path: string): unknown => JSON.parse(read('data/' + path + '.json').toString());
+interface Row {
+  code: string;
+  id: string;
+  title: string;
+  population: string;
+  tech: string;
+  route: string;
+  revision: string;
+  action: 'replace' | 'add';
+  group: string;
+}
+interface Figure {
+  frame: string;
+  use?: string;
+  base?: string;
+  starting?: Figure;
+  shadow?: string;
+  title: string;
+}
+interface Link {
+  href: string;
+  topic: string;
+  kind: 'topic' | 'row';
+  label: string;
+  originalKey?: string;
+}
+interface View {
+  frame: string;
+  viewIndex: number | null;
+  code: string;
+  route: string;
+  viewRoute: string;
+}
+export interface Entry extends Row {
+  template?: string;
+  start?: string;
+  extra?: string[];
+  intro?: string;
+  caveat?: string;
+  formula?: string;
+  art: Figure[];
+  panels: unknown[];
+  signals?: unknown[] | undefined;
+  kind?: string | undefined;
+  firstView?: number | undefined;
+  firstPanel?: number | undefined;
+  compareDefault?: boolean | undefined;
+  pairs?: (number | null)[] | undefined;
+  references: Link[];
+  sources: { title: string; url: string; locator: string }[];
+  topics?: string[];
+  related: string[];
+  acquire: [string, string][];
+  measure: string[];
+  checks: string[];
+}
+export interface Figures {
+  entry: Pick<
+    Entry,
+    'code' | 'tech' | 'art' | 'panels' | 'signals' | 'kind' | 'firstView' | 'firstPanel' | 'pairs' | 'compareDefault'
+  >;
+  images: Record<string, { vb: number[]; uri: string }>;
+}
+interface Seal {
+  schemaVersion: number;
+  mode: string;
+  clinicalReviewed: boolean;
+  scope: string;
+  entries: (Pick<Row, 'code' | 'revision' | 'route' | 'id'> & { status: string })[];
+  files: Record<string, string>;
+}
+function projection() {
+  const raw = read('RELEASE.json');
+  if (sha(raw) !== TTE_DIGEST) throw new Error('Unrecognised TTE approval manifest');
+  const seal = JSON.parse(raw.toString()) as Seal;
+  if (
+    seal.schemaVersion !== 1 ||
+    seal.scope !== 'measurement-atlas/tte' ||
+    !seal.clinicalReviewed ||
+    seal.mode !== 'replace'
+  )
+    throw new Error('Wrong TTE release');
+  // The handoff also lists its demonstration runtime. Only its sealed data directory is imported here.
+  const remaining = new Set(Object.keys(seal.files).filter((p) => p.startsWith('data/')));
+  for (const file of readdirSync(join(dir, 'data'), { recursive: true, withFileTypes: true })) {
+    if (file.isDirectory()) continue;
+    const path = join(file.parentPath, file.name)
+      .slice(dir.length + 1)
+      .split(sep)
+      .join('/');
+    if (!file.isFile() || !remaining.delete(path) || sha(read(path)) !== seal.files[path])
+      throw new Error('Unapproved TTE file ' + path);
+  }
+  if (remaining.size) throw new Error('Missing TTE data');
+  const rows = json('index') as Row[];
+  const byCode = new Map(rows.map((row) => [row.code, row]));
+  if (byCode.size !== 164 || new Set(rows.map((r) => r.route)).size !== 164 || rows.length !== seal.entries.length)
+    throw new Error('TTE inventory mismatch');
+  for (const item of seal.entries) {
+    const row = byCode.get(item.code);
+    if (
+      !row ||
+      item.status !== 'approved' ||
+      item.id !== row.id ||
+      item.route !== row.route ||
+      item.revision !== row.revision
+    )
+      throw new Error('Invalid approval ' + item.code);
+  }
+  const returns = new Map<string, Row[]>();
+  for (const link of json('links') as (Link & { code: string; route: string })[]) {
+    const row = byCode.get(link.code);
+    if (row?.route !== link.route) throw new Error('Broken TTE reference ' + link.code);
+    const name = link.topic + '#' + (link.href.split('#')[1] ?? '');
+    returns.set(name, [...(returns.get(name) ?? []), row]);
+  }
+  const frames = json('frames') as Record<string, { file: string; vb: number[] }>;
+  const views = json('view-links') as View[];
+  const assets = new Set(readdirSync(join(dir, 'data/assets')));
+  const nav = json('navigation') as AtlasNavigation;
+  return { rows, byCode, returns, frames, views, assets, nav };
+}
+let selected: ReturnType<typeof projection> | undefined;
+function current() {
+  if (!approvedAtlas()) throw new Error('Approved TTE data requested in a private profile');
+  return (selected ??= projection());
+}
+export const atlasIndex = () => current().rows;
+export const atlasNavigation = () => current().nav;
+export const atlasViews = () => current().views;
+export const atlasReturns = (topic: string, anchor = '') =>
+  approvedAtlas() ? (current().returns.get(topic + '#' + anchor) ?? []) : [];
+export function atlasEntry(code: string, base = '/') {
+  const { byCode, assets } = current();
+  const row = byCode.get(code);
+  if (!row) throw new Error('Unknown TTE code');
+  const text = read('data/entries/' + code + '.json')
+    .toString()
+    .replace(/@@asset:([0-9a-f]{64}\.png)@@/g, (_match, file: string) => {
+      if (!assets.has(file)) throw new Error('Unknown texture');
+      return withBase(base, 'atlas-assets/' + file);
+    });
+  const entry = JSON.parse(text) as Entry;
+  if (entry.code !== code || entry.revision !== row.revision || entry.route !== row.route || entry.id !== row.id)
+    throw new Error('TTE entry mismatch');
+  return entry;
+}
+export function atlasFigures(code: string, base: string): Figures {
+  const entry = atlasEntry(code, base);
+  const { frames } = current();
+  const images: Figures['images'] = {};
+  function include(a: Figure) {
+    if (!a.base) {
+      const key = a.use ?? a.frame;
+      const f = frames[key];
+      if (!f) throw new Error('Missing TTE frame ' + key);
+      images[key] = { vb: f.vb, uri: withBase(base, 'atlas-assets/' + f.file) };
+    }
+    if (a.starting) include(a.starting);
+  }
+  entry.art.forEach(include);
+  const { tech, art, panels, signals, kind, firstView, firstPanel, compareDefault, pairs } = entry;
+  return { entry: { code, tech, art, panels, signals, kind, firstView, firstPanel, compareDefault, pairs }, images };
+}
+const templates = new Set(['M01', 'M05', 'M06', 'M08', 'M09', 'M10', 'S13']);
+export const atlasFiles = () => [
+  ...current().assets,
+  'strain.js',
+  ...atlasIndex().map((r) => r.code + (templates.has(r.code) ? '.html' : '.json')),
+];
+const strainScript = /<script>([\s\S]*?)<\/script>/;
+function templateDocument(code: string) {
+  const entry = atlasEntry(code);
+  if (!entry.template) throw new Error('TTE layout missing');
+  const doc = getTemplate(entry, read('data/templates/' + entry.template + '.html').toString());
+  // Keep the site CSP. Move inline rules into the hashed stylesheet, and serve the strain script separately.
+  const rules: string[] = [];
+  const full = doc.includes('<head>')
+    ? doc
+    : doc.replace('<html lang="en">', '<html lang="en"><head>').replace('<main', '</head><body><main') +
+      '</body></html>';
+  const html = full
+    .replace(strainScript, '<script src="./strain.js"></script>')
+    // These are keyboard-scrollable chart containers, not extra tab stops on decorative artwork.
+    .replace(
+      /<div class="(plot|chart)" tabindex="0" aria-label=/g,
+      '<div class="$1" role="region" tabindex="0" aria-label=',
+    )
+    .replace(/ style="([^"]*)"/g, (_, style: string) => {
+      if (style === 'display:') return '';
+      const key = 't' + String(rules.length);
+      rules.push('[data-tte-rule="' + key + '"]{' + style + '}');
+      return ' data-tte-rule="' + key + '"';
+    });
+  return html
+    .replace(
+      '<head>',
+      '<head><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="' +
+        contentSecurityPolicy(undefined) +
+        '">',
+    )
+    .replace('</head>', '<style>' + rules.join('') + '</style></head>')
+    .replace('<body>', '<body data-pagefind-ignore="all">');
+}
+/** The browser verifies the exact generated JSON against this page-bound digest before using it. */
+export function atlasPayloadDigest(figures: Figures): string {
+  return sha(Buffer.from(JSON.stringify(figures)));
+}
+export function atlasAsset(file: string, base = '/') {
+  if (current().assets.has(file)) return new Uint8Array(read('data/assets/' + file));
+  if (file === 'strain.js') {
+    const program = strainScript.exec(read('data/templates/gls.html').toString())?.[1];
+    if (!program) throw new Error('Missing strain controller');
+    return program.replace(
+      "el.style.display=on?'':'none'",
+      "el.removeAttribute('data-tte-rule');el.style.display=on?'':'none'",
+    );
+  }
+  const code = file.split('.')[0] ?? '';
+  if (file === code + '.html' && templates.has(code)) return templateDocument(code);
+  if (file === code + '.json' && !templates.has(code)) return JSON.stringify(atlasFigures(code, base));
+  throw new Error('Unknown Atlas asset');
+}

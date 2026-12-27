@@ -1,0 +1,3253 @@
+{
+  "categories": {
+    "clinical": [
+      [
+        "lv-geometry",
+        "LV dimensions and geometry",
+        "chamber-size-and-function"
+      ],
+      [
+        "lv-systolic",
+        "LV systolic function",
+        "chamber-size-and-function"
+      ],
+      [
+        "diastolic",
+        "Diastolic function",
+        "diastolic-function-and-filling-pressures"
+      ],
+      [
+        "rv",
+        "RV size and function",
+        "pulmonary-hypertension-and-right-heart"
+      ],
+      [
+        "atria",
+        "Atrial assessment",
+        "chamber-size-and-function"
+      ],
+      [
+        "aortic-valve",
+        "Aortic valve",
+        "valvular-heart-disease"
+      ],
+      [
+        "mitral-valve",
+        "Mitral valve",
+        "valvular-heart-disease"
+      ],
+      [
+        "tricuspid-valve",
+        "Tricuspid valve",
+        "valvular-heart-disease"
+      ],
+      [
+        "pulmonary-valve",
+        "Pulmonary valve",
+        "valvular-heart-disease"
+      ],
+      [
+        "pulmonary-hypertension",
+        "Pulmonary hypertension",
+        "pulmonary-hypertension-and-right-heart"
+      ],
+      [
+        "aorta",
+        "Aorta",
+        "aortic-disease"
+      ],
+      [
+        "pericardium",
+        "Pericardium",
+        "pericardial-disease"
+      ],
+      [
+        "haemodynamics",
+        "Haemodynamics",
+        "diastolic-function-and-filling-pressures"
+      ],
+      [
+        "prosthetic-valves",
+        "Prosthetic valves",
+        "prosthetic-valves-and-valve-interventions"
+      ],
+      [
+        "congenital",
+        "Congenital and neonatal echocardiography",
+        "atlas"
+      ],
+      [
+        "paediatric",
+        "Paediatric measurements",
+        "atlas"
+      ],
+      [
+        "stress",
+        "Stress echocardiography",
+        "atlas"
+      ],
+      [
+        "myocardium",
+        "Myocardium and masses",
+        "atlas"
+      ],
+      [
+        "transthoracic-other",
+        "Other structural findings",
+        "atlas"
+      ]
+    ],
+    "technique": [
+      [
+        "linear",
+        "Linear measurements",
+        "atlas"
+      ],
+      [
+        "area",
+        "Areas and planimetry",
+        "atlas"
+      ],
+      [
+        "volume",
+        "Volumes",
+        "chamber-size-and-function"
+      ],
+      [
+        "m-mode",
+        "M-mode",
+        "atlas"
+      ],
+      [
+        "pw",
+        "PW Doppler",
+        "diastolic-function-and-filling-pressures"
+      ],
+      [
+        "cw",
+        "CW Doppler",
+        "diastolic-function-and-filling-pressures"
+      ],
+      [
+        "tdi",
+        "Tissue Doppler",
+        "diastolic-function-and-filling-pressures"
+      ],
+      [
+        "colour",
+        "Colour Doppler",
+        "atlas"
+      ],
+      [
+        "strain",
+        "Speckle tracking",
+        "chamber-size-and-function"
+      ],
+      [
+        "3d",
+        "3D echocardiography",
+        "chamber-size-and-function"
+      ],
+      [
+        "derived",
+        "Derived parameters",
+        "reference-and-methodology"
+      ],
+      [
+        "two-d",
+        "Two-dimensional imaging",
+        "atlas"
+      ],
+      [
+        "contrast",
+        "Contrast echocardiography",
+        "atlas"
+      ],
+      [
+        "stress",
+        "Stress imaging",
+        "atlas"
+      ]
+    ]
+  },
+  "seed": [
+    {
+      "methodId": "lvedd-2d-plax-adult",
+      "clinicalTopicIds": [
+        "lv-geometry"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M01",
+        "LVEDD",
+        "LVIDd",
+        "lvedd",
+        "LV end-diastolic diameter"
+      ]
+    },
+    {
+      "methodId": "aortic-dimensions-adult",
+      "clinicalTopicIds": [
+        "aorta"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M02",
+        "aortic root",
+        "ascending aorta",
+        "aortic-root-diameter",
+        "Aortic root diameter at the sinuses of Valsalva",
+        "ascending-aorta-diameter",
+        "Ascending aorta diameter"
+      ]
+    },
+    {
+      "methodId": "lavi-biplane-adult",
+      "clinicalTopicIds": [
+        "atria",
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "M03",
+        "LAVI",
+        "LA volume index",
+        "la-volume-index",
+        "Maximum LA volume indexed to BSA",
+        "LAVi"
+      ]
+    },
+    {
+      "methodId": "rv-fac-adult",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "M04",
+        "RV FAC",
+        "fractional area change",
+        "rv-eda",
+        "RV end-diastolic area",
+        "RV EDA",
+        "rv-esa",
+        "RV end-systolic area",
+        "RV ESA",
+        "rv-fractional-area-change",
+        "RV fractional area change",
+        "FAC"
+      ]
+    },
+    {
+      "methodId": "tapse-mmode-adult",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "m-mode"
+      ],
+      "aliases": [
+        "M05",
+        "TAPSE",
+        "tapse",
+        "Tricuspid annular plane systolic excursion"
+      ]
+    },
+    {
+      "methodId": "mitral-e-a-adult",
+      "clinicalTopicIds": [
+        "diastolic",
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "M06",
+        "mitral E/A",
+        "E wave",
+        "A wave",
+        "mitral inflow",
+        "mitral-e-deceleration-time",
+        "Mitral E-wave deceleration time",
+        "DT",
+        "mitral-e-a-ratio",
+        "Mitral E/A ratio",
+        "E/A",
+        "mitral-a-velocity",
+        "Mitral inflow A-wave peak velocity",
+        "A velocity",
+        "mitral-e-velocity",
+        "Mitral inflow E-wave peak velocity",
+        "E velocity"
+      ]
+    },
+    {
+      "methodId": "mitral-annular-e-prime-adult",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "tdi"
+      ],
+      "aliases": [
+        "M07",
+        "e′",
+        "e prime",
+        "mitral annular velocity",
+        "e-prime-lateral",
+        "Lateral mitral annular e′ velocity",
+        "Lateral e′",
+        "mitral-annular-e-prime",
+        "Mitral annular e′ velocity",
+        "e-prime-septal",
+        "Septal mitral annular e′ velocity",
+        "Septal e′"
+      ]
+    },
+    {
+      "methodId": "lvesd-2d-plax-adult",
+      "clinicalTopicIds": [
+        "lv-geometry"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M08",
+        "LVESD",
+        "LVIDs",
+        "lvesd",
+        "LV end-systolic diameter"
+      ]
+    },
+    {
+      "methodId": "lv-wall-thickness-2d-plax-adult",
+      "clinicalTopicIds": [
+        "lv-geometry"
+      ],
+      "techniqueIds": [
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "M09",
+        "IVSd",
+        "LVPWd",
+        "RWT",
+        "LV mass",
+        "septal-wall-thickness",
+        "Interventricular septal thickness",
+        "lv-mass",
+        "posterior-wall-thickness",
+        "Posterior wall thickness",
+        "PWd",
+        "relative-wall-thickness",
+        "Relative wall thickness"
+      ]
+    },
+    {
+      "methodId": "lv-volumes-biplane-adult",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "lv-geometry"
+      ],
+      "techniqueIds": [
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "M10",
+        "LVEDV",
+        "LVESV",
+        "LVEF",
+        "biplane EF",
+        "lvef",
+        "LV ejection fraction",
+        "lv-edv",
+        "LV end-diastolic volume",
+        "LV EDV",
+        "lv-esv",
+        "LV end-systolic volume",
+        "LV ESV"
+      ]
+    },
+    {
+      "methodId": "rv-linear-dimensions-adult",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M11",
+        "RV basal",
+        "RV mid",
+        "RV length",
+        "rv-basal-diameter",
+        "RV basal diameter",
+        "RVD1",
+        "rv-longitudinal-diameter",
+        "RV longitudinal diameter",
+        "RVD3",
+        "rv-mid-diameter",
+        "RV mid diameter",
+        "RVD2"
+      ]
+    },
+    {
+      "methodId": "ra-size-2d-adult",
+      "clinicalTopicIds": [
+        "atria"
+      ],
+      "techniqueIds": [
+        "linear",
+        "area",
+        "volume"
+      ],
+      "aliases": [
+        "M12",
+        "RA area",
+        "RA volume",
+        "right atrial size",
+        "ra-area",
+        "ra-major-dimension",
+        "RA major-axis dimension",
+        "RA major",
+        "ra-minor-dimension",
+        "RA minor-axis dimension",
+        "RA minor",
+        "ra-volume-index-area-length",
+        "RA volume index (area-length method)",
+        "RAVi (area-length)",
+        "ra-volume-index-disks",
+        "RA volume index (method of disks)",
+        "RAVi (disks)"
+      ]
+    },
+    {
+      "methodId": "lv-eccentricity-2d-adult",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "pulmonary-hypertension"
+      ],
+      "techniqueIds": [
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "M13",
+        "LV eccentricity index",
+        "lv-eccentricity-index",
+        "LVEI"
+      ]
+    },
+    {
+      "methodId": "lv-linear-2d-psax-paediatric",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M14",
+        "paediatric LVEDD",
+        "pediatric LVESD",
+        "LVEDD",
+        "LVESD",
+        "PSAX",
+        "septal-wall-thickness",
+        "Interventricular septal thickness",
+        "IVSd",
+        "lvedd",
+        "LV end-diastolic diameter",
+        "lvesd",
+        "LV end-systolic diameter",
+        "posterior-wall-thickness",
+        "Posterior wall thickness",
+        "PWd"
+      ]
+    },
+    {
+      "methodId": "la-ap-diameter-2d-adult",
+      "clinicalTopicIds": [
+        "atria"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M15",
+        "LA AP",
+        "LA diameter",
+        "la-diameter",
+        "LA anteroposterior diameter"
+      ]
+    },
+    {
+      "methodId": "tricuspid-annulus-2d-adult",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "M16",
+        "tricuspid annulus",
+        "TV annulus",
+        "tricuspid-annulus-index",
+        "Tricuspid annulus diameter index",
+        "TA index",
+        "tricuspid-annulus-diameter",
+        "Tricuspid valve annulus diameter"
+      ]
+    },
+    {
+      "methodId": "rv-lv-basal-diameter-adult",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "M17",
+        "RV/LV ratio",
+        "basal diameter ratio",
+        "rv-lv-ratio",
+        "RV to LV basal diameter ratio",
+        "RV/LV",
+        "rv-lv-basal-ratio",
+        "RV/LV basal diameter or area ratio"
+      ]
+    },
+    {
+      "methodId": "rvot-plax-2d-adult",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "linear"
+      ],
+      "aliases": [
+        "M18",
+        "RVOT",
+        "proximal RV outflow",
+        "rvot-plax-diameter",
+        "RVOT diameter (parasternal long-axis)",
+        "RVOT PLAX"
+      ]
+    },
+    {
+      "methodId": "rv-s-prime-tdi-adult",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "tdi"
+      ],
+      "aliases": [
+        "M19",
+        "RV S′",
+        "S prime",
+        "tricuspid S′",
+        "tricuspid-annular-s-prime",
+        "Tricuspid lateral annular systolic velocity"
+      ]
+    },
+    {
+      "methodId": "pulmonary-venous-flow-adult",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "S01"
+      ]
+    },
+    {
+      "methodId": "lvot-vti-adult",
+      "clinicalTopicIds": [
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "S02",
+        "lvot-vti",
+        "LVOT velocity-time integral",
+        "LVOT VTI"
+      ]
+    },
+    {
+      "methodId": "av-vmax-adult",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S03",
+        "aortic-mean-gradient",
+        "Aortic valve mean gradient",
+        "MG",
+        "aortic-peak-gradient",
+        "Aortic valve peak gradient",
+        "PG",
+        "av-peak-velocity",
+        "Aortic valve peak velocity",
+        "Vmax"
+      ]
+    },
+    {
+      "methodId": "tr-vmax-adult",
+      "clinicalTopicIds": [
+        "rv",
+        "tricuspid-valve",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S04",
+        "tr-velocity",
+        "Peak tricuspid regurgitant velocity",
+        "TRV"
+      ]
+    },
+    {
+      "methodId": "hcm-lvot-gradient-adult",
+      "clinicalTopicIds": [
+        "haemodynamics",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S05",
+        "lvot-peak-gradient",
+        "LVOT peak instantaneous gradient",
+        "LVOT gradient"
+      ]
+    },
+    {
+      "methodId": "hcm-midventricular-gradient-adult",
+      "clinicalTopicIds": [
+        "haemodynamics",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S06",
+        "midventricular-gradient",
+        "Midventricular systolic pressure gradient",
+        "Midventricular systolic gradient"
+      ]
+    },
+    {
+      "methodId": "native-tr-cw-quant-adult",
+      "clinicalTopicIds": [
+        "rv",
+        "tricuspid-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw"
+      ],
+      "aliases": [
+        "S07"
+      ]
+    },
+    {
+      "methodId": "native-ar-descending-pw-adult",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "aorta"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "S08",
+        "descending-aorta-end-diastolic-reversal-velocity",
+        "End-diastolic flow reversal velocity in the descending aorta"
+      ]
+    },
+    {
+      "methodId": "lv-ivrt-cw-adult",
+      "clinicalTopicIds": [
+        "diastolic",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw"
+      ],
+      "aliases": [
+        "S09",
+        "ivrt",
+        "Isovolumic relaxation time",
+        "IVRT"
+      ]
+    },
+    {
+      "methodId": "rv-mpi-tdi-adult",
+      "clinicalTopicIds": [
+        "rv",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "tdi",
+        "derived"
+      ],
+      "aliases": [
+        "S10",
+        "rv-mpi",
+        "RV myocardial performance index",
+        "RV MPI",
+        "rv-mpi-tissue-doppler",
+        "RV myocardial performance index (tissue Doppler)",
+        "RV MPI (TDI)"
+      ]
+    },
+    {
+      "methodId": "tricuspid-inflow-pw-adult",
+      "clinicalTopicIds": [
+        "diastolic",
+        "rv",
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "S11",
+        "tricuspid-e-velocity",
+        "Tricuspid inflow E-wave peak velocity",
+        "Tricuspid E"
+      ]
+    },
+    {
+      "methodId": "rvot-pw-adult",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "S12",
+        "rvot-acceleration-time",
+        "RVOT acceleration time",
+        "RVOT AccT"
+      ]
+    },
+    {
+      "methodId": "lv-gls-ste-adult",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "strain"
+      ],
+      "aliases": [
+        "S13",
+        "lv-gls",
+        "LV global longitudinal strain",
+        "LV GLS"
+      ]
+    },
+    {
+      "methodId": "la-strain-rr-adult",
+      "clinicalTopicIds": [
+        "diastolic",
+        "atria"
+      ],
+      "techniqueIds": [
+        "strain"
+      ],
+      "aliases": [
+        "S14",
+        "la-reservoir-strain",
+        "LA reservoir strain",
+        "LARS"
+      ]
+    },
+    {
+      "methodId": "rheumatic-ms-cw-adult",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S15",
+        "mitral-mean-gradient",
+        "Mitral mean gradient",
+        "Mitral MG",
+        "pressure-half-time",
+        "Pressure half-time",
+        "PHT"
+      ]
+    },
+    {
+      "methodId": "native-ts-cw-adult",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S16",
+        "tricuspid-inflow-vti",
+        "Tricuspid inflow velocity-time integral",
+        "TV inflow VTI",
+        "tricuspid-mean-gradient",
+        "Tricuspid valve mean gradient",
+        "TV MG"
+      ]
+    },
+    {
+      "methodId": "native-ps-cw-adult",
+      "clinicalTopicIds": [
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S17",
+        "pulmonary-peak-gradient",
+        "Pulmonary valve peak gradient",
+        "PV peak gradient",
+        "pulmonary-peak-velocity",
+        "Pulmonary valve peak velocity",
+        "PV Vmax"
+      ]
+    },
+    {
+      "methodId": "prosthetic-av-cw-adult",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S18",
+        "at-et-ratio",
+        "Acceleration time / LV ejection time",
+        "AT/ET",
+        "prosthetic-acceleration-time",
+        "Acceleration time of the prosthetic aortic jet",
+        "AT"
+      ]
+    },
+    {
+      "methodId": "prosthetic-mv-cw-adult",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "cw"
+      ],
+      "aliases": [
+        "S19",
+        "mitral-peak-velocity",
+        "Mitral (prosthetic) peak early velocity",
+        "Mitral Vmax",
+        "mitral-mean-gradient",
+        "Mitral mean gradient",
+        "Mitral MG"
+      ]
+    },
+    {
+      "methodId": "prosthetic-tv-cw-adult",
+      "clinicalTopicIds": [
+        "tricuspid-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S20",
+        "tricuspid-e-velocity",
+        "Tricuspid inflow E-wave peak velocity",
+        "Tricuspid E",
+        "tricuspid-mean-gradient",
+        "Tricuspid valve mean gradient",
+        "TV MG",
+        "prosthetic-tricuspid-vti",
+        "Velocity-time integral of the tricuspid prosthesis",
+        "VTI TVP"
+      ]
+    },
+    {
+      "methodId": "prosthetic-pv-cw-adult",
+      "clinicalTopicIds": [
+        "pulmonary-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S21",
+        "pulmonary-mean-gradient",
+        "Pulmonary valve mean gradient",
+        "PV MG",
+        "pulmonary-peak-velocity",
+        "Pulmonary valve peak velocity",
+        "PV Vmax"
+      ]
+    },
+    {
+      "methodId": "native-mr-cw-adult",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "cw"
+      ],
+      "aliases": [
+        "S22",
+        "mr-peak-velocity",
+        "Peak mitral regurgitant jet velocity (CW Doppler)"
+      ]
+    },
+    {
+      "methodId": "native-ar-cw-adult",
+      "clinicalTopicIds": [
+        "aortic-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "S23",
+        "ar-peak-velocity",
+        "Peak aortic regurgitant jet velocity (CW Doppler)",
+        "pressure-half-time",
+        "Pressure half-time",
+        "PHT"
+      ]
+    },
+    {
+      "methodId": "native-pr-cw-adult",
+      "clinicalTopicIds": [
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "cw"
+      ],
+      "aliases": [
+        "S24",
+        "pr-early-diastolic-velocity",
+        "Early diastolic pulmonary regurgitation velocity",
+        "PR early diastolic velocity",
+        "pr-end-diastolic-velocity",
+        "End-diastolic pulmonary regurgitant velocity"
+      ]
+    },
+    {
+      "methodId": "flow-propagation",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "m-mode",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "D01",
+        "flow-propagation-velocity",
+        "Colour M-mode flow propagation velocity",
+        "Vp",
+        "e-vp-ratio",
+        "Mitral E to colour M-mode flow propagation velocity ratio",
+        "E/Vp"
+      ]
+    },
+    {
+      "methodId": "pulmonary-vein-timing",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "D02",
+        "pulmonary-vein-d-deceleration-time",
+        "Deceleration time of pulmonary venous diastolic velocity",
+        "pulmonary-vein-systolic-filling-fraction",
+        "Pulmonary vein systolic filling fraction"
+      ]
+    },
+    {
+      "methodId": "ar-minus-a",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "D03",
+        "ar-a-duration",
+        "Pulmonary vein Ar duration minus mitral A duration",
+        "Ar–A"
+      ]
+    },
+    {
+      "methodId": "mitral-e-acceleration",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "D04",
+        "mitral-e-acceleration-rate",
+        "Peak acceleration rate of mitral E velocity"
+      ]
+    },
+    {
+      "methodId": "lateral-mitral-s",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "tdi"
+      ],
+      "aliases": [
+        "D05",
+        "mitral-annular-s-prime-lateral",
+        "Lateral mitral annular systolic velocity",
+        "Lateral s′"
+      ]
+    },
+    {
+      "methodId": "e-e-prime",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "tdi",
+        "derived"
+      ],
+      "aliases": [
+        "D06",
+        "e-over-e-prime-average",
+        "E/e′ ratio (average)",
+        "Average E/e′",
+        "e-over-e-prime-septal",
+        "E/e′ ratio (septal)",
+        "Septal E/e′",
+        "e-over-e-prime-lateral",
+        "E/e′ ratio (lateral)",
+        "Lateral E/e′",
+        "e-prime-average",
+        "Average mitral annular e′ velocity",
+        "Average e′"
+      ]
+    },
+    {
+      "methodId": "ivrt-te-e",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "tdi",
+        "derived"
+      ],
+      "aliases": [
+        "D07",
+        "ivrt-te-e-prime-ratio",
+        "IVRT to T(E–e′) ratio",
+        "IVRT/TE-e′"
+      ]
+    },
+    {
+      "methodId": "e-srivr",
+      "clinicalTopicIds": [
+        "diastolic"
+      ],
+      "techniqueIds": [
+        "pw",
+        "strain",
+        "derived"
+      ],
+      "aliases": [
+        "D08",
+        "e-srivr-ratio",
+        "Mitral E velocity to isovolumic relaxation strain rate ratio",
+        "E/SRIVR"
+      ]
+    },
+    {
+      "methodId": "mitral-e-respiration",
+      "clinicalTopicIds": [
+        "diastolic",
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "D09",
+        "mitral-e-respiratory-variation",
+        "Respiratory variation in mitral E velocity",
+        "Mitral E variation"
+      ]
+    },
+    {
+      "methodId": "tricuspid-e-respiration",
+      "clinicalTopicIds": [
+        "diastolic",
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "D10",
+        "tricuspid-e-respiratory-variation",
+        "Respiratory variation in tricuspid E velocity",
+        "Tricuspid E variation"
+      ]
+    },
+    {
+      "methodId": "hepatic-vein-reversal",
+      "clinicalTopicIds": [
+        "diastolic",
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "D11"
+      ]
+    },
+    {
+      "methodId": "pericardial-effusion-size",
+      "clinicalTopicIds": [
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "two-d"
+      ],
+      "aliases": [
+        "D12",
+        "pericardial-effusion-size",
+        "Pericardial effusion size (echo-free space at end-diastole)",
+        "PEff size"
+      ]
+    },
+    {
+      "methodId": "pericardial-collapse",
+      "clinicalTopicIds": [
+        "rv",
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "m-mode"
+      ],
+      "aliases": [
+        "D13"
+      ]
+    },
+    {
+      "methodId": "annulus-reversus",
+      "clinicalTopicIds": [
+        "diastolic",
+        "pericardium"
+      ],
+      "techniqueIds": [
+        "m-mode",
+        "tdi"
+      ],
+      "aliases": [
+        "D14",
+        "mitral-annular-e-prime",
+        "Mitral annular e′ velocity",
+        "e′"
+      ]
+    },
+    {
+      "methodId": "lvot-flow",
+      "clinicalTopicIds": [
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "F01",
+        "stroke-volume-index",
+        "Stroke volume index",
+        "SVi",
+        "lvot-vti",
+        "LVOT velocity-time integral",
+        "LVOT VTI"
+      ]
+    },
+    {
+      "methodId": "ava",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "cw",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "F02",
+        "aortic-valve-area",
+        "Aortic valve area (continuity equation)",
+        "AVA",
+        "aortic-valve-area-index",
+        "Aortic valve area indexed to BSA",
+        "AVAi",
+        "av-velocity-ratio",
+        "Velocity ratio (LVOT / aortic valve)",
+        "VR"
+      ]
+    },
+    {
+      "methodId": "gradients",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "F03",
+        "aortic-peak-gradient",
+        "Aortic valve peak gradient",
+        "PG",
+        "aortic-mean-gradient",
+        "Aortic valve mean gradient",
+        "MG",
+        "av-peak-velocity",
+        "Aortic valve peak velocity",
+        "Vmax"
+      ]
+    },
+    {
+      "methodId": "aortic-eoa",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "F05",
+        "prosthetic-eoa",
+        "Prosthetic valve effective orifice area",
+        "EOA",
+        "eoa-index",
+        "Indexed effective orifice area",
+        "EOAi",
+        "av-velocity-ratio",
+        "Velocity ratio (LVOT / aortic valve)",
+        "VR",
+        "at-et-ratio",
+        "Acceleration time / LV ejection time",
+        "AT/ET",
+        "prosthetic-acceleration-time",
+        "Acceleration time of the prosthetic aortic jet",
+        "AT"
+      ]
+    },
+    {
+      "methodId": "mitral-dvi",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "F06",
+        "prosthetic-mitral-vti-ratio",
+        "VTI prosthetic mitral valve / VTI LVOT",
+        "VTI PrMV/LVOT",
+        "mitral-peak-velocity",
+        "Mitral (prosthetic) peak early velocity",
+        "Mitral Vmax",
+        "mitral-peak-gradient",
+        "Mitral valve peak gradient",
+        "PG",
+        "mitral-mean-gradient",
+        "Mitral mean gradient",
+        "Mitral MG",
+        "prosthetic-eoa",
+        "Prosthetic valve effective orifice area",
+        "EOA",
+        "eoa-index",
+        "Indexed effective orifice area",
+        "EOAi"
+      ]
+    },
+    {
+      "methodId": "tricuspid-dvi",
+      "clinicalTopicIds": [
+        "tricuspid-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "F07",
+        "prosthetic-tricuspid-vti",
+        "Velocity-time integral of the tricuspid prosthesis",
+        "VTI TVP",
+        "prosthetic-tricuspid-vti-ratio",
+        "VTI prosthetic tricuspid valve / VTI LVOT",
+        "VTI PrTV/LVOT",
+        "tricuspid-e-velocity",
+        "Tricuspid inflow E-wave peak velocity",
+        "Tricuspid E",
+        "tricuspid-mean-gradient",
+        "Tricuspid valve mean gradient",
+        "TV MG"
+      ]
+    },
+    {
+      "methodId": "pulmonary-at",
+      "clinicalTopicIds": [
+        "pulmonary-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "F08",
+        "prosthetic-pulmonary-acceleration-time",
+        "Acceleration time of the prosthetic pulmonary valve",
+        "AT",
+        "prosthetic-rvot-mean-gradient",
+        "Prosthetic right ventricular outflow tract mean gradient",
+        "RVOT MG",
+        "pulmonary-mean-gradient",
+        "Pulmonary valve mean gradient",
+        "PV MG",
+        "pulmonary-peak-gradient",
+        "Pulmonary valve peak gradient",
+        "PV peak gradient",
+        "pulmonary-peak-velocity",
+        "Pulmonary valve peak velocity",
+        "PV Vmax"
+      ]
+    },
+    {
+      "methodId": "graft",
+      "clinicalTopicIds": [
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "F10",
+        "lvad-outflow-sd-ratio",
+        "LVAD outflow graft peak systolic/end-diastolic velocity ratio",
+        "Outflow S/D ratio",
+        "lvad-outflow-diastolic-acceleration",
+        "LVAD outflow graft diastolic acceleration",
+        "Outflow diastolic acceleration"
+      ]
+    },
+    {
+      "methodId": "tavi-pair",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "F11",
+        "av-velocity-ratio",
+        "Velocity ratio (LVOT / aortic valve)",
+        "VR",
+        "prosthetic-eoa",
+        "Prosthetic valve effective orifice area",
+        "EOA"
+      ]
+    },
+    {
+      "methodId": "mr-pisa",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "V01",
+        "pisa-radius",
+        "Flow convergence (PISA) radius",
+        "PISA radius",
+        "eroa",
+        "Effective regurgitant orifice area",
+        "EROA",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "tr-pisa",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "V02",
+        "pisa-radius",
+        "Flow convergence (PISA) radius",
+        "PISA radius",
+        "eroa",
+        "Effective regurgitant orifice area",
+        "EROA",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "ar-pisa",
+      "clinicalTopicIds": [
+        "aortic-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "V03",
+        "eroa",
+        "Effective regurgitant orifice area",
+        "EROA",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "mr-exercise-eroa",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "stress"
+      ],
+      "techniqueIds": [
+        "cw",
+        "colour",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "V04",
+        "eroa-increase-with-exercise",
+        "Increase in EROA from rest to peak exercise",
+        "ΔEROA"
+      ]
+    },
+    {
+      "methodId": "mr-vena-contracta",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "colour",
+        "3d"
+      ],
+      "aliases": [
+        "V05",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW"
+      ]
+    },
+    {
+      "methodId": "tr-vena-contracta",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "colour",
+        "3d"
+      ],
+      "aliases": [
+        "V06",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW",
+        "vena-contracta-area",
+        "Vena contracta area",
+        "VCA"
+      ]
+    },
+    {
+      "methodId": "mr-rheumatic-length",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "colour",
+        "linear"
+      ],
+      "aliases": [
+        "V07",
+        "mr-jet-length",
+        "Mitral regurgitant colour jet length"
+      ]
+    },
+    {
+      "methodId": "mitral-lvot-vti",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "V08",
+        "mitral-lvot-vti-ratio",
+        "Mitral to LVOT VTI ratio",
+        "VTI MV/LVOT"
+      ]
+    },
+    {
+      "methodId": "tv-continuity",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "V09",
+        "tricuspid-valve-area",
+        "Tricuspid valve area (continuity equation)",
+        "TVA"
+      ]
+    },
+    {
+      "methodId": "pr-index-dt",
+      "clinicalTopicIds": [
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "V10",
+        "pr-index",
+        "Pulmonary regurgitation index (PR duration / diastole duration)",
+        "PR index",
+        "pr-deceleration-time",
+        "Deceleration time of the PR spectral Doppler signal",
+        "PR DT",
+        "pressure-half-time",
+        "Pressure half-time",
+        "PHT"
+      ]
+    },
+    {
+      "methodId": "pr-branch-reversal",
+      "clinicalTopicIds": [
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "V11"
+      ]
+    },
+    {
+      "methodId": "mv-annulus-ap",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "V12",
+        "mitral-annulus-ap-diameter",
+        "Mitral annulus anteroposterior diameter",
+        "MA AP diameter"
+      ]
+    },
+    {
+      "methodId": "mv-leaflet-displacement",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "V13",
+        "mitral-leaflet-displacement",
+        "Systolic mitral leaflet displacement above the annular high points"
+      ]
+    },
+    {
+      "methodId": "mv-tenting-index",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "V14",
+        "mitral-tenting-area-index",
+        "Mitral leaflet tenting area index",
+        "Tenting area index"
+      ]
+    },
+    {
+      "methodId": "mv-planimetry",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "3d",
+        "area"
+      ],
+      "aliases": [
+        "V15",
+        "mitral-valve-area",
+        "Mitral valve area",
+        "MVA"
+      ]
+    },
+    {
+      "methodId": "ar-central-jet",
+      "clinicalTopicIds": [
+        "aortic-valve"
+      ],
+      "techniqueIds": [
+        "colour",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "V16",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW",
+        "ar-jet-width-to-lvot-width",
+        "AR jet width / LVOT width",
+        "Jet width/LVOT width",
+        "ar-jet-area-to-lvot-area",
+        "AR jet area / LVOT area",
+        "Jet CSA/LVOT CSA"
+      ]
+    },
+    {
+      "methodId": "prosthetic-ar-pvl",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "V17",
+        "pvl-circumferential-extent",
+        "Circumferential extent of paravalvular regurgitation",
+        "PVL extent"
+      ]
+    },
+    {
+      "methodId": "tr-colour-area",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "colour",
+        "area"
+      ],
+      "aliases": [
+        "V18",
+        "colour-jet-area",
+        "Colour Doppler jet area",
+        "Jet area"
+      ]
+    },
+    {
+      "methodId": "pr-jet-annulus",
+      "clinicalTopicIds": [
+        "pulmonary-valve"
+      ],
+      "techniqueIds": [
+        "colour",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "V19",
+        "pr-jet-width-to-annulus",
+        "PR jet width / pulmonary annulus diameter",
+        "PR jet width/annulus",
+        "pr-jet-width-percent-annulus",
+        "PR jet width as % of pulmonary annulus"
+      ]
+    },
+    {
+      "methodId": "prosthetic-mr-colour",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "colour",
+        "area"
+      ],
+      "aliases": [
+        "V20",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW",
+        "colour-jet-area",
+        "Colour Doppler jet area",
+        "Jet area",
+        "pisa-radius",
+        "Flow convergence (PISA) radius",
+        "PISA radius"
+      ]
+    },
+    {
+      "methodId": "prosthetic-tr-colour",
+      "clinicalTopicIds": [
+        "tricuspid-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "colour",
+        "area"
+      ],
+      "aliases": [
+        "V21",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW",
+        "pisa-radius",
+        "Flow convergence (PISA) radius",
+        "PISA radius"
+      ]
+    },
+    {
+      "methodId": "prosthetic-ar-colour",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "colour",
+        "area"
+      ],
+      "aliases": [
+        "V22",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW",
+        "ar-jet-width-to-lvot-width",
+        "AR jet width / LVOT width",
+        "Jet width/LVOT width",
+        "vena-contracta-area",
+        "Vena contracta area",
+        "VCA"
+      ]
+    },
+    {
+      "methodId": "mr-volume",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "V23",
+        "regurgitant-fraction",
+        "Regurgitant fraction",
+        "RF",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "tr-volume",
+      "clinicalTopicIds": [
+        "tricuspid-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "V24",
+        "regurgitant-fraction",
+        "Regurgitant fraction",
+        "RF",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "ar-volume",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "V25",
+        "regurgitant-fraction",
+        "Regurgitant fraction",
+        "RF",
+        "regurgitant-volume",
+        "Regurgitant volume",
+        "RVol"
+      ]
+    },
+    {
+      "methodId": "pr-volume",
+      "clinicalTopicIds": [
+        "pulmonary-valve",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "V26",
+        "regurgitant-fraction",
+        "Regurgitant fraction",
+        "RF"
+      ]
+    },
+    {
+      "methodId": "teer-residual-jets",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "tricuspid-valve",
+        "prosthetic-valves"
+      ],
+      "techniqueIds": [
+        "colour"
+      ],
+      "aliases": [
+        "V27",
+        "vena-contracta-width",
+        "Vena contracta width",
+        "VCW"
+      ]
+    },
+    {
+      "methodId": "pulmonary-vein-systolic-reversal",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "V28"
+      ]
+    },
+    {
+      "methodId": "hepatic-vein-systolic-reversal",
+      "clinicalTopicIds": [
+        "tricuspid-valve"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "V29"
+      ]
+    },
+    {
+      "methodId": "rheumatic-mitral-leaflet",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "V30"
+      ]
+    },
+    {
+      "methodId": "wilkins-score",
+      "clinicalTopicIds": [
+        "mitral-valve"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "V31"
+      ]
+    },
+    {
+      "methodId": "dimensions",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "lv-systolic"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "L01",
+        "lv-fractional-shortening",
+        "LV fractional shortening",
+        "FS",
+        "lvedd-index",
+        "LV end-diastolic diameter indexed to BSA",
+        "LVEDD/BSA",
+        "lvesd-index",
+        "LV end-systolic diameter indexed to BSA",
+        "LVESD/BSA"
+      ]
+    },
+    {
+      "methodId": "mass",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "L02",
+        "lv-mass",
+        "LV mass",
+        "lv-mass-index",
+        "LV mass index",
+        "LVMi",
+        "lv-mass-height-index",
+        "LV mass indexed to height^2.7",
+        "LVM/height^2.7",
+        "relative-wall-thickness",
+        "Relative wall thickness",
+        "RWT",
+        "posterior-wall-thickness",
+        "Posterior wall thickness",
+        "PWd",
+        "septal-wall-thickness",
+        "Interventricular septal thickness",
+        "IVSd"
+      ]
+    },
+    {
+      "methodId": "mass-shell",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "3d",
+        "derived"
+      ],
+      "aliases": [
+        "L03",
+        "lv-mass-index-3d",
+        "LV mass index by 3D echocardiography",
+        "3D LVMi"
+      ]
+    },
+    {
+      "methodId": "indexed-volume",
+      "clinicalTopicIds": [
+        "lv-systolic"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "L04",
+        "lv-edv-index",
+        "LV end-diastolic volume index",
+        "LV EDVi",
+        "lv-esv-index",
+        "LV end-systolic volume index",
+        "LV ESVi",
+        "lvef-decrease-from-baseline",
+        "Decrease in LVEF from baseline (percentage points)",
+        "lv-edv",
+        "LV end-diastolic volume",
+        "LV EDV",
+        "lv-esv",
+        "LV end-systolic volume",
+        "LV ESV",
+        "lvef",
+        "LV ejection fraction",
+        "LVEF"
+      ]
+    },
+    {
+      "methodId": "max-wall",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "L05",
+        "max-lv-wall-thickness",
+        "Maximal LV wall thickness",
+        "MWT"
+      ]
+    },
+    {
+      "methodId": "compacted",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "colour"
+      ],
+      "aliases": [
+        "L06",
+        "compacted-layer-thickness",
+        "Compacted myocardial layer thickness"
+      ]
+    },
+    {
+      "methodId": "lv-visibility",
+      "clinicalTopicIds": [
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d"
+      ],
+      "aliases": [
+        "L07",
+        "nonvisualised-lv-segments",
+        "LV segments not adequately visualised"
+      ]
+    },
+    {
+      "methodId": "sparing",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "strain",
+        "derived"
+      ],
+      "aliases": [
+        "L08",
+        "apical-sparing-ratio",
+        "Relative apical sparing ratio of longitudinal strain"
+      ]
+    },
+    {
+      "methodId": "gls-relative",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "myocardium"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "strain",
+        "derived"
+      ],
+      "aliases": [
+        "L09",
+        "gls-relative-decline",
+        "Relative decline in LV GLS from baseline",
+        "ΔGLS (relative)",
+        "lv-gls",
+        "LV global longitudinal strain",
+        "LV GLS"
+      ]
+    },
+    {
+      "methodId": "vegetation",
+      "clinicalTopicIds": [
+        "transthoracic-other"
+      ],
+      "techniqueIds": [
+        "two-d"
+      ],
+      "aliases": [
+        "L10",
+        "vegetation-length",
+        "Vegetation length",
+        "Vegetation size",
+        "vegetation-size",
+        "Vegetation size (maximal length)"
+      ]
+    },
+    {
+      "methodId": "rv-indexed-diameters",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "R01",
+        "rv-basal-diameter-index",
+        "RV basal diameter indexed to BSA",
+        "RVD1 index",
+        "rv-mid-diameter-index",
+        "RV mid-cavity diameter index",
+        "RVD2 index"
+      ]
+    },
+    {
+      "methodId": "rv-indexed-areas",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "R02",
+        "rv-eda",
+        "RV end-diastolic area",
+        "RV EDA",
+        "rv-esa",
+        "RV end-systolic area",
+        "RV ESA",
+        "rv-eda-index",
+        "RV end-diastolic area indexed to BSA",
+        "RV EDAi",
+        "rv-esa-index",
+        "RV end-systolic area indexed to BSA",
+        "RV ESAi"
+      ]
+    },
+    {
+      "methodId": "rv-lv-area-ratio",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "R03",
+        "rv-lv-ratio",
+        "RV to LV basal diameter ratio",
+        "RV/LV",
+        "rv-lv-basal-ratio",
+        "RV/LV basal diameter or area ratio",
+        "RV/LV ratio"
+      ]
+    },
+    {
+      "methodId": "rv-inflow-wall-thickness",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R04",
+        "rv-wall-thickness",
+        "RV wall thickness",
+        "RV wall"
+      ]
+    },
+    {
+      "methodId": "rvot-psax-diameters",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R05",
+        "rvot-proximal-diameter",
+        "RVOT proximal diameter",
+        "RVOT prox",
+        "rvot-distal-diameter",
+        "RVOT distal diameter",
+        "RVOT distal"
+      ]
+    },
+    {
+      "methodId": "main-pa-width",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R06",
+        "pa-diameter",
+        "Main pulmonary artery diameter",
+        "PA diameter"
+      ]
+    },
+    {
+      "methodId": "ivc-collapse-estimated-rap",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "m-mode",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "R07",
+        "ivc-diameter",
+        "Inferior vena cava diameter",
+        "IVC diameter",
+        "ivc-collapse",
+        "Inspiratory IVC collapse (sniff or quiet respiration)",
+        "rap",
+        "Right atrial pressure (estimated)",
+        "RAP"
+      ]
+    },
+    {
+      "methodId": "rv-pw-mpi",
+      "clinicalTopicIds": [
+        "rv",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "R08",
+        "rv-mpi-pulsed-doppler",
+        "RV myocardial performance index (pulsed Doppler)",
+        "RV MPI (PW)",
+        "rv-mpi",
+        "RV myocardial performance index",
+        "RV MPI"
+      ]
+    },
+    {
+      "methodId": "tr-derived-rvsp-pasp",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "R09",
+        "rvsp",
+        "RV systolic pressure",
+        "RVSP",
+        "spap",
+        "Systolic pulmonary artery pressure",
+        "SPAP",
+        "tr-velocity",
+        "Peak tricuspid regurgitant velocity",
+        "TRV",
+        "rap",
+        "Right atrial pressure (estimated)",
+        "RAP"
+      ]
+    },
+    {
+      "methodId": "tapse-pasp-coupling",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw",
+        "m-mode",
+        "derived"
+      ],
+      "aliases": [
+        "R10",
+        "tapse-pasp-ratio",
+        "TAPSE to PASP ratio",
+        "TAPSE/PASP"
+      ]
+    },
+    {
+      "methodId": "pr-derived-pap",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "R11",
+        "pr-early-diastolic-velocity",
+        "Early diastolic pulmonary regurgitation velocity",
+        "PR early diastolic velocity",
+        "pr-end-diastolic-velocity",
+        "End-diastolic pulmonary regurgitant velocity"
+      ]
+    },
+    {
+      "methodId": "pvr-doppler-estimate",
+      "clinicalTopicIds": [
+        "rv",
+        "pulmonary-hypertension",
+        "haemodynamics"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "derived"
+      ],
+      "aliases": [
+        "R12"
+      ]
+    },
+    {
+      "methodId": "rv-strain-three-six",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "strain"
+      ],
+      "aliases": [
+        "R13",
+        "rv-free-wall-strain",
+        "RV free-wall longitudinal strain",
+        "RV FWS",
+        "rv-global-longitudinal-strain",
+        "RV global longitudinal strain (six-segment)",
+        "RV GLS"
+      ]
+    },
+    {
+      "methodId": "tte-distal-aorta-survey",
+      "clinicalTopicIds": [
+        "aorta"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R14"
+      ]
+    },
+    {
+      "methodId": "rap-secondary-doppler",
+      "clinicalTopicIds": [
+        "diastolic",
+        "rv"
+      ],
+      "techniqueIds": [
+        "pw",
+        "tdi",
+        "derived"
+      ],
+      "aliases": [
+        "R15"
+      ]
+    },
+    {
+      "methodId": "rv3d",
+      "clinicalTopicIds": [
+        "rv"
+      ],
+      "techniqueIds": [
+        "3d",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "R16",
+        "rv-edv-3d",
+        "RV end-diastolic volume (3D)",
+        "RV EDV",
+        "rv-esv-3d",
+        "RV end-systolic volume (3D)",
+        "RV ESV",
+        "rv-edv-index",
+        "RV end-diastolic volume indexed to BSA",
+        "RV EDVi",
+        "rv-esv-index",
+        "RV end-systolic volume indexed to BSA",
+        "RV ESVi",
+        "rv-ejection-fraction",
+        "RV ejection fraction",
+        "RV EF",
+        "rv-3d-ef",
+        "RV ejection fraction (3D)",
+        "RV 3D EF"
+      ]
+    },
+    {
+      "methodId": "ra3d",
+      "clinicalTopicIds": [
+        "atria"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "3d",
+        "area",
+        "volume"
+      ],
+      "aliases": [
+        "R17",
+        "ra-esv-index-3d",
+        "RA end-systolic volume index (3D)",
+        "RA ESVi 3D",
+        "ra-edv-index-3d",
+        "RA end-diastolic volume index (3D)",
+        "RA EDVi 3D",
+        "ra-volume-index-disks",
+        "RA volume index (method of disks)",
+        "RAVi (disks)",
+        "ra-volume-index-area-length",
+        "RA volume index (area-length method)",
+        "RAVi (area-length)"
+      ]
+    },
+    {
+      "methodId": "aortic-plaque",
+      "clinicalTopicIds": [
+        "aorta"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R18",
+        "aortic-plaque-thickness",
+        "Aortic atheroma plaque thickness"
+      ]
+    },
+    {
+      "methodId": "aortic-wall",
+      "clinicalTopicIds": [
+        "aorta"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "R19",
+        "aortic-wall-thickness",
+        "Aortic wall thickness"
+      ]
+    },
+    {
+      "methodId": "segment-score",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "stress"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X01",
+        "diastolic-wall-thickness",
+        "Segmental end-diastolic wall thickness",
+        "segmental-systolic-thickening",
+        "Segmental systolic wall thickening",
+        "peak-wmsi",
+        "Peak stress LV wall motion score index",
+        "Peak WMSI",
+        "wmsi-change-with-stress",
+        "Change in wall motion score index from rest to peak stress",
+        "ΔWMSI",
+        "segments-with-contractile-reserve",
+        "Dysfunctional segments with contractile reserve"
+      ]
+    },
+    {
+      "methodId": "rv-wall-score",
+      "clinicalTopicIds": [
+        "rv",
+        "stress"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X02",
+        "peak-rv-wmsi",
+        "Peak stress RV wall motion score index",
+        "Peak RV WMSI"
+      ]
+    },
+    {
+      "methodId": "stress-volume",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "stress"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "strain",
+        "area",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "X04",
+        "lvef-change-with-stress",
+        "Change in LVEF from rest to peak stress",
+        "ΔLVEF",
+        "gls-change-with-exercise",
+        "Change in LV global longitudinal strain from rest to peak exercise",
+        "ΔGLS"
+      ]
+    },
+    {
+      "methodId": "stress-grad",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "mitral-valve",
+        "stress"
+      ],
+      "techniqueIds": [
+        "cw",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X05",
+        "aortic-mean-gradient-increase",
+        "Increase in aortic mean gradient from rest to peak exercise",
+        "ΔMPG",
+        "mitral-mean-gradient-increase",
+        "Increase in mitral mean gradient from rest to peak stress",
+        "Δ mitral MPG"
+      ]
+    },
+    {
+      "methodId": "dse",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "haemodynamics",
+        "stress"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X06",
+        "dse-stroke-volume-increase",
+        "Stroke volume increase with low-dose dobutamine (flow reserve)",
+        "ΔSV",
+        "stroke-volume-increase-with-stress",
+        "Increase in stroke volume from rest to peak stress",
+        "aortic-valve-area",
+        "Aortic valve area (continuity equation)",
+        "AVA"
+      ]
+    },
+    {
+      "methodId": "stress-filling",
+      "clinicalTopicIds": [
+        "diastolic",
+        "stress"
+      ],
+      "techniqueIds": [
+        "pw",
+        "cw",
+        "tdi",
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X07",
+        "e-over-e-prime-average",
+        "E/e′ ratio (average)",
+        "Average E/e′",
+        "tr-velocity",
+        "Peak tricuspid regurgitant velocity",
+        "TRV"
+      ]
+    },
+    {
+      "methodId": "lad-cfvr",
+      "clinicalTopicIds": [
+        "haemodynamics",
+        "stress"
+      ],
+      "techniqueIds": [
+        "pw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "X08",
+        "coronary-flow-reserve",
+        "Coronary flow reserve",
+        "CFR"
+      ]
+    },
+    {
+      "methodId": "exercise-pressure",
+      "clinicalTopicIds": [
+        "pulmonary-hypertension",
+        "haemodynamics",
+        "stress"
+      ],
+      "techniqueIds": [
+        "stress",
+        "derived"
+      ],
+      "aliases": [
+        "X09"
+      ]
+    },
+    {
+      "methodId": "neonatal-timing",
+      "clinicalTopicIds": [
+        "rv",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "C01",
+        "paat-to-rvet-ratio",
+        "Pulmonary artery acceleration time to RV ejection time ratio",
+        "PAAT/RVET",
+        "rvet-to-paat-ratio",
+        "RV ejection time to pulmonary artery acceleration time ratio",
+        "RVET/PAAT"
+      ]
+    },
+    {
+      "methodId": "neonatal-function",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "rv",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "C02",
+        "rv-fac-fraction",
+        "RV fractional area change (as a fraction)",
+        "RV FAC",
+        "lv-systolic-eccentricity-index",
+        "LV end-systolic eccentricity index",
+        "Systolic EI",
+        "lv-fractional-shortening",
+        "LV fractional shortening",
+        "FS"
+      ]
+    },
+    {
+      "methodId": "neonatal-output",
+      "clinicalTopicIds": [
+        "haemodynamics",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "C03"
+      ]
+    },
+    {
+      "methodId": "la-ao",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "m-mode",
+        "derived"
+      ],
+      "aliases": [
+        "C04",
+        "la-to-aorta-ratio",
+        "Left atrium to aorta ratio",
+        "LA/Ao"
+      ]
+    },
+    {
+      "methodId": "branch-flow",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "pw"
+      ],
+      "aliases": [
+        "C05",
+        "branch-pa-diastolic-velocity",
+        "Branch pulmonary artery diastolic flow velocity"
+      ]
+    },
+    {
+      "methodId": "post-switch",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "cw"
+      ],
+      "aliases": [
+        "C06",
+        "branch-pa-peak-velocity",
+        "Branch pulmonary artery peak Doppler velocity"
+      ]
+    },
+    {
+      "methodId": "ductus",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "cw",
+        "colour",
+        "linear"
+      ],
+      "aliases": [
+        "C07",
+        "pda-right-to-left-flow",
+        "Right-to-left share of transductal systolic flow"
+      ]
+    },
+    {
+      "methodId": "pv-connection",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "pw",
+        "colour"
+      ],
+      "aliases": [
+        "C08",
+        "pulmonary-vein-velocity",
+        "Pulmonary vein flow velocity"
+      ]
+    },
+    {
+      "methodId": "arch-flow",
+      "clinicalTopicIds": [
+        "aorta",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "cw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "C09"
+      ]
+    },
+    {
+      "methodId": "asd-diameter-rims",
+      "clinicalTopicIds": [
+        "atria",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "colour",
+        "linear"
+      ],
+      "aliases": [
+        "C10",
+        "asd-diameter",
+        "Atrial septal defect diameter",
+        "atrial-septal-rim",
+        "Atrial septal defect rim length"
+      ]
+    },
+    {
+      "methodId": "pfo-contrast",
+      "clinicalTopicIds": [
+        "atria",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "contrast"
+      ],
+      "aliases": [
+        "C11"
+      ]
+    },
+    {
+      "methodId": "atrial-septum-excursion",
+      "clinicalTopicIds": [
+        "atria",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "C12"
+      ]
+    },
+    {
+      "methodId": "shunt-flow-ratio",
+      "clinicalTopicIds": [
+        "haemodynamics",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "pw",
+        "derived"
+      ],
+      "aliases": [
+        "C13"
+      ]
+    },
+    {
+      "methodId": "vsd-peak-gradient",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "cw",
+        "colour",
+        "derived"
+      ],
+      "aliases": [
+        "C14"
+      ]
+    },
+    {
+      "methodId": "avsd-balance",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "derived"
+      ],
+      "aliases": [
+        "C15"
+      ]
+    },
+    {
+      "methodId": "ebstein-offset",
+      "clinicalTopicIds": [
+        "tricuspid-valve",
+        "congenital"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear",
+        "derived"
+      ],
+      "aliases": [
+        "C16"
+      ]
+    },
+    {
+      "methodId": "fontan-flow",
+      "clinicalTopicIds": [
+        "congenital"
+      ],
+      "techniqueIds": [
+        "pw",
+        "colour"
+      ],
+      "aliases": [
+        "C17"
+      ]
+    },
+    {
+      "methodId": "paed-reference-selection",
+      "clinicalTopicIds": [
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "m-mode",
+        "derived"
+      ],
+      "aliases": [
+        "P01",
+        "measurement-z-score",
+        "Z score of a cardiac measurement"
+      ]
+    },
+    {
+      "methodId": "paed-mmode-lv",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "m-mode",
+        "linear"
+      ],
+      "aliases": [
+        "P02"
+      ]
+    },
+    {
+      "methodId": "paed-max-wall",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "myocardium",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P03",
+        "lv-wall-thickness-z-score",
+        "LV wall thickness z score"
+      ]
+    },
+    {
+      "methodId": "paed-av-annuli",
+      "clinicalTopicIds": [
+        "mitral-valve",
+        "tricuspid-valve",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P04"
+      ]
+    },
+    {
+      "methodId": "paed-semilunar-annuli",
+      "clinicalTopicIds": [
+        "aortic-valve",
+        "pulmonary-valve",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P05"
+      ]
+    },
+    {
+      "methodId": "paed-aortic-root",
+      "clinicalTopicIds": [
+        "aorta",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P06"
+      ]
+    },
+    {
+      "methodId": "paed-arch-preterm",
+      "clinicalTopicIds": [
+        "aorta",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P07"
+      ]
+    },
+    {
+      "methodId": "paed-pulmonary-arteries",
+      "clinicalTopicIds": [
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P08"
+      ]
+    },
+    {
+      "methodId": "paed-coronaries-kawasaki",
+      "clinicalTopicIds": [
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "linear"
+      ],
+      "aliases": [
+        "P09"
+      ]
+    },
+    {
+      "methodId": "paed-lv-length-mass",
+      "clinicalTopicIds": [
+        "lv-geometry",
+        "lv-systolic",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "volume",
+        "derived"
+      ],
+      "aliases": [
+        "P10"
+      ]
+    },
+    {
+      "methodId": "paed-atrial-area",
+      "clinicalTopicIds": [
+        "atria",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "area",
+        "volume"
+      ],
+      "aliases": [
+        "P11"
+      ]
+    },
+    {
+      "methodId": "paed-tapse",
+      "clinicalTopicIds": [
+        "rv",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "m-mode"
+      ],
+      "aliases": [
+        "P15"
+      ]
+    },
+    {
+      "methodId": "paed-ste-platform",
+      "clinicalTopicIds": [
+        "lv-systolic",
+        "rv",
+        "paediatric"
+      ],
+      "techniqueIds": [
+        "two-d",
+        "strain"
+      ],
+      "aliases": [
+        "P16"
+      ]
+    }
+  ]
+}

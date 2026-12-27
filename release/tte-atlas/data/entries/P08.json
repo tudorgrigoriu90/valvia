@@ -1,0 +1,87 @@
+{
+  "id": "paed-pulmonary-arteries",
+  "title": "Main and branch pulmonary artery diameters",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference"
+  ],
+  "tech": "2D — linear",
+  "intro": "Identify the main pulmonary trunk and both proximal branches before measuring. Each has its own paediatric PHN row.",
+  "art": [
+    {
+      "frame": "05B",
+      "vb": "84 46 699 748",
+      "title": "PSAX — Main PA",
+      "note": "Measure beyond the open valve but before the trunk divides. Confirm the branch level on the bifurcation view.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M463.00 630.00 L668.00 630.00M463.00 615.42 L463.00 644.58M668.00 615.42 L668.00 644.58\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.617\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M463.00 630.00 L668.00 630.00M463.00 615.42 L463.00 644.58M668.00 615.42 L668.00 644.58\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.617000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"504.93\" y=\"686.98\" width=\"116.15\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"563.0\" y=\"711.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Main PA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"289.03\" y=\"501.72\" width=\"49.94\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"314.0\" y=\"525.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><path d=\"M611.00 284.00 L611.00 377.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M611.00 284.00 L611.00 377.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"611.00\" cy=\"377.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"585.15\" y=\"267.72\" width=\"51.70\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"611.0\" y=\"291.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text><rect x=\"517.91\" y=\"654.72\" width=\"70.18\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"553.0\" y=\"678.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">MPA</text></g>",
+      "zoom": null,
+      "id": "view-1"
+    },
+    {
+      "frame": "26A",
+      "vb": "88 45 803 892",
+      "title": "PSAX — Right PA",
+      "note": "Follow the branch behind the aorta. Confirm side and course in the full sweep.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M453.79 821.83 L378.04 684.72M441.34 828.71 L466.24 814.95M365.59 691.59 L390.48 677.84\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M453.79 821.83 L378.04 684.72M441.34 828.71 L466.24 814.95M365.59 691.59 L390.48 677.84\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"169.97\" y=\"692.98\" width=\"120.06\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"230.0\" y=\"717.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Right PA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"278.17\" y=\"488.46\" width=\"47.67\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"302.0\" y=\"511.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><rect x=\"501.50\" y=\"489.46\" width=\"66.99\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"535.0\" y=\"512.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">MPA</text><path d=\"M411.00 845.00 L385.00 773.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M411.00 845.00 L385.00 773.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"385.00\" cy=\"773.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"379.19\" y=\"829.46\" width=\"63.63\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"411.0\" y=\"852.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text><path d=\"M765.00 658.00 L712.00 751.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M765.00 658.00 L712.00 751.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"712.00\" cy=\"751.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"733.18\" y=\"642.46\" width=\"63.63\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"765.0\" y=\"665.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">LPA</text></g>",
+      "zoom": null,
+      "id": "view-2"
+    },
+    {
+      "frame": "26A",
+      "vb": "88 45 803 892",
+      "title": "PSAX — Left PA",
+      "note": "Follow the branch toward the left lung and clear the branching flare.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M747.43 686.25 L655.27 783.02M757.72 696.06 L737.13 676.45M665.57 792.82 L644.97 773.21\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M747.43 686.25 L655.27 783.02M757.72 696.06 L737.13 676.45M665.57 792.82 L644.97 773.21\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.503\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"668.87\" y=\"563.98\" width=\"106.26\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"722.0\" y=\"588.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#45F5DC\">Left PA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"278.17\" y=\"488.46\" width=\"47.67\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"302.0\" y=\"511.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><rect x=\"501.50\" y=\"489.46\" width=\"66.99\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"535.0\" y=\"512.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">MPA</text><path d=\"M411.00 845.00 L385.00 773.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M411.00 845.00 L385.00 773.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"385.00\" cy=\"773.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"379.19\" y=\"829.46\" width=\"63.63\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"411.0\" y=\"852.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">RPA</text><path d=\"M765.00 658.00 L712.00 751.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M765.00 658.00 L712.00 751.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"712.00\" cy=\"751.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"733.18\" y=\"642.46\" width=\"63.63\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"765.0\" y=\"665.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">LPA</text></g>",
+      "zoom": null,
+      "id": "view-3"
+    }
+  ],
+  "acquire": [
+    [
+      "Window",
+      "Tilt from aortic-level parasternal short axis to the bifurcation. Follow each branch to establish anatomical side. Use colour for orientation, then freeze the clear 2D lumen."
+    ],
+    [
+      "Timing",
+      "Choose the maximal systolic inner diameter at each level."
+    ]
+  ],
+  "measure": [
+    "Measure across the straight main pulmonary artery between the pulmonary valve and bifurcation.",
+    "For RPA and LPA, place perpendicular inner-edge calipers in each proximal branch beyond the branching flare. Preserve separate values in cm."
+  ],
+  "checks": [
+    "Beware apparent narrowing from an oblique slice. Confirm both walls in another sweep.",
+    "Avoid extrapolating the native PHN model to surgically reconstructed pulmonary arteries or substituting adult diastolic measurements."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "ASE paediatric quantification 2010",
+      "url": "https://doi.org/10.1016/j.echo.2010.03.019",
+      "locator": "Table 7 and Figs 14–16 — Aortic, coronary and pulmonary measurements"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P08",
+  "formula": "",
+  "panels": [],
+  "revision": "921aea5323fcaeda",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-pulmonary-arteries/"
+}

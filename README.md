@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-152: paediatric, CHD and ACHD expansion plus deferred coverage UI |
-| Next task | CH-153: private integrated imaging and Valve Interaction Explorer reconstruction; [intake and review boundaries](docs/safety/ch153-imaging-interactions.md). Existing public content remains unchanged pending review. |
+| Last completed task | CH-155 · Approved TTE Atlas replacement on the integration branch |
+| Next task | Review staging, run branch CI and obtain deployment approval. Production remains on the prior release. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.
@@ -25,6 +25,8 @@ Subtopic pictograms: [full rollout and verification record](docs/safety/subtopic
 QoL release: [implementation and verification record](docs/safety/qol-audit-2d36be0-disposition.md). Finder return, device-only saved references, population-aware search, algorithm discovery, section sharing, change filtering, source reuse and exact row focus preserve clinical content and the educational-use boundary.
 
 CH-151: [release safety and maintenance record](docs/safety/ch151-six-goal-release.md). The reference data, review status, exact Atlas preview figures and existing clinical logic remain unchanged. No clinical interaction assertions or donation action ship in this release.
+
+CH-155 replaces the public TTE Measurement Atlas with 164 approved articles. The [release record](docs/safety/approved-tte-atlas.md) covers the sealed source, reference links, offline upgrade and rollback. See the [separate private imaging workflow](docs/safety/ch153-imaging-interactions.md) for authoring and rehearsal profiles.
 
 ## Waiting on the product owner
 

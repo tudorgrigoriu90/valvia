@@ -30,12 +30,12 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Decide
         run: |
           gh pr list --state open --limit 200 --json number,headRefName,isDraft,createdAt,updatedAt,labels > "$RUNNER_TEMP/prs.json"
-          npx tsx pipeline/stale/cli.ts "$RUNNER_TEMP/prs.json" > "$RUNNER_TEMP/actions.json"
+          ./node_modules/.bin/tsx pipeline/stale/cli.ts "$RUNNER_TEMP/prs.json" > "$RUNNER_TEMP/actions.json"
           cat "$RUNNER_TEMP/actions.json"
 
       - name: Act

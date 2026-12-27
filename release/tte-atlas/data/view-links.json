@@ -1,0 +1,3494 @@
+[
+  {
+    "code": "M01",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01A",
+    "role": "template",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "M01",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01B",
+    "role": "template",
+    "sourceSha256": "bf6957b61364794b9aa462b136b879592d444c902ce89db4e77413ba2804b437",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01B&mode=measurement"
+  },
+  {
+    "code": "M01",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01E",
+    "role": "template",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "M01",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01F",
+    "role": "template",
+    "sourceSha256": "b8892baf8ccdbe0e0d35d68ac7cf5f2346e933778012945faeb2a1bb5c20fa76",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01F&mode=measurement"
+  },
+  {
+    "code": "M02",
+    "route": "/measurement-atlas/aortic-dimensions-adult/",
+    "viewIndex": 0,
+    "frame": "23A",
+    "role": "source",
+    "sourceSha256": "3e4c1cc4d5e3ccdc768fdb4fde1b7e61f1744b79baa782d9840514f3969d2839",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23A&mode=measurement"
+  },
+  {
+    "code": "M02",
+    "route": "/measurement-atlas/aortic-dimensions-adult/",
+    "viewIndex": 1,
+    "frame": "23A",
+    "role": "source",
+    "sourceSha256": "3e4c1cc4d5e3ccdc768fdb4fde1b7e61f1744b79baa782d9840514f3969d2839",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23A&mode=measurement"
+  },
+  {
+    "code": "M02",
+    "route": "/measurement-atlas/aortic-dimensions-adult/",
+    "viewIndex": 2,
+    "frame": "23A",
+    "role": "source",
+    "sourceSha256": "3e4c1cc4d5e3ccdc768fdb4fde1b7e61f1744b79baa782d9840514f3969d2839",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23A&mode=measurement"
+  },
+  {
+    "code": "M02",
+    "route": "/measurement-atlas/aortic-dimensions-adult/",
+    "viewIndex": 3,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "M03",
+    "route": "/measurement-atlas/lavi-biplane-adult/",
+    "viewIndex": 0,
+    "frame": "15B",
+    "role": "source",
+    "sourceSha256": "cf317a115e47a12a5178cdca2c99ed47b0196ac962ac6ebec09b982b6824833f",
+    "viewRoute": "/echo-by-view/tte/15/?frame=15B&mode=measurement"
+  },
+  {
+    "code": "M03",
+    "route": "/measurement-atlas/lavi-biplane-adult/",
+    "viewIndex": 1,
+    "frame": "16B",
+    "role": "source",
+    "sourceSha256": "74ec44d5d38dcaaeb056dbfae95ed070abb0ea113458597ba5b3d4998bbf518e",
+    "viewRoute": "/echo-by-view/tte/16/?frame=16B&mode=measurement"
+  },
+  {
+    "code": "M04",
+    "route": "/measurement-atlas/rv-fac-adult/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "M04",
+    "route": "/measurement-atlas/rv-fac-adult/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "M05",
+    "route": "/measurement-atlas/tapse-mmode-adult/",
+    "viewIndex": null,
+    "frame": "13A",
+    "role": "template",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "M05",
+    "route": "/measurement-atlas/tapse-mmode-adult/",
+    "viewIndex": null,
+    "frame": "13C",
+    "role": "template",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "M06",
+    "route": "/measurement-atlas/mitral-e-a-adult/",
+    "viewIndex": null,
+    "frame": "09D",
+    "role": "template",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "M07",
+    "route": "/measurement-atlas/mitral-annular-e-prime-adult/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "M07",
+    "route": "/measurement-atlas/mitral-annular-e-prime-adult/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "M08",
+    "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01A",
+    "role": "template",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "M08",
+    "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01B",
+    "role": "template",
+    "sourceSha256": "bf6957b61364794b9aa462b136b879592d444c902ce89db4e77413ba2804b437",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01B&mode=measurement"
+  },
+  {
+    "code": "M08",
+    "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01E",
+    "role": "template",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "M08",
+    "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01F",
+    "role": "template",
+    "sourceSha256": "b8892baf8ccdbe0e0d35d68ac7cf5f2346e933778012945faeb2a1bb5c20fa76",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01F&mode=measurement"
+  },
+  {
+    "code": "M09",
+    "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01A",
+    "role": "template",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "M09",
+    "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01B",
+    "role": "template",
+    "sourceSha256": "bf6957b61364794b9aa462b136b879592d444c902ce89db4e77413ba2804b437",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01B&mode=measurement"
+  },
+  {
+    "code": "M09",
+    "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01E",
+    "role": "template",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "M09",
+    "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+    "viewIndex": null,
+    "frame": "01F",
+    "role": "template",
+    "sourceSha256": "b8892baf8ccdbe0e0d35d68ac7cf5f2346e933778012945faeb2a1bb5c20fa76",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01F&mode=measurement"
+  },
+  {
+    "code": "M10",
+    "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+    "viewIndex": null,
+    "frame": "09A",
+    "role": "template",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "M10",
+    "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+    "viewIndex": null,
+    "frame": "11A",
+    "role": "template",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "M10",
+    "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+    "viewIndex": null,
+    "frame": "09C",
+    "role": "template",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "M10",
+    "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+    "viewIndex": null,
+    "frame": "11C",
+    "role": "template",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "M11",
+    "route": "/measurement-atlas/rv-linear-dimensions-adult/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "M11",
+    "route": "/measurement-atlas/rv-linear-dimensions-adult/",
+    "viewIndex": 1,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "M11",
+    "route": "/measurement-atlas/rv-linear-dimensions-adult/",
+    "viewIndex": 2,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "M12",
+    "route": "/measurement-atlas/ra-size-2d-adult/",
+    "viewIndex": 0,
+    "frame": "14B",
+    "role": "source",
+    "sourceSha256": "d4d5d2fde8ae6f98dca3628fd2b470bfd95fc620d8eb0b6e3602c7e77305e71b",
+    "viewRoute": "/echo-by-view/tte/14/?frame=14B&mode=measurement"
+  },
+  {
+    "code": "M12",
+    "route": "/measurement-atlas/ra-size-2d-adult/",
+    "viewIndex": 1,
+    "frame": "14B",
+    "role": "source",
+    "sourceSha256": "d4d5d2fde8ae6f98dca3628fd2b470bfd95fc620d8eb0b6e3602c7e77305e71b",
+    "viewRoute": "/echo-by-view/tte/14/?frame=14B&mode=measurement"
+  },
+  {
+    "code": "M12",
+    "route": "/measurement-atlas/ra-size-2d-adult/",
+    "viewIndex": 2,
+    "frame": "14B",
+    "role": "source",
+    "sourceSha256": "d4d5d2fde8ae6f98dca3628fd2b470bfd95fc620d8eb0b6e3602c7e77305e71b",
+    "viewRoute": "/echo-by-view/tte/14/?frame=14B&mode=measurement"
+  },
+  {
+    "code": "M13",
+    "route": "/measurement-atlas/lv-eccentricity-2d-adult/",
+    "viewIndex": 0,
+    "frame": "07A",
+    "role": "source",
+    "sourceSha256": "af408b375bb570975d6f135d2c5d2abb39ecb76f0760ea373c6c4a9df2dc0714",
+    "viewRoute": "/echo-by-view/tte/07/?frame=07A&mode=measurement"
+  },
+  {
+    "code": "M13",
+    "route": "/measurement-atlas/lv-eccentricity-2d-adult/",
+    "viewIndex": 1,
+    "frame": "07B",
+    "role": "source",
+    "sourceSha256": "5d62beec69693d94b86a71d9e5704974ae3a056d7b0e34e91b11304c72fc1dae",
+    "viewRoute": "/echo-by-view/tte/07/?frame=07B&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 0,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 1,
+    "frame": "46B",
+    "role": "source",
+    "sourceSha256": "ecc97344eb02681d4cbc9c82b9f12260fe7683b7370ecd69b48a102bd9c9a815",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46B&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 2,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 3,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 4,
+    "frame": "46B",
+    "role": "source",
+    "sourceSha256": "ecc97344eb02681d4cbc9c82b9f12260fe7683b7370ecd69b48a102bd9c9a815",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46B&mode=measurement"
+  },
+  {
+    "code": "M14",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "viewIndex": 5,
+    "frame": "46B",
+    "role": "source",
+    "sourceSha256": "ecc97344eb02681d4cbc9c82b9f12260fe7683b7370ecd69b48a102bd9c9a815",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46B&mode=measurement"
+  },
+  {
+    "code": "M15",
+    "route": "/measurement-atlas/la-ap-diameter-2d-adult/",
+    "viewIndex": 0,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "M16",
+    "route": "/measurement-atlas/tricuspid-annulus-2d-adult/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "M17",
+    "route": "/measurement-atlas/rv-lv-basal-diameter-adult/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "M17",
+    "route": "/measurement-atlas/rv-lv-basal-diameter-adult/",
+    "viewIndex": 1,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "M18",
+    "route": "/measurement-atlas/rvot-plax-2d-adult/",
+    "viewIndex": 0,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "M18",
+    "route": "/measurement-atlas/rvot-plax-2d-adult/",
+    "viewIndex": 1,
+    "frame": "01B",
+    "role": "source",
+    "sourceSha256": "bf6957b61364794b9aa462b136b879592d444c902ce89db4e77413ba2804b437",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01B&mode=measurement"
+  },
+  {
+    "code": "M19",
+    "route": "/measurement-atlas/rv-s-prime-tdi-adult/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "S01",
+    "route": "/measurement-atlas/analysis/pulmonary-venous-flow-adult/",
+    "viewIndex": 0,
+    "frame": "29A",
+    "role": "adapted",
+    "sourceSha256": "cee95cb2f1e42e35361824d9153717a10351e7051f0198e10b301a1e3977b0b2",
+    "viewRoute": "/echo-by-view/tte/29/?frame=29A&mode=measurement"
+  },
+  {
+    "code": "S02",
+    "route": "/measurement-atlas/analysis/lvot-vti-adult/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "S02",
+    "route": "/measurement-atlas/analysis/lvot-vti-adult/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "S03",
+    "route": "/measurement-atlas/analysis/av-vmax-adult/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "S03",
+    "route": "/measurement-atlas/analysis/av-vmax-adult/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "S04",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "S04",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "S04",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "viewIndex": 2,
+    "frame": "02B",
+    "role": "source",
+    "sourceSha256": "dc393c0265ae825a2dba6e7f845fa934fab3718dcc5bb4e518730ba77eb645ca",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02B&mode=measurement"
+  },
+  {
+    "code": "S04",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "viewIndex": 3,
+    "frame": "04B",
+    "role": "source",
+    "sourceSha256": "7ccc47aa066c89927db3e04a298b7565047e67999d3d5c28ec2783ad82e3b283",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04B&mode=measurement"
+  },
+  {
+    "code": "S04",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "viewIndex": 4,
+    "frame": "17B",
+    "role": "source",
+    "sourceSha256": "77179efaefc0e790f8924bd92a950055245f69146ffb99562c2ffee005b6458f",
+    "viewRoute": "/echo-by-view/tte/17/?frame=17B&mode=measurement"
+  },
+  {
+    "code": "S05",
+    "route": "/measurement-atlas/analysis/hcm-lvot-gradient-adult/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "S05",
+    "route": "/measurement-atlas/analysis/hcm-lvot-gradient-adult/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "adapted",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "S06",
+    "route": "/measurement-atlas/analysis/hcm-midventricular-gradient-adult/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "adapted",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "S07",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "S07",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "S07",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "viewIndex": 2,
+    "frame": "02B",
+    "role": "source",
+    "sourceSha256": "dc393c0265ae825a2dba6e7f845fa934fab3718dcc5bb4e518730ba77eb645ca",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02B&mode=measurement"
+  },
+  {
+    "code": "S07",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "viewIndex": 3,
+    "frame": "04B",
+    "role": "source",
+    "sourceSha256": "7ccc47aa066c89927db3e04a298b7565047e67999d3d5c28ec2783ad82e3b283",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04B&mode=measurement"
+  },
+  {
+    "code": "S07",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "viewIndex": 4,
+    "frame": "17B",
+    "role": "source",
+    "sourceSha256": "77179efaefc0e790f8924bd92a950055245f69146ffb99562c2ffee005b6458f",
+    "viewRoute": "/echo-by-view/tte/17/?frame=17B&mode=measurement"
+  },
+  {
+    "code": "S08",
+    "route": "/measurement-atlas/analysis/native-ar-descending-pw-adult/",
+    "viewIndex": 0,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "S08",
+    "route": "/measurement-atlas/analysis/native-ar-descending-pw-adult/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "S09",
+    "route": "/measurement-atlas/analysis/lv-ivrt-cw-adult/",
+    "viewIndex": 0,
+    "frame": "10A",
+    "role": "source",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "S10",
+    "route": "/measurement-atlas/analysis/rv-mpi-tdi-adult/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "S11",
+    "route": "/measurement-atlas/analysis/tricuspid-inflow-pw-adult/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "S11",
+    "route": "/measurement-atlas/analysis/tricuspid-inflow-pw-adult/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "S12",
+    "route": "/measurement-atlas/analysis/rvot-pw-adult/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "S12",
+    "route": "/measurement-atlas/analysis/rvot-pw-adult/",
+    "viewIndex": 1,
+    "frame": "03B",
+    "role": "source",
+    "sourceSha256": "cd4d12efbd478e210ae16e8cca3b63b818ed97505c0a14483e90b7467657f4bf",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03B&mode=measurement"
+  },
+  {
+    "code": "S13",
+    "route": "/measurement-atlas/analysis/lv-gls-ste-adult/",
+    "viewIndex": null,
+    "frame": "09A",
+    "role": "template",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "S13",
+    "route": "/measurement-atlas/analysis/lv-gls-ste-adult/",
+    "viewIndex": null,
+    "frame": "11A",
+    "role": "template",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "S13",
+    "route": "/measurement-atlas/analysis/lv-gls-ste-adult/",
+    "viewIndex": null,
+    "frame": "12A",
+    "role": "template",
+    "sourceSha256": "9fb555ad6911fdb0314f8c08ce2daa66effc068dc807c12daa220a78c4cf2386",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12A&mode=measurement"
+  },
+  {
+    "code": "S14",
+    "route": "/measurement-atlas/analysis/la-strain-rr-adult/",
+    "viewIndex": 0,
+    "frame": "15B",
+    "role": "source",
+    "sourceSha256": "cf317a115e47a12a5178cdca2c99ed47b0196ac962ac6ebec09b982b6824833f",
+    "viewRoute": "/echo-by-view/tte/15/?frame=15B&mode=measurement"
+  },
+  {
+    "code": "S14",
+    "route": "/measurement-atlas/analysis/la-strain-rr-adult/",
+    "viewIndex": 1,
+    "frame": "16B",
+    "role": "source",
+    "sourceSha256": "74ec44d5d38dcaaeb056dbfae95ed070abb0ea113458597ba5b3d4998bbf518e",
+    "viewRoute": "/echo-by-view/tte/16/?frame=16B&mode=measurement"
+  },
+  {
+    "code": "S15",
+    "route": "/measurement-atlas/analysis/rheumatic-ms-cw-adult/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "S16",
+    "route": "/measurement-atlas/analysis/native-ts-cw-adult/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "S16",
+    "route": "/measurement-atlas/analysis/native-ts-cw-adult/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "S16",
+    "route": "/measurement-atlas/analysis/native-ts-cw-adult/",
+    "viewIndex": 2,
+    "frame": "02A",
+    "role": "source",
+    "sourceSha256": "805795e14e3bd842c00f9a36f34c7550b5e4fa4a4af3f1d9d3cd1096c9fd868a",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02A&mode=measurement"
+  },
+  {
+    "code": "S16",
+    "route": "/measurement-atlas/analysis/native-ts-cw-adult/",
+    "viewIndex": 3,
+    "frame": "04A",
+    "role": "source",
+    "sourceSha256": "c7c7530e8143d010ebcc3dd00df1ac4eb02e9f3e84dd28495a42da7c82333d34",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04A&mode=measurement"
+  },
+  {
+    "code": "S17",
+    "route": "/measurement-atlas/analysis/native-ps-cw-adult/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "S17",
+    "route": "/measurement-atlas/analysis/native-ps-cw-adult/",
+    "viewIndex": 1,
+    "frame": "03B",
+    "role": "source",
+    "sourceSha256": "cd4d12efbd478e210ae16e8cca3b63b818ed97505c0a14483e90b7467657f4bf",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03B&mode=measurement"
+  },
+  {
+    "code": "S18",
+    "route": "/measurement-atlas/analysis/prosthetic-av-cw-adult/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "S18",
+    "route": "/measurement-atlas/analysis/prosthetic-av-cw-adult/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "adapted",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "S19",
+    "route": "/measurement-atlas/analysis/prosthetic-mv-cw-adult/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "adapted",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "S20",
+    "route": "/measurement-atlas/analysis/prosthetic-tv-cw-adult/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "adapted",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "S20",
+    "route": "/measurement-atlas/analysis/prosthetic-tv-cw-adult/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "adapted",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "S20",
+    "route": "/measurement-atlas/analysis/prosthetic-tv-cw-adult/",
+    "viewIndex": 2,
+    "frame": "02A",
+    "role": "adapted",
+    "sourceSha256": "805795e14e3bd842c00f9a36f34c7550b5e4fa4a4af3f1d9d3cd1096c9fd868a",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02A&mode=measurement"
+  },
+  {
+    "code": "S21",
+    "route": "/measurement-atlas/analysis/prosthetic-pv-cw-adult/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "adapted",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "S21",
+    "route": "/measurement-atlas/analysis/prosthetic-pv-cw-adult/",
+    "viewIndex": 1,
+    "frame": "03B",
+    "role": "adapted",
+    "sourceSha256": "cd4d12efbd478e210ae16e8cca3b63b818ed97505c0a14483e90b7467657f4bf",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03B&mode=measurement"
+  },
+  {
+    "code": "S22",
+    "route": "/measurement-atlas/analysis/native-mr-cw-adult/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "S22",
+    "route": "/measurement-atlas/analysis/native-mr-cw-adult/",
+    "viewIndex": 1,
+    "frame": "11B",
+    "role": "source",
+    "sourceSha256": "59e535edf472443a244b7e37ddcdf67b59b8ddb253345276420fb46482948e2e",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11B&mode=measurement"
+  },
+  {
+    "code": "S22",
+    "route": "/measurement-atlas/analysis/native-mr-cw-adult/",
+    "viewIndex": 2,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "S23",
+    "route": "/measurement-atlas/analysis/native-ar-cw-adult/",
+    "viewIndex": 0,
+    "frame": "10A",
+    "role": "source",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "S23",
+    "route": "/measurement-atlas/analysis/native-ar-cw-adult/",
+    "viewIndex": 1,
+    "frame": "12D",
+    "role": "source",
+    "sourceSha256": "418659bd2dcebe5ff9c9f3e87e6b43338d8f64d017a26d868170b3289b76ecac",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12D&mode=measurement"
+  },
+  {
+    "code": "S24",
+    "route": "/measurement-atlas/analysis/native-pr-cw-adult/",
+    "viewIndex": 0,
+    "frame": "05A",
+    "role": "source",
+    "sourceSha256": "09eb6de5b69ccb170d2382281f7ab4decc5f38b39e24037d930ea8d6340172b4",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05A&mode=measurement"
+  },
+  {
+    "code": "S24",
+    "route": "/measurement-atlas/analysis/native-pr-cw-adult/",
+    "viewIndex": 1,
+    "frame": "03A",
+    "role": "source",
+    "sourceSha256": "2173487a9b9aa339eeb4ad131fecc0cc8a38923c6c66eb80f909914a4fa831ce",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03A&mode=measurement"
+  },
+  {
+    "code": "D01",
+    "route": "/measurement-atlas/flow-propagation/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D01",
+    "route": "/measurement-atlas/flow-propagation/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D02",
+    "route": "/measurement-atlas/pulmonary-vein-timing/",
+    "viewIndex": 0,
+    "frame": "29A",
+    "role": "adapted",
+    "sourceSha256": "cee95cb2f1e42e35361824d9153717a10351e7051f0198e10b301a1e3977b0b2",
+    "viewRoute": "/echo-by-view/tte/29/?frame=29A&mode=measurement"
+  },
+  {
+    "code": "D03",
+    "route": "/measurement-atlas/ar-minus-a/",
+    "viewIndex": 0,
+    "frame": "29A",
+    "role": "adapted",
+    "sourceSha256": "cee95cb2f1e42e35361824d9153717a10351e7051f0198e10b301a1e3977b0b2",
+    "viewRoute": "/echo-by-view/tte/29/?frame=29A&mode=measurement"
+  },
+  {
+    "code": "D03",
+    "route": "/measurement-atlas/ar-minus-a/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D04",
+    "route": "/measurement-atlas/mitral-e-acceleration/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D05",
+    "route": "/measurement-atlas/lateral-mitral-s/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "viewIndex": 2,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D07",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D07",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D07",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "viewIndex": 2,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D07",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "viewIndex": 3,
+    "frame": "10A",
+    "role": "source",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "D08",
+    "route": "/measurement-atlas/e-srivr/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "D08",
+    "route": "/measurement-atlas/e-srivr/",
+    "viewIndex": 1,
+    "frame": "11A",
+    "role": "source",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "D08",
+    "route": "/measurement-atlas/e-srivr/",
+    "viewIndex": 2,
+    "frame": "12A",
+    "role": "source",
+    "sourceSha256": "9fb555ad6911fdb0314f8c08ce2daa66effc068dc807c12daa220a78c4cf2386",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12A&mode=measurement"
+  },
+  {
+    "code": "D08",
+    "route": "/measurement-atlas/e-srivr/",
+    "viewIndex": 3,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D09",
+    "route": "/measurement-atlas/mitral-e-respiration/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D10",
+    "route": "/measurement-atlas/tricuspid-e-respiration/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "D10",
+    "route": "/measurement-atlas/tricuspid-e-respiration/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D11",
+    "route": "/measurement-atlas/hepatic-vein-reversal/",
+    "viewIndex": 0,
+    "frame": "19A",
+    "role": "source",
+    "sourceSha256": "d3a56eaec9a63d6c25055016827a52c4dd4f49913845c432d9198fc73d36436c",
+    "viewRoute": "/echo-by-view/tte/19/?frame=19A&mode=measurement"
+  },
+  {
+    "code": "D12",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "adapted",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "D12",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "viewIndex": 1,
+    "frame": "01A",
+    "role": "adapted",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "D13",
+    "route": "/measurement-atlas/pericardial-collapse/",
+    "viewIndex": 0,
+    "frame": "17A",
+    "role": "source",
+    "sourceSha256": "24838bb7fc41f51b6d2e24b5f1b29aa449b8e0a69cb4d6abfb62fa84d2d32d22",
+    "viewRoute": "/echo-by-view/tte/17/?frame=17A&mode=measurement"
+  },
+  {
+    "code": "D14",
+    "route": "/measurement-atlas/annulus-reversus/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D14",
+    "route": "/measurement-atlas/annulus-reversus/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "D14",
+    "route": "/measurement-atlas/annulus-reversus/",
+    "viewIndex": 2,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "viewIndex": 2,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "viewIndex": 3,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "source",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "viewIndex": 1,
+    "frame": "12B",
+    "role": "adapted",
+    "sourceSha256": "ee6157505a3cd9e75ff56efdc6ec8b51baad3cd1a8699ad71050220e637c4511",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12B&mode=measurement"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "viewIndex": 3,
+    "frame": "01C",
+    "role": "adapted",
+    "sourceSha256": "99975337e45b79a708b729d391b2a19ec7cf94c09efda30c3b91d0978c2f5b3c",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01C&mode=measurement"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "adapted",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "viewIndex": 2,
+    "frame": "01C",
+    "role": "adapted",
+    "sourceSha256": "99975337e45b79a708b729d391b2a19ec7cf94c09efda30c3b91d0978c2f5b3c",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01C&mode=measurement"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "adapted",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "adapted",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "adapted",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "viewIndex": 1,
+    "frame": "03B",
+    "role": "adapted",
+    "sourceSha256": "cd4d12efbd478e210ae16e8cca3b63b818ed97505c0a14483e90b7467657f4bf",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03B&mode=measurement"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "viewIndex": 2,
+    "frame": "05B",
+    "role": "adapted",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V02",
+    "route": "/measurement-atlas/tr-pisa/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "V02",
+    "route": "/measurement-atlas/tr-pisa/",
+    "viewIndex": 1,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "V03",
+    "route": "/measurement-atlas/ar-pisa/",
+    "viewIndex": 0,
+    "frame": "10A",
+    "role": "source",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "V03",
+    "route": "/measurement-atlas/ar-pisa/",
+    "viewIndex": 1,
+    "frame": "10A",
+    "role": "source",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "V04",
+    "route": "/measurement-atlas/mr-exercise-eroa/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V04",
+    "route": "/measurement-atlas/mr-exercise-eroa/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V05",
+    "route": "/measurement-atlas/mr-vena-contracta/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V05",
+    "route": "/measurement-atlas/mr-vena-contracta/",
+    "viewIndex": 1,
+    "frame": "11B",
+    "role": "source",
+    "sourceSha256": "59e535edf472443a244b7e37ddcdf67b59b8ddb253345276420fb46482948e2e",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11B&mode=measurement"
+  },
+  {
+    "code": "V06",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "V06",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "viewIndex": 1,
+    "frame": "02B",
+    "role": "source",
+    "sourceSha256": "dc393c0265ae825a2dba6e7f845fa934fab3718dcc5bb4e518730ba77eb645ca",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02B&mode=measurement"
+  },
+  {
+    "code": "V07",
+    "route": "/measurement-atlas/mr-rheumatic-length/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V07",
+    "route": "/measurement-atlas/mr-rheumatic-length/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V08",
+    "route": "/measurement-atlas/mitral-lvot-vti/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V08",
+    "route": "/measurement-atlas/mitral-lvot-vti/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V08",
+    "route": "/measurement-atlas/mitral-lvot-vti/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "V09",
+    "route": "/measurement-atlas/tv-continuity/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "V09",
+    "route": "/measurement-atlas/tv-continuity/",
+    "viewIndex": 1,
+    "frame": "02A",
+    "role": "source",
+    "sourceSha256": "805795e14e3bd842c00f9a36f34c7550b5e4fa4a4af3f1d9d3cd1096c9fd868a",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02A&mode=measurement"
+  },
+  {
+    "code": "V09",
+    "route": "/measurement-atlas/tv-continuity/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "viewIndex": 0,
+    "frame": "05A",
+    "role": "source",
+    "sourceSha256": "09eb6de5b69ccb170d2382281f7ab4decc5f38b39e24037d930ea8d6340172b4",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05A&mode=measurement"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "viewIndex": 1,
+    "frame": "03A",
+    "role": "source",
+    "sourceSha256": "2173487a9b9aa339eeb4ad131fecc0cc8a38923c6c66eb80f909914a4fa831ce",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03A&mode=measurement"
+  },
+  {
+    "code": "V11",
+    "route": "/measurement-atlas/pr-branch-reversal/",
+    "viewIndex": 0,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "V12",
+    "route": "/measurement-atlas/mv-annulus-ap/",
+    "viewIndex": 0,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "V13",
+    "route": "/measurement-atlas/mv-leaflet-displacement/",
+    "viewIndex": 0,
+    "frame": "01E",
+    "role": "adapted",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "V13",
+    "route": "/measurement-atlas/mv-leaflet-displacement/",
+    "viewIndex": 1,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "V14",
+    "route": "/measurement-atlas/mv-tenting-index/",
+    "viewIndex": 0,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "V15",
+    "route": "/measurement-atlas/mv-planimetry/",
+    "viewIndex": 0,
+    "frame": "06A",
+    "role": "adapted",
+    "sourceSha256": "9d488d65344d0df1e2d4f5e75563e1c6de14f6fc95c34de495edb3da68ed38b7",
+    "viewRoute": "/echo-by-view/tte/06/?frame=06A&mode=measurement"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "viewIndex": 0,
+    "frame": "01A",
+    "role": "adapted",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "viewIndex": 1,
+    "frame": "01A",
+    "role": "adapted",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "viewIndex": 2,
+    "frame": "04A",
+    "role": "source",
+    "sourceSha256": "c7c7530e8143d010ebcc3dd00df1ac4eb02e9f3e84dd28495a42da7c82333d34",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04A&mode=measurement"
+  },
+  {
+    "code": "V17",
+    "route": "/measurement-atlas/prosthetic-ar-pvl/",
+    "viewIndex": 0,
+    "frame": "04A",
+    "role": "source",
+    "sourceSha256": "c7c7530e8143d010ebcc3dd00df1ac4eb02e9f3e84dd28495a42da7c82333d34",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04A&mode=measurement"
+  },
+  {
+    "code": "V18",
+    "route": "/measurement-atlas/tr-colour-area/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "V19",
+    "route": "/measurement-atlas/pr-jet-annulus/",
+    "viewIndex": 0,
+    "frame": "03A",
+    "role": "adapted",
+    "sourceSha256": "2173487a9b9aa339eeb4ad131fecc0cc8a38923c6c66eb80f909914a4fa831ce",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03A&mode=measurement"
+  },
+  {
+    "code": "V19",
+    "route": "/measurement-atlas/pr-jet-annulus/",
+    "viewIndex": 1,
+    "frame": "03A",
+    "role": "adapted",
+    "sourceSha256": "2173487a9b9aa339eeb4ad131fecc0cc8a38923c6c66eb80f909914a4fa831ce",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03A&mode=measurement"
+  },
+  {
+    "code": "V20",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "adapted",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V20",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "viewIndex": 1,
+    "frame": "01C",
+    "role": "adapted",
+    "sourceSha256": "99975337e45b79a708b729d391b2a19ec7cf94c09efda30c3b91d0978c2f5b3c",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01C&mode=measurement"
+  },
+  {
+    "code": "V21",
+    "route": "/measurement-atlas/prosthetic-tr-colour/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "adapted",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V21",
+    "route": "/measurement-atlas/prosthetic-tr-colour/",
+    "viewIndex": 1,
+    "frame": "02B",
+    "role": "adapted",
+    "sourceSha256": "dc393c0265ae825a2dba6e7f845fa934fab3718dcc5bb4e518730ba77eb645ca",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02B&mode=measurement"
+  },
+  {
+    "code": "V22",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "viewIndex": 0,
+    "frame": "01G",
+    "role": "adapted",
+    "sourceSha256": "69b2f43f22f9e50b7552bae90be52088010d58e6ae63b6eb3d5b885220ed1e50",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01G&mode=measurement"
+  },
+  {
+    "code": "V22",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "viewIndex": 1,
+    "frame": "10A",
+    "role": "adapted",
+    "sourceSha256": "f4a66a7c2dd556bad142ac0f8d909a784143fe88cc107b4cc3777510c2a26890",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10A&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 2,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 3,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 4,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 5,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 6,
+    "frame": "11A",
+    "role": "source",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "viewIndex": 7,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "viewIndex": 1,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "viewIndex": 2,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "viewIndex": 3,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "viewIndex": 4,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "V26",
+    "route": "/measurement-atlas/pr-volume/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "V26",
+    "route": "/measurement-atlas/pr-volume/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "V27",
+    "route": "/measurement-atlas/teer-residual-jets/",
+    "viewIndex": 0,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "V27",
+    "route": "/measurement-atlas/teer-residual-jets/",
+    "viewIndex": 1,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "V28",
+    "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+    "viewIndex": 0,
+    "frame": "29A",
+    "role": "adapted",
+    "sourceSha256": "cee95cb2f1e42e35361824d9153717a10351e7051f0198e10b301a1e3977b0b2",
+    "viewRoute": "/echo-by-view/tte/29/?frame=29A&mode=measurement"
+  },
+  {
+    "code": "V29",
+    "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+    "viewIndex": 0,
+    "frame": "19A",
+    "role": "source",
+    "sourceSha256": "d3a56eaec9a63d6c25055016827a52c4dd4f49913845c432d9198fc73d36436c",
+    "viewRoute": "/echo-by-view/tte/19/?frame=19A&mode=measurement"
+  },
+  {
+    "code": "V30",
+    "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+    "viewIndex": 0,
+    "frame": "01G",
+    "role": "source",
+    "sourceSha256": "69b2f43f22f9e50b7552bae90be52088010d58e6ae63b6eb3d5b885220ed1e50",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01G&mode=measurement"
+  },
+  {
+    "code": "V30",
+    "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+    "viewIndex": 1,
+    "frame": "06A",
+    "role": "source",
+    "sourceSha256": "9d488d65344d0df1e2d4f5e75563e1c6de14f6fc95c34de495edb3da68ed38b7",
+    "viewRoute": "/echo-by-view/tte/06/?frame=06A&mode=measurement"
+  },
+  {
+    "code": "V31",
+    "route": "/measurement-atlas/wilkins-score/",
+    "viewIndex": 0,
+    "frame": "01G",
+    "role": "adapted",
+    "sourceSha256": "69b2f43f22f9e50b7552bae90be52088010d58e6ae63b6eb3d5b885220ed1e50",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01G&mode=measurement"
+  },
+  {
+    "code": "V31",
+    "route": "/measurement-atlas/wilkins-score/",
+    "viewIndex": 1,
+    "frame": "06A",
+    "role": "adapted",
+    "sourceSha256": "9d488d65344d0df1e2d4f5e75563e1c6de14f6fc95c34de495edb3da68ed38b7",
+    "viewRoute": "/echo-by-view/tte/06/?frame=06A&mode=measurement"
+  },
+  {
+    "code": "V31",
+    "route": "/measurement-atlas/wilkins-score/",
+    "viewIndex": 2,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "viewIndex": 0,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "viewIndex": 1,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "viewIndex": 0,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "L03",
+    "route": "/measurement-atlas/mass-shell/",
+    "viewIndex": 1,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "viewIndex": 1,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "viewIndex": 2,
+    "frame": "11A",
+    "role": "source",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "viewIndex": 3,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "L05",
+    "route": "/measurement-atlas/max-wall/",
+    "viewIndex": 0,
+    "frame": "06A",
+    "role": "adapted",
+    "sourceSha256": "9d488d65344d0df1e2d4f5e75563e1c6de14f6fc95c34de495edb3da68ed38b7",
+    "viewRoute": "/echo-by-view/tte/06/?frame=06A&mode=measurement"
+  },
+  {
+    "code": "L05",
+    "route": "/measurement-atlas/max-wall/",
+    "viewIndex": 1,
+    "frame": "01A",
+    "role": "adapted",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "L06",
+    "route": "/measurement-atlas/compacted/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "adapted",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "L07",
+    "route": "/measurement-atlas/lv-visibility/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "adapted",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "L07",
+    "route": "/measurement-atlas/lv-visibility/",
+    "viewIndex": 1,
+    "frame": "11A",
+    "role": "adapted",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "L07",
+    "route": "/measurement-atlas/lv-visibility/",
+    "viewIndex": 2,
+    "frame": "12A",
+    "role": "adapted",
+    "sourceSha256": "9fb555ad6911fdb0314f8c08ce2daa66effc068dc807c12daa220a78c4cf2386",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12A&mode=measurement"
+  },
+  {
+    "code": "L08",
+    "route": "/measurement-atlas/sparing/",
+    "viewIndex": 0,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "L08",
+    "route": "/measurement-atlas/sparing/",
+    "viewIndex": 1,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "L08",
+    "route": "/measurement-atlas/sparing/",
+    "viewIndex": 2,
+    "frame": "12C",
+    "role": "source",
+    "sourceSha256": "e2666daaca4315b703c59d94823b9eea24e1743ab8cbfceee7cbd322f71f6b30",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12C&mode=measurement"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "viewIndex": 0,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "viewIndex": 1,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "viewIndex": 2,
+    "frame": "12C",
+    "role": "source",
+    "sourceSha256": "e2666daaca4315b703c59d94823b9eea24e1743ab8cbfceee7cbd322f71f6b30",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12C&mode=measurement"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "viewIndex": 1,
+    "frame": "09B",
+    "role": "source",
+    "sourceSha256": "b89e7f0b752a6bd3d94645b809d0e15150e25210f1e9ec0a2e5dcba6fb99adc2",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09B&mode=measurement"
+  },
+  {
+    "code": "R01",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R01",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "viewIndex": 1,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "R03",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "R03",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "viewIndex": 1,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "R03",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "viewIndex": 2,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "R04",
+    "route": "/measurement-atlas/rv-inflow-wall-thickness/",
+    "viewIndex": 0,
+    "frame": "17A",
+    "role": "source",
+    "sourceSha256": "24838bb7fc41f51b6d2e24b5f1b29aa449b8e0a69cb4d6abfb62fa84d2d32d22",
+    "viewRoute": "/echo-by-view/tte/17/?frame=17A&mode=measurement"
+  },
+  {
+    "code": "R05",
+    "route": "/measurement-atlas/rvot-psax-diameters/",
+    "viewIndex": 0,
+    "frame": "04A",
+    "role": "source",
+    "sourceSha256": "c7c7530e8143d010ebcc3dd00df1ac4eb02e9f3e84dd28495a42da7c82333d34",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04A&mode=measurement"
+  },
+  {
+    "code": "R05",
+    "route": "/measurement-atlas/rvot-psax-diameters/",
+    "viewIndex": 1,
+    "frame": "05A",
+    "role": "source",
+    "sourceSha256": "09eb6de5b69ccb170d2382281f7ab4decc5f38b39e24037d930ea8d6340172b4",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05A&mode=measurement"
+  },
+  {
+    "code": "R06",
+    "route": "/measurement-atlas/main-pa-width/",
+    "viewIndex": 0,
+    "frame": "05A",
+    "role": "source",
+    "sourceSha256": "09eb6de5b69ccb170d2382281f7ab4decc5f38b39e24037d930ea8d6340172b4",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05A&mode=measurement"
+  },
+  {
+    "code": "R06",
+    "route": "/measurement-atlas/main-pa-width/",
+    "viewIndex": 1,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "R07",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "viewIndex": 0,
+    "frame": "18A",
+    "role": "source",
+    "sourceSha256": "d595c747b13a54f4d04f87810e529af92177571a4a21ed6b56c5fdf015c6d75a",
+    "viewRoute": "/echo-by-view/tte/18/?frame=18A&mode=measurement"
+  },
+  {
+    "code": "R07",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "viewIndex": 1,
+    "frame": "18B",
+    "role": "source",
+    "sourceSha256": "98dbba436b80135d79441f67628d4968bbb59035d6220410c9d3cce4095b6ace",
+    "viewRoute": "/echo-by-view/tte/18/?frame=18B&mode=measurement"
+  },
+  {
+    "code": "R08",
+    "route": "/measurement-atlas/rv-pw-mpi/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "R08",
+    "route": "/measurement-atlas/rv-pw-mpi/",
+    "viewIndex": 1,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "viewIndex": 1,
+    "frame": "02B",
+    "role": "source",
+    "sourceSha256": "dc393c0265ae825a2dba6e7f845fa934fab3718dcc5bb4e518730ba77eb645ca",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02B&mode=measurement"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "viewIndex": 2,
+    "frame": "04B",
+    "role": "source",
+    "sourceSha256": "7ccc47aa066c89927db3e04a298b7565047e67999d3d5c28ec2783ad82e3b283",
+    "viewRoute": "/echo-by-view/tte/04/?frame=04B&mode=measurement"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "viewIndex": 3,
+    "frame": "17B",
+    "role": "source",
+    "sourceSha256": "77179efaefc0e790f8924bd92a950055245f69146ffb99562c2ffee005b6458f",
+    "viewRoute": "/echo-by-view/tte/17/?frame=17B&mode=measurement"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "viewIndex": 4,
+    "frame": "18A",
+    "role": "source",
+    "sourceSha256": "d595c747b13a54f4d04f87810e529af92177571a4a21ed6b56c5fdf015c6d75a",
+    "viewRoute": "/echo-by-view/tte/18/?frame=18A&mode=measurement"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "viewIndex": 1,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "viewIndex": 2,
+    "frame": "18A",
+    "role": "source",
+    "sourceSha256": "d595c747b13a54f4d04f87810e529af92177571a4a21ed6b56c5fdf015c6d75a",
+    "viewRoute": "/echo-by-view/tte/18/?frame=18A&mode=measurement"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "viewIndex": 0,
+    "frame": "05A",
+    "role": "source",
+    "sourceSha256": "09eb6de5b69ccb170d2382281f7ab4decc5f38b39e24037d930ea8d6340172b4",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05A&mode=measurement"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "viewIndex": 1,
+    "frame": "03A",
+    "role": "source",
+    "sourceSha256": "2173487a9b9aa339eeb4ad131fecc0cc8a38923c6c66eb80f909914a4fa831ce",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03A&mode=measurement"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "viewIndex": 2,
+    "frame": "18A",
+    "role": "source",
+    "sourceSha256": "d595c747b13a54f4d04f87810e529af92177571a4a21ed6b56c5fdf015c6d75a",
+    "viewRoute": "/echo-by-view/tte/18/?frame=18A&mode=measurement"
+  },
+  {
+    "code": "R12",
+    "route": "/measurement-atlas/pvr-doppler-estimate/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "R12",
+    "route": "/measurement-atlas/pvr-doppler-estimate/",
+    "viewIndex": 1,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "viewIndex": 1,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "viewIndex": 2,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "R14",
+    "route": "/measurement-atlas/tte-distal-aorta-survey/",
+    "viewIndex": 0,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "R14",
+    "route": "/measurement-atlas/tte-distal-aorta-survey/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "R14",
+    "route": "/measurement-atlas/tte-distal-aorta-survey/",
+    "viewIndex": 2,
+    "frame": "34A",
+    "role": "source",
+    "sourceSha256": "886a5225e50adc4aff39849dac1b8a2f1cc28138d896e2daec2ae5415d7774eb",
+    "viewRoute": "/echo-by-view/tte/34/?frame=34A&mode=measurement"
+  },
+  {
+    "code": "R15",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "viewIndex": 0,
+    "frame": "13D",
+    "role": "source",
+    "sourceSha256": "b30622aa1cf511a3fd11477c81b824a38eebad57b3e7274f5ce5259e4b8a45ec",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13D&mode=measurement"
+  },
+  {
+    "code": "R15",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "viewIndex": 1,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R15",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "viewIndex": 2,
+    "frame": "19A",
+    "role": "source",
+    "sourceSha256": "d3a56eaec9a63d6c25055016827a52c4dd4f49913845c432d9198fc73d36436c",
+    "viewRoute": "/echo-by-view/tte/19/?frame=19A&mode=measurement"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "viewIndex": 2,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "viewIndex": 0,
+    "frame": "14B",
+    "role": "source",
+    "sourceSha256": "d4d5d2fde8ae6f98dca3628fd2b470bfd95fc620d8eb0b6e3602c7e77305e71b",
+    "viewRoute": "/echo-by-view/tte/14/?frame=14B&mode=measurement"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "viewIndex": 1,
+    "frame": "14B",
+    "role": "source",
+    "sourceSha256": "d4d5d2fde8ae6f98dca3628fd2b470bfd95fc620d8eb0b6e3602c7e77305e71b",
+    "viewRoute": "/echo-by-view/tte/14/?frame=14B&mode=measurement"
+  },
+  {
+    "code": "R18",
+    "route": "/measurement-atlas/aortic-plaque/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "R19",
+    "route": "/measurement-atlas/aortic-wall/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "viewIndex": 1,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "viewIndex": 2,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "X02",
+    "route": "/measurement-atlas/rv-wall-score/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "X02",
+    "route": "/measurement-atlas/rv-wall-score/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "viewIndex": 1,
+    "frame": "11A",
+    "role": "source",
+    "sourceSha256": "3c7f124b43df8052041425ca4da0f88be9b31c71d7d46dd156df7ba11f051aed",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11A&mode=measurement"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "viewIndex": 2,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "viewIndex": 3,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "viewIndex": 4,
+    "frame": "12C",
+    "role": "source",
+    "sourceSha256": "e2666daaca4315b703c59d94823b9eea24e1743ab8cbfceee7cbd322f71f6b30",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12C&mode=measurement"
+  },
+  {
+    "code": "X05",
+    "route": "/measurement-atlas/stress-grad/",
+    "viewIndex": 0,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "X05",
+    "route": "/measurement-atlas/stress-grad/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "viewIndex": 2,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "viewIndex": 2,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "viewIndex": 3,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "viewIndex": 0,
+    "frame": "13B",
+    "role": "source",
+    "sourceSha256": "50d635836a97d45d59bbb4a6436f1d070c2254695a073cd896bc458725506e28",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13B&mode=measurement"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "viewIndex": 2,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "C01",
+    "route": "/measurement-atlas/neonatal-timing/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "viewIndex": 0,
+    "frame": "13A",
+    "role": "source",
+    "sourceSha256": "f2abc42e84f205435ce045ea598cff3da08175c09e8117462a16801eca135a26",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13A&mode=measurement"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "viewIndex": 2,
+    "frame": "07B",
+    "role": "source",
+    "sourceSha256": "5d62beec69693d94b86a71d9e5704974ae3a056d7b0e34e91b11304c72fc1dae",
+    "viewRoute": "/echo-by-view/tte/07/?frame=07B&mode=measurement"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "viewIndex": 3,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "viewIndex": 4,
+    "frame": "46B",
+    "role": "source",
+    "sourceSha256": "ecc97344eb02681d4cbc9c82b9f12260fe7683b7370ecd69b48a102bd9c9a815",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46B&mode=measurement"
+  },
+  {
+    "code": "C03",
+    "route": "/measurement-atlas/neonatal-output/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "C03",
+    "route": "/measurement-atlas/neonatal-output/",
+    "viewIndex": 1,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "C03",
+    "route": "/measurement-atlas/neonatal-output/",
+    "viewIndex": 2,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "C04",
+    "route": "/measurement-atlas/la-ao/",
+    "viewIndex": 0,
+    "frame": "01A",
+    "role": "source",
+    "sourceSha256": "d75c542f381ebb4b3950c8ab7b1a07a200b94eb45c7feb35730d7b33cd5cb389",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01A&mode=measurement"
+  },
+  {
+    "code": "C05",
+    "route": "/measurement-atlas/branch-flow/",
+    "viewIndex": 0,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "viewIndex": 0,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "viewIndex": 1,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "viewIndex": 2,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 0,
+    "frame": "41A",
+    "role": "adapted",
+    "sourceSha256": "6f8fd2884d8037c72192f112ac2eabe9c6a0aa58f83b62915683b154a135fb03",
+    "viewRoute": "/echo-by-view/tte/41/?frame=41A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 1,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 2,
+    "frame": "41A",
+    "role": "adapted",
+    "sourceSha256": "6f8fd2884d8037c72192f112ac2eabe9c6a0aa58f83b62915683b154a135fb03",
+    "viewRoute": "/echo-by-view/tte/41/?frame=41A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 3,
+    "frame": "41A",
+    "role": "adapted",
+    "sourceSha256": "6f8fd2884d8037c72192f112ac2eabe9c6a0aa58f83b62915683b154a135fb03",
+    "viewRoute": "/echo-by-view/tte/41/?frame=41A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 4,
+    "frame": "41A",
+    "role": "adapted",
+    "sourceSha256": "6f8fd2884d8037c72192f112ac2eabe9c6a0aa58f83b62915683b154a135fb03",
+    "viewRoute": "/echo-by-view/tte/41/?frame=41A&mode=measurement"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "viewIndex": 5,
+    "frame": "41A",
+    "role": "adapted",
+    "sourceSha256": "6f8fd2884d8037c72192f112ac2eabe9c6a0aa58f83b62915683b154a135fb03",
+    "viewRoute": "/echo-by-view/tte/41/?frame=41A&mode=measurement"
+  },
+  {
+    "code": "C08",
+    "route": "/measurement-atlas/pv-connection/",
+    "viewIndex": 0,
+    "frame": "42A",
+    "role": "source",
+    "sourceSha256": "90af3525d92577ca67e809f4ec9f2e7fd920020f597c3e8257f0eac693d15e1f",
+    "viewRoute": "/echo-by-view/tte/42/?frame=42A&mode=measurement"
+  },
+  {
+    "code": "C08",
+    "route": "/measurement-atlas/pv-connection/",
+    "viewIndex": 1,
+    "frame": "29A",
+    "role": "adapted",
+    "sourceSha256": "cee95cb2f1e42e35361824d9153717a10351e7051f0198e10b301a1e3977b0b2",
+    "viewRoute": "/echo-by-view/tte/29/?frame=29A&mode=measurement"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "viewIndex": 0,
+    "frame": "21A",
+    "role": "adapted",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "adapted",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "viewIndex": 2,
+    "frame": "34A",
+    "role": "source",
+    "sourceSha256": "886a5225e50adc4aff39849dac1b8a2f1cc28138d896e2daec2ae5415d7774eb",
+    "viewRoute": "/echo-by-view/tte/34/?frame=34A&mode=measurement"
+  },
+  {
+    "code": "C10",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "viewIndex": 0,
+    "frame": "33A",
+    "role": "source",
+    "sourceSha256": "1b97a8d1cf8c071976c6da0b9b7dc31160e579cfde67ea02343a54ff18c8f766",
+    "viewRoute": "/echo-by-view/tte/33/?frame=33A&mode=measurement"
+  },
+  {
+    "code": "C10",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "viewIndex": 1,
+    "frame": "44A",
+    "role": "source",
+    "sourceSha256": "dc7c82b952530a2adf7ad0c49a7fef084f617aa13817b60fe03c6e0e6622432a",
+    "viewRoute": "/echo-by-view/tte/44/?frame=44A&mode=measurement"
+  },
+  {
+    "code": "C11",
+    "route": "/measurement-atlas/pfo-contrast/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "C11",
+    "route": "/measurement-atlas/pfo-contrast/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "adapted",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "C12",
+    "route": "/measurement-atlas/atrial-septum-excursion/",
+    "viewIndex": 0,
+    "frame": "33A",
+    "role": "source",
+    "sourceSha256": "1b97a8d1cf8c071976c6da0b9b7dc31160e579cfde67ea02343a54ff18c8f766",
+    "viewRoute": "/echo-by-view/tte/33/?frame=33A&mode=measurement"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "viewIndex": 1,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "viewIndex": 2,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "viewIndex": 3,
+    "frame": "10B",
+    "role": "source",
+    "sourceSha256": "380e1af873e14a1a5722f8107ea3d5857a75e4521f2650eaded962e2739bd556",
+    "viewRoute": "/echo-by-view/tte/10/?frame=10B&mode=measurement"
+  },
+  {
+    "code": "C14",
+    "route": "/measurement-atlas/vsd-peak-gradient/",
+    "viewIndex": 0,
+    "frame": "01E",
+    "role": "source",
+    "sourceSha256": "695349743b7b58e94ee4ce6cfd1763304c42967428309a19ec89207d0bcf994b",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01E&mode=measurement"
+  },
+  {
+    "code": "C15",
+    "route": "/measurement-atlas/avsd-balance/",
+    "viewIndex": 0,
+    "frame": "40A",
+    "role": "source",
+    "sourceSha256": "18d4c36523e9aa3cfacf2d39069a74fa3a470d0f2aa2490b55998801fd53d001",
+    "viewRoute": "/echo-by-view/tte/40/?frame=40A&mode=measurement"
+  },
+  {
+    "code": "C16",
+    "route": "/measurement-atlas/ebstein-offset/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "C16",
+    "route": "/measurement-atlas/ebstein-offset/",
+    "viewIndex": 1,
+    "frame": "09D",
+    "role": "adapted",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "viewIndex": 0,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "viewIndex": 1,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P02",
+    "route": "/measurement-atlas/paed-mmode-lv/",
+    "viewIndex": 0,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P03",
+    "route": "/measurement-atlas/paed-max-wall/",
+    "viewIndex": 0,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P03",
+    "route": "/measurement-atlas/paed-max-wall/",
+    "viewIndex": 1,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "viewIndex": 0,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "viewIndex": 1,
+    "frame": "01G",
+    "role": "source",
+    "sourceSha256": "69b2f43f22f9e50b7552bae90be52088010d58e6ae63b6eb3d5b885220ed1e50",
+    "viewRoute": "/echo-by-view/tte/01/?frame=01G&mode=measurement"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "viewIndex": 2,
+    "frame": "09D",
+    "role": "source",
+    "sourceSha256": "b06414a67ae9db23bebbaaf0b89e7d73a5c7ce3f5a798d9f6661dfc0f7938dca",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09D&mode=measurement"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "viewIndex": 3,
+    "frame": "02A",
+    "role": "source",
+    "sourceSha256": "805795e14e3bd842c00f9a36f34c7550b5e4fa4a4af3f1d9d3cd1096c9fd868a",
+    "viewRoute": "/echo-by-view/tte/02/?frame=02A&mode=measurement"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "viewIndex": 1,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "viewIndex": 2,
+    "frame": "03B",
+    "role": "source",
+    "sourceSha256": "cd4d12efbd478e210ae16e8cca3b63b818ed97505c0a14483e90b7467657f4bf",
+    "viewRoute": "/echo-by-view/tte/03/?frame=03B&mode=measurement"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "viewIndex": 0,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "viewIndex": 1,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "viewIndex": 2,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "viewIndex": 3,
+    "frame": "23B",
+    "role": "source",
+    "sourceSha256": "44b4acdac42011f32167769ea175284f134bcae737020d132ab867f38e60b8a9",
+    "viewRoute": "/echo-by-view/tte/23/?frame=23B&mode=measurement"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "viewIndex": 0,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "viewIndex": 1,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "viewIndex": 2,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "viewIndex": 3,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "viewIndex": 4,
+    "frame": "21A",
+    "role": "source",
+    "sourceSha256": "ded7a20aa3c7b4dc18298a0432ed4e967bbcaf62e67de211019d396c89e52a01",
+    "viewRoute": "/echo-by-view/tte/21/?frame=21A&mode=measurement"
+  },
+  {
+    "code": "P08",
+    "route": "/measurement-atlas/paed-pulmonary-arteries/",
+    "viewIndex": 0,
+    "frame": "05B",
+    "role": "source",
+    "sourceSha256": "4c313d1f808eef784bc4ded99e8dcf5d7cc42212182e35d264d8a898e546d04a",
+    "viewRoute": "/echo-by-view/tte/05/?frame=05B&mode=measurement"
+  },
+  {
+    "code": "P08",
+    "route": "/measurement-atlas/paed-pulmonary-arteries/",
+    "viewIndex": 1,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "P08",
+    "route": "/measurement-atlas/paed-pulmonary-arteries/",
+    "viewIndex": 2,
+    "frame": "26A",
+    "role": "source",
+    "sourceSha256": "5847e45c52e89c535e448b9fcb161fb2d3ae4f9117fe6e7d57b2c373ca41427a",
+    "viewRoute": "/echo-by-view/tte/26/?frame=26A&mode=measurement"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "viewIndex": 0,
+    "frame": "27A",
+    "role": "source",
+    "sourceSha256": "dc162808e8d336277e196fbf3e377a57644d2c9132223aa81fb793fff7ffa709",
+    "viewRoute": "/echo-by-view/tte/27/?frame=27A&mode=measurement"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "viewIndex": 1,
+    "frame": "27A",
+    "role": "source",
+    "sourceSha256": "dc162808e8d336277e196fbf3e377a57644d2c9132223aa81fb793fff7ffa709",
+    "viewRoute": "/echo-by-view/tte/27/?frame=27A&mode=measurement"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "viewIndex": 2,
+    "frame": "28A",
+    "role": "source",
+    "sourceSha256": "af176045eca54cd5dfcacbb8c795fe6f475499c97643e4c5d88beb66e6bfb997",
+    "viewRoute": "/echo-by-view/tte/28/?frame=28A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 0,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 1,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 2,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 3,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 4,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "viewIndex": 5,
+    "frame": "46A",
+    "role": "source",
+    "sourceSha256": "0116451f0f2347574fb3c4e07bc2c2665c38f5900bb8ca1998e59f2f8d59b226",
+    "viewRoute": "/echo-by-view/tte/46/?frame=46A&mode=measurement"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "viewIndex": 0,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "viewIndex": 1,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "viewIndex": 2,
+    "frame": "15B",
+    "role": "source",
+    "sourceSha256": "cf317a115e47a12a5178cdca2c99ed47b0196ac962ac6ebec09b982b6824833f",
+    "viewRoute": "/echo-by-view/tte/15/?frame=15B&mode=measurement"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "viewIndex": 3,
+    "frame": "16B",
+    "role": "source",
+    "sourceSha256": "74ec44d5d38dcaaeb056dbfae95ed070abb0ea113458597ba5b3d4998bbf518e",
+    "viewRoute": "/echo-by-view/tte/16/?frame=16B&mode=measurement"
+  },
+  {
+    "code": "P15",
+    "route": "/measurement-atlas/paed-tapse/",
+    "viewIndex": 0,
+    "frame": "09A",
+    "role": "source",
+    "sourceSha256": "03c8edf17c5a657f1cd09acef6b8107a81fa2926a0b3a5dac03991b041b1e0ce",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09A&mode=measurement"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "viewIndex": 0,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "viewIndex": 1,
+    "frame": "13C",
+    "role": "source",
+    "sourceSha256": "48677e55c978d0509fe3f964c8aca4daf2323357f7f859d84756d3a1f711adfd",
+    "viewRoute": "/echo-by-view/tte/13/?frame=13C&mode=measurement"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "viewIndex": 2,
+    "frame": "09C",
+    "role": "source",
+    "sourceSha256": "8edf1acfd4932bc082ad6bedecb5a6ec072b216376aab0e7004fabe65ef5a350",
+    "viewRoute": "/echo-by-view/tte/09/?frame=09C&mode=measurement"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "viewIndex": 3,
+    "frame": "11C",
+    "role": "source",
+    "sourceSha256": "1da69510ef06a6f250150eeb9e6be1bc3289909268dc53c255af9bb78742a109",
+    "viewRoute": "/echo-by-view/tte/11/?frame=11C&mode=measurement"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "viewIndex": 4,
+    "frame": "12C",
+    "role": "source",
+    "sourceSha256": "e2666daaca4315b703c59d94823b9eea24e1743ab8cbfceee7cbd322f71f6b30",
+    "viewRoute": "/echo-by-view/tte/12/?frame=12C&mode=measurement"
+  }
+]

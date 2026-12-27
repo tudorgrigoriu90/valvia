@@ -24,7 +24,8 @@ test('the catalogue topic has no detectable accessibility violations', async ({ 
 // CH-81: surgical aortic prostheses from ASE 2024 Table A4.
 test('browses position → group → manufacturer → model in four taps and shows values by size', async ({ page }) => {
   await page.goto(CATALOGUE);
-  await page.getByRole('link', { name: /^Aortic/ }).click();
+  const positions = page.getByRole('region', { name: 'Browse by valve position' });
+  await positions.getByRole('link', { name: /^Aortic/ }).click();
   await page.getByRole('link', { name: /^Mechanical/ }).click();
   await page.getByRole('link', { name: /^St\. Jude Medical/ }).click();
   await page.getByRole('link', { name: /St\. Jude Medical Regent/ }).click();

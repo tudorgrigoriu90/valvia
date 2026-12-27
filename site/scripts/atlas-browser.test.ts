@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  expandAtlasRows,
   freshAtlas,
   parseAtlas,
   searchRank,
@@ -13,8 +14,29 @@ import {
   focusVisible,
   ownScrollRestoration,
   resetFreshScroll,
+  restorePosition,
 } from './atlas-browser';
 describe('atlas history and search', () => {
+  it('restores all clinical, technique and search occurrences from unique Home anchors', () => {
+    document.body.innerHTML = `
+      <main>
+        <details data-atlas-group id="first"><ul data-atlas-members="0"><li data-atlas-row="one"><a id="atlas-card-one" href="/one/">One</a></li></ul></details>
+        <details data-atlas-group id="second"><ul data-atlas-members="0 1"><li data-atlas-row="two"><a id="atlas-card-two" href="/two/">Two</a></li></ul></details>
+        <details data-atlas-group id="linear"><ul data-atlas-members="1 0"></ul></details>
+        <ul data-atlas-members="0 1"></ul>
+      </main>`;
+    const records = [{ id: 'one' }, { id: 'two' }];
+    expandAtlasRows(document.body, records);
+    expandAtlasRows(document.body, records);
+    expect(document.querySelectorAll('a')).toHaveLength(7);
+    expect(document.querySelectorAll('[id^=atlas-card-]')).toHaveLength(2);
+    expect(document.querySelector('#second-one')?.getAttribute('href')).toBe('/one/');
+    expect(document.querySelector('#home-atlas-search-one')).not.toBeNull();
+    expect([...document.querySelectorAll('#linear a')].map((a) => a.id)).toEqual(['linear-two', 'linear-one']);
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    document.body.innerHTML = '';
+  });
   it('resets malformed snapshots and never coerces modes', () => {
     expect(parseAtlas(null)).toEqual(freshAtlas());
     expect(
@@ -102,6 +124,186 @@ describe('atlas history and search', () => {
     ).toEqual(['tte', 'both']);
     expect(controller.snapshot().expanded).toEqual({ clinical: ['tr'], technique: ['tr'] });
     document.body.innerHTML = '';
+  });
+});
+
+describe('approved Atlas on Home', () => {
+  function element(selector: string): HTMLElement;
+  function element<T extends HTMLElement>(selector: string, kind: new () => T): T;
+  function element(selector: string, kind: new () => HTMLElement = HTMLElement) {
+    const node = document.querySelector(selector);
+    if (!(node instanceof kind)) throw Error('Missing fixture ' + selector);
+    return node;
+  }
+  function home() {
+    document.body.innerHTML = `
+      <details data-atlas-home><summary>Atlas</summary>
+      <section data-atlas-browser="home">
+        <div data-atlas-controls hidden>
+          <input data-atlas-query><button data-atlas-clear>Clear</button>
+          <button data-atlas-tab="clinical" id="clinical">Clinical topic</button>
+          <button data-atlas-tab="technique" id="technique">Measurement technique</button>
+          <input type="radio" name="mode" data-atlas-modality value="all">
+          <input type="radio" name="mode" data-atlas-modality value="TTE">
+          <input type="radio" name="mode" data-atlas-modality value="TEE">
+          <p data-atlas-status></p>
+        </div>
+        <section data-atlas-panel="clinical"><h3 data-atlas-fallback-heading>Clinical topic</h3>
+          <details data-atlas-group="mitral" id="mitral"><summary>Mitral</summary>
+            <ul data-atlas-members="0">
+              <li data-atlas-row="ratio" data-slot="0" data-terms="F06|DVI"><a id="atlas-card-ratio" href="/ratio/"><strong>Mitral VTI ratio</strong><span>Adult TTE · Doppler</span></a></li>
+            </ul>
+          </details>
+          <details data-atlas-group="tricuspid" id="tricuspid"><summary>Tricuspid</summary>
+            <ul data-atlas-members="1">
+              <li data-atlas-row="colour" data-slot="1" data-terms="V21|TR"><a id="atlas-card-colour" href="/colour/"><strong>Prosthetic TR</strong><span>Adult TTE · Colour</span></a></li>
+            </ul>
+          </details>
+        </section>
+        <section data-atlas-panel="technique" hidden><h3 data-atlas-fallback-heading>Technique</h3>
+          <details data-atlas-group="tech" id="tech" hidden><summary>Doppler</summary><ul data-atlas-members="1 0"></ul></details>
+        </section>
+        <div data-atlas-search-results hidden><ul data-atlas-members="0 1"></ul></div>
+        <div data-atlas-empty hidden><p data-atlas-empty-text></p>
+          <button data-atlas-reset-modality>Show all modalities</button><button data-atlas-reset-search>Clear search</button>
+        </div>
+      </section></details>`;
+    const shell = element('[data-atlas-home]', HTMLDetailsElement);
+    const changed = vi.fn();
+    const browser = mountAtlas(element('[data-atlas-browser]'), changed);
+    const open = () => {
+      shell.open = true;
+      shell.dispatchEvent(new Event('toggle'));
+    };
+    const query = element('[data-atlas-query]', HTMLInputElement);
+    const search = (value: string) => {
+      query.value = value;
+      query.dispatchEvent(new Event('input'));
+    };
+    return { browser, changed, open, search, query };
+  }
+  afterEach(() => {
+    document.body.innerHTML = '';
+    vi.restoreAllMocks();
+  });
+  it('hydrates a closed Home only on expansion, with one result per method and preserved method context', () => {
+    const { open, search, query } = home();
+    expect(document.querySelectorAll('a')).toHaveLength(2);
+    expect(element('[data-atlas-controls]').hidden).toBe(false);
+    open();
+    open();
+    expect(document.querySelectorAll('a')).toHaveLength(6);
+    expect(element('#tech').hidden).toBe(false);
+    expect(element('#tech-colour').getAttribute('href')).toBe('/colour/');
+    search('V21');
+    expect(element('[data-atlas-status]').textContent).toBe('1 matching measurement');
+    expect(element('#home-atlas-search-colour').parentElement?.hidden).toBe(false);
+    expect(element('#home-atlas-search-ratio').parentElement?.hidden).toBe(true);
+    search('Adult TTE');
+    expect(element('[data-atlas-status]').textContent).toBe('2 matching measurements');
+    search('Adult DVI');
+    expect(element('#home-atlas-search-ratio').parentElement?.hidden).toBe(false);
+    search('missing');
+    expect(element('[data-atlas-empty-text]').textContent).toBe('No matching measurements');
+    element('[data-atlas-reset-search]').click();
+    expect(query.value).toBe('');
+    expect(document.activeElement).toBe(query);
+    search('mitral');
+    element('[data-atlas-clear]').click();
+    expect(element('[data-atlas-search-results]').hidden).toBe(true);
+  });
+  it('restores a saved technique group on first open, then maintains independent groups across keyboard navigation', () => {
+    const { browser, changed, open } = home();
+    browser.restore({ ...freshAtlas(), browse: 'technique', expanded: { clinical: ['mitral'], technique: ['tech'] } });
+    open();
+    expect(element('[data-atlas-panel="technique"]').hidden).toBe(false);
+    changed.mockClear();
+    const group = element('#tech', HTMLDetailsElement);
+    group.open = false;
+    group.dispatchEvent(new Event('toggle'));
+    group.dispatchEvent(new Event('toggle'));
+    expect(changed).toHaveBeenCalledTimes(1);
+    expect(browser.snapshot().expanded).toEqual({ clinical: ['mitral'], technique: [] });
+    const key = (value: string) =>
+      element('#' + browser.snapshot().browse).dispatchEvent(
+        new KeyboardEvent('keydown', { key: value, cancelable: true }),
+      );
+    expect(key('Enter')).toBe(true);
+    for (const [press, target] of [
+      ['ArrowLeft', 'clinical'],
+      ['ArrowRight', 'technique'],
+      ['Home', 'clinical'],
+      ['End', 'technique'],
+    ] as const) {
+      expect(key(press)).toBe(false);
+      expect(document.activeElement).toBe(element('#' + target));
+      expect(element('#' + target).getAttribute('aria-selected')).toBe('true');
+    }
+    element('#clinical').click();
+    expect(browser.snapshot().browse).toBe('clinical');
+    expect(element('#mitral', HTMLDetailsElement).open).toBe(true);
+  });
+  it('clears incompatible filters on a deep link while unrelated links leave the selection alone', () => {
+    const { browser, open, search, query } = home();
+    open();
+    const tee = element('[value=TEE]', HTMLInputElement);
+    tee.dispatchEvent(new Event('change'));
+    expect(browser.snapshot().modality).toBe('all');
+    tee.click();
+    expect(element('[data-atlas-empty-text]').textContent).toContain('No TEE measurements');
+    expect(element('[data-atlas-reset-search]').hidden).toBe(true);
+    element('[data-atlas-reset-modality]').click();
+    expect(document.activeElement).toBe(element('[value=all]'));
+    search('F06');
+    tee.click();
+    expect(browser.reveal(document.body)).toBe(false);
+    expect(browser.reveal(query)).toBe(false);
+    expect(browser.snapshot()).toMatchObject({ query: 'F06', modality: 'TEE' });
+    expect(browser.reveal(element('#tech-colour'))).toBe(true);
+    expect(browser.snapshot()).toMatchObject({
+      browse: 'technique',
+      query: '',
+      modality: 'all',
+      expanded: { technique: ['tech'] },
+    });
+    expect(browser.reveal(element('[data-atlas-panel=clinical]'))).toBe(true);
+    expect(browser.reveal(element('#atlas-card-ratio'))).toBe(true);
+    expect(browser.snapshot().expanded).toEqual({ clinical: ['mitral'], technique: ['tech'] });
+  });
+  it('returns to a visible disclosure if the previous occurrence was filtered, avoiding the sticky header', () => {
+    const { open } = home();
+    open();
+    const summary = element('#mitral summary');
+    const card = element('#atlas-card-ratio');
+    const header = document.createElement('header');
+    header.className = 'site-header--home';
+    document.body.prepend(header);
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callback(0);
+      return 1;
+    });
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const adjust = vi.spyOn(window, 'scrollBy').mockImplementation(() => undefined);
+    const visible = (node: HTMLElement, top: number) => {
+      const rect = new DOMRect(0, top, 10, 40);
+      vi.spyOn(node, 'getClientRects').mockReturnValue([rect] as unknown as DOMRectList);
+      vi.spyOn(node, 'getBoundingClientRect').mockReturnValue(rect);
+    };
+    visible(header, 0);
+    visible(summary, 30);
+    restorePosition(-20, card.id, null);
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    expect(document.activeElement).toBe(summary);
+    expect(adjust).toHaveBeenCalledWith({ top: -10, left: 0, behavior: 'instant' });
+    visible(card, window.innerHeight - 30);
+    restorePosition(Infinity, card.id, summary);
+    expect(scroll).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(card);
+    expect(adjust).toHaveBeenLastCalledWith({ top: 10, left: 0, behavior: 'instant' });
+    header.remove();
+    restorePosition(null, undefined, summary);
+    expect(document.activeElement).toBe(summary);
+    expect(adjust).toHaveBeenCalledTimes(2);
   });
 });
 

@@ -14,7 +14,7 @@ const { scope = 'site' } = Astro.props;
       : scope === 'atlas'
         ? ' Measurement Atlas preview. Educational evaluation only; do not use unreviewed acquisition guidance in patient care. Consult the original guideline.'
         : scope === 'imaging'
-          ? ' Echo by View educational preview. New labels, acquisition guidance and measurements are not clinically reviewed; verify against the original guideline.'
+          ? ' Echo by View educational preview. Teaching labels and view acquisition guidance await clinical review. Verify against the original guideline.'
           : scope === 'interactions'
             ? ' Valve Interaction Explorer educational preview. Hypothetical comparisons and new discussion are not clinically reviewed; verify original guidelines. Not for patient-specific decisions.'
             : ' The values on this page are a draft pending clinical review. Always verify against the cited guideline.'}

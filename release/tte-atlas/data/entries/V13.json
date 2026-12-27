@@ -1,0 +1,109 @@
+{
+  "id": "mv-leaflet-displacement",
+  "title": "Mitral leaflet displacement",
+  "params": [
+    "mitral-leaflet-displacement"
+  ],
+  "topics": [
+    "mr-mechanism-and-aetiology"
+  ],
+  "tech": "2D",
+  "intro": "Use the mitral annular high points as the reference for systolic movement into the left atrium.",
+  "acquire": [
+    [
+      "Window",
+      "Sweep a central PLAX view through the leaflet segments and check an apical long-axis plane. Keep both insertions visible."
+    ],
+    [
+      "Timing",
+      "Review the full systolic sequence. Select maximal atrial excursion and identify the involved leaflet and segment."
+    ]
+  ],
+  "measure": [
+    "Join the two hinges. Measure at right angles to this reference from the line to maximal atrial leaflet displacement.",
+    "Record the segment, phase and distance in mm. Inspect the free edge and coaptation separately when describing mechanism."
+  ],
+  "checks": [
+    "The saddle-shaped annulus may suggest prolapse in four- or two-chamber views. Confirm displacement in a long-axis view.",
+    "Inspect the tip and coaptation as well as the leaflet body. Isolated billowing can leave the free edge on the ventricular side."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Native valvular regurgitation, 2017",
+      "url": "https://asecho.org/wp-content/uploads/2017/04/2017VavularRegurgitationGuideline.pdf",
+      "locator": "Mitral regurgitation, mechanism and prolapse, p. 319"
+    },
+    {
+      "title": "BSE — Mitral valve disease, 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8495880/",
+      "locator": "Mitral regurgitation — definitions of leaflet prolapse and flail"
+    }
+  ],
+  "art": [
+    {
+      "frame": "01E",
+      "title": "PLAX — posterior prolapse",
+      "vb": "-51 -4 1260 888",
+      "zoom": "322 238 669 416",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M547.04 564.52 L698.05 370.33\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M547.04 564.52 L698.05 370.33\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"3\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><circle cx=\"563.00\" cy=\"544.00\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"563.00\" cy=\"544.00\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"682.09\" cy=\"390.86\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"682.09\" cy=\"390.86\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M603.52 491.90 L648.51 526.89M610.92 482.38 L596.11 501.42M655.91 517.37 L641.11 536.41\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.819\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M603.52 491.90 L648.51 526.89M610.92 482.38 L596.11 501.42M655.91 517.37 L641.11 536.41\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.8190000000000004\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M594.92 502.95 L605.97 511.55 L614.57 500.49\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.1\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M594.92 502.95 L605.97 511.55 L614.57 500.49\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"2.1\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M820.00 542.00 L648.51 526.89\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M820.00 542.00 L648.51 526.89\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"648.51\" cy=\"526.89\" r=\"3.3\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"1.7\"/><rect x=\"726.75\" y=\"523.50\" width=\"186.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"820.0\" y=\"550.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">Displacement</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M826.00 535.00 L641.58 522.77\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M826.00 535.00 L641.58 522.77\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"641.58\" cy=\"522.77\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"713.44\" y=\"517.24\" width=\"225.12\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"826.0\" y=\"543.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><path d=\"M481.00 321.00 L633.59 419.01\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M481.00 321.00 L633.59 419.01\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"633.59\" cy=\"419.01\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"375.64\" y=\"303.24\" width=\"210.72\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"481.0\" y=\"329.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><rect x=\"429.27\" y=\"418.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"461.0\" y=\"447.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LV</text><rect x=\"747.27\" y=\"578.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"779.0\" y=\"607.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LA</text></g>",
+      "note": "The posterior leaflet and its free edge extend into the left atrium. Measure maximal displacement perpendicular to the hinge line.",
+      "use": "0c3473b3fffef1f5",
+      "id": "view-1"
+    },
+    {
+      "frame": "01E",
+      "title": "PLAX — reference",
+      "vb": "-51 -4 1260 888",
+      "zoom": "322 238 669 416",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M547.04 564.52 L698.05 370.33\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M547.04 564.52 L698.05 370.33\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"3\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><circle cx=\"563.00\" cy=\"544.00\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"563.00\" cy=\"544.00\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"682.09\" cy=\"390.86\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"682.09\" cy=\"390.86\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M832.00 520.00 L626.84 461.90\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M832.00 520.00 L626.84 461.90\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"626.84\" cy=\"461.90\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"757.12\" y=\"501.50\" width=\"149.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"832.0\" y=\"528.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Hinge line</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M467.00 331.00 L574.00 448.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M467.00 331.00 L574.00 448.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"574.00\" cy=\"448.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"357.25\" y=\"312.50\" width=\"219.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"467.0\" y=\"339.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><path d=\"M729.00 579.00 L557.00 507.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M729.00 579.00 L557.00 507.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"557.00\" cy=\"507.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"611.75\" y=\"560.50\" width=\"234.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"729.0\" y=\"587.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><rect x=\"707.27\" y=\"471.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"739.0\" y=\"500.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LA</text><rect x=\"375.27\" y=\"395.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"407.0\" y=\"424.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LV</text></g>",
+      "note": "The same systolic frame with the original leaflet position. Identify both hinges before assessing motion.",
+      "id": "view-2"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Atrial excursion",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet prolapse</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">SYSTOLE  /  LONG AXIS</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"94\" width=\"1124\" height=\"516\" rx=\"20\" fill=\"#0e293d\" opacity=\"1\"/><path d=\"M29 359 H1151 V585 Q1150 610 1125 610 H52 Q29 610 29 585 Z\" fill=\"#173b4c\" opacity=\"1\"/><text x=\"565\" y=\"138\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Left ventricle</text><text x=\"834\" y=\"566\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Left atrium</text><path d=\"M114 167 Q334 218 577 427 M247 179 Q394 290 476 471 M756 176 L625 344\" fill=\"none\" stroke=\"#a3c6d3\" stroke-width=\"2.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><g transform=\"translate(284 359) rotate(0) scale(3.12)\"><path d=\"M 186 -1 Q 163 -9 145 -23 C 126 -36 97 -26 92 3 Q 91 11 97 10 Q 103 9 107 1 C 112 -6 113 -14 134 -12 Q 174 7 202 0\" fill=\"#ffe5b1\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M -11 0 C 6 19 25 51 59 56 Q 80 60 93 49 C 102 42 100 19 94 18 C 84 17 81 36 62 36 C 34 36 22 17 11 -3\" fill=\"#ffe5b1\" stroke=\"#192f3a\" stroke-width=\"3.15\" stroke-linejoin=\"round\"/><path d=\"M 15 14 Q 55 60 84 43\" fill=\"none\" stroke=\"#fff9de\" stroke-width=\"3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><path d=\"M284 359 q-66 -36 -134 -4\" fill=\"none\" stroke=\"#df8d6d\" stroke-width=\"30\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M889 359 q66 -36 134 -4\" fill=\"none\" stroke=\"#df8d6d\" stroke-width=\"30\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M248.00 510.00 L446.24 502.52\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M248.00 510.00 L446.24 502.52\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"446.24\" cy=\"502.52\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"135.44\" y=\"492.24\" width=\"225.12\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"248.0\" y=\"518.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><path d=\"M806.00 219.00 L742.64 309.08\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M806.00 219.00 L742.64 309.08\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"742.64\" cy=\"309.08\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"700.64\" y=\"201.24\" width=\"210.72\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"806.0\" y=\"227.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><path d=\"M897.00 445.00 L571.04 452.60\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M897.00 445.00 L571.04 452.60\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"571.04\" cy=\"452.60\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"806.76\" y=\"427.24\" width=\"180.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"897.0\" y=\"453.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior tip</text></g>",
+      "panels": [
+        {
+          "title": "Perpendicular distance",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M202.88 359.00 L970.40 359.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><path d=\"M202.88 359.00 L970.40 359.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"3\" stroke-dasharray=\"9 8\" stroke-linejoin=\"round\"/><circle cx=\"284.00\" cy=\"359.00\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"284.00\" cy=\"359.00\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"889.28\" cy=\"359.00\" r=\"10\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"889.28\" cy=\"359.00\" r=\"6\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M489.92 359.00 L489.92 536.84M501.98 359.00 L477.86 359.00M501.98 536.84 L477.86 536.84\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.819\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M489.92 359.00 L489.92 536.84M501.98 359.00 L477.86 359.00M501.98 536.84 L477.86 536.84\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.8190000000000004\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M446.24 359.00 L446.24 402.68 L489.92 402.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.1\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M446.24 359.00 L446.24 402.68 L489.92 402.68\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"2.1\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M249.00 441.00 L489.92 465.08\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M249.00 441.00 L489.92 465.08\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"489.92\" cy=\"465.08\" r=\"3.3\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"1.7\"/><rect x=\"187.08\" y=\"423.24\" width=\"123.84\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"249.0\" y=\"449.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Maximum</text><path d=\"M883.00 436.00 L761.36 359.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M883.00 436.00 L761.36 359.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"761.36\" cy=\"359.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"790.31\" y=\"418.98\" width=\"185.38\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"883.0\" y=\"443.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Annular plane</text></g>",
+          "value": "Maximum systolic displacement in mm",
+          "note": "The hinge line has been rotated to horizontal. The enlarged posterior leaflet matches the PLAX example. Assess its tip and coaptation on cine.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "code": "V13",
+  "formula": "",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Atrial excursion / Perpendicular distance",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "24be1818da0b1b3f",
+  "related": [],
+  "compareDefault": true,
+  "pairs": [
+    0,
+    null
+  ],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/mr-mechanism-and-aetiology/#p-mitral-leaflet-displacement",
+      "label": "MR: mechanism & aetiology · Systolic mitral leaflet displacement above the annular high points",
+      "topic": "mr-mechanism-and-aetiology",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/mv-leaflet-displacement/"
+}

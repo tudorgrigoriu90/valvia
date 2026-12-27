@@ -1,0 +1,431 @@
+---
+import Base from '../layouts/Base.astro';
+import ApprovedAtlasBrowser from './ApprovedAtlasBrowser.astro';
+import PaediatricLvLink from './PaediatricLvLink.astro';
+import AtlasIcon from './AtlasIcon.astro';
+import { withBase } from '../../core/site/base-path';
+import { atlasIndex, atlasEntry, atlasViews, atlasFigures, atlasPayloadDigest } from '../lib/tte-atlas';
+import { renderFigures } from '../atlas/figures.mjs';
+import '../atlas/figures.css';
+interface Props {
+  code?: string | undefined;
+  analysis?: boolean;
+}
+const { code, analysis = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const url = (s: string) => withBase(base, s);
+const directory = url('measurement-atlas/');
+const hub = directory + 'analysis/';
+const e = code ? atlasEntry(code, base) : undefined;
+const rows = atlasIndex();
+const title = e?.title ?? (analysis ? 'Signal analysis' : 'Measurement Atlas');
+const views = [
+  ...new Map(
+    atlasViews()
+      .filter((v) => v.code === code)
+      .map((v) => [v.frame, v]),
+  ).values(),
+];
+const data = e && !e.template ? atlasFigures(e.code, base) : undefined;
+const figures = data ? renderFigures(data.entry, data.images, { base, id: 'initial' }) : null;
+const contextLink = (r: { topic: string; href: string }) =>
+  r.topic === 'ctrcd-definitions' && ['L04', 'L09'].includes(code ?? '') && /#p-(?:lvef|lv-gls)$/.test(r.href);
+const relevant = e?.references.filter((r) => !e.topics || e.topics.includes(r.topic)) ?? [];
+const extra = e?.references.filter((r) => !relevant.includes(r)) ?? [];
+const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [];
+---
+
+<Base
+  title={title}
+  clinicallyReviewedTopic={true}
+  description={
+    e?.intro ??
+    (e
+      ? e.population + ' · ' + e.title + ' · Illustrated guide to acquisition and measurement.'
+      : 'Illustrated transthoracic echocardiography methods, signal analysis and measurement guidance.')
+  }
+>
+  <article
+    data-atlas-page
+    data-atlas-code={code}
+    data-pagefind-meta={e ? 'context:Measurement Atlas · ' + e.population + ' · ' + e.tech : undefined}
+    data-pagefind-body={e ? '' : undefined}
+    data-pagefind-ignore={e ? undefined : 'all'}
+  >
+    <nav aria-label="Breadcrumb" class="breadcrumbs" data-pagefind-ignore>
+      <ol>
+        <li>
+          <a href={url('/')}>Home</a>
+        </li>
+        {e || analysis ? (
+          <li>
+            <a href={directory}>Measurement Atlas</a>
+          </li>
+        ) : (
+          <li aria-current="page">Measurement Atlas</li>
+        )}
+        {analysis &&
+          (e ? (
+            <li>
+              <a href={hub}>Signal analysis</a>
+            </li>
+          ) : (
+            <li aria-current="page">Signal analysis</li>
+          ))}
+      </ol>
+    </nav>
+    {e && (
+      <p class="modality">
+        {e.population} <span>·</span> {e.tech}
+      </p>
+    )}
+    <div class="page-head">
+      {!e && (
+        <span class="page-head__icon">
+          <AtlasIcon kind="atlas" />
+        </span>
+      )}
+      <h1 data-pagefind-meta="title" data-atlas-heading tabindex="-1">
+        {title}
+      </h1>
+    </div>
+    {!e && !analysis && (
+      <>
+        <p class="lead">Explore {rows.length} illustrated TTE methods by clinical topic or technique.</p>
+        <ApprovedAtlasBrowser surface="atlas" />
+      </>
+    )}
+    {!e && analysis && (
+      <>
+        <p class="lead">Choose a signal to see where to acquire it and how to measure it.</p>
+        <ul class="topic-list">
+          {rows
+            .filter((row) => row.code.startsWith('S'))
+            .map((row) => (
+              <li>
+                <a class="topic-card" id={'analysis-' + row.id} href={url(row.route)}>
+                  <span class="topic-list__title">{row.title}</span>
+                  <span class="topic-list__meta">
+                    {row.population} · {row.tech}
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </>
+    )}
+    {e && (
+      <>
+        {e.intro && <p class="lead">{e.intro}</p>}
+        {code === 'M01' && (
+          <p>
+            <PaediatricLvLink />
+          </p>
+        )}
+        {e.caveat && <p class="callout">{e.caveat}</p>}
+        <a
+          class="ux-button"
+          data-release-return-view
+          data-release-origin-frames={views.map((v) => v.frame).join(',')}
+          hidden
+        >
+          Return to originating view
+        </a>
+        {e.template ? (
+          <div>
+            <iframe title={e.title} src={url('atlas-assets/' + e.code + '.html')} height="1180"></iframe>
+            <p class="aux">
+              <a href={url('atlas-assets/' + e.code + '.html')}>Open full illustration</a>
+            </p>
+            {e.extra?.length ? (
+              <section class="block">
+                <h2>
+                  {code === 'M09'
+                    ? 'Derived measurements'
+                    : code === 'M06'
+                      ? 'Additional timing'
+                      : 'Reporting convention'}
+                </h2>
+                <ul>
+                  {e.extra.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+        ) : (
+          figures && (
+            <>
+              <section
+                class="plate"
+                data-acquisition
+                data-payload={url('atlas-assets/' + e.code + '.json')}
+                data-payload-sha={data && atlasPayloadDigest(data)}
+                data-pagefind-ignore
+                set:html={figures.acquisition}
+              />
+              <section class="block">
+                <h2>How to acquire</h2>
+                <dl>
+                  {e.acquire.map(([k, t]) => (
+                    <div>
+                      <dt>{k}</dt>
+                      <dd>{t}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+              {figures.signal && <section class="plate" data-signal data-pagefind-ignore set:html={figures.signal} />}
+              <section class="block">
+                <h2>How to measure</h2>
+                {e.formula && <p class="formula">{e.formula}</p>}
+                <ol>
+                  {e.measure.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ol>
+                {e.checks.length > 0 && (
+                  <div class="callout">
+                    <h3>Quality checks</h3>
+                    <ul>
+                      {e.checks.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            </>
+          )
+        )}
+        <div data-pagefind-ignore>
+          {views.length > 0 && (
+            <details class="block">
+              <summary>Echo by View</summary>
+              <ul class="frames">
+                {views.map((v) => (
+                  <li>
+                    <a data-release-origin={v.frame} href={url(v.viewRoute)}>
+                      {v.frame} · {v.viewIndex === null ? e.title : e.art[v.viewIndex]?.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {e.references.length > 0 && (
+            <section class="block" aria-label="Related reference values">
+              <h2>Related reference values</h2>
+              <a class="ux-button" data-return-reference hidden>
+                Return to reference
+              </a>
+              <ul>
+                {(relevant.length ? relevant : extra).map((r) => (
+                  <li>
+                    <a href={url(r.href)} data-related-reference={r.originalKey}>
+                      {r.label}
+                      {contextLink(r) ? ' · Paediatric reference context only' : ''}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {extra.length > 0 && relevant.length > 0 && (
+                <details>
+                  <summary>Other uses of these parameters ({extra.length})</summary>
+                  <p>Check valve, age group and technique before comparing values.</p>
+                  <ul>
+                    {extra.map((r) => (
+                      <li>
+                        <a href={url(r.href)}>
+                          {r.label}
+                          {contextLink(r) ? ' · Paediatric reference context only' : ''}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </section>
+          )}
+          {related.length > 0 && (
+            <section class="block">
+              <h2>Related measurements</h2>
+              <ul>
+                {related.map((r) => (
+                  <li>
+                    <a href={url(r.route)}>{r.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <details class="block" id="sources">
+            <summary>Clinical sources and provenance</summary>
+            <p>
+              Valvia supplies the teaching illustrations and simulated examples. Check the original source for the
+              clinical context.
+            </p>
+            <ol>
+              {e.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.title}
+                  </a>
+                  <br />
+                  {s.locator}
+                </li>
+              ))}
+            </ol>
+          </details>
+          <nav class="returns" aria-label="Atlas navigation">
+            {analysis && (
+              <a class="ux-button" href={hub + '#analysis-' + e.id}>
+                Back to signal analysis
+              </a>
+            )}
+            <a class="ux-button" href={directory + '#atlas-card-' + e.id}>
+              Back to Measurement Atlas
+            </a>
+          </nav>
+        </div>
+      </>
+    )}
+  </article>
+</Base>
+<script>
+  import '../scripts/measurement-return';
+  import '../scripts/release-method-return';
+  import '../scripts/approved-tte';
+</script>
+<style>
+  article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .modality {
+    font-weight: 650;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    margin: 1.35rem 0 0.45rem;
+  }
+  .modality span {
+    margin-inline: 0.2em;
+  }
+  .lead {
+    max-width: 72ch;
+    line-height: 1.65;
+  }
+  .plate,
+  .block,
+  iframe {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-block: var(--space-4);
+    min-width: 0;
+  }
+  .plate,
+  .block {
+    padding: clamp(0.85rem, 2.4vw, 1.65rem);
+    background: var(--color-surface);
+  }
+  .plate {
+    background: #fff;
+    color: #14324a;
+    color-scheme: light;
+  }
+  .plate :global(h2),
+  .plate :global(h3) {
+    color: #14324a;
+  }
+  .plate :global(h2),
+  .block h2,
+  .callout h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+  .callout h3 {
+    font-size: 1rem;
+  }
+  .block :last-child,
+  .callout :last-child {
+    margin-bottom: 0;
+  }
+  .callout,
+  .formula {
+    background: var(--color-accent-soft);
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-top: 1rem;
+  }
+  .formula {
+    white-space: pre-line;
+    font-weight: 650;
+  }
+  .returns,
+  .frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .frames {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  dt,
+  summary {
+    font-weight: 650;
+  }
+  summary {
+    cursor: pointer;
+  }
+  dd,
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(9rem, 25%) 1fr;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .block li + li {
+    margin-block-start: 0.45rem;
+  }
+  .block .frames li {
+    margin: 0;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    background: #fff;
+  }
+  @media (max-width: 600px) {
+    dl > div {
+      display: block;
+    }
+    dt {
+      margin-bottom: 0.2em;
+    }
+    .plate {
+      margin-inline: -0.4rem;
+      padding: 0.75rem;
+    }
+  }
+  @media print {
+    .returns,
+    .aux,
+    [data-release-return-view],
+    [data-return-reference] {
+      display: none;
+    }
+    .plate,
+    .block {
+      border: none;
+      padding: 0;
+    }
+    .plate {
+      break-inside: avoid;
+    }
+  }
+</style>

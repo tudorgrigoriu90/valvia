@@ -1,0 +1,141 @@
+{
+  "id": "indexed-volume",
+  "title": "Biplane volumes, indices and change in EF",
+  "params": [
+    "lv-edv-index",
+    "lv-esv-index",
+    "lvef-decrease-from-baseline",
+    "lv-edv",
+    "lv-esv",
+    "lvef"
+  ],
+  "topics": [
+    "lv-dimensions-and-volumes",
+    "ctrcd-definitions",
+    "units-and-indexation-conventions"
+  ],
+  "tech": "2D — biplane",
+  "intro": "Preserve EDV, ESV, body size and acquisition method when comparing studies.",
+  "acquire": [
+    [
+      "Loops",
+      "Record non-foreshortened A4C and A2C beats with comparable lengths and timing. Use the same biplane method at follow-up."
+    ],
+    [
+      "Edges",
+      "Trace the LV cavity at ED and ES and close across the mitral hinges. Follow the compact interface and the contour convention of the adult reference."
+    ]
+  ],
+  "measure": [
+    "Compute biplane volumes using the disk method. Index each to BSA. EDV 135 mL and ESV 54 mL at 1.80 m² give 75 and 30 mL/m².",
+    "EF = 100 × (EDV − ESV) / EDV. From 60% to 51% is a decrease of 9 percentage points."
+  ],
+  "checks": [
+    "Check image quality, contrast use and loading before interpreting serial change. Keep 3D and 2D reference ranges separate."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003",
+      "locator": "LV size, systolic function and mass — Tables 1 and 5"
+    },
+    {
+      "title": "ESC cardio-oncology 2022",
+      "url": "https://doi.org/10.1093/eurheartj/ehac244",
+      "locator": "Surveillance and definitions of dysfunction"
+    }
+  ],
+  "art": [
+    {
+      "frame": "09A",
+      "title": "A4C — ED",
+      "marks": "<path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g>",
+      "labels": "<path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"518.142782617166\" y=\"228.48938316363294\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"574.842782617166\" y=\"266.2893831636329\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"514.59\" y=\"857.5\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"663.0\" y=\"894.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"586.61\" y=\"425.75\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"626\" y=\"467.87\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "285 7 725 964",
+      "id": "view-1"
+    },
+    {
+      "frame": "09C",
+      "title": "A4C — ES",
+      "marks": "<path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g>",
+      "labels": "<path d=\"M511.0000 689.0000 L546.0000 780.0000 M775.0000 665.0000 L754.0000 780.0000 M588.2543 150.9731 L610.2543 254.9731\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M511.0000 689.0000 L546.0000 780.0000 M775.0000 665.0000 L754.0000 780.0000 M588.2543 150.9731 L610.2543 254.9731\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"553.5543104679207\" y=\"254.72309380565736\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"610.2543104679207\" y=\"292.52309380565737\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"501.59000000000003\" y=\"780.5\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"650.0\" y=\"817.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"579.61\" y=\"391.75\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"619\" y=\"433.87\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "285 7 725 964",
+      "id": "view-2"
+    },
+    {
+      "frame": "11A",
+      "title": "A2C — ED",
+      "marks": "<g transform=\"rotate(-9 623 619)\"><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g></g>",
+      "labels": "<path d=\"M525.0286 780.3121 L579.7124 850.1756 M828.3962 714.0391 L787.7124 850.1756 M476.3871 141.7996 L498.3871 245.7996\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M525.0286 780.3121 L579.7124 850.1756 M828.3962 714.0391 L787.7124 850.1756 M476.3871 141.7996 L498.3871 245.7996\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"525.0285854131864\" cy=\"780.312125780608\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"525.0285854131864\" cy=\"780.312125780608\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"828.396150626955\" cy=\"714.039051487424\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"828.396150626955\" cy=\"714.039051487424\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"476.3871391971247\" cy=\"141.79955830535425\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"476.3871391971247\" cy=\"141.79955830535425\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"441.68713919712474\" y=\"245.54955830535425\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"498.3871391971247\" y=\"283.34955830535426\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"535.3023680200707\" y=\"850.675588634016\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"683.7123680200707\" y=\"887.395588634016\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"560.9178127551876\" y=\"427.2998087472767\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"600.3078127551876\" y=\"469.4198087472767\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "202 -9 925 1278",
+      "zoom": "285 7 725 964",
+      "id": "view-3"
+    },
+    {
+      "frame": "11C",
+      "title": "A2C — ES",
+      "marks": "<g transform=\"rotate(-9 623 619)\"><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g></g>",
+      "labels": "<path d=\"M523.3293 705.6588 L554.8270 776.1572 M780.3246 640.6556 L762.8270 776.1572 M515.4665 162.1707 L537.4665 266.1707\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M523.3293 705.6588 L554.8270 776.1572 M780.3246 640.6556 L762.8270 776.1572 M515.4665 162.1707 L537.4665 266.1707\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"523.3293184061607\" cy=\"705.6588439261654\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"523.3293184061607\" cy=\"705.6588439261654\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"780.3246131623116\" cy=\"640.6556249812612\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"780.3246131623116\" cy=\"640.6556249812612\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"515.4665488682805\" cy=\"162.17070502143827\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"515.4665488682805\" cy=\"162.17070502143827\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"480.7665488682805\" y=\"265.92070502143827\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"537.4665488682805\" y=\"303.7207050214383\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"510.41696578423614\" y=\"776.6572344537134\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"658.8269657842361\" y=\"813.3772344537134\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"548.6852225596538\" y=\"394.81344642232364\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"588.0752225596538\" y=\"436.93344642232364\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "202 -9 925 1278",
+      "zoom": "285 7 725 964",
+      "id": "view-4"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "L04",
+  "panels": [],
+  "revision": "a4db48baccb6dd7c",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv-index",
+      "label": "LV dimensions & volumes · LV end-diastolic volume index",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv-index",
+      "label": "LV dimensions & volumes · LV end-systolic volume index",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv",
+      "label": "LV dimensions & volumes · LV end-diastolic volume",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv",
+      "label": "LV dimensions & volumes · LV end-systolic volume",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row"
+    },
+    {
+      "href": "/cardio-oncology/ctrcd-definitions/#p-lvef-decrease-from-baseline",
+      "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · Decrease in LVEF from baseline (percentage points)",
+      "topic": "ctrcd-definitions",
+      "kind": "row"
+    },
+    {
+      "href": "/cardio-oncology/ctrcd-definitions/#p-lvef",
+      "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · LV ejection fraction",
+      "topic": "ctrcd-definitions",
+      "kind": "row"
+    },
+    {
+      "href": "/reference-and-methodology/units-and-indexation-conventions/",
+      "label": "Units & indexation conventions",
+      "topic": "units-and-indexation-conventions",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/indexed-volume/"
+}

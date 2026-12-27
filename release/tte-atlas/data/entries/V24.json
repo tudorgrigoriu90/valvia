@@ -1,0 +1,159 @@
+{
+  "id": "tr-volume",
+  "title": "Tricuspid regurgitation — volume and fraction",
+  "params": [
+    "regurgitant-fraction",
+    "regurgitant-volume"
+  ],
+  "topics": [
+    "tr-severity-grading",
+    "prosthetic-tricuspid-and-pulmonary-valves",
+    "after-tricuspid-teer"
+  ],
+  "tech": "Volume + PW",
+  "intro": "Compare matched stroke volumes in isolated TR. The difference estimates the amount returning per beat.",
+  "acquire": [
+    [
+      "Total flow",
+      "Acquire an RV-focused 3D TTE volume including the base, apex and outflow. Verify the RV borders in multiple planes at end-diastole and end-systole. Subtract ESV from EDV."
+    ],
+    [
+      "Reference flow",
+      "Pair RVOT area with PW VTI immediately proximal to the pulmonary valve."
+    ],
+    [
+      "Matching",
+      "Use representative beats with similar cycle lengths, rhythm and loading. Exclude shunts and interfering valve disease before subtraction."
+    ],
+    [
+      "If RVOT is inadequate",
+      "For the 3D RV subtraction below, LVOT forward flow can substitute only with no relevant shunt, AR or PR and comparable beats. Recheck both the flow and the volume contours."
+    ]
+  ],
+  "measure": [
+    "For each outflow site, use the internal diameter in cm and the integrated forward PW envelope in cm. Calculate stroke volume as π × (diameter / 2)² × VTI.",
+    "Subtract forward pulmonary volume from 3D RV stroke volume.",
+    "Divide the difference by the total stroke volume in the top row and multiply by 100. Report both component volumes and the method."
+  ],
+  "checks": [
+    "In significant PR, RV stroke volume includes recirculated pulmonary volume. Even without AR, RV stroke volume minus LVOT forward volume then includes PR as well as TR. If RVOT is unreliable, consider a separate tricuspid annular inflow minus LVOT method only if annular area and matched PW inflow are reliable, without significant AR or a shunt. Otherwise withhold the number.",
+    "This is an advanced, less validated estimate. Poor RV tracking or a distorted RVOT can dominate the result. A 2D RV area change cannot replace stroke volume.",
+    "The difference compounds the errors of both inputs. Recheck a negative or physiologically implausible result. Do not convert an uncertain difference into a severity grade.",
+    "For repaired or replaced valves, assess feasibility afresh. Acoustic shadowing, altered geometry or flow acceleration may invalidate one of the inputs."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Native valvular regurgitation, 2017",
+      "url": "https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf",
+      "locator": "Quantitative Doppler, stroke-volume difference and tricuspid regurgitation"
+    },
+    {
+      "title": "European Heart Journal — Standardized TR assessment, 2026",
+      "url": "https://academic.oup.com/eurheartj/article/47/30/4055/8551538",
+      "locator": "Volumetric assessment of TR"
+    },
+    {
+      "title": "3D echocardiography — Validation of RV and TR volumes, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41448260/",
+      "locator": "Study methods and validation limitations"
+    },
+    {
+      "title": "ASE — Prosthetic valves, 2024",
+      "url": "https://www.asecho.org/wp-content/uploads/2024/01/PIIS0894731723005333.pdf",
+      "locator": "Table 21"
+    },
+    {
+      "title": "ASE — Regurgitation after percutaneous intervention, 2019",
+      "url": "https://www.asecho.org/wp-content/uploads/2025/04/Percutaneous-VR_2019.pdf",
+      "locator": "Residual regurgitation after edge-to-edge repair"
+    },
+    {
+      "title": "ACC / Echocardiographic evaluation of the tricuspid valve (2021)",
+      "url": "https://www.acc.org/latest-in-cardiology/articles/2021/10/25/13/49/echocardiographic-evaluation-of-the-tricuspid-valve",
+      "locator": "TR volume by tricuspid diastolic inflow minus forward flow. The PR caveat follows from conservation of volume."
+    }
+  ],
+  "art": [
+    {
+      "frame": "13A",
+      "title": "RV-focused start for 3D",
+      "vb": "-90 -29 1075 1280",
+      "zoom": null,
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"204.48\" y=\"391.24\" width=\"95.04\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"252.0\" y=\"417.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">3D RV</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"212.28\" y=\"391.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"244.0\" y=\"420.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text></g>",
+      "note": "Keep the entire cavity visible. A single still is insufficient for the volume calculation.",
+      "id": "view-1"
+    },
+    {
+      "frame": "05B",
+      "title": "RVOT — PSAX",
+      "vb": "84 -189 699 983",
+      "zoom": "295 156 548 548",
+      "marks": "<g class=\"flow\"><image x=\"416\" y=\"246\" width=\"195\" height=\"358\" preserveAspectRatio=\"none\" xlink:href=\"@@asset:b43e2ff95c770f80789c34609f33a7409dab0471d7e63ea57c77c65d2f2d44d9.png@@\"/><path d=\"M342.84 270.99A439.03 439.03 0 0 0 526.73 179.71L796.89 502.59A860.03 860.03 0 0 1 436.65 681.40Z\" fill=\"#0c2533\" fill-opacity=\".06\" stroke=\"#09263e\" stroke-width=\"5.6\" stroke-opacity=\".46\"/><path d=\"M342.84 270.99A439.03 439.03 0 0 0 526.73 179.71L796.89 502.59A860.03 860.03 0 0 1 436.65 681.40Z\" fill=\"none\" stroke=\"#c7ebff\" stroke-width=\"2.45\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><g class=\"cursor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M129.14 382.60 L245.00 -157.00 L773.00 375.48\" fill=\"none\" stroke=\"#87a0af\" stroke-width=\"3.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"245\" cy=\"-157\" r=\"8\" fill=\"#14364b\"/><g transform=\"translate(486.00 328.00) rotate(-26.4231)\"><path d=\"M0 -541.577V323\" fill=\"none\" stroke=\"#061628\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M0 -541.577V323\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.35\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.0h34M-17 9.0h34\" fill=\"none\" stroke=\"#061628\" stroke-width=\"11\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-17 -9.0h34M-17 9.0h34\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g></g>",
+      "note": "Centre the gate in the RVOT just proximal to the pulmonary valve. Use the window with the best alignment.",
+      "labels": "<g><rect x=\"261.61\" y=\"166.48\" width=\"88.78\" height=\"41.04\" rx=\"8.64\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"306\" y=\"196.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#fafcff\">RVOT</text></g><g><rect x=\"508.19\" y=\"663.20\" width=\"61.62\" height=\"45.60\" rx=\"9.60\" fill=\"#071f34\" fill-opacity=\".92\"/><text x=\"539\" y=\"696.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#fafcff\">PA</text></g>",
+      "id": "view-2"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Paired stroke volumes",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">TR / Volume balance</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">ONE BEAT  /  EXAMPLE</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"106\" width=\"1126\" height=\"493\" rx=\"20\" fill=\"#0c2539\" opacity=\"1\"/><text x=\"66\" y=\"157\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">3D RV stroke volume</text><text x=\"66\" y=\"201\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">185 mL − 75 mL</text><text x=\"1106\" y=\"193\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">110.0 mL</text><text x=\"66\" y=\"269\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#a9bed1\">RVOT forward stroke volume</text><text x=\"66\" y=\"313\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">π × (2.20 cm / 2)² × 17.9 cm</text><text x=\"1106\" y=\"305\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">68.0 mL</text><rect x=\"63\" y=\"362\" width=\"1055\" height=\"65\" rx=\"8\" fill=\"#614a49\" opacity=\"1\"/><rect x=\"63\" y=\"362\" width=\"652.601471133881\" height=\"65\" rx=\"8\" fill=\"#1c6974\" opacity=\"1\"/></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"388.99144577019456\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Effective</text><text x=\"916.9914457701946\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Returned</text></g>",
+      "panels": [
+        {
+          "title": "Volume and fraction",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"388.99144577019456\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Effective</text><text x=\"916.9914457701946\" y=\"404\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Returned</text><rect x=\"61\" y=\"462\" width=\"1058\" height=\"58\" rx=\"11\" fill=\"#113045\" opacity=\"1\"/><text x=\"81\" y=\"500\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#F4FFFF\">Regurgitant volume</text><text x=\"1099\" y=\"500\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">42.0 mL</text><rect x=\"61\" y=\"526\" width=\"1058\" height=\"58\" rx=\"11\" fill=\"#113045\" opacity=\"1\"/><text x=\"81\" y=\"564\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#F4FFFF\">Regurgitant fraction</text><text x=\"1099\" y=\"564\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">38.1%</text></g>",
+          "value": "110.0 − 68.0 ≈ 42.0 mL  |  RF 38.1%",
+          "note": "Calculations retain unrounded values. The length of each coloured segment represents its fraction of total stroke volume.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "RVol = total SV − effective SV\nRF = 100 × RVol / total SV",
+  "code": "V24",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Paired stroke volumes / Volume and fraction",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "66c736d0023d57d5",
+  "related": [
+    "R16",
+    "F01",
+    "V25"
+  ],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-fraction",
+      "label": "TR severity grading (mild to severe) · Regurgitant fraction",
+      "topic": "tr-severity-grading",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-volume",
+      "label": "TR severity grading (mild to severe) · Regurgitant volume",
+      "topic": "tr-severity-grading",
+      "kind": "row"
+    },
+    {
+      "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-regurgitant-volume",
+      "label": "Prosthetic tricuspid & pulmonary valves · Regurgitant volume",
+      "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+      "kind": "row"
+    },
+    {
+      "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/#p-regurgitant-volume",
+      "label": "After tricuspid TEER · Regurgitant volume",
+      "topic": "after-tricuspid-teer",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/tr-volume/"
+}

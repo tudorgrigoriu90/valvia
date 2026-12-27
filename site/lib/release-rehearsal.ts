@@ -1,3 +1,4 @@
+import { compareText } from '../../core/compare-text';
 /** Read only an explicitly selected sanitized local projection. Ordinary production never reads either directory. */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -59,7 +60,7 @@ export function verifyPublication(raw: unknown) {
   if (
     !raw ||
     typeof raw !== 'object' ||
-    Object.keys(raw).sort().join(',') !== Object.keys(expected).sort().join(',') ||
+    Object.keys(raw).sort(compareText).join(',') !== Object.keys(expected).sort(compareText).join(',') ||
     Object.entries(expected).some(([key, value]) => (raw as Record<string, unknown>)[key] !== value)
   )
     throw new Error('Missing or inconsistent exact educational draft publication decision');

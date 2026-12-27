@@ -1,0 +1,123 @@
+{
+  "id": "neonatal-function",
+  "title": "Neonatal FAC, eccentricity and shortening",
+  "params": [
+    "rv-fac-fraction",
+    "lv-systolic-eccentricity-index",
+    "lv-fractional-shortening"
+  ],
+  "topics": [
+    "neonatal-targeted-echocardiography"
+  ],
+  "tech": "2D",
+  "intro": "Distinguish a fraction from a percentage and identify the correct phase for septal shape.",
+  "acquire": [
+    [
+      "RV",
+      "Trace RV-focused A4C at ED and ES with trabeculations in the cavity. Check the entire free wall."
+    ],
+    [
+      "LV",
+      "Obtain a circular short-axis plane at papillary level for eccentricity. For shortening use matched ED and ES diameters from the neonatal protocol."
+    ]
+  ],
+  "measure": [
+    "For RV FAC subtract ESA from EDA and divide by EDA. A change from 4.0 to 2.4 cm² gives 0.40 as a fraction or 40%.",
+    "At ES divide the LV diameter parallel to the septum by the perpendicular diameter through the same centre.",
+    "LV fractional shortening uses 100 × (ED diameter − ES diameter) / ED diameter. If tracing neonatal Simpson volumes include papillary muscles within the cavity."
+  ],
+  "checks": [
+    "These are orientation plates from the existing Atlas. Use neonatal planes and reference populations. Gestation and haemodynamics matter."
+  ],
+  "sources": [
+    {
+      "title": "ASE targeted neonatal echo 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.016",
+      "locator": "Pulmonary haemodynamics, ductal shunting and ventricular performance"
+    },
+    {
+      "title": "ASE neonatal echo correction, 2024",
+      "url": "https://doi.org/10.1016/j.echo.2024.04.006",
+      "locator": "Corrections to neonatal timing ratios and contour conventions"
+    }
+  ],
+  "art": [
+    {
+      "id": "view-1",
+      "frame": "13A",
+      "title": "RV-focused A4C — end-diastole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the end-diastolic cavity from lateral hinge to apex to septal hinge. Include trabeculations and the moderator band in cavity area.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"244.14\" cy=\"233.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"138.07\" cy=\"777.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"411.49\" cy=\"704.15\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"199.03\" y=\"805.53\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"283.17\" y=\"835.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"46.27\" cy=\"584.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>"
+    },
+    {
+      "id": "view-2",
+      "frame": "13C",
+      "title": "RV-focused A4C — end-systole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the smallest RV cavity separately. Follow the compact wall through the apex and close along the systolic annular plane.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"246.62\" cy=\"234.39\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"151.83\" cy=\"662.09\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"375.67\" cy=\"601.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"171.47\" y=\"709.40\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"255.61\" y=\"739.64\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"85.39\" cy=\"557.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>"
+    },
+    {
+      "id": "view-3",
+      "frame": "07B",
+      "title": "Orthogonal LV eccentricity axes — end-systole",
+      "vb": "45 -1 854 884",
+      "zoom": "151 92 684 750",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M446.77 345.04 L573.18 642.85M462.34 338.43 L431.19 351.65M588.76 636.24 L557.61 649.46\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M446.77 345.04 L573.18 642.85M462.34 338.43 L431.19 351.65M588.76 636.24 L557.61 649.46\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.76 430.01 L359.43 557.91M667.37 445.58 L654.15 414.43M366.04 573.49 L352.82 542.34\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.76 430.01 L359.43 557.91M667.37 445.58 L654.15 414.43M366.04 573.49 L352.82 542.34\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"398.62\" y=\"396.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"427.0\" y=\"423.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D1</text><rect x=\"565.62\" y=\"480.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"594.0\" y=\"507.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D2</text></g>",
+      "note": "Repeat both perpendicular internal spans at end-systole. Keep D2/D1 separate for each phase.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"282.75\" y=\"165.80\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"318.0\" y=\"198.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"472.40\" y=\"476.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"510.0\" y=\"510.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M559.00 264.00 L392.00 304.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M559.00 264.00 L392.00 304.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"392.00\" cy=\"304.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"504.00\" y=\"245.50\" width=\"110.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"559.0\" y=\"272.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M499.00 755.00 L413.00 575.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 755.00 L413.00 575.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"413.00\" cy=\"575.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M499.00 755.00 L613.00 569.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 755.00 L613.00 569.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"613.00\" cy=\"569.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"379.96\" y=\"737.24\" width=\"238.08\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"499.0\" y=\"763.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Papillary muscles</text></g>"
+    },
+    {
+      "id": "view-4",
+      "frame": "46A",
+      "title": "Paediatric 2D LV diameter — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"430.90\" y=\"386.73\" width=\"116.37\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"489.09\" y=\"415.89\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVIDd</text></g>",
+      "note": "Use the inner cavity borders at maximal LV area. This papillary-muscle level illustrates the older-child approach.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>"
+    },
+    {
+      "id": "view-5",
+      "frame": "46B",
+      "title": "Paediatric 2D LV diameter — end-systole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M237.98 421.11 L810.33 574.47\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M237.98 421.11 L810.33 574.47\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M351.72 451.59 L668.22 536.40M355.91 435.94 L347.53 467.24M672.41 520.75 L664.03 552.04\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M351.72 451.59 L668.22 536.40M355.91 435.94 L347.53 467.24M672.41 520.75 L664.03 552.04\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"430.90\" y=\"386.73\" width=\"116.37\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"489.09\" y=\"415.89\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVIDs</text></g>",
+      "note": "Use the same imaging level at minimum cavity area. Keep 2D and M-mode values separate.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L278.96 399.63\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L278.96 399.63\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"278.96\" cy=\"399.63\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L678.02 594.27\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L678.02 594.27\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"678.02\" cy=\"594.27\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>"
+    }
+  ],
+  "formula": "",
+  "population": "Neonatal TTE",
+  "code": "C02",
+  "panels": [],
+  "revision": "a1c2f5d1f775f055",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-rv-fac-fraction",
+      "label": "Neonates: targeted neonatal echocardiography (NICU) · RV fractional area change (as a fraction)",
+      "topic": "neonatal-targeted-echocardiography",
+      "kind": "row"
+    },
+    {
+      "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-systolic-eccentricity-index",
+      "label": "Neonates: targeted neonatal echocardiography (NICU) · LV end-systolic eccentricity index",
+      "topic": "neonatal-targeted-echocardiography",
+      "kind": "row"
+    },
+    {
+      "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-fractional-shortening",
+      "label": "Neonates: targeted neonatal echocardiography (NICU) · LV fractional shortening",
+      "topic": "neonatal-targeted-echocardiography",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/neonatal-function/"
+}

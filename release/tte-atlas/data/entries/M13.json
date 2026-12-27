@@ -1,0 +1,60 @@
+{
+  "id": "lv-eccentricity-2d-adult",
+  "code": "M13",
+  "title": "LV eccentricity index",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "lv-ei-07a",
+      "frame": "07A",
+      "title": "Orthogonal LV eccentricity axes · end-diastole",
+      "vb": "45 -1 854 884",
+      "zoom": "151 92 684 750",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M421.71 286.00 L598.23 701.85M437.28 279.39 L406.13 292.61M613.80 695.23 L582.65 708.46\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M421.71 286.00 L598.23 701.85M437.28 279.39 L406.13 292.61M613.80 695.23 L582.65 708.46\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M720.51 404.64 L299.75 583.24M727.13 420.22 L713.90 389.07M306.36 598.82 L293.14 567.67\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M720.51 404.64 L299.75 583.24M727.13 420.22 L713.90 389.07M306.36 598.82 L293.14 567.67\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"385.62\" y=\"375.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"414.0\" y=\"402.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D1</text><rect x=\"595.62\" y=\"471.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"624.0\" y=\"498.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D2</text></g>",
+      "note": "Place D1 perpendicular to the septum and D2 parallel to it. Both axes pass through the LV midpoint at end-diastole.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"282.75\" y=\"165.80\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"318.0\" y=\"198.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"472.40\" y=\"476.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"510.0\" y=\"510.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M559.00 223.00 L392.00 260.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M559.00 223.00 L392.00 260.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"392.00\" cy=\"260.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"504.00\" y=\"204.50\" width=\"110.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"559.0\" y=\"231.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M499.00 785.00 L402.00 614.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 785.00 L402.00 614.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"402.00\" cy=\"614.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M499.00 785.00 L629.00 591.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 785.00 L629.00 591.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"629.00\" cy=\"591.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"379.96\" y=\"767.24\" width=\"238.08\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"499.0\" y=\"793.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Papillary muscles</text></g>"
+    },
+    {
+      "id": "lv-ei-07b",
+      "frame": "07B",
+      "title": "Orthogonal LV eccentricity axes · end-systole",
+      "vb": "45 -1 854 884",
+      "zoom": "151 92 684 750",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M446.77 345.04 L573.18 642.85M462.34 338.43 L431.19 351.65M588.76 636.24 L557.61 649.46\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M446.77 345.04 L573.18 642.85M462.34 338.43 L431.19 351.65M588.76 636.24 L557.61 649.46\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.76 430.01 L359.43 557.91M667.37 445.58 L654.15 414.43M366.04 573.49 L352.82 542.34\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.76 430.01 L359.43 557.91M667.37 445.58 L654.15 414.43M366.04 573.49 L352.82 542.34\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.358\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M533.01 484.23 L523.24 461.22 L500.23 470.99\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"398.62\" y=\"396.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"427.0\" y=\"423.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D1</text><rect x=\"565.62\" y=\"480.50\" width=\"56.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"594.0\" y=\"507.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">D2</text></g>",
+      "note": "Repeat both perpendicular internal spans at end-systole. Keep D2/D1 separate for each phase.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"282.75\" y=\"165.80\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"318.0\" y=\"198.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"472.40\" y=\"476.32\" width=\"75.20\" height=\"47.36\" rx=\"11.20\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"510.0\" y=\"510.88\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M559.00 264.00 L392.00 304.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M559.00 264.00 L392.00 304.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"392.00\" cy=\"304.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"504.00\" y=\"245.50\" width=\"110.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"559.0\" y=\"272.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M499.00 755.00 L413.00 575.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 755.00 L413.00 575.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"413.00\" cy=\"575.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M499.00 755.00 L613.00 569.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M499.00 755.00 L613.00 569.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"613.00\" cy=\"569.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"379.96\" y=\"737.24\" width=\"238.08\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"499.0\" y=\"763.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Papillary muscles</text></g>"
+    }
+  ],
+  "intro": "The LV eccentricity index describes how circular the short-axis cavity is. Compare the same two axes at end-diastole and end-systole.",
+  "acquire": [
+    [
+      "Plane",
+      "Acquire the papillary-muscle short-axis plane and identify end-diastole and end-systole."
+    ]
+  ],
+  "measure": [
+    "Measure two orthogonal internal LV axes through the chamber midpoint. D1 runs across the septum toward the lateral wall. D2 runs parallel to the septal orientation in the anterior–posterior direction.",
+    "Calculate D2 / D1 separately at end-diastole and end-systole."
+  ],
+  "checks": [
+    "Keep the same papillary-muscle level and axis convention in both frames. This circular cavity illustrates the axes. It does not show pathological septal flattening."
+  ],
+  "sources": [
+    {
+      "title": "ASE right heart & PH 2025",
+      "edition": "2025",
+      "locator": "Table 2, journal p.149",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+    }
+  ],
+  "revision": "2e66f8aa0d37d6f8",
+  "panels": [],
+  "related": [],
+  "params": [
+    "lv-eccentricity-index"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/lv-eccentricity-2d-adult/"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "vegetation",
+  "title": "Vegetation — maximal length",
+  "params": [
+    "vegetation-length",
+    "vegetation-size"
+  ],
+  "topics": [
+    "endocarditis-surgical-thresholds",
+    "cardiac-masses",
+    "endocarditis-tte-tee-indications",
+    "endocarditis-diagnostic-criteria"
+  ],
+  "tech": "2D — multiplane",
+  "intro": "Measure the largest visible extent of a suspected vegetation and describe attachment and mobility.",
+  "acquire": [
+    [
+      "Survey",
+      "Sweep the valve and supporting structures from multiple TTE windows. Use zoom and cine to separate independent motion from leaflet motion."
+    ]
+  ],
+  "measure": [
+    "Find the longest reproducible end-to-end extent over the cycle. Measure in mm, excluding underlying leaflet tissue. Confirm in other planes.",
+    "Report location, number, maximal length, mobility, technical limitations and associated valve damage. Compare with prior imaging."
+  ],
+  "checks": [
+    "A negative or incomplete TTE cannot exclude endocarditis. Follow the diagnostic imaging pathway when suspicion persists or prosthetic material limits the view."
+  ],
+  "sources": [
+    {
+      "title": "ESC endocarditis 2023",
+      "url": "https://doi.org/10.1093/eurheartj/ehad193",
+      "locator": "Section 5 — echocardiography and vegetation size"
+    }
+  ],
+  "art": [
+    {
+      "frame": "custom",
+      "title": "Leaflet detail",
+      "marks": "<path d=\"M355 125L368 280M340.0524808299888 126.25366289812997l29.895038340022403 -2.5073257962599436M353.0524808299888 281.25366289812996l29.895038340022403 -2.5073257962599436\" stroke=\"#06121e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M355 125L368 280M340.0524808299888 126.25366289812997l29.895038340022403 -2.5073257962599436M353.0524808299888 281.25366289812996l29.895038340022403 -2.5073257962599436\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"457.56\" y=\"137.0\" width=\"124.88\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"520\" y=\"167.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Length</text>",
+      "labels": "<rect x=\"436.86\" y=\"136.0\" width=\"210.28\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"542\" y=\"166.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Mobile mass</text><rect x=\"575.02\" y=\"337.0\" width=\"141.95999999999998\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"646\" y=\"367.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Leaflet</text>",
+      "note": "Hypothetical attached mass. Freeze where the longest dimension is clear and exclude the leaflet.",
+      "vb": "0 0 900 540",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"540\" rx=\"12\" fill=\"#122e3d\"/><path d=\"M68 215Q263 222 444 316Q659 206 824 213\" stroke=\"#f8e1ae\" stroke-width=\"21\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M325 266Q297 243 310 198Q295 160 334 150Q339 114 371 127Q404 130 391 158Q416 193 378 213L368 283Z\" fill=\"#b46d60\" stroke=\"#ffe0bd\" stroke-width=\"5\"/>",
+      "id": "view-1"
+    },
+    {
+      "frame": "09B",
+      "title": "A4C — orientation",
+      "marks": "<circle cx=\"653\" cy=\"666\" r=\"118\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"653\" cy=\"666\" r=\"118\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/>",
+      "labels": "<rect x=\"709.72\" y=\"855.0\" width=\"56.56\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"738\" y=\"885.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">LA</text>",
+      "note": "Normal mitral locator for orientation only. See the separate mass detail.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": null,
+      "id": "view-2"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "L10",
+  "panels": [],
+  "revision": "ea35b3e9eb182307",
+  "related": [],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-length",
+      "label": "Endocarditis: imaging-related surgical thresholds · Vegetation length",
+      "topic": "endocarditis-surgical-thresholds",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-size",
+      "label": "Endocarditis: imaging-related surgical thresholds · Vegetation size (maximal length)",
+      "topic": "endocarditis-surgical-thresholds",
+      "kind": "row"
+    },
+    {
+      "href": "/cardiac-masses-and-embolic-sources/cardiac-masses/#p-vegetation-length",
+      "label": "Masses: features of tumour vs thrombus vs vegetation · Vegetation length",
+      "topic": "cardiac-masses",
+      "kind": "row"
+    },
+    {
+      "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-tte-tee-indications/",
+      "label": "Endocarditis: TTE / TEE indications",
+      "topic": "endocarditis-tte-tee-indications",
+      "kind": "topic"
+    },
+    {
+      "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-diagnostic-criteria/",
+      "label": "Endocarditis: echocardiographic diagnostic criteria",
+      "topic": "endocarditis-diagnostic-criteria",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/vegetation/"
+}

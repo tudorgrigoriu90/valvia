@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Private authoring inventory. No new acquisition associations are inferred from names or units. */
 import type { ContentBundle } from '../content/types';
 import { loadedValuesOf } from '../content/walk';
@@ -63,8 +64,8 @@ export function buildCoverageInventory(
       }
     }
   }
-  const referenceOccurrences = join.occurrences.map((o) => o.key).sort();
-  const linkedOccurrenceKeys = [...join.forward.keys()].sort();
+  const referenceOccurrences = join.occurrences.map((o) => o.key).sort(compareText);
+  const linkedOccurrenceKeys = [...join.forward.keys()].sort(compareText);
   const observed = new Set(cells.map((c) => c.parameter));
   const invalidEdges = linkedOccurrenceKeys.filter((key) => !referenceOccurrences.includes(key));
   const parameters = [...bundle.parameters.values()]
@@ -105,7 +106,7 @@ export function buildCoverageInventory(
         cellCount: occurrences.length,
         referenceOccurrenceCount: join.occurrences.filter((o) => o.parameter === parameter.id).length,
         linkedOccurrenceCount: linked.length,
-        methodIds: methods.map((entry) => entry.method.id).sort(),
+        methodIds: methods.map((entry) => entry.method.id).sort(compareText),
       };
     });
   return {
@@ -116,7 +117,7 @@ export function buildCoverageInventory(
     referenceOccurrences,
     occurrenceDetails: [...join.occurrences].sort((a, b) => a.key.localeCompare(b.key)),
     linkedOccurrenceKeys,
-    unclassifiedParameters: [...observed].filter((id) => !bundle.parameters.has(id)).sort(),
+    unclassifiedParameters: [...observed].filter((id) => !bundle.parameters.has(id)).sort(compareText),
     invalidEdges,
     manualMappings: manualMappings.sort((a, b) => a.key.localeCompare(b.key)),
     unlinkedReferenceOccurrences: join.gaps,
@@ -124,6 +125,6 @@ export function buildCoverageInventory(
       .filter(publicMethod)
       .filter((entry) => !join.reverse.has(entry.method.id))
       .map((entry) => entry.method.id)
-      .sort(),
+      .sort(compareText),
   };
 }

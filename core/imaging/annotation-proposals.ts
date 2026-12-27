@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 import type { AnnotationInput } from './annotation-catalogue';
 import type { ImagingManifest } from './views';
 import type { ReviewNode } from './review';
@@ -10,7 +11,7 @@ function record(x: unknown): x is Record<string, unknown> {
 function point(x: unknown): x is { x: number; y: number } {
   return (
     record(x) &&
-    Object.keys(x).sort().join(',') === 'x,y' &&
+    Object.keys(x).sort(compareText).join(',') === 'x,y' &&
     typeof x.x === 'number' &&
     typeof x.y === 'number' &&
     Number.isFinite(x.x) &&

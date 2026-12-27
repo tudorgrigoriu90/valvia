@@ -1,0 +1,93 @@
+{
+  "id": "fontan-flow",
+  "title": "Fontan pathway — serial flow assessment",
+  "params": [],
+  "topics": [
+    "fontan-circulation",
+    "achd-fontan",
+    "single-ventricle-palliation-before-fontan",
+    "congenital-residual-lesions"
+  ],
+  "tech": "Congenital colour + PW",
+  "intro": "Map the surgically created pathway first. Label each sample by connection, side and direction.",
+  "acquire": [
+    [
+      "Identify",
+      "Confirm the operative stage. In a completed total cavopulmonary connection follow the superior pathway from suprasternal or high parasternal views and the inferior limb from subcostal windows."
+    ],
+    [
+      "Survey",
+      "Use low-velocity colour settings. Sample accessible limbs, junctions and branch pulmonary arteries separately. Assess any fenestration or collateral flow independently."
+    ]
+  ],
+  "measure": [
+    "Record flow direction, respiratory variation and velocities at defined sites. If there is a focal change, compare the upstream, local and downstream PW profiles.",
+    "Document narrowing only where the lumen boundaries are reliable. Record unseen segments and reconcile with oxygen saturation, ventricular and AV valve findings."
+  ],
+  "checks": [
+    "Small velocities or gradients do not exclude important obstruction. Do not assume a Fontan connection at earlier palliation stages. Deterioration warrants prompt congenital specialist review."
+  ],
+  "sources": [
+    {
+      "title": "Gurvitz et al. 2025 ACC/AHA/HRS/ISACHD/SCAI ACHD guideline",
+      "url": "https://doi.org/10.1161/CIR.0000000000001402",
+      "locator": "Section 4.4.5 — Fontan circulation"
+    },
+    {
+      "title": "US ACHD guideline byline correction, 2026",
+      "url": "https://doi.org/10.1161/CIR.0000000000001432",
+      "locator": "Correction"
+    },
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Standard views, measurements and Doppler interrogation"
+    }
+  ],
+  "art": [
+    {
+      "frame": "custom",
+      "title": "Cavopulmonary pathway",
+      "marks": "<circle cx=\"325\" cy=\"104\" r=\"34\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"325\" cy=\"104\" r=\"34\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><rect x=\"391.375\" y=\"85.25\" width=\"35.25\" height=\"37.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"7.5\"/><text x=\"409\" y=\"112.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#ffe335\">1</text><circle cx=\"521\" cy=\"393\" r=\"34\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"521\" cy=\"393\" r=\"34\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><rect x=\"578.375\" y=\"374.25\" width=\"35.25\" height=\"37.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"7.5\"/><text x=\"596\" y=\"401.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#ffe335\">2</text><circle cx=\"224\" cy=\"244\" r=\"34\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"224\" cy=\"244\" r=\"34\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><rect x=\"206.375\" y=\"138.25\" width=\"35.25\" height=\"37.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"7.5\"/><text x=\"224\" y=\"165.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#ffe335\">3</text><circle cx=\"665\" cy=\"244\" r=\"34\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"665\" cy=\"244\" r=\"34\" fill=\"none\" stroke=\"#ffe335\" stroke-width=\"5\"/><rect x=\"647.375\" y=\"138.25\" width=\"35.25\" height=\"37.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"7.5\"/><text x=\"665\" y=\"165.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#ffe335\">4</text>",
+      "labels": "<rect x=\"403.18\" y=\"83.0\" width=\"73.64\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"440\" y=\"113.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">SVC</text><rect x=\"584.86\" y=\"451.0\" width=\"210.28\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"690\" y=\"481.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">IVC pathway</text><rect x=\"141.72\" y=\"313.0\" width=\"56.56\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"170\" y=\"343.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">PA</text><rect x=\"709.72\" y=\"313.0\" width=\"56.56\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"738\" y=\"343.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">PA</text>",
+      "note": "The numbered checkpoints locate SVC, inferior conduit and branch PA assessment. This simplified map shows one possible arrangement.",
+      "vb": "0 0 900 570",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"570\" rx=\"12\" fill=\"#0c2232\"/><path d=\"M325 61V210Q325 244 275 244H88\" stroke=\"#f1f0df\" stroke-width=\"98\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M325 61V210Q325 244 275 244H88\" stroke=\"#5587aa\" stroke-width=\"88\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M325 61V210Q325 244 275 244H88\" stroke=\"#102e43\" stroke-width=\"49\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M521 505V291Q521 244 585 244H820\" stroke=\"#f1f0df\" stroke-width=\"98\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M521 505V291Q521 244 585 244H820\" stroke=\"#5587aa\" stroke-width=\"88\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M521 505V291Q521 244 585 244H820\" stroke=\"#102e43\" stroke-width=\"49\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M130 244H757\" stroke=\"#f1f0df\" stroke-width=\"98\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M130 244H757\" stroke=\"#5587aa\" stroke-width=\"88\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M130 244H757\" stroke=\"#102e43\" stroke-width=\"49\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M325 160V244M521 244V386\" stroke=\"#102e43\" stroke-width=\"49\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><g transform=\"translate(324 150) rotate(90)\"><path d=\"M-16 0H18M1 -13L18 0L1 13\" stroke=\"#67dbc2\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g><g transform=\"translate(521 430) rotate(-90)\"><path d=\"M-16 0H18M1 -13L18 0L1 13\" stroke=\"#67dbc2\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g><g transform=\"translate(159 244) rotate(180)\"><path d=\"M-16 0H18M1 -13L18 0L1 13\" stroke=\"#67dbc2\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g><g transform=\"translate(729 244) rotate(0)\"><path d=\"M-16 0H18M1 -13L18 0L1 13\" stroke=\"#67dbc2\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g>",
+      "id": "view-1"
+    }
+  ],
+  "formula": "",
+  "population": "Congenital TTE",
+  "code": "C17",
+  "panels": [],
+  "revision": "68a2696db8edab15",
+  "related": [],
+  "references": [
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/fontan-circulation/",
+      "label": "Fontan circulation",
+      "topic": "fontan-circulation",
+      "kind": "topic"
+    },
+    {
+      "href": "/adult-congenital-heart-disease/achd-fontan/",
+      "label": "Fontan circulation and univentricular pathways",
+      "topic": "achd-fontan",
+      "kind": "topic"
+    },
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/single-ventricle-palliation-before-fontan/",
+      "label": "Single-ventricle palliation before Fontan",
+      "topic": "single-ventricle-palliation-before-fontan",
+      "kind": "topic"
+    },
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/congenital-residual-lesions/",
+      "label": "Residual lesions after intervention",
+      "topic": "congenital-residual-lesions",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/fontan-flow/"
+}

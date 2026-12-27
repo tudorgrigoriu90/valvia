@@ -1,0 +1,104 @@
+{
+  "id": "avsd-balance",
+  "title": "AVSD — modified AV valve index",
+  "topics": [
+    "atrioventricular-septal-defect"
+  ],
+  "tech": "2D — contour",
+  "intro": "The modified AV valve index describes the left ventricular share of a common AV valve. Obtaining the entire valve and both septal landmarks in one plane is often difficult.",
+  "acquire": [
+    [
+      "Window",
+      "From a modified subcostal sagittal or left anterior oblique approach, show the entire common AV valve en face. Check atrial and ventricular components and bridging leaflet attachments in complementary views."
+    ],
+    [
+      "Phase",
+      "Select maximal diastolic valve opening. Confirm the muscular septal crest and infundibular septal tip can be identified."
+    ],
+    [
+      "If technically difficult",
+      "Review a slow sweep frame by frame. Reacquire from an adjusted subcostal angle if the valve edge drops out or either septal landmark is uncertain."
+    ]
+  ],
+  "measure": [
+    "Outline the total common AV valve area. Partition it with a line joining the muscular septal crest and the infundibular septal tip.",
+    "Trace the component committed to the LV in that same frame. Divide left area by total area, recording both areas and the index convention."
+  ],
+  "checks": [
+    "If the full opening and both septal landmarks cannot be identified in the same frame, report the index as technically indeterminate. Do not extrapolate a hidden border or combine frames.",
+    "Interpret with ventricular volumes, inflow, valve morphology and outflow anatomy. This research measure alone does not determine the repair pathway.",
+    "Left area divided by right area is a different index. State the denominator explicitly."
+  ],
+  "sources": [
+    {
+      "title": "CHSS — AV valve index, 2010",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20837915/",
+      "locator": "Methods, definition of the left-to-total AV valve area index in complete AVSD"
+    },
+    {
+      "title": "Right-dominant unbalanced AVSD — 2D measurement method",
+      "url": "https://doi.org/10.1177/21501351261477046",
+      "locator": "Methods, Fig. 1A"
+    },
+    {
+      "title": "Echocardiographic assessment of left-to-right shunts, 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840804/",
+      "locator": "AVSD and ventricular imbalance"
+    }
+  ],
+  "art": [
+    {
+      "frame": "40A",
+      "title": "Subcostal LAO — orientation",
+      "vb": "7 0 1029 930",
+      "zoom": "82 76 894 772",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M561.00 369.00 L562.00 688.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.8\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M561.00 369.00 L562.00 688.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"3.8\" stroke-dasharray=\"8 8\" stroke-linejoin=\"round\"/><path d=\"M517.00 779.00 L562.00 604.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M517.00 779.00 L562.00 604.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"562.00\" cy=\"604.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"404.62\" y=\"760.50\" width=\"224.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"517.0\" y=\"787.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Septal landmark</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"221.75\" y=\"526.50\" width=\"130.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"287.0\" y=\"553.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Right AV</text><rect x=\"677.25\" y=\"472.50\" width=\"115.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"735.0\" y=\"499.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Left AV</text><rect x=\"433.76\" y=\"224.24\" width=\"54.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"461.0\" y=\"250.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text></g>",
+      "note": "This standard subcostal view shows two separate inlets. Modify the plane for an en face view of the common AV valve in an actual AVSD. Do not use the normal inlets for the index.",
+      "id": "view-1"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Common valve partition",
+      "bg": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#051324\" opacity=\"1\"/><text x=\"34\" y=\"54\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Common AV valve / en face</text><text x=\"1140\" y=\"52\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#91bacb\">PEAK DIASTOLIC OPENING</text><path d=\"M30 80 H1150\" fill=\"none\" stroke=\"#324d5f\" stroke-width=\"1.5\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><ellipse cx=\"593\" cy=\"347\" rx=\"415\" ry=\"209\" fill=\"#d08173\" opacity=\"1\"/><ellipse cx=\"593\" cy=\"347\" rx=\"388\" ry=\"183\" fill=\"#edc394\" opacity=\"1\"/><ellipse cx=\"593\" cy=\"347\" rx=\"363\" ry=\"167\" fill=\"#ffeec7\" opacity=\"1\"/><ellipse cx=\"593\" cy=\"347\" rx=\"354\" ry=\"157\" fill=\"#0e293e\" opacity=\"1\"/><path d=\"M608 121 L644 191.63785229170418 L679 121Z\" fill=\"#bd7866\" opacity=\"1\"/><path d=\"M605 578 L644 502.3621477082958 L681 578Z\" fill=\"#bd7866\" opacity=\"1\"/></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M841.00 126.00 L644.00 191.64\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M841.00 126.00 L644.00 191.64\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"644.00\" cy=\"191.64\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"736.92\" y=\"108.98\" width=\"208.15\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"841.0\" y=\"133.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Infundibular tip</text><path d=\"M819.00 567.00 L644.00 502.36\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M819.00 567.00 L644.00 502.36\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"644.00\" cy=\"502.36\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"717.57\" y=\"549.98\" width=\"202.86\" height=\"34.04\" rx=\"8.05\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"819.0\" y=\"574.82\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#F4FFFF\">Muscular crest</text><g transform=\"translate(0,-54)\"><rect x=\"358.35\" y=\"326.02\" width=\"95.31\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"406.0\" y=\"355.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Right</text></g><rect x=\"747.45\" y=\"326.02\" width=\"79.11\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"787.0\" y=\"355.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Left</text></g>",
+      "panels": [
+        {
+          "title": "Left / total",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"593\" cy=\"347\" rx=\"354\" ry=\"157\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"5\"/><path d=\"M644 191.63785229170418 A354 157 0 0 1 644 502.3621477082958 Z\" fill=\"#45F5DC\" opacity=\"0.28\"/><path d=\"M644 191.63785229170418 A354 157 0 0 1 644 502.3621477082958 Z\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M644 191.63785229170418 A354 157 0 0 1 644 502.3621477082958 Z\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.6\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"644.00\" cy=\"191.64\" r=\"11\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"644.00\" cy=\"191.64\" r=\"7\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"644.00\" cy=\"502.36\" r=\"11\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"644.00\" cy=\"502.36\" r=\"7\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M396.00 360.00 L262.00 324.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M396.00 360.00 L262.00 324.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"262.00\" cy=\"324.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"310.31\" y=\"343.72\" width=\"171.38\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"396.0\" y=\"367.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Total contour</text></g>",
+          "value": "1.63 cm² / 4.00 cm² ≈ 0.41",
+          "note": "The turquoise area is included in the total. The line follows septal landmarks rather than dividing the valve into equal halves.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "Modified AVVI = left component area / total common AV valve area",
+  "code": "C15",
+  "params": [],
+  "population": "Congenital TTE",
+  "panels": [
+    {
+      "title": "Common valve partition / Left / total",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "a8bd1ff1d8ba4879",
+  "related": [],
+  "pairs": [
+    0
+  ],
+  "references": [
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/atrioventricular-septal-defect/",
+      "label": "Atrioventricular septal defect",
+      "topic": "atrioventricular-septal-defect",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/avsd-balance/"
+}

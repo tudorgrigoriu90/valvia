@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { loadContent } from '../../core/content/loader';
-import { visibleMethods, publicPreviewMethod } from '../../core/measurements/atlas';
-const methods = visibleMethods(loadContent(process.cwd()).bundle.measurements.values(), false);
-const pending = methods.some(publicPreviewMethod);
+import { approvedAtlas } from '../../site/lib/tte-atlas';
 const KEY = 'valvia.home.sections.v2';
 const REF = '[data-home-section=references]';
 const ATLAS = '[data-home-section=atlas]';
@@ -19,10 +16,13 @@ test('fresh visits ignore legacy choices; independent sections survive traversal
     atlas = page.locator(ATLAS);
   await expect(page.locator('[data-home-section][open]')).toHaveCount(0);
   await expect(refs.locator(':scope > summary')).toHaveAccessibleName(/^References.*established reference values/);
-  if (!methods.length) return;
+
   await expect(page.locator('[data-search] input')).toBeVisible();
   await expect(page.locator('.hero,[data-saved-links],[data-recent],.upcoming')).toHaveCount(0);
-  if (pending) {
+  if (approvedAtlas()) {
+    await expect(atlas.locator('#atlas-home-review, .atlas-method-review')).toHaveCount(0);
+    await expect(atlas.locator('a[id^=atlas-card-]')).toHaveCount(164);
+  } else {
     await expect(atlas.locator('#atlas-home-review')).toBeVisible();
     await expect(atlas.locator(':scope > summary')).toHaveAccessibleName(
       /^Measurement Atlas.*Not yet clinically reviewed/,
@@ -56,7 +56,7 @@ test('direct card, history entry, keyboard focus and eligible counts are preserv
   const count = await refs.locator('.category-card:visible').count();
   expect(count).toBe(17);
   await expect(refs.locator('.home-section__count,.category-card__meta')).toHaveCount(0);
-  if (methods.length) await expect(page.locator(ATLAS)).toBeVisible();
+  await expect(page.locator(ATLAS)).toBeVisible();
 });
 
 test('explicit fragment and failed-search recovery open References without persisting an automatic toggle', async ({
@@ -98,7 +98,7 @@ test('all supported widths, both themes, no overflow, summary accessibility, sho
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.locator(REF + ' summary')).toBeVisible();
-      if (methods.length) await expect(page.locator(ATLAS + ' > summary')).toBeVisible();
+      await expect(page.locator(ATLAS + ' > summary')).toBeVisible();
       if ([360, 1024].includes(width)) {
         const brand = await page.locator('.wordmark').boundingBox();
         const field = await page.locator('[data-search] input').boundingBox();
@@ -108,10 +108,8 @@ test('all supported widths, both themes, no overflow, summary accessibility, sho
         await expect(page.locator('.population-view-controls')).toHaveCount(0);
       }
       if (width === 360) {
-        if (methods.length) {
-          const box = await page.locator(ATLAS + ' > summary').boundingBox();
-          expect((box?.y ?? Infinity) + (box?.height ?? Infinity)).toBeLessThan(800);
-        }
+        const box = await page.locator(ATLAS + ' > summary').boundingBox();
+        expect((box?.y ?? Infinity) + (box?.height ?? Infinity)).toBeLessThan(800);
         expect(
           (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
             .violations,
@@ -158,22 +156,21 @@ test('storage unavailable or invalid JSON never prevents native disclosure toggl
 
 test.describe('no JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('native sections stay usable, search notice and review ribbon remain', async ({ page }) => {
+  test('native sections and active release status remain available', async ({ page }) => {
     await page.goto('./');
     await expect(page.locator(REF)).not.toHaveAttribute('open', '');
     await page.locator(REF + ' summary').click();
     await expect(page.locator(REF + ' .category-card').first()).toBeVisible();
-    if (methods.length) {
-      await page.locator(ATLAS + ' > summary').click();
-      await page
-        .locator(ATLAS + ' [data-atlas-panel=clinical] [data-atlas-group] > summary')
-        .first()
-        .click();
-      await expect(
-        page.locator(ATLAS + ' [data-atlas-panel=clinical] .atlas-method-link:visible').first(),
-      ).toBeVisible();
-    }
-    if (pending) await expect(page.locator('#atlas-home-review')).toBeVisible();
+    await page.locator(ATLAS + ' > summary').click();
+    await page
+      .locator(ATLAS + ' [data-atlas-panel=clinical] [data-atlas-group] > summary')
+      .first()
+      .click();
+    await expect(page.locator(ATLAS + ' [data-atlas-panel=clinical] .atlas-method-link:visible').first()).toBeVisible();
+    if (approvedAtlas()) {
+      await expect(page.locator(ATLAS + ' a[id^=atlas-card-]')).toHaveCount(164);
+      await expect(page.locator(ATLAS + ' .atlas-method-review, #atlas-home-review')).toHaveCount(0);
+    } else await expect(page.locator('#atlas-home-review')).toBeVisible();
     await expect(page.locator('.search__noscript')).toBeVisible();
   });
 });
@@ -236,4 +233,22 @@ test('original nummulites flank titles on the left, with distinct pictograms on 
       }
     }
   }
+});
+
+test('approved Atlas opens both hubs and finds an expansion article by code', async ({ page }) => {
+  test.skip(!approvedAtlas(), 'Approved collection only');
+  await page.goto('./');
+  await page.locator('#acquisition-heading').click();
+  const atlas = page.locator(ATLAS);
+  await expect(atlas.getByRole('link', { name: 'All TTE measurements' })).toHaveAttribute(
+    'href',
+    /measurement-atlas\/$/,
+  );
+  await expect(atlas.locator('[data-analysis-hub]')).toHaveAttribute('href', /measurement-atlas\/analysis\/$/);
+  const search = atlas.getByRole('searchbox', { name: 'Search Atlas' });
+  await search.fill('V21');
+  const hit = atlas.locator('[data-atlas-search-results] [data-atlas-row=prosthetic-tr-colour] a');
+  await expect(hit).toBeVisible();
+  await expect(hit).toHaveAttribute('href', /measurement-atlas\/prosthetic-tr-colour\/$/);
+  await expect(page.locator('[data-home-section=echo-by-view] a[href$="/echo-by-view/"]')).toHaveCount(1);
 });

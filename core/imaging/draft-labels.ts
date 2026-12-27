@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Editable teaching callouts; never reviewed hit regions or scored quiz answers. */
 import type { ImagingManifest, ImagingFrame } from './views';
 import { acquisitionSourceKey, type AcquisitionNote } from './acquisition';
@@ -31,7 +32,7 @@ export function validateDraftLabels(
   const boxes = new Map<string, { x: number; y: number; w: number; h: number }[]>();
   const keys = 'abbreviation,anchor,frame,position,renderSha256,sourceKey,sourceLocator,status,structure,term';
   for (const value of raw as unknown[]) {
-    if (!value || typeof value !== 'object' || Object.keys(value).sort().join(',') !== keys)
+    if (!value || typeof value !== 'object' || Object.keys(value).sort(compareText).join(',') !== keys)
       throw new Error('Invalid candidate label');
     const l = value as Partial<DraftLabel>;
     const frame = frames.get(l.frame ?? '');

@@ -5,7 +5,7 @@ import { rowAnchors } from '../../core/navigation/anchors';
 import type { ValueTable } from '../../core/values/table';
 import Footnotes from './Footnotes.astro';
 import GlossaryLink from './GlossaryLink.astro';
-import ParameterMeasureLink from './ParameterMeasureLink.astro';
+import AtlasReturnLinks from './AtlasReturnLinks.astro';
 import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
@@ -53,11 +53,12 @@ const rowIds = rowAnchors(
           <th scope="row">
             <abbr title={row.name}>{row.label}</abbr>
             <GlossaryLink parameter={row.parameter.id} />
-            <ParameterMeasureLink
+            <AtlasReturnLinks
               topic={topic}
               block={blockId}
               anchor={rowId(blockId, row.parameter.id, index, rowIds[index])}
               label={row.label}
+              values={row.cells.flat().map((entry) => entry.value)}
             />
             {topic === 'lv-dimensions-and-volumes' &&
               blockId === 'normal-values-2d' &&

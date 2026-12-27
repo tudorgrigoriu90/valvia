@@ -1,0 +1,126 @@
+{
+  "id": "wilkins-score",
+  "title": "Wilkins mitral morphology score",
+  "params": [],
+  "topics": [
+    "pmc-suitability",
+    "rheumatic-ms-severity-grading"
+  ],
+  "tech": "2D",
+  "intro": "Describe four features of rheumatic mitral stenosis relevant to commissurotomy assessment. Report each component with the total.",
+  "art": [
+    {
+      "frame": "01G",
+      "title": "PLAX — rheumatic opening",
+      "vb": "-51 -4 1260 888",
+      "zoom": "205 201 681 438",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M383.00 270.00 L579.62 391.90\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M383.00 270.00 L579.62 391.90\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"579.62\" cy=\"391.90\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"270.62\" y=\"251.50\" width=\"224.75\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"383.0\" y=\"278.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#45F5DC\">Anterior doming</text><path d=\"M762.00 535.00 L553.59 501.43\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M762.00 535.00 L553.59 501.43\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"553.59\" cy=\"501.43\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M762.00 535.00 L580.94 454.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M762.00 535.00 L580.94 454.85\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"580.94\" cy=\"454.85\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"656.38\" y=\"516.50\" width=\"211.25\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"762.0\" y=\"543.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Restricted tips</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M425.00 269.00 L586.82 391.62\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M425.00 269.00 L586.82 391.62\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"586.82\" cy=\"391.62\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"315.25\" y=\"250.50\" width=\"219.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"425.0\" y=\"277.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><path d=\"M721.00 571.00 L563.65 546.28\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M721.00 571.00 L563.65 546.28\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"563.65\" cy=\"546.28\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"603.75\" y=\"552.50\" width=\"234.50\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"721.0\" y=\"579.5\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><path d=\"M302.00 536.00 L442.00 475.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M302.00 536.00 L442.00 475.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"442.00\" cy=\"475.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"238.76\" y=\"518.24\" width=\"126.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"302.0\" y=\"544.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Chordae</text><rect x=\"762.27\" y=\"470.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"794.0\" y=\"499.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LA</text><rect x=\"286.27\" y=\"332.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"318.0\" y=\"361.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LV</text></g>",
+      "note": "The anterior leaflet bows into the LV in diastole. Look for restricted tip excursion and chordal involvement on cine.",
+      "use": "83647c6dcf644290",
+      "id": "view-1"
+    },
+    {
+      "frame": "06A",
+      "title": "PSAX — commissural fusion",
+      "vb": "45 -1 854 884",
+      "zoom": "156 260 667 454",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M267.00 374.00 L370.23 549.25\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M267.00 374.00 L370.23 549.25\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"370.23\" cy=\"549.25\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"214.20\" y=\"356.24\" width=\"105.60\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"267.0\" y=\"382.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Fusion</text><path d=\"M743.00 557.00 L653.31 452.90\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M743.00 557.00 L653.31 452.90\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"653.31\" cy=\"452.90\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"690.20\" y=\"539.24\" width=\"105.60\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"743.0\" y=\"565.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#45F5DC\">Fusion</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M403.00 327.00 L486.34 450.29\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M403.00 327.00 L486.34 450.29\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"486.34\" cy=\"450.29\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"306.42\" y=\"310.72\" width=\"193.16\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"403.0\" y=\"334.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Anterior leaflet</text><path d=\"M590.00 662.00 L560.75 562.81\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M590.00 662.00 L560.75 562.81\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"560.75\" cy=\"562.81\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"486.82\" y=\"645.72\" width=\"206.36\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"590.0\" y=\"669.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior leaflet</text><path d=\"M248.00 573.00 L463.77 523.24\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M248.00 573.00 L463.77 523.24\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"463.77\" cy=\"523.24\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"195.50\" y=\"557.46\" width=\"105.00\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"248.0\" y=\"580.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">Opening</text></g>",
+      "note": "Both commissures appear fused. Sweep beyond this level to assess the leaflets and chordae. Commissural fusion is described separately from the Wilkins total.",
+      "use": "6bd1549cbc76828d",
+      "id": "view-2"
+    },
+    {
+      "frame": "09D",
+      "title": "A4C — chordal landmarks",
+      "vb": "-22 -4 1035 1285",
+      "note": "Original orientation view only. Trace the chordae between the leaflets and papillary muscles on a dedicated sweep.",
+      "marks": "<ellipse cx=\"696\" cy=\"475\" rx=\"114\" ry=\"124\" stroke=\"#082337\" stroke-width=\"9\" fill=\"none\"/><ellipse cx=\"696\" cy=\"475\" rx=\"114\" ry=\"124\" stroke=\"#ffe335\" stroke-width=\"4\" fill=\"none\"/>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"547.45\" y=\"271.76\" width=\"61.10\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"578.0\" y=\"299.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">LV</text><path d=\"M560.00 467.00 L673.50 492.14\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M560.00 467.00 L673.50 492.14\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"673.50\" cy=\"492.14\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"502.03\" y=\"450.72\" width=\"115.94\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"560.0\" y=\"474.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#F4FFFF\">Chordae</text><path d=\"M813.00 281.00 L761.00 405.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M813.00 281.00 L761.00 405.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"761.00\" cy=\"405.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"715.14\" y=\"265.46\" width=\"195.72\" height=\"31.08\" rx=\"7.35\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"813.0\" y=\"288.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#F4FFFF\">Papillary muscle</text></g>",
+      "zoom": "432 211 552 629",
+      "id": "view-3"
+    }
+  ],
+  "acquire": [
+    [
+      "Long axis",
+      "Record the entire mitral opening sequence in a focused PLAX view. Inspect leaflets, tips and chordae. Check fundamental imaging if harmonic enhancement exaggerates thickness."
+    ],
+    [
+      "Complementary views",
+      "Use short-axis sweeps through the leaflet tips and commissures. Examine the subvalvular apparatus in apical and parasternal views."
+    ]
+  ],
+  "signals": [
+    {
+      "name": "Anatomic score",
+      "bg": "<rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"0\" fill=\"#03080e\" fill-opacity=\"1\"/><rect x=\"0\" y=\"0\" width=\"1180\" height=\"100\" rx=\"0\" fill=\"#091827\" fill-opacity=\"1\"/><text x=\"38.00\" y=\"45.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"670\" fill=\"#f3f8fc\">Wilkins morphology score</text><text x=\"38.00\" y=\"78.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"500\" fill=\"#b0c9d8\">Four independent components   /   Each graded 1 to 4</text><text x=\"1140.00\" y=\"58.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"620\" fill=\"#67dbc2\">Worked example</text><rect x=\"0\" y=\"580\" width=\"1180\" height=\"50\" rx=\"0\" fill=\"#091827\" fill-opacity=\"1\"/><text x=\"38.00\" y=\"612.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#b0c9d8\">Schematic findings   /   Check the source criteria against the full study</text><g transform=\"translate(27 116)\"><rect x=\"0\" y=\"0\" width=\"555\" height=\"210\" rx=\"17\" fill=\"#0e293b\" fill-opacity=\"1\"/><text x=\"23.00\" y=\"39.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Mobility</text><path d=\"M407 79 Q326 107 275 163 Q246 179 221 159\" stroke=\"#87b5c7\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"8 7\"/><path d=\"M407 79 Q252 53 198 108 Q167 144 202 156\" stroke=\"#e5a181\" stroke-width=\"21\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M407 75 Q252 49 198 104 Q167 140 202 152\" stroke=\"#ffe3b0\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M334 114 Q312 117 302 92 L316 99 M302 92L298 109\" stroke=\"#67dbc2\" stroke-width=\"3.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g><g transform=\"translate(593 116)\"><rect x=\"0\" y=\"0\" width=\"555\" height=\"210\" rx=\"17\" fill=\"#0e293b\" fill-opacity=\"1\"/><text x=\"23.00\" y=\"39.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Leaflet thickness</text><path d=\"M420 119 Q345 150 278 123 T166 114\" stroke=\"#e4a178\" stroke-width=\"21\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M418 114 Q345 145 278 118 T166 109\" stroke=\"#ffe6b4\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M259 126 Q222 98 197 130 C159 173 121 116 171 94 Q209 79 259 108Z\" fill=\"#e9a47e\"/><path d=\"M250 115 Q213 95 185 117 C144 145 136 108 176 98 Q212 86 250 107Z\" fill=\"#ffe6b4\"/></g><g transform=\"translate(27 336)\"><rect x=\"0\" y=\"0\" width=\"555\" height=\"210\" rx=\"17\" fill=\"#0e293b\" fill-opacity=\"1\"/><text x=\"23.00\" y=\"39.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Calcification</text><path d=\"M416 116 Q354 76 251 102 T135 136\" stroke=\"#e6a180\" stroke-width=\"21\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M416 110 Q354 70 251 96 T135 130\" stroke=\"#ffe2ae\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><circle cx=\"231\" cy=\"104\" r=\"26\" fill=\"#fffcf2\" fill-opacity=\"0.14\"/><circle cx=\"231\" cy=\"104\" r=\"19\" fill=\"#fffcf2\" fill-opacity=\"0.34\"/><circle cx=\"231\" cy=\"104\" r=\"11\" fill=\"#fffcf2\" fill-opacity=\"1\"/></g><g transform=\"translate(593 336)\"><rect x=\"0\" y=\"0\" width=\"555\" height=\"210\" rx=\"17\" fill=\"#0e293b\" fill-opacity=\"1\"/><text x=\"23.00\" y=\"39.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#f3f8fc\">Subvalvular disease</text><path d=\"M405 79 Q358 67 326 107\" stroke=\"#ffe0ac\" stroke-width=\"16\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M136.00 150.00L326.00 107.00\" stroke=\"#b0c9d8\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M326.00 107.00L262.67 121.33\" stroke=\"#fbd298\" stroke-width=\"11.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M136.00 150.00L352.00 81.00\" stroke=\"#b0c9d8\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M352.00 81.00L280.00 104.00\" stroke=\"#fbd298\" stroke-width=\"11.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M101 170 Q143 126 158 151 Q165 171 168 174\" stroke=\"#d47e70\" stroke-width=\"20\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/></g>",
+      "labels": "<g transform=\"translate(27 116)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Base and middle remain mobile</text></g><g transform=\"translate(593 116)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Thick margin, preserved middle</text></g><g transform=\"translate(27 336)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">One bright focus</text></g><g transform=\"translate(593 336)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Thickening along one third</text></g>",
+      "panels": [
+        {
+          "title": "Worked score",
+          "marks": "<g transform=\"translate(27 116)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Base and middle remain mobile</text><rect x=\"430\" y=\"17\" width=\"100\" height=\"36\" rx=\"10\" fill=\"#494329\" fill-opacity=\"1\"/><text x=\"480.00\" y=\"42.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"670\" fill=\"#ffe335\">Grade 2</text></g><g transform=\"translate(593 116)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Thick margin, preserved middle</text><rect x=\"430\" y=\"17\" width=\"100\" height=\"36\" rx=\"10\" fill=\"#494329\" fill-opacity=\"1\"/><text x=\"480.00\" y=\"42.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"670\" fill=\"#ffe335\">Grade 2</text></g><g transform=\"translate(27 336)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">One bright focus</text><rect x=\"430\" y=\"17\" width=\"100\" height=\"36\" rx=\"10\" fill=\"#494329\" fill-opacity=\"1\"/><text x=\"480.00\" y=\"42.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"670\" fill=\"#ffe335\">Grade 1</text></g><g transform=\"translate(593 336)\"><text x=\"273.00\" y=\"192.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"570\" fill=\"#b0c9d8\">Thickening along one third</text><rect x=\"430\" y=\"17\" width=\"100\" height=\"36\" rx=\"10\" fill=\"#494329\" fill-opacity=\"1\"/><text x=\"480.00\" y=\"42.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"670\" fill=\"#ffe335\">Grade 2</text></g>",
+          "value": "2 + 2 + 1 + 2 = 7 / 16",
+          "note": "The drawings represent four observations from a hypothetical complete study. Use the grades in the linked Wilkins table for each patient.",
+          "id": "panel-1"
+        }
+      ]
+    }
+  ],
+  "measure": [
+    "Grade mobility by how far normal diastolic movement extends from the leaflet base towards the tip. Use cine loops.",
+    "Independently grade leaflet thickness and calcification. Distinguish marginal thickening from diffuse disease and isolated bright foci from wider involvement.",
+    "Grade subvalvular disease by the extent of chordal thickening and shortening. Assign each component 1–4 using Table 5. Add all four for a total of 4–16."
+  ],
+  "checks": [
+    "A still cannot establish leaflet mobility. Use the complete study, and leave the total unreported if any grade is missing.",
+    "Describe commissural morphology and associated MR separately. The score alone cannot determine procedural suitability."
+  ],
+  "sources": [
+    {
+      "title": "EAE/ASE — Valve stenosis (2009)",
+      "url": "https://www.asecho.org/wp-content/uploads/2025/04/2009_Echo-Assessment-of-Valve-Stenosis_note_added.pdf",
+      "locator": "Table 5, p. 14 — Wilkins anatomic score only"
+    },
+    {
+      "title": "ASE — Rheumatic heart disease (2023)",
+      "url": "https://www.asecho.org/wp-content/uploads/2023/01/PIIS0894731722005211.pdf",
+      "locator": "Mitral morphology, Fig. 4 — TTE acquisition, fundamental imaging and harmonics"
+    }
+  ],
+  "formula": "Wilkins total = mobility + leaflet thickness + calcification + subvalvular grade",
+  "code": "V31",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Anatomic score / Worked score",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "7908615175a8e88e",
+  "related": [],
+  "compareDefault": true,
+  "pairs": [
+    null,
+    null,
+    null
+  ],
+  "references": [
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/pmc-suitability/",
+      "label": "Suitability for percutaneous mitral commissurotomy (e.g. Wilkins score)",
+      "topic": "pmc-suitability",
+      "kind": "topic"
+    },
+    {
+      "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/",
+      "label": "Rheumatic MS: severity grading",
+      "topic": "rheumatic-ms-severity-grading",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/wilkins-score/"
+}

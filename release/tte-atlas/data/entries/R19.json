@@ -1,0 +1,79 @@
+{
+  "id": "aortic-wall",
+  "title": "Aortic wall thickening — TTE limits",
+  "params": [
+    "aortic-wall-thickness"
+  ],
+  "topics": [
+    "acute-aortic-syndromes"
+  ],
+  "tech": "2D — limited survey",
+  "intro": "Identify possible wall pathology in accessible segments and document the limits of TTE.",
+  "acquire": [
+    [
+      "Windows",
+      "Survey the proximal aorta in PLAX and the accessible arch from the suprasternal notch. Confirm the segment in a second plane."
+    ],
+    [
+      "Optimise",
+      "Zoom, adjust gain and compare neighbouring normal wall. The arch image locates the segment only."
+    ]
+  ],
+  "measure": [
+    "If both interfaces are clear, measure the thickest visible wall radially from the lumen boundary to its outer margin. Record location and plane.",
+    "Check for associated root dilation, AR or pericardial fluid. Avoid a thickness result if the outer margin is indistinct."
+  ],
+  "checks": [
+    "Suspected acute aortic syndrome requires urgent definitive evaluation. A limited or negative TTE cannot exclude it. Never delay assessment for caliper placement."
+  ],
+  "sources": [
+    {
+      "title": "ESC PAAD 2024",
+      "url": "https://doi.org/10.1093/eurheartj/ehae179",
+      "locator": "Aortic atheroma and acute aortic syndromes"
+    },
+    {
+      "title": "ACC/AHA 2022 — Aortic disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9860464/",
+      "locator": "Aortic imaging"
+    }
+  ],
+  "art": [
+    {
+      "frame": "custom",
+      "title": "Wall detail",
+      "marks": "<path d=\"M372 273L372 422M357.0 273.0l30.0 0.0M357.0 422.0l30.0 0.0\" stroke=\"#06121e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M372 273L372 422M357.0 273.0l30.0 0.0M357.0 422.0l30.0 0.0\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"488.64\" y=\"208.0\" width=\"90.72\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"534\" y=\"238.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Wall</text>",
+      "labels": "<rect x=\"246.10000000000002\" y=\"82.0\" width=\"107.79999999999998\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"300\" y=\"112.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Lumen</text><rect x=\"405.24\" y=\"322.0\" width=\"261.52\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"536\" y=\"352.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Thickened wall</text>",
+      "note": "Local axis at the thickest visible site. The wall is enlarged for teaching.",
+      "vb": "0 0 900 520",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"520\" rx=\"12\" fill=\"#173c50\"/><rect x=\"0\" y=\"337\" width=\"900\" height=\"183\" rx=\"0\" fill=\"#b56350\"/><rect x=\"0\" y=\"350\" width=\"900\" height=\"170\" rx=\"0\" fill=\"#e8a680\"/><path d=\"M0.00 422.00L900.00 422.00\" stroke=\"#fff2e4\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M40 339Q345 213 855 337L855 410H40Z\" fill=\"#bf735e\"/>",
+      "id": "view-1"
+    },
+    {
+      "frame": "21A",
+      "title": "Arch locator",
+      "marks": "<circle cx=\"497\" cy=\"326\" r=\"128\" fill=\"none\" stroke=\"#092438\" stroke-width=\"10\"/><circle cx=\"497\" cy=\"326\" r=\"128\" fill=\"none\" stroke=\"#67dbc2\" stroke-width=\"5\"/>",
+      "labels": "<rect x=\"438.64\" y=\"300.0\" width=\"90.72\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"484\" y=\"330.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">Arch</text>",
+      "note": "Normal orientation. The separate detail illustrates the abnormality.",
+      "vb": "-38 8 1081 967",
+      "zoom": null,
+      "id": "view-2"
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "R19",
+  "panels": [],
+  "revision": "8fbbd2b4c25c51fe",
+  "related": [],
+  "references": [
+    {
+      "href": "/aortic-disease/acute-aortic-syndromes/#p-aortic-wall-thickness",
+      "label": "Acute aortic syndromes: echo signs · Aortic wall thickness",
+      "topic": "acute-aortic-syndromes",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/aortic-wall/"
+}

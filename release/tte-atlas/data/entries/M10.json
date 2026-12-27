@@ -1,0 +1,33 @@
+{
+  "id": "lv-volumes-biplane-adult",
+  "code": "M10",
+  "title": "Biplane LV volumes and ejection fraction",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "template": "volume",
+  "extra": [],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§1.2 and §2.2, pp.3–7; Table 1",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "87040f1d6cb85273",
+  "panels": [],
+  "related": [],
+  "params": [
+    "lvef",
+    "lv-edv",
+    "lv-esv"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+  "templateFrames": [
+    "09A",
+    "11A",
+    "09C",
+    "11C"
+  ]
+}

@@ -1,0 +1,2669 @@
+[
+  {
+    "code": "M01",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd",
+    "label": "LV dimensions & volumes · LVEDD",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row",
+    "originalKey": "lv-dimensions-and-volumes/normal-values-2d/p-lvedd"
+  },
+  {
+    "code": "M03",
+    "route": "/measurement-atlas/lavi-biplane-adult/",
+    "href": "/chamber-size-and-function/left-atrium/#p-la-volume-index",
+    "label": "Left atrium · LAVi",
+    "topic": "left-atrium",
+    "kind": "row",
+    "originalKey": "left-atrium/la-volume-grading/p-la-volume-index"
+  },
+  {
+    "code": "M05",
+    "route": "/measurement-atlas/tapse-mmode-adult/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#ase-2025-grading--tapse--1",
+    "label": "RV systolic function · TAPSE",
+    "topic": "rv-systolic-function",
+    "kind": "row",
+    "originalKey": "rv-systolic-function/ase-2025-grading/ase-2025-grading--tapse--1"
+  },
+  {
+    "code": "D01",
+    "route": "/measurement-atlas/flow-propagation/",
+    "href": "/pericardial-disease/constriction-vs-restriction/#p-flow-propagation-velocity",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy · Colour M-mode flow propagation velocity",
+    "topic": "constriction-vs-restriction",
+    "kind": "row"
+  },
+  {
+    "code": "D01",
+    "route": "/measurement-atlas/flow-propagation/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-vp-ratio",
+    "label": "Special populations · Mitral E to colour M-mode flow propagation velocity ratio",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D02",
+    "route": "/measurement-atlas/pulmonary-vein-timing/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-pulmonary-vein-d-deceleration-time",
+    "label": "Special populations · Deceleration time of pulmonary venous diastolic velocity",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D02",
+    "route": "/measurement-atlas/pulmonary-vein-timing/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-pulmonary-vein-systolic-filling-fraction",
+    "label": "Special populations · Pulmonary vein systolic filling fraction",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D03",
+    "route": "/measurement-atlas/ar-minus-a/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-ar-a-duration",
+    "label": "Special populations · Pulmonary vein Ar duration minus mitral A duration",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D04",
+    "route": "/measurement-atlas/mitral-e-acceleration/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-mitral-e-acceleration-rate",
+    "label": "Special populations · Peak acceleration rate of mitral E velocity",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D05",
+    "route": "/measurement-atlas/lateral-mitral-s/",
+    "href": "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-mitral-annular-s-prime-lateral",
+    "label": "LVAD and temporary mechanical circulatory support · Lateral mitral annular systolic velocity",
+    "topic": "left-ventricular-assist-devices",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-average",
+    "label": "Diastolic parameters: normal values by age · E/e′ ratio (average)",
+    "topic": "diastolic-parameters",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-septal",
+    "label": "Diastolic parameters: normal values by age · E/e′ ratio (septal)",
+    "topic": "diastolic-parameters",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-over-e-prime-lateral",
+    "label": "Diastolic parameters: normal values by age · E/e′ ratio (lateral)",
+    "topic": "diastolic-parameters",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-parameters/#p-e-prime-average",
+    "label": "Diastolic parameters: normal values by age · Average mitral annular e′ velocity",
+    "topic": "diastolic-parameters",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-average",
+    "label": "Special populations · E/e′ ratio (average)",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-septal",
+    "label": "Special populations · E/e′ ratio (septal)",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-over-e-prime-lateral",
+    "label": "Special populations · E/e′ ratio (lateral)",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/pericardial-disease/constriction-vs-restriction/",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy",
+    "topic": "constriction-vs-restriction",
+    "kind": "topic"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-dysfunction-grading/#p-e-over-e-prime-average",
+    "label": "LA pressure estimation & diastolic dysfunction grading (sinus rhythm) · E/e′ ratio (average)",
+    "topic": "diastolic-dysfunction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-dysfunction-grading/#p-e-prime-average",
+    "label": "LA pressure estimation & diastolic dysfunction grading (sinus rhythm) · Average mitral annular e′ velocity",
+    "topic": "diastolic-dysfunction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/hfpef-diagnosis/#p-e-over-e-prime-average",
+    "label": "HFpEF diagnosis: echo components and scores · E/e′ ratio (average)",
+    "topic": "hfpef-diagnosis",
+    "kind": "row"
+  },
+  {
+    "code": "D06",
+    "route": "/measurement-atlas/e-e-prime/",
+    "href": "/diastolic-function-and-filling-pressures/hfpef-diagnosis/#p-e-prime-average",
+    "label": "HFpEF diagnosis: echo components and scores · Average mitral annular e′ velocity",
+    "topic": "hfpef-diagnosis",
+    "kind": "row"
+  },
+  {
+    "code": "D07",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-ivrt-te-e-prime-ratio",
+    "label": "Special populations · IVRT to T(E–e′) ratio",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D08",
+    "route": "/measurement-atlas/e-srivr/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-special-populations/#p-e-srivr-ratio",
+    "label": "Special populations · Mitral E velocity to isovolumic relaxation strain rate ratio",
+    "topic": "diastolic-special-populations",
+    "kind": "row"
+  },
+  {
+    "code": "D09",
+    "route": "/measurement-atlas/mitral-e-respiration/",
+    "href": "/pericardial-disease/constriction-vs-restriction/#p-mitral-e-respiratory-variation",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy · Respiratory variation in mitral E velocity",
+    "topic": "constriction-vs-restriction",
+    "kind": "row"
+  },
+  {
+    "code": "D09",
+    "route": "/measurement-atlas/mitral-e-respiration/",
+    "href": "/pericardial-disease/cardiac-tamponade/#p-mitral-e-respiratory-variation",
+    "label": "Cardiac tamponade: echo signs and respiratory variation thresholds · Respiratory variation in mitral E velocity",
+    "topic": "cardiac-tamponade",
+    "kind": "row"
+  },
+  {
+    "code": "D10",
+    "route": "/measurement-atlas/tricuspid-e-respiration/",
+    "href": "/pericardial-disease/constriction-vs-restriction/#p-tricuspid-e-respiratory-variation",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy · Respiratory variation in tricuspid E velocity",
+    "topic": "constriction-vs-restriction",
+    "kind": "row"
+  },
+  {
+    "code": "D10",
+    "route": "/measurement-atlas/tricuspid-e-respiration/",
+    "href": "/pericardial-disease/cardiac-tamponade/",
+    "label": "Cardiac tamponade: echo signs and respiratory variation thresholds",
+    "topic": "cardiac-tamponade",
+    "kind": "topic"
+  },
+  {
+    "code": "D11",
+    "route": "/measurement-atlas/hepatic-vein-reversal/",
+    "href": "/pericardial-disease/constriction-vs-restriction/",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy",
+    "topic": "constriction-vs-restriction",
+    "kind": "topic"
+  },
+  {
+    "code": "D11",
+    "route": "/measurement-atlas/hepatic-vein-reversal/",
+    "href": "/pericardial-disease/cardiac-tamponade/",
+    "label": "Cardiac tamponade: echo signs and respiratory variation thresholds",
+    "topic": "cardiac-tamponade",
+    "kind": "topic"
+  },
+  {
+    "code": "D12",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "href": "/pericardial-disease/pericardial-effusion/#p-pericardial-effusion-size",
+    "label": "Pericardial effusion: size grading · Pericardial effusion size (echo-free space at end-diastole)",
+    "topic": "pericardial-effusion",
+    "kind": "row"
+  },
+  {
+    "code": "D12",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "href": "/pericardial-disease/cardiac-tamponade/",
+    "label": "Cardiac tamponade: echo signs and respiratory variation thresholds",
+    "topic": "cardiac-tamponade",
+    "kind": "topic"
+  },
+  {
+    "code": "D12",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "href": "/pericardial-disease/pericarditis-and-myopericarditis/",
+    "label": "Acute / recurrent pericarditis and myopericarditis: imaging criteria",
+    "topic": "pericarditis-and-myopericarditis",
+    "kind": "topic"
+  },
+  {
+    "code": "D13",
+    "route": "/measurement-atlas/pericardial-collapse/",
+    "href": "/pericardial-disease/cardiac-tamponade/",
+    "label": "Cardiac tamponade: echo signs and respiratory variation thresholds",
+    "topic": "cardiac-tamponade",
+    "kind": "topic"
+  },
+  {
+    "code": "D13",
+    "route": "/measurement-atlas/pericardial-collapse/",
+    "href": "/pericardial-disease/pericardial-effusion/",
+    "label": "Pericardial effusion: size grading",
+    "topic": "pericardial-effusion",
+    "kind": "topic"
+  },
+  {
+    "code": "D14",
+    "route": "/measurement-atlas/annulus-reversus/",
+    "href": "/pericardial-disease/constriction-vs-restriction/#p-mitral-annular-e-prime",
+    "label": "Constrictive pericarditis vs restrictive cardiomyopathy · Mitral annular e′ velocity",
+    "topic": "constriction-vs-restriction",
+    "kind": "row"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "href": "/reference-and-methodology/key-formulas/",
+    "label": "Key formulas",
+    "topic": "key-formulas",
+    "kind": "topic"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/#p-stroke-volume-index",
+    "label": "Aortic stenosis: discordant grading and confirmation tests · Stroke volume index",
+    "topic": "aortic-stenosis-discordant-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F01",
+    "route": "/measurement-atlas/lvot-flow/",
+    "href": "/reference-and-methodology/units-and-indexation-conventions/",
+    "label": "Units & indexation conventions",
+    "topic": "units-and-indexation-conventions",
+    "kind": "topic"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "href": "/reference-and-methodology/key-formulas/",
+    "label": "Key formulas",
+    "topic": "key-formulas",
+    "kind": "topic"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-valve-area",
+    "label": "Aortic stenosis: severity grading (concordant, high-gradient) · Aortic valve area (continuity equation)",
+    "topic": "aortic-stenosis-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-valve-area-index",
+    "label": "Aortic stenosis: severity grading (concordant, high-gradient) · Aortic valve area indexed to BSA",
+    "topic": "aortic-stenosis-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-av-velocity-ratio",
+    "label": "Aortic stenosis: severity grading (concordant, high-gradient) · Velocity ratio (LVOT / aortic valve)",
+    "topic": "aortic-stenosis-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F02",
+    "route": "/measurement-atlas/ava/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/paradoxical-low-flow-low-gradient-as/#p-aortic-valve-area",
+    "label": "Low-flow, low-gradient AS with preserved LVEF (paradoxical) and normal-flow low-gradient AS · Aortic valve area (continuity equation)",
+    "topic": "paradoxical-low-flow-low-gradient-as",
+    "kind": "row"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "href": "/reference-and-methodology/key-formulas/",
+    "label": "Key formulas",
+    "topic": "key-formulas",
+    "kind": "topic"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-aortic-mean-gradient",
+    "label": "Aortic stenosis: severity grading (concordant, high-gradient) · Aortic valve mean gradient",
+    "topic": "aortic-stenosis-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F03",
+    "route": "/measurement-atlas/gradients/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-severity-grading/#p-av-peak-velocity",
+    "label": "Aortic stenosis: severity grading (concordant, high-gradient) · Aortic valve peak velocity",
+    "topic": "aortic-stenosis-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-ppm/#p-eoa-index",
+    "label": "Prosthetic aortic valve: patient–prosthesis mismatch, incl. obesity-adjusted thresholds · Indexed effective orifice area",
+    "topic": "prosthetic-aortic-valve-ppm",
+    "kind": "row"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/",
+    "label": "Normal prosthetic valve values by model and size",
+    "topic": "prosthetic-valve-reference-values",
+    "kind": "topic"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-av-velocity-ratio",
+    "label": "Prosthetic aortic valve: stenosis / obstruction grading · Velocity ratio (LVOT / aortic valve)",
+    "topic": "prosthetic-aortic-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-at-et-ratio",
+    "label": "Prosthetic aortic valve: stenosis / obstruction grading · Acceleration time / LV ejection time",
+    "topic": "prosthetic-aortic-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F05",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-prosthetic-acceleration-time",
+    "label": "Prosthetic aortic valve: stenosis / obstruction grading · Acceleration time of the prosthetic aortic jet",
+    "topic": "prosthetic-aortic-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-ppm/#p-eoa-index",
+    "label": "Prosthetic mitral valve: patient–prosthesis mismatch · Indexed effective orifice area",
+    "topic": "prosthetic-mitral-valve-ppm",
+    "kind": "row"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/",
+    "label": "Normal prosthetic valve values by model and size",
+    "topic": "prosthetic-valve-reference-values",
+    "kind": "topic"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-prosthetic-mitral-vti-ratio",
+    "label": "Prosthetic mitral valve: stenosis / obstruction grading · VTI prosthetic mitral valve / VTI LVOT",
+    "topic": "prosthetic-mitral-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-mitral-peak-velocity",
+    "label": "Prosthetic mitral valve: stenosis / obstruction grading · Mitral (prosthetic) peak early velocity",
+    "topic": "prosthetic-mitral-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-mitral-mean-gradient",
+    "label": "Prosthetic mitral valve: stenosis / obstruction grading · Mitral mean gradient",
+    "topic": "prosthetic-mitral-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F06",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-obstruction-grading/#p-prosthetic-eoa",
+    "label": "Prosthetic mitral valve: stenosis / obstruction grading · Prosthetic valve effective orifice area",
+    "topic": "prosthetic-mitral-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-prosthetic-tricuspid-vti-ratio",
+    "label": "Prosthetic tricuspid & pulmonary valves · VTI prosthetic tricuspid valve / VTI LVOT",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-tricuspid-e-velocity",
+    "label": "Prosthetic tricuspid & pulmonary valves · Tricuspid inflow E-wave peak velocity",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-tricuspid-mean-gradient",
+    "label": "Prosthetic tricuspid & pulmonary valves · Tricuspid valve mean gradient",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "F07",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/",
+    "label": "Normal prosthetic valve values by model and size",
+    "topic": "prosthetic-valve-reference-values",
+    "kind": "topic"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-valve-reference-values/",
+    "label": "Normal prosthetic valve values by model and size",
+    "topic": "prosthetic-valve-reference-values",
+    "kind": "topic"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pulmonary-mean-gradient",
+    "label": "Prosthetic tricuspid & pulmonary valves · Pulmonary valve mean gradient",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "F08",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pulmonary-peak-velocity",
+    "label": "Prosthetic tricuspid & pulmonary valves · Pulmonary valve peak velocity",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "F10",
+    "route": "/measurement-atlas/graft/",
+    "href": "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-lvad-outflow-sd-ratio",
+    "label": "LVAD and temporary mechanical circulatory support · LVAD outflow graft peak systolic/end-diastolic velocity ratio",
+    "topic": "left-ventricular-assist-devices",
+    "kind": "row"
+  },
+  {
+    "code": "F10",
+    "route": "/measurement-atlas/graft/",
+    "href": "/cardiomyopathies-and-heart-failure/left-ventricular-assist-devices/#p-lvad-outflow-diastolic-acceleration",
+    "label": "LVAD and temporary mechanical circulatory support · LVAD outflow graft diastolic acceleration",
+    "topic": "left-ventricular-assist-devices",
+    "kind": "row"
+  },
+  {
+    "code": "F11",
+    "route": "/measurement-atlas/tavi-pair/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-obstruction-grading/#p-av-velocity-ratio",
+    "label": "Prosthetic aortic valve: stenosis / obstruction grading · Velocity ratio (LVOT / aortic valve)",
+    "topic": "prosthetic-aortic-valve-obstruction-grading",
+    "kind": "row"
+  },
+  {
+    "code": "F11",
+    "route": "/measurement-atlas/tavi-pair/",
+    "href": "/prosthetic-valves-and-valve-interventions/bioprosthetic-valve-dysfunction/",
+    "label": "Bioprosthetic valve dysfunction & structural valve deterioration: definitions",
+    "topic": "bioprosthetic-valve-dysfunction",
+    "kind": "topic"
+  },
+  {
+    "code": "F11",
+    "route": "/measurement-atlas/tavi-pair/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/tavi-imaging/",
+    "label": "TAVI imaging / anatomical considerations (incl. CT)",
+    "topic": "tavi-imaging",
+    "kind": "topic"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-pisa-radius",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Flow convergence (PISA) radius",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-eroa",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Effective regurgitant orifice area",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-regurgitant-volume",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Regurgitant volume",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/#p-eroa",
+    "label": "Ventricular secondary MR: severity grading · Effective regurgitant orifice area",
+    "topic": "ventricular-secondary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V01",
+    "route": "/measurement-atlas/mr-pisa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/#p-regurgitant-volume",
+    "label": "Ventricular secondary MR: severity grading · Regurgitant volume",
+    "topic": "ventricular-secondary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V02",
+    "route": "/measurement-atlas/tr-pisa/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-pisa-radius",
+    "label": "TR severity grading (mild to severe) · Flow convergence (PISA) radius",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V02",
+    "route": "/measurement-atlas/tr-pisa/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-eroa",
+    "label": "TR severity grading (mild to severe) · Effective regurgitant orifice area",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V02",
+    "route": "/measurement-atlas/tr-pisa/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-volume",
+    "label": "TR severity grading (mild to severe) · Regurgitant volume",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V03",
+    "route": "/measurement-atlas/ar-pisa/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-eroa",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · Effective regurgitant orifice area",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V03",
+    "route": "/measurement-atlas/ar-pisa/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-regurgitant-volume",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · Regurgitant volume",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V04",
+    "route": "/measurement-atlas/mr-exercise-eroa/",
+    "href": "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-eroa-increase-with-exercise",
+    "label": "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses) · Increase in EROA from rest to peak exercise",
+    "topic": "exercise-echo-in-valvular-disease",
+    "kind": "row"
+  },
+  {
+    "code": "V04",
+    "route": "/measurement-atlas/mr-exercise-eroa/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/exercise-echo-in-mr/",
+    "label": "Exercise echocardiography in MR",
+    "topic": "exercise-echo-in-mr",
+    "kind": "topic"
+  },
+  {
+    "code": "V05",
+    "route": "/measurement-atlas/mr-vena-contracta/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-vena-contracta-width",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Vena contracta width",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V05",
+    "route": "/measurement-atlas/mr-vena-contracta/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/",
+    "label": "Ventricular secondary MR: severity grading",
+    "topic": "ventricular-secondary-mr-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V06",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-vena-contracta-width",
+    "label": "TR severity grading (mild to severe) · Vena contracta width",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V06",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-vena-contracta-area",
+    "label": "TR severity grading (mild to severe) · Vena contracta area",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V06",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-mechanism/",
+    "label": "TR mechanism",
+    "topic": "tr-mechanism",
+    "kind": "topic"
+  },
+  {
+    "code": "V07",
+    "route": "/measurement-atlas/mr-rheumatic-length/",
+    "href": "/valvular-heart-disease/rheumatic-heart-disease-criteria/#p-mr-jet-length",
+    "label": "Rheumatic heart disease: echocardiographic criteria · Mitral regurgitant colour jet length",
+    "topic": "rheumatic-heart-disease-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "V08",
+    "route": "/measurement-atlas/mitral-lvot-vti/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-mitral-lvot-vti-ratio",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Mitral to LVOT VTI ratio",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V09",
+    "route": "/measurement-atlas/tv-continuity/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tricuspid-stenosis-grading/#p-tricuspid-valve-area",
+    "label": "Tricuspid stenosis: grading · Tricuspid valve area (continuity equation)",
+    "topic": "tricuspid-stenosis-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-index",
+    "label": "Pulmonary regurgitation: grading · Pulmonary regurgitation index (PR duration / diastole duration)",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-deceleration-time",
+    "label": "Pulmonary regurgitation: grading · Deceleration time of the PR spectral Doppler signal",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/pulmonary-valve-rvot-lesions/",
+    "label": "Pulmonary valve / RVOT lesions",
+    "topic": "pulmonary-valve-rvot-lesions",
+    "kind": "topic"
+  },
+  {
+    "code": "V10",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pressure-half-time",
+    "label": "Pulmonary regurgitation: grading · Pressure half-time",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V11",
+    "route": "/measurement-atlas/pr-branch-reversal/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/",
+    "label": "Pulmonary regurgitation: grading",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V11",
+    "route": "/measurement-atlas/pr-branch-reversal/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/",
+    "label": "Prosthetic tricuspid & pulmonary valves",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "topic"
+  },
+  {
+    "code": "V12",
+    "route": "/measurement-atlas/mv-annulus-ap/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/atrial-secondary-mr/#p-mitral-annulus-ap-diameter",
+    "label": "Atrial secondary MR: defining features · Mitral annulus anteroposterior diameter",
+    "topic": "atrial-secondary-mr",
+    "kind": "row"
+  },
+  {
+    "code": "V13",
+    "route": "/measurement-atlas/mv-leaflet-displacement/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/mr-mechanism-and-aetiology/#p-mitral-leaflet-displacement",
+    "label": "MR: mechanism & aetiology · Systolic mitral leaflet displacement above the annular high points",
+    "topic": "mr-mechanism-and-aetiology",
+    "kind": "row"
+  },
+  {
+    "code": "V14",
+    "route": "/measurement-atlas/mv-tenting-index/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/secondary-mr-intervention-criteria/#p-mitral-tenting-area-index",
+    "label": "Secondary MR: intervention & patient-selection criteria · Mitral leaflet tenting area index",
+    "topic": "secondary-mr-intervention-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "V15",
+    "route": "/measurement-atlas/mv-planimetry/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/#p-mitral-valve-area",
+    "label": "Rheumatic MS: severity grading · Mitral valve area",
+    "topic": "rheumatic-ms-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V15",
+    "route": "/measurement-atlas/mv-planimetry/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/degenerative-ms/",
+    "label": "Degenerative / MAC-related MS",
+    "topic": "degenerative-ms",
+    "kind": "topic"
+  },
+  {
+    "code": "V15",
+    "route": "/measurement-atlas/mv-planimetry/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-annular-calcification/",
+    "label": "Mitral annular calcification: implications for transcatheter therapy",
+    "topic": "mitral-annular-calcification",
+    "kind": "topic"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-vena-contracta-width",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · Vena contracta width",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-ar-jet-width-to-lvot-width",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · AR jet width / LVOT width",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V16",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-ar-jet-area-to-lvot-area",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · AR jet area / LVOT area",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V17",
+    "route": "/measurement-atlas/prosthetic-ar-pvl/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-pvl-circumferential-extent",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · Circumferential extent of paravalvular regurgitation",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V18",
+    "route": "/measurement-atlas/tr-colour-area/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-colour-jet-area",
+    "label": "TR severity grading (mild to severe) · Colour Doppler jet area",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V19",
+    "route": "/measurement-atlas/pr-jet-annulus/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-pr-jet-width-to-annulus",
+    "label": "Pulmonary regurgitation: grading · PR jet width / pulmonary annulus diameter",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V19",
+    "route": "/measurement-atlas/pr-jet-annulus/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pr-jet-width-percent-annulus",
+    "label": "Prosthetic tricuspid & pulmonary valves · PR jet width as % of pulmonary annulus",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "V20",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-vena-contracta-width",
+    "label": "Prosthetic mitral valve: regurgitation grading · Vena contracta width",
+    "topic": "prosthetic-mitral-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V20",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-colour-jet-area",
+    "label": "Prosthetic mitral valve: regurgitation grading · Colour Doppler jet area",
+    "topic": "prosthetic-mitral-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V20",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-pisa-radius",
+    "label": "Prosthetic mitral valve: regurgitation grading · Flow convergence (PISA) radius",
+    "topic": "prosthetic-mitral-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V21",
+    "route": "/measurement-atlas/prosthetic-tr-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-vena-contracta-width",
+    "label": "Prosthetic tricuspid & pulmonary valves · Vena contracta width",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "V21",
+    "route": "/measurement-atlas/prosthetic-tr-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-pisa-radius",
+    "label": "Prosthetic tricuspid & pulmonary valves · Flow convergence (PISA) radius",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "V22",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-vena-contracta-width",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · Vena contracta width",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V22",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-ar-jet-width-to-lvot-width",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · AR jet width / LVOT width",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V22",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-vena-contracta-area",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · Vena contracta area",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-regurgitant-fraction",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Regurgitant fraction",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/#p-regurgitant-volume",
+    "label": "Primary MR: severity grading (incl. CMR quantification) · Regurgitant volume",
+    "topic": "primary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/#p-regurgitant-volume",
+    "label": "Ventricular secondary MR: severity grading · Regurgitant volume",
+    "topic": "ventricular-secondary-mr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-regurgitant-fraction",
+    "label": "Prosthetic mitral valve: regurgitation grading · Regurgitant fraction",
+    "topic": "prosthetic-mitral-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/#p-regurgitant-volume",
+    "label": "Prosthetic mitral valve: regurgitation grading · Regurgitant volume",
+    "topic": "prosthetic-mitral-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-regurgitant-fraction",
+    "label": "After mitral TEER · Regurgitant fraction",
+    "topic": "after-mitral-teer",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-regurgitant-volume",
+    "label": "After mitral TEER · Regurgitant volume",
+    "topic": "after-mitral-teer",
+    "kind": "row"
+  },
+  {
+    "code": "V23",
+    "route": "/measurement-atlas/mr-volume/",
+    "href": "/reference-and-methodology/key-formulas/",
+    "label": "Key formulas",
+    "topic": "key-formulas",
+    "kind": "topic"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-fraction",
+    "label": "TR severity grading (mild to severe) · Regurgitant fraction",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/#p-regurgitant-volume",
+    "label": "TR severity grading (mild to severe) · Regurgitant volume",
+    "topic": "tr-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-tricuspid-and-pulmonary-valves/#p-regurgitant-volume",
+    "label": "Prosthetic tricuspid & pulmonary valves · Regurgitant volume",
+    "topic": "prosthetic-tricuspid-and-pulmonary-valves",
+    "kind": "row"
+  },
+  {
+    "code": "V24",
+    "route": "/measurement-atlas/tr-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/#p-regurgitant-volume",
+    "label": "After tricuspid TEER · Regurgitant volume",
+    "topic": "after-tricuspid-teer",
+    "kind": "row"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-regurgitant-fraction",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · Regurgitant fraction",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/#p-regurgitant-volume",
+    "label": "Aortic regurgitation: severity grading (incl. CMR quantification) · Regurgitant volume",
+    "topic": "aortic-regurgitation-severity-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-regurgitant-fraction",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · Regurgitant fraction",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V25",
+    "route": "/measurement-atlas/ar-volume/",
+    "href": "/prosthetic-valves-and-valve-interventions/prosthetic-aortic-valve/prosthetic-aortic-valve-regurgitation-grading/#p-regurgitant-volume",
+    "label": "Prosthetic aortic valve: transvalvular and paravalvular regurgitation · Regurgitant volume",
+    "topic": "prosthetic-aortic-valve-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V26",
+    "route": "/measurement-atlas/pr-volume/",
+    "href": "/valvular-heart-disease/pulmonary-valve-disease/pulmonary-regurgitation-grading/#p-regurgitant-fraction",
+    "label": "Pulmonary regurgitation: grading · Regurgitant fraction",
+    "topic": "pulmonary-regurgitation-grading",
+    "kind": "row"
+  },
+  {
+    "code": "V27",
+    "route": "/measurement-atlas/teer-residual-jets/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/#p-vena-contracta-width",
+    "label": "After mitral TEER · Vena contracta width",
+    "topic": "after-mitral-teer",
+    "kind": "row"
+  },
+  {
+    "code": "V27",
+    "route": "/measurement-atlas/teer-residual-jets/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/#p-vena-contracta-width",
+    "label": "After tricuspid TEER · Vena contracta width",
+    "topic": "after-tricuspid-teer",
+    "kind": "row"
+  },
+  {
+    "code": "V28",
+    "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/",
+    "label": "Primary MR: severity grading (incl. CMR quantification)",
+    "topic": "primary-mr-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V28",
+    "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/ventricular-secondary-mr-severity-grading/",
+    "label": "Ventricular secondary MR: severity grading",
+    "topic": "ventricular-secondary-mr-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V28",
+    "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-mitral-teer/",
+    "label": "After mitral TEER",
+    "topic": "after-mitral-teer",
+    "kind": "topic"
+  },
+  {
+    "code": "V29",
+    "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-severity-grading/",
+    "label": "TR severity grading (mild to severe)",
+    "topic": "tr-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V29",
+    "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+    "href": "/prosthetic-valves-and-valve-interventions/after-valve-repair/after-tricuspid-teer/",
+    "label": "After tricuspid TEER",
+    "topic": "after-tricuspid-teer",
+    "kind": "topic"
+  },
+  {
+    "code": "V30",
+    "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+    "href": "/valvular-heart-disease/rheumatic-heart-disease-criteria/",
+    "label": "Rheumatic heart disease: echocardiographic criteria",
+    "topic": "rheumatic-heart-disease-criteria",
+    "kind": "topic"
+  },
+  {
+    "code": "V30",
+    "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/",
+    "label": "Rheumatic MS: severity grading",
+    "topic": "rheumatic-ms-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "V31",
+    "route": "/measurement-atlas/wilkins-score/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/pmc-suitability/",
+    "label": "Suitability for percutaneous mitral commissurotomy (e.g. Wilkins score)",
+    "topic": "pmc-suitability",
+    "kind": "topic"
+  },
+  {
+    "code": "V31",
+    "route": "/measurement-atlas/wilkins-score/",
+    "href": "/valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/",
+    "label": "Rheumatic MS: severity grading",
+    "topic": "rheumatic-ms-severity-grading",
+    "kind": "topic"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd-index",
+    "label": "LV dimensions & volumes · LV end-diastolic diameter indexed to BSA",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvesd-index",
+    "label": "LV dimensions & volumes · LV end-systolic diameter indexed to BSA",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-global-systolic-function/",
+    "label": "LV global systolic function",
+    "topic": "lv-global-systolic-function",
+    "kind": "topic"
+  },
+  {
+    "code": "L01",
+    "route": "/measurement-atlas/dimensions/",
+    "href": "/reference-and-methodology/units-and-indexation-conventions/",
+    "label": "Units & indexation conventions",
+    "topic": "units-and-indexation-conventions",
+    "kind": "topic"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-index",
+    "label": "Hypertensive heart disease: LVH thresholds · LV mass index",
+    "topic": "hypertensive-heart-disease",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-height-index",
+    "label": "Hypertensive heart disease: LVH thresholds · LV mass indexed to height^2.7",
+    "topic": "hypertensive-heart-disease",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass",
+    "label": "LV wall thickness, mass & geometry · LV mass",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index",
+    "label": "LV wall thickness, mass & geometry · LV mass index",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-height-index",
+    "label": "LV wall thickness, mass & geometry · LV mass indexed to height^2.7",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-relative-wall-thickness",
+    "label": "LV wall thickness, mass & geometry · Relative wall thickness",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-posterior-wall-thickness",
+    "label": "LV wall thickness, mass & geometry · Posterior wall thickness",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L02",
+    "route": "/measurement-atlas/mass/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-septal-wall-thickness",
+    "label": "LV wall thickness, mass & geometry · Interventricular septal thickness",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L03",
+    "route": "/measurement-atlas/mass-shell/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index-3d",
+    "label": "LV wall thickness, mass & geometry · LV mass index by 3D echocardiography",
+    "topic": "lv-wall-thickness-mass-and-geometry",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv-index",
+    "label": "LV dimensions & volumes · LV end-diastolic volume index",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv-index",
+    "label": "LV dimensions & volumes · LV end-systolic volume index",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-edv",
+    "label": "LV dimensions & volumes · LV end-diastolic volume",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lv-esv",
+    "label": "LV dimensions & volumes · LV end-systolic volume",
+    "topic": "lv-dimensions-and-volumes",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/cardio-oncology/ctrcd-definitions/#p-lvef-decrease-from-baseline",
+    "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · Decrease in LVEF from baseline (percentage points)",
+    "topic": "ctrcd-definitions",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/cardio-oncology/ctrcd-definitions/#p-lvef",
+    "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · LV ejection fraction",
+    "topic": "ctrcd-definitions",
+    "kind": "row"
+  },
+  {
+    "code": "L04",
+    "route": "/measurement-atlas/indexed-volume/",
+    "href": "/reference-and-methodology/units-and-indexation-conventions/",
+    "label": "Units & indexation conventions",
+    "topic": "units-and-indexation-conventions",
+    "kind": "topic"
+  },
+  {
+    "code": "L05",
+    "route": "/measurement-atlas/max-wall/",
+    "href": "/cardiomyopathies-and-heart-failure/hypertrophic-cardiomyopathy/hcm-diagnostic-wall-thickness/#p-max-lv-wall-thickness",
+    "label": "HCM: diagnostic wall-thickness criteria (adults, relatives) · Maximal LV wall thickness",
+    "topic": "hcm-diagnostic-wall-thickness",
+    "kind": "row"
+  },
+  {
+    "code": "L05",
+    "route": "/measurement-atlas/max-wall/",
+    "href": "/cardiomyopathies-and-heart-failure/hypertrophic-cardiomyopathy/hcm-sudden-death-risk-markers/#p-max-lv-wall-thickness",
+    "label": "HCM: echo variables in sudden-death risk assessment · Maximal LV wall thickness",
+    "topic": "hcm-sudden-death-risk-markers",
+    "kind": "row"
+  },
+  {
+    "code": "L05",
+    "route": "/measurement-atlas/max-wall/",
+    "href": "/cardiomyopathies-and-heart-failure/genetic-cardiomyopathies-multimodality/",
+    "label": "Genetic cardiomyopathies — multimodality imaging",
+    "topic": "genetic-cardiomyopathies-multimodality",
+    "kind": "topic"
+  },
+  {
+    "code": "L06",
+    "route": "/measurement-atlas/compacted/",
+    "href": "/cardiomyopathies-and-heart-failure/lv-hypertrabeculation/",
+    "label": "LV hypertrabeculation (non-compaction)",
+    "topic": "lv-hypertrabeculation",
+    "kind": "topic"
+  },
+  {
+    "code": "L06",
+    "route": "/measurement-atlas/compacted/",
+    "href": "/cardiomyopathies-and-heart-failure/athletes-heart-vs-cardiomyopathy/#p-compacted-layer-thickness",
+    "label": "Athlete's heart vs cardiomyopathy (grey zone) · Compacted myocardial layer thickness",
+    "topic": "athletes-heart-vs-cardiomyopathy",
+    "kind": "row"
+  },
+  {
+    "code": "L07",
+    "route": "/measurement-atlas/lv-visibility/",
+    "href": "/chamber-size-and-function/contrast-echocardiography/#p-nonvisualised-lv-segments",
+    "label": "Contrast echocardiography: indications · LV segments not adequately visualised",
+    "topic": "contrast-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "L07",
+    "route": "/measurement-atlas/lv-visibility/",
+    "href": "/cardiac-masses-and-embolic-sources/lv-thrombus/",
+    "label": "LV thrombus",
+    "topic": "lv-thrombus",
+    "kind": "topic"
+  },
+  {
+    "code": "L08",
+    "route": "/measurement-atlas/sparing/",
+    "href": "/cardiomyopathies-and-heart-failure/restrictive-cardiomyopathy-and-amyloidosis/#p-apical-sparing-ratio",
+    "label": "Restrictive cardiomyopathy & cardiac amyloidosis: echo red flags and scores · Relative apical sparing ratio of longitudinal strain",
+    "topic": "restrictive-cardiomyopathy-and-amyloidosis",
+    "kind": "row"
+  },
+  {
+    "code": "L08",
+    "route": "/measurement-atlas/sparing/",
+    "href": "/chamber-size-and-function/myocardial-deformation/",
+    "label": "Myocardial deformation (strain)",
+    "topic": "myocardial-deformation",
+    "kind": "topic"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "href": "/cardio-oncology/baseline-and-surveillance-echo-parameters/",
+    "label": "Baseline and surveillance echo: LA volume in children treated with anthracyclines",
+    "topic": "baseline-and-surveillance-echo-parameters",
+    "kind": "topic"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "href": "/cardio-oncology/ctrcd-definitions/#p-gls-relative-decline",
+    "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · Relative decline in LV GLS from baseline",
+    "topic": "ctrcd-definitions",
+    "kind": "row"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "href": "/cardio-oncology/ctrcd-definitions/#p-lv-gls",
+    "label": "Cancer therapy-related cardiac dysfunction: LVEF and GLS definitions · LV global longitudinal strain",
+    "topic": "ctrcd-definitions",
+    "kind": "row"
+  },
+  {
+    "code": "L09",
+    "route": "/measurement-atlas/gls-relative/",
+    "href": "/chamber-size-and-function/myocardial-deformation/#p-lv-gls",
+    "label": "Myocardial deformation (strain) · LV global longitudinal strain",
+    "topic": "myocardial-deformation",
+    "kind": "row"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-length",
+    "label": "Endocarditis: imaging-related surgical thresholds · Vegetation length",
+    "topic": "endocarditis-surgical-thresholds",
+    "kind": "row"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-surgical-thresholds/#p-vegetation-size",
+    "label": "Endocarditis: imaging-related surgical thresholds · Vegetation size (maximal length)",
+    "topic": "endocarditis-surgical-thresholds",
+    "kind": "row"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "href": "/cardiac-masses-and-embolic-sources/cardiac-masses/#p-vegetation-length",
+    "label": "Masses: features of tumour vs thrombus vs vegetation · Vegetation length",
+    "topic": "cardiac-masses",
+    "kind": "row"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-tte-tee-indications/",
+    "label": "Endocarditis: TTE / TEE indications",
+    "topic": "endocarditis-tte-tee-indications",
+    "kind": "topic"
+  },
+  {
+    "code": "L10",
+    "route": "/measurement-atlas/vegetation/",
+    "href": "/valvular-heart-disease/infective-endocarditis/endocarditis-diagnostic-criteria/",
+    "label": "Endocarditis: echocardiographic diagnostic criteria",
+    "topic": "endocarditis-diagnostic-criteria",
+    "kind": "topic"
+  },
+  {
+    "code": "R01",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-basal-diameter-index",
+    "label": "RV dimensions · RV basal diameter indexed to BSA",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R01",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-basal-diameter-index",
+    "label": "TR intervention thresholds, incl. at time of left-sided surgery (annulus size) · RV basal diameter indexed to BSA",
+    "topic": "tr-intervention-thresholds",
+    "kind": "row"
+  },
+  {
+    "code": "R01",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "href": "/valvular-heart-disease/tricuspid-valve-disease/tr-intervention-thresholds/#p-rv-mid-diameter-index",
+    "label": "TR intervention thresholds, incl. at time of left-sided surgery (annulus size) · RV mid-cavity diameter index",
+    "topic": "tr-intervention-thresholds",
+    "kind": "row"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda",
+    "label": "RV dimensions · RV end-diastolic area",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa",
+    "label": "RV dimensions · RV end-systolic area",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda-index",
+    "label": "RV dimensions · RV end-diastolic area indexed to BSA",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R02",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa-index",
+    "label": "RV dimensions · RV end-systolic area indexed to BSA",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R03",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-ratio",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · RV to LV basal diameter ratio",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R03",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-basal-ratio",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · RV/LV basal diameter or area ratio",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R04",
+    "route": "/measurement-atlas/rv-inflow-wall-thickness/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-wall-thickness",
+    "label": "RV dimensions · RV wall thickness",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R05",
+    "route": "/measurement-atlas/rvot-psax-diameters/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rvot-proximal-diameter",
+    "label": "RV dimensions · RVOT proximal diameter",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R05",
+    "route": "/measurement-atlas/rvot-psax-diameters/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rvot-distal-diameter",
+    "label": "RV dimensions · RVOT distal diameter",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R06",
+    "route": "/measurement-atlas/main-pa-width/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-pa-diameter",
+    "label": "RV dimensions · Main pulmonary artery diameter",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R06",
+    "route": "/measurement-atlas/main-pa-width/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pa-diameter",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · Main pulmonary artery diameter",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R07",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "href": "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/#p-ivc-diameter",
+    "label": "Inferior vena cava & RA pressure estimation · Inferior vena cava diameter",
+    "topic": "inferior-vena-cava-and-ra-pressure-estimation",
+    "kind": "row"
+  },
+  {
+    "code": "R07",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rap",
+    "label": "Estimation of PA pressures and PVR · Right atrial pressure (estimated)",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "row"
+  },
+  {
+    "code": "R07",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-ivc-diameter",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · Inferior vena cava diameter",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R08",
+    "route": "/measurement-atlas/rv-pw-mpi/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-mpi-pulsed-doppler",
+    "label": "RV systolic function · RV myocardial performance index (pulsed Doppler)",
+    "topic": "rv-systolic-function",
+    "kind": "row"
+  },
+  {
+    "code": "R08",
+    "route": "/measurement-atlas/rv-pw-mpi/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-mpi",
+    "label": "RV systolic function · RV myocardial performance index",
+    "topic": "rv-systolic-function",
+    "kind": "row"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rvsp",
+    "label": "Estimation of PA pressures and PVR · RV systolic pressure",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "row"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-tr-velocity",
+    "label": "Estimation of PA pressures and PVR · Peak tricuspid regurgitant velocity",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "row"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/#p-rap",
+    "label": "Estimation of PA pressures and PVR · Right atrial pressure (estimated)",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "row"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-tr-velocity",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · Peak tricuspid regurgitant velocity",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R09",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "href": "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/",
+    "label": "Inferior vena cava & RA pressure estimation",
+    "topic": "inferior-vena-cava-and-ra-pressure-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "href": "/pulmonary-hypertension-and-right-heart/rv-pa-coupling/#p-tapse-pasp-ratio",
+    "label": "RV function & RV–PA coupling (e.g. TAPSE/sPAP) · TAPSE to PASP ratio",
+    "topic": "rv-pa-coupling",
+    "kind": "row"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs",
+    "topic": "echo-probability-of-ph",
+    "kind": "topic"
+  },
+  {
+    "code": "R10",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+    "label": "Estimation of PA pressures and PVR",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+    "label": "Estimation of PA pressures and PVR",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pr-early-diastolic-velocity",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · Early diastolic pulmonary regurgitation velocity",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R11",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-pr-end-diastolic-velocity",
+    "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · End-diastolic pulmonary regurgitant velocity",
+    "topic": "echo-probability-of-ph",
+    "kind": "row"
+  },
+  {
+    "code": "R12",
+    "route": "/measurement-atlas/pvr-doppler-estimate/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+    "label": "Estimation of PA pressures and PVR",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R12",
+    "route": "/measurement-atlas/pvr-doppler-estimate/",
+    "href": "/pulmonary-hypertension-and-right-heart/haemodynamic-definitions-of-ph/",
+    "label": "Haemodynamic definitions of PH (context for echo findings)",
+    "topic": "haemodynamic-definitions-of-ph",
+    "kind": "topic"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-free-wall-strain",
+    "label": "RV systolic function · RV free-wall longitudinal strain",
+    "topic": "rv-systolic-function",
+    "kind": "row"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-global-longitudinal-strain",
+    "label": "RV systolic function · RV global longitudinal strain (six-segment)",
+    "topic": "rv-systolic-function",
+    "kind": "row"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "href": "/pulmonary-hypertension-and-right-heart/rv-pa-coupling/",
+    "label": "RV function & RV–PA coupling (e.g. TAPSE/sPAP)",
+    "topic": "rv-pa-coupling",
+    "kind": "topic"
+  },
+  {
+    "code": "R13",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "href": "/cardiomyopathies-and-heart-failure/arrhythmogenic-cardiomyopathy/",
+    "label": "Arrhythmogenic cardiomyopathy: echo and CMR criteria",
+    "topic": "arrhythmogenic-cardiomyopathy",
+    "kind": "topic"
+  },
+  {
+    "code": "R14",
+    "route": "/measurement-atlas/tte-distal-aorta-survey/",
+    "href": "/aortic-disease/normal-aortic-dimensions/",
+    "label": "Normal aortic dimensions",
+    "topic": "normal-aortic-dimensions",
+    "kind": "topic"
+  },
+  {
+    "code": "R15",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "href": "/chamber-size-and-function/inferior-vena-cava-and-ra-pressure-estimation/",
+    "label": "Inferior vena cava & RA pressure estimation",
+    "topic": "inferior-vena-cava-and-ra-pressure-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R15",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+    "label": "Estimation of PA pressures and PVR",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-edv-3d",
+    "label": "RV dimensions · RV end-diastolic volume (3D)",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esv-3d",
+    "label": "RV dimensions · RV end-systolic volume (3D)",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-edv-index",
+    "label": "RV dimensions · RV end-diastolic volume indexed to BSA",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esv-index",
+    "label": "RV dimensions · RV end-systolic volume indexed to BSA",
+    "topic": "rv-dimensions",
+    "kind": "row"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/chamber-size-and-function/right-ventricle/rv-systolic-function/#p-rv-3d-ef",
+    "label": "RV systolic function · RV ejection fraction (3D)",
+    "topic": "rv-systolic-function",
+    "kind": "row"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/repaired-tetralogy-of-fallot/",
+    "label": "Repaired tetralogy of Fallot",
+    "topic": "repaired-tetralogy-of-fallot",
+    "kind": "topic"
+  },
+  {
+    "code": "R16",
+    "route": "/measurement-atlas/rv3d/",
+    "href": "/adult-congenital-heart-disease/achd-repaired-tof-conduits/",
+    "label": "Repaired tetralogy and RV–PA conduits",
+    "topic": "achd-repaired-tof-conduits",
+    "kind": "topic"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "href": "/chamber-size-and-function/right-atrium/#p-ra-esv-index-3d",
+    "label": "Right atrium · RA end-systolic volume index (3D)",
+    "topic": "right-atrium",
+    "kind": "row"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "href": "/chamber-size-and-function/right-atrium/#p-ra-edv-index-3d",
+    "label": "Right atrium · RA end-diastolic volume index (3D)",
+    "topic": "right-atrium",
+    "kind": "row"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "href": "/chamber-size-and-function/right-atrium/#p-ra-volume-index-disks",
+    "label": "Right atrium · RA volume index (method of disks)",
+    "topic": "right-atrium",
+    "kind": "row"
+  },
+  {
+    "code": "R17",
+    "route": "/measurement-atlas/ra3d/",
+    "href": "/chamber-size-and-function/right-atrium/#p-ra-volume-index-area-length",
+    "label": "Right atrium · RA volume index (area-length method)",
+    "topic": "right-atrium",
+    "kind": "row"
+  },
+  {
+    "code": "R18",
+    "route": "/measurement-atlas/aortic-plaque/",
+    "href": "/cardiac-masses-and-embolic-sources/aortic-atheroma-grading/#p-aortic-plaque-thickness",
+    "label": "Aortic atheroma grading · Aortic atheroma plaque thickness",
+    "topic": "aortic-atheroma-grading",
+    "kind": "row"
+  },
+  {
+    "code": "R19",
+    "route": "/measurement-atlas/aortic-wall/",
+    "href": "/aortic-disease/acute-aortic-syndromes/#p-aortic-wall-thickness",
+    "label": "Acute aortic syndromes: echo signs · Aortic wall thickness",
+    "topic": "acute-aortic-syndromes",
+    "kind": "row"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-diastolic-wall-thickness",
+    "label": "Ischaemia and viability criteria · Segmental end-diastolic wall thickness",
+    "topic": "ischaemia-and-viability-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segmental-systolic-thickening",
+    "label": "Ischaemia and viability criteria · Segmental systolic wall thickening",
+    "topic": "ischaemia-and-viability-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-peak-wmsi",
+    "label": "Ischaemia and viability criteria · Peak stress LV wall motion score index",
+    "topic": "ischaemia-and-viability-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segments-with-contractile-reserve",
+    "label": "Ischaemia and viability criteria · Dysfunctional segments with contractile reserve",
+    "topic": "ischaemia-and-viability-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "X01",
+    "route": "/measurement-atlas/segment-score/",
+    "href": "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-wmsi-change-with-stress",
+    "label": "Stress echo in cardiomyopathies, heart failure and the pulmonary circulation · Change in wall motion score index from rest to peak stress",
+    "topic": "stress-echo-in-cardiomyopathies-and-heart-failure",
+    "kind": "row"
+  },
+  {
+    "code": "X02",
+    "route": "/measurement-atlas/rv-wall-score/",
+    "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-peak-rv-wmsi",
+    "label": "Ischaemia and viability criteria · Peak stress RV wall motion score index",
+    "topic": "ischaemia-and-viability-criteria",
+    "kind": "row"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "href": "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-lvef-change-with-stress",
+    "label": "Stress echo in cardiomyopathies, heart failure and the pulmonary circulation · Change in LVEF from rest to peak stress",
+    "topic": "stress-echo-in-cardiomyopathies-and-heart-failure",
+    "kind": "row"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "href": "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-lvef-change-with-stress",
+    "label": "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses) · Change in LVEF from rest to peak stress",
+    "topic": "exercise-echo-in-valvular-disease",
+    "kind": "row"
+  },
+  {
+    "code": "X04",
+    "route": "/measurement-atlas/stress-volume/",
+    "href": "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-gls-change-with-exercise",
+    "label": "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses) · Change in LV global longitudinal strain from rest to peak exercise",
+    "topic": "exercise-echo-in-valvular-disease",
+    "kind": "row"
+  },
+  {
+    "code": "X05",
+    "route": "/measurement-atlas/stress-grad/",
+    "href": "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-aortic-mean-gradient-increase",
+    "label": "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses) · Increase in aortic mean gradient from rest to peak exercise",
+    "topic": "exercise-echo-in-valvular-disease",
+    "kind": "row"
+  },
+  {
+    "code": "X05",
+    "route": "/measurement-atlas/stress-grad/",
+    "href": "/stress-echocardiography/exercise-echo-in-valvular-disease/#p-mitral-mean-gradient-increase",
+    "label": "Exercise and dobutamine stress echo in valvular disease (MR, MS, AS, AR, prostheses) · Increase in mitral mean gradient from rest to peak stress",
+    "topic": "exercise-echo-in-valvular-disease",
+    "kind": "row"
+  },
+  {
+    "code": "X05",
+    "route": "/measurement-atlas/stress-grad/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/asymptomatic-severe-as/#p-aortic-mean-gradient-increase",
+    "label": "Asymptomatic severe AS: high-risk markers and intervention triggers · Increase in aortic mean gradient from rest to peak exercise",
+    "topic": "asymptomatic-severe-as",
+    "kind": "row"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "href": "/stress-echocardiography/low-flow-as-dobutamine-stress/#p-stroke-volume-increase-with-stress",
+    "label": "Low-flow AS: dobutamine stress · Increase in stroke volume from rest to peak stress",
+    "topic": "low-flow-as-dobutamine-stress",
+    "kind": "row"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/classical-low-flow-low-gradient-as/#p-dse-stroke-volume-increase",
+    "label": "Low-flow, low-gradient AS with reduced LVEF (classical), incl. dobutamine stress echo · Stroke volume increase with low-dose dobutamine (flow reserve)",
+    "topic": "classical-low-flow-low-gradient-as",
+    "kind": "row"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "href": "/valvular-heart-disease/aortic-valve-disease/aortic-stenosis/classical-low-flow-low-gradient-as/#p-stroke-volume-increase-with-stress",
+    "label": "Low-flow, low-gradient AS with reduced LVEF (classical), incl. dobutamine stress echo · Increase in stroke volume from rest to peak stress",
+    "topic": "classical-low-flow-low-gradient-as",
+    "kind": "row"
+  },
+  {
+    "code": "X06",
+    "route": "/measurement-atlas/dse/",
+    "href": "/stress-echocardiography/low-flow-as-dobutamine-stress/#p-aortic-valve-area",
+    "label": "Low-flow AS: dobutamine stress · Aortic valve area (continuity equation)",
+    "topic": "low-flow-as-dobutamine-stress",
+    "kind": "row"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-stress-echocardiography/#p-e-over-e-prime-average",
+    "label": "Diastolic stress echocardiography (ASE 2025) · E/e′ ratio (average)",
+    "topic": "diastolic-stress-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "href": "/diastolic-function-and-filling-pressures/diastolic-stress-echocardiography/#p-tr-velocity",
+    "label": "Diastolic stress echocardiography (ASE 2025) · Peak tricuspid regurgitant velocity",
+    "topic": "diastolic-stress-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "href": "/stress-echocardiography/diastolic-stress-test/#p-e-over-e-prime-average",
+    "label": "Diastolic stress test (EACVI/ASE 2017) · E/e′ ratio (average)",
+    "topic": "diastolic-stress-test",
+    "kind": "row"
+  },
+  {
+    "code": "X07",
+    "route": "/measurement-atlas/stress-filling/",
+    "href": "/stress-echocardiography/diastolic-stress-test/#p-tr-velocity",
+    "label": "Diastolic stress test (EACVI/ASE 2017) · Peak tricuspid regurgitant velocity",
+    "topic": "diastolic-stress-test",
+    "kind": "row"
+  },
+  {
+    "code": "X08",
+    "route": "/measurement-atlas/lad-cfvr/",
+    "href": "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-coronary-flow-reserve",
+    "label": "Stress echo in cardiomyopathies, heart failure and the pulmonary circulation · Coronary flow reserve",
+    "topic": "stress-echo-in-cardiomyopathies-and-heart-failure",
+    "kind": "row"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "href": "/pulmonary-hypertension-and-right-heart/exercise-echo-in-ph/",
+    "label": "Exercise echo in PH",
+    "topic": "exercise-echo-in-ph",
+    "kind": "topic"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "href": "/pulmonary-hypertension-and-right-heart/haemodynamic-definitions-of-ph/",
+    "label": "Haemodynamic definitions of PH (context for echo findings)",
+    "topic": "haemodynamic-definitions-of-ph",
+    "kind": "topic"
+  },
+  {
+    "code": "X09",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "href": "/pulmonary-hypertension-and-right-heart/pa-pressure-and-pvr-estimation/",
+    "label": "Estimation of PA pressures and PVR",
+    "topic": "pa-pressure-and-pvr-estimation",
+    "kind": "topic"
+  },
+  {
+    "code": "C01",
+    "route": "/measurement-atlas/neonatal-timing/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-paat-to-rvet-ratio",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · Pulmonary artery acceleration time to RV ejection time ratio",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C01",
+    "route": "/measurement-atlas/neonatal-timing/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-rvet-to-paat-ratio",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · RV ejection time to pulmonary artery acceleration time ratio",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-rv-fac-fraction",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · RV fractional area change (as a fraction)",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-systolic-eccentricity-index",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · LV end-systolic eccentricity index",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C02",
+    "route": "/measurement-atlas/neonatal-function/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-lv-fractional-shortening",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · LV fractional shortening",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C03",
+    "route": "/measurement-atlas/neonatal-output/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/",
+    "label": "Neonates: targeted neonatal echocardiography (NICU)",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "topic"
+  },
+  {
+    "code": "C04",
+    "route": "/measurement-atlas/la-ao/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-la-to-aorta-ratio",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · Left atrium to aorta ratio",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C05",
+    "route": "/measurement-atlas/branch-flow/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-branch-pa-diastolic-velocity",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · Branch pulmonary artery diastolic flow velocity",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C05",
+    "route": "/measurement-atlas/branch-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/patent-ductus-arteriosus/",
+    "label": "Patent ductus arteriosus",
+    "topic": "patent-ductus-arteriosus",
+    "kind": "topic"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/transposition/#p-branch-pa-peak-velocity",
+    "label": "Transposition: systemic RV assessment · Branch pulmonary artery peak Doppler velocity",
+    "topic": "transposition",
+    "kind": "row"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "href": "/adult-congenital-heart-disease/achd-arterial-switch-rastelli/",
+    "label": "Arterial switch, Rastelli, DORV and common trunk",
+    "topic": "achd-arterial-switch-rastelli",
+    "kind": "topic"
+  },
+  {
+    "code": "C06",
+    "route": "/measurement-atlas/post-switch/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/congenital-pulmonary-obstruction/",
+    "label": "Pulmonary stenosis, regurgitation and branch obstruction",
+    "topic": "congenital-pulmonary-obstruction",
+    "kind": "topic"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/patent-ductus-arteriosus/",
+    "label": "Patent ductus arteriosus",
+    "topic": "patent-ductus-arteriosus",
+    "kind": "topic"
+  },
+  {
+    "code": "C07",
+    "route": "/measurement-atlas/ductus/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-pda-right-to-left-flow",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · Right-to-left share of transductal systolic flow",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C08",
+    "route": "/measurement-atlas/pv-connection/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/anomalous-pulmonary-veins/",
+    "label": "Anomalous pulmonary veins, pulmonary vein stenosis and cor triatriatum",
+    "topic": "anomalous-pulmonary-veins",
+    "kind": "topic"
+  },
+  {
+    "code": "C08",
+    "route": "/measurement-atlas/pv-connection/",
+    "href": "/paediatric-echocardiography/neonatal-targeted-echocardiography/#p-pulmonary-vein-velocity",
+    "label": "Neonates: targeted neonatal echocardiography (NICU) · Pulmonary vein flow velocity",
+    "topic": "neonatal-targeted-echocardiography",
+    "kind": "row"
+  },
+  {
+    "code": "C08",
+    "route": "/measurement-atlas/pv-connection/",
+    "href": "/adult-congenital-heart-disease/achd-asd-papvc/",
+    "label": "ASD and partial anomalous pulmonary venous connection",
+    "topic": "achd-asd-papvc",
+    "kind": "topic"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/coarctation-of-the-aorta/",
+    "label": "Coarctation of the aorta: Doppler criteria",
+    "topic": "coarctation-of-the-aorta",
+    "kind": "topic"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "href": "/adult-congenital-heart-disease/achd-coarctation/",
+    "label": "Native and repaired coarctation",
+    "topic": "achd-coarctation",
+    "kind": "topic"
+  },
+  {
+    "code": "C09",
+    "route": "/measurement-atlas/arch-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/congenital-left-heart-obstruction/",
+    "label": "Congenital left-heart inflow and outflow obstruction",
+    "topic": "congenital-left-heart-obstruction",
+    "kind": "topic"
+  },
+  {
+    "code": "C10",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-asd-diameter",
+    "label": "Atrial septal defect · Atrial septal defect diameter",
+    "topic": "atrial-septal-defect",
+    "kind": "row"
+  },
+  {
+    "code": "C10",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/#p-atrial-septal-rim",
+    "label": "Atrial septal defect · Atrial septal defect rim length",
+    "topic": "atrial-septal-defect",
+    "kind": "row"
+  },
+  {
+    "code": "C10",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "href": "/adult-congenital-heart-disease/achd-asd-papvc/",
+    "label": "ASD and partial anomalous pulmonary venous connection",
+    "topic": "achd-asd-papvc",
+    "kind": "topic"
+  },
+  {
+    "code": "C11",
+    "route": "/measurement-atlas/pfo-contrast/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/patent-foramen-ovale/",
+    "label": "Patent foramen ovale",
+    "topic": "patent-foramen-ovale",
+    "kind": "topic"
+  },
+  {
+    "code": "C12",
+    "route": "/measurement-atlas/atrial-septum-excursion/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/patent-foramen-ovale/",
+    "label": "Patent foramen ovale",
+    "topic": "patent-foramen-ovale",
+    "kind": "topic"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/shunt-quantification/",
+    "label": "Shunt quantification (Qp:Qs)",
+    "topic": "shunt-quantification",
+    "kind": "topic"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/atrial-septal-defect/",
+    "label": "Atrial septal defect",
+    "topic": "atrial-septal-defect",
+    "kind": "topic"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/ventricular-septal-defect/",
+    "label": "Ventricular septal defect",
+    "topic": "ventricular-septal-defect",
+    "kind": "topic"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "href": "/adult-congenital-heart-disease/achd-shunts-and-pulmonary-vascular-disease/",
+    "label": "Shunt assessment and pulmonary vascular disease",
+    "topic": "achd-shunts-and-pulmonary-vascular-disease",
+    "kind": "topic"
+  },
+  {
+    "code": "C13",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/eisenmenger-and-chd-associated-pah/",
+    "label": "Eisenmenger / PAH associated with CHD",
+    "topic": "eisenmenger-and-chd-associated-pah",
+    "kind": "topic"
+  },
+  {
+    "code": "C14",
+    "route": "/measurement-atlas/vsd-peak-gradient/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/ventricular-septal-defect/",
+    "label": "Ventricular septal defect",
+    "topic": "ventricular-septal-defect",
+    "kind": "topic"
+  },
+  {
+    "code": "C14",
+    "route": "/measurement-atlas/vsd-peak-gradient/",
+    "href": "/adult-congenital-heart-disease/achd-vsd-pda-avsd/",
+    "label": "VSD, PDA and AVSD",
+    "topic": "achd-vsd-pda-avsd",
+    "kind": "topic"
+  },
+  {
+    "code": "C15",
+    "route": "/measurement-atlas/avsd-balance/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/atrioventricular-septal-defect/",
+    "label": "Atrioventricular septal defect",
+    "topic": "atrioventricular-septal-defect",
+    "kind": "topic"
+  },
+  {
+    "code": "C16",
+    "route": "/measurement-atlas/ebstein-offset/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/ebstein-anomaly/",
+    "label": "Ebstein anomaly",
+    "topic": "ebstein-anomaly",
+    "kind": "topic"
+  },
+  {
+    "code": "C16",
+    "route": "/measurement-atlas/ebstein-offset/",
+    "href": "/adult-congenital-heart-disease/achd-pulmonary-valve-and-ebstein/",
+    "label": "Pulmonary valve, RV outflow, branches and Ebstein anomaly",
+    "topic": "achd-pulmonary-valve-and-ebstein",
+    "kind": "topic"
+  },
+  {
+    "code": "C17",
+    "route": "/measurement-atlas/fontan-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/fontan-circulation/",
+    "label": "Fontan circulation",
+    "topic": "fontan-circulation",
+    "kind": "topic"
+  },
+  {
+    "code": "C17",
+    "route": "/measurement-atlas/fontan-flow/",
+    "href": "/adult-congenital-heart-disease/achd-fontan/",
+    "label": "Fontan circulation and univentricular pathways",
+    "topic": "achd-fontan",
+    "kind": "topic"
+  },
+  {
+    "code": "C17",
+    "route": "/measurement-atlas/fontan-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/single-ventricle-palliation-before-fontan/",
+    "label": "Single-ventricle palliation before Fontan",
+    "topic": "single-ventricle-palliation-before-fontan",
+    "kind": "topic"
+  },
+  {
+    "code": "C17",
+    "route": "/measurement-atlas/fontan-flow/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/congenital-residual-lesions/",
+    "label": "Residual lesions after intervention",
+    "topic": "congenital-residual-lesions",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/paediatric-quantification-methods/#p-measurement-z-score",
+    "label": "Quantification methods & indexing in children (BSA, z-scores) · Z score of a cardiac measurement",
+    "topic": "paediatric-quantification-methods",
+    "kind": "row"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/paediatric-reference-model-selection/",
+    "label": "Reference model selection and limited-access extensions",
+    "topic": "paediatric-reference-model-selection",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/lv-dimensions-and-z-scores/",
+    "label": "LV dimensions and z-scores",
+    "topic": "paediatric-normal-dimensions",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+    "label": "Cantinotti 2014 — chamber reference",
+    "topic": "cantinotti-2014-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/preterm-lv-reference/",
+    "label": "Preterm M-mode LV — Choudhry 2017",
+    "topic": "preterm-lv-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/detroit-2008-reference/",
+    "label": "Detroit 2008 — historical comparator",
+    "topic": "detroit-2008-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P01",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+    "label": "Cantinotti 2017 — valvar and arterial dimensions",
+    "topic": "italian-2017-valve-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P02",
+    "route": "/measurement-atlas/paed-mmode-lv/",
+    "href": "/paediatric-echocardiography/preterm-lv-reference/",
+    "label": "Preterm M-mode LV — Choudhry 2017",
+    "topic": "preterm-lv-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P02",
+    "route": "/measurement-atlas/paed-mmode-lv/",
+    "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+    "label": "Cantinotti 2014 — chamber reference",
+    "topic": "cantinotti-2014-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P02",
+    "route": "/measurement-atlas/paed-mmode-lv/",
+    "href": "/paediatric-echocardiography/lv-dimensions-and-z-scores/",
+    "label": "LV dimensions and z-scores",
+    "topic": "paediatric-normal-dimensions",
+    "kind": "topic"
+  },
+  {
+    "code": "P03",
+    "route": "/measurement-atlas/paed-max-wall/",
+    "href": "/paediatric-echocardiography/paediatric-cardiomyopathies/#p-lv-wall-thickness-z-score",
+    "label": "Paediatric cardiomyopathies (incl. HCM thresholds in children) · LV wall thickness z score",
+    "topic": "paediatric-cardiomyopathies",
+    "kind": "row"
+  },
+  {
+    "code": "P03",
+    "route": "/measurement-atlas/paed-max-wall/",
+    "href": "/paediatric-echocardiography/paediatric-quantification-methods/",
+    "label": "Quantification methods & indexing in children (BSA, z-scores)",
+    "topic": "paediatric-quantification-methods",
+    "kind": "topic"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "href": "/paediatric-echocardiography/preterm-valve-reference/",
+    "label": "Preterm valve annuli — birth weight",
+    "topic": "preterm-valve-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P04",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+    "label": "Cantinotti 2017 — valvar and arterial dimensions",
+    "topic": "italian-2017-valve-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "href": "/paediatric-echocardiography/preterm-valve-reference/",
+    "label": "Preterm valve annuli — birth weight",
+    "topic": "preterm-valve-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P05",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+    "label": "Cantinotti 2017 — valvar and arterial dimensions",
+    "topic": "italian-2017-valve-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P06",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "href": "/paediatric-echocardiography/paediatric-aortopathy/",
+    "label": "Aortic root, arch and inherited aortopathy",
+    "topic": "paediatric-aortopathy",
+    "kind": "topic"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P07",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "href": "/paediatric-echocardiography/preterm-arch-reference/",
+    "label": "Preterm aortic arch — correction record",
+    "topic": "preterm-arch-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P08",
+    "route": "/measurement-atlas/paed-pulmonary-arteries/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "href": "/paediatric-echocardiography/paediatric-coronary-dimensions/",
+    "label": "Coronary dimensions and origin",
+    "topic": "paediatric-coronary-dimensions",
+    "kind": "topic"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "href": "/paediatric-echocardiography/paediatric-kawasaki-disease/",
+    "label": "Kawasaki disease and coronary follow-up",
+    "topic": "paediatric-kawasaki-disease",
+    "kind": "topic"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P09",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "href": "/congenital-heart-disease-paediatric-and-adult/congenital-coronary-anomalies/",
+    "label": "Coronary anomalies, myocardial perfusion and fistulae",
+    "topic": "congenital-coronary-anomalies",
+    "kind": "topic"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+    "label": "PHN 2017 — 2D reference",
+    "topic": "phn-2017-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P10",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "href": "/paediatric-echocardiography/paediatric-ventricular-function/",
+    "label": "Ventricular systolic & diastolic function in children",
+    "topic": "paediatric-ventricular-function",
+    "kind": "topic"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "href": "/paediatric-echocardiography/paediatric-atrial-inflow-tdi/",
+    "label": "Atrial size, inflow and tissue Doppler",
+    "topic": "paediatric-atrial-inflow-tdi",
+    "kind": "topic"
+  },
+  {
+    "code": "P11",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+    "label": "Cantinotti 2014 — chamber reference",
+    "topic": "cantinotti-2014-paediatric-reference",
+    "kind": "topic"
+  },
+  {
+    "code": "P15",
+    "route": "/measurement-atlas/paed-tapse/",
+    "href": "/paediatric-echocardiography/paediatric-ventricular-function/",
+    "label": "Ventricular systolic & diastolic function in children",
+    "topic": "paediatric-ventricular-function",
+    "kind": "topic"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "href": "/paediatric-echocardiography/paediatric-platform-strain/",
+    "label": "Strain and RV function across ages and platforms",
+    "topic": "paediatric-platform-strain",
+    "kind": "topic"
+  },
+  {
+    "code": "P16",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "href": "/paediatric-echocardiography/paediatric-ventricular-function/",
+    "label": "Ventricular systolic & diastolic function in children",
+    "topic": "paediatric-ventricular-function",
+    "kind": "topic"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "id": "la-ap-diameter-2d-adult",
+  "code": "M15",
+  "title": "LA anteroposterior diameter",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "kind": "structure",
+  "art": [
+    {
+      "id": "la-ap-01e",
+      "frame": "01E",
+      "title": "PLAX · LA AP diameter · end-systole",
+      "vb": "-51 -4 1260 888",
+      "zoom": "252 126 918 642",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M746.00 389.17 L880.27 621.73M762.84 379.45 L729.16 398.89M897.10 612.01 L863.43 631.45\" fill=\"none\" stroke=\"#072437\" stroke-width=\"11.156\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M746.00 389.17 L880.27 621.73M762.84 379.45 L729.16 398.89M897.10 612.01 L863.43 631.45\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"6.156000000000001\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"876.34\" y=\"438.58\" width=\"133.32\" height=\"48.84\" rx=\"11.55\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"943.0\" y=\"474.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"33\" font-weight=\"650\" fill=\"#45F5DC\">LA AP</text></g>",
+      "note": "Use the leading edges of the posterior aortic wall and posterior LA wall. Keep the span perpendicular to the root at sinus level.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"298.52\" y=\"346.62\" width=\"86.95\" height=\"54.76\" rx=\"12.95\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"342.0\" y=\"386.58\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"37\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><rect x=\"738.14\" y=\"219.36\" width=\"81.72\" height=\"53.28\" rx=\"12.60\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"779.0\" y=\"258.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"36\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><rect x=\"819.52\" y=\"462.62\" width=\"86.95\" height=\"54.76\" rx=\"12.95\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"863.0\" y=\"502.58\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"37\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M490.00 344.00 L746.00 389.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M490.00 344.00 L746.00 389.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"746.00\" cy=\"389.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"411.85\" y=\"322.54\" width=\"156.31\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"490.0\" y=\"353.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Root wall</text><path d=\"M988.00 676.00 L880.27 621.73\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M988.00 676.00 L880.27 621.73\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"880.27\" cy=\"621.73\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"922.17\" y=\"654.54\" width=\"131.66\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"988.0\" y=\"685.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">LA wall</text></g>"
+    }
+  ],
+  "intro": "The anteroposterior diameter measures one axis of the left atrium at maximum size. Biplane volume better captures asymmetric enlargement.",
+  "acquire": [
+    [
+      "View",
+      "Align a true parasternal long-axis view through the sinuses and posterior LA wall."
+    ],
+    [
+      "Timing",
+      "Acquire the LA linear dimension at the end of ventricular systole, when the LA is largest. Keep the two-dimensional AP method distinct from M-mode and volume measurements."
+    ]
+  ],
+  "measure": [
+    "At the sinus level of the aortic root, measure across the atrial AP dimension with leading-edge convention, perpendicular to the aortic-root long axis and oriented to the posterior atrial wall. Use a true long-axis 2D plane."
+  ],
+  "checks": [
+    "The AP diameter reflects only one dimension. LA enlargement may be asymmetric. Dedicated biplane volume is preferred for routine chamber size assessment."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§9.2 and Table 11 pp.25–26",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§9.2, Table 11",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "§9.1 General Considerations for LA Size p.25 and §9.2/Table 11 p.26",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "e6a0ad5b64985470",
+  "panels": [],
+  "related": [],
+  "params": [
+    "la-diameter"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/la-ap-diameter-2d-adult/"
+}

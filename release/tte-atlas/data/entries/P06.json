@@ -1,0 +1,109 @@
+{
+  "id": "paed-aortic-root",
+  "title": "Paediatric root, STJ and ascending aorta",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference",
+    "paediatric-aortopathy"
+  ],
+  "tech": "2D — linear",
+  "intro": "The paediatric PHN series uses maximal systolic inner diameters. Keep the annular hinge line distinct from the arterial levels.",
+  "art": [
+    {
+      "frame": "23B",
+      "vb": "-75 85 1252 971",
+      "title": "Aortic annulus — PLAX",
+      "note": "Select maximal systolic opening. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M320.00 348.00 L320.00 538.00M338.00 348.00 L302.00 348.00M338.00 538.00 L302.00 538.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M320.00 348.00 L320.00 538.00M338.00 348.00 L302.00 348.00M338.00 538.00 L302.00 538.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"385.04\" y=\"435.88\" width=\"164.72\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"467.4\" y=\"467.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">AoV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M467.40 457.34 L289.10 389.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M467.40 457.34 L289.10 389.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"289.10\" cy=\"389.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M467.40 457.34 L325.36 575.61\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M467.40 457.34 L325.36 575.61\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"325.36\" cy=\"575.61\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"378.16\" y=\"437.36\" width=\"178.47\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"467.4\" y=\"466.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">AoV hinges</text></g>",
+      "zoom": "59 150 738 539",
+      "id": "view-1"
+    },
+    {
+      "frame": "23B",
+      "vb": "-75 85 1252 971",
+      "title": "PLAX — Sinuses",
+      "note": "Measure at the widest sinus level.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M396.00 312.59 L396.00 575.23M414.00 312.59 L378.00 312.59M414.00 575.23 L378.00 575.23\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M396.00 312.59 L396.00 575.23M414.00 312.59 L378.00 312.59M414.00 575.23 L378.00 575.23\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"463.86\" y=\"413.31\" width=\"145.00\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"536.36\" y=\"444.63\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">Sinuses</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"148.45\" y=\"579.27\" width=\"100.17\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"198.53\" y=\"608.43\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><rect x=\"710.94\" y=\"387.18\" width=\"102.60\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"762.24\" y=\"416.34\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Aorta</text><path d=\"M456.01 713.21 L407.06 597.66\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M456.01 713.21 L407.06 597.66\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"407.06\" cy=\"597.66\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"388.51\" y=\"693.23\" width=\"135.00\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"456.01\" y=\"722.39\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Sinuses</text></g>",
+      "zoom": "62 111 1016 631",
+      "id": "view-2"
+    },
+    {
+      "frame": "23B",
+      "vb": "-75 85 1252 971",
+      "title": "PLAX — STJ",
+      "note": "Find the transition between the sinus bulge and tubular ascending vessel.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M488.00 321.00 L489.00 554.00M506.00 320.92 L470.00 321.08M507.00 553.92 L471.00 554.08\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M488.00 321.00 L489.00 554.00M506.00 320.92 L470.00 321.08M507.00 553.92 L471.00 554.08\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"555.25\" y=\"401.09\" width=\"87.87\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"599.18\" y=\"432.41\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">STJ</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"148.45\" y=\"579.27\" width=\"100.17\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"198.53\" y=\"608.43\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><rect x=\"710.94\" y=\"387.18\" width=\"102.60\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"762.24\" y=\"416.34\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Aorta</text><path d=\"M456.01 713.21 L494.30 559.07\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M456.01 713.21 L494.30 559.07\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"494.30\" cy=\"559.07\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"415.11\" y=\"693.23\" width=\"81.81\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"456.01\" y=\"722.39\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">STJ</text></g>",
+      "zoom": "62 111 1016 631",
+      "id": "view-3"
+    },
+    {
+      "frame": "23B",
+      "vb": "-75 85 1252 971",
+      "title": "PLAX — Ascending",
+      "note": "This schematic shows the tubular span. Confirm the right PA crossing in the live sweep before assigning the PHN AAO row.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M840.85 339.75 L807.51 568.07M858.66 342.35 L823.04 337.15M825.32 570.67 L789.70 565.47\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M840.85 339.75 L807.51 568.07M858.66 342.35 L823.04 337.15M825.32 570.67 L789.70 565.47\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"518.50\" y=\"401.34\" width=\"179.80\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"608.4\" y=\"432.66\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">Ascending</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"148.45\" y=\"579.27\" width=\"100.17\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"198.53\" y=\"608.43\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">LVOT</text><rect x=\"710.94\" y=\"387.18\" width=\"102.60\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"762.24\" y=\"416.34\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Aorta</text><path d=\"M456.01 713.21 L809.65 512.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M456.01 713.21 L809.65 512.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"809.65\" cy=\"512.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"372.31\" y=\"693.23\" width=\"167.40\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"456.01\" y=\"722.39\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">Ascending</text></g>",
+      "zoom": "62 111 1016 631",
+      "id": "view-4"
+    }
+  ],
+  "acquire": [
+    [
+      "PLAX",
+      "Align the LV outflow, root and tubular ascending aorta in long axis. Sweep higher to verify the right pulmonary artery crossing."
+    ],
+    [
+      "Phase",
+      "Review the full cycle and select maximal systolic expansion at the measured level."
+    ]
+  ],
+  "measure": [
+    "Record the annulus at leaflet insertion. Then measure inner edge to inner edge across the widest sinuses, the sinotubular junction and the ascending aorta at the right PA level.",
+    "Keep each caliper perpendicular to its own local axis. Retain the PHN raw measurements in cm, actual body size, model identity and age."
+  ],
+  "checks": [
+    "The reference artwork lacks a visible RPA crossing. The ascending example demonstrates orientation only until the landmark is confirmed.",
+    "Do not combine adult leading-edge diastolic measurements with these systolic values. Verify age and syndrome-specific guidance before interpreting aortic size."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "ASE paediatric quantification 2010",
+      "url": "https://doi.org/10.1016/j.echo.2010.03.019",
+      "locator": "Table 7 and Figs 14–16 — Aortic, coronary and pulmonary measurements"
+    },
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Figure 31 — Aortic annulus"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P06",
+  "formula": "",
+  "panels": [],
+  "revision": "dcd93aefd29b59c6",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/paediatric-aortopathy/",
+      "label": "Aortic root, arch and inherited aortopathy",
+      "topic": "paediatric-aortopathy",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-aortic-root/"
+}

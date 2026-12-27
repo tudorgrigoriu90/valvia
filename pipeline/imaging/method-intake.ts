@@ -1,6 +1,7 @@
+import { privateInput, privateOutput } from '../paths/private-stage';
 /** Build a private method authoring queue from the exact handoff, legacy records and reference inventory. */
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import type { ImagingMethodV2, Hold, Fact } from '../../schema/generated/imaging-method-v2';
 import { getContent } from '../../site/lib/content';
 import { measurementLinks } from '../../site/lib/measurement-links';
@@ -62,7 +63,7 @@ export function methodIntake(
     acquisitions?: AcquisitionNote[];
   },
 ) {
-  const brief = readFileSync(briefPath);
+  const brief = readFileSync(privateInput(briefPath));
   if (createHash('sha256').update(brief).digest('hex') !== expected) throw new Error('Unexpected handoff revision');
   const { bundle } = getContent();
   const join = measurementLinks();
@@ -1495,14 +1496,16 @@ if (process.argv[2]) {
     readFileSync('.valvia-reports/private-imaging/artwork/manifest.json', 'utf8'),
   ) as ImagingManifest;
   const checked = process.argv[3]
-    ? (JSON.parse(readFileSync(process.argv[3], 'utf8')) as {
+    ? (JSON.parse(readFileSync(privateInput(process.argv[3]), 'utf8')) as {
         fields: Record<string, Fact[]>;
         acquisitions?: AcquisitionNote[];
       })
     : undefined;
   const result = methodIntake(process.argv[2], manifest, checked);
-  mkdirSync('.valvia-reports/private-imaging', { recursive: true });
-  writeFileSync('.valvia-reports/private-imaging/method-authoring.json', JSON.stringify(result, null, 2) + '\n');
+  writeFileSync(
+    privateOutput('.valvia-reports/private-imaging/method-authoring.json'),
+    JSON.stringify(result, null, 2) + '\n',
+  );
   process.stdout.write(
     JSON.stringify({
       methods: result.methods.length,

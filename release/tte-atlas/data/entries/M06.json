@@ -1,0 +1,45 @@
+{
+  "id": "mitral-e-a-adult",
+  "code": "M06",
+  "title": "Mitral inflow · E/A",
+  "population": "Adult TTE",
+  "tech": "PW",
+  "template": "inflow",
+  "extra": [
+    "For T(E−e′) timing, measure from ECG R peak to onset of a distinct transmitral E wave, not peak. Use matched R-R intervals."
+  ],
+  "sources": [
+    {
+      "title": "ASE diastolic function & HFpEF 2025",
+      "edition": "2025",
+      "locator": "Table 3, transmitral inflow, journal page 541 (PDF page 5)",
+      "url": "https://doi.org/10.1016/j.echo.2025.03.011"
+    },
+    {
+      "title": "ASE diastolic function & HFpEF 2025",
+      "edition": "2025",
+      "locator": "Table 3 p. 541",
+      "url": "https://doi.org/10.1016/j.echo.2025.03.011"
+    },
+    {
+      "title": "ASE diastolic function & HFpEF 2025",
+      "edition": "2025",
+      "locator": "Table 3, p.545",
+      "url": "https://doi.org/10.1016/j.echo.2025.03.011"
+    }
+  ],
+  "revision": "2f65b10cce0e787e",
+  "panels": [],
+  "related": [],
+  "params": [
+    "mitral-e-deceleration-time",
+    "mitral-e-a-ratio",
+    "mitral-a-velocity",
+    "mitral-e-velocity"
+  ],
+  "references": [],
+  "route": "/measurement-atlas/mitral-e-a-adult/",
+  "templateFrames": [
+    "09D"
+  ]
+}

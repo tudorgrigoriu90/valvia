@@ -1,0 +1,3907 @@
+[
+  {
+    "code": "M01",
+    "id": "lvedd-2d-plax-adult",
+    "title": "LV end-diastolic diameter",
+    "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "2bc088baccc1d976",
+    "params": [
+      "lvedd"
+    ],
+    "aliases": [
+      "lvedd",
+      "LV end-diastolic diameter",
+      "LVEDD"
+    ]
+  },
+  {
+    "code": "M02",
+    "id": "aortic-dimensions-adult",
+    "title": "Aortic root and ascending aorta",
+    "route": "/measurement-atlas/aortic-dimensions-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "5aa0ee309d04b018",
+    "params": [
+      "aortic-root-diameter",
+      "ascending-aorta-diameter"
+    ],
+    "aliases": [
+      "aortic-root-diameter",
+      "Aortic root diameter at the sinuses of Valsalva",
+      "ascending-aorta-diameter",
+      "Ascending aorta diameter"
+    ]
+  },
+  {
+    "code": "M03",
+    "id": "lavi-biplane-adult",
+    "title": "Biplane LA volume index",
+    "route": "/measurement-atlas/lavi-biplane-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "151c9fdc9393b575",
+    "params": [
+      "la-volume-index"
+    ],
+    "aliases": [
+      "la-volume-index",
+      "Maximum LA volume indexed to BSA",
+      "LAVi"
+    ]
+  },
+  {
+    "code": "M04",
+    "id": "rv-fac-adult",
+    "title": "RV fractional area change",
+    "route": "/measurement-atlas/rv-fac-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "cca927e4dd1c8b7c",
+    "params": [
+      "rv-eda",
+      "rv-esa",
+      "rv-fractional-area-change"
+    ],
+    "aliases": [
+      "rv-eda",
+      "RV end-diastolic area",
+      "RV EDA",
+      "rv-esa",
+      "RV end-systolic area",
+      "RV ESA",
+      "rv-fractional-area-change",
+      "RV fractional area change",
+      "FAC"
+    ]
+  },
+  {
+    "code": "M05",
+    "id": "tapse-mmode-adult",
+    "title": "TAPSE · M-mode",
+    "route": "/measurement-atlas/tapse-mmode-adult/",
+    "tech": "M-mode",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b2761258b2f7ed02",
+    "params": [
+      "tapse"
+    ],
+    "aliases": [
+      "tapse",
+      "Tricuspid annular plane systolic excursion",
+      "TAPSE"
+    ]
+  },
+  {
+    "code": "M06",
+    "id": "mitral-e-a-adult",
+    "title": "Mitral inflow · E/A",
+    "route": "/measurement-atlas/mitral-e-a-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "2f65b10cce0e787e",
+    "params": [
+      "mitral-e-deceleration-time",
+      "mitral-e-a-ratio",
+      "mitral-a-velocity",
+      "mitral-e-velocity"
+    ],
+    "aliases": [
+      "mitral-e-deceleration-time",
+      "Mitral E-wave deceleration time",
+      "DT",
+      "mitral-e-a-ratio",
+      "Mitral E/A ratio",
+      "E/A",
+      "mitral-a-velocity",
+      "Mitral inflow A-wave peak velocity",
+      "A velocity",
+      "mitral-e-velocity",
+      "Mitral inflow E-wave peak velocity",
+      "E velocity"
+    ]
+  },
+  {
+    "code": "M07",
+    "id": "mitral-annular-e-prime-adult",
+    "title": "Mitral annular e′",
+    "route": "/measurement-atlas/mitral-annular-e-prime-adult/",
+    "tech": "TDI",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "c56b2ad09393e296",
+    "params": [
+      "e-prime-lateral",
+      "mitral-annular-e-prime",
+      "e-prime-septal"
+    ],
+    "aliases": [
+      "e-prime-lateral",
+      "Lateral mitral annular e′ velocity",
+      "Lateral e′",
+      "mitral-annular-e-prime",
+      "Mitral annular e′ velocity",
+      "e′",
+      "e-prime-septal",
+      "Septal mitral annular e′ velocity",
+      "Septal e′"
+    ]
+  },
+  {
+    "code": "M08",
+    "id": "lvesd-2d-plax-adult",
+    "title": "LV end-systolic diameter",
+    "route": "/measurement-atlas/lvesd-2d-plax-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "70f31efd265fc2be",
+    "params": [
+      "lvesd"
+    ],
+    "aliases": [
+      "lvesd",
+      "LV end-systolic diameter",
+      "LVESD"
+    ]
+  },
+  {
+    "code": "M09",
+    "id": "lv-wall-thickness-2d-plax-adult",
+    "title": "LV septal and posterior wall thickness",
+    "route": "/measurement-atlas/lv-wall-thickness-2d-plax-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "e1d7ab1d64686a75",
+    "params": [
+      "septal-wall-thickness",
+      "lv-mass",
+      "posterior-wall-thickness",
+      "relative-wall-thickness"
+    ],
+    "aliases": [
+      "septal-wall-thickness",
+      "Interventricular septal thickness",
+      "IVSd",
+      "lv-mass",
+      "LV mass",
+      "posterior-wall-thickness",
+      "Posterior wall thickness",
+      "PWd",
+      "relative-wall-thickness",
+      "Relative wall thickness",
+      "RWT"
+    ]
+  },
+  {
+    "code": "M10",
+    "id": "lv-volumes-biplane-adult",
+    "title": "Biplane LV volumes and ejection fraction",
+    "route": "/measurement-atlas/lv-volumes-biplane-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "87040f1d6cb85273",
+    "params": [
+      "lvef",
+      "lv-edv",
+      "lv-esv"
+    ],
+    "aliases": [
+      "lvef",
+      "LV ejection fraction",
+      "LVEF",
+      "lv-edv",
+      "LV end-diastolic volume",
+      "LV EDV",
+      "lv-esv",
+      "LV end-systolic volume",
+      "LV ESV"
+    ]
+  },
+  {
+    "code": "M11",
+    "id": "rv-linear-dimensions-adult",
+    "title": "RV linear dimensions",
+    "route": "/measurement-atlas/rv-linear-dimensions-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b29490435540a88c",
+    "params": [
+      "rv-basal-diameter",
+      "rv-longitudinal-diameter",
+      "rv-mid-diameter"
+    ],
+    "aliases": [
+      "rv-basal-diameter",
+      "RV basal diameter",
+      "RVD1",
+      "rv-longitudinal-diameter",
+      "RV longitudinal diameter",
+      "RVD3",
+      "rv-mid-diameter",
+      "RV mid diameter",
+      "RVD2"
+    ]
+  },
+  {
+    "code": "M12",
+    "id": "ra-size-2d-adult",
+    "title": "Right atrial dimensions, area and volume",
+    "route": "/measurement-atlas/ra-size-2d-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "c781331be35f0b60",
+    "params": [
+      "ra-area",
+      "ra-major-dimension",
+      "ra-minor-dimension",
+      "ra-volume-index-area-length",
+      "ra-volume-index-disks"
+    ],
+    "aliases": [
+      "ra-area",
+      "RA area",
+      "ra-major-dimension",
+      "RA major-axis dimension",
+      "RA major",
+      "ra-minor-dimension",
+      "RA minor-axis dimension",
+      "RA minor",
+      "ra-volume-index-area-length",
+      "RA volume index (area-length method)",
+      "RAVi (area-length)",
+      "ra-volume-index-disks",
+      "RA volume index (method of disks)",
+      "RAVi (disks)"
+    ]
+  },
+  {
+    "code": "M13",
+    "id": "lv-eccentricity-2d-adult",
+    "title": "LV eccentricity index",
+    "route": "/measurement-atlas/lv-eccentricity-2d-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "2e66f8aa0d37d6f8",
+    "params": [
+      "lv-eccentricity-index"
+    ],
+    "aliases": [
+      "lv-eccentricity-index",
+      "LV eccentricity index",
+      "LVEI"
+    ]
+  },
+  {
+    "code": "M14",
+    "id": "lv-linear-2d-psax-paediatric",
+    "title": "Paediatric LV dimensions · short axis",
+    "route": "/measurement-atlas/lv-linear-2d-psax-paediatric/",
+    "tech": "2D",
+    "population": "Paediatric TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "221dd6294108ef9c",
+    "params": [
+      "septal-wall-thickness",
+      "lvedd",
+      "lvesd",
+      "posterior-wall-thickness"
+    ],
+    "aliases": [
+      "septal-wall-thickness",
+      "Interventricular septal thickness",
+      "IVSd",
+      "lvedd",
+      "LV end-diastolic diameter",
+      "LVEDD",
+      "lvesd",
+      "LV end-systolic diameter",
+      "LVESD",
+      "posterior-wall-thickness",
+      "Posterior wall thickness",
+      "PWd"
+    ]
+  },
+  {
+    "code": "M15",
+    "id": "la-ap-diameter-2d-adult",
+    "title": "LA anteroposterior diameter",
+    "route": "/measurement-atlas/la-ap-diameter-2d-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "e6a0ad5b64985470",
+    "params": [
+      "la-diameter"
+    ],
+    "aliases": [
+      "la-diameter",
+      "LA anteroposterior diameter",
+      "LA diameter"
+    ]
+  },
+  {
+    "code": "M16",
+    "id": "tricuspid-annulus-2d-adult",
+    "title": "Tricuspid annular diameter and index",
+    "route": "/measurement-atlas/tricuspid-annulus-2d-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "e7df999134f923d3",
+    "params": [
+      "tricuspid-annulus-index",
+      "tricuspid-annulus-diameter"
+    ],
+    "aliases": [
+      "tricuspid-annulus-index",
+      "Tricuspid annulus diameter index",
+      "TA index",
+      "tricuspid-annulus-diameter",
+      "Tricuspid valve annulus diameter"
+    ]
+  },
+  {
+    "code": "M17",
+    "id": "rv-lv-basal-diameter-adult",
+    "title": "RV/LV basal diameter ratio",
+    "route": "/measurement-atlas/rv-lv-basal-diameter-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "205b6e6715283b42",
+    "params": [
+      "rv-lv-ratio",
+      "rv-lv-basal-ratio"
+    ],
+    "aliases": [
+      "rv-lv-ratio",
+      "RV to LV basal diameter ratio",
+      "RV/LV",
+      "rv-lv-basal-ratio",
+      "RV/LV basal diameter or area ratio",
+      "RV/LV ratio"
+    ]
+  },
+  {
+    "code": "M18",
+    "id": "rvot-plax-2d-adult",
+    "title": "Proximal RVOT diameter · PLAX",
+    "route": "/measurement-atlas/rvot-plax-2d-adult/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "2397f186b317ba0f",
+    "params": [
+      "rvot-plax-diameter"
+    ],
+    "aliases": [
+      "rvot-plax-diameter",
+      "RVOT diameter (parasternal long-axis)",
+      "RVOT PLAX"
+    ]
+  },
+  {
+    "code": "M19",
+    "id": "rv-s-prime-tdi-adult",
+    "title": "Tricuspid annular S′",
+    "route": "/measurement-atlas/rv-s-prime-tdi-adult/",
+    "tech": "TDI",
+    "population": "Adult TTE",
+    "group": "Core measurements",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "6195142699caa635",
+    "params": [
+      "tricuspid-annular-s-prime"
+    ],
+    "aliases": [
+      "tricuspid-annular-s-prime",
+      "Tricuspid lateral annular systolic velocity",
+      "RV S′"
+    ]
+  },
+  {
+    "code": "S01",
+    "id": "pulmonary-venous-flow-adult",
+    "title": "Pulmonary venous flow",
+    "route": "/measurement-atlas/analysis/pulmonary-venous-flow-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b5f1380d11d28059",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "S02",
+    "id": "lvot-vti-adult",
+    "title": "LVOT velocity–time integral",
+    "route": "/measurement-atlas/analysis/lvot-vti-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "8cdaf83494154564",
+    "params": [
+      "lvot-vti"
+    ],
+    "aliases": [
+      "lvot-vti",
+      "LVOT velocity-time integral",
+      "LVOT VTI"
+    ]
+  },
+  {
+    "code": "S03",
+    "id": "av-vmax-adult",
+    "title": "Native aortic velocity and gradients",
+    "route": "/measurement-atlas/analysis/av-vmax-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "586cb3f39a0eb419",
+    "params": [
+      "aortic-mean-gradient",
+      "aortic-peak-gradient",
+      "av-peak-velocity"
+    ],
+    "aliases": [
+      "aortic-mean-gradient",
+      "Aortic valve mean gradient",
+      "MG",
+      "aortic-peak-gradient",
+      "Aortic valve peak gradient",
+      "PG",
+      "av-peak-velocity",
+      "Aortic valve peak velocity",
+      "Vmax"
+    ]
+  },
+  {
+    "code": "S04",
+    "id": "tr-vmax-adult",
+    "title": "TR peak velocity",
+    "route": "/measurement-atlas/analysis/tr-vmax-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "fa394c01f72429a4",
+    "params": [
+      "tr-velocity"
+    ],
+    "aliases": [
+      "tr-velocity",
+      "Peak tricuspid regurgitant velocity",
+      "TRV"
+    ]
+  },
+  {
+    "code": "S05",
+    "id": "hcm-lvot-gradient-adult",
+    "title": "Dynamic LVOT obstruction · HCM",
+    "route": "/measurement-atlas/analysis/hcm-lvot-gradient-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "8b58070cd738247c",
+    "params": [
+      "lvot-peak-gradient"
+    ],
+    "aliases": [
+      "lvot-peak-gradient",
+      "LVOT peak instantaneous gradient",
+      "LVOT gradient"
+    ]
+  },
+  {
+    "code": "S06",
+    "id": "hcm-midventricular-gradient-adult",
+    "title": "Midventricular obstruction · HCM",
+    "route": "/measurement-atlas/analysis/hcm-midventricular-gradient-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "d9e751b71e1f1202",
+    "params": [
+      "midventricular-gradient"
+    ],
+    "aliases": [
+      "midventricular-gradient",
+      "Midventricular systolic pressure gradient",
+      "Midventricular systolic gradient"
+    ]
+  },
+  {
+    "code": "S07",
+    "id": "native-tr-cw-quant-adult",
+    "title": "TR velocity–time integral",
+    "route": "/measurement-atlas/analysis/native-tr-cw-quant-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "4277ffe377ee6079",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "S08",
+    "id": "native-ar-descending-pw-adult",
+    "title": "Descending aortic flow reversal · AR",
+    "route": "/measurement-atlas/analysis/native-ar-descending-pw-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "e59d5daa66e3dd51",
+    "params": [
+      "descending-aorta-end-diastolic-reversal-velocity"
+    ],
+    "aliases": [
+      "descending-aorta-end-diastolic-reversal-velocity",
+      "End-diastolic flow reversal velocity in the descending aorta"
+    ]
+  },
+  {
+    "code": "S09",
+    "id": "lv-ivrt-cw-adult",
+    "title": "LV isovolumic relaxation time",
+    "route": "/measurement-atlas/analysis/lv-ivrt-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "811c53c560c910fc",
+    "params": [
+      "ivrt"
+    ],
+    "aliases": [
+      "ivrt",
+      "Isovolumic relaxation time",
+      "IVRT"
+    ]
+  },
+  {
+    "code": "S10",
+    "id": "rv-mpi-tdi-adult",
+    "title": "RV myocardial performance index",
+    "route": "/measurement-atlas/analysis/rv-mpi-tdi-adult/",
+    "tech": "TDI",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "fd15646475d0e319",
+    "params": [
+      "rv-mpi",
+      "rv-mpi-tissue-doppler"
+    ],
+    "aliases": [
+      "rv-mpi",
+      "RV myocardial performance index",
+      "RV MPI",
+      "rv-mpi-tissue-doppler",
+      "RV myocardial performance index (tissue Doppler)",
+      "RV MPI (TDI)"
+    ]
+  },
+  {
+    "code": "S11",
+    "id": "tricuspid-inflow-pw-adult",
+    "title": "Tricuspid inflow · E/A",
+    "route": "/measurement-atlas/analysis/tricuspid-inflow-pw-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "63d22991eebb77eb",
+    "params": [
+      "tricuspid-e-velocity"
+    ],
+    "aliases": [
+      "tricuspid-e-velocity",
+      "Tricuspid inflow E-wave peak velocity",
+      "Tricuspid E"
+    ]
+  },
+  {
+    "code": "S12",
+    "id": "rvot-pw-adult",
+    "title": "RVOT acceleration time, VTI and ejection time",
+    "route": "/measurement-atlas/analysis/rvot-pw-adult/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "477d86e1a4df10d0",
+    "params": [
+      "rvot-acceleration-time"
+    ],
+    "aliases": [
+      "rvot-acceleration-time",
+      "RVOT acceleration time",
+      "RVOT AccT"
+    ]
+  },
+  {
+    "code": "S13",
+    "id": "lv-gls-ste-adult",
+    "title": "LV global longitudinal strain",
+    "route": "/measurement-atlas/analysis/lv-gls-ste-adult/",
+    "tech": "strain",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "5130275885ad1e1b",
+    "params": [
+      "lv-gls"
+    ],
+    "aliases": [
+      "lv-gls",
+      "LV global longitudinal strain",
+      "LV GLS"
+    ]
+  },
+  {
+    "code": "S14",
+    "id": "la-strain-rr-adult",
+    "title": "LA reservoir strain · QRS reference",
+    "route": "/measurement-atlas/analysis/la-strain-rr-adult/",
+    "tech": "strain",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "48ca091afe3cd087",
+    "params": [
+      "la-reservoir-strain"
+    ],
+    "aliases": [
+      "la-reservoir-strain",
+      "LA reservoir strain",
+      "LARS"
+    ]
+  },
+  {
+    "code": "S15",
+    "id": "rheumatic-ms-cw-adult",
+    "title": "Rheumatic mitral stenosis",
+    "route": "/measurement-atlas/analysis/rheumatic-ms-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b33113a9d28ef677",
+    "params": [
+      "mitral-mean-gradient",
+      "pressure-half-time"
+    ],
+    "aliases": [
+      "mitral-mean-gradient",
+      "Mitral mean gradient",
+      "Mitral MG",
+      "pressure-half-time",
+      "Pressure half-time",
+      "PHT"
+    ]
+  },
+  {
+    "code": "S16",
+    "id": "native-ts-cw-adult",
+    "title": "Tricuspid stenosis",
+    "route": "/measurement-atlas/analysis/native-ts-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b5dee6f358b8ee05",
+    "params": [
+      "tricuspid-inflow-vti",
+      "tricuspid-mean-gradient"
+    ],
+    "aliases": [
+      "tricuspid-inflow-vti",
+      "Tricuspid inflow velocity-time integral",
+      "TV inflow VTI",
+      "tricuspid-mean-gradient",
+      "Tricuspid valve mean gradient",
+      "TV MG"
+    ]
+  },
+  {
+    "code": "S17",
+    "id": "native-ps-cw-adult",
+    "title": "Pulmonary valve stenosis",
+    "route": "/measurement-atlas/analysis/native-ps-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "3bfde640e5e62414",
+    "params": [
+      "pulmonary-peak-gradient",
+      "pulmonary-peak-velocity"
+    ],
+    "aliases": [
+      "pulmonary-peak-gradient",
+      "Pulmonary valve peak gradient",
+      "PV peak gradient",
+      "pulmonary-peak-velocity",
+      "Pulmonary valve peak velocity",
+      "PV Vmax"
+    ]
+  },
+  {
+    "code": "S18",
+    "id": "prosthetic-av-cw-adult",
+    "title": "Aortic prosthesis · gradients and timing",
+    "route": "/measurement-atlas/analysis/prosthetic-av-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "ca1c4bfca6b20a0b",
+    "params": [
+      "at-et-ratio",
+      "prosthetic-acceleration-time"
+    ],
+    "aliases": [
+      "at-et-ratio",
+      "Acceleration time / LV ejection time",
+      "AT/ET",
+      "prosthetic-acceleration-time",
+      "Acceleration time of the prosthetic aortic jet",
+      "AT"
+    ]
+  },
+  {
+    "code": "S19",
+    "id": "prosthetic-mv-cw-adult",
+    "title": "Mitral prosthesis · inflow",
+    "route": "/measurement-atlas/analysis/prosthetic-mv-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b4cf3a13f07083f6",
+    "params": [
+      "mitral-peak-velocity",
+      "mitral-mean-gradient"
+    ],
+    "aliases": [
+      "mitral-peak-velocity",
+      "Mitral (prosthetic) peak early velocity",
+      "Mitral Vmax",
+      "mitral-mean-gradient",
+      "Mitral mean gradient",
+      "Mitral MG"
+    ]
+  },
+  {
+    "code": "S20",
+    "id": "prosthetic-tv-cw-adult",
+    "title": "Tricuspid prosthesis · inflow",
+    "route": "/measurement-atlas/analysis/prosthetic-tv-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "72c1a0857bb61342",
+    "params": [
+      "tricuspid-e-velocity",
+      "tricuspid-mean-gradient",
+      "prosthetic-tricuspid-vti"
+    ],
+    "aliases": [
+      "tricuspid-e-velocity",
+      "Tricuspid inflow E-wave peak velocity",
+      "Tricuspid E",
+      "tricuspid-mean-gradient",
+      "Tricuspid valve mean gradient",
+      "TV MG",
+      "prosthetic-tricuspid-vti",
+      "Velocity-time integral of the tricuspid prosthesis",
+      "VTI TVP"
+    ]
+  },
+  {
+    "code": "S21",
+    "id": "prosthetic-pv-cw-adult",
+    "title": "Pulmonary prosthesis · velocity and gradient",
+    "route": "/measurement-atlas/analysis/prosthetic-pv-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "35c11793954c2a0f",
+    "params": [
+      "pulmonary-mean-gradient",
+      "pulmonary-peak-velocity"
+    ],
+    "aliases": [
+      "pulmonary-mean-gradient",
+      "Pulmonary valve mean gradient",
+      "PV MG",
+      "pulmonary-peak-velocity",
+      "Pulmonary valve peak velocity",
+      "PV Vmax"
+    ]
+  },
+  {
+    "code": "S22",
+    "id": "native-mr-cw-adult",
+    "title": "Mitral regurgitation · CW",
+    "route": "/measurement-atlas/analysis/native-mr-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "38fed192194fc442",
+    "params": [
+      "mr-peak-velocity"
+    ],
+    "aliases": [
+      "mr-peak-velocity",
+      "Peak mitral regurgitant jet velocity (CW Doppler)"
+    ]
+  },
+  {
+    "code": "S23",
+    "id": "native-ar-cw-adult",
+    "title": "Aortic regurgitation · CW",
+    "route": "/measurement-atlas/analysis/native-ar-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "4e4495fe3fb4763f",
+    "params": [
+      "ar-peak-velocity",
+      "pressure-half-time"
+    ],
+    "aliases": [
+      "ar-peak-velocity",
+      "Peak aortic regurgitant jet velocity (CW Doppler)",
+      "pressure-half-time",
+      "Pressure half-time",
+      "PHT"
+    ]
+  },
+  {
+    "code": "S24",
+    "id": "native-pr-cw-adult",
+    "title": "Pulmonary regurgitation · CW",
+    "route": "/measurement-atlas/analysis/native-pr-cw-adult/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Signal analysis",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "replace",
+    "revision": "b34fed9c60342d24",
+    "params": [
+      "pr-early-diastolic-velocity",
+      "pr-end-diastolic-velocity"
+    ],
+    "aliases": [
+      "pr-early-diastolic-velocity",
+      "Early diastolic pulmonary regurgitation velocity",
+      "PR early diastolic velocity",
+      "pr-end-diastolic-velocity",
+      "End-diastolic pulmonary regurgitant velocity"
+    ]
+  },
+  {
+    "code": "D01",
+    "id": "flow-propagation",
+    "title": "Colour M-mode propagation velocity and E/Vp",
+    "route": "/measurement-atlas/flow-propagation/",
+    "tech": "Colour M-mode + PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a8facc766f4e41f6",
+    "params": [
+      "flow-propagation-velocity",
+      "e-vp-ratio"
+    ],
+    "aliases": [
+      "flow-propagation-velocity",
+      "Colour M-mode flow propagation velocity",
+      "Vp",
+      "e-vp-ratio",
+      "Mitral E to colour M-mode flow propagation velocity ratio",
+      "E/Vp"
+    ]
+  },
+  {
+    "code": "D02",
+    "id": "pulmonary-vein-timing",
+    "title": "Pulmonary venous D deceleration and systolic filling fraction",
+    "route": "/measurement-atlas/pulmonary-vein-timing/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "64a07fcd0e7c686d",
+    "params": [
+      "pulmonary-vein-d-deceleration-time",
+      "pulmonary-vein-systolic-filling-fraction"
+    ],
+    "aliases": [
+      "pulmonary-vein-d-deceleration-time",
+      "Deceleration time of pulmonary venous diastolic velocity",
+      "pulmonary-vein-systolic-filling-fraction",
+      "Pulmonary vein systolic filling fraction"
+    ]
+  },
+  {
+    "code": "D03",
+    "id": "ar-minus-a",
+    "title": "Pulmonary venous Ar minus mitral A duration",
+    "route": "/measurement-atlas/ar-minus-a/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "daaffd7bfc7e9ec4",
+    "params": [
+      "ar-a-duration"
+    ],
+    "aliases": [
+      "ar-a-duration",
+      "Pulmonary vein Ar duration minus mitral A duration",
+      "Ar–A"
+    ]
+  },
+  {
+    "code": "D04",
+    "id": "mitral-e-acceleration",
+    "title": "Mitral E peak acceleration in AF",
+    "route": "/measurement-atlas/mitral-e-acceleration/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "d9b6d8045eda285a",
+    "params": [
+      "mitral-e-acceleration-rate"
+    ],
+    "aliases": [
+      "mitral-e-acceleration-rate",
+      "Peak acceleration rate of mitral E velocity"
+    ]
+  },
+  {
+    "code": "D05",
+    "id": "lateral-mitral-s",
+    "title": "Lateral mitral annular s′",
+    "route": "/measurement-atlas/lateral-mitral-s/",
+    "tech": "TDI",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "6ca6cf25e1260006",
+    "params": [
+      "mitral-annular-s-prime-lateral"
+    ],
+    "aliases": [
+      "mitral-annular-s-prime-lateral",
+      "Lateral mitral annular systolic velocity",
+      "Lateral s′"
+    ]
+  },
+  {
+    "code": "D06",
+    "id": "e-e-prime",
+    "title": "Septal, lateral and average E/e′",
+    "route": "/measurement-atlas/e-e-prime/",
+    "tech": "PW + TDI",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "61996685bc160105",
+    "params": [
+      "e-over-e-prime-average",
+      "e-over-e-prime-septal",
+      "e-over-e-prime-lateral",
+      "e-prime-average"
+    ],
+    "aliases": [
+      "e-over-e-prime-average",
+      "E/e′ ratio (average)",
+      "Average E/e′",
+      "e-over-e-prime-septal",
+      "E/e′ ratio (septal)",
+      "Septal E/e′",
+      "e-over-e-prime-lateral",
+      "E/e′ ratio (lateral)",
+      "Lateral E/e′",
+      "e-prime-average",
+      "Average mitral annular e′ velocity",
+      "Average e′"
+    ]
+  },
+  {
+    "code": "D07",
+    "id": "ivrt-te-e",
+    "title": "Mitral E–e′ onset delay and IVRT ratio",
+    "route": "/measurement-atlas/ivrt-te-e/",
+    "tech": "PW + TDI + CW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ca3fb9b2a09efa2d",
+    "params": [
+      "ivrt-te-e-prime-ratio"
+    ],
+    "aliases": [
+      "ivrt-te-e-prime-ratio",
+      "IVRT to T(E–e′) ratio",
+      "IVRT/TE-e′"
+    ]
+  },
+  {
+    "code": "D08",
+    "id": "e-srivr",
+    "title": "Mitral E to isovolumic relaxation strain rate",
+    "route": "/measurement-atlas/e-srivr/",
+    "tech": "Speckle tracking + PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "95425fd5303e6381",
+    "params": [
+      "e-srivr-ratio"
+    ],
+    "aliases": [
+      "e-srivr-ratio",
+      "Mitral E velocity to isovolumic relaxation strain rate ratio",
+      "E/SRIVR"
+    ]
+  },
+  {
+    "code": "D09",
+    "id": "mitral-e-respiration",
+    "title": "Mitral E respiratory variation",
+    "route": "/measurement-atlas/mitral-e-respiration/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "964a0043d8f83c4e",
+    "params": [
+      "mitral-e-respiratory-variation"
+    ],
+    "aliases": [
+      "mitral-e-respiratory-variation",
+      "Respiratory variation in mitral E velocity",
+      "Mitral E variation"
+    ]
+  },
+  {
+    "code": "D10",
+    "id": "tricuspid-e-respiration",
+    "title": "Tricuspid E respiratory variation",
+    "route": "/measurement-atlas/tricuspid-e-respiration/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ca284acd1719b704",
+    "params": [
+      "tricuspid-e-respiratory-variation"
+    ],
+    "aliases": [
+      "tricuspid-e-respiratory-variation",
+      "Respiratory variation in tricuspid E velocity",
+      "Tricuspid E variation"
+    ]
+  },
+  {
+    "code": "D11",
+    "id": "hepatic-vein-reversal",
+    "title": "Hepatic vein flow and expiratory diastolic reversal",
+    "route": "/measurement-atlas/hepatic-vein-reversal/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "07248cb5f30ff354",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "D12",
+    "id": "pericardial-effusion-size",
+    "title": "Pericardial effusion size",
+    "route": "/measurement-atlas/pericardial-effusion-size/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "10cc50595df2cbc5",
+    "params": [
+      "pericardial-effusion-size"
+    ],
+    "aliases": [
+      "pericardial-effusion-size",
+      "Pericardial effusion size (echo-free space at end-diastole)",
+      "PEff size"
+    ]
+  },
+  {
+    "code": "D13",
+    "id": "pericardial-collapse",
+    "title": "Right heart collapse and its timing",
+    "route": "/measurement-atlas/pericardial-collapse/",
+    "tech": "2D + M-mode",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "f1774eff769f117a",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "D14",
+    "id": "annulus-reversus",
+    "title": "Annulus reversus and respiratory septal shift",
+    "route": "/measurement-atlas/annulus-reversus/",
+    "tech": "TDI + M-mode",
+    "population": "Adult TTE",
+    "group": "Filling & pericardium",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "b9afb4e4cfb695e6",
+    "params": [
+      "mitral-annular-e-prime"
+    ],
+    "aliases": [
+      "mitral-annular-e-prime",
+      "Mitral annular e′ velocity",
+      "e′"
+    ]
+  },
+  {
+    "code": "F01",
+    "id": "lvot-flow",
+    "title": "LVOT diameter, stroke volume and cardiac index",
+    "route": "/measurement-atlas/lvot-flow/",
+    "tech": "2D + PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "cd21a4d921b0029d",
+    "params": [
+      "stroke-volume-index",
+      "lvot-vti"
+    ],
+    "aliases": [
+      "stroke-volume-index",
+      "Stroke volume index",
+      "SVi",
+      "lvot-vti",
+      "LVOT velocity-time integral",
+      "LVOT VTI"
+    ]
+  },
+  {
+    "code": "F02",
+    "id": "ava",
+    "title": "Aortic valve area, AVAi and velocity ratio",
+    "route": "/measurement-atlas/ava/",
+    "tech": "2D + PW + CW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "495dabfd991b1e53",
+    "params": [
+      "aortic-valve-area",
+      "aortic-valve-area-index",
+      "av-velocity-ratio"
+    ],
+    "aliases": [
+      "aortic-valve-area",
+      "Aortic valve area (continuity equation)",
+      "AVA",
+      "aortic-valve-area-index",
+      "Aortic valve area indexed to BSA",
+      "AVAi",
+      "av-velocity-ratio",
+      "Velocity ratio (LVOT / aortic valve)",
+      "VR"
+    ]
+  },
+  {
+    "code": "F03",
+    "id": "gradients",
+    "title": "Peak and mean gradients — proximal velocity",
+    "route": "/measurement-atlas/gradients/",
+    "tech": "CW + PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "48f5e3aeb21beb00",
+    "params": [
+      "aortic-peak-gradient",
+      "aortic-mean-gradient",
+      "av-peak-velocity"
+    ],
+    "aliases": [
+      "aortic-peak-gradient",
+      "Aortic valve peak gradient",
+      "PG",
+      "aortic-mean-gradient",
+      "Aortic valve mean gradient",
+      "MG",
+      "av-peak-velocity",
+      "Aortic valve peak velocity",
+      "Vmax"
+    ]
+  },
+  {
+    "code": "F05",
+    "id": "aortic-eoa",
+    "title": "Aortic prosthesis — EOA, DVI and mismatch",
+    "route": "/measurement-atlas/aortic-eoa/",
+    "tech": "PW + CW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "db2b40940e7144c8",
+    "params": [
+      "prosthetic-eoa",
+      "eoa-index",
+      "av-velocity-ratio",
+      "at-et-ratio",
+      "prosthetic-acceleration-time"
+    ],
+    "aliases": [
+      "prosthetic-eoa",
+      "Prosthetic valve effective orifice area",
+      "EOA",
+      "eoa-index",
+      "Indexed effective orifice area",
+      "EOAi",
+      "av-velocity-ratio",
+      "Velocity ratio (LVOT / aortic valve)",
+      "VR",
+      "at-et-ratio",
+      "Acceleration time / LV ejection time",
+      "AT/ET",
+      "prosthetic-acceleration-time",
+      "Acceleration time of the prosthetic aortic jet",
+      "AT"
+    ]
+  },
+  {
+    "code": "F06",
+    "id": "mitral-dvi",
+    "title": "Mitral prosthesis — VTI ratio and EOA",
+    "route": "/measurement-atlas/mitral-dvi/",
+    "tech": "CW + PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "56959c4c5a541ad4",
+    "params": [
+      "prosthetic-mitral-vti-ratio",
+      "mitral-peak-velocity",
+      "mitral-peak-gradient",
+      "mitral-mean-gradient",
+      "prosthetic-eoa",
+      "eoa-index"
+    ],
+    "aliases": [
+      "prosthetic-mitral-vti-ratio",
+      "VTI prosthetic mitral valve / VTI LVOT",
+      "VTI PrMV/LVOT",
+      "mitral-peak-velocity",
+      "Mitral (prosthetic) peak early velocity",
+      "Mitral Vmax",
+      "mitral-peak-gradient",
+      "Mitral valve peak gradient",
+      "PG",
+      "mitral-mean-gradient",
+      "Mitral mean gradient",
+      "Mitral MG",
+      "prosthetic-eoa",
+      "Prosthetic valve effective orifice area",
+      "EOA",
+      "eoa-index",
+      "Indexed effective orifice area",
+      "EOAi"
+    ]
+  },
+  {
+    "code": "F07",
+    "id": "tricuspid-dvi",
+    "title": "Tricuspid prosthesis — VTI ratio",
+    "route": "/measurement-atlas/tricuspid-dvi/",
+    "tech": "CW + PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "07966aa70c634e08",
+    "params": [
+      "prosthetic-tricuspid-vti",
+      "prosthetic-tricuspid-vti-ratio",
+      "tricuspid-e-velocity",
+      "tricuspid-mean-gradient"
+    ],
+    "aliases": [
+      "prosthetic-tricuspid-vti",
+      "Velocity-time integral of the tricuspid prosthesis",
+      "VTI TVP",
+      "prosthetic-tricuspid-vti-ratio",
+      "VTI prosthetic tricuspid valve / VTI LVOT",
+      "VTI PrTV/LVOT",
+      "tricuspid-e-velocity",
+      "Tricuspid inflow E-wave peak velocity",
+      "Tricuspid E",
+      "tricuspid-mean-gradient",
+      "Tricuspid valve mean gradient",
+      "TV MG"
+    ]
+  },
+  {
+    "code": "F08",
+    "id": "pulmonary-at",
+    "title": "Pulmonary prosthesis and RVOT — Doppler timing",
+    "route": "/measurement-atlas/pulmonary-at/",
+    "tech": "PW + CW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "4b73eaaad56612b3",
+    "params": [
+      "prosthetic-pulmonary-acceleration-time",
+      "prosthetic-rvot-mean-gradient",
+      "pulmonary-mean-gradient",
+      "pulmonary-peak-gradient",
+      "pulmonary-peak-velocity"
+    ],
+    "aliases": [
+      "prosthetic-pulmonary-acceleration-time",
+      "Acceleration time of the prosthetic pulmonary valve",
+      "AT",
+      "prosthetic-rvot-mean-gradient",
+      "Prosthetic right ventricular outflow tract mean gradient",
+      "RVOT MG",
+      "pulmonary-mean-gradient",
+      "Pulmonary valve mean gradient",
+      "PV MG",
+      "pulmonary-peak-gradient",
+      "Pulmonary valve peak gradient",
+      "PV peak gradient",
+      "pulmonary-peak-velocity",
+      "Pulmonary valve peak velocity",
+      "PV Vmax"
+    ]
+  },
+  {
+    "code": "F10",
+    "id": "graft",
+    "title": "LVAD outflow — S/D and diastolic acceleration",
+    "route": "/measurement-atlas/graft/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "d279253d56cab584",
+    "params": [
+      "lvad-outflow-sd-ratio",
+      "lvad-outflow-diastolic-acceleration"
+    ],
+    "aliases": [
+      "lvad-outflow-sd-ratio",
+      "LVAD outflow graft peak systolic/end-diastolic velocity ratio",
+      "Outflow S/D ratio",
+      "lvad-outflow-diastolic-acceleration",
+      "LVAD outflow graft diastolic acceleration",
+      "Outflow diastolic acceleration"
+    ]
+  },
+  {
+    "code": "F11",
+    "id": "tavi-pair",
+    "title": "TAVI — matching diameter and PW sample",
+    "route": "/measurement-atlas/tavi-pair/",
+    "tech": "2D + PW",
+    "population": "Adult TTE",
+    "group": "Flow & valve calculations",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "70e02b22a8877dae",
+    "params": [
+      "av-velocity-ratio",
+      "prosthetic-eoa"
+    ],
+    "aliases": [
+      "av-velocity-ratio",
+      "Velocity ratio (LVOT / aortic valve)",
+      "VR",
+      "prosthetic-eoa",
+      "Prosthetic valve effective orifice area",
+      "EOA"
+    ]
+  },
+  {
+    "code": "V01",
+    "id": "mr-pisa",
+    "title": "Mitral regurgitation — PISA and EROA",
+    "route": "/measurement-atlas/mr-pisa/",
+    "tech": "Colour + CW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "6737b371b7a53db1",
+    "params": [
+      "pisa-radius",
+      "eroa",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "pisa-radius",
+      "Flow convergence (PISA) radius",
+      "PISA radius",
+      "eroa",
+      "Effective regurgitant orifice area",
+      "EROA",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V02",
+    "id": "tr-pisa",
+    "title": "Tricuspid regurgitation — PISA and EROA",
+    "route": "/measurement-atlas/tr-pisa/",
+    "tech": "Colour + CW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "b6405d147549ac59",
+    "params": [
+      "pisa-radius",
+      "eroa",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "pisa-radius",
+      "Flow convergence (PISA) radius",
+      "PISA radius",
+      "eroa",
+      "Effective regurgitant orifice area",
+      "EROA",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V03",
+    "id": "ar-pisa",
+    "title": "Aortic regurgitation — PISA and EROA",
+    "route": "/measurement-atlas/ar-pisa/",
+    "tech": "Colour + CW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "5cfc5c81ff6438af",
+    "params": [
+      "eroa",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "eroa",
+      "Effective regurgitant orifice area",
+      "EROA",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V04",
+    "id": "mr-exercise-eroa",
+    "title": "Exercise MR — change in EROA",
+    "route": "/measurement-atlas/mr-exercise-eroa/",
+    "tech": "Exercise — colour + CW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "bad506e2007479c3",
+    "params": [
+      "eroa-increase-with-exercise"
+    ],
+    "aliases": [
+      "eroa-increase-with-exercise",
+      "Increase in EROA from rest to peak exercise",
+      "ΔEROA"
+    ]
+  },
+  {
+    "code": "V05",
+    "id": "mr-vena-contracta",
+    "title": "Mitral regurgitation — vena contracta",
+    "route": "/measurement-atlas/mr-vena-contracta/",
+    "tech": "Colour — 2D / 3D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "6d4608e3f0ba56a3",
+    "params": [
+      "vena-contracta-width"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW"
+    ]
+  },
+  {
+    "code": "V06",
+    "id": "tr-vena-contracta",
+    "title": "Tricuspid regurgitation — vena contracta",
+    "route": "/measurement-atlas/tr-vena-contracta/",
+    "tech": "Colour — 2D / 3D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "9b0f9db44dcb2e1c",
+    "params": [
+      "vena-contracta-width",
+      "vena-contracta-area"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW",
+      "vena-contracta-area",
+      "Vena contracta area",
+      "VCA"
+    ]
+  },
+  {
+    "code": "V07",
+    "id": "mr-rheumatic-length",
+    "title": "Rheumatic MR — colour jet length",
+    "route": "/measurement-atlas/mr-rheumatic-length/",
+    "tech": "Colour",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "9bb0c1c7914ebb37",
+    "params": [
+      "mr-jet-length"
+    ],
+    "aliases": [
+      "mr-jet-length",
+      "Mitral regurgitant colour jet length"
+    ]
+  },
+  {
+    "code": "V08",
+    "id": "mitral-lvot-vti",
+    "title": "MR — mitral to LVOT VTI ratio",
+    "route": "/measurement-atlas/mitral-lvot-vti/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "64855a0b0a60884a",
+    "params": [
+      "mitral-lvot-vti-ratio"
+    ],
+    "aliases": [
+      "mitral-lvot-vti-ratio",
+      "Mitral to LVOT VTI ratio",
+      "VTI MV/LVOT"
+    ]
+  },
+  {
+    "code": "V09",
+    "id": "tv-continuity",
+    "title": "Tricuspid stenosis — effective area",
+    "route": "/measurement-atlas/tv-continuity/",
+    "tech": "CW + PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "8cc486c41488125d",
+    "params": [
+      "tricuspid-valve-area"
+    ],
+    "aliases": [
+      "tricuspid-valve-area",
+      "Tricuspid valve area (continuity equation)",
+      "TVA"
+    ]
+  },
+  {
+    "code": "V10",
+    "id": "pr-index-dt",
+    "title": "Pulmonary regurgitation / index, PHT and DT",
+    "route": "/measurement-atlas/pr-index-dt/",
+    "tech": "CW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "f142e2498c922e54",
+    "params": [
+      "pr-index",
+      "pr-deceleration-time",
+      "pressure-half-time"
+    ],
+    "aliases": [
+      "pr-index",
+      "Pulmonary regurgitation index (PR duration / diastole duration)",
+      "PR index",
+      "pr-deceleration-time",
+      "Deceleration time of the PR spectral Doppler signal",
+      "PR DT",
+      "pressure-half-time",
+      "Pressure half-time",
+      "PHT"
+    ]
+  },
+  {
+    "code": "V11",
+    "id": "pr-branch-reversal",
+    "title": "PR — branch pulmonary artery flow reversal",
+    "route": "/measurement-atlas/pr-branch-reversal/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "89aa12cbb2d2c560",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "V12",
+    "id": "mv-annulus-ap",
+    "title": "Mitral annulus — AP diameter",
+    "route": "/measurement-atlas/mv-annulus-ap/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "131b335b998f4487",
+    "params": [
+      "mitral-annulus-ap-diameter"
+    ],
+    "aliases": [
+      "mitral-annulus-ap-diameter",
+      "Mitral annulus anteroposterior diameter",
+      "MA AP diameter"
+    ]
+  },
+  {
+    "code": "V13",
+    "id": "mv-leaflet-displacement",
+    "title": "Mitral leaflet displacement",
+    "route": "/measurement-atlas/mv-leaflet-displacement/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "24be1818da0b1b3f",
+    "params": [
+      "mitral-leaflet-displacement"
+    ],
+    "aliases": [
+      "mitral-leaflet-displacement",
+      "Systolic mitral leaflet displacement above the annular high points"
+    ]
+  },
+  {
+    "code": "V14",
+    "id": "mv-tenting-index",
+    "title": "Mitral leaflet tenting area index",
+    "route": "/measurement-atlas/mv-tenting-index/",
+    "tech": "2D — contour",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ad89ba545a193eb7",
+    "params": [
+      "mitral-tenting-area-index"
+    ],
+    "aliases": [
+      "mitral-tenting-area-index",
+      "Mitral leaflet tenting area index",
+      "Tenting area index"
+    ]
+  },
+  {
+    "code": "V15",
+    "id": "mv-planimetry",
+    "title": "Mitral valve area — 2D and 3D planimetry",
+    "route": "/measurement-atlas/mv-planimetry/",
+    "tech": "2D / 3D — contour",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "032493696be4e4d7",
+    "params": [
+      "mitral-valve-area"
+    ],
+    "aliases": [
+      "mitral-valve-area",
+      "Mitral valve area",
+      "MVA"
+    ]
+  },
+  {
+    "code": "V16",
+    "id": "ar-central-jet",
+    "title": "Aortic regurgitation — neck and central jet ratios",
+    "route": "/measurement-atlas/ar-central-jet/",
+    "tech": "Colour — PLAX / PSAX",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "5f8aae33bc05b6b3",
+    "params": [
+      "vena-contracta-width",
+      "ar-jet-width-to-lvot-width",
+      "ar-jet-area-to-lvot-area"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW",
+      "ar-jet-width-to-lvot-width",
+      "AR jet width / LVOT width",
+      "Jet width/LVOT width",
+      "ar-jet-area-to-lvot-area",
+      "AR jet area / LVOT area",
+      "Jet CSA/LVOT CSA"
+    ]
+  },
+  {
+    "code": "V17",
+    "id": "prosthetic-ar-pvl",
+    "title": "Aortic prosthesis — paravalvular extent",
+    "route": "/measurement-atlas/prosthetic-ar-pvl/",
+    "tech": "Colour — PSAX",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "0106cf241ed396f5",
+    "params": [
+      "pvl-circumferential-extent"
+    ],
+    "aliases": [
+      "pvl-circumferential-extent",
+      "Circumferential extent of paravalvular regurgitation",
+      "PVL extent"
+    ]
+  },
+  {
+    "code": "V18",
+    "id": "tr-colour-area",
+    "title": "TR — colour jet area",
+    "route": "/measurement-atlas/tr-colour-area/",
+    "tech": "Colour",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "fda88c1d1acb1d6b",
+    "params": [
+      "colour-jet-area"
+    ],
+    "aliases": [
+      "colour-jet-area",
+      "Colour Doppler jet area",
+      "Jet area"
+    ]
+  },
+  {
+    "code": "V19",
+    "id": "pr-jet-annulus",
+    "title": "Pulmonary regurgitation — jet to annulus",
+    "route": "/measurement-atlas/pr-jet-annulus/",
+    "tech": "Colour",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a30c919671b9a637",
+    "params": [
+      "pr-jet-width-to-annulus",
+      "pr-jet-width-percent-annulus"
+    ],
+    "aliases": [
+      "pr-jet-width-to-annulus",
+      "PR jet width / pulmonary annulus diameter",
+      "PR jet width/annulus",
+      "pr-jet-width-percent-annulus",
+      "PR jet width as % of pulmonary annulus"
+    ]
+  },
+  {
+    "code": "V20",
+    "id": "prosthetic-mr-colour",
+    "title": "Mitral prosthesis — regurgitant jet geometry",
+    "route": "/measurement-atlas/prosthetic-mr-colour/",
+    "tech": "Colour — prosthesis",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "4b053a0db4d7dbdb",
+    "params": [
+      "vena-contracta-width",
+      "colour-jet-area",
+      "pisa-radius"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW",
+      "colour-jet-area",
+      "Colour Doppler jet area",
+      "Jet area",
+      "pisa-radius",
+      "Flow convergence (PISA) radius",
+      "PISA radius"
+    ]
+  },
+  {
+    "code": "V21",
+    "id": "prosthetic-tr-colour",
+    "title": "Tricuspid prosthesis — regurgitant jet geometry",
+    "route": "/measurement-atlas/prosthetic-tr-colour/",
+    "tech": "Colour — prosthesis",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "5a997e822e46fe85",
+    "params": [
+      "vena-contracta-width",
+      "pisa-radius"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW",
+      "pisa-radius",
+      "Flow convergence (PISA) radius",
+      "PISA radius"
+    ]
+  },
+  {
+    "code": "V22",
+    "id": "prosthetic-ar-colour",
+    "title": "Aortic prosthesis — regurgitant jet geometry",
+    "route": "/measurement-atlas/prosthetic-ar-colour/",
+    "tech": "Colour — prosthesis",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "779b5e4626c044c9",
+    "params": [
+      "vena-contracta-width",
+      "ar-jet-width-to-lvot-width",
+      "vena-contracta-area"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW",
+      "ar-jet-width-to-lvot-width",
+      "AR jet width / LVOT width",
+      "Jet width/LVOT width",
+      "vena-contracta-area",
+      "Vena contracta area",
+      "VCA"
+    ]
+  },
+  {
+    "code": "V23",
+    "id": "mr-volume",
+    "title": "Mitral regurgitation — volume and fraction",
+    "route": "/measurement-atlas/mr-volume/",
+    "tech": "Biplane 2D + PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "fa289327652c0487",
+    "params": [
+      "regurgitant-fraction",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "regurgitant-fraction",
+      "Regurgitant fraction",
+      "RF",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V24",
+    "id": "tr-volume",
+    "title": "Tricuspid regurgitation — volume and fraction",
+    "route": "/measurement-atlas/tr-volume/",
+    "tech": "Volume + PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "66c736d0023d57d5",
+    "params": [
+      "regurgitant-fraction",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "regurgitant-fraction",
+      "Regurgitant fraction",
+      "RF",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V25",
+    "id": "ar-volume",
+    "title": "Aortic regurgitation — volume and fraction",
+    "route": "/measurement-atlas/ar-volume/",
+    "tech": "Volume + PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "6633269d85527692",
+    "params": [
+      "regurgitant-fraction",
+      "regurgitant-volume"
+    ],
+    "aliases": [
+      "regurgitant-fraction",
+      "Regurgitant fraction",
+      "RF",
+      "regurgitant-volume",
+      "Regurgitant volume",
+      "RVol"
+    ]
+  },
+  {
+    "code": "V26",
+    "id": "pr-volume",
+    "title": "Pulmonary regurgitation — volume and fraction",
+    "route": "/measurement-atlas/pr-volume/",
+    "tech": "Volume + PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "3d8bfa595c0356fd",
+    "params": [
+      "regurgitant-fraction"
+    ],
+    "aliases": [
+      "regurgitant-fraction",
+      "Regurgitant fraction",
+      "RF"
+    ]
+  },
+  {
+    "code": "V27",
+    "id": "teer-residual-jets",
+    "title": "After edge-to-edge repair — residual jets",
+    "route": "/measurement-atlas/teer-residual-jets/",
+    "tech": "Colour — follow-up",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "fbe951aeeb20d272",
+    "params": [
+      "vena-contracta-width"
+    ],
+    "aliases": [
+      "vena-contracta-width",
+      "Vena contracta width",
+      "VCW"
+    ]
+  },
+  {
+    "code": "V28",
+    "id": "pulmonary-vein-systolic-reversal",
+    "title": "Pulmonary venous systolic flow reversal",
+    "route": "/measurement-atlas/pulmonary-vein-systolic-reversal/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ce50ca4a7d80b7b0",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "V29",
+    "id": "hepatic-vein-systolic-reversal",
+    "title": "Hepatic venous systolic flow reversal",
+    "route": "/measurement-atlas/hepatic-vein-systolic-reversal/",
+    "tech": "PW",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "1050406e45bf394d",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "V30",
+    "id": "rheumatic-mitral-leaflet",
+    "title": "Anterior mitral leaflet thickness and morphology",
+    "route": "/measurement-atlas/rheumatic-mitral-leaflet/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "2dbba10a4b623043",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "V31",
+    "id": "wilkins-score",
+    "title": "Wilkins mitral morphology score",
+    "route": "/measurement-atlas/wilkins-score/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "Valve anatomy & regurgitation",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "7908615175a8e88e",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "L01",
+    "id": "dimensions",
+    "title": "Fractional shortening and indexed dimensions",
+    "route": "/measurement-atlas/dimensions/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "231274e51d3094ac",
+    "params": [
+      "lv-fractional-shortening",
+      "lvedd-index",
+      "lvesd-index"
+    ],
+    "aliases": [
+      "lv-fractional-shortening",
+      "LV fractional shortening",
+      "FS",
+      "lvedd-index",
+      "LV end-diastolic diameter indexed to BSA",
+      "LVEDD/BSA",
+      "lvesd-index",
+      "LV end-systolic diameter indexed to BSA",
+      "LVESD/BSA"
+    ]
+  },
+  {
+    "code": "L02",
+    "id": "mass",
+    "title": "LV mass, indexation and relative wall thickness",
+    "route": "/measurement-atlas/mass/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "69cc18360d5a4612",
+    "params": [
+      "lv-mass",
+      "lv-mass-index",
+      "lv-mass-height-index",
+      "relative-wall-thickness",
+      "posterior-wall-thickness",
+      "septal-wall-thickness"
+    ],
+    "aliases": [
+      "lv-mass",
+      "LV mass",
+      "lv-mass-index",
+      "LV mass index",
+      "LVMi",
+      "lv-mass-height-index",
+      "LV mass indexed to height^2.7",
+      "LVM/height^2.7",
+      "relative-wall-thickness",
+      "Relative wall thickness",
+      "RWT",
+      "posterior-wall-thickness",
+      "Posterior wall thickness",
+      "PWd",
+      "septal-wall-thickness",
+      "Interventricular septal thickness",
+      "IVSd"
+    ]
+  },
+  {
+    "code": "L03",
+    "id": "mass-shell",
+    "title": "3D LV mass index",
+    "route": "/measurement-atlas/mass-shell/",
+    "tech": "3D TTE",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "5d0ee2a6f67c29af",
+    "params": [
+      "lv-mass-index-3d"
+    ],
+    "aliases": [
+      "lv-mass-index-3d",
+      "LV mass index by 3D echocardiography",
+      "3D LVMi"
+    ]
+  },
+  {
+    "code": "L04",
+    "id": "indexed-volume",
+    "title": "Biplane volumes, indices and change in EF",
+    "route": "/measurement-atlas/indexed-volume/",
+    "tech": "2D — biplane",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a4db48baccb6dd7c",
+    "params": [
+      "lv-edv-index",
+      "lv-esv-index",
+      "lvef-decrease-from-baseline",
+      "lv-edv",
+      "lv-esv",
+      "lvef"
+    ],
+    "aliases": [
+      "lv-edv-index",
+      "LV end-diastolic volume index",
+      "LV EDVi",
+      "lv-esv-index",
+      "LV end-systolic volume index",
+      "LV ESVi",
+      "lvef-decrease-from-baseline",
+      "Decrease in LVEF from baseline (percentage points)",
+      "lv-edv",
+      "LV end-diastolic volume",
+      "LV EDV",
+      "lv-esv",
+      "LV end-systolic volume",
+      "LV ESV",
+      "lvef",
+      "LV ejection fraction",
+      "LVEF"
+    ]
+  },
+  {
+    "code": "L05",
+    "id": "max-wall",
+    "title": "Maximum LV wall thickness",
+    "route": "/measurement-atlas/max-wall/",
+    "tech": "2D",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ca9cdb4fcf402e0b",
+    "params": [
+      "max-lv-wall-thickness"
+    ],
+    "aliases": [
+      "max-lv-wall-thickness",
+      "Maximal LV wall thickness",
+      "MWT"
+    ]
+  },
+  {
+    "code": "L06",
+    "id": "compacted",
+    "title": "Hypertrabeculation — compacted layer",
+    "route": "/measurement-atlas/compacted/",
+    "tech": "2D + colour",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "4218485e381e24ac",
+    "params": [
+      "compacted-layer-thickness"
+    ],
+    "aliases": [
+      "compacted-layer-thickness",
+      "Compacted myocardial layer thickness"
+    ]
+  },
+  {
+    "code": "L07",
+    "id": "lv-visibility",
+    "title": "Endocardial visibility and apical mass assessment",
+    "route": "/measurement-atlas/lv-visibility/",
+    "tech": "2D — image quality",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "0ba90f38bfb40975",
+    "params": [
+      "nonvisualised-lv-segments"
+    ],
+    "aliases": [
+      "nonvisualised-lv-segments",
+      "LV segments not adequately visualised"
+    ]
+  },
+  {
+    "code": "L08",
+    "id": "sparing",
+    "title": "Relative apical sparing",
+    "route": "/measurement-atlas/sparing/",
+    "tech": "2D strain",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "1ab0cac347cbd488",
+    "params": [
+      "apical-sparing-ratio"
+    ],
+    "aliases": [
+      "apical-sparing-ratio",
+      "Relative apical sparing ratio of longitudinal strain"
+    ]
+  },
+  {
+    "code": "L09",
+    "id": "gls-relative",
+    "title": "GLS — relative decline",
+    "route": "/measurement-atlas/gls-relative/",
+    "tech": "2D strain",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "88a4743e85f1ebc0",
+    "params": [
+      "gls-relative-decline",
+      "lv-gls"
+    ],
+    "aliases": [
+      "gls-relative-decline",
+      "Relative decline in LV GLS from baseline",
+      "ΔGLS (relative)",
+      "lv-gls",
+      "LV global longitudinal strain",
+      "LV GLS"
+    ]
+  },
+  {
+    "code": "L10",
+    "id": "vegetation",
+    "title": "Vegetation — maximal length",
+    "route": "/measurement-atlas/vegetation/",
+    "tech": "2D — multiplane",
+    "population": "Adult TTE",
+    "group": "LV, myocardium & masses",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "ea35b3e9eb182307",
+    "params": [
+      "vegetation-length",
+      "vegetation-size"
+    ],
+    "aliases": [
+      "vegetation-length",
+      "Vegetation length",
+      "Vegetation size",
+      "vegetation-size",
+      "Vegetation size (maximal length)"
+    ]
+  },
+  {
+    "code": "R01",
+    "id": "rv-indexed-diameters",
+    "title": "RV basal and mid-cavity diameter indices",
+    "route": "/measurement-atlas/rv-indexed-diameters/",
+    "tech": "2D — indexed",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "71c2cff937399edc",
+    "params": [
+      "rv-basal-diameter-index",
+      "rv-mid-diameter-index"
+    ],
+    "aliases": [
+      "rv-basal-diameter-index",
+      "RV basal diameter indexed to BSA",
+      "RVD1 index",
+      "rv-mid-diameter-index",
+      "RV mid-cavity diameter index",
+      "RVD2 index"
+    ]
+  },
+  {
+    "code": "R02",
+    "id": "rv-indexed-areas",
+    "title": "RV end-diastolic and end-systolic area indices",
+    "route": "/measurement-atlas/rv-indexed-areas/",
+    "tech": "2D — contour",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a574d7b536b1e268",
+    "params": [
+      "rv-eda",
+      "rv-esa",
+      "rv-eda-index",
+      "rv-esa-index"
+    ],
+    "aliases": [
+      "rv-eda",
+      "RV end-diastolic area",
+      "RV EDA",
+      "rv-esa",
+      "RV end-systolic area",
+      "RV ESA",
+      "rv-eda-index",
+      "RV end-diastolic area indexed to BSA",
+      "RV EDAi",
+      "rv-esa-index",
+      "RV end-systolic area indexed to BSA",
+      "RV ESAi"
+    ]
+  },
+  {
+    "code": "R03",
+    "id": "rv-lv-area-ratio",
+    "title": "RV/LV area ratio and basal diameter ratio",
+    "route": "/measurement-atlas/rv-lv-area-ratio/",
+    "tech": "2D — contour and linear",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "94dadcc606e6a91f",
+    "params": [
+      "rv-lv-ratio",
+      "rv-lv-basal-ratio"
+    ],
+    "aliases": [
+      "rv-lv-ratio",
+      "RV to LV basal diameter ratio",
+      "RV/LV",
+      "rv-lv-basal-ratio",
+      "RV/LV basal diameter or area ratio",
+      "RV/LV ratio"
+    ]
+  },
+  {
+    "code": "R04",
+    "id": "rv-inflow-wall-thickness",
+    "title": "RV free-wall thickness",
+    "route": "/measurement-atlas/rv-inflow-wall-thickness/",
+    "tech": "2D — linear",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "e885cd703d60bbd4",
+    "params": [
+      "rv-wall-thickness"
+    ],
+    "aliases": [
+      "rv-wall-thickness",
+      "RV wall thickness",
+      "RV wall"
+    ]
+  },
+  {
+    "code": "R05",
+    "id": "rvot-psax-diameters",
+    "title": "RVOT diameters in parasternal short axis",
+    "route": "/measurement-atlas/rvot-psax-diameters/",
+    "tech": "2D — linear",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a1f324b24e977652",
+    "params": [
+      "rvot-proximal-diameter",
+      "rvot-distal-diameter"
+    ],
+    "aliases": [
+      "rvot-proximal-diameter",
+      "RVOT proximal diameter",
+      "RVOT prox",
+      "rvot-distal-diameter",
+      "RVOT distal diameter",
+      "RVOT distal"
+    ]
+  },
+  {
+    "code": "R06",
+    "id": "main-pa-width",
+    "title": "Main pulmonary artery diameter",
+    "route": "/measurement-atlas/main-pa-width/",
+    "tech": "2D — linear",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "f7b59ec834808580",
+    "params": [
+      "pa-diameter"
+    ],
+    "aliases": [
+      "pa-diameter",
+      "Main pulmonary artery diameter",
+      "PA diameter"
+    ]
+  },
+  {
+    "code": "R07",
+    "id": "ivc-collapse-estimated-rap",
+    "title": "IVC diameter, inspiratory collapse and RAP",
+    "route": "/measurement-atlas/ivc-collapse-estimated-rap/",
+    "tech": "2D — M-mode",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "607066f1229b7bb9",
+    "params": [
+      "ivc-diameter",
+      "ivc-collapse",
+      "rap"
+    ],
+    "aliases": [
+      "ivc-diameter",
+      "Inferior vena cava diameter",
+      "IVC diameter",
+      "ivc-collapse",
+      "Inspiratory IVC collapse (sniff or quiet respiration)",
+      "rap",
+      "Right atrial pressure (estimated)",
+      "RAP"
+    ]
+  },
+  {
+    "code": "R08",
+    "id": "rv-pw-mpi",
+    "title": "RV myocardial performance index by PW Doppler",
+    "route": "/measurement-atlas/rv-pw-mpi/",
+    "tech": "PW — timing",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "8528448d3806b5d0",
+    "params": [
+      "rv-mpi-pulsed-doppler",
+      "rv-mpi"
+    ],
+    "aliases": [
+      "rv-mpi-pulsed-doppler",
+      "RV myocardial performance index (pulsed Doppler)",
+      "RV MPI (PW)",
+      "rv-mpi",
+      "RV myocardial performance index",
+      "RV MPI"
+    ]
+  },
+  {
+    "code": "R09",
+    "id": "tr-derived-rvsp-pasp",
+    "title": "RV systolic pressure and estimated sPAP",
+    "route": "/measurement-atlas/tr-derived-rvsp-pasp/",
+    "tech": "CW — derived",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "2cf355dea3f3dc77",
+    "params": [
+      "rvsp",
+      "spap",
+      "tr-velocity",
+      "rap"
+    ],
+    "aliases": [
+      "rvsp",
+      "RV systolic pressure",
+      "RVSP",
+      "spap",
+      "Systolic pulmonary artery pressure",
+      "SPAP",
+      "tr-velocity",
+      "Peak tricuspid regurgitant velocity",
+      "TRV",
+      "rap",
+      "Right atrial pressure (estimated)",
+      "RAP"
+    ]
+  },
+  {
+    "code": "R10",
+    "id": "tapse-pasp-coupling",
+    "title": "TAPSE/PASP ratio",
+    "route": "/measurement-atlas/tapse-pasp-coupling/",
+    "tech": "M-mode — CW",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "41c7412154130e01",
+    "params": [
+      "tapse-pasp-ratio"
+    ],
+    "aliases": [
+      "tapse-pasp-ratio",
+      "TAPSE to PASP ratio",
+      "TAPSE/PASP"
+    ]
+  },
+  {
+    "code": "R11",
+    "id": "pr-derived-pap",
+    "title": "Mean and end-diastolic pulmonary artery pressures",
+    "route": "/measurement-atlas/pr-derived-pap/",
+    "tech": "CW — derived",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "e41c5bd5c168e383",
+    "params": [
+      "pr-early-diastolic-velocity",
+      "pr-end-diastolic-velocity"
+    ],
+    "aliases": [
+      "pr-early-diastolic-velocity",
+      "Early diastolic pulmonary regurgitation velocity",
+      "PR early diastolic velocity",
+      "pr-end-diastolic-velocity",
+      "End-diastolic pulmonary regurgitant velocity"
+    ]
+  },
+  {
+    "code": "R12",
+    "id": "pvr-doppler-estimate",
+    "title": "Doppler estimate of pulmonary vascular resistance",
+    "route": "/measurement-atlas/pvr-doppler-estimate/",
+    "tech": "CW — PW",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "34fe08888a50beb8",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "R13",
+    "id": "rv-strain-three-six",
+    "title": "RV free-wall and four-chamber strain",
+    "route": "/measurement-atlas/rv-strain-three-six/",
+    "tech": "2D — strain",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "10fd64ef2b7f253f",
+    "params": [
+      "rv-free-wall-strain",
+      "rv-global-longitudinal-strain"
+    ],
+    "aliases": [
+      "rv-free-wall-strain",
+      "RV free-wall longitudinal strain",
+      "RV FWS",
+      "rv-global-longitudinal-strain",
+      "RV global longitudinal strain (six-segment)",
+      "RV GLS"
+    ]
+  },
+  {
+    "code": "R14",
+    "id": "tte-distal-aorta-survey",
+    "title": "Arch, descending and upper abdominal aorta",
+    "route": "/measurement-atlas/tte-distal-aorta-survey/",
+    "tech": "2D — survey",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "bad12581fca5d3e4",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "R15",
+    "id": "rap-secondary-doppler",
+    "title": "Tricuspid E/e′ and hepatic systolic filling fraction",
+    "route": "/measurement-atlas/rap-secondary-doppler/",
+    "tech": "PW — TDI",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "3cc21ff59f5e1d79",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "R16",
+    "id": "rv3d",
+    "title": "3D RV volumes, indices and EF",
+    "route": "/measurement-atlas/rv3d/",
+    "tech": "3D TTE",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "d511c7d3832e232b",
+    "params": [
+      "rv-edv-3d",
+      "rv-esv-3d",
+      "rv-edv-index",
+      "rv-esv-index",
+      "rv-ejection-fraction",
+      "rv-3d-ef"
+    ],
+    "aliases": [
+      "rv-edv-3d",
+      "RV end-diastolic volume (3D)",
+      "RV EDV",
+      "rv-esv-3d",
+      "RV end-systolic volume (3D)",
+      "RV ESV",
+      "rv-edv-index",
+      "RV end-diastolic volume indexed to BSA",
+      "RV EDVi",
+      "rv-esv-index",
+      "RV end-systolic volume indexed to BSA",
+      "RV ESVi",
+      "rv-ejection-fraction",
+      "RV ejection fraction",
+      "RV EF",
+      "rv-3d-ef",
+      "RV ejection fraction (3D)",
+      "RV 3D EF"
+    ]
+  },
+  {
+    "code": "R17",
+    "id": "ra3d",
+    "title": "RA volume — 2D methods and 3D phases",
+    "route": "/measurement-atlas/ra3d/",
+    "tech": "2D + 3D",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "154d68599e55aa7f",
+    "params": [
+      "ra-esv-index-3d",
+      "ra-edv-index-3d",
+      "ra-volume-index-disks",
+      "ra-volume-index-area-length"
+    ],
+    "aliases": [
+      "ra-esv-index-3d",
+      "RA end-systolic volume index (3D)",
+      "RA ESVi 3D",
+      "ra-edv-index-3d",
+      "RA end-diastolic volume index (3D)",
+      "RA EDVi 3D",
+      "ra-volume-index-disks",
+      "RA volume index (method of disks)",
+      "RAVi (disks)",
+      "ra-volume-index-area-length",
+      "RA volume index (area-length method)",
+      "RAVi (area-length)"
+    ]
+  },
+  {
+    "code": "R18",
+    "id": "aortic-plaque",
+    "title": "Visible aortic plaque — thickness",
+    "route": "/measurement-atlas/aortic-plaque/",
+    "tech": "2D — limited survey",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "b3cb9c2c04121409",
+    "params": [
+      "aortic-plaque-thickness"
+    ],
+    "aliases": [
+      "aortic-plaque-thickness",
+      "Aortic atheroma plaque thickness"
+    ]
+  },
+  {
+    "code": "R19",
+    "id": "aortic-wall",
+    "title": "Aortic wall thickening — TTE limits",
+    "route": "/measurement-atlas/aortic-wall/",
+    "tech": "2D — limited survey",
+    "population": "Adult TTE",
+    "group": "Right heart & vessels",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "8fbbd2b4c25c51fe",
+    "params": [
+      "aortic-wall-thickness"
+    ],
+    "aliases": [
+      "aortic-wall-thickness",
+      "Aortic wall thickness"
+    ]
+  },
+  {
+    "code": "X01",
+    "id": "segment-score",
+    "title": "Segmental thickening and LV wall motion score",
+    "route": "/measurement-atlas/segment-score/",
+    "tech": "Stress 2D",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "723c37b5398a7e78",
+    "params": [
+      "diastolic-wall-thickness",
+      "segmental-systolic-thickening",
+      "peak-wmsi",
+      "wmsi-change-with-stress",
+      "segments-with-contractile-reserve"
+    ],
+    "aliases": [
+      "diastolic-wall-thickness",
+      "Segmental end-diastolic wall thickness",
+      "segmental-systolic-thickening",
+      "Segmental systolic wall thickening",
+      "peak-wmsi",
+      "Peak stress LV wall motion score index",
+      "Peak WMSI",
+      "wmsi-change-with-stress",
+      "Change in wall motion score index from rest to peak stress",
+      "ΔWMSI",
+      "segments-with-contractile-reserve",
+      "Dysfunctional segments with contractile reserve"
+    ]
+  },
+  {
+    "code": "X02",
+    "id": "rv-wall-score",
+    "title": "Peak RV wall motion score",
+    "route": "/measurement-atlas/rv-wall-score/",
+    "tech": "Stress 2D",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "93f4f3fde7312a32",
+    "params": [
+      "peak-rv-wmsi"
+    ],
+    "aliases": [
+      "peak-rv-wmsi",
+      "Peak stress RV wall motion score index",
+      "Peak RV WMSI"
+    ]
+  },
+  {
+    "code": "X04",
+    "id": "stress-volume",
+    "title": "Stress response — EF and strain",
+    "route": "/measurement-atlas/stress-volume/",
+    "tech": "2D + strain",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "be3f67a2f0b967e6",
+    "params": [
+      "lvef-change-with-stress",
+      "gls-change-with-exercise"
+    ],
+    "aliases": [
+      "lvef-change-with-stress",
+      "Change in LVEF from rest to peak stress",
+      "ΔLVEF",
+      "gls-change-with-exercise",
+      "Change in LV global longitudinal strain from rest to peak exercise",
+      "ΔGLS"
+    ]
+  },
+  {
+    "code": "X05",
+    "id": "stress-grad",
+    "title": "Valve gradients — rest to exercise",
+    "route": "/measurement-atlas/stress-grad/",
+    "tech": "Exercise CW",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "56bb970acb330012",
+    "params": [
+      "aortic-mean-gradient-increase",
+      "mitral-mean-gradient-increase"
+    ],
+    "aliases": [
+      "aortic-mean-gradient-increase",
+      "Increase in aortic mean gradient from rest to peak exercise",
+      "ΔMPG",
+      "mitral-mean-gradient-increase",
+      "Increase in mitral mean gradient from rest to peak stress",
+      "Δ mitral MPG"
+    ]
+  },
+  {
+    "code": "X06",
+    "id": "dse",
+    "title": "Low-flow AS — stroke volume and projected AVA",
+    "route": "/measurement-atlas/dse/",
+    "tech": "Dobutamine — PW + CW",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "aa50916513244148",
+    "params": [
+      "dse-stroke-volume-increase",
+      "stroke-volume-increase-with-stress",
+      "aortic-valve-area"
+    ],
+    "aliases": [
+      "dse-stroke-volume-increase",
+      "Stroke volume increase with low-dose dobutamine (flow reserve)",
+      "ΔSV",
+      "stroke-volume-increase-with-stress",
+      "Increase in stroke volume from rest to peak stress",
+      "aortic-valve-area",
+      "Aortic valve area (continuity equation)",
+      "AVA"
+    ]
+  },
+  {
+    "code": "X07",
+    "id": "stress-filling",
+    "title": "Diastolic stress — E/e′ and TR",
+    "route": "/measurement-atlas/stress-filling/",
+    "tech": "Exercise PW + TDI + CW",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "f1d6df39635e4af8",
+    "params": [
+      "e-over-e-prime-average",
+      "tr-velocity"
+    ],
+    "aliases": [
+      "e-over-e-prime-average",
+      "E/e′ ratio (average)",
+      "Average E/e′",
+      "tr-velocity",
+      "Peak tricuspid regurgitant velocity",
+      "TRV"
+    ]
+  },
+  {
+    "code": "X08",
+    "id": "lad-cfvr",
+    "title": "LAD flow velocity reserve",
+    "route": "/measurement-atlas/lad-cfvr/",
+    "tech": "Colour + PW",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "9e75f52e97872ac1",
+    "params": [
+      "coronary-flow-reserve"
+    ],
+    "aliases": [
+      "coronary-flow-reserve",
+      "Coronary flow reserve",
+      "CFR"
+    ]
+  },
+  {
+    "code": "X09",
+    "id": "exercise-pressure",
+    "title": "Exercise — pulmonary pressure and flow",
+    "route": "/measurement-atlas/exercise-pressure/",
+    "tech": "Stress Doppler",
+    "population": "Adult TTE",
+    "group": "Stress echocardiography",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "00efb06e101fc271",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C01",
+    "id": "neonatal-timing",
+    "title": "Neonatal PAAT/RVET and its reciprocal",
+    "route": "/measurement-atlas/neonatal-timing/",
+    "tech": "PW",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "1e2d9b8be174f3b8",
+    "params": [
+      "paat-to-rvet-ratio",
+      "rvet-to-paat-ratio"
+    ],
+    "aliases": [
+      "paat-to-rvet-ratio",
+      "Pulmonary artery acceleration time to RV ejection time ratio",
+      "PAAT/RVET",
+      "rvet-to-paat-ratio",
+      "RV ejection time to pulmonary artery acceleration time ratio",
+      "RVET/PAAT"
+    ]
+  },
+  {
+    "code": "C02",
+    "id": "neonatal-function",
+    "title": "Neonatal FAC, eccentricity and shortening",
+    "route": "/measurement-atlas/neonatal-function/",
+    "tech": "2D",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a1c2f5d1f775f055",
+    "params": [
+      "rv-fac-fraction",
+      "lv-systolic-eccentricity-index",
+      "lv-fractional-shortening"
+    ],
+    "aliases": [
+      "rv-fac-fraction",
+      "RV fractional area change (as a fraction)",
+      "RV FAC",
+      "lv-systolic-eccentricity-index",
+      "LV end-systolic eccentricity index",
+      "Systolic EI",
+      "lv-fractional-shortening",
+      "LV fractional shortening",
+      "FS"
+    ]
+  },
+  {
+    "code": "C03",
+    "id": "neonatal-output",
+    "title": "Weight-indexed ventricular output",
+    "route": "/measurement-atlas/neonatal-output/",
+    "tech": "2D + PW",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "cf287d7c6beee82a",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C04",
+    "id": "la-ao",
+    "title": "LA/Ao — neonatal M-mode",
+    "route": "/measurement-atlas/la-ao/",
+    "tech": "M-mode",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "7dadf5fb243d6bbc",
+    "params": [
+      "la-to-aorta-ratio"
+    ],
+    "aliases": [
+      "la-to-aorta-ratio",
+      "Left atrium to aorta ratio",
+      "LA/Ao"
+    ]
+  },
+  {
+    "code": "C05",
+    "id": "branch-flow",
+    "title": "Branch PA — neonatal diastolic velocity",
+    "route": "/measurement-atlas/branch-flow/",
+    "tech": "PW",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "13bd00e1e5acfe0e",
+    "params": [
+      "branch-pa-diastolic-velocity"
+    ],
+    "aliases": [
+      "branch-pa-diastolic-velocity",
+      "Branch pulmonary artery diastolic flow velocity"
+    ]
+  },
+  {
+    "code": "C06",
+    "id": "post-switch",
+    "title": "Branch PA velocity after arterial switch",
+    "route": "/measurement-atlas/post-switch/",
+    "tech": "2D + PW + CW",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "fa1a7158f1dadd94",
+    "params": [
+      "branch-pa-peak-velocity"
+    ],
+    "aliases": [
+      "branch-pa-peak-velocity",
+      "Branch pulmonary artery peak Doppler velocity"
+    ]
+  },
+  {
+    "code": "C07",
+    "id": "ductus",
+    "title": "PDA — size and direction of flow",
+    "route": "/measurement-atlas/ductus/",
+    "tech": "2D + colour + PW + CW",
+    "population": "Neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "2855fbb9bac74cd5",
+    "params": [
+      "pda-right-to-left-flow"
+    ],
+    "aliases": [
+      "pda-right-to-left-flow",
+      "Right-to-left share of transductal systolic flow"
+    ]
+  },
+  {
+    "code": "C08",
+    "id": "pv-connection",
+    "title": "Pulmonary venous drainage and peak velocity",
+    "route": "/measurement-atlas/pv-connection/",
+    "tech": "Colour + PW",
+    "population": "Congenital & neonatal TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "37c5361b0099b24d",
+    "params": [
+      "pulmonary-vein-velocity"
+    ],
+    "aliases": [
+      "pulmonary-vein-velocity",
+      "Pulmonary vein flow velocity"
+    ]
+  },
+  {
+    "code": "C09",
+    "id": "arch-flow",
+    "title": "Coarctation — arch and abdominal Doppler",
+    "route": "/measurement-atlas/arch-flow/",
+    "tech": "2D + colour + CW + PW",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "bebf2ea001d2c9de",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C10",
+    "id": "asd-diameter-rims",
+    "title": "Secundum ASD — diameter and rims",
+    "route": "/measurement-atlas/asd-diameter-rims/",
+    "tech": "2D + colour",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "e932579b4ff93d52",
+    "params": [
+      "asd-diameter",
+      "atrial-septal-rim"
+    ],
+    "aliases": [
+      "asd-diameter",
+      "Atrial septal defect diameter",
+      "atrial-septal-rim",
+      "Atrial septal defect rim length"
+    ]
+  },
+  {
+    "code": "C11",
+    "id": "pfo-contrast",
+    "title": "PFO assessment — agitated saline contrast",
+    "route": "/measurement-atlas/pfo-contrast/",
+    "tech": "Contrast TTE",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "990dbe29c0eeee3a",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C12",
+    "id": "atrial-septum-excursion",
+    "title": "Interatrial septum — excursion",
+    "route": "/measurement-atlas/atrial-septum-excursion/",
+    "tech": "2D — cine",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "9067f171ea4ebc21",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C13",
+    "id": "shunt-flow-ratio",
+    "title": "Pulmonary to systemic flow — Qp/Qs",
+    "route": "/measurement-atlas/shunt-flow-ratio/",
+    "tech": "2D + PW",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "eac17f7cbf0b8537",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C14",
+    "id": "vsd-peak-gradient",
+    "title": "VSD — shunt direction and peak gradient",
+    "route": "/measurement-atlas/vsd-peak-gradient/",
+    "tech": "Colour + CW",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "eac5729ee77b3787",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C15",
+    "id": "avsd-balance",
+    "title": "AVSD — modified AV valve index",
+    "route": "/measurement-atlas/avsd-balance/",
+    "tech": "2D — contour",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "a8bd1ff1d8ba4879",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C16",
+    "id": "ebstein-offset",
+    "title": "Ebstein anomaly — septal leaflet displacement",
+    "route": "/measurement-atlas/ebstein-offset/",
+    "tech": "2D — indexed length",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "63ebe80608a04b08",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "C17",
+    "id": "fontan-flow",
+    "title": "Fontan pathway — serial flow assessment",
+    "route": "/measurement-atlas/fontan-flow/",
+    "tech": "Congenital colour + PW",
+    "population": "Congenital TTE",
+    "group": "Congenital & neonatal",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "68a2696db8edab15",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P01",
+    "id": "paed-reference-selection",
+    "title": "Paediatric measurement and z-score selection",
+    "route": "/measurement-atlas/paed-reference-selection/",
+    "tech": "2D — M-mode",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "e0dce43401b4de32",
+    "params": [
+      "measurement-z-score"
+    ],
+    "aliases": [
+      "measurement-z-score",
+      "Z score of a cardiac measurement"
+    ]
+  },
+  {
+    "code": "P02",
+    "id": "paed-mmode-lv",
+    "title": "Short-axis LV M-mode in children and preterm infants",
+    "route": "/measurement-atlas/paed-mmode-lv/",
+    "tech": "M-mode",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "2e916076741c67f6",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P03",
+    "id": "paed-max-wall",
+    "title": "Maximum paediatric LV wall thickness",
+    "route": "/measurement-atlas/paed-max-wall/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "37fd0a8fa901b62c",
+    "params": [
+      "lv-wall-thickness-z-score"
+    ],
+    "aliases": [
+      "lv-wall-thickness-z-score",
+      "LV wall thickness z score"
+    ]
+  },
+  {
+    "code": "P04",
+    "id": "paed-av-annuli",
+    "title": "Mitral and tricuspid annuli in two planes",
+    "route": "/measurement-atlas/paed-av-annuli/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "3b12f4705ac059c4",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P05",
+    "id": "paed-semilunar-annuli",
+    "title": "Aortic and pulmonary annuli in systole",
+    "route": "/measurement-atlas/paed-semilunar-annuli/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "f10bf3789b77553b",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P06",
+    "id": "paed-aortic-root",
+    "title": "Paediatric root, STJ and ascending aorta",
+    "route": "/measurement-atlas/paed-aortic-root/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "dcd93aefd29b59c6",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P07",
+    "id": "paed-arch-preterm",
+    "title": "Transverse arch, isthmus and preterm aortic survey",
+    "route": "/measurement-atlas/paed-arch-preterm/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "c2bcae4fda8bf5e9",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P08",
+    "id": "paed-pulmonary-arteries",
+    "title": "Main and branch pulmonary artery diameters",
+    "route": "/measurement-atlas/paed-pulmonary-arteries/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "921aea5323fcaeda",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P09",
+    "id": "paed-coronaries-kawasaki",
+    "title": "Proximal coronary dimensions and Kawasaki follow-up",
+    "route": "/measurement-atlas/paed-coronaries-kawasaki/",
+    "tech": "2D — linear",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "5b82868516cd5e76",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P10",
+    "id": "paed-lv-length-mass",
+    "title": "PHN LV area, length, volume and mass",
+    "route": "/measurement-atlas/paed-lv-length-mass/",
+    "tech": "2D — contour",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "32e40a66621a3bd9",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P11",
+    "id": "paed-atrial-area",
+    "title": "Paediatric atrial areas and biplane LA contours",
+    "route": "/measurement-atlas/paed-atrial-area/",
+    "tech": "2D — contour",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "38a55eb67643fccb",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P15",
+    "id": "paed-tapse",
+    "title": "TAPSE and childhood growth",
+    "route": "/measurement-atlas/paed-tapse/",
+    "tech": "M-mode",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "adcdb64b2f8d14ca",
+    "params": [],
+    "aliases": []
+  },
+  {
+    "code": "P16",
+    "id": "paed-ste-platform",
+    "title": "Paediatric ventricular strain and software conventions",
+    "route": "/measurement-atlas/paed-ste-platform/",
+    "tech": "2D — strain",
+    "population": "Paediatric TTE",
+    "group": "Paediatric models",
+    "modalities": [
+      "TTE"
+    ],
+    "action": "add",
+    "revision": "d2be45939495c935",
+    "params": [],
+    "aliases": []
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "id": "paed-atrial-area",
+  "title": "Paediatric atrial areas and biplane LA contours",
+  "params": [],
+  "topics": [
+    "paediatric-atrial-inflow-tdi",
+    "cantinotti-2014-paediatric-reference"
+  ],
+  "tech": "2D — contour",
+  "intro": "Record maximal atrial area before atrioventricular opening. The apical four-chamber area and biplane volume models require different inputs.",
+  "art": [
+    {
+      "frame": "09C",
+      "vb": "-22 -4 1035 1285",
+      "title": "LA area — A4C",
+      "note": "Close across the annular plane and bridge the ostia. Keep the venous and appendage contours outside the cavity.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 963 816 984 812 1006 L735 1112 C693 1133 654 1140 610 1136 L491 1096 Q471 1091 459 1074 C424 1027 443 882 450 829 Q462 724 511 689 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 963 816 984 812 1006 L735 1112 C693 1133 654 1140 610 1136 L491 1096 Q471 1091 459 1074 C424 1027 443 882 450 829 Q462 724 511 689 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><rect x=\"571.34\" y=\"857.54\" width=\"147.32\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"645.0\" y=\"888.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">LA area</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M273.00 450.00 L174.00 588.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M273.00 450.00 L174.00 588.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"174.00\" cy=\"588.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M273.00 450.00 L399.00 591.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M273.00 450.00 L399.00 591.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"188.86\" y=\"429.28\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"273.0\" y=\"459.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M680.00 501.00 L511.00 689.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M680.00 501.00 L511.00 689.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M680.00 501.00 L775.00 665.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M680.00 501.00 L775.00 665.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"593.62\" y=\"480.28\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"680.0\" y=\"510.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text></g>",
+      "zoom": "2 359 955 859",
+      "id": "view-1"
+    },
+    {
+      "frame": "09C",
+      "vb": "-22 -4 1035 1285",
+      "title": "RA area — A4C",
+      "note": "Close across the annular plane and bridge the ostia. Keep the venous and appendage contours outside the cavity.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M174 588 C99 640 48 746 52 860 C59 1030 258 1158 387 1062 C418 1039 411 946 426 837 C442 732 434 651 399 591 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M174 588 C99 640 48 746 52 860 C59 1030 258 1158 387 1062 C418 1039 411 946 426 837 C442 732 434 651 399 591 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"174.00\" cy=\"588.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"174.00\" cy=\"588.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><rect x=\"171.34\" y=\"820.54\" width=\"147.32\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"245.0\" y=\"851.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">RA area</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M273.00 450.00 L174.00 588.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M273.00 450.00 L174.00 588.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"174.00\" cy=\"588.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M273.00 450.00 L399.00 591.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M273.00 450.00 L399.00 591.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"188.86\" y=\"429.28\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"273.0\" y=\"459.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M680.00 501.00 L511.00 689.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M680.00 501.00 L511.00 689.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M680.00 501.00 L775.00 665.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M680.00 501.00 L775.00 665.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"593.62\" y=\"480.28\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"680.0\" y=\"510.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text></g>",
+      "zoom": "2 359 955 859",
+      "id": "view-2"
+    },
+    {
+      "frame": "15B",
+      "title": "LA-focused A4C — end-systole",
+      "vb": "165 304 853 1021",
+      "zoom": "342 523 673 774",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C693 1167 654 1174 610 1170 L491 1130 Q471 1125 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C693 1167 654 1174 610 1170 L491 1130 Q471 1125 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Close the atrial contour across the two mitral hinges. Bridge both visible pulmonary vein openings and exclude the appendage.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M637.00 583.00 L511.00 689.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M637.00 583.00 L511.00 689.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M637.00 583.00 L775.00 665.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M637.00 583.00 L775.00 665.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"550.62\" y=\"562.28\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"637.0\" y=\"592.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text><rect x=\"588.88\" y=\"885.10\" width=\"82.25\" height=\"51.80\" rx=\"12.25\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"630.0\" y=\"922.9\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M919.00 722.00 L901.00 830.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M919.00 722.00 L901.00 830.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"901.00\" cy=\"830.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"879.61\" y=\"702.76\" width=\"78.78\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"919.0\" y=\"730.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">LAA</text><path d=\"M860.00 1164.00 L783.00 1105.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M860.00 1164.00 L783.00 1105.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"783.00\" cy=\"1105.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"828.27\" y=\"1144.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"860.0\" y=\"1173.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text><path d=\"M466.00 1226.00 L553.00 1159.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M466.00 1226.00 L553.00 1159.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"553.00\" cy=\"1159.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"434.27\" y=\"1206.02\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"466.0\" y=\"1235.18\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text></g>",
+      "id": "view-3"
+    },
+    {
+      "frame": "16B",
+      "title": "LA-focused A2C — end-systole",
+      "vb": "227 290 900 1016",
+      "zoom": "388 463 727 805",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9876883406 -0.156434465 0.156434465 0.9876883406 -89.16277005 105.0795889)\"><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C651 1188 528 1178 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M511 689 L775 665 C816 688 841 763 845 816 L849 892 C841 997 816 1018 812 1040 L735 1146 C651 1188 528 1178 459 1108 C431 1045 443 905 450 835 Q456 729 511 689 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"511.00\" cy=\"689.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"775.00\" cy=\"665.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Use the matching maximum-size frame just before mitral opening. Exclude the appendage and bridge the visible pulmonary vein entrance.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M631.20 581.25 L523.33 705.66\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.20 581.25 L523.33 705.66\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"523.33\" cy=\"705.66\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M631.20 581.25 L780.32 640.66\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M631.20 581.25 L780.32 640.66\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"780.32\" cy=\"640.66\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"544.82\" y=\"560.53\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"631.2\" y=\"590.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text><rect x=\"634.47\" y=\"880.41\" width=\"82.25\" height=\"51.80\" rx=\"12.25\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"675.59\" y=\"918.21\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M931.47 674.43 L930.59 783.91\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M931.47 674.43 L930.59 783.91\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"930.59\" cy=\"783.91\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"892.08\" y=\"655.19\" width=\"78.78\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"931.47\" y=\"683.27\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">LAA</text><path d=\"M942.34 1120.22 L857.06 1073.99\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M942.34 1120.22 L857.06 1073.99\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"857.06\" cy=\"1073.99\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"910.61\" y=\"1100.24\" width=\"63.45\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"942.34\" y=\"1129.4\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">PV</text></g>",
+      "id": "view-4"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "Open each atrium to its true roof. Avoid foreshortening. For biplane LA assessment acquire separate LA-focused four- and two-chamber views."
+    ],
+    [
+      "Phase",
+      "Freeze at maximal atrial size during ventricular end-systole. Verify the annular plane and valve opening."
+    ]
+  ],
+  "measure": [
+    "Trace the atrial endocardium between the two hinge points. Bridge venous ostia and exclude the appendage, then close across the annular plane.",
+    "Keep the Italian LA and RA four-chamber areas separate. For biplane area–length retain the two LA areas and annulus-to-roof lengths in matching planes."
+  ],
+  "checks": [
+    "The Bhatla paediatric LA model uses a body-size breakpoint at 1.0 m². Its numerical output and the ambiguous AP and transverse model mappings remain withheld in Valvia.",
+    "Avoid importing adult LA volume index limits or using a focused view that omits an atrial border."
+  ],
+  "sources": [
+    {
+      "title": "Cantinotti et al. paediatric chamber dimensions and areas, 2014",
+      "url": "https://doi.org/10.1016/j.echo.2014.08.005",
+      "locator": "Tables 1 and 4 — Acquisition methods and chamber nomograms"
+    },
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Atrial measurements at ventricular end-systole"
+    },
+    {
+      "title": "Bhatla et al. paediatric LAV, 2012",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.112.974428",
+      "locator": "Methods — LA area–length and body-size model"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P11",
+  "formula": "",
+  "panels": [],
+  "revision": "38a55eb67643fccb",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/paediatric-atrial-inflow-tdi/",
+      "label": "Atrial size, inflow and tissue Doppler",
+      "topic": "paediatric-atrial-inflow-tdi",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+      "label": "Cantinotti 2014 — chamber reference",
+      "topic": "cantinotti-2014-paediatric-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-atrial-area/"
+}

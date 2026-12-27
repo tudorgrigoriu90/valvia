@@ -1,0 +1,107 @@
+{
+  "id": "paed-semilunar-annuli",
+  "title": "Aortic and pulmonary annuli in systole",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference",
+    "preterm-valve-reference",
+    "italian-2017-valve-reference"
+  ],
+  "tech": "2D — linear",
+  "intro": "Freeze the open semilunar valve and measure the leaflet hinges. Preserve the exact view for each pulmonary annulus diameter.",
+  "art": [
+    {
+      "frame": "23B",
+      "vb": "-75 85 1252 971",
+      "title": "Aortic annulus — PLAX",
+      "note": "Select maximal systolic opening. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9816271834 -0.1908089954 0.1908089954 0.9816271834 -91.42083958 108.5582796)\"><path d=\"M320.00 348.00 L320.00 538.00M338.00 348.00 L302.00 348.00M338.00 538.00 L302.00 538.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M320.00 348.00 L320.00 538.00M338.00 348.00 L302.00 348.00M338.00 538.00 L302.00 538.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"385.04\" y=\"435.88\" width=\"164.72\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"467.4\" y=\"467.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#45F5DC\">AoV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M467.40 457.34 L289.10 389.11\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M467.40 457.34 L289.10 389.11\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"289.10\" cy=\"389.11\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M467.40 457.34 L325.36 575.61\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M467.40 457.34 L325.36 575.61\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"325.36\" cy=\"575.61\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"378.16\" y=\"437.36\" width=\"178.47\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"467.4\" y=\"466.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#F4FFFF\">AoV hinges</text></g>",
+      "zoom": "59 150 738 539",
+      "id": "view-1"
+    },
+    {
+      "frame": "05B",
+      "vb": "84 46 699 748",
+      "title": "Pulmonary annulus — PSAX",
+      "note": "Select maximal systolic opening. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M448.00 461.00 L596.00 341.00M437.80 448.42 L458.20 473.58M585.80 328.42 L606.20 353.58\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M448.00 461.00 L596.00 341.00M437.80 448.42 L458.20 473.58M585.80 328.42 L606.20 353.58\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"296.96\" y=\"280.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"363.0\" y=\"308.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">PV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M363.00 300.00 L448.00 461.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M363.00 300.00 L448.00 461.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"448.00\" cy=\"461.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M363.00 300.00 L596.00 341.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M363.00 300.00 L596.00 341.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"596.00\" cy=\"341.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"290.88\" y=\"282.24\" width=\"144.24\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"363.0\" y=\"308.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">PV hinges</text></g>",
+      "zoom": "245 152 532 534",
+      "id": "view-2"
+    },
+    {
+      "frame": "03B",
+      "vb": "-140 0 1236 844",
+      "title": "Pulmonary annulus — PLAX",
+      "note": "Select maximal systolic opening. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M565.41 398.80 L696.59 245.20M553.09 388.28 L577.72 409.32M684.28 234.68 L708.91 255.72\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M565.41 398.80 L696.59 245.20M553.09 388.28 L577.72 409.32M684.28 234.68 L708.91 255.72\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"426.96\" y=\"162.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"493.0\" y=\"190.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">PV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M493.00 182.00 L565.41 398.80\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M493.00 182.00 L565.41 398.80\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"565.41\" cy=\"398.80\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M493.00 182.00 L696.59 245.20\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M493.00 182.00 L696.59 245.20\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"696.59\" cy=\"245.20\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"420.88\" y=\"164.24\" width=\"144.24\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"493.0\" y=\"190.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">PV hinges</text></g>",
+      "zoom": "336 101 585 523",
+      "id": "view-3"
+    }
+  ],
+  "acquire": [
+    [
+      "Aortic",
+      "Optimise the LV outflow tract and aortic root in PLAX. Resolve both annular insertions."
+    ],
+    [
+      "Pulmonary",
+      "In PSAX tilt superiorly to open the RVOT. For the separate long-axis diameter, tilt PLAX anterosuperiorly into the RV outflow plane."
+    ]
+  ],
+  "measure": [
+    "At maximal systolic opening measure hinge to hinge, perpendicular to the outflow. Keep the aortic and pulmonary annulus distinct from a subvalvar or supravalvar diameter.",
+    "PHN stores ANN, PVSAX and PVLAX separately in cm. Select the corresponding view-specific row.",
+    "The preterm study uses peak systolic PLAX for the aortic annulus and PSAX for the pulmonary annulus, both in mm. Record birth weight in kg and study day."
+  ],
+  "checks": [
+    "For the early preterm dataset, verify cohort and study day. The long-axis pulmonary measurement has no matching Van Ark row.",
+    "Avoid a diameter joining the leaflet tips or a diagonal through the sinuses."
+  ],
+  "sources": [
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Figure 31 — Semilunar annular diameters"
+    },
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "van Ark et al. cardiac valve annuli in extremely preterm infants, 2018",
+      "url": "https://doi.org/10.1159/000488387",
+      "locator": "Methods and Table 3 — Valve diameters, views and timing"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P05",
+  "formula": "",
+  "panels": [],
+  "revision": "f10bf3789b77553b",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/preterm-valve-reference/",
+      "label": "Preterm valve annuli — birth weight",
+      "topic": "preterm-valve-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+      "label": "Cantinotti 2017 — valvar and arterial dimensions",
+      "topic": "italian-2017-valve-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-semilunar-annuli/"
+}

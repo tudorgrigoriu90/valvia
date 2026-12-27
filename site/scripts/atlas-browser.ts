@@ -40,8 +40,9 @@ export function normalizeAtlas(value: string) {
     .toLowerCase()
     .replace(/[′’‘`]/g, "'")
     .replace(/[‐‑‒–—−]/g, '-')
-    .replace(/\s*\/\s*/g, '/')
     .replace(/\s+/g, ' ')
+    .replaceAll(' /', '/')
+    .replaceAll('/ ', '/')
     .trim();
 }
 export function searchRank(record: Pick<SearchRecord, 'title' | 'aliases'>, query: string) {
@@ -68,6 +69,31 @@ function required<T>(value: T | null | undefined): T {
   if (value === null || value === undefined) throw new Error('Missing Atlas browser control');
   return value;
 }
+// Home ships just the 164 canonical links. Reuse those rows for additional groups and search,
+// retaining unique occurrence IDs so Back can restore the exact link the visitor followed.
+export function expandAtlasRows(root: HTMLElement, records: readonly Pick<SearchRecord, 'id'>[]) {
+  const lists = root.querySelectorAll<HTMLElement>('[data-atlas-members]');
+  if (!lists.length) return;
+  const originals = new Map(
+    [...root.querySelectorAll<HTMLElement>('[data-atlas-row]')].map((row) => [row.dataset.atlasRow, row]),
+  );
+  for (const list of lists) {
+    const occurrence = list.closest('[data-atlas-group]')?.id ?? 'home-atlas-search';
+    const rows = required(list.dataset.atlasMembers)
+      .split(' ')
+      .map((slot) => {
+        const { id } = required(records[Number(slot)]);
+        const original = required(originals.get(id));
+        if (original.parentElement === list) return original;
+        const copy = original.cloneNode(true) as HTMLElement;
+        const link = required(copy.querySelector('a'));
+        link.id = occurrence + '-' + id;
+        return copy;
+      });
+    list.replaceChildren(...rows);
+    delete list.dataset.atlasMembers;
+  }
+}
 export function mountAtlas(root: HTMLElement, changed: () => void): AtlasController {
   const query = required(root.querySelector<HTMLInputElement>('[data-atlas-query]'));
   const panels = new Map(
@@ -79,6 +105,25 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   const empty = required(root.querySelector<HTMLElement>('[data-atlas-empty]'));
   const status = required(root.querySelector<HTMLElement>('[data-atlas-status]'));
   const records = JSON.parse(root.getAttribute('data-atlas-data') ?? '[]') as SearchRecord[];
+  // Keep the compact Home payload searchable without a second copy of every title or route.
+  const home = root.closest<HTMLDetailsElement>('[data-atlas-home]');
+  let compact = !root.hasAttribute('data-atlas-data') && !!home;
+  function expandHome() {
+    if (!compact) return;
+    for (const row of root.querySelectorAll<HTMLElement>('[data-slot]')) {
+      const terms = required(row.dataset.terms).split('|');
+      records[Number(row.dataset.slot)] = {
+        id: required(row.dataset.atlasRow),
+        title: required(row.querySelector('strong')).textContent,
+        aliases: [...terms, required(row.querySelector('span')).textContent],
+        modalities: ['TTE'],
+      };
+      delete row.dataset.slot;
+      delete row.dataset.terms;
+    }
+    expandAtlasRows(root, records);
+    compact = false;
+  }
   let state = freshAtlas();
   const allGroups = (tab: Browse) => [
     ...required(panels.get(tab)).querySelectorAll<HTMLDetailsElement>('[data-atlas-group]'),
@@ -95,6 +140,8 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
     },
   });
   function render() {
+    if (compact && !home?.open) return;
+    expandHome();
     const eligible = new Set(
       records.filter((r) => state.modality === 'all' || r.modalities.includes(state.modality)).map((r) => r.id),
     );
@@ -113,18 +160,22 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
       button.tabIndex = selected ? 0 : -1;
     }
     for (const input of radio) input.checked = input.value === state.modality;
-    const matches = records
-      .map((record, index) => ({ record, index, rank: searchRank(record, state.query) }))
-      .filter((x) => eligible.has(x.record.id) && Number.isFinite(x.rank))
-      .sort((a, b) => a.rank - b.rank || a.index - b.index);
-    const results = [...search.querySelectorAll<HTMLElement>('[data-atlas-row]')];
-    const byId = new Map(results.map((row) => [row.dataset.atlasRow, row]));
-    for (const row of results) row.hidden = true;
-    for (const { record } of matches) {
-      const row = byId.get(record.id);
-      if (row) {
-        row.hidden = false;
-        row.parentElement?.append(row);
+    const matches = searching
+      ? records
+          .map((record, index) => ({ record, index, rank: searchRank(record, state.query) }))
+          .filter((x) => eligible.has(x.record.id) && Number.isFinite(x.rank))
+          .sort((a, b) => a.rank - b.rank || a.index - b.index)
+      : [];
+    if (searching) {
+      const results = [...search.querySelectorAll<HTMLElement>('[data-atlas-row]')];
+      const byId = new Map(results.map((row) => [row.dataset.atlasRow, row]));
+      for (const row of results) row.hidden = true;
+      for (const { record } of matches) {
+        const row = byId.get(record.id);
+        if (row) {
+          row.hidden = false;
+          row.parentElement?.append(row);
+        }
       }
     }
     search.hidden = !searching || !matches.length;
@@ -203,6 +254,10 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
         }
       });
   }
+  if (compact)
+    home?.addEventListener('toggle', () => {
+      if (compact && home.open) render();
+    });
   restore(null);
   required(root.querySelector<HTMLElement>('[data-atlas-controls]')).hidden = false;
   return {

@@ -7,7 +7,7 @@ import { buildThresholdList } from '../../core/values/table';
 import { getContent } from '../lib/content';
 import Footnotes from './Footnotes.astro';
 import GlossaryLink from './GlossaryLink.astro';
-import ParameterMeasureLink from './ParameterMeasureLink.astro';
+import AtlasReturnLinks from './AtlasReturnLinks.astro';
 import { rowId } from '../lib/measurement-links';
 import ValueText from './ValueText.astro';
 
@@ -56,11 +56,12 @@ const rowSocieties = (value: LoadedValue): string =>
           <th scope="row" data-label="Measurement">
             <abbr title={item.name}>{item.label}</abbr>
             <GlossaryLink parameter={item.value.parameter} />
-            <ParameterMeasureLink
+            <AtlasReturnLinks
               topic={topic}
               block={block.id}
               anchor={rowId(block.id, item.value.parameter, index, itemIds[index])}
               label={item.label}
+              values={[item.value]}
             />
             {item.value.grade !== undefined && <span class="threshold-list__grade">{item.value.grade}</span>}
           </th>
@@ -83,11 +84,12 @@ const rowSocieties = (value: LoadedValue): string =>
         <span class="threshold-list__parameter">
           <abbr title={item.name}>{item.label}</abbr>
           <GlossaryLink parameter={item.value.parameter} />
-          <ParameterMeasureLink
+          <AtlasReturnLinks
             topic={topic}
             block={block.id}
             anchor={rowId(block.id, item.value.parameter, index, itemIds[index])}
             label={item.label}
+            values={[item.value]}
           />
           {item.population !== '' && <span class="population">{item.population}</span>}
         </span>

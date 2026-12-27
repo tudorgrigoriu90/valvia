@@ -136,7 +136,7 @@ export function initReviewedAnatomy(root: HTMLElement) {
           .split(/\s+/)
           .map((pair) => {
             const [x, y] = pair.split(',').map(Number);
-            return { x: x ?? NaN, y: y ?? NaN };
+            return { x: x ?? Number.NaN, y: y ?? Number.NaN };
           });
         return polygon.length >= 3 && pointInPolygon(p, polygon);
       });

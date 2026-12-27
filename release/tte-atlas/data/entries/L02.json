@@ -1,0 +1,113 @@
+{
+  "id": "mass",
+  "title": "LV mass, indexation and relative wall thickness",
+  "params": [
+    "lv-mass",
+    "lv-mass-index",
+    "lv-mass-height-index",
+    "relative-wall-thickness",
+    "posterior-wall-thickness",
+    "septal-wall-thickness"
+  ],
+  "topics": [
+    "hypertensive-heart-disease",
+    "lv-wall-thickness-mass-and-geometry"
+  ],
+  "tech": "2D",
+  "intro": "Use three end-diastolic linear dimensions to estimate mass and relative wall thickness.",
+  "acquire": [
+    [
+      "PLAX",
+      "Measure septum, cavity and posterior wall on a common perpendicular near the mitral tips at ED. Avoid trabeculae, RV structures and oblique sections."
+    ]
+  ],
+  "measure": [
+    "Convert IVSd, LVIDd and PWTd to centimetres before cubing. For 1.0, 5.0 and 1.0 cm the estimated mass is 182.0 g.",
+    "Divide by BSA in m² or by height in metres raised to 2.7 according to the selected reference. State the denominator.",
+    "For the posterior-wall convention RWT = 2 × PWTd / LVIDd. The example gives 0.40. Pair RWT with indexed mass for geometry."
+  ],
+  "checks": [
+    "Small errors are amplified by cubing. Marked regional hypertrophy and distorted geometry can invalidate this model."
+  ],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003",
+      "locator": "LV size, systolic function and mass — Tables 1 and 5"
+    },
+    {
+      "title": "EACVI/ASE hypertension 2015",
+      "url": "https://doi.org/10.1016/j.echo.2015.05.002",
+      "locator": "Mass indexation and geometry"
+    }
+  ],
+  "art": [
+    {
+      "frame": "01A",
+      "title": "PLAX — end-diastole",
+      "marks": "<path d=\"M512.030660508145 228.1437721317214L506.33301885767605 291.45090158137737L476.5016279365713 622.9108007047676L470.831042858916 685.9173015676002M493.03066050814505 226.43377213172138l38 3.42M487.33301885767605 289.7409015813774l38 3.42M457.5016279365713 621.2008007047675l38 3.42M451.831042858916 684.2073015676002l38 3.42\" fill=\"none\" stroke=\"#082237\" stroke-width=\"9.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M512.030660508145 228.1437721317214L506.33301885767605 291.45090158137737L476.5016279365713 622.9108007047676L470.831042858916 685.9173015676002M493.03066050814505 226.43377213172138l38 3.42M487.33301885767605 289.7409015813774l38 3.42M457.5016279365713 621.2008007047675l38 3.42M451.831042858916 684.2073015676002l38 3.42\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.3\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"340.3418396829105\" y=\"235.79733685654935\" width=\"103.68\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"392.18183968291055\" y=\"270.35733685654935\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">IVSd</text><rect x=\"312.8173233971237\" y=\"433.18085114307246\" width=\"123.19999999999999\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"374.4173233971237\" y=\"467.74085114307246\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">LVEDD</text><rect x=\"295.0663353977436\" y=\"630.4140511361838\" width=\"123.19999999999999\" height=\"48.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"9.6\"/><text x=\"356.66633539774364\" y=\"664.9740511361838\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"32\" font-weight=\"650\" fill=\"#45F5DC\">LVPWd</text>",
+      "labels": "<rect x=\"448.73\" y=\"133.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"476\" y=\"162.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">RV</text><rect x=\"295.73\" y=\"374.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"323\" y=\"403.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text><rect x=\"877.73\" y=\"493.75\" width=\"54.54\" height=\"40.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.1\"/><text x=\"905\" y=\"522.91\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#f3f8fc\">LA</text><rect x=\"360.71\" y=\"228.75\" width=\"102.58\" height=\"34.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"6.8999999999999995\"/><text x=\"412\" y=\"253.59\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Septum</text><rect x=\"311.26\" y=\"630.5\" width=\"205.48\" height=\"33.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"6.6\"/><text x=\"414\" y=\"654.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#f3f8fc\">Posterior wall</text>",
+      "note": "Use a section perpendicular to the LV long axis at the leaflet tips. Confirm the phase on cine.",
+      "vb": "-51 -4 1260 888",
+      "zoom": "250 136 526 614",
+      "id": "view-1"
+    }
+  ],
+  "formula": "Mass (g) = 0.8 × 1.04 × [(IVSd + LVIDd + PWTd)³ − LVIDd³] + 0.6",
+  "population": "Adult TTE",
+  "code": "L02",
+  "panels": [],
+  "revision": "69cc18360d5a4612",
+  "related": [],
+  "references": [
+    {
+      "href": "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-index",
+      "label": "Hypertensive heart disease: LVH thresholds · LV mass index",
+      "topic": "hypertensive-heart-disease",
+      "kind": "row"
+    },
+    {
+      "href": "/cardiomyopathies-and-heart-failure/hypertensive-heart-disease/#p-lv-mass-height-index",
+      "label": "Hypertensive heart disease: LVH thresholds · LV mass indexed to height^2.7",
+      "topic": "hypertensive-heart-disease",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass",
+      "label": "LV wall thickness, mass & geometry · LV mass",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-index",
+      "label": "LV wall thickness, mass & geometry · LV mass index",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-lv-mass-height-index",
+      "label": "LV wall thickness, mass & geometry · LV mass indexed to height^2.7",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-relative-wall-thickness",
+      "label": "LV wall thickness, mass & geometry · Relative wall thickness",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-posterior-wall-thickness",
+      "label": "LV wall thickness, mass & geometry · Posterior wall thickness",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-wall-thickness-mass-and-geometry/#p-septal-wall-thickness",
+      "label": "LV wall thickness, mass & geometry · Interventricular septal thickness",
+      "topic": "lv-wall-thickness-mass-and-geometry",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/mass/"
+}

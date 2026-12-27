@@ -1,0 +1,119 @@
+{
+  "id": "paed-coronaries-kawasaki",
+  "title": "Proximal coronary dimensions and Kawasaki follow-up",
+  "params": [],
+  "topics": [
+    "paediatric-coronary-dimensions",
+    "paediatric-kawasaki-disease",
+    "phn-2017-paediatric-reference",
+    "congenital-coronary-anomalies"
+  ],
+  "tech": "2D — linear",
+  "intro": "Measure the coronary lumen at a named site and preserve the absolute diameter alongside its model. A branch point can falsely enlarge the reading.",
+  "art": [
+    {
+      "frame": "27A",
+      "vb": "253 157 795 587",
+      "title": "PSAX — LMCA",
+      "note": "Use a parallel-sided left main segment clear of its ostium and bifurcation.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M773.71 507.56 L766.35 527.44M782.15 510.68 L765.27 504.44M774.79 530.57 L757.91 524.32\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M773.71 507.56 L766.35 527.44M782.15 510.68 L765.27 504.44M774.79 530.57 L757.91 524.32\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"2.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"702.43\" y=\"613.72\" width=\"85.14\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"745.0\" y=\"637.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">LMCA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"570.76\" y=\"416.24\" width=\"54.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"598.0\" y=\"442.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><path d=\"M783.00 633.00 L766.00 517.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M783.00 633.00 L766.00 517.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"766.00\" cy=\"517.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"729.10\" y=\"618.20\" width=\"107.80\" height=\"29.60\" rx=\"7.00\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"783.0\" y=\"639.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#F4FFFF\">Left main</text><path d=\"M873.00 435.00 L854.00 531.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M873.00 435.00 L854.00 531.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"854.00\" cy=\"531.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"842.70\" y=\"420.20\" width=\"60.60\" height=\"29.60\" rx=\"7.00\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"873.0\" y=\"441.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#F4FFFF\">LAD</text></g>",
+      "zoom": "600 342 386 339",
+      "id": "view-1"
+    },
+    {
+      "frame": "27A",
+      "vb": "253 157 795 587",
+      "title": "PSAX — LAD",
+      "note": "Identify the anterior course before measuring proximal LAD. The short branch is magnified for clarity.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M859.12 518.17 L862.88 539.03M867.98 516.57 L850.26 519.76M871.74 537.44 L854.02 540.63\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M859.12 518.17 L862.88 539.03M867.98 516.57 L850.26 519.76M871.74 537.44 L854.02 540.63\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"2.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"835.67\" y=\"427.72\" width=\"66.66\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"869.0\" y=\"451.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">LAD</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"570.76\" y=\"416.24\" width=\"54.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"598.0\" y=\"442.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><path d=\"M783.00 633.00 L766.00 517.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M783.00 633.00 L766.00 517.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"766.00\" cy=\"517.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"729.10\" y=\"618.20\" width=\"107.80\" height=\"29.60\" rx=\"7.00\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"783.0\" y=\"639.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#F4FFFF\">Left main</text><path d=\"M873.00 435.00 L854.00 531.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M873.00 435.00 L854.00 531.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"854.00\" cy=\"531.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"842.70\" y=\"420.20\" width=\"60.60\" height=\"29.60\" rx=\"7.00\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"873.0\" y=\"441.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#F4FFFF\">LAD</text></g>",
+      "zoom": "600 342 386 339",
+      "id": "view-2"
+    },
+    {
+      "frame": "28A",
+      "vb": "181 98 754 574",
+      "title": "PSAX — RCA",
+      "note": "Plan a perpendicular span in the proximal RCA beyond the ostial flare.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M513.50 314.37 L503.87 333.26M521.51 318.46 L505.48 310.28M511.88 337.35 L495.85 329.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M513.50 314.37 L503.87 333.26M521.51 318.46 L505.48 310.28M511.88 337.35 L495.85 329.17\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"2.85\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"459.67\" y=\"226.72\" width=\"66.66\" height=\"32.56\" rx=\"7.70\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"493.0\" y=\"250.48\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"650\" fill=\"#45F5DC\">RCA</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"576.76\" y=\"458.24\" width=\"54.48\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"604.0\" y=\"484.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">Ao</text><path d=\"M400.00 230.00 L481.00 321.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M400.00 230.00 L481.00 321.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"481.00\" cy=\"321.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"369.70\" y=\"215.20\" width=\"60.60\" height=\"29.60\" rx=\"7.00\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"400.0\" y=\"236.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#F4FFFF\">RCA</text></g>",
+      "zoom": "318 175 397 322",
+      "id": "view-3"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "Enlarge the aortic-level short axis and sweep above the cusps to follow each origin and proximal course. Use low-velocity colour to confirm flow, then measure on a sharp 2D frame."
+    ],
+    [
+      "Segment",
+      "Identify the left main, its bifurcation, proximal LAD in the anterior interventricular groove and proximal RCA. Confirm ambiguous anatomy in additional planes."
+    ]
+  ],
+  "measure": [
+    "Choose the best-defined maximal lumen, record phase and measure perpendicular to the vessel, inner edge to inner edge. Avoid the ostial funnel and branch flare.",
+    "For PHN retain LMCA, proximal LAD and proximal RCA in mm. Keep the BSA inputs, source and model constant on follow-up.",
+    "For Kawasaki review, map any further abnormal segments separately. Compare the greatest current and historical diameters and verified z scores. Record morphology and any visible thrombus."
+  ],
+  "checks": [
+    "An early reassuring study cannot exclude later aneurysm formation. Refer an unvisualised origin or suspected abnormal course for specialist assessment.",
+    "Valvia flags discordant boundary wording at exactly 8 mm. Preserve the raw diameter for specialist review and do not assign an automatic lower class. No Kawasaki classifier is enabled."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "ASE paediatric quantification 2010",
+      "url": "https://doi.org/10.1016/j.echo.2010.03.019",
+      "locator": "Table 7 and Figs 14–16 — Aortic, coronary and pulmonary measurements"
+    },
+    {
+      "title": "Jone et al. AHA Kawasaki disease update, 2024",
+      "url": "https://doi.org/10.1161/CIR.0000000000001295",
+      "locator": "Coronary imaging and risk classification — Review with the correction"
+    },
+    {
+      "title": "AHA Kawasaki update correction, 2025",
+      "url": "https://doi.org/10.1161/CIR.0000000000001313",
+      "locator": "Corrected Table 2 — Coronary risk levels"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P09",
+  "formula": "",
+  "panels": [],
+  "revision": "5b82868516cd5e76",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/paediatric-coronary-dimensions/",
+      "label": "Coronary dimensions and origin",
+      "topic": "paediatric-coronary-dimensions",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/paediatric-kawasaki-disease/",
+      "label": "Kawasaki disease and coronary follow-up",
+      "topic": "paediatric-kawasaki-disease",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/congenital-heart-disease-paediatric-and-adult/congenital-coronary-anomalies/",
+      "label": "Coronary anomalies, myocardial perfusion and fistulae",
+      "topic": "congenital-coronary-anomalies",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-coronaries-kawasaki/"
+}

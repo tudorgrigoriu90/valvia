@@ -100,9 +100,9 @@ hash of its link set in `pages`, which shows in the state diff when a page's lis
 [`source-watch.yml`](../.github/workflows/source-watch.yml) runs on Mondays at 05:17 UTC and on demand
 (*Actions → Source watch → Run workflow*):
 
-1. `npx tsx pipeline/watch/cli.ts <dir>` ([`watch.ts`](../pipeline/watch/watch.ts)): PubMed for the window since the last
+1. `npx tsx pipeline/watch/cli.ts` ([`watch.ts`](../pipeline/watch/watch.ts)): PubMed for the window since the last
    run (14 days on the first run), Crossref errata for every registered DOI, the watched society pages, deduplication, one rendered issue per new
-   candidate in `<dir>/issues.json`, updated `pipeline/watch/state.json`.
+   candidate in `.valvia-reports/source-watch/issues.json`, updated `pipeline/watch/state.json`.
 2. Creates the labels if missing and opens the issues with `gh issue create` (titles and bodies passed as files and
    quoted variables, never `${{ }}` expressions).
 3. Commits the state file to `main` as `github-actions[bot]` (`CH-watch: source watcher state <date>`).
@@ -110,7 +110,7 @@ hash of its link set in `pages`, which shows in the state diff when a page's lis
    before the state is committed, so a failed commit can repeat issues next week but never loses one.
 
 Requests carry only a generic `User-Agent: valvia-source-watcher`, no e-mail or account. Run it locally with
-`npx tsx pipeline/watch/cli.ts /tmp/watch` (it rewrites `pipeline/watch/state.json`; discard that change unless you mean
+`npx tsx pipeline/watch/cli.ts` (it rewrites `pipeline/watch/state.json`; discard that change unless you mean
 to keep it). The `main` ruleset (TS-01.3.5) must let `github-actions[bot]` push, as for the content audit.
 
 **Dry run on 2026-11-13:** no new PubMed documents in the 14-day window, and 10 erratum/correction notices for 7

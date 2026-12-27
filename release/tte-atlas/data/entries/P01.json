@@ -1,0 +1,144 @@
+{
+  "id": "paed-reference-selection",
+  "title": "Paediatric measurement and z-score selection",
+  "params": [
+    "measurement-z-score"
+  ],
+  "topics": [
+    "paediatric-quantification-methods",
+    "paediatric-reference-model-selection",
+    "paediatric-normal-dimensions",
+    "phn-2017-paediatric-reference",
+    "cantinotti-2014-paediatric-reference",
+    "preterm-lv-reference",
+    "detroit-2008-reference",
+    "italian-2017-valve-reference"
+  ],
+  "tech": "2D — M-mode",
+  "intro": "A paediatric z score is interpretable only if the raw measurement, method and child match the chosen reference. LV diastolic diameter illustrates the choice.",
+  "art": [
+    {
+      "frame": "46A",
+      "title": "Paediatric 2D LV diameter — end-diastole",
+      "vb": "5 0 921 885",
+      "zoom": "84 146 773 725",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M232.43 419.63 L820.48 577.19\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.8\" stroke-dasharray=\"10 11\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M288.98 434.78 L730.93 553.20M293.18 419.13 L284.79 450.43M735.12 537.55 L726.74 568.85\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"430.90\" y=\"386.73\" width=\"116.37\" height=\"39.96\" rx=\"9.45\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"489.09\" y=\"415.89\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"27\" font-weight=\"650\" fill=\"#45F5DC\">LVIDd</text></g>",
+      "note": "Use the inner cavity borders at maximal LV area. This papillary-muscle level illustrates the older-child approach.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "46A",
+      "vb": "5 0 921 885",
+      "title": "PSAX — 2D-guided M-mode",
+      "note": "Cross the septum, LV cavity and posterior wall on a central line away from the papillary muscles.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M160.95 400.47 L883.27 594.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M160.95 400.47 L883.27 594.02\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"355.59\" y=\"296.06\" width=\"125.58\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"418.38\" y=\"324.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">M-mode</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g></g>",
+      "zoom": null,
+      "id": "view-2"
+    }
+  ],
+  "acquire": [
+    [
+      "Before imaging",
+      "Record gestational and postnatal age, current length or height, weight at scan, birth weight when relevant, sex where needed, rhythm, loading, respiratory support and actual anatomy."
+    ],
+    [
+      "LV example",
+      "Document whether the maximal end-diastolic cavity span was measured directly on a 2D short-axis frame or on a 2D-guided M-mode trace."
+    ]
+  ],
+  "measure": [
+    "Use the PHN 2D reference for a matching end-diastolic PSAX span. The Italian chamber study used short-axis M-mode for its LVIDd and LVIDs. The preterm LV study has its own scan-weight and sex strata.",
+    "Keep the measured value, native units, level, phase, method, model edition and required body-size inputs. For a supplied score, document the exact source.",
+    "Read a z score as position relative to the model’s expected value and dispersion. The usual ±2 SD reference limits alone do not diagnose disease."
+  ],
+  "checks": [
+    "Valvia displays definitions and static examples. No score calculation, interpolation, extrapolation or automatic model selection is enabled.",
+    "Avoid switching reference families between visits. Retain the raw measurement if the method, model eligibility or body-size inputs remain uncertain. Obesity, prematurity and reconstructed anatomy need particular care.",
+    "Detroit and Italian equations have their own measurement definitions and size adjustments. Model names are not interchangeable. Use the original measurement and denominator in the selected model."
+  ],
+  "sources": [
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Quantification and standardisation, p. 127 and Table 12"
+    },
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "Cantinotti et al. paediatric chamber dimensions and areas, 2014",
+      "url": "https://doi.org/10.1016/j.echo.2014.08.005",
+      "locator": "Tables 1 and 4 — Acquisition methods and chamber nomograms"
+    },
+    {
+      "title": "Choudhry et al. preterm M-mode LV through 2 kg, 2017",
+      "url": "https://doi.org/10.1016/j.echo.2017.04.010",
+      "locator": "LV measurements and Table 2 — Scan weight and sex strata"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P01",
+  "formula": "",
+  "panels": [],
+  "revision": "e0dce43401b4de32",
+  "related": [
+    "P02",
+    "P03",
+    "P09"
+  ],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/paediatric-quantification-methods/#p-measurement-z-score",
+      "label": "Quantification methods & indexing in children (BSA, z-scores) · Z score of a cardiac measurement",
+      "topic": "paediatric-quantification-methods",
+      "kind": "row"
+    },
+    {
+      "href": "/paediatric-echocardiography/paediatric-reference-model-selection/",
+      "label": "Reference model selection and limited-access extensions",
+      "topic": "paediatric-reference-model-selection",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/lv-dimensions-and-z-scores/",
+      "label": "LV dimensions and z-scores",
+      "topic": "paediatric-normal-dimensions",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+      "label": "Cantinotti 2014 — chamber reference",
+      "topic": "cantinotti-2014-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/preterm-lv-reference/",
+      "label": "Preterm M-mode LV — Choudhry 2017",
+      "topic": "preterm-lv-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/detroit-2008-reference/",
+      "label": "Detroit 2008 — historical comparator",
+      "topic": "detroit-2008-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+      "label": "Cantinotti 2017 — valvar and arterial dimensions",
+      "topic": "italian-2017-valve-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-reference-selection/"
+}

@@ -1,3 +1,4 @@
+import { nextBracketSpan } from '../bracket-spans';
 /** Minimal structural tokenizer for private manuscript display. No HTML execution or arbitrary links. */
 import { tableRows } from './manuscript';
 export interface Inline {
@@ -6,14 +7,27 @@ export interface Inline {
 }
 export type TextBlock = { kind: 'heading' | 'paragraph' | 'item'; text: string } | { kind: 'table'; rows: string[][] };
 export function inlineText(raw: string): Inline[] {
-  const clean = (text: string) => text.replace(/\*\*/g, '').replace(/`/g, '');
+  const clean = (text: string) => text.replaceAll('**', '').replaceAll('`', '');
   const out: Inline[] = [];
   let offset = 0;
-  for (const match of raw.matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)) {
-    const index = match.index;
+  let stop = 0;
+  let cursor = 0;
+  while (cursor < raw.length) {
+    const span = nextBracketSpan(raw, cursor);
+    if (!span) break;
+    cursor = span.end;
+    if (!span.inside || raw[span.end] !== '(') continue;
+    const urlStart = span.end + 1;
+    // The next delimiter can be reused across invalid, nested candidates.
+    if (stop < urlStart) {
+      stop = urlStart;
+      while (stop < raw.length && !/[\s)]/.test(raw[stop] ?? '')) stop++;
+    }
+    if (stop === urlStart || raw[stop] !== ')') continue;
+    const index = span.start;
     if (index > offset) out.push({ text: clean(raw.slice(offset, index)) });
-    const title = clean(match[1] ?? '');
-    const url = match[2] ?? '';
+    const title = clean(span.inside);
+    const url = raw.slice(urlStart, stop);
     try {
       const parsed = new URL(url);
       if (
@@ -27,7 +41,8 @@ export function inlineText(raw: string): Inline[] {
     } catch {
       out.push({ text: title });
     }
-    offset = index + match[0].length;
+    offset = stop + 1;
+    cursor = offset;
   }
   if (offset < raw.length) out.push({ text: clean(raw.slice(offset)) });
   return out;

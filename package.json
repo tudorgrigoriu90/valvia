@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node pipeline/build/production-guard.mjs && tsx pipeline/measurements/coverage.ts && astro build && tsx pipeline/redirects/cli.ts && tsx pipeline/csp/cli.ts && tsx pipeline/seo/cli.ts && pagefind --site dist && tsx pipeline/pwa/cli.ts",
+    "build": "node pipeline/build/production-guard.mjs && tsx pipeline/measurements/coverage.ts && astro build && tsx pipeline/redirects/cli.ts && tsx pipeline/csp/cli.ts && tsx pipeline/seo/cli.ts && pagefind --site dist && tsx pipeline/pwa/cli.ts && node pipeline/measurements/check-tte.mjs dist",
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "astro sync >/dev/null && eslint . --max-warnings 0",

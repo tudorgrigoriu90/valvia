@@ -33,7 +33,7 @@ export const slugify = (text: string): string =>
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^-|-$/g, '');
 
 export const modelSlug = (valve: LoadedProsthetic): string => slugify(valve.model ?? valve.name);
 

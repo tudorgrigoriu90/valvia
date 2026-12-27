@@ -1,0 +1,46 @@
+{
+  "id": "lvedd-2d-plax-adult",
+  "code": "M01",
+  "title": "LV end-diastolic diameter",
+  "population": "Adult TTE",
+  "tech": "2D",
+  "template": "linear",
+  "start": "edd",
+  "extra": [],
+  "sources": [
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "Section 2 opening paragraph",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    },
+    {
+      "title": "ASE/EACVI chamber quantification 2015",
+      "edition": "2015",
+      "locator": "Section 1.1 and Table 1",
+      "url": "https://doi.org/10.1016/j.echo.2014.10.003"
+    }
+  ],
+  "revision": "2bc088baccc1d976",
+  "panels": [],
+  "related": [],
+  "params": [
+    "lvedd"
+  ],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/left-ventricle/lv-dimensions-and-volumes/#p-lvedd",
+      "label": "LV dimensions & volumes · LVEDD",
+      "topic": "lv-dimensions-and-volumes",
+      "kind": "row",
+      "originalKey": "lv-dimensions-and-volumes/normal-values-2d/p-lvedd"
+    }
+  ],
+  "route": "/measurement-atlas/lvedd-2d-plax-adult/",
+  "templateFrames": [
+    "01A",
+    "01B",
+    "01E",
+    "01F"
+  ]
+}

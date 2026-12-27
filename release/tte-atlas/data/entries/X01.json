@@ -1,0 +1,146 @@
+{
+  "id": "segment-score",
+  "title": "Segmental thickening and LV wall motion score",
+  "params": [
+    "diastolic-wall-thickness",
+    "segmental-systolic-thickening",
+    "peak-wmsi",
+    "wmsi-change-with-stress",
+    "segments-with-contractile-reserve"
+  ],
+  "topics": [
+    "ischaemia-and-viability-criteria",
+    "stress-echo-in-cardiomyopathies-and-heart-failure"
+  ],
+  "tech": "Stress 2D",
+  "intro": "Compare regional thickening, motion and recruitment in matched segments at each stage.",
+  "acquire": [
+    [
+      "Views",
+      "Acquire standard parasternal and apical loops in matching sections at rest and stress. Align ECG, depth and segment level side by side."
+    ],
+    [
+      "Timing",
+      "Label stage and workload. For treadmill studies capture immediate post-exercise motion promptly and document delay."
+    ]
+  ],
+  "measure": [
+    "Assess motion and thickening in orthogonal planes. For the schematic, (16 − 10) / 10 × 100 = 60% thickening. Compare local ED thickness at the same site.",
+    "Use one scoring system throughout. In the illustrated 16-segment convention, 1 indicates normal or hyperdynamic contraction, 2 hypokinesis, 3 severe hypokinesis or akinesis, 4 dyskinesis and 5 aneurysm.",
+    "Sum scores and divide by the number visualised. Peak 19/16 versus baseline 16/16 gives ΔWMSI +0.19. Compare matched segments.",
+    "For viability count initially dysfunctional segments that improve at low dose. Record later deterioration separately."
+  ],
+  "checks": [
+    "Exclude unseen segments from both numerator and denominator. Translation, tethering or a single still image can mislead."
+  ],
+  "sources": [
+    {
+      "title": "ASE stress echo ischaemic 2020",
+      "url": "https://doi.org/10.1016/j.echo.2019.07.001",
+      "locator": "Acquisition, interpretation and reporting of stress echocardiography"
+    },
+    {
+      "title": "EACVI/ASE stress echo non-ischaemic 2017",
+      "url": "https://doi.org/10.1016/j.echo.2016.10.016",
+      "locator": "Stress echocardiography in valve disease and heart failure"
+    }
+  ],
+  "art": [
+    {
+      "frame": "custom",
+      "title": "Wall thickening — ED and ES",
+      "marks": "<path d=\"M215 101L215 154M200.0 101.0l30.0 0.0M200.0 154.0l30.0 0.0\" stroke=\"#06121e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M215 101L215 154M200.0 101.0l30.0 0.0M200.0 154.0l30.0 0.0\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"161.10000000000002\" y=\"255.0\" width=\"107.79999999999998\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"215\" y=\"285.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">10 mm</text><path d=\"M672 101L672 186M657.0 101.0l30.0 0.0M657.0 186.0l30.0 0.0\" stroke=\"#06121e\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><path d=\"M672 101L672 186M657.0 101.0l30.0 0.0M657.0 186.0l30.0 0.0\" stroke=\"#67dbc2\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\" stroke-dasharray=\"none\"/><rect x=\"618.1\" y=\"255.0\" width=\"107.79999999999998\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"672\" y=\"285.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">16 mm</text>",
+      "labels": "<rect x=\"101.32\" y=\"254.0\" width=\"227.36\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"215\" y=\"284.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">End-diastole</text><rect x=\"566.86\" y=\"254.0\" width=\"210.28\" height=\"42.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"8.4\"/><text x=\"672\" y=\"284.24\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#67dbc2\">End-systole</text>",
+      "note": "Schematic cross-sections at a matched level. The same segment thickens from 10 to 16 mm.",
+      "vb": "0 0 900 570",
+      "zoom": null,
+      "base": "<rect x=\"0\" y=\"0\" width=\"900\" height=\"570\" rx=\"12\" fill=\"#102737\"/><circle cx=\"215\" cy=\"290\" r=\"189\" fill=\"#d4866b\"/><circle cx=\"215\" cy=\"290\" r=\"136\" fill=\"#173f52\"/><text x=\"215.00\" y=\"530.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#b0c9d8\">ED</text><circle cx=\"672\" cy=\"290\" r=\"189\" fill=\"#d4866b\"/><circle cx=\"672\" cy=\"290\" r=\"104\" fill=\"#173f52\"/><text x=\"672.00\" y=\"530.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"500\" fill=\"#b0c9d8\">ES</text>",
+      "id": "view-1"
+    },
+    {
+      "frame": "09A",
+      "title": "A4C — ED",
+      "marks": "<path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 501 763 C 475 704 459 547 460 448 C 462 315 471 128 560 124 C 682 119 817 307 844 502 C 862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 656.0000 754.0000 L 552.8428 124.7394\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"656.0\" cy=\"754.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g>",
+      "labels": "<path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M501.0000 763.0000 L559.0000 857.0000 M811.0000 745.0000 L767.0000 857.0000 M552.8428 124.7394 L574.8428 228.7394\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"501.0\" cy=\"763.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"811.0\" cy=\"745.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"552.842782617166\" cy=\"124.73938316363294\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"518.142782617166\" y=\"228.48938316363294\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"574.842782617166\" y=\"266.2893831636329\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"514.59\" y=\"857.5\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"663.0\" y=\"894.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"586.61\" y=\"425.75\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"626\" y=\"467.87\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "285 7 725 964",
+      "id": "view-2"
+    },
+    {
+      "frame": "09C",
+      "title": "A4C — ES",
+      "marks": "<path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"#b3f6ff\" fill-opacity=\"0.13\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#052534\" stroke-width=\"13.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M 511 689 C 509 600 505 492 514 375 C 524 240 544 156 588 151 C 681 141 747 310 765 472 C 781 581 775 630 775 665 Z\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"8.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"10\" stroke=\"#f3f8fc\" stroke-width=\"5.6\" fill=\"#052534\"/><g class=\"long\"><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#052534\" stroke-width=\"8.5\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><path d=\"M 643.0000 677.0000 L 588.2543 150.9731\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"5.6\" stroke-dasharray=\"16 13\" stroke-linejoin=\"round\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"643.0\" cy=\"677.0\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"11.7\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"8\" stroke=\"#ffda48\" stroke-width=\"5.6\" fill=\"#052534\"/></g>",
+      "labels": "<path d=\"M511.0000 689.0000 L546.0000 780.0000 M775.0000 665.0000 L754.0000 780.0000 M588.2543 150.9731 L610.2543 254.9731\" fill=\"none\" stroke=\"#052534\" stroke-width=\"7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M511.0000 689.0000 L546.0000 780.0000 M775.0000 665.0000 L754.0000 780.0000 M588.2543 150.9731 L610.2543 254.9731\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"511.0\" cy=\"689.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"775.0\" cy=\"665.0\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"13.7\" fill=\"#052534\"/><circle cx=\"588.2543104679207\" cy=\"150.97309380565736\" r=\"10\" stroke=\"#45F5DC\" stroke-width=\"5.6\" fill=\"#052534\"/><rect x=\"553.5543104679207\" y=\"254.72309380565736\" width=\"113.4\" height=\"52.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.5\"/><text x=\"610.2543104679207\" y=\"292.52309380565737\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"35\" font-weight=\"650\" fill=\"#45F5DC\">Apex</text><rect x=\"501.59000000000003\" y=\"780.5\" width=\"296.82\" height=\"51.0\" fill=\"#082033\" fill-opacity=\".92\" rx=\"10.2\"/><text x=\"650.0\" y=\"817.22\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#45F5DC\">Mitral hinges</text><rect x=\"579.61\" y=\"391.75\" width=\"78.78\" height=\"58.5\" fill=\"#082033\" fill-opacity=\".92\" rx=\"11.7\"/><text x=\"619\" y=\"433.87\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"39\" font-weight=\"650\" fill=\"#f3f8fc\">LV</text>",
+      "note": "Close the border at the mitral hinges. Confirm the true apex and compare lengths across views.",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "285 7 725 964",
+      "id": "view-3"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Wall motion",
+      "bg": "<rect x=\"0\" y=\"0\" width=\"1180\" height=\"630\" rx=\"12\" fill=\"#091827\"/><text x=\"45.00\" y=\"53.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"700\" fill=\"#f3f8fc\">Wall motion</text><text x=\"1130.00\" y=\"51.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">16 segments   /   schematic</text><path d=\"M267.0 200.90003700962757L227.50000000000006 132.4840301106569A235 235 0 0 1 462.5 132.48403011065693L423.0 200.90003700962757A156 156 0 0 0 267.0 200.90003700962757Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"149.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M189.0 336.0L110.0 335.99999999999994A235 235 0 0 1 227.50000000000006 132.4840301106569L267.0 200.90003700962757A156 156 0 0 0 189.0 336.0Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"175.69\" y=\"247.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M266.99999999999994 471.0999629903724L227.4999999999999 539.5159698893431A235 235 0 0 1 110.0 335.99999999999994L189.0 336.0A156 156 0 0 0 266.99999999999994 471.0999629903724Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"175.69\" y=\"442.75\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M423.0 471.09996299037243L462.5 539.5159698893431A235 235 0 0 1 227.4999999999999 539.5159698893431L266.99999999999994 471.0999629903724A156 156 0 0 0 423.0 471.09996299037243Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"540.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M501.0 336.00000000000006L580.0 336.00000000000006A235 235 0 0 1 462.5 539.5159698893431L423.0 471.09996299037243A156 156 0 0 0 501.0 336.00000000000006Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"514.31\" y=\"442.75\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M422.99999999999994 200.90003700962754L462.49999999999994 132.48403011065687A235 235 0 0 1 580.0 336.00000000000006L501.0 336.00000000000006A156 156 0 0 0 422.99999999999994 200.90003700962754Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"514.31\" y=\"247.25\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M306.0 268.4500185048138L267.0 200.90003700962757A156 156 0 0 1 423.0 200.90003700962757L384.0 268.4500185048138A78 78 0 0 0 306.0 268.4500185048138Z\" fill=\"#84522c\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"228.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">2</text><path d=\"M267.0 336.0L189.0 336.0A156 156 0 0 1 267.0 200.90003700962757L306.0 268.4500185048138A78 78 0 0 0 267.0 336.0Z\" fill=\"#84522c\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"243.68\" y=\"286.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">2</text><path d=\"M305.99999999999994 403.5499814951862L266.99999999999994 471.0999629903724A156 156 0 0 1 189.0 336.0L267.0 336.0A78 78 0 0 0 305.99999999999994 403.5499814951862Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"243.68\" y=\"403.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M384.0 403.5499814951862L423.0 471.09996299037243A156 156 0 0 1 266.99999999999994 471.0999629903724L305.99999999999994 403.5499814951862A78 78 0 0 0 384.0 403.5499814951862Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"462.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M423.0 336.0L501.0 336.00000000000006A156 156 0 0 1 423.0 471.09996299037243L384.0 403.5499814951862A78 78 0 0 0 423.0 336.0Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"446.32\" y=\"403.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M384.0 268.4500185048138L422.99999999999994 200.90003700962754A156 156 0 0 1 501.0 336.00000000000006L423.0 336.0A78 78 0 0 0 384.0 268.4500185048138Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"446.32\" y=\"286.50\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M344.29289321881345 335.29289321881345L289.8456710674493 280.8456710674493A78 78 0 0 1 400.1543289325507 280.8456710674493L345.70710678118655 335.29289321881345A1 1 0 0 0 344.29289321881345 335.29289321881345Z\" fill=\"#84522c\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"297.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">2</text><path d=\"M344.29289321881345 336.70710678118655L289.8456710674493 391.1543289325507A78 78 0 0 1 289.8456710674493 280.8456710674493L344.29289321881345 335.29289321881345A1 1 0 0 0 344.29289321881345 336.70710678118655Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"297.00\" y=\"345.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M345.70710678118655 336.70710678118655L400.1543289325507 391.1543289325507A78 78 0 0 1 289.8456710674493 391.1543289325507L344.29289321881345 336.70710678118655A1 1 0 0 0 345.70710678118655 336.70710678118655Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"345.00\" y=\"393.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><path d=\"M345.70710678118655 335.29289321881345L400.1543289325507 280.8456710674493A78 78 0 0 1 400.1543289325507 391.1543289325507L345.70710678118655 336.70710678118655A1 1 0 0 0 345.70710678118655 335.29289321881345Z\" fill=\"#206368\" stroke=\"#0a1d2b\" stroke-width=\"4\"/><text x=\"393.00\" y=\"345.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#f3f8fc\">1</text><rect x=\"711\" y=\"149\" width=\"405\" height=\"105\" rx=\"12\" fill=\"#102b3c\"/><rect x=\"711\" y=\"274\" width=\"405\" height=\"105\" rx=\"12\" fill=\"#102b3c\"/><rect x=\"711\" y=\"399\" width=\"405\" height=\"105\" rx=\"12\" fill=\"#102b3c\"/><text x=\"712.00\" y=\"119.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#67dbc2\">PEAK   /   SCORES</text>",
+      "labels": "<text x=\"345.00\" y=\"91.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Anterior</text><text x=\"345.00\" y=\"600.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Inferior</text><text x=\"60.00\" y=\"343.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Septal</text><text x=\"639.00\" y=\"343.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Lateral</text><text x=\"734.00\" y=\"191.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Assessed</text><text x=\"734.00\" y=\"316.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Score sum</text><text x=\"734.00\" y=\"441.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Peak WMSI</text>",
+      "panels": [
+        {
+          "title": "Map readout",
+          "marks": "<text x=\"345.00\" y=\"91.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Anterior</text><text x=\"345.00\" y=\"600.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Inferior</text><text x=\"60.00\" y=\"343.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Septal</text><text x=\"639.00\" y=\"343.00\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"500\" fill=\"#b0c9d8\">Lateral</text><text x=\"734.00\" y=\"191.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Assessed</text><text x=\"734.00\" y=\"316.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Score sum</text><text x=\"734.00\" y=\"441.00\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"500\" fill=\"#b0c9d8\">Peak WMSI</text><text x=\"1082.00\" y=\"230.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#ffe335\">16</text><text x=\"1082.00\" y=\"355.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#ffe335\">19</text><text x=\"1082.00\" y=\"480.00\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#ffe335\">1.19</text>",
+          "value": "19 / 16 = 1.19",
+          "note": "Three segments score 2. The remaining segments score 1.",
+          "id": "panel-1"
+        }
+      ]
+    }
+  ],
+  "formula": "",
+  "population": "Adult TTE",
+  "code": "X01",
+  "panels": [
+    {
+      "title": "Wall motion / Map readout",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "723c37b5398a7e78",
+  "related": [
+    "L07",
+    "X02"
+  ],
+  "references": [
+    {
+      "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-diastolic-wall-thickness",
+      "label": "Ischaemia and viability criteria · Segmental end-diastolic wall thickness",
+      "topic": "ischaemia-and-viability-criteria",
+      "kind": "row"
+    },
+    {
+      "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segmental-systolic-thickening",
+      "label": "Ischaemia and viability criteria · Segmental systolic wall thickening",
+      "topic": "ischaemia-and-viability-criteria",
+      "kind": "row"
+    },
+    {
+      "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-peak-wmsi",
+      "label": "Ischaemia and viability criteria · Peak stress LV wall motion score index",
+      "topic": "ischaemia-and-viability-criteria",
+      "kind": "row"
+    },
+    {
+      "href": "/stress-echocardiography/ischaemia-and-viability-criteria/#p-segments-with-contractile-reserve",
+      "label": "Ischaemia and viability criteria · Dysfunctional segments with contractile reserve",
+      "topic": "ischaemia-and-viability-criteria",
+      "kind": "row"
+    },
+    {
+      "href": "/stress-echocardiography/stress-echo-in-cardiomyopathies-and-heart-failure/#p-wmsi-change-with-stress",
+      "label": "Stress echo in cardiomyopathies, heart failure and the pulmonary circulation · Change in wall motion score index from rest to peak stress",
+      "topic": "stress-echo-in-cardiomyopathies-and-heart-failure",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/segment-score/"
+}

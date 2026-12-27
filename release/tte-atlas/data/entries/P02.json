@@ -1,0 +1,119 @@
+{
+  "id": "paed-mmode-lv",
+  "title": "Short-axis LV M-mode in children and preterm infants",
+  "params": [],
+  "topics": [
+    "preterm-lv-reference",
+    "cantinotti-2014-paediatric-reference",
+    "paediatric-normal-dimensions"
+  ],
+  "tech": "M-mode",
+  "intro": "Keep preterm LV wall thicknesses and diameters separate from the Italian childhood M-mode cavity measurements. Both start with a short-axis acquisition.",
+  "art": [
+    {
+      "frame": "46A",
+      "vb": "5 0 921 885",
+      "title": "PSAX — 2D-guided M-mode",
+      "note": "Cross the septum, LV cavity and posterior wall on a central line away from the papillary muscles.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.947270232 0.1841306805 -0.1841306805 0.947270232 80 -68)\"><path d=\"M160.95 400.47 L883.27 594.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M160.95 400.47 L883.27 594.02\" fill=\"none\" stroke=\"#ffda48\" stroke-width=\"3.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"355.59\" y=\"296.06\" width=\"125.58\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"418.38\" y=\"324.14\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">M-mode</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"304.24\" y=\"157.83\" width=\"70.50\" height=\"44.40\" rx=\"10.50\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"339.49\" y=\"190.23\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"431.64\" y=\"471.54\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"471.59\" y=\"508.26\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M190.85 201.28 L248.30 384.68\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"248.30\" cy=\"384.68\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.65\" y=\"182.04\" width=\"114.40\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"190.85\" y=\"210.12\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M477.98 767.30 L710.73 610.22\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"710.73\" cy=\"610.22\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"376.48\" y=\"748.80\" width=\"203.00\" height=\"37.00\" rx=\"8.75\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"477.98\" y=\"775.8\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"25\" font-weight=\"650\" fill=\"#F4FFFF\">Posterior wall</text></g></g>",
+      "zoom": null,
+      "id": "view-1"
+    }
+  ],
+  "acquire": [
+    [
+      "Preterm cohort",
+      "Use 2D-guided PSAX M-mode at papillary level. Direct the line across the centre of the LV, perpendicular to septum and posterior wall and clear of papillary tips."
+    ],
+    [
+      "Recording",
+      "Resolve the septal and posterior myocardial interfaces on at least three consecutive cycles. Record scan weight and sex for the preterm source."
+    ]
+  ],
+  "measure": [
+    "Measure LVIDd at maximal LV dimension and LVIDs at the minimum systolic cavity. At end-diastole also record compact septal and posterior wall thickness for the preterm model.",
+    "Average three consecutive cycles for Choudhry. Retain native cm and the exact printed sex and scan-weight stratum up to 2 kg. LV mass is a separate source row, with derivation withheld.",
+    "For the Cantinotti childhood chamber reference, keep the short-axis M-mode LVIDd and LVIDs in mm and retain Haycock BSA. The study range was 0.12–1.80 m²."
+  ],
+  "checks": [
+    "Do not round an unlisted preterm weight to the nearest row or substitute birth weight. Important shunts, congenital heart disease and PH were excluded in the preterm cohort.",
+    "The two-cycle simulation shows the landmarks. It is insufficient for a three-cycle mean."
+  ],
+  "sources": [
+    {
+      "title": "Choudhry et al. preterm M-mode LV through 2 kg, 2017",
+      "url": "https://doi.org/10.1016/j.echo.2017.04.010",
+      "locator": "LV measurements and Table 2 — Scan weight and sex strata"
+    },
+    {
+      "title": "Cantinotti et al. paediatric chamber dimensions and areas, 2014",
+      "url": "https://doi.org/10.1016/j.echo.2014.08.005",
+      "locator": "Tables 1 and 4 — Acquisition methods and chamber nomograms"
+    }
+  ],
+  "signals": [
+    {
+      "name": "LV M-mode",
+      "bg": "<rect width=\"1180\" height=\"630\" fill=\"#091827\"/><rect y=\"100\" width=\"1180\" height=\"480\" fill=\"#03080e\"/><text x=\"40\" y=\"47\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#f3f8fc\">LV short-axis M-mode</text><text x=\"40\" y=\"80\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">Simulated preterm example   /   Time runs left to right   /   Depth in mm</text><image x=\"56\" y=\"132\" width=\"1024\" height=\"411\" xlink:href=\"@@asset:0eff256fd87143cfaeb63bad65e5b62530a8130b9a7a4dd6ee6ac4a07ab70154.png@@\"/><text x=\"40\" y=\"612\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"18\" font-weight=\"500\" fill=\"#a9bed1\">SIMULATED   /   120 bpm   /   TWO CYCLES SHOWN</text><text x=\"1135\" y=\"612\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"19\" font-weight=\"500\" fill=\"#a9bed1\">100 ms per division</text><path d=\"M56 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M156 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M256 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M356 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M456 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M556 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M656 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M756 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M856 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M956 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M1056 576v-8\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M1080 156h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"163\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">5</text><path d=\"M1080 216h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"223\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">10</text><path d=\"M1080 276h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"283\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">15</text><path d=\"M1080 336h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"343\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">20</text><path d=\"M1080 396h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"403\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">25</text><path d=\"M1080 456h12\" fill=\"none\" stroke=\"#a9bed1\" stroke-width=\"1.8\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><text x=\"1101\" y=\"463\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">30</text>",
+      "labels": "<rect x=\"683.04\" y=\"173.68\" width=\"115.92\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"741\" y=\"200.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Septum</text><rect x=\"674.68\" y=\"290.68\" width=\"156.63\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"753\" y=\"317.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">LV cavity</text><rect x=\"627.76\" y=\"401.68\" width=\"224.48\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"740\" y=\"428.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">Posterior wall</text><rect x=\"89.18\" y=\"257.68\" width=\"61.64\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"120\" y=\"284.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">ED</text><rect x=\"283.18\" y=\"283.68\" width=\"61.64\" height=\"37.72\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"314\" y=\"310.13\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#f3f8fc\">ES</text>",
+      "panels": [
+        {
+          "title": "Cavity in both phases",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120.00 216.00 L120.00 396.00M135.84 216.00 L104.16 216.00M135.84 396.00 L104.16 396.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M120.00 216.00 L120.00 396.00M135.84 216.00 L104.16 216.00M135.84 396.00 L104.16 396.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M314.00 247.94 L314.00 367.94M329.84 247.94 L298.16 247.94M329.84 367.94 L298.16 367.94\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M314.00 247.94 L314.00 367.94M329.84 247.94 L298.16 247.94M329.84 367.94 L298.16 367.94\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.016\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"160.50\" y=\"283.20\" width=\"89.00\" height=\"32.8\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"205\" y=\"306.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#45F5DC\">ED 15</text><rect x=\"358.50\" y=\"288.20\" width=\"89.00\" height=\"32.8\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"403\" y=\"311.2\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"20\" font-weight=\"650\" fill=\"#45F5DC\">ES 10</text></g>",
+          "value": "LVIDd 15 mm  |  LVIDs 10 mm",
+          "note": "One illustrative cycle. For the preterm reference record the three-beat average in cm.",
+          "id": "panel-1"
+        },
+        {
+          "title": "Walls at end-diastole",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120.00 180.00 L120.00 216.00M133.50 180.00 L106.50 180.00M133.50 216.00 L106.50 216.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.275\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M120.00 180.00 L120.00 216.00M133.50 180.00 L106.50 180.00M133.50 216.00 L106.50 216.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.275\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M120.00 396.00 L120.00 420.00M133.50 396.00 L106.50 396.00M133.50 420.00 L106.50 420.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"9.275\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M120.00 396.00 L120.00 420.00M133.50 396.00 L106.50 396.00M133.50 420.00 L106.50 420.00\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"4.275\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"193.50\" y=\"141.36\" width=\"143.01\" height=\"34.44\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"265\" y=\"165.51\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#45F5DC\">IVSd 3 mm</text><rect x=\"196.30\" y=\"423.36\" width=\"155.40\" height=\"34.44\" rx=\"7\" fill=\"#07192c\" opacity=\".97\"/><text x=\"274\" y=\"447.51\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"650\" fill=\"#45F5DC\">LVPWd 2 mm</text></g>",
+          "value": "IVSd 3 mm  |  LVPWd 2 mm",
+          "note": "Both thicknesses come from the same end-diastolic line. Exclude the bright pericardial echo.",
+          "id": "panel-2"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "population": "Paediatric TTE",
+  "code": "P02",
+  "formula": "",
+  "panels": [
+    {
+      "title": "LV M-mode / Cavity in both phases",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    },
+    {
+      "title": "LV M-mode / Walls at end-diastole",
+      "id": "panel-2",
+      "plot": 0,
+      "panel": 1
+    }
+  ],
+  "revision": "2e916076741c67f6",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/preterm-lv-reference/",
+      "label": "Preterm M-mode LV — Choudhry 2017",
+      "topic": "preterm-lv-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/cantinotti-2014-paediatric-reference/",
+      "label": "Cantinotti 2014 — chamber reference",
+      "topic": "cantinotti-2014-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/lv-dimensions-and-z-scores/",
+      "label": "LV dimensions and z-scores",
+      "topic": "paediatric-normal-dimensions",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-mmode-lv/"
+}

@@ -1,0 +1,120 @@
+{
+  "id": "rv-lv-area-ratio",
+  "title": "RV/LV area ratio and basal diameter ratio",
+  "params": [
+    "rv-lv-ratio",
+    "rv-lv-basal-ratio"
+  ],
+  "topics": [
+    "echo-probability-of-ph"
+  ],
+  "tech": "2D — contour and linear",
+  "intro": "The PH reference allows a comparison of paired areas or paired basal diameters. Keep the two methods separate in the report.",
+  "art": [
+    {
+      "frame": "09A",
+      "vb": "-22 -4 1035 1285",
+      "title": "Paired areas — A4C",
+      "note": "The same standard end-diastolic image supplies both areas. The dashed-line diameter method has its own pair of frames.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M136 695 C99 663 79 600 122 484 C181 327 325 198 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M136 695 C99 663 79 600 122 484 C181 327 325 198 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"136.00\" cy=\"695.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"136.00\" cy=\"695.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><path d=\"M501 763 C475 704 459 547 460 448 C462 315 471 128 560 124 C682 119 817 307 844 502 C862 627 850 701 811 745 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M501 763 C475 704 459 547 460 448 C462 315 471 128 560 124 C682 119 817 307 844 502 C862 627 850 701 811 745 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.00\" cy=\"763.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"501.00\" cy=\"763.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"811.00\" cy=\"745.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"811.00\" cy=\"745.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><rect x=\"187.96\" y=\"542.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"254.0\" y=\"570.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">RV area</text><rect x=\"591.96\" y=\"542.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"658.0\" y=\"570.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">LV area</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M205.00 110.00 L374.00 201.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M205.00 110.00 L374.00 201.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"374.00\" cy=\"201.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"133.88\" y=\"89.28\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"205.0\" y=\"119.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M753.00 76.00 L560.00 124.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M753.00 76.00 L560.00 124.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"560.00\" cy=\"124.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"681.88\" y=\"55.28\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"753.0\" y=\"85.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">LV apex</text><path d=\"M237.00 866.00 L136.00 695.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M237.00 866.00 L136.00 695.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"136.00\" cy=\"695.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M237.00 866.00 L405.00 700.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M237.00 866.00 L405.00 700.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"152.86\" y=\"845.28\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"237.0\" y=\"875.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M660.00 906.00 L501.00 763.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.00 906.00 L501.00 763.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"501.00\" cy=\"763.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M660.00 906.00 L811.00 745.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M660.00 906.00 L811.00 745.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"811.00\" cy=\"745.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"573.62\" y=\"885.28\" width=\"172.76\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"660.0\" y=\"915.52\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text></g>",
+      "zoom": "24 9 908 935",
+      "id": "view-1"
+    },
+    {
+      "frame": "09A",
+      "title": "RV basal inner span — end-diastole",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "25 298 938 748",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g opacity=\".76\"><path d=\"M474.11 648.79 L851.51 626.88M473.07 630.82 L475.16 666.76M850.47 608.91 L852.56 644.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.3\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/><path d=\"M474.11 648.79 L851.51 626.88M473.07 630.82 L475.16 666.76M850.47 608.91 L852.56 644.85\" fill=\"none\" stroke=\"#d7e8ef\" stroke-width=\"3.3\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/></g><path d=\"M97.85 606.80 L392.74 612.28M98.18 588.80 L97.52 624.80M393.08 594.28 L392.41 630.28\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M97.85 606.80 L392.74 612.28M98.18 588.80 L97.52 624.80M393.08 594.28 L392.41 630.28\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"208.57\" y=\"512.06\" width=\"72.85\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"245.0\" y=\"545.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#45F5DC\">RV</text></g>",
+      "note": "Measure the basal RV inner span. The dashed line identifies the matching LV span on this same end-diastolic image.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"154.05\" y=\"512.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"194.0\" y=\"549.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"620.05\" y=\"369.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"660.0\" y=\"406.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><rect x=\"208.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"248.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"624.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"664.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M571.00 537.00 L427.00 575.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M571.00 537.00 L427.00 575.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"427.00\" cy=\"575.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"507.20\" y=\"515.54\" width=\"127.60\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"571.0\" y=\"546.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text></g>",
+      "id": "view-2"
+    },
+    {
+      "frame": "09A",
+      "title": "LV basal inner span — end-diastole",
+      "vb": "-22 -4 1035 1285",
+      "zoom": "25 298 938 748",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g opacity=\".76\"><path d=\"M97.85 606.80 L392.74 612.28M98.18 588.80 L97.52 624.80M393.08 594.28 L392.41 630.28\" fill=\"none\" stroke=\"#072437\" stroke-width=\"8.3\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/><path d=\"M97.85 606.80 L392.74 612.28M98.18 588.80 L97.52 624.80M393.08 594.28 L392.41 630.28\" fill=\"none\" stroke=\"#d7e8ef\" stroke-width=\"3.3\" stroke-dasharray=\"10 8\" stroke-linejoin=\"round\"/></g><path d=\"M474.11 648.79 L851.51 626.88M473.07 630.82 L475.16 666.76M850.47 608.91 L852.56 644.85\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M474.11 648.79 L851.51 626.88M473.07 630.82 L475.16 666.76M850.47 608.91 L852.56 644.85\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.7\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><rect x=\"618.58\" y=\"528.06\" width=\"72.85\" height=\"45.88\" rx=\"10.85\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"655.0\" y=\"561.54\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"31\" font-weight=\"650\" fill=\"#45F5DC\">LV</text></g>",
+      "note": "Use the basal LV inner span as the denominator. The dashed RV measurement comes from this same frame.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"154.05\" y=\"512.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"194.0\" y=\"549.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RV</text><rect x=\"620.05\" y=\"369.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"660.0\" y=\"406.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LV</text><rect x=\"208.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"248.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">RA</text><rect x=\"624.05\" y=\"914.84\" width=\"79.90\" height=\"50.32\" rx=\"11.90\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"664.0\" y=\"951.56\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"34\" font-weight=\"650\" fill=\"#F4FFFF\">LA</text><path d=\"M571.00 537.00 L427.00 575.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M571.00 537.00 L427.00 575.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"427.00\" cy=\"575.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"507.20\" y=\"515.54\" width=\"127.60\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"571.0\" y=\"546.86\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Septum</text></g>",
+      "id": "view-3"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "In a standard apical four-chamber plane, display both ventricles without preferentially enlarging one. Include both apices and all four annular hinges."
+    ],
+    [
+      "Valvia suggestion",
+      "Use a shared end-diastolic frame and save the paired outlines together. Reacquire if either apex is foreshortened."
+    ]
+  ],
+  "measure": [
+    "For the area method, trace the RV and LV separately at end-diastole, closing each outline along its own annulus. Calculate RV area divided by LV area.",
+    "For the linear method, measure both basal inner diameters on the comparable image. Divide RV width by LV width. Record which method you used."
+  ],
+  "checks": [
+    "The reference IDs describe the basal diameter method. The paired area method is the separate ESC/ERS Table 10 option.",
+    "Avoid pairing separately optimised RV- and LV-focused frames or counting both ratios as independent PH categories."
+  ],
+  "sources": [
+    {
+      "title": "ESC/ERS — Pulmonary hypertension (2022)",
+      "url": "https://academic.oup.com/view-large/570644011",
+      "locator": "Table 10 — Additional echocardiographic signs"
+    },
+    {
+      "title": "ASE — Right heart and pulmonary hypertension (2025, corrected)",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf#page=8",
+      "locator": "Table 2 — RV chamber borders, p. 148"
+    }
+  ],
+  "signals": [
+    {
+      "name": "Two different comparisons",
+      "bg": "<rect width=\"1180\" height=\"630\" fill=\"#091827\"/><rect y=\"100\" width=\"1180\" height=\"480\" fill=\"#03080e\"/><text x=\"40\" y=\"47\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#f3f8fc\">Two different comparisons</text><text x=\"40\" y=\"80\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">Standard A4C   /   Same end-diastolic frame</text><text x=\"40\" y=\"611\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"17\" font-weight=\"500\" fill=\"#a9bed1\">SIMULATED EXAMPLE    /    VALUES INDEPENDENT OF ANATOMY SCALE</text><rect x=\"36\" y=\"120\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"156\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">Area method</text><text x=\"65\" y=\"192\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">18 cm² ÷ 24 cm²</text><rect x=\"36\" y=\"224\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"260\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">Basal diameter method</text><text x=\"65\" y=\"296\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">36 mm ÷ 45 mm</text>",
+      "labels": "<text x=\"1115\" y=\"178\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">RV area / LV area</text><text x=\"1115\" y=\"282\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">RV width / LV width</text>",
+      "panels": [
+        {
+          "title": "Worked example",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"1115\" y=\"179\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">0.75</text><text x=\"1115\" y=\"283\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">0.80</text></g>",
+          "value": "0.75  |  0.80",
+          "note": "The examples are dimensionless and must carry the method name.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "RVEDA / LVEDA   or   RV basal width / LV basal width",
+  "code": "R03",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "Two different comparisons / Worked example",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "94dadcc606e6a91f",
+  "related": [],
+  "references": [
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-ratio",
+      "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · RV to LV basal diameter ratio",
+      "topic": "echo-probability-of-ph",
+      "kind": "row"
+    },
+    {
+      "href": "/pulmonary-hypertension-and-right-heart/echo-probability-of-ph/#p-rv-lv-basal-ratio",
+      "label": "Echocardiographic probability of PH: TR velocity categories + additional signs · RV/LV basal diameter or area ratio",
+      "topic": "echo-probability-of-ph",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/rv-lv-area-ratio/"
+}

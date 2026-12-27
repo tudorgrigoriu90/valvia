@@ -1,3 +1,4 @@
+import { compareText } from '../compare-text';
 /** Original uncalibrated adult native-MR teaching schematic; not general-purpose colour Doppler data. */
 import type { ImagingMethodV2 } from '../../schema/generated/imaging-method-v2';
 import { drawing, type Point } from './geometry';
@@ -39,7 +40,7 @@ export function validateDraftColour(value: unknown, methods: readonly ImagingMet
     const raw = entry as Partial<DraftColour>;
     const m = methods.find((m) => m.id === raw.method);
     if (
-      Object.keys(entry).sort().join(',') !==
+      Object.keys(entry).sort(compareText).join(',') !==
         'calibration,display,evidenceField,id,lesion,method,orifice,outerRadius,phase,radius,status' ||
       raw.id !== 'native-mr-pisa-convergence' ||
       raw.method !== 'pisa-radius-adult' ||

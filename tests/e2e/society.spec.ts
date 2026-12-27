@@ -9,7 +9,7 @@ test('filters values by society and remembers the choice', async ({ page }) => {
   await expect(filter.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
   const eroaSevere = page
     .getByRole('table', { name: 'Quantitative grading of chronic MR' })
-    .getByRole('row', { name: /EROA/ })
+    .getByRole('row', { name: /^EROA\b/ })
     .locator('.value')
     .last();
   await expect(eroaSevere).toBeVisible();

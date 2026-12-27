@@ -99,7 +99,7 @@ const allowedAttributes: Record<string, RegExp> = {
 export function safeFigure(svg: string): boolean {
   if (svg.length > 200_000 || svg.includes('&') || svg.includes(']]>')) return false;
   for (const char of svg) {
-    const code = char.charCodeAt(0);
+    const code = char.codePointAt(0) ?? 0;
     if (code < 32 && ![9, 10, 13].includes(code)) return false;
   }
   const tokens = svg.match(/<[^<>]*>|[^<>]+/g) ?? [];
@@ -125,7 +125,11 @@ export function safeFigure(svg: string): boolean {
       root = true;
     } else if (tag === 'svg' || ['text', 'title', 'desc'].includes(stack.at(-1) ?? '')) return false;
     const attrs = new Map<string, string>();
-    for (const match of (opening[2] ?? '').matchAll(/\s+([a-zA-Z][a-zA-Z-]*)="([^"<>]*)"/g)) {
+    const attributeText = opening[2] ?? '';
+    const pattern = /\s+([a-zA-Z][a-zA-Z-]*)="([^"<>]*)"/y;
+    while (pattern.lastIndex < attributeText.length) {
+      const match = pattern.exec(attributeText);
+      if (!match) return false;
       const name = match[1] ?? '';
       const value = match[2] ?? '';
       if (attrs.has(name) || !Object.hasOwn(allowedAttributes, name) || !allowedAttributes[name]?.test(value))

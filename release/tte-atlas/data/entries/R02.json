@@ -1,0 +1,120 @@
+{
+  "id": "rv-indexed-areas",
+  "title": "RV end-diastolic and end-systolic area indices",
+  "params": [
+    "rv-eda",
+    "rv-esa",
+    "rv-eda-index",
+    "rv-esa-index"
+  ],
+  "topics": [
+    "rv-dimensions"
+  ],
+  "tech": "2D — contour",
+  "intro": "Keep both RV cavity areas from the FAC acquisition and index each independently to body surface area (BSA).",
+  "art": [
+    {
+      "frame": "13A",
+      "title": "RV-focused A4C — end-diastole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M122 695 C78 661 58 616 87 484 C115 351 266 209 374 201 C399 203 375 314 373 398 C370 504 397 622 405 700 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"122.00\" cy=\"695.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"405.00\" cy=\"700.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the end-diastolic cavity from lateral hinge to apex to septal hinge. Include trabeculations and the moderator band in cavity area.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L244.14 233.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"244.14\" cy=\"233.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L138.07 777.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"138.07\" cy=\"777.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M283.17 826.25 L411.49 704.15\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"411.49\" cy=\"704.15\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"199.03\" y=\"805.53\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"283.17\" y=\"835.77\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L46.27 584.17\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"46.27\" cy=\"584.17\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>",
+      "id": "view-1"
+    },
+    {
+      "frame": "13C",
+      "title": "RV-focused A4C — end-systole",
+      "vb": "-90 -29 1075 1280",
+      "zoom": "-90 59 624 838",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(0.9612616959 -0.2756373558 0.2756373558 0.9612616959 -170.771462 142.89791)\"><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"#C6B5FF\" fill-opacity=\".29\" stroke=\"#072437\" stroke-width=\"12.5\"/><path d=\"M167 588 C130 565 126 538 132 469 C143 339 300 193 376 203 C395 193 405 222 388 302 C371 431 389 496 399 591 Z\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"7.2\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"167.00\" cy=\"588.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"14\" fill=\"#072437\" stroke=\"#072437\" stroke-width=\"2\"/><circle cx=\"399.00\" cy=\"591.00\" r=\"10\" fill=\"#072437\" stroke=\"#F4FFFF\" stroke-width=\"4.6\"/></g></g>",
+      "note": "Trace the smallest RV cavity separately. Follow the compact wall through the apex and close along the systolic annular plane.",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M108.93 182.33 L246.62 234.39\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"246.62\" cy=\"234.39\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"37.81\" y=\"161.61\" width=\"142.24\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"108.93\" y=\"191.85\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">RV apex</text><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L151.83 662.09\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"151.83\" cy=\"662.09\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M255.61 730.12 L375.67 601.02\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"375.67\" cy=\"601.02\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"171.47\" y=\"709.40\" width=\"168.28\" height=\"41.44\" rx=\"9.80\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"255.61\" y=\"739.64\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M-1.76 492.87 L85.39 557.35\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"85.39\" cy=\"557.35\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"-83.83\" y=\"471.41\" width=\"164.14\" height=\"42.92\" rx=\"10.15\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"-1.76\" y=\"502.73\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"29\" font-weight=\"650\" fill=\"#F4FFFF\">Free wall</text></g>",
+      "id": "view-2"
+    }
+  ],
+  "acquire": [
+    [
+      "View",
+      "Acquire a nonforeshortened RV-focused apical four-chamber loop. Keep both tricuspid hinges and the apical border visible throughout."
+    ],
+    [
+      "Frames",
+      "Identify the largest end-diastolic and smallest end-systolic cavities on the same beat. Use ECG and valve motion to confirm timing."
+    ]
+  ],
+  "measure": [
+    "Start at the lateral tricuspid hinge, follow the compact myocardial border to the apex and return along the septum to the medial hinge. Close across the tricuspid plane.",
+    "Keep trabeculations, papillary muscles and the moderator band in cavity area. Redraw at end-systole using the new hinge positions.",
+    "Store EDA and ESA in cm². Divide each by BSA in m² to obtain EDAi and ESAi."
+  ],
+  "checks": [
+    "If one phase is obscured, avoid deriving a paired functional measure from mismatched cycles.",
+    "FAC is the percentage decrease from EDA. The indexed areas describe size in each phase."
+  ],
+  "sources": [
+    {
+      "title": "ASE — Right heart and pulmonary hypertension (2025, corrected)",
+      "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf#page=8",
+      "locator": "Tables 1–2 — RVEDA, RVESA and BSA-indexed values, pp. 145 and 148"
+    }
+  ],
+  "signals": [
+    {
+      "name": "From contours to indices",
+      "bg": "<rect width=\"1180\" height=\"630\" fill=\"#091827\"/><rect y=\"100\" width=\"1180\" height=\"480\" fill=\"#03080e\"/><text x=\"40\" y=\"47\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#f3f8fc\">From contours to indices</text><text x=\"40\" y=\"80\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"21\" font-weight=\"500\" fill=\"#a9bed1\">RV-focused A4C   /   BSA 1.80 m²</text><text x=\"40\" y=\"611\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"17\" font-weight=\"500\" fill=\"#a9bed1\">SIMULATED EXAMPLE    /    VALUES INDEPENDENT OF ANATOMY SCALE</text><rect x=\"36\" y=\"120\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"156\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">End-diastolic area</text><text x=\"65\" y=\"192\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">21.6 cm² ÷ 1.80 m²</text><rect x=\"36\" y=\"224\" width=\"1108\" height=\"92\" rx=\"12\" fill=\"#102233\"/><text x=\"65\" y=\"260\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"23\" font-weight=\"650\" fill=\"#a9bed1\">End-systolic area</text><text x=\"65\" y=\"296\" text-anchor=\"start\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"28\" font-weight=\"650\" fill=\"#f3f8fc\">12.6 cm² ÷ 1.80 m²</text>",
+      "labels": "<text x=\"1115\" y=\"178\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">EDAi</text><text x=\"1115\" y=\"282\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#67dbc2\">ESAi</text>",
+      "panels": [
+        {
+          "title": "Worked example",
+          "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"1115\" y=\"179\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">12.0 cm²/m²</text><text x=\"1115\" y=\"283\" text-anchor=\"end\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffda48\">7.0 cm²/m²</text></g>",
+          "value": "12.0 cm²/m²  |  7.0 cm²/m²",
+          "note": "The denominator is the same BSA for both phases.",
+          "id": "panel-1"
+        }
+      ],
+      "vb": "0 0 1180 630"
+    }
+  ],
+  "formula": "EDAi = EDA / BSA\nESAi = ESA / BSA",
+  "code": "R02",
+  "population": "Adult TTE",
+  "panels": [
+    {
+      "title": "From contours to indices / Worked example",
+      "id": "panel-1",
+      "plot": 0,
+      "panel": 0
+    }
+  ],
+  "revision": "a574d7b536b1e268",
+  "related": [],
+  "references": [
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda",
+      "label": "RV dimensions · RV end-diastolic area",
+      "topic": "rv-dimensions",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa",
+      "label": "RV dimensions · RV end-systolic area",
+      "topic": "rv-dimensions",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-eda-index",
+      "label": "RV dimensions · RV end-diastolic area indexed to BSA",
+      "topic": "rv-dimensions",
+      "kind": "row"
+    },
+    {
+      "href": "/chamber-size-and-function/right-ventricle/rv-dimensions/#p-rv-esa-index",
+      "label": "RV dimensions · RV end-systolic area indexed to BSA",
+      "topic": "rv-dimensions",
+      "kind": "row"
+    }
+  ],
+  "route": "/measurement-atlas/rv-indexed-areas/"
+}

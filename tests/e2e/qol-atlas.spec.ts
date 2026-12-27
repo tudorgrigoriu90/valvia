@@ -1,25 +1,28 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { releaseRehearsal, isPublishedDraft } from '../../site/lib/release-rehearsal';
-const staged = isPublishedDraft() ? releaseRehearsal() : undefined;
-test.skip(!staged, 'Exact published draft checks');
+import { approvedAtlas, atlasIndex } from '../../site/lib/tte-atlas';
+const approved = approvedAtlas();
+const staged = !approved && isPublishedDraft() ? releaseRehearsal() : undefined;
+const ids = approved ? atlasIndex().map((entry) => entry.id) : (staged?.methods.map((entry) => entry.id) ?? []);
+test.skip(!approved && !staged, 'Atlas browser tests require a published catalogue');
 const home = '[data-atlas-browser=home]';
 test('both category modes expose identical eligible IDs, unique anchors, no leaf pictograms', async ({ page }) => {
   await page.goto('./');
   await page.locator('#acquisition-heading').click();
   const atlas = page.locator(home);
   await expect(atlas.getByRole('tab', { name: 'Clinical topic' })).toHaveAttribute('aria-selected', 'true');
-  await expect(atlas.locator('[data-atlas-panel=clinical] [data-atlas-group]')).toHaveCount(10);
-  await expect(atlas.locator('[data-atlas-panel=technique] [data-atlas-group]')).toHaveCount(7);
+  await expect(atlas.locator('[data-atlas-panel=clinical] [data-atlas-group]')).toHaveCount(approved ? 19 : 10);
+  await expect(atlas.locator('[data-atlas-panel=technique] [data-atlas-group]')).toHaveCount(approved ? 14 : 7);
   for (const [tab, count] of [
-    ['clinical', 24],
-    ['technique', 28],
+    ['clinical', approved ? 271 : 24],
+    ['technique', approved ? 378 : 28],
   ] as const) {
     const rows = atlas.locator('[data-atlas-panel=' + tab + '] [data-atlas-row]');
     await expect(rows).toHaveCount(count);
     expect(
       await rows.evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('data-atlas-row')))].sort()),
-    ).toEqual(staged?.methods.map((m) => m.id).sort());
+    ).toEqual([...ids].sort());
   }
   expect(await page.locator('[id]').evaluateAll((nodes) => nodes.length === new Set(nodes.map((n) => n.id)).size)).toBe(
     true,
@@ -82,7 +85,8 @@ test('Back and Forward restore exact duplicate occurrence and filtered search; r
   await expect(group).toHaveAttribute('open', '');
   await expect(page.locator('[data-home-section=references]')).toHaveAttribute('open', '');
   await page.goForward();
-  await expect(page.locator('[data-release-method]')).toHaveAttribute('data-release-method', 'lavi-biplane-adult');
+  if (approved) await expect(page.locator('[data-atlas-code="M03"]')).toBeVisible();
+  else await expect(page.locator('[data-release-method]')).toHaveAttribute('data-release-method', 'lavi-biplane-adult');
   await page.goBack();
   await expect(duplicate).toBeFocused();
   await atlas.getByRole('tab', { name: 'Measurement technique' }).click();

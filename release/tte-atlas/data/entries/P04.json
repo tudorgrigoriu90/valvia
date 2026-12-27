@@ -1,0 +1,126 @@
+{
+  "id": "paed-av-annuli",
+  "title": "Mitral and tricuspid annuli in two planes",
+  "params": [],
+  "topics": [
+    "phn-2017-paediatric-reference",
+    "preterm-valve-reference",
+    "italian-2017-valve-reference"
+  ],
+  "tech": "2D — linear",
+  "intro": "Pair the transverse and anteroposterior diameters for PHN atrioventricular annular geometry. Keep the preterm A4C measurements separate.",
+  "art": [
+    {
+      "frame": "09D",
+      "vb": "-22 -4 1035 1285",
+      "title": "Mitral — transverse A4C",
+      "note": "Use maximal diastolic leaflet excursion. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M503.00 748.20 L803.80 729.00M501.97 732.03 L504.03 764.37M802.77 712.83 L804.83 745.17\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M503.00 748.20 L803.80 729.00M501.97 732.03 L504.03 764.37M802.77 712.83 L804.83 745.17\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"602.88\" y=\"852.76\" width=\"136.24\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"671.0\" y=\"880.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">MV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M671.00 872.00 L503.00 748.20\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M671.00 872.00 L503.00 748.20\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"503.00\" cy=\"748.20\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M671.00 872.00 L803.80 729.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M671.00 872.00 L803.80 729.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"803.80\" cy=\"729.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"596.96\" y=\"854.24\" width=\"148.08\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"671.0\" y=\"880.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text></g>",
+      "zoom": "400 400 525 590",
+      "id": "view-1"
+    },
+    {
+      "frame": "01G",
+      "vb": "-51 -4 1260 888",
+      "title": "Mitral — AP PLAX",
+      "note": "Use maximal diastolic leaflet excursion. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M719.00 403.00 L598.00 596.00M732.73 411.61 L705.27 394.39M611.73 604.61 L584.27 587.39\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M719.00 403.00 L598.00 596.00M732.73 411.61 L705.27 394.39M611.73 604.61 L584.27 587.39\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"780.88\" y=\"493.76\" width=\"136.24\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"849.0\" y=\"521.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">MV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M849.00 513.00 L719.00 403.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M849.00 513.00 L719.00 403.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"719.00\" cy=\"403.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M849.00 513.00 L598.00 596.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M849.00 513.00 L598.00 596.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"598.00\" cy=\"596.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"774.96\" y=\"495.24\" width=\"148.08\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"849.0\" y=\"521.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">MV hinges</text></g>",
+      "zoom": "321 175 728 596",
+      "id": "view-2"
+    },
+    {
+      "frame": "09D",
+      "vb": "-22 -4 1035 1285",
+      "title": "Tricuspid — transverse A4C",
+      "note": "Use maximal diastolic leaflet excursion. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M143.60 673.60 L403.80 678.20M143.89 657.40 L143.31 689.80M404.09 662.00 L403.51 694.40\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M143.60 673.60 L403.80 678.20M143.89 657.40 L143.31 689.80M404.09 662.00 L403.51 694.40\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"183.96\" y=\"785.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"250.0\" y=\"813.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">TV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M250.00 805.00 L143.60 673.60\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M250.00 805.00 L143.60 673.60\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"143.60\" cy=\"673.60\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M250.00 805.00 L403.80 678.20\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M250.00 805.00 L403.80 678.20\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"403.80\" cy=\"678.20\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"177.88\" y=\"787.24\" width=\"144.24\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"250.0\" y=\"813.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text></g>",
+      "zoom": "41 326 526 609",
+      "id": "view-3"
+    },
+    {
+      "frame": "02A",
+      "vb": "0 0 860 892",
+      "title": "Tricuspid — AP RV inflow",
+      "note": "Use maximal diastolic leaflet excursion. Join the two leaflet insertions.",
+      "marks": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"matrix(1 0 -0 1 0 0)\"><path d=\"M319.00 533.00 L574.00 381.00M310.71 519.08 L327.29 546.92M565.71 367.08 L582.29 394.92\" fill=\"none\" stroke=\"#072437\" stroke-width=\"10.129999999999999\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M319.00 533.00 L574.00 381.00M310.71 519.08 L327.29 546.92M565.71 367.08 L582.29 394.92\" fill=\"none\" stroke=\"#45F5DC\" stroke-width=\"5.13\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/></g><rect x=\"483.96\" y=\"569.76\" width=\"132.08\" height=\"38.48\" rx=\"9.10\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"550.0\" y=\"597.84\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"26\" font-weight=\"650\" fill=\"#45F5DC\">TV span</text></g>",
+      "labels": "<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M550.00 589.00 L319.00 533.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M550.00 589.00 L319.00 533.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"319.00\" cy=\"533.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><path d=\"M550.00 589.00 L574.00 381.00\" fill=\"none\" stroke=\"#072437\" stroke-width=\"7.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><path d=\"M550.00 589.00 L574.00 381.00\" fill=\"none\" stroke=\"#F4FFFF\" stroke-width=\"2.4\" stroke-dasharray=\"none\" stroke-linejoin=\"round\"/><circle cx=\"574.00\" cy=\"381.00\" r=\"6.5\" fill=\"#F4FFFF\" stroke=\"#072437\" stroke-width=\"2.4\"/><rect x=\"477.88\" y=\"571.24\" width=\"144.24\" height=\"35.52\" rx=\"8.40\" fill=\"#072437\" fill-opacity=\".96\" stroke=\"#7997AB\" stroke-width=\"1.25\"/><text x=\"550.0\" y=\"597.16\" text-anchor=\"middle\" font-family=\"Liberation Sans,Arial,sans-serif\" font-size=\"24\" font-weight=\"650\" fill=\"#F4FFFF\">TV hinges</text></g>",
+      "zoom": "121 145 666 597",
+      "id": "view-4"
+    }
+  ],
+  "acquire": [
+    [
+      "Transverse",
+      "Open a nonforeshortened apical four-chamber view showing both leaflet insertions of each valve."
+    ],
+    [
+      "Anteroposterior",
+      "For the mitral annulus, use PLAX. For the tricuspid annulus, tilt into a dedicated parasternal RV inflow long axis."
+    ],
+    [
+      "Timing",
+      "Select maximal diastolic leaflet excursion for each valve."
+    ]
+  ],
+  "measure": [
+    "Measure hinge to hinge. Store MVLAT and TVLAT from A4C and MVAP and TVAP from their corresponding long axes in cm.",
+    "For PHN annular geometry use the matching orthogonal spans for the same valve. The resulting ellipse describes annular area.",
+    "Van Ark’s extremely preterm series uses only A4C peak-diastolic mitral and tricuspid diameters in mm. Keep birth weight in kg and day of life alongside the measurement."
+  ],
+  "checks": [
+    "Leave annular area blank if the second diameter is missing. Do not equate ellipse area with the stenotic valve orifice.",
+    "The preterm cohort covered birth weights 0.53–2.00 kg and gestations 24.3–31.9 weeks with observations on days 2, 4 and 6. Avoid extrapolation."
+  ],
+  "sources": [
+    {
+      "title": "Lopez et al. Pediatric Heart Network echocardiography z scores, 2017",
+      "url": "https://doi.org/10.1161/CIRCIMAGING.117.006979",
+      "locator": "Table 2 — Parameter definitions and native units"
+    },
+    {
+      "title": "Pediatric Heart Network echo z-score coefficient documentation",
+      "url": "https://www.pediatricheartnetwork.org/forresearchers/echo-z-scores/",
+      "locator": "PHN reference data and variable definitions"
+    },
+    {
+      "title": "van Ark et al. cardiac valve annuli in extremely preterm infants, 2018",
+      "url": "https://doi.org/10.1159/000488387",
+      "locator": "Methods and Table 3 — Valve diameters, views and timing"
+    },
+    {
+      "title": "ASE comprehensive paediatric TTE 2024",
+      "url": "https://doi.org/10.1016/j.echo.2023.11.015",
+      "locator": "Atrioventricular valve imaging"
+    }
+  ],
+  "formula": "PHN annular area = π × AP span × transverse span / 4",
+  "population": "Paediatric TTE",
+  "code": "P04",
+  "panels": [],
+  "revision": "3b12f4705ac059c4",
+  "related": [],
+  "references": [
+    {
+      "href": "/paediatric-echocardiography/phn-2017-paediatric-reference/",
+      "label": "PHN 2017 — 2D reference",
+      "topic": "phn-2017-paediatric-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/preterm-valve-reference/",
+      "label": "Preterm valve annuli — birth weight",
+      "topic": "preterm-valve-reference",
+      "kind": "topic"
+    },
+    {
+      "href": "/paediatric-echocardiography/italian-2017-valve-reference/",
+      "label": "Cantinotti 2017 — valvar and arterial dimensions",
+      "topic": "italian-2017-valve-reference",
+      "kind": "topic"
+    }
+  ],
+  "route": "/measurement-atlas/paed-av-annuli/"
+}

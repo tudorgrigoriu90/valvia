@@ -1,0 +1,141 @@
+---
+import type { LoadedValue } from '../../core/content/types';
+import { withBase } from '../../core/site/base-path';
+import { occurrenceKey } from '../lib/measurement-links';
+import { approvedAtlas, atlasReturns } from '../lib/tte-atlas';
+import ParameterMeasureLink from './ParameterMeasureLink.astro';
+
+interface Props {
+  topic: string;
+  block?: string;
+  anchor?: string;
+  label?: string;
+  values?: LoadedValue[];
+}
+
+const { topic, block, anchor, label, values = [] } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const approved = approvedAtlas();
+const key = block && anchor ? occurrenceKey(topic, block, anchor) : undefined;
+const eligible = values.length > 0 && values.every((v) => v.modality === 'Echo' && v.technique !== 'TEE');
+const methods = atlasReturns(topic, anchor);
+const rows = eligible
+  ? methods.filter((method) =>
+      values.every(({ population }) =>
+        method.population === 'Adult TTE'
+          ? population.ageGroup === 'adult'
+          : method.population === 'Paediatric TTE' || method.population === 'Neonatal TTE'
+            ? population.ageGroup === 'paediatric'
+            : true,
+      ),
+    )
+  : [];
+// At these two anchors the first reference row is paediatric. The reviewed adult methods
+// belong in the surrounding topic, never on a child-specific criterion.
+const contextual =
+  !anchor && topic === 'ctrcd-definitions' ? ['p-lvef', 'p-lv-gls'].flatMap((id) => atlasReturns(topic, id)) : [];
+const related = !anchor ? [...methods, ...contextual] : [];
+---
+
+{!approved && block && anchor && label && (
+  <ParameterMeasureLink topic={topic} block={block} anchor={anchor} label={label} />
+)}
+{key &&
+  rows.map((method) => {
+    const hasReturn = ['M01', 'M03', 'M05'].includes(method.code);
+    const title = 'How to measure ' + label + ' · ' + method.title + ' · ' + method.population + ' · ' + method.tech;
+    return (
+      <a
+        class="measure-link atlas-row-link"
+        data-pagefind-ignore
+        data-measure-reference={hasReturn ? key : key + '/' + method.code}
+        href={withBase(base, method.route) + (hasReturn ? '?from=' + encodeURIComponent(key) : '')}
+        aria-label={title}
+        title={title}
+      >
+        <svg
+          viewBox="0 0 32 32"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h24M7 4v21l5 3M25 4v21l-5 3M12 7v5M16 7v3M20 7v5" />
+        </svg>
+        <span>{rows.length === 1 ? 'How to measure' : method.title}</span>
+      </a>
+    );
+  })}
+{related.length > 0 && (
+  <nav class="see-also atlas-related" aria-label="Measurement Atlas" data-pagefind-ignore>
+    <h2>Measurement Atlas</h2>
+    <ul>
+      {related.map((method) => (
+        <li>
+          <a href={withBase(base, method.route)} data-measure-reference={topic + '/' + method.code}>
+            {method.title}
+            <span>
+              {method.population} · {method.tech}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+<script>
+  import '../scripts/measurement-return';
+</script>
+<style>
+  .atlas-row-link {
+    display: flex;
+    width: fit-content;
+    max-width: 13rem;
+    margin-inline: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    flex-wrap: nowrap;
+  }
+  .atlas-row-link svg {
+    flex-shrink: 0;
+  }
+  .atlas-related ul {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    list-style: none;
+    padding: 0;
+  }
+  .atlas-related a {
+    display: block;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .atlas-related a:hover,
+  .atlas-related a:focus-visible {
+    border-color: var(--color-accent);
+  }
+  .atlas-related span {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  @media print {
+    .atlas-related {
+      display: none;
+    }
+  }
+</style>

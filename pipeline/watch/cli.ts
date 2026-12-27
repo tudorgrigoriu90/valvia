@@ -1,18 +1,19 @@
 /**
- * `tsx pipeline/watch/cli.ts <output dir>`: one source-watcher run (TS-06.1.1). Writes `issues.json` (one entry per new
- * candidate) to the output directory and updates `pipeline/watch/state.json`. Run weekly by
+ * `tsx pipeline/watch/cli.ts`: one source-watcher run (TS-06.1.1). Writes `issues.json` (one entry per new
+ * candidate) to .valvia-reports/source-watch and updates `pipeline/watch/state.json`. Run weekly by
  * .github/workflows/source-watch.yml, which opens the issues and commits the state.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { hasErrors, loadContent } from '../../core/content/loader';
 import { normaliseBase } from '../../core/site/base-path';
+import { privateOutput } from '../paths/private-stage';
 import { WATCHED_PAGES } from './pages';
 import { parseState, serializeState } from './state';
 import { issueContext, registeredDois, runWatch, sourcesWithDoi } from './watch';
 
 const root = resolve(import.meta.dirname, '../..');
-const output = resolve(process.argv[2] ?? 'watch-output');
+if (process.argv.length > 2) throw new Error('Watcher output is fixed at .valvia-reports/source-watch');
 const statePath = join(root, 'pipeline/watch/state.json');
 
 const { bundle, problems } = loadContent(root);
@@ -54,7 +55,9 @@ const result = await runWatch({
   registry: registeredDois(bundle),
   sourcesWithDoi: sourcesWithDoi(bundle),
 });
-mkdirSync(output, { recursive: true });
-writeFileSync(join(output, 'issues.json'), `${JSON.stringify(result.issues, null, 2)}\n`);
+writeFileSync(
+  privateOutput('.valvia-reports/source-watch/issues.json', root),
+  `${JSON.stringify(result.issues, null, 2)}\n`,
+);
 writeFileSync(statePath, serializeState(result.state));
 process.stdout.write(`${String(result.issues.length)} new candidate(s); state saved for ${today}\n`);
