@@ -8,6 +8,7 @@ import { approvedAtlas, atlasEntry, atlasFigures, atlasIndex, atlasPayloadDigest
 export interface Guide {
   target: MethodTarget;
   title: string;
+  articleTitle?: string;
   type: string;
   url: string;
   file: string;
@@ -69,6 +70,7 @@ export function guidesFor(topic: string, block: string, anchor: string, paramete
     return {
       target,
       title,
+      articleTitle: e.title,
       type,
       url: withBase(base, e.route) + '?from=' + encodeURIComponent(key) + '&method=' + encodeURIComponent(target.id),
       file: withBase(base, 'atlas-assets/' + code + (e.template ? '.html' : '.json')),
@@ -78,7 +80,8 @@ export function guidesFor(topic: string, block: string, anchor: string, paramete
         .join(' '),
       measure: pick(
         e.template ? [] : e.measure,
-        target.measure,
+        // Each FAC image already supplies the phase-specific contour instruction.
+        code === 'M04' && parameter === 'rv-fractional-area-change' ? [1] : target.measure,
         code === 'R09' ? 2 : (target.measure?.length ?? 2),
       ).join(' '),
       check,

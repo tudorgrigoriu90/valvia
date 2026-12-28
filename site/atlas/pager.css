@@ -1,0 +1,144 @@
+/* Reserve space outside the drawing, even when a tracing fills its viewBox. */
+div.ig-track {
+  display: grid;
+  min-width: 0;
+  max-width: none;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  column-gap: 3px;
+  isolation: isolate;
+}
+.ig-track > :nth-child(2) {
+  min-width: 0;
+}
+.ig-track > button[data-page-step] {
+  display: grid;
+  align-self: center;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 48px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  color: #076660;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.ig-track > button[data-page-step]::before,
+.ig-track > button[data-page-step]::after {
+  content: '';
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+}
+.ig-track > button[data-page-step]::before {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #a6cfc9;
+  background: #edf8f6;
+}
+.ig-track > button[data-page-step]::after {
+  width: 10px;
+  height: 10px;
+  border-right: 2.5px solid currentColor;
+  border-top: 2.5px solid currentColor;
+  transform: translateX(2px) rotate(-135deg);
+}
+.ig-track > button[data-page-step='next']::after {
+  transform: translateX(-2px) rotate(45deg);
+}
+.ig-track > button[data-page-step][aria-disabled='false']:is(:focus-visible, :active)::before {
+  background: #096760;
+  border-color: #096760;
+}
+.ig-track > button[data-page-step][aria-disabled='false']:is(:focus-visible, :active)::after {
+  color: #fff;
+}
+.ig-track > button[data-page-step]:focus-visible {
+  outline: 2px solid #197dc7;
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .ig-track > button[data-page-step][aria-disabled='false']:hover::before {
+    background: #096760;
+    border-color: #096760;
+  }
+  .ig-track > button[data-page-step][aria-disabled='false']:hover::after {
+    color: #fff;
+  }
+}
+.ig-track > .ig-caption {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font:
+    600 0.89rem/1.35 system-ui,
+    sans-serif;
+  text-align: left;
+  padding: 0.55rem 0.25rem 0;
+  color: #12495a;
+  overflow-wrap: anywhere;
+}
+.ig-caption > span:last-child {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: #096760;
+  white-space: nowrap;
+}
+.vf-figures .ig-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 600px) {
+  div.ig-track {
+    column-gap: 0;
+  }
+  .ig-track > button[data-page-step]::before {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media print {
+  div.ig-track {
+    display: block;
+  }
+  .ig-track > button[data-page-step] {
+    display: none;
+  }
+}
+
+.ig-track > button[data-page-step][aria-disabled='true'] {
+  color: #909aa5;
+  cursor: default;
+}
+.ig-track > button[data-page-step][aria-disabled='true']::before {
+  background: #f1f3f5;
+  border-color: #dce1e6;
+}
+@media (forced-colors: active) {
+  .ig-track > button[data-page-step][aria-disabled='true'] {
+    color: GrayText;
+  }
+}
+.vf-figures .ig-track {
+  margin-inline: -0.5rem;
+}
+.method-reader .ig-track {
+  margin-inline: -0.75rem;
+}
+.method-reader .ig-caption {
+  padding-inline: 0.75rem;
+}
+.vf-figures .vf-pair .ig-track {
+  margin-inline: 0;
+}

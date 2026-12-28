@@ -1,4 +1,7 @@
-import { mountFigures } from '../atlas/figures.mjs';
+import { mountFigures, illustrationTitles, type Slide, type Axis } from '../atlas/figures.mjs';
+import { mountTemplateGallery } from './template-gallery';
+import { firstSlide, readSlide, pageIndex, savePicture, slideUrl, templateUrl, facPhase } from './illustration';
+import type { Figures } from '../lib/tte-atlas';
 import type { MethodTarget } from '../lib/method-targets';
 import { fetchFigures, requestedTarget, selectFigures, selectTemplate, templatePicture } from './method-figure';
 
@@ -8,13 +11,14 @@ const payload = slot?.dataset.payload;
 const params = new URLSearchParams(location.search);
 const target = root ? requestedTarget(root, params) : undefined;
 const requestedPart = params.getAll('part').length === 1 ? params.get('part') : undefined;
-const ivc =
-  target?.code === 'R09' && ['spap', 'rvsp'].includes(target.parameter) && ['ivc', 'rap'].includes(requestedPart ?? '');
+const ivc = target?.code === 'R09' && target.parameter !== 'rap' && ['ivc', 'rap'].includes(requestedPart ?? '');
 const selected = target && ivc ? { ...target, view: 4, panel: 1 } : target;
 const focusSlot =
   requestedPart === 'acquisition' || (ivc && requestedPart === 'ivc')
     ? 'acquisition'
-    : requestedPart === 'signal' && target && (target.panel !== undefined || ['V15', 'S13'].includes(target.code))
+    : requestedPart === 'signal' &&
+        target &&
+        (target.slot === 'signal' || target.panel !== undefined || ['V15', 'S13'].includes(target.code))
       ? 'signal'
       : target?.slot;
 
@@ -47,25 +51,72 @@ function prioritise(article: HTMLElement, t: MethodTarget) {
   }
   if (t.slot === 'acquisition' && t.panel === undefined && t.code !== 'V15') signal?.remove();
   if (t.noAcquisition && art) art.hidden = true;
-  if (t.code === 'V16') {
-    const formula = instructions?.querySelector('.formula');
-    if (formula) formula.textContent = formula.textContent.split('. ')[t.slot === 'signal' ? 1 : 0] ?? '';
+}
+
+const formula = root?.querySelector<HTMLElement>('[data-measure-guide] .formula');
+const originalFormula = formula?.textContent;
+// Return to the initially selected instructions when the reader returns to the
+// original image. Never carry the previous measurement's formula to a new one.
+function instructions(article: HTMLElement, t: MethodTarget | undefined, title: string) {
+  const name = article.querySelector('[data-focus-header] strong');
+  if (name) name.textContent = t?.label ?? title;
+  if (formula && originalFormula) {
+    if (!t || t.suppressFormula) formula.remove();
+    else {
+      formula.textContent =
+        t.code === 'V16' ? (originalFormula.split('. ')[t.slot === 'signal' ? 1 : 0] ?? '') : originalFormula;
+      if (!formula.isConnected) article.querySelector('[data-measure-guide] h2')?.after(formula);
+    }
   }
-  if (t.suppressFormula) instructions?.querySelector('.formula')?.remove();
-  // Show the requested instructions first. Other measurements stay reachable through the complete article.
   for (const [selector, ids] of [
-    ['[data-measure-guide] ol > li', t.measure],
-    ['[data-measure-guide] ul > li', t.checks],
-    ['[data-acquire-guide] dl > div', t.acquire],
+    ['[data-measure-guide] ol > li', t?.measure],
+    ['[data-measure-guide] ul > li', t?.checks],
+    ['[data-acquire-guide] dl > div', t?.acquire],
   ] as const) {
-    if (!ids) continue;
     article.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
-      el.hidden = !ids.includes(i);
+      el.hidden = !!ids && !ids.includes(i);
     });
   }
+  const note = article.querySelector<HTMLElement>('[data-method-note]');
+  if (note?.textContent) note.hidden = t?.id !== target?.id;
+}
+
+function guideForSlide(
+  article: HTMLElement,
+  entry: Figures['entry'],
+  origin: MethodTarget,
+  start: Slide,
+  slide: Slide,
+  key: Axis,
+) {
+  // A location can contain multiple different measurements. Only apply the
+  // narrower instructions if an authored selection is unambiguous.
+  const list = JSON.parse(article.dataset.methodTargets ?? '[]') as MethodTarget[];
+  const pressure = origin.code === 'R09' && ['spap', 'rvsp'].includes(origin.parameter);
+  const title = illustrationTitles(entry, key)[slide[key]] ?? '';
+  const direct = list.filter((t) => {
+    if (t.code !== entry.code) return false;
+    if (key === 'panel') return t.panel === slide.panel;
+    return t.view === slide.view && (t.panel === undefined || t.panel === slide.panel);
+  });
+  // A shared acquisition may not have its own method ID. Resolve the visible
+  // tracing before choosing the instructions on a direct arrival or reload.
+  const matches =
+    key === 'view' && !direct.length && slide.panel !== start.panel
+      ? list.filter((t) => t.code === entry.code && t.panel === slide.panel && t.view === undefined)
+      : direct;
+  const primary =
+    pressure ||
+    facPhase(origin, slide.view) ||
+    (slide.view === start.view && slide.panel === start.panel) ||
+    (key === 'panel' && slide.panel === start.panel && origin.slot === 'signal') ||
+    (key === 'view' && !matches.length && origin.slot === 'signal' && slide.panel === start.panel);
+  const current = primary ? origin : matches.length === 1 ? matches[0] : undefined;
+  instructions(article, current, title);
 }
 if (root && target) {
   prioritise(root, target);
+  instructions(root, target, target.label);
   // An article's static fallback may be a different example from the requested one.
   for (const plate of root.querySelectorAll<HTMLElement>('.plate')) plate.classList.add('loading-method');
 }
@@ -74,14 +125,28 @@ if (root && slot && payload) {
   void fetchFigures(payload, root.dataset.atlasCode, slot.dataset.payloadSha)
     .then(({ entry, images }) => {
       const choice = selected ? selectFigures(entry, selected) : entry;
-      mountFigures(root, choice, images, {
+      const start = firstSlide(choice);
+      const slide = readSlide(choice, params);
+      const initial = { ...choice, firstView: slide.view, firstPanel: slide.panel };
+      const update = (current: Slide, axis: Axis) => {
+        if (target) guideForSlide(root, entry, target, start, current, axis);
+      };
+      if (slide.view !== start.view || slide.panel !== start.panel)
+        update(slide, focusSlot === 'signal' ? 'panel' : 'view');
+      mountFigures(root, initial, images, {
+        onFigure: (current, axis) => {
+          update(current, axis);
+          const url = slideUrl(location.href, start, current);
+          url.searchParams.delete('fromview');
+          savePicture(url);
+        },
         base: import.meta.env.BASE_URL,
         focused: !!selected,
         viewLinks: !!root.querySelector('[data-release-origin]'),
       });
       for (const plate of root.querySelectorAll<HTMLElement>('.plate')) plate.classList.remove('loading-method');
       const from = params.getAll('fromview');
-      if (!selected && from.length === 1) {
+      if (!selected && from.length === 1 && !params.has('view')) {
         const index = entry.art.findIndex((a) => a.frame === from[0]);
         if (index >= 0)
           slot.querySelector<HTMLButtonElement>('[data-vf="view"][data-option="' + String(index) + '"]')?.click();
@@ -127,6 +192,21 @@ if (frame) {
       }
       el.style.removeProperty('visibility');
     }
+    if (root) {
+      const code = root.dataset.atlasCode ?? '';
+      const part = requestedPart === 'signal' || requestedPart === 'acquisition' ? requestedPart : focusSlot;
+      mountTemplateGallery(
+        doc,
+        code,
+        part,
+        pageIndex(params, 'picture'),
+        (index, title, alternate, kind) => {
+          if (target) instructions(root, alternate ? undefined : target, title);
+          savePicture(templateUrl(location.href, index, kind));
+        },
+        target,
+      );
+    }
     previous = doc;
     function fit() {
       if (main) el.height = String(Math.ceil(main.getBoundingClientRect().height + 40));
@@ -136,7 +216,9 @@ if (frame) {
     watch.observe(main);
     if (target?.template && !location.hash) {
       requestAnimationFrame(() => {
-        const svg = templatePicture(doc, target.code, focusSlot ?? target.slot);
+        const svg =
+          doc.querySelector<SVGSVGElement>('svg[data-template-active]') ??
+          templatePicture(doc, target.code, focusSlot ?? target.slot);
         if (!svg) return;
         const top = el.getBoundingClientRect().top + svg.getBoundingClientRect().top;
         const sticky = root?.querySelector<HTMLElement>('[data-focus-header]')?.offsetHeight ?? 0;

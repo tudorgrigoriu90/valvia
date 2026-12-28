@@ -1,5 +1,6 @@
 ---
 import '../styles/quick-guide.css';
+import '../atlas/pager.css';
 ---
 
 <template id="method-reader">
@@ -21,7 +22,9 @@ import '../styles/quick-guide.css';
       <p role="status" data-status>
         Loading the illustration…
       </p>
-      <div data-picture></div>
+      <div data-picture-wrap>
+        <div data-picture></div>
+      </div>
       <div class="mr-caption" hidden>
         <span data-kind></span>
         <button type="button" data-enlarge aria-pressed="false">

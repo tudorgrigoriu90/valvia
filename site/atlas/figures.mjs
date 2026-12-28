@@ -1,3 +1,5 @@
+import { mountPager } from './pager.mjs';
+
 /**
  * Atlas figures, TTE expansion. Use only checked, release-owned SVG fragments.
  * The two slots can surround the acquisition instructions in the article.
@@ -50,20 +52,43 @@ function initial(entry) {
   };
 }
 
-// A null pair deliberately leaves the current example alone.
+/** Shared by the preview and the full article. Only authored pairs imply a change
+ * to the other slot. A null pair or an independent panel keeps the other image. */
+export function figureAt(entry, state, key, index) {
+  let { view, panel } = state;
+  if (key === 'view') {
+    view = index;
+    const pair = entry.code === 'M07' ? view : entry.pairs?.[view];
+    if (Number.isInteger(pair)) panel = pair;
+  } else {
+    panel = index;
+    if (entry.code === 'M07') view = panel;
+    else if (entry.pairs && entry.pairs[view] !== panel) {
+      // The worked width ratio uses the downstream PLAX width, not the VC calipers.
+      const linked = entry.code === 'V16' && panel === 0 ? 1 : entry.pairs.indexOf(panel);
+      if (linked >= 0) view = linked;
+    }
+  }
+  return { view, panel };
+}
+export function illustrationTitles(entry, key) {
+  if (key === 'view' || entry.code === 'M07') return entry.art.map((a) => a.title);
+  return entry.panels.map((p) => p.title);
+}
+
 function change(entry, state, key, value) {
   if (!Object.hasOwn(state, key)) throw new Error('Unknown figure control');
-  if (typeof state[key] === 'boolean') state[key] = value === 'true';
+  if (key === 'view' || key === 'panel') {
+    const next = figureAt(entry, state, key, Number(value));
+    if (key === 'view' || next.view !== state.view) {
+      if (entry.code === 'M14') state.partner = phasePartners[next.view];
+      else if (state.partner === next.view) state.partner = state.view;
+      state.zoom = false;
+    }
+    Object.assign(state, next);
+  } else if (typeof state[key] === 'boolean') state[key] = value === 'true';
   else if (typeof state[key] === 'number') state[key] = Number(value);
   else state[key] = value;
-  if (key === 'panel') state.signal = 'measure';
-  if (key === 'view') {
-    Object.assign(state, { zoom: false, cursor: true, colour: true, layer: 'measure' });
-    const pair = entry.code === 'M07' ? state.view : entry.pairs?.[state.view];
-    if (Number.isInteger(pair)) Object.assign(state, { panel: pair, signal: 'measure' });
-    if (entry.code === 'M14') state.partner = phasePartners[state.view];
-    else if (state.partner === state.view) state.partner = (state.view + 1) % entry.art.length;
-  }
 }
 
 function svg(vb, markup, alt, prefix, classes = '') {
@@ -353,6 +378,24 @@ function checkedFragment(markup, base, doc) {
   return fragment;
 }
 
+/** One picture for the reference reader, using the same artwork and validation
+ * as the article without building all of its interactive controls off screen. */
+export function readIllustration(doc, entry, images, base, key, index) {
+  const view = key === 'view';
+  const ctx = context(entry, images, { base, id: 'guide' });
+  ctx.state[key] = index;
+  const markup = view ? anatomy(entry.art[index], index, ctx) : recording(ctx);
+  const fragment = checkedFragment(markup, ctx.base, doc);
+  const drawing = fragment.querySelector('figure svg');
+  if (!drawing) throw new Error('Missing Atlas drawing');
+  return {
+    svg: drawing,
+    value: fragment.querySelector('.vf-value strong'),
+    note: fragment.querySelector('figcaption p')?.textContent ?? '',
+    title: fragment.querySelector('figcaption h3')?.textContent ?? '',
+  };
+}
+
 const mounted = new WeakMap();
 
 /** Mount or replace figures in two separate slots. Returns an event disposer. */
@@ -379,21 +422,48 @@ export function mountFigures(root, entry, images, options = {}) {
     controls.before(bar);
     bar.append(details);
     if (size) bar.append(size);
-    // Changing the primary method would invalidate the selected instructions.
-    // The full article remains available via All illustrations.
+    // The focused layout uses the same in-place pager without a second row of tabs.
     for (const choice of fragment.querySelectorAll('.vf-figures > .vf-views')) choice.remove();
     details.append(controls);
   }
-  function draw(key) {
-    const nextArt = !['panel', 'signal', 'large'].includes(key)
-      ? checkedFragment(acquisition(ctx), ctx.base, root.ownerDocument)
-      : null;
+
+  function page(slot, element, key) {
+    const partner = key === 'partner';
+    const source = partner ? 'view' : key;
+    const titles = illustrationTitles(entry, source);
+    const which = partner ? 1 : 0;
+    mountPager(element, {
+      kind: source === 'view' ? 'acquisition' : 'measurement',
+      titles,
+      index: ctx.state[key],
+      onSelect(index) {
+        const active = root.ownerDocument.activeElement;
+        const direction = active?.dataset?.pageStep;
+        if (partner && entry.code === 'M14') update('view', phasePartners[index]);
+        else if (partner && index === ctx.state.view) update('view', ctx.state.partner);
+        else update(key, index);
+        const track = slot.querySelectorAll('.ig-track')[which];
+        const focused = track?.querySelector(
+          direction === 'previous' ? '[data-page-step="previous"]' : '[data-page-step="next"]',
+        );
+        focused?.focus({ preventScroll: true });
+      },
+    });
+  }
+  function draw(key, refreshBoth = false) {
+    const nextArt =
+      refreshBoth || !['panel', 'signal', 'large'].includes(key)
+        ? checkedFragment(acquisition(ctx), ctx.base, root.ownerDocument)
+        : null;
     const nextSignal =
       signal && (!key || ['view', 'shadow', 'panel', 'signal', 'large'].includes(key))
         ? checkedFragment(recording(ctx), ctx.base, root.ownerDocument)
         : null;
     tools(nextArt, art);
     tools(nextSignal, signal);
+    nextArt?.querySelectorAll('.vf-window').forEach((el, i) => page(art, el, i ? 'partner' : 'view'));
+    const trace = nextSignal?.querySelector('.vf-trace');
+    if (trace) page(signal, trace, 'panel');
     // Validate both slots before changing either one.
     if (nextArt) art.replaceChildren(nextArt);
     if (signal && nextSignal) {
@@ -401,13 +471,18 @@ export function mountFigures(root, entry, images, options = {}) {
       signal.hidden = !entry.panels?.length;
     }
   }
+  function update(key, value) {
+    const oldView = ctx.state.view;
+    change(entry, ctx.state, key, value);
+    draw(key, oldView !== ctx.state.view);
+    if (key === 'view' || key === 'panel') options.onFigure?.({ view: ctx.state.view, panel: ctx.state.panel }, key);
+  }
   function click(event) {
     const slot = event.currentTarget;
     const action = event.target.closest('button[data-vf]');
     if (!action || !slot.contains(action)) return;
     const { vf: key, option } = action.dataset;
-    change(entry, ctx.state, key, option);
-    draw(key);
+    update(key, option);
     const controls = Array.from(slot.querySelectorAll('button[data-vf]')).filter((b) => b.dataset.vf === key);
     const next = controls.find((b) => b.dataset.option === option) || controls[0];
     next?.focus({ preventScroll: true });
