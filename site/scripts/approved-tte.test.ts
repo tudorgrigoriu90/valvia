@@ -212,6 +212,17 @@ describe('measurement-specific Atlas arrivals', () => {
   const visible = (selector: string) =>
     [...document.querySelectorAll(selector + ':not([hidden])')].map((e) => e.textContent);
 
+  test('a shared acquisition opened from the second tracing keeps its matching instructions', async () => {
+    const t = target('S15', 'pressure-half-time');
+    const root = regular(t, '?method=' + t.id + '&part=acquisition&panel=2');
+    await mounted(root);
+    expect(root.querySelector('[data-focus-header] strong')?.textContent).toBe(
+      target('S15', 'mitral-mean-gradient').label,
+    );
+    expect(visible('[data-measure-guide] ol li')).toEqual(['First']);
+    expect(root.querySelector('[data-signal] svg')?.getAttribute('aria-label')).toContain('mean gradient');
+  });
+
   test('a direct gradient shortcut selects the envelope and only its matching steps', async () => {
     const t = target('S15', 'mitral-mean-gradient');
     const root = regular(t, '?method=' + t.id + '&from=topic%2Fsection%2Forigin');
@@ -224,6 +235,16 @@ describe('measurement-specific Atlas arrivals', () => {
     expect(visible('[data-measure-guide] ol li')).toEqual(['First']);
     expect(visible('[data-measure-guide] ul li')).toEqual(['Check A']);
     expect(root.querySelector('[data-vf="panel"]')).toBeNull();
+    history.replaceState({ list: 4 }, '');
+    root.querySelector<HTMLButtonElement>('[data-signal] [data-page-step=previous]')?.click();
+    expect(visible('[data-measure-guide] ol li')).toEqual(['Second', 'Third']);
+    expect(root.querySelector('[data-method-note]')?.hasAttribute('hidden')).toBe(true);
+    expect(new URL(location.href).searchParams.get('panel')).toBe('1');
+    expect(history.state).toEqual({ list: 4 });
+    root.querySelector<HTMLButtonElement>('[data-signal] [data-page-step=next]')?.click();
+    expect(visible('[data-measure-guide] ol li')).toEqual(['First']);
+    expect(new URL(location.href).searchParams.has('panel')).toBe(false);
+    expect(root.querySelector('[data-method-note]:not([hidden])')?.textContent).toBe('Reference context');
     expect(root.querySelector('[data-signal] details.vf-tools')).not.toBeNull();
     expect(root.querySelector('[data-signal] .vf-toolbar > [data-vf="large"]')).not.toBeNull();
     expect(root.querySelector('[data-focus-header] a')?.getAttribute('href')).toBe('/all/');

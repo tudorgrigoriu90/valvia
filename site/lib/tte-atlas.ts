@@ -219,6 +219,8 @@ function templateDocument(code: string) {
   // The reader can isolate one selected drawing inside the original template document.
   // Keep the template CSS cascade and its clinical overlays intact.
   const rules: string[] = [
+    readFileSync(join(process.cwd(), 'site/atlas/pager.css'), 'utf8'),
+    '.console .ig-caption, .console .ig-caption > span:last-child{color:#d8f4f0} .plot [data-template-scroll]{overflow:auto;min-width:0} .plot:has([data-template-scroll]){overflow:visible} [data-template-scroll]:focus-visible{outline:2px solid #197dc7;outline-offset:1px}',
     `
     body[data-guide-branch] [data-guide-branch] > :not([data-guide-branch],[data-guide-picture]),
     body[data-guide-branch] > :not([data-guide-branch]) { display:none !important }

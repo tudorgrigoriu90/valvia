@@ -1,8 +1,10 @@
 import './glossary-panel';
 import type { Guide } from '../lib/method-guide';
-import type { MethodTarget } from '../lib/method-targets';
-import { mountFigures } from '../atlas/figures.mjs';
-import { fetchFigures, selectFigures, selectTemplate, templatePicture } from './method-figure';
+import { figureAt, illustrationTitles, readIllustration } from '../atlas/figures.mjs';
+import { mountPager, type Pager } from '../atlas/pager.mjs';
+import { readerTemplateGallery } from './template-gallery';
+import { differentExample, facPhase, firstSlide, slideUrl, templateUrl } from './illustration';
+import { fetchFigures, selectFigures, selectTemplate } from './method-figure';
 import { rememberReference } from './measurement-return';
 
 type Part = 'signal' | 'acquisition' | 'rap' | 'ivc';
@@ -104,38 +106,29 @@ function parts(reader: Reader, guide: Guide, options: Map<Part, string>, show: (
   cell(reader, '.mr-caption').hidden = false;
 }
 
+function caption(reader: Reader, g: Guide, alternate: boolean, title: string) {
+  text(reader, 'h2', alternate ? (g.articleTitle ?? title) : g.title);
+  text(
+    reader,
+    '[data-kicker]',
+    'Measurement Atlas · ' + (alternate ? 'Related illustration' : reader.link.textContent.trim()),
+  );
+  text(reader, '[data-formula]', alternate ? '' : g.formula);
+  text(reader, '[data-context]', alternate ? '' : g.context);
+  cell(reader, '.mr-glossary').hidden = alternate;
+}
+
 async function standard(reader: Reader, g: Guide, signal: AbortSignal) {
   const { entry, images } = await fetchFigures(g.file, g.target.code, g.digest, signal);
   if (signal.aborted) return;
   const container = cell(reader, '[data-picture]');
   const choices = new Map<Part, string>();
-  const frames = new Map<Part, { svg: SVGSVGElement; value?: Element | null; note: string }>();
-  function render(t: MethodTarget, ivc = false) {
-    const stage = document.createElement('div');
-    const art = document.createElement('section'),
-      wave = document.createElement('section');
-    art.dataset.acquisition = '';
-    wave.dataset.signal = '';
-    stage.append(art, wave);
-    const unmount = mountFigures(stage, selectFigures(entry, t), images, {
-      base: import.meta.env.BASE_URL,
-      id: 'guide',
-    });
-    const svg = art.querySelector<SVGSVGElement>('figure svg'),
-      plot = wave.querySelector<SVGSVGElement>('figure svg');
-    if (svg)
-      frames.set(ivc ? 'ivc' : 'acquisition', { svg, note: art.querySelector('figcaption p')?.textContent ?? '' });
-    if (plot)
-      frames.set(ivc ? 'rap' : 'signal', {
-        svg: plot,
-        value: wave.querySelector('.vf-value strong'),
-        note: wave.querySelector('figcaption p')?.textContent ?? '',
-      });
-    unmount();
-  }
-  render(g.target);
-  if (g.companion) render(g.companion, true);
-  if (!frames.has(g.target.slot)) throw new Error('Missing target figure');
+  const start = firstSlide(selectFigures(entry, g.target));
+  const other = g.companion && firstSlide(selectFigures(entry, g.companion));
+  let slide = start;
+  let previousTR = start.view;
+  let pager: Pager | undefined;
+  signal.addEventListener('abort', () => pager?.destroy(), { once: true });
   const ar = g.target.code === 'V16',
     pressure =
       g.target.id === 'mitral-pressure-half-time' ||
@@ -159,24 +152,82 @@ async function standard(reader: Reader, g: Guide, signal: AbortSignal) {
     // A secondary example must actually belong to this measurement.
     if (
       g.target.slot === 'acquisition' &&
-      frames.has('signal') &&
+      entry.panels.length > 0 &&
       (g.target.panel !== undefined || g.target.code === 'V15')
     )
       choices.set('signal', g.target.code === 'V15' ? 'Cut levels' : signalName);
   }
+
+  const link = cell(reader, '[data-open-method]');
   parts(reader, g, choices, (part) => {
-    const f = frames.get(part);
-    if (!f) throw new Error('Missing figure');
-    container.replaceChildren(f.svg);
-    const example = cell(reader, '[data-reading]');
-    example.replaceChildren();
-    const result = f.value ?? (g.target.id === 'ar-jet-width-lvot' ? frames.get('signal')?.value : null);
-    if (result) example.append(result);
-    const beam = part === 'acquisition' && g.target.slot === 'signal';
-    const companion = part === 'ivc' || part === 'rap';
-    text(reader, '[data-how]', companion ? f.note : beam ? g.acquire || f.note : g.measure || f.note);
-    text(reader, '[data-check]', g.target.parameter === 'spap' ? g.check : beam ? f.note : pressure ? f.note : g.check);
-    text(reader, '[data-type]', companion ? 'IVC · Estimated right atrial pressure' : g.type);
+    pager?.destroy();
+    const beam = part === 'acquisition' || part === 'ivc';
+    const key = beam ? 'view' : 'panel';
+    if (other) {
+      if (part === 'ivc' || part === 'rap') slide = other;
+      else if (slide.panel === other.panel) slide = { view: previousTR, panel: start.panel };
+    }
+    const titles = illustrationTitles(entry, key);
+    function show(index: number) {
+      if (index !== slide[key]) slide = figureAt(entry, slide, key, index);
+      let current = part;
+      if (other) {
+        const ivc = slide.panel === other.panel;
+        if (!ivc) previousTR = slide.view;
+        current = beam ? (ivc ? 'ivc' : 'acquisition') : ivc ? 'rap' : 'signal';
+      }
+      const f = readIllustration(document, entry, images, import.meta.env.BASE_URL, key, index);
+      const alternate = differentExample(g.target, start, slide, key);
+      const companion = current === 'ivc' || current === 'rap';
+      const acquiring = beam && g.target.slot === 'signal';
+      const phase = facPhase(g.target, slide.view);
+      caption(reader, g, alternate, f.title);
+      for (const b of cell(reader, '[data-switch]').querySelectorAll('button')) {
+        b.setAttribute('aria-pressed', String(b.dataset.part === current));
+        const name = choices.get(b.dataset.part as Part);
+        if (name && !other) {
+          const forSignal = b.dataset.part === 'signal';
+          const changed = differentExample(g.target, start, slide, forSignal ? 'panel' : 'view');
+          b.textContent = changed ? (forSignal ? 'Measurement' : 'Acquisition') : name;
+        }
+      }
+      const url = g.url + (current === g.target.slot ? '' : '&part=' + current);
+      link.href = slideUrl(url, start, slide).href;
+      container.replaceChildren(f.svg);
+      pager?.set(index);
+      const example = cell(reader, '[data-reading]');
+      example.replaceChildren();
+      const result =
+        f.value ??
+        (g.target.id === 'ar-jet-width-lvot' && !alternate
+          ? readIllustration(document, entry, images, import.meta.env.BASE_URL, 'panel', start.panel).value
+          : null);
+      if (result) example.append(result);
+      const note = companion || alternate || phase;
+      const how = note ? f.note : acquiring ? g.acquire || f.note : g.measure || f.note;
+      text(reader, '[data-how]', phase ? [how, g.measure].filter(Boolean).join(' ') : how);
+      text(
+        reader,
+        '[data-check]',
+        g.target.parameter === 'spap' ? g.check : alternate ? '' : (acquiring || pressure) && !note ? f.note : g.check,
+      );
+      const location = entry.art[slide.view]?.title;
+      const type = companion
+        ? 'IVC · Estimated right atrial pressure'
+        : g.target.noAcquisition
+          ? g.type
+          : beam && titles.length > 1
+            ? entry.tech
+            : [entry.tech, location].filter(Boolean).join(' · ');
+      text(reader, '[data-type]', type);
+    }
+    pager = mountPager(container, {
+      kind: beam ? 'acquisition' : 'measurement',
+      titles,
+      index: slide[key],
+      onSelect: show,
+    });
+    show(slide[key]);
   });
 }
 
@@ -214,38 +265,28 @@ async function specialised(reader: Reader, g: Guide, signal: AbortSignal) {
     choices.set('signal', g.target.id === 'mitral-e-deceleration' ? 'E downslope' : 'Measurement');
   choices.set('acquisition', code === 'M06' ? 'Gate position' : code === 'M05' ? 'Cursor position' : 'Acquisition');
   if (code === 'S13') choices.set('signal', 'Strain curves');
-  const visible = (el: Element) => el.getClientRects().length > 0;
-  const info = (phrase: string) => {
-    const header = [...doc.querySelectorAll('h2')].find((h) => visible(h) && h.textContent.includes(phrase));
-    if (!header) return '';
-    const section = header.parentElement?.parentElement;
-    const items = [...(section?.querySelectorAll('li,dd') ?? [])].filter(visible).slice(0, 2);
-    return items.map((x) => x.textContent.trim()).join(' ');
-  };
-  const how = info('How to measure'),
-    where = info('How to acquire');
-  const figures = new Map(
-    [...choices.keys()].map((part) => [part, templatePicture(doc, code, part === 'signal' ? 'signal' : 'acquisition')]),
+
+  let slot = g.target.slot;
+  const show = readerTemplateGallery(
+    frame,
+    container,
+    g.target,
+    signal,
+    ({ index, title, alternate, how, reading }) => {
+      caption(reader, g, alternate, title);
+      text(reader, '[data-how]', how || (alternate ? '' : g.measure));
+      text(reader, '[data-reading]', reading);
+      text(reader, '[data-check]', alternate ? '' : g.check);
+      if (code === 'M06') text(reader, '[data-type]', 'PW Doppler · Apical four-chamber');
+      cell(reader, '[data-open-method]').href = templateUrl(g.url, index, slot).href;
+      const label = cell(reader, '[data-switch]').querySelector('button[data-part=signal]');
+      if (label && slot === 'signal')
+        label.textContent = alternate ? 'Measurement' : (choices.get('signal') ?? 'Measurement');
+    },
   );
-  const result = doc.querySelector('.instructions .dtE aside')?.textContent ?? '';
-  if (g.target.id === 'mitral-e-deceleration') text(reader, '[data-reading]', result);
   parts(reader, g, choices, (part) => {
-    const svg = figures.get(part);
-    if (!svg) throw new Error('Missing specialised picture');
-    for (const node of doc.querySelectorAll('[data-guide-branch],[data-guide-picture]')) {
-      node.removeAttribute('data-guide-branch');
-      node.removeAttribute('data-guide-picture');
-    }
-    svg.setAttribute('data-guide-picture', '');
-    for (let n = svg.parentElement; n && n !== doc.documentElement; n = n.parentElement)
-      n.setAttribute('data-guide-branch', '');
-    frame.classList.remove('mr-loading');
-    text(
-      reader,
-      '[data-how]',
-      (part === 'acquisition' && g.target.slot === 'signal' ? where : how) || g.measure || where,
-    );
-    if (code === 'M06') text(reader, '[data-type]', 'PW Doppler · Apical four-chamber');
+    slot = part === 'signal' ? 'signal' : 'acquisition';
+    show(slot);
   });
 }
 
@@ -255,6 +296,7 @@ function display(reader: Reader, g: Guide) {
   const signal = reader.controller.signal;
   const a = cell(reader, '[data-open-method]');
   a.href = g.url;
+  cell(reader, '.mr-glossary').hidden = false;
   const term = cell(reader, '[data-define]');
   term.href = g.glossary;
   term.dataset.glossaryLink = g.glossary.split('#g-')[1] ?? '';
@@ -275,6 +317,7 @@ function display(reader: Reader, g: Guide) {
   cell(reader, '.mr-body').scrollTop = 0;
   void (g.target.template ? specialised(reader, g, signal) : standard(reader, g, signal)).catch(() => {
     if (signal.aborted) return;
+    reader.controller.abort();
     cell(reader, '[data-picture]').replaceChildren();
     cell(reader, '[data-switch]').hidden = true;
     text(reader, '[data-status]', 'The illustration could not be loaded. Open the Atlas to view the complete method.');
