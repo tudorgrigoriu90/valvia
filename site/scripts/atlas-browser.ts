@@ -150,6 +150,7 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   );
   const tabButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-atlas-tab]')];
   const radio = [...root.querySelectorAll<HTMLInputElement>('[data-atlas-modality]')];
+  const defaultModality = radio.some((input) => input.value === 'TEE' && input.disabled) ? 'TTE' : 'all';
   const search = required(root.querySelector<HTMLElement>('[data-atlas-search-results]'));
   const empty = required(root.querySelector<HTMLElement>('[data-atlas-empty]'));
   const status = required(root.querySelector<HTMLElement>('[data-atlas-status]'));
@@ -256,7 +257,9 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   }
   function restore(value: unknown) {
     state = parseAtlas(value);
-    if (standalone && root.querySelector('.atlas-modality[hidden]')) state.modality = 'all';
+    // History saved before the TEE lock can request an unavailable filter.
+    if (defaultModality === 'TTE' || (standalone && root.querySelector('.atlas-modality[hidden]')))
+      state.modality = defaultModality;
     query.value = state.query;
     for (const tab of tabs)
       for (const group of allGroups(tab)) group.open = state.expanded[tab].includes(required(group.dataset.atlasGroup));
@@ -292,7 +295,7 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   }
   for (const input of radio)
     input.addEventListener('change', () => {
-      if (input.checked) update({ modality: input.value as Modality });
+      if (input.checked && !input.disabled) update({ modality: input.value as Modality });
     });
   const clear = () => {
     query.value = '';
@@ -302,7 +305,7 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
   root.querySelector('[data-atlas-clear]')?.addEventListener('click', clear);
   root.querySelector('[data-atlas-reset-search]')?.addEventListener('click', clear);
   root.querySelector('[data-atlas-reset-modality]')?.addEventListener('click', () => {
-    update({ modality: 'all' });
+    update({ modality: defaultModality });
     radio[0]?.focus();
   });
   for (const tab of tabs) {
@@ -332,7 +335,7 @@ export function mountAtlas(root: HTMLElement, changed: () => void): AtlasControl
       if (!root.contains(target)) return false;
       const panel = target.closest<HTMLElement>('[data-atlas-panel]');
       if (panel) {
-        state = { ...snapshot(), browse: panel.dataset.atlasPanel as Browse, modality: 'all', query: '' };
+        state = { ...snapshot(), browse: panel.dataset.atlasPanel as Browse, modality: defaultModality, query: '' };
         query.value = '';
         const group = target.closest<HTMLDetailsElement>('[data-atlas-group]');
         if (group) group.open = true;

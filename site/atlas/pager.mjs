@@ -80,3 +80,29 @@ export function mountPager(element, { kind, titles, index, onSelect }) {
     },
   };
 }
+
+/** The full article has two visible sections. Only an explicit switch restarts a
+ * series. Reading, focusing, zooming and scrolling never change its selection. */
+export function addSectionJump(heading, part, upward, jump) {
+  const doc = heading.ownerDocument;
+  const row = doc.createElement('div');
+  row.className = 'ig-section-head';
+  heading.before(row);
+  const control = doc.createElement('button');
+  control.type = 'button';
+  control.dataset.jumpPart = part;
+  if (upward) control.className = 'ig-up';
+  const name = part === 'signal' ? 'Measurement' : 'Acquisition';
+  control.textContent = name;
+  control.title = 'Go to the first ' + name.toLowerCase() + ' illustration';
+  control.setAttribute('aria-label', name + ' · Go to first illustration');
+  control.addEventListener('click', () => {
+    // A standard article redraws the destination, so resolve it after selection.
+    const target = jump();
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView?.({ block: 'start' });
+  });
+  row.append(heading, control);
+}

@@ -24,22 +24,4 @@ const entries = index.map(({ id, title, population, tech, route }) => ({
 }));
 ---
 
-<nav class="approved-atlas-links" aria-label="Atlas collections">
-  {surface === 'home' && (
-    <a class="ux-button" href={withBase(base, 'measurement-atlas/')}>
-      All TTE measurements
-    </a>
-  )}
-  <a class="ux-button" data-analysis-hub href={withBase(base, 'measurement-atlas/analysis/')}>
-    Signal analysis
-  </a>
-</nav>
 <AtlasBrowser entries={entries} surface={surface} navigation={atlasNavigation()} methods={methods} />
-<style>
-  .approved-atlas-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-block: 0.75rem;
-  }
-</style>

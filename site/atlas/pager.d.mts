@@ -11,3 +11,10 @@ export function mountPager(
     onSelect: (index: number) => void;
   },
 ): Pager;
+
+export function addSectionJump(
+  heading: HTMLElement,
+  part: 'acquisition' | 'signal',
+  upward: boolean,
+  jump: () => HTMLElement | null,
+): void;

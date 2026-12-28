@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-155 · Approved TTE Atlas replacement on the integration branch |
-| Next task | Review staging, run branch CI and obtain deployment approval. Production remains on the prior release. |
+| Last completed task | CH-156 · Combined QoL 1–5 integration candidate |
+| Next task | Complete the combined QoL validation and obtain deployment approval. The candidate is not yet published. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.

@@ -42,7 +42,7 @@ function layout(code: string, template: string[], parameter = '', slot: MethodTa
   return { doc, frame, abort, update, reader, atlas, click };
 }
 
-test('the inflow reader changes the example and instructions together and restores the chosen signal', () => {
+test('the inflow reader honors the direct target then resets the actual drawing and measurement on each switch', () => {
   const { doc, frame, abort, update, reader, click } = layout(
     'M06',
     ['measure', 'dtE'],
@@ -65,9 +65,12 @@ test('the inflow reader changes the example and instructions together and restor
   click(next, true);
   expect(doc.querySelector('.detail [data-guide-picture]')).not.toBeNull();
   show('signal');
-  expect(doc.querySelector('#durA:checked')).not.toBeNull();
-  click(previous, true);
-  expect(doc.querySelector('#dtE:checked')).not.toBeNull();
+  expect(doc.querySelector('#peakEA:checked')).not.toBeNull();
+  expect(document.querySelector(previous)?.getAttribute('aria-disabled')).toBe('true');
+  expect(update).toHaveBeenLastCalledWith(expect.objectContaining({ index: 0, alternate: true }));
+  show('acquisition');
+  expect(doc.querySelector('.anatomy [data-guide-picture]')).not.toBeNull();
+  expect(document.querySelector('.ig-caption')?.textContent).toContain('1 / 2');
   expect(frame.contentDocument).toBe(doc);
   abort.abort();
   expect(document.querySelector('.ig-track')).toBeNull();
@@ -80,8 +83,10 @@ test('native signal controls and arrows keep M06 overlays and pan region intact'
   expect(doc.querySelector('#ratio:checked')).not.toBeNull();
   click(next);
   expect(update).toHaveBeenLastCalledWith(2, 'E-wave deceleration time', false, 'signal');
-  click('#peakEA');
+  click('[data-jump-part=signal]');
+  expect(doc.querySelector('#peakEA:checked')).not.toBeNull();
   expect(doc.querySelector('.ig-caption')?.textContent).toContain('1 / 4');
+  expect(doc.activeElement?.textContent).toContain('The signal');
 });
 
 test('TAPSE switches end phase without carrying a false second frame into the recording', () => {
@@ -94,7 +99,7 @@ test('TAPSE switches end phase without carrying a false second frame into the re
   expect(document.querySelector(next)).toBeNull();
   expect(doc.querySelector('.chart [data-guide-picture]')).not.toBeNull();
   show('acquisition');
-  expect(doc.querySelector('.anatomy .es [data-guide-picture]')).not.toBeNull();
+  expect(doc.querySelector('.anatomy .ed [data-guide-picture]')).not.toBeNull();
 });
 
 test('the biplane reader hands off the second camera in each phase and both columns remain synchronised', () => {
@@ -144,6 +149,9 @@ test('GLS uses the native view selector for both the acquisition and the curves'
   doc.getElementById('segmentpick')?.dispatchEvent(new Event('change'));
   expect(update).toHaveBeenLastCalledWith(2, 'A3C', false, 'signal');
   expect([...doc.querySelectorAll('.ig-caption')].map((e) => e.textContent)).toEqual(['A3C3 / 3', 'A3C3 / 3']);
+  click('[data-jump-part=acquisition]');
+  expect(update).toHaveBeenLastCalledWith(0, 'A4C', false, 'acquisition');
+  expect([...doc.querySelectorAll('.ig-caption')].map((e) => e.textContent)).toEqual(['A4C1 / 3', 'A4C1 / 3']);
 });
 
 test('acquisition handoffs restore the exact TAPSE phase or mitral sample detail', () => {
@@ -155,7 +163,9 @@ test('acquisition handoffs restore the exact TAPSE phase or mitral sample detail
   tapse.atlas(1);
   expect(tapse.doc.querySelector('.anatomy .es [data-template-active]')).not.toBeNull();
   expect(tapse.doc.querySelector('#es:checked')).not.toBeNull();
-  tapse.click(previous);
+  tapse.click('[data-jump-part=signal]');
+  expect(tapse.update).toHaveBeenLastCalledWith(0, '', false, 'signal');
+  tapse.click('[data-jump-part=acquisition]');
   expect(tapse.doc.querySelector('#ed:checked')).not.toBeNull();
 });
 

@@ -3,7 +3,8 @@ import type { LoadedTopic } from '../../core/content/types';
 import { withBase } from '../../core/site/base-path';
 import { getContent } from '../lib/content';
 import { previewTitles } from '../lib/preview';
-import { SUBTOPIC_ART, shouldIllustrateSubtopics } from '../lib/subtopic-icons';
+import CategoryIcon from './CategoryIcon.astro';
+import { shouldIllustrateSubtopics } from '../lib/subtopic-icons';
 import { CATEGORIES } from '../../core/population/category';
 
 interface Props {
@@ -35,29 +36,15 @@ const preview = (id: string): string => previewTitles(navigation.visibleChildren
     const count = navigation.visibleLeafCount(topic.id);
     const isGroup = !navigation.hasContent(topic.id) && navigation.children(topic.id).length > 0;
     const summary = isGroup ? preview(topic.id) : '';
-    const art = illustrated ? SUBTOPIC_ART.get(topic.id) : undefined;
     return (
       <li data-categories={crossCategory ? undefined : navigation.categories(topic.id).join(' ')}>
         <a
-          class:list={['topic-card', { 'topic-card--group': isGroup, 'topic-card--illustrated': art !== undefined }]}
+          class:list={['topic-card', { 'topic-card--group': isGroup, 'topic-card--illustrated': illustrated }]}
           href={withBase(base, navigation.urlPath(topic.id))}
           aria-labelledby={`${idPrefix}-${topic.id}`}
           aria-describedby={summary === '' ? undefined : `${idPrefix}-${topic.id}-preview`}
         >
-          {art !== undefined && (
-            <svg
-              class="topic-card__glyph"
-              viewBox="0 0 48 48"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-              set:html={art}
-            />
-          )}
+          {illustrated && <CategoryIcon id={topic.id} small />}
           <span class="topic-list__title" id={`${idPrefix}-${topic.id}`}>
             {topic.title}
           </span>

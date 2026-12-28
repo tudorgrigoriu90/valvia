@@ -142,3 +142,99 @@ div.ig-track {
 .vf-figures .vf-pair .ig-track {
   margin-inline: 0;
 }
+
+div.ig-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.vf-figures .ig-section-head {
+  margin-bottom: 0.65rem;
+}
+.ig-section-head > h2 {
+  scroll-margin-block-start: 8rem;
+}
+.vf-figures .ig-section-head > h2 {
+  margin: 0;
+}
+.ig-section-head > button[data-jump-part] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.4rem 0.25rem;
+  color: #076660;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.4rem;
+  font:
+    600 0.9rem/1.3 system-ui,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+.ig-section-head > button[data-jump-part]::after {
+  content: '↓';
+  font-size: 1.15em;
+}
+.ig-section-head > button[data-jump-part]:is(:focus-visible, :hover) {
+  background: #edf8f6;
+  text-decoration: underline;
+}
+.ig-section-head > button[data-jump-part]:focus-visible {
+  outline: 2px solid #197dc7;
+}
+.ig-section-head > button[data-jump-part].ig-up::after {
+  content: '↑';
+}
+@media print {
+  .ig-section-head > button[data-jump-part] {
+    display: none;
+  }
+}
+
+/* The static HTML can reach the screen before the page module runs.
+   Preserve the image box and keep the no-script illustration available. */
+@media (scripting: enabled) {
+  article[data-atlas-initial] :is(.vf-window, .vf-trace) > svg,
+  article[data-atlas-initial] iframe,
+  body[data-atlas-initial] main svg {
+    visibility: hidden;
+  }
+}
+:is(.vf-window, .vf-trace, [data-picture]):has(> svg[aria-busy='true']) {
+  position: relative;
+}
+:is(.vf-window, .vf-trace, [data-picture]):has(> svg[aria-busy='true'])::after {
+  content: 'Loading illustration…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #355162;
+  font:
+    500 0.9rem/1.5 system-ui,
+    sans-serif;
+}
+:is(.vf-trace, [data-picture][data-kind='signal']):has(> svg[aria-busy='true'])::after {
+  color: #deebf2;
+}
+.ig-image-error {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  min-height: 9rem;
+  background: #f3f7fa;
+  color: #14324a;
+  text-align: center;
+}

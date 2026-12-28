@@ -113,7 +113,8 @@ function inspect(html, path) {
     banner = false,
     reviewer = false,
     privateBuild = false,
-    homeLink = false;
+    homeLink = false,
+    disabledTee = false;
   const stack = [{}];
   const clean = html.replace(/<!--[\s\S]*?-->|<(script|style|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   const expectMain = /<main\b/i.test(clean);
@@ -122,6 +123,9 @@ function inspect(html, path) {
     const parent = stack.at(-1);
     const match = /^<(\/?)([\w:-]+)/.exec(token);
     if (!match) {
+      // Only the disabled Home modality may describe TEE as under development.
+      // Keep the stale-copy guard active for every Atlas method and its clinical status.
+      if (parent.teeStatus && decode(token).trim() === 'Under development') continue;
       if (!parent.ignored && (!isHome || parent.homeAtlas)) words.push(decode(token));
       continue;
     }
@@ -158,7 +162,20 @@ function inspect(html, path) {
       Object.keys(attr).some((k) => /^data-(?:atlas-)?(?:search|finder-results)(?:-|$)/.test(k));
     const inMain = parent.inMain || tag === 'main';
     const hidden = parent.hidden || 'hidden' in attr || attr['aria-hidden'] === 'true';
-    if (!voidTags.has(tag) && !token.endsWith('/>')) stack.push({ tag, homeAtlas, ignored, search, inMain, hidden });
+    if (
+      isHome &&
+      homeAtlas &&
+      tag === 'input' &&
+      attr.type === 'radio' &&
+      attr.value === 'TEE' &&
+      'data-atlas-modality' in attr &&
+      'disabled' in attr &&
+      attr['aria-describedby'] === 'home-atlas-tee-status'
+    )
+      disabledTee = true;
+    const teeStatus = disabledTee && homeAtlas && tag === 'span' && id === 'home-atlas-tee-status';
+    if (!voidTags.has(tag) && !token.endsWith('/>'))
+      stack.push({ tag, homeAtlas, ignored, search, inMain, hidden, teeStatus });
     if (ignored) continue;
     if (tag === 'link' && /(?:^|\s)canonical(?:\s|$)/i.test(attr.rel || '')) canonicals.push(attr.href);
     if (tag === 'meta') {

@@ -1,5 +1,8 @@
 import { mountFigures, illustrationTitles, type Slide, type Axis } from '../atlas/figures.mjs';
 import { mountTemplateGallery } from './template-gallery';
+import { presentIllustrations } from '../atlas/illustration-ready.mjs';
+import { mountAtlasFullscreen } from './atlas-fullscreen';
+import { mountTemplateFullscreen } from './template-fullscreen';
 import { firstSlide, readSlide, pageIndex, savePicture, slideUrl, templateUrl, facPhase } from './illustration';
 import type { Figures } from '../lib/tte-atlas';
 import type { MethodTarget } from '../lib/method-targets';
@@ -144,6 +147,8 @@ if (root && slot && payload) {
         focused: !!selected,
         viewLinks: !!root.querySelector('[data-release-origin]'),
       });
+      mountAtlasFullscreen(root);
+      root.removeAttribute('data-atlas-initial');
       for (const plate of root.querySelectorAll<HTMLElement>('.plate')) plate.classList.remove('loading-method');
       const from = params.getAll('fromview');
       if (!selected && from.length === 1 && !params.has('view')) {
@@ -164,9 +169,11 @@ if (root && slot && payload) {
         note.textContent = 'This measurement illustration could not be loaded. Reload to try again.';
         (focusSlot === 'signal' && signal ? signal : slot).append(note);
       } else {
+        presentIllustrations(root);
         note.textContent = 'Showing the initial illustration. Reload to restore interactive controls.';
         slot.append(note);
       }
+      root.removeAttribute('data-atlas-initial');
     });
 }
 const frame = root?.querySelector('iframe');
@@ -179,7 +186,7 @@ if (frame) {
   function resizeFrame(el: HTMLIFrameElement) {
     const doc = el.contentDocument;
     const main = doc?.querySelector('main');
-    if (!doc || doc.readyState === 'loading' || !main || previous === doc) return;
+    if (doc?.readyState !== 'complete' || !main || previous === doc) return;
     if (target?.template) {
       try {
         selectTemplate(doc, target);
@@ -206,8 +213,10 @@ if (frame) {
         },
         target,
       );
+      mountTemplateFullscreen(el, doc, code);
     }
     previous = doc;
+    root?.removeAttribute('data-atlas-initial');
     function fit() {
       if (main) el.height = String(Math.ceil(main.getBoundingClientRect().height + 40));
     }
@@ -229,6 +238,7 @@ if (frame) {
     }
     fit();
     doc.addEventListener('click', (ev) => {
+      if (ev.defaultPrevented) return;
       const a = (ev.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
       const to = a && doc.getElementById(a.hash.slice(1));
       if (!to) return;

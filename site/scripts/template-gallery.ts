@@ -1,4 +1,4 @@
-import { mountPager } from '../atlas/pager.mjs';
+import { addSectionJump, mountPager } from '../atlas/pager.mjs';
 import type { MethodTarget } from '../lib/method-targets';
 import { templatePicture } from './method-figure';
 
@@ -151,6 +151,20 @@ export function mountTemplateGallery(
     update?.(biplane ? i * 2 + camera : i, title ?? set.titles[i] ?? '', alternate(doc, target), part);
   }
   let driving = false;
+  function select(part: Slot, i: number, column = 0) {
+    const set = choices[part];
+    if (!complete(set)) {
+      // The unpaged section has one primary drawing, e.g. the TAPSE trace.
+      update?.(0, '', false, part);
+      return;
+    }
+    if (code === 'M06') doc.getElementById('measure')?.click();
+    if (biplane) camera = column;
+    driving = true;
+    set.controls[i]?.click();
+    driving = false;
+    sync(part);
+  }
   for (const part of ['acquisition', 'signal'] as const) {
     const set = choices[part];
     if (!complete(set)) continue;
@@ -161,15 +175,22 @@ export function mountTemplateGallery(
           titles: set.titles,
           index: selected(set),
           onSelect: (i) => {
-            if (code === 'M06') doc.getElementById('measure')?.click();
-            if (biplane) camera = column;
-            driving = true;
-            set.controls[i]?.click();
-            driving = false;
-            sync(part);
+            select(part, i, column);
           },
         }),
       );
+  }
+  const art = doc.querySelector('.anatomy, .illustration')?.closest('section')?.querySelector('h2');
+  const signal = doc.querySelector('.plot, .chart, svg#plot')?.closest('section')?.querySelector('h2');
+  if (art && signal && pagers.length) {
+    addSectionJump(art, 'signal', false, () => {
+      select('signal', 0);
+      return signal;
+    });
+    addSectionJump(signal, 'acquisition', true, () => {
+      select('acquisition', 0);
+      return art;
+    });
   }
   // Only GLS has two pagers. Its selected anatomical view drives the curves too.
   if (code === 'S13') {
@@ -238,8 +259,11 @@ export function readerTemplateGallery(
     },
     { once: true },
   );
-  let detail = 0;
+  let previousSlot: Slot | undefined;
   return (slot: Slot) => {
+    if (slot === previousSlot) return;
+    const switching = previousSlot !== undefined;
+    previousSlot = slot;
     pager?.destroy();
     pager = undefined;
     const set = series(doc, code, slot);
@@ -259,7 +283,6 @@ export function readerTemplateGallery(
         node.removeAttribute('data-guide-branch');
         node.removeAttribute('data-guide-picture');
       }
-      if (sample) detail = i;
       const choice = biplane ? Math.floor(i / 2) : i;
       if (complete(set) && selected(set) !== choice) set.controls[choice]?.click();
       const svg = readerPicture(doc, code, slot, i);
@@ -289,7 +312,7 @@ export function readerTemplateGallery(
         alternate: !acquiring && alternate(doc, target),
       });
     };
-    const index = sample ? detail : selected(set) * (biplane ? 2 : 1);
+    const index = switching || sample ? 0 : selected(set) * (biplane ? 2 : 1);
     show(index);
     if (titles.length > 1)
       pager = mountPager(container, {

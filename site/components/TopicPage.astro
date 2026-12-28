@@ -33,7 +33,7 @@ import { blockCitations } from '../../core/values/citations';
 import { societiesOfAll, type SocietyGroup } from '../../core/values/society';
 import { differingValues, leafView, pageComparisons } from '../../core/view/leaf';
 import { getContent } from '../lib/content';
-import { SUBTOPIC_PARENTS } from '../lib/subtopic-icons';
+import { SUBTOPIC_ART, SUBTOPIC_PARENTS } from '../lib/subtopic-icons';
 import { buildGradingTable, buildNormalRangeTable, buildThresholdList } from '../../core/values/table';
 import { ageApplicabilityOf, blockAgeApplicability } from '../../core/population/applicability';
 import { sortCategories } from '../../core/population/category';
@@ -232,7 +232,7 @@ const reference = {
   >
     <div class:list={['page-head', { 'page-head--leaf': blocks.length > 0 }]}>
       <span class="page-head__icon">
-        <CategoryIcon id={rootId} />
+        <CategoryIcon id={SUBTOPIC_ART.has(topic.id) ? topic.id : rootId} />
       </span>
       <div>
         <h1 data-pagefind-meta="title">{topic.title}</h1>

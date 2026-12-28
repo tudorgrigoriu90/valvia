@@ -185,6 +185,7 @@ const templates = new Set(['M01', 'M05', 'M06', 'M08', 'M09', 'M10', 'S13']);
 export const atlasFiles = () => [
   ...current().assets,
   'strain.js',
+  'illustration-ready.js',
   ...atlasIndex().map((r) => r.code + (templates.has(r.code) ? '.html' : '.json')),
 ];
 const strainScript = /<script>([\s\S]*?)<\/script>/;
@@ -220,6 +221,7 @@ function templateDocument(code: string) {
   // Keep the template CSS cascade and its clinical overlays intact.
   const rules: string[] = [
     readFileSync(join(process.cwd(), 'site/atlas/pager.css'), 'utf8'),
+    readFileSync(join(process.cwd(), 'site/atlas/template-fullscreen.css'), 'utf8'),
     '.console .ig-caption, .console .ig-caption > span:last-child{color:#d8f4f0} .plot [data-template-scroll]{overflow:auto;min-width:0} .plot:has([data-template-scroll]){overflow:visible} [data-template-scroll]:focus-visible{outline:2px solid #197dc7;outline-offset:1px}',
     `
     body[data-guide-branch] [data-guide-branch] > :not([data-guide-branch],[data-guide-picture]),
@@ -259,8 +261,11 @@ function templateDocument(code: string) {
         contentSecurityPolicy(undefined) +
         '">',
     )
-    .replace('</head>', '<style>' + rules.join('') + '</style></head>')
-    .replace('<body>', '<body data-pagefind-ignore="all">');
+    .replace(
+      '</head>',
+      '<style>' + rules.join('') + '</style><script type="module" src="./illustration-ready.js"></script></head>',
+    )
+    .replace('<body>', '<body data-atlas-initial data-pagefind-ignore="all">');
 }
 /** The browser verifies the exact generated JSON against this page-bound digest before using it. */
 export function atlasPayloadDigest(figures: Figures): string {
@@ -268,6 +273,8 @@ export function atlasPayloadDigest(figures: Figures): string {
 }
 export function atlasAsset(file: string, base = '/') {
   if (current().assets.has(file)) return new Uint8Array(read('data/assets/' + file));
+  if (file === 'illustration-ready.js')
+    return readFileSync(join(process.cwd(), 'site/atlas/illustration-ready.mjs'), 'utf8');
   if (file === 'strain.js') {
     const program = strainScript.exec(read('data/templates/gls.html').toString())?.[1];
     if (!program) throw new Error('Missing strain controller');

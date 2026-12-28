@@ -1,21 +1,22 @@
 ---
-/** Decorative category pictogram (CH-110); the category title always accompanies it. */
+/** One shared coordinate system for the reviewed section, category and topic art. */
 import { navigationIcon } from '../lib/category-icons';
 
 interface Props {
-  /** Top-level topic id. */
   id: string;
   class?: string;
+  small?: boolean;
 }
-const { id, class: className } = Astro.props;
+const { id, class: className, small = false } = Astro.props;
 ---
 
 <svg
-  class:list={['category-icon', className]}
-  viewBox="0 0 48 48"
+  class:list={[small ? 'topic-card__glyph' : 'category-icon', className]}
+  data-pictogram={id}
+  viewBox="0 0 64 64"
   fill="none"
-  stroke="currentColor"
-  stroke-width="2"
+  stroke="#143954"
+  stroke-width="3.2"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"

@@ -26,7 +26,7 @@ describe('category pictograms (CH-110)', () => {
 
   it('uses only drawing elements, no scripts, styles or links', () => {
     for (const markup of [...Object.values(CATEGORY_ICONS), FALLBACK_ICON]) {
-      expect(markup).toMatch(/^<(path|circle|rect|ellipse)\b/);
+      expect(markup).toMatch(/^<(path|circle|rect|ellipse|g)\b/);
       expect(markup).not.toMatch(/<(script|style|a|image|foreignObject)\b|\bon\w+=|style=|href=/i);
     }
   });

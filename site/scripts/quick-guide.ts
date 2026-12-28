@@ -2,6 +2,8 @@ import './glossary-panel';
 import type { Guide } from '../lib/method-guide';
 import { figureAt, illustrationTitles, readIllustration } from '../atlas/figures.mjs';
 import { mountPager, type Pager } from '../atlas/pager.mjs';
+import { presentIllustrations } from '../atlas/illustration-ready.mjs';
+import { enterFullscreen } from './atlas-fullscreen';
 import { readerTemplateGallery } from './template-gallery';
 import { differentExample, facPhase, firstSlide, slideUrl, templateUrl } from './illustration';
 import { fetchFigures, selectFigures, selectTemplate } from './method-figure';
@@ -13,6 +15,7 @@ interface Reader {
   dialog: HTMLDialogElement;
   scroll: number;
   controller: AbortController;
+  exitFullscreen?: () => void;
 }
 let active: Reader | undefined;
 let leaving: string | undefined;
@@ -42,6 +45,7 @@ function dispose() {
   const old = active;
   if (!old) return;
   active = undefined;
+  old.exitFullscreen?.();
   old.controller.abort();
   old.dialog.close();
   old.dialog.remove();
@@ -50,7 +54,8 @@ function dispose() {
   document.body.removeAttribute('data-reader-open');
 }
 function resize() {
-  if (!active) return;
+  // Keep the live iframe and keyboard focus intact while rotating in fullscreen.
+  if (!active || active.exitFullscreen) return;
   const { dialog } = active;
   if (dialog.open) dialog.close();
   if (compact.matches) dialog.showModal();
@@ -80,18 +85,44 @@ function enlarge(reader: Reader, on: boolean) {
   }
 }
 
-function parts(reader: Reader, guide: Guide, options: Map<Part, string>, show: (p: Part) => void) {
+function fullscreen(reader: Reader, trigger: HTMLElement) {
+  const picture = cell(reader, '[data-picture]');
+  if (reader.exitFullscreen || !picture.querySelector('svg, iframe')) return;
+  const body = cell(reader, '.mr-body');
+  const scroll = body.scrollTop;
+  const modal = compact.matches;
+  const title = cell(reader, '#reader-title').textContent;
+  reader.exitFullscreen = enterFullscreen(
+    reader.dialog,
+    trigger,
+    () => {
+      delete reader.exitFullscreen;
+      picture.setAttribute('aria-label', 'Illustration. Press Enter for fullscreen.');
+      if (active !== reader) return;
+      if (modal !== compact.matches) resize();
+      body.scrollTop = scroll;
+    },
+    title,
+  );
+  picture.setAttribute('aria-label', 'Illustration. Press Enter to change magnification.');
+  body.scrollTop = 0;
+}
+
+function parts(reader: Reader, guide: Guide, options: Map<Part, string>, show: (p: Part, switching: boolean) => void) {
   const row = cell(reader, '[data-switch]');
   row.replaceChildren();
   const link = cell(reader, '[data-open-method]');
   const select = (part: Part) => {
+    // The active button can also change when paging between TR and IVC examples.
+    const active = row.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.dataset.part;
+    if (active === part) return;
     enlarge(reader, false);
     const slot = part === 'rap' ? 'signal' : part === 'ivc' ? 'acquisition' : part;
     cell(reader, '[data-picture]').dataset.kind = slot;
     text(reader, '.mr-caption [data-kind]', slot === 'signal' ? 'Simulated example' : 'Illustrative view');
     link.href = guide.url + (part === guide.target.slot ? '' : '&part=' + part);
     for (const b of row.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.part === part));
-    show(part);
+    show(part, active !== undefined);
   };
   for (const [part, title] of options) {
     const b = button(title, () => {
@@ -107,7 +138,9 @@ function parts(reader: Reader, guide: Guide, options: Map<Part, string>, show: (
 }
 
 function caption(reader: Reader, g: Guide, alternate: boolean, title: string) {
-  text(reader, 'h2', alternate ? (g.articleTitle ?? title) : g.title);
+  const heading = alternate ? (g.articleTitle ?? title) : g.title;
+  text(reader, '#reader-title', heading);
+  if (reader.exitFullscreen) text(reader, '[data-fullscreen-title]', heading);
   text(
     reader,
     '[data-kicker]',
@@ -126,7 +159,6 @@ async function standard(reader: Reader, g: Guide, signal: AbortSignal) {
   const start = firstSlide(selectFigures(entry, g.target));
   const other = g.companion && firstSlide(selectFigures(entry, g.companion));
   let slide = start;
-  let previousTR = start.view;
   let pager: Pager | undefined;
   signal.addEventListener('abort', () => pager?.destroy(), { once: true });
   const ar = g.target.code === 'V16',
@@ -159,21 +191,20 @@ async function standard(reader: Reader, g: Guide, signal: AbortSignal) {
   }
 
   const link = cell(reader, '[data-open-method]');
-  parts(reader, g, choices, (part) => {
+  parts(reader, g, choices, (part, switching) => {
     pager?.destroy();
     const beam = part === 'acquisition' || part === 'ivc';
     const key = beam ? 'view' : 'panel';
-    if (other) {
-      if (part === 'ivc' || part === 'rap') slide = other;
-      else if (slide.panel === other.panel) slide = { view: previousTR, panel: start.panel };
-    }
+    // A named companion opens its own illustration. Ordinary switches always
+    // enter at image one, including articles whose authored opening is later.
+    if (other && (part === 'ivc' || part === 'rap')) slide = other;
+    else if (switching) slide = figureAt(entry, slide, key, 0);
     const titles = illustrationTitles(entry, key);
     function show(index: number) {
       if (index !== slide[key]) slide = figureAt(entry, slide, key, index);
       let current = part;
       if (other) {
         const ivc = slide.panel === other.panel;
-        if (!ivc) previousTR = slide.view;
         current = beam ? (ivc ? 'ivc' : 'acquisition') : ivc ? 'rap' : 'signal';
       }
       const f = readIllustration(document, entry, images, import.meta.env.BASE_URL, key, index);
@@ -187,13 +218,16 @@ async function standard(reader: Reader, g: Guide, signal: AbortSignal) {
         const name = choices.get(b.dataset.part as Part);
         if (name && !other) {
           const forSignal = b.dataset.part === 'signal';
-          const changed = differentExample(g.target, start, slide, forSignal ? 'panel' : 'view');
+          const axis = forSignal ? 'panel' : 'view';
+          const destination = b.dataset.part === current ? slide : figureAt(entry, slide, axis, 0);
+          const changed = differentExample(g.target, start, destination, axis);
           b.textContent = changed ? (forSignal ? 'Measurement' : 'Acquisition') : name;
         }
       }
       const url = g.url + (current === g.target.slot ? '' : '&part=' + current);
       link.href = slideUrl(url, start, slide).href;
       container.replaceChildren(f.svg);
+      presentIllustrations(container);
       pager?.set(index);
       const example = cell(reader, '[data-reading]');
       example.replaceChildren();
@@ -280,8 +314,11 @@ async function specialised(reader: Reader, g: Guide, signal: AbortSignal) {
       if (code === 'M06') text(reader, '[data-type]', 'PW Doppler · Apical four-chamber');
       cell(reader, '[data-open-method]').href = templateUrl(g.url, index, slot).href;
       const label = cell(reader, '[data-switch]').querySelector('button[data-part=signal]');
-      if (label && slot === 'signal')
-        label.textContent = alternate ? 'Measurement' : (choices.get('signal') ?? 'Measurement');
+      if (label)
+        label.textContent =
+          alternate || (code === 'M06' && slot === 'acquisition')
+            ? 'Measurement'
+            : (choices.get('signal') ?? 'Measurement');
     },
   );
   parts(reader, g, choices, (part) => {
@@ -301,7 +338,8 @@ function display(reader: Reader, g: Guide) {
   term.href = g.glossary;
   term.dataset.glossaryLink = g.glossary.split('#g-')[1] ?? '';
   term.setAttribute('aria-label', 'Glossary: ' + reader.link.textContent.trim());
-  text(reader, 'h2', g.title);
+  text(reader, '#reader-title', g.title);
+  if (reader.exitFullscreen) text(reader, '[data-fullscreen-title]', g.title);
   text(reader, '[data-kicker]', 'Measurement Atlas · ' + reader.link.textContent.trim());
   text(reader, '[data-type]', g.type);
   text(reader, '[data-alias]', g.synonyms);
@@ -351,7 +389,8 @@ function openReader(link: HTMLAnchorElement, push: boolean) {
   }
   reader.dialog.addEventListener('cancel', (e) => {
     e.preventDefault();
-    if (reader.dialog.classList.contains('mr-large')) enlarge(reader, false);
+    if (reader.exitFullscreen) reader.exitFullscreen();
+    else if (reader.dialog.classList.contains('mr-large')) enlarge(reader, false);
     else close();
   });
   reader.dialog.addEventListener('click', (e) => {
@@ -364,14 +403,23 @@ function openReader(link: HTMLAnchorElement, push: boolean) {
     enlarge(reader, !reader.dialog.classList.contains('mr-large'));
   };
   cell(reader, '[data-enlarge]').addEventListener('click', toggle);
+  const expand = cell(reader, '[data-open-fullscreen]');
+  expand.addEventListener('click', () => {
+    fullscreen(reader, expand);
+  });
   const picture = cell(reader, '[data-picture]');
   picture.tabIndex = 0;
-  picture.setAttribute('aria-label', 'Illustration. Press Enter to change magnification.');
-  picture.addEventListener('click', toggle);
+  picture.setAttribute('role', 'group');
+  picture.setAttribute('aria-label', 'Illustration. Press Enter for fullscreen.');
+  const activatePicture = () => {
+    if (reader.exitFullscreen) toggle();
+    else fullscreen(reader, picture);
+  };
+  picture.addEventListener('click', activatePicture);
   picture.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      toggle();
+      if (!e.repeat) activatePicture();
     }
   });
   const full = cell(reader, '[data-open-method]');

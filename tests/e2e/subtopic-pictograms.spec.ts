@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+import { HOME_SECTIONS } from '../../core/site/home-registry';
+import { navigationIcon } from '../../site/lib/category-icons';
 import { getContent } from '../../site/lib/content';
 import { previewTitles } from '../../site/lib/preview';
 import { SUBTOPIC_ART } from '../../site/lib/subtopic-icons';
@@ -15,6 +17,33 @@ const TITLES = [
   'Endocarditis: imaging-related surgical thresholds',
   'Endocarditis: TTE / TEE indications',
 ] as const;
+
+// Compare the SVG the browser actually parsed with the drawing for the destination.
+// Parsing both sides as SVG avoids differences such as <path /> versus <path></path>.
+async function checkPictograms(icons: Locator, ids: string[]) {
+  const expected = ids.map((id) => ({ id, art: SUBTOPIC_ART.get(id) ?? navigationIcon(id) }));
+  await expect(icons).toHaveCount(expected.length);
+  const mismatches = await icons.evaluateAll(
+    (nodes, drawings) =>
+      drawings.flatMap(({ id, art }, index) => {
+        const svg = nodes[index];
+        const reference = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        reference.innerHTML = art;
+        if (
+          svg?.getAttribute('viewBox') !== '0 0 64 64' ||
+          svg.getAttribute('stroke') !== '#143954' ||
+          svg.getAttribute('stroke-width') !== '3.2' ||
+          svg.getAttribute('aria-hidden') !== 'true' ||
+          svg.getAttribute('focusable') !== 'false' ||
+          svg.innerHTML !== reference.innerHTML
+        )
+          return [id];
+        return [];
+      }),
+    expected,
+  );
+  expect(mismatches).toEqual([]);
+}
 
 test('pilot preserves the three exact labels, order, destinations and single keyboard stops', async ({ page }) => {
   await page.goto(DIRECTORY);
@@ -139,11 +168,28 @@ const directories = navigation.visibleNodes().flatMap((parent) => {
   return children.length === 0 ? [] : [{ parent, children }];
 });
 
+test('Home shows the matching drawings on active and locked sections and each Reference category', async ({ page }) => {
+  await page.goto('./');
+  await checkPictograms(
+    page.locator('.home-section__pictogram > svg.category-icon, .locked-icon > svg.category-icon'),
+    HOME_SECTIONS.map(({ key }) => key),
+  );
+  await checkPictograms(
+    page.locator('[data-home-section=references] .category-card svg.category-icon'),
+    navigation.visibleRoots().map(({ id }) => id),
+  );
+});
+
 for (const { parent, children } of directories) {
   test(`illustrates exactly the direct destinations for ${parent.id}`, async ({ page }) => {
     await page.goto(navigation.urlPath(parent.id));
     const cards = page.locator('article > .topic-list > li > a.topic-card');
     await expect(cards).toHaveCount(children.length);
+    await checkPictograms(page.locator('.page-head svg.category-icon'), [parent.id]);
+    await checkPictograms(
+      cards.locator('svg.topic-card__glyph'),
+      children.map(({ id }) => id),
+    );
     // Test-only state makes every population's cards available together. The original population switch is
     // tested independently above and by the population suite; no production state or CSS is changed.
     await page.evaluate(() => {
