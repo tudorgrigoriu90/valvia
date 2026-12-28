@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { approvedAtlas, atlasIndex } from '../../site/lib/tte-atlas';
@@ -135,6 +136,7 @@ test('custom articles preserve their starting measurements and specialised layou
 
 test('distinct VTI acquisitions and PHT time endpoints survive offline navigation', async ({ page, context }) => {
   test.setTimeout(120_000);
+  await downloadOffline(page);
   await page.goto('./');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

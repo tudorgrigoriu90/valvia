@@ -1,63 +1,200 @@
 ---
 import { withBase } from '../../core/site/base-path';
-import { analyticsConfig } from '../../core/site/analytics';
+import { analyticsConfig, privacyContact } from '../../core/site/analytics';
 import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL;
-const analytics = analyticsConfig(process.env);
+const config = analyticsConfig(process.env);
+const active = config?.mode === 'active';
+const email = privacyContact(process.env);
 ---
 
-<Base title="Privacy" description="What Valvia stores and measures: no accounts, no cookies, no personal data.">
-  <article class="prose">
-    <h1>Privacy</h1>
-
+<Base
+  title="Privacy & settings"
+  description="Learn how Valvia uses browser storage, how hosting works and how to manage your privacy choices."
+>
+  <article class="prose privacy-settings">
+    <h1>Privacy &amp; settings</h1>
     <h2 id="summary">Summary</h2>
     <p>
-      Valvia has no accounts, sets no cookies and collects no personal data. You do not enter any patient information.
+      Valvia is free to use without an account. <strong>We’ll never sell your data.</strong> We don’t use Google
+      Analytics or track your activity across websites.{' '}
+      {!active && 'We currently have no on-site usage analytics enabled.'} Please don’t enter patient information in
+      searches, filters or feedback.
     </p>
-
+    <h2 id="analytics" tabindex="-1">
+      Usage statistics
+    </h2>
+    {active ? (
+      <>
+        <p>Statistics are optional and off by default. You can use all of Valvia whichever option you choose.</p>
+        <section aria-label="Your statistics choice" class="privacy-panel" data-pagefind-ignore>
+          <p data-ins-status role="status">
+            Statistics are off unless you have chosen to allow them. JavaScript and browser storage are needed to change
+            this choice.
+          </p>
+          <div class="ins-actions">
+            <button type="button" data-ins-yes disabled>
+              Allow statistics
+            </button>
+            <button type="button" data-ins-no disabled>
+              Keep statistics off
+            </button>
+          </div>
+        </section>
+        <p>
+          If you allow statistics, your browser sends predefined topic or page codes and counts of actions. These
+          include completed searches, searches with no results, the first result selected and guides opened.
+          Unrecognised searches add to a general count. Your search words, answers and measurements are excluded.
+        </p>
+        <p>
+          We use combined reports to improve Valvia and understand how to reach echo teams. Only authorised Valvia team
+          members can view the reports. We don’t create visitor profiles or send these events to advertising platforms.
+        </p>
+        <p>
+          Your decision lasts six months in this browser. You can change it here at any time. If you choose “No thanks”
+          on the invitation, you may see one confirmation on your next visit. We use a local choice record, a one-time
+          notice flag and a tab setting to avoid repeated prompts. Clearing site data removes them.
+        </p>
+        <p>
+          Turning statistics off stops future counting and clears unsent counts. Totals already received contain no
+          visitor identifier that would let us separate your contribution. They expire according to the retention period
+          below.
+        </p>
+      </>
+    ) : (
+      <p>Usage statistics are off. No action is needed to read references, search or use the Atlas.</p>
+    )}
+    {config && (
+      <>
+        <h3>Who handles statistics</h3>
+        <p>
+          {config.operator} is responsible for Insights. {config.processor} {active ? 'processes' : 'processed'}{' '}
+          requests at {config.origin}. Network delivery exposes technical information such as IP addresses and browser
+          headers. Weekly totals are kept for up to 12 months. Small groups are withheld from reports.
+        </p>
+        <p>{config.notice}</p>
+      </>
+    )}
     <h2 id="on-your-device">Stored on your device</h2>
     <p>
-      Your choices (including sources and homepage section expansion) are stored in your browser. Valvia has suspended
-      recording recently viewed topics; previously stored history remains on your device. Local population selections
-      are kept in page history, not as a site-wide preference. Pages and the search index are saved by the browser so
-      Valvia works offline. Saved references contain only public topic or model IDs and section anchors, stored on this
-      device; manage or clear them on the saved references page. Search phrases and pathway answers are not stored by
-      Valvia. None of this is sent anywhere; clearing your browser data removes it.
+      Saved references and source preferences can remain in this browser until you change or remove them. Saved
+      references use public topic or model IDs, section links and, where applicable, the age group. You can{' '}
+      <a href={withBase(base, 'saved/#saved-heading')}>manage saved references</a> without changing your statistics
+      choice.
     </p>
-
-    <h2 id="reports">Reporting a problem</h2>
     <p>
-      The <strong>Report a problem</strong> links open a form on GitHub; issues there are public and need a GitHub
-      account. If an e-mail address is offered instead, your message goes to the maintainers only. Never include patient
-      data.
+      The browser can keep a return point for valve results in the current tab. Page history can include filters, Atlas
+      search terms, section expansion, scroll position and population choices. These help Back and Forward restore your
+      place. Restoring a tab can restore this information.
     </p>
-
-    <h2 id="analytics">Usage statistics</h2>
-    {analytics === undefined ? (
-      <p>Valvia currently does not measure usage.</p>
+    <p>
+      Closing the tab normally ends its session. Clearing site data can remove preferences, saved references and offline
+      content. Clear browser history separately to remove history entries.
+    </p>
+    <h2 id="offline">Offline access</h2>
+    <p>
+      You can ask this browser to store Valvia’s pages, illustrations and search index for offline use. This download
+      can use significant data and device storage. Older versions may have installed a copy automatically. An installed
+      copy checks for updates on reconnection so you can access clinical corrections. It stays until removed or evicted
+      by your browser. Check you have the latest version before relying on an offline page.
+    </p>
+    <div class="privacy-panel" data-pagefind-ignore>
+      <div class="offline-actions">
+        <button type="button" data-offline-enable disabled>
+          Download for offline use
+        </button>
+        <button type="button" data-offline-disable disabled>
+          Remove offline copy
+        </button>
+      </div>
+      <p role="status" data-offline-status>
+        Offline access needs JavaScript and a supported browser.
+      </p>
+      <p>This setting is separate from optional statistics.</p>
+    </div>
+    <h2 id="hosting">Hosting and search reports</h2>
+    <p>
+      GitHub Pages hosts Valvia. GitHub logs and stores visitors’ IP addresses for security. See{' '}
+      <a
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        rel="noreferrer"
+      >
+        GitHub’s privacy statement
+      </a>
+      .
+    </p>
+    <p>
+      Google Ads and Search Console provide separate reports about ads and Google searches. Valvia doesn’t send its
+      internal search terms or usage counts to these services.
+    </p>
+    <h2 id="reports">
+      <span id="problem-reports">Reporting a problem</span>
+    </h2>
+    <p>
+      “Report a problem” opens GitHub. Posting an issue requires an account and makes your GitHub username and report
+      text public. Never put patient details or private requests in a public issue.
+    </p>
+    <h2 id="privacy-contact">Privacy requests</h2>
+    {email ? (
+      <p>
+        For a private request, email <a href={`mailto:${email}`}>{email}</a>.{' '}
+        {email.toLowerCase().endsWith('@gmail.com') && 'Google provides this mailbox through Gmail.'} Please omit
+        patient information.
+      </p>
     ) : (
       <p>
-        Valvia counts page views with {analytics.provider}, a cookieless service. It records the page, the referring
-        site, browser type, screen size and country, without cookies, without identifying you and without tracking you
-        across sites.
+        Do not use the public issue tracker for a private request. A private contact address has not yet been published.
       </p>
     )}
-
-    <h2 id="hosting">Hosting</h2>
-    <p>
-      Valvia is a static website hosted on GitHub Pages. GitHub, as the host, may process technical data such as your IP
-      address to deliver the pages and protect the service, under its own privacy statement.
-    </p>
-
-    <h2 id="problem-reports">Problem reports</h2>
-    <p>
-      If you report a problem through GitHub, your report and GitHub username are public on GitHub. Do not include
-      patient data in a report.
-    </p>
-
     <p>
       <a href={withBase(base, '/')}>Back to the home page</a>
     </p>
   </article>
 </Base>
+<style>
+  .privacy-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-block: 1rem;
+  }
+  .privacy-panel p:first-child {
+    margin-top: 0;
+  }
+  .privacy-panel p:last-child {
+    margin-bottom: 0;
+  }
+  .offline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .offline-actions button {
+    font: inherit;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+    color: var(--color-accent);
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    min-height: 44px;
+  }
+  .privacy-panel button:disabled {
+    opacity: 0.68;
+    cursor: default;
+  }
+  .privacy-settings {
+    overflow-wrap: anywhere;
+  }
+  .privacy-settings h2,
+  .privacy-settings span[id] {
+    scroll-margin-top: 6rem;
+  }
+  @media print {
+    .offline-actions {
+      display: none;
+    }
+  }
+</style>

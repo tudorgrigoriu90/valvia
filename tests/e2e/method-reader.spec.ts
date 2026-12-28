@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { test, expect } from '@playwright/test';
 import { approvedAtlas } from '../../site/lib/tte-atlas';
 const ms = 'valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/';
@@ -140,6 +141,7 @@ test.describe('fresh reader chunk', () => {
 });
 
 test('an uncached reader interaction and reload restore the correct guide offline', async ({ page, context }) => {
+  await downloadOffline(page);
   await page.goto(ms + '#p-pressure-half-time');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

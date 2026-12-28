@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { MVP_LOCKED } from '../../core/site/mvp';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -65,6 +66,7 @@ test('F15/17/26/27/28/30: initial demo, keyboard path focus, mobile print, offli
   context,
 }) => {
   await page.setViewportSize({ width: 320, height: 820 });
+  await downloadOffline(page);
   await page.goto(path);
   const active = page.locator('[data-pair-id=VI05]');
   await expect(active.locator('[data-demo-label]')).toBeVisible();

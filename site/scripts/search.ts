@@ -7,6 +7,7 @@ import {
   toResultItems,
   type ResultItem,
 } from './search-model';
+import type { SearchForm } from './insights-search';
 import type { bindSuggestions } from './suggestion-ui';
 import { withBase } from '../../core/site/base-path';
 import type { SearchRequest, SearchResponse } from './search-worker';
@@ -108,7 +109,7 @@ class SearchWorker {
   }
 }
 
-for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) {
+for (const form of document.querySelectorAll<SearchForm>('[data-search]')) {
   const input = form.querySelector<HTMLInputElement>('input[type="search"]');
   const list = form.querySelector<HTMLElement>('[data-search-results]');
   const status = form.querySelector<HTMLElement>('[data-search-status]');
@@ -233,6 +234,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
   };
 
   const failed = (): void => {
+    form.valviaSearch?.reset();
     worker.reset();
     // Finder results are independent; never imply that they represent the full general index.
     buffer = [];
@@ -310,7 +312,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
         exhausted = result.exhausted;
         accept(rankItems(toResultItems(result.data, query), query));
       }
-      if (ticket === latest) renderPage();
+      if (ticket === latest) {
+        renderPage();
+        // Only a successful first page settles an explicit submission. Later pages share it.
+        if (initial) {
+          if (finderFailed || algorithmFailed || input.value.trim() !== query) form.valviaSearch?.reset();
+          else form.valviaSearch?.ready(shown === 0);
+        }
+      }
     } catch {
       if (ticket === latest) failed();
     }
@@ -343,7 +352,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-search]')) 
     const query = input.value.trim();
     if (compact && panel) panel.hidden = query === '';
     status.textContent = query === '' ? '' : 'Searching…';
-    if (query === '') return;
+    if (query === '') {
+      form.valviaSearch?.reset();
+      return;
+    }
+    form.valviaSearch?.begin();
     timer = setTimeout(() => void retrieve(ticket, query, true), delay);
   };
   if (compact) {
