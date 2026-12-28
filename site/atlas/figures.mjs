@@ -1,4 +1,5 @@
-import { mountPager } from './pager.mjs';
+import { addSectionJump, mountPager } from './pager.mjs';
+import { presentIllustrations } from './illustration-ready.mjs';
 
 /**
  * Atlas figures, TTE expansion. Use only checked, release-owned SVG fragments.
@@ -63,9 +64,11 @@ export function figureAt(entry, state, key, index) {
   } else {
     panel = index;
     if (entry.code === 'M07') view = panel;
+    // A switch from acquisition image one (VC) to measurement one (width)
+    // needs the downstream PLAX width view, even though both map to panel zero.
+    else if (entry.code === 'V16' && panel === 0) view = 1;
     else if (entry.pairs && entry.pairs[view] !== panel) {
-      // The worked width ratio uses the downstream PLAX width, not the VC calipers.
-      const linked = entry.code === 'V16' && panel === 0 ? 1 : entry.pairs.indexOf(panel);
+      const linked = entry.pairs.indexOf(panel);
       if (linked >= 0) view = linked;
     }
   }
@@ -407,9 +410,17 @@ export function mountFigures(root, entry, images, options = {}) {
   const ctx = context(entry, images, options);
   // Keep the selected illustration and enlargement visible. Extra controls remain keyboard accessible.
   function tools(fragment, oldSlot) {
-    if (!fragment || !options.focused) return;
+    if (!fragment) return;
     const controls = fragment.querySelector('.vf-controls');
     if (!controls) return;
+    const expand = root.ownerDocument.createElement('button');
+    expand.type = 'button';
+    expand.dataset.openFullscreen = '';
+    expand.textContent = 'Full screen';
+    if (!options.focused) {
+      controls.lastElementChild?.append(expand);
+      return;
+    }
     const details = root.ownerDocument.createElement('details');
     details.className = 'vf-tools';
     details.open = Boolean(oldSlot.querySelector('.vf-tools[open]'));
@@ -422,6 +433,7 @@ export function mountFigures(root, entry, images, options = {}) {
     controls.before(bar);
     bar.append(details);
     if (size) bar.append(size);
+    bar.append(expand);
     // The focused layout uses the same in-place pager without a second row of tabs.
     for (const choice of fragment.querySelectorAll('.vf-figures > .vf-views')) choice.remove();
     details.append(controls);
@@ -464,11 +476,31 @@ export function mountFigures(root, entry, images, options = {}) {
     nextArt?.querySelectorAll('.vf-window').forEach((el, i) => page(art, el, i ? 'partner' : 'view'));
     const trace = nextSignal?.querySelector('.vf-trace');
     if (trace) page(signal, trace, 'panel');
+    if (signal && !art.hidden && entry.panels?.length) {
+      // A focused article may put the measurement before the acquisition.
+      const measurementFirst = Boolean(art.compareDocumentPosition(signal) & 2);
+      const fromArt = nextArt?.querySelector('h2');
+      const fromSignal = nextSignal?.querySelector('h2');
+      if (fromArt)
+        addSectionJump(fromArt, 'signal', measurementFirst, () => {
+          update('panel', 0);
+          return signal.querySelector('h2');
+        });
+      if (fromSignal)
+        addSectionJump(fromSignal, 'acquisition', !measurementFirst, () => {
+          update('view', 0);
+          return art.querySelector('h2');
+        });
+    }
     // Validate both slots before changing either one.
-    if (nextArt) art.replaceChildren(nextArt);
+    if (nextArt) {
+      art.replaceChildren(nextArt);
+      presentIllustrations(art);
+    }
     if (signal && nextSignal) {
       signal.replaceChildren(nextSignal);
       signal.hidden = !entry.panels?.length;
+      presentIllustrations(signal);
     }
   }
   function update(key, value) {

@@ -135,7 +135,7 @@ describe('approved Atlas on Home', () => {
     if (!(node instanceof kind)) throw Error('Missing fixture ' + selector);
     return node;
   }
-  function home() {
+  function home(tteOnly = false) {
     document.body.innerHTML = `
       <details data-atlas-home><summary>Atlas</summary>
       <section data-atlas-browser="home">
@@ -143,9 +143,9 @@ describe('approved Atlas on Home', () => {
           <input data-atlas-query><button data-atlas-clear>Clear</button>
           <button data-atlas-tab="clinical" id="clinical">Clinical topic</button>
           <button data-atlas-tab="technique" id="technique">Measurement technique</button>
-          <input type="radio" name="mode" data-atlas-modality value="all">
+          ${tteOnly ? '' : '<input type="radio" name="mode" data-atlas-modality value="all">'}
           <input type="radio" name="mode" data-atlas-modality value="TTE">
-          <input type="radio" name="mode" data-atlas-modality value="TEE">
+          <input type="radio" name="mode" data-atlas-modality value="TEE" ${tteOnly ? 'disabled' : ''}>
           <p data-atlas-status></p>
         </div>
         <section data-atlas-panel="clinical"><h3 data-atlas-fallback-heading>Clinical topic</h3>
@@ -242,6 +242,24 @@ describe('approved Atlas on Home', () => {
     element('#clinical').click();
     expect(browser.snapshot().browse).toBe('clinical');
     expect(element('#mitral', HTMLDetailsElement).open).toBe(true);
+  });
+  it('normalizes unavailable filters on Home while retaining the search, browse tab and expanded groups', () => {
+    const { browser, open, query } = home(true);
+    for (const modality of ['TEE', 'all']) {
+      browser.restore({ browse: 'technique', query: 'V21', expanded: { technique: ['tech'] }, modality });
+      open();
+      expect(browser.snapshot()).toMatchObject({
+        browse: 'technique',
+        modality: 'TTE',
+        expanded: { technique: ['tech'] },
+      });
+      expect(query.value).toBe('V21');
+      expect(element('[value=TTE]', HTMLInputElement).checked).toBe(true);
+      expect(element('[data-atlas-status]').textContent).toBe('1 matching measurement');
+      expect(element('[data-atlas-empty]').hidden).toBe(true);
+      expect(browser.reveal(element('#atlas-card-ratio'))).toBe(true);
+      expect(browser.snapshot()).toMatchObject({ browse: 'clinical', query: '', modality: 'TTE' });
+    }
   });
   it('clears incompatible filters on a deep link while unrelated links leave the selection alone', () => {
     const { browser, open, search, query } = home();

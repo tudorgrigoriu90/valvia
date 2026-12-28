@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { createHash } from 'node:crypto';
+import { CATEGORY_ICONS, FALLBACK_ICON, SECTION_ICONS, navigationIcon } from './category-icons';
 import { describe, expect, it } from 'vitest';
 import { getContent } from './content';
 import { SUBTOPIC_ART, SUBTOPIC_PARENTS, shouldIllustrateSubtopics } from './subtopic-icons';
@@ -19,7 +21,7 @@ describe('subtopic pictogram rollout (CH-147)', () => {
     expect(childIds).toHaveLength(179);
     expect(new Set(childIds).size).toBe(179);
     expect([...SUBTOPIC_ART.keys()].sort()).toEqual(childIds.sort());
-    expect(new Set(SUBTOPIC_ART.values()).size).toBe(74);
+    expect(new Set(SUBTOPIC_ART.values()).size).toBe(179);
   });
 
   it.each(directories)('enables a complete and distinguishable sibling set for $parent.id', ({ parent, children }) => {
@@ -45,42 +47,61 @@ describe('subtopic pictogram rollout (CH-147)', () => {
     expect(shouldIllustrateSubtopics(pilot, true, true)).toBe(false);
   });
 
-  it('preserves the three deployed pilot drawings byte for byte', () => {
-    expect(SUBTOPIC_ART.get('endocarditis-diagnostic-criteria')).toBe(
-      '<rect x="9" y="6" width="30" height="36" rx="4"/><path d="M22 16h10m-10 8h10m-10 8h10M16 16h.1M16 24h.1M16 32h.1"/>',
+  it('pins the exact approved drawing for each of the 206 destination IDs', () => {
+    const ids = [...Object.keys(SECTION_ICONS), ...Object.keys(CATEGORY_ICONS), ...SUBTOPIC_ART.keys()];
+    expect(Object.keys(SECTION_ICONS)).toHaveLength(10);
+    expect(Object.keys(CATEGORY_ICONS)).toHaveLength(17);
+    expect(new Set(ids).size).toBe(206);
+    const art = ids.map(navigationIcon);
+    expect(new Set(art).size).toBe(206);
+    expect(new Set(art.map((svg) => svg.replaceAll(/#[a-f0-9]{6}/gi, '_'))).size).toBe(206);
+    // Sorted, tab-separated ID and literal SVG, one LF per record. Refresh only after artwork review.
+    const canonical = ids
+      .sort()
+      .map((id) => `${id}\t${navigationIcon(id)}\n`)
+      .join('');
+    expect(createHash('sha256').update(canonical).digest('hex')).toBe(
+      'dcf8473085d283294f394de24ce4a653a7f230473ffe0c8a91c80b43be62475f',
     );
-    expect(SUBTOPIC_ART.get('endocarditis-surgical-thresholds')).toBe(
-      '<path d="m6 33 14-14 9 9-7 7Q15 42 5 41Z"/><path d="m23 22 16-16a3 3 0 0 1 4 4L27 26M11 37l9-9"/>',
-    );
-    expect(SUBTOPIC_ART.get('endocarditis-tte-tee-indications')).toBe(
-      '<path class="ci-soft" d="M24 7 4 34a32 32 0 0 0 40 0Z"/><path d="M16 24a14 14 0 0 0 16 0M11 30a22 22 0 0 0 26 0"/>',
-    );
+    expect(navigationIcon('constructor')).toBe(FALLBACK_ICON);
+    expect(navigationIcon('__proto__')).toBe(FALLBACK_ICON);
   });
 
-  it('accepts only static, literal SVG geometry with a fixed attribute allowlist', () => {
+  it('accepts only static SVG geometry, literal paint and numeric transforms in every drawing', () => {
+    const paint = ['stroke', 'stroke-width', 'fill', 'fill-opacity'];
     const allowed = new Map([
-      ['path', new Set(['d', 'class'])],
-      ['circle', new Set(['cx', 'cy', 'r', 'class'])],
-      ['rect', new Set(['x', 'y', 'width', 'height', 'rx', 'class'])],
+      ['path', new Set(['d', ...paint])],
+      ['circle', new Set(['cx', 'cy', 'r', ...paint])],
+      ['rect', new Set(['x', 'y', 'width', 'height', 'rx', ...paint])],
+      ['ellipse', new Set(['cx', 'cy', 'rx', 'ry', ...paint])],
+      ['g', new Set(['transform'])],
     ]);
-    for (const art of new Set(SUBTOPIC_ART.values())) {
-      const svg = new DOMParser().parseFromString(
-        `<svg xmlns="http://www.w3.org/2000/svg">${art}</svg>`,
-        'image/svg+xml',
-      );
+    const all = [
+      ...Object.values(SECTION_ICONS),
+      ...Object.values(CATEGORY_ICONS),
+      ...SUBTOPIC_ART.values(),
+      FALLBACK_ICON,
+    ];
+    const parser = new DOMParser();
+    for (const art of all) {
+      expect(art).not.toMatch(/<[\s!?]|&/);
+      const svg = parser.parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${art}</svg>`, 'image/svg+xml');
       expect(svg.documentElement.localName).toBe('svg');
-      const elements = [...svg.documentElement.children];
+      expect(svg.documentElement.textContent).toBe('');
+      const elements = [...svg.documentElement.querySelectorAll('*')];
       expect(elements.length).toBeGreaterThan(0);
-      for (const element of elements) {
-        const attrs = allowed.get(element.localName);
+      for (const el of elements) {
+        const attrs = allowed.get(el.localName);
         expect(attrs).toBeDefined();
-        expect(element.children.length).toBe(0);
-        expect(element.textContent).toBe('');
-        for (const attr of Array.from(element.attributes)) {
+        if (el.localName !== 'g') expect(el.children.length).toBe(0);
+        for (const attr of Array.from(el.attributes)) {
           expect(attrs?.has(attr.name)).toBe(true);
-          if (attr.name === 'class') expect(attr.value).toBe('ci-soft');
-          else if (attr.name === 'd') expect(attr.value).toMatch(/^[MmZzLlHhVvCcSsQqTtAa0-9. ,+-]+$/);
-          else expect(attr.value).toMatch(/^\d+(?:\.\d+)?$/);
+          if (attr.name === 'd') expect(attr.value).toMatch(/^[MmZzLlHhVvCcSsQqTtAa0-9. ,+-]+$/);
+          else if (attr.name === 'stroke' || attr.name === 'fill')
+            expect(attr.value).toMatch(/^(?:none|#[a-fA-F0-9]{6})$/);
+          else if (attr.name === 'transform')
+            expect(attr.value).toMatch(/^(?:(?:translate|scale|rotate)\([-0-9. ,]+\) *)+$/);
+          else expect(attr.value).toMatch(/^-?(?:\d+(?:\.\d+)?|\.\d+)$/);
         }
       }
     }

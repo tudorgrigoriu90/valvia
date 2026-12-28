@@ -6,6 +6,8 @@ test.skip(!approvedAtlas(), 'These controls belong to the approved TTE reader');
 const rv = 'chamber-size-and-function/right-ventricle/rv-systolic-function/';
 const ms = 'valvular-heart-disease/mitral-valve-disease/mitral-stenosis/rheumatic-ms-severity-grading/';
 const ar = 'valvular-heart-disease/aortic-valve-disease/aortic-regurgitation/aortic-regurgitation-severity-grading/';
+const mr =
+  'prosthetic-valves-and-valve-interventions/prosthetic-mitral-valve/prosthetic-mitral-valve-regurgitation-grading/';
 const next = (slot: Locator) => slot.locator('[data-page-step="next"]');
 const previous = (slot: Locator) => slot.locator('[data-page-step="previous"]');
 
@@ -116,6 +118,50 @@ test('a complete Atlas article keeps the named site and its paired recording in 
   await previous(art).click();
   await expect(signal.locator('.vf-value')).toContainText('10 cm/s');
   await expect(signal.locator('[data-vf="view"][data-option="0"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('switching reader sections restarts each series but reopening the active tab or Atlas keeps the image', async ({
+  page,
+}) => {
+  const { reader, picture } = await openGuide(page, mr, 'p-regurgitant-volume');
+  const measurement = reader.locator('[data-part="signal"]');
+  const counter = reader.locator('.ig-caption');
+  await next(reader).click();
+  await measurement.click();
+  await expect(counter).toContainText('2 / 4');
+  await reader.locator('[data-part="acquisition"]').click();
+  await expect(counter).toContainText('1 / 8');
+  await expect(previous(reader)).toBeDisabled();
+  await expect(picture).toHaveAttribute('aria-label', /annular diameter/);
+  await next(reader).click();
+  await expect(counter).toContainText('2 / 8');
+  await measurement.click();
+  await expect(counter).toContainText('1 / 4');
+  await expect(previous(reader)).toBeDisabled();
+  await expect(picture).toHaveAttribute('aria-label', /Volume and fraction/);
+  await next(reader).click();
+  await reader.locator('[data-open-method]').click();
+  const signal = page.locator('[data-signal][data-vf-active]');
+  await expect(signal.locator('.vf-title small')).toHaveText('2 / 4');
+  await expect(signal.locator('.vf-trace svg')).toHaveAttribute('aria-label', /Mitral annular VTI/);
+});
+
+test('Atlas jumps start at the first destination illustration in both directions', async ({ page }) => {
+  await page.goto('measurement-atlas/mr-volume/');
+  const art = page.locator('[data-acquisition][data-vf-active]');
+  const signal = page.locator('[data-signal][data-vf-active]');
+  await next(signal).click();
+  await expect(art.locator('.vf-title small')).toHaveText('2 / 8');
+  await page.locator('button[data-jump-part="acquisition"]').click();
+  await expect(art.locator('.vf-title small')).toHaveText('1 / 8');
+  await expect(art.locator('.vf-title h3')).toContainText('annular diameter');
+  await expect(previous(art)).toBeDisabled();
+  await next(art).click();
+  await expect(signal.locator('.vf-title small')).toHaveText('2 / 4');
+  await page.locator('button[data-jump-part="signal"]').click();
+  await expect(signal.locator('.vf-title small')).toHaveText('1 / 4');
+  await expect(signal.locator('.vf-trace svg')).toHaveAttribute('aria-label', /Volume and fraction/);
+  await expect(previous(signal)).toBeDisabled();
 });
 
 test('eight views and four measurements stop at their boundaries, including repeated key presses', async ({ page }) => {

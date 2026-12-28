@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-27
+> **Last updated:** 2026-12-28
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -12,8 +12,12 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | | |
 |---|---|
 | Release in progress | **R0: Walking skeleton** |
-| Last completed | CH-155 · Approved TTE Atlas replacement on the integration branch |
-| Next up | Review staging, run branch CI and obtain deployment approval. Production remains on the prior release. |
+| Last completed | CH-156 · Combined QoL 1–5 integration candidate |
+| Next up | Complete the combined QoL validation and obtain deployment approval. The candidate is not yet published. |
+
+### CH-156 · Combined QoL 1–5
+
+Integrate the five-goal handoff on main revision `68d2cd4`: explicit section switch resets, 206 individually approved navigation pictograms, simplified Atlas entry and disabled TEE choice, coordinated illustration layer readiness, and viewport-filling live controls. Preserve approved clinical payload, source references, locked Home sections and exact destinations. Validate the entire candidate before branch review and separate authorization for production.
 
 ### CH-155 · TTE Atlas
 
@@ -740,3 +744,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-24 | CH-151 | Implement six agreed engineering goals, Goal 5 first; preserve clinical payload and anchors, local age choices, exact prosthetic suggestion/lookup, bidirectional Atlas links, six development previews, transparent About Us and empty directional Explorer. [Safety review](safety/ch151-six-goal-release.md). | `CH-151: implement six-goal Valvia release` |
 
 | 2026-12-27 | CH-155 | Prepared on the integration branch. Replace 43 existing routes, add 121 articles, preserve approved figures and 333 reference connections. No main-branch push or production deployment. | `CH-155: replace the complete TTE atlas with 164 clinically approved methods` |
+
+| 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks. No production push. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |

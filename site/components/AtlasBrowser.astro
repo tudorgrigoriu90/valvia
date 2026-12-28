@@ -16,6 +16,24 @@ interface Props {
   surface: 'home' | 'atlas';
 }
 const { entries, surface, navigation, methods } = Astro.props;
+// Use a reviewed destination when an Atlas group names the same anatomical topic.
+// General technique group markers keep their release-supplied category.
+const groupArt = new Map([
+  ['clinical/lv-geometry', 'lv-dimensions-and-volumes'],
+  ['clinical/lv-systolic', 'lv-global-systolic-function'],
+  ['clinical/rv', 'right-ventricle'],
+  ['clinical/aortic-valve', 'aortic-valve-disease'],
+  ['clinical/mitral-valve', 'mitral-valve-disease'],
+  ['clinical/tricuspid-valve', 'tricuspid-valve-disease'],
+  ['clinical/pulmonary-valve', 'pulmonary-valve-disease'],
+  ['clinical/congenital', 'congenital-heart-disease-paediatric-and-adult'],
+  ['clinical/paediatric', 'paediatric-echocardiography'],
+  ['clinical/stress', 'stress-echocardiography'],
+  ['clinical/myocardium', 'cardiomyopathies-and-heart-failure'],
+  ['technique/contrast', 'contrast-echocardiography'],
+  ['technique/strain', 'myocardial-deformation'],
+  ['technique/stress', 'stress-echocardiography'],
+]);
 const records = navigationEntries(entries, navigation);
 const categories = navigation?.categories ?? legacyCategories;
 // Keep one static Home link per approved method. The directory retains both complete no-script listings.
@@ -23,6 +41,9 @@ const compact = surface === 'home' && !!navigation;
 const slots = new Map(records.map((row, index) => [row.id, index]));
 const listSlots = (rows: typeof records) => (compact ? rows.map((row) => slots.get(row.id)).join(' ') : undefined);
 const prefix = surface + '-atlas';
+const tteOnly = !!methods && records.every((r) => !r.modalities.includes('TEE'));
+const lockTee = tteOnly && surface === 'home';
+const modes = lockTee ? (['TTE', 'TEE'] as const) : (['all', 'TTE', 'TEE'] as const);
 const tabs = ['clinical', 'technique'] as const;
 const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 'Measurement technique' };
 ---
@@ -82,17 +103,33 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
         ))}
       </div>
     </div>
-    <fieldset
-      class="atlas-modality"
-      hidden={!!methods && surface === 'atlas' && records.every((r) => !r.modalities.includes('TEE'))}
-    >
+    <fieldset class="atlas-modality" hidden={tteOnly && surface === 'atlas'}>
       <legend>Modality</legend>
-      {(['all', 'TTE', 'TEE'] as const).map((mode) => (
-        <label>
-          <input type="radio" name={prefix + '-modality'} value={mode} checked={mode === 'all'} data-atlas-modality />
-          {mode === 'all' ? 'All' : mode}
-        </label>
-      ))}
+      {modes.map((mode) => {
+        const locked = lockTee && mode === 'TEE';
+        const statusId = locked ? prefix + '-tee-status' : undefined;
+        return (
+          <div class:list={['atlas-mode', locked && 'atlas-mode--locked']}>
+            <label>
+              <input
+                type="radio"
+                name={prefix + '-modality'}
+                value={mode}
+                checked={mode === modes[0]}
+                disabled={locked}
+                aria-describedby={statusId}
+                data-atlas-modality
+              />
+              {mode === 'all' ? 'All' : mode}
+            </label>
+            {locked && (
+              <span id={statusId} class="atlas-tee-tape">
+                Under development
+              </span>
+            )}
+          </div>
+        );
+      })}
     </fieldset>
     <p role="status" data-atlas-status></p>
   </div>
@@ -116,7 +153,7 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
               class="atlas-browse-group"
             >
               <summary>
-                <CategoryIcon id={icon} />
+                <CategoryIcon id={groupArt.get(tab + '/' + key) ?? icon} />
                 <span>
                   {title}
                   {methods && (
@@ -346,6 +383,7 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
     padding: 0;
     gap: 0.45rem;
     margin-block: 0.4rem;
+    min-inline-size: 0;
   }
   .atlas-browser[data-atlas-methods] .atlas-modality legend {
     float: left;
@@ -355,6 +393,68 @@ const labels: Record<Browse, string> = { clinical: 'Clinical topic', technique: 
   }
   .atlas-browser[data-atlas-methods] .atlas-modality input {
     accent-color: var(--color-accent);
+  }
+  .atlas-mode--locked {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    min-width: 0;
+    color: var(--color-text-muted);
+  }
+  .atlas-mode--locked,
+  .atlas-mode--locked label {
+    cursor: not-allowed;
+  }
+  .atlas-tee-tape {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.3rem 1.4rem;
+    border-block: 1px solid #dcb434;
+    color: #242311;
+    background: #ffda56;
+    font-size: 0.6875rem;
+    font-weight: 780;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+  }
+  .atlas-tee-tape::before,
+  .atlas-tee-tape::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 1rem;
+    background: repeating-linear-gradient(-60deg, transparent 0 0.28rem, #312f21 0.28rem 0.53rem);
+  }
+  .atlas-tee-tape::before {
+    left: 0;
+  }
+  .atlas-tee-tape::after {
+    right: 0;
+  }
+  @media (max-width: 29rem) {
+    .atlas-browser[data-atlas-methods] .atlas-modality legend {
+      float: none;
+      line-height: 1.5;
+      margin-top: 0.4rem;
+    }
+    .atlas-browser[data-atlas-methods] .atlas-mode label {
+      padding-inline: 0;
+    }
+    .atlas-tee-tape {
+      font-size: 0.65rem;
+      padding-inline: 1.15rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .atlas-tee-tape {
+      border: 1px solid GrayText;
+      transform: none;
+    }
   }
   .atlas-browser :focus-visible {
     outline: 2px solid var(--color-accent);

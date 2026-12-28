@@ -530,7 +530,17 @@ main {
   }
 }
 
-/* CH-110: page title with the pictogram of its top-level category. */
+/* Keep the navy outlines legible without recolouring approved drawings. */
+@media (prefers-color-scheme: dark) {
+  svg[data-pictogram] {
+    overflow: visible;
+    background: #f6f9fc;
+    border-radius: 22%;
+    box-shadow: 0 0 0 2px #f6f9fc;
+  }
+}
+
+/* Page title with the same pictogram as the link to this destination. */
 .page-head {
   display: flex;
   align-items: center;

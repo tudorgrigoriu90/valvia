@@ -33,11 +33,28 @@ test('both category modes expose identical eligible IDs, unique anchors, no leaf
   await page.keyboard.press('ArrowRight');
   await expect(atlas.getByRole('tab', { name: 'Measurement technique' })).toBeFocused();
   await expect(atlas.locator('[data-atlas-panel=technique]')).toBeVisible();
-  await atlas.getByRole('radio', { name: 'TEE', exact: true }).check();
-  await expect(atlas.getByText('No TEE measurements are available in this collection.')).toBeVisible();
-  await expect(atlas.locator('[data-atlas-group]:visible')).toHaveCount(0);
-  await atlas.getByRole('button', { name: 'Show all modalities' }).click();
-  await expect(atlas.getByRole('radio', { name: 'All', exact: true })).toBeChecked();
+  const tee = atlas.getByRole('radio', { name: 'TEE', exact: true });
+  if (approved) {
+    const tte = atlas.getByRole('radio', { name: 'TTE', exact: true });
+    await expect(tte).toBeChecked();
+    await expect(atlas.getByRole('radio', { name: 'All', exact: true })).toHaveCount(0);
+    await expect(tee).toBeVisible();
+    await expect(tee).toBeDisabled();
+    await expect(tee).toHaveAccessibleDescription(/under development/i);
+    await atlas.getByText('Under development', { exact: true }).click();
+    await tte.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(tte).toBeChecked();
+    await expect(tee).not.toBeChecked();
+    await expect(atlas.locator('[data-atlas-panel=technique]')).toBeVisible();
+    await expect(atlas.locator('[data-atlas-empty]')).toBeHidden();
+  } else {
+    await tee.check();
+    await expect(atlas.getByText('No TEE measurements are available in this collection.')).toBeVisible();
+    await expect(atlas.locator('[data-atlas-group]:visible')).toHaveCount(0);
+    await atlas.getByRole('button', { name: 'Show all modalities' }).click();
+    await expect(atlas.getByRole('radio', { name: 'All', exact: true })).toBeChecked();
+  }
   const q = atlas.getByRole('searchbox', { name: 'Search Atlas' });
   for (const text of ['e′', "e'", 'E/A', 'S′', 'LAVI', 'LVEDD']) {
     await q.fill(text);
@@ -104,7 +121,7 @@ test('Back and Forward restore exact duplicate occurrence and filtered search; r
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.locator('#acquisition-heading').click();
   await expect(atlas.getByRole('tab', { name: 'Clinical topic' })).toHaveAttribute('aria-selected', 'true');
-  await expect(atlas.getByRole('radio', { name: 'All', exact: true })).toBeChecked();
+  await expect(atlas.getByRole('radio', { name: approved ? 'TTE' : 'All', exact: true })).toBeChecked();
   await expect(atlas.getByRole('searchbox', { name: 'Search Atlas' })).toHaveValue('');
 });
 test('standalone list and Home direct canonical anchors reveal necessary group only', async ({ page }) => {
@@ -114,7 +131,8 @@ test('standalone list and Home direct canonical anchors reveal necessary group o
     await expect(page.locator('[data-atlas-group][open]')).toHaveCount(1);
     await expect(page.locator('[data-atlas-group=atria][open]')).toHaveCount(1);
     await expect(page.locator('[data-atlas-tab=clinical]')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('[data-atlas-modality][value=all]')).toBeChecked();
+    const mode = approved && path.startsWith('./') ? 'TTE' : 'all';
+    await expect(page.locator('[data-atlas-modality][value=' + mode + ']')).toBeChecked();
   }
 });
 test('expanded Atlas reflows at all required widths and both themes, including enlarged text', async ({ page }) => {

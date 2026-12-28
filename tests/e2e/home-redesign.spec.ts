@@ -237,17 +237,19 @@ test('original nummulites flank titles on the left, with distinct pictograms on 
   }
 });
 
-test('approved Atlas opens both hubs and finds an expansion article by code', async ({ page }) => {
+test('approved Atlas starts with search and keeps the signal and expansion methods in the same list', async ({
+  page,
+}) => {
   test.skip(!approvedAtlas(), 'Approved collection only');
   await page.goto('./');
   await page.locator('#acquisition-heading').click();
   const atlas = page.locator(ATLAS);
-  await expect(atlas.getByRole('link', { name: 'All TTE measurements' })).toHaveAttribute(
-    'href',
-    /measurement-atlas\/$/,
-  );
-  await expect(atlas.locator('[data-analysis-hub]')).toHaveAttribute('href', /measurement-atlas\/analysis\/$/);
+  await expect(atlas.locator('a[href$="/measurement-atlas/"], a[href$="/measurement-atlas/analysis/"]')).toHaveCount(0);
   const search = atlas.getByRole('searchbox', { name: 'Search Atlas' });
+  await search.fill('Pulmonary venous flow');
+  await expect(
+    atlas.locator('[data-atlas-search-results] a[href*="/analysis/pulmonary-venous-flow-adult/"]').first(),
+  ).toBeVisible();
   await search.fill('V21');
   const hit = atlas.locator('[data-atlas-search-results] [data-atlas-row=prosthetic-tr-colour] a');
   await expect(hit).toBeVisible();

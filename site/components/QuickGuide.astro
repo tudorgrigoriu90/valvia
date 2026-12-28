@@ -1,6 +1,7 @@
 ---
 import '../styles/quick-guide.css';
 import '../atlas/pager.css';
+import '../atlas/fullscreen.css';
 ---
 
 <template id="method-reader">
@@ -27,9 +28,14 @@ import '../atlas/pager.css';
       </div>
       <div class="mr-caption" hidden>
         <span data-kind></span>
-        <button type="button" data-enlarge aria-pressed="false">
-          Enlarge
-        </button>
+        <div class="mr-image-actions">
+          <button type="button" data-open-fullscreen>
+            Full screen
+          </button>
+          <button type="button" data-enlarge aria-pressed="false">
+            Enlarge
+          </button>
+        </div>
       </div>
       <div data-reading></div>
       <p class="mr-formula" data-formula hidden></p>

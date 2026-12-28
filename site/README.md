@@ -10,7 +10,7 @@ All domain logic (loading, validation, units, discrepancies, history) is importe
 | `lib/content.ts` | Loads content once with the shared loader; the build fails on content errors |
 | `layouts/Base.astro` | Page shell: header with wordmark, review banner, main, footer disclaimer, CSP, robots meta (`noindex` prop, 404 only), canonical URL and Open Graph tags (CH-96; descriptions from `core/site/seo.ts`), JSON-LD via the `website` / `reference` props (CH-97, `core/site/structured-data.ts`) |
 | `components/` | `Logo`, `ReviewBanner` (decision PO-3: "Not yet clinically reviewed"), `Breadcrumbs`, `TopicList` (cards with a preview of the first subtopics), `CategoryIcon` (CH-110) |
-| `lib/category-icons.ts` | Valvia's own pictogram per top-level category (CH-110): line drawings on a 48 × 48 grid, decorative (`aria-hidden`), a heart for a category without one; a unit test requires one for every root in `content/topics` |
+| `lib/category-icons.ts` | Build-time lookup for the 206 approved navigation drawings in `lib/approved-pictograms.json`. Section, category and subtopic IDs own distinct 64 × 64 drawings. The title remains the accessible label. |
 | `styles/global.css` | Design tokens (colours, spacing, radius, fonts) and base styles; light/dark via `prefers-color-scheme` |
 | `lib/csp.ts` | Content Security Policy (ADR 0002/0004), emitted only in production builds |
 | `public/` | Static files copied as-is (icon, social preview `og-image.png` from [`docs/assets`](../docs/assets/README.md)); `robots.txt` and `sitemap.xml` are written after the build by `pipeline/seo` |
@@ -28,12 +28,13 @@ While content is unreviewed, every page carries the review banner. Pages are ind
 - **Home:** a compact header search and two independent collapsed disclosures, References and eligible Measurement Atlas methods; one card per top-level reference category with its
   pictogram, the first three subtopic titles and the topic count. On phones (< 30rem) the cards become two-column
   tiles without the preview.
-- **Category pages:** the title sits next to the pictogram of its top-level category; subtopics are cards in a grid,
+- **Category pages:** the title repeats the pictogram of its incoming link. Subtopics are cards in a grid,
   groups preview their first subtopics. Value pages show a smaller pictogram beside the title.
 - Card links are named by their title only (`aria-labelledby`); the preview is the link description
   (`aria-describedby`), so screen readers and tests address a card by its title.
-- New top-level categories need a pictogram in `lib/category-icons.ts`: draw it in the same style (2 px round strokes,
-  `ci-soft` tint), schematic and original, never traced from a guideline figure.
+- Add new approved drawings to `lib/approved-pictograms.json` by destination ID. Use the same 64 × 64 grid,
+  3.2-unit round strokes and reviewed palette. Keep SVG geometry static and original. Check the rendered card
+  at 24 px and update the catalogue test digest only after the new artwork has been reviewed.
 
 ## Interactive algorithms (CH-112)
 

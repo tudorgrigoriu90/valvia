@@ -54,22 +54,27 @@ test('AR width selects the width overlay before and after the Atlas jump', async
   await expect(page.locator('.method-reader')).toHaveCount(0);
 });
 
-test('AF uses the DT slope within the specialised inflow template and distinguishes IVRT', async ({ page }) => {
+test('AF opens DT directly, resets to E/A peaks after a tab switch and distinguishes IVRT', async ({ page }) => {
   await page.goto(af + '#af');
   const dt = page.locator('#af #p-mitral-e-deceleration-time .method-link');
   await dt.click();
   const reader = page.locator('.method-reader');
   await expect(reader.locator('[data-context]')).toContainText('depressed LVEF');
   const picture = reader.frameLocator('iframe');
+  await expect(picture.locator('#dtE')).toBeChecked();
   await expect(picture.locator('.plot .slope')).toBeVisible();
   await expect(picture.locator('.plot .peaks').first()).toBeHidden();
   await reader.locator('[data-part="acquisition"]').click();
   await expect(picture.locator('.anatomy svg').first()).toBeVisible();
   await reader.locator('[data-part="signal"]').click();
+  await expect(reader.locator('.ig-caption')).toContainText('1 / 4');
+  await expect(reader.locator('[data-page-step="previous"]')).toBeDisabled();
+  await expect(picture.locator('#peakEA')).toBeChecked();
   await reader.locator('[data-open-method]').click();
   const article = page.frameLocator('[data-atlas-code=M06] iframe');
-  await expect(article.locator('#dtE')).toBeChecked();
-  await expect(article.locator('.plot .slope')).toBeVisible();
+  await expect(article.locator('#peakEA')).toBeChecked();
+  await expect(article.locator('.plot .peaks').first()).toBeVisible();
+  await expect(article.locator('.plot .slope')).toBeHidden();
   await page.locator('[data-focus-header] a[data-return-reference]').click();
   await expect(dt).toBeFocused();
   await page.locator('#af #p-ivrt .method-link').click();

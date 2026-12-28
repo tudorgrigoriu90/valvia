@@ -3,7 +3,7 @@ import { MVP_LOCKED } from '../../core/site/mvp';
 import Base from '../layouts/Base.astro';
 import ApprovedAtlasBrowser from './ApprovedAtlasBrowser.astro';
 import PaediatricLvLink from './PaediatricLvLink.astro';
-import AtlasIcon from './AtlasIcon.astro';
+import CategoryIcon from './CategoryIcon.astro';
 import { withBase } from '../../core/site/base-path';
 import {
   atlasIndex,
@@ -18,6 +18,7 @@ import { returnRows } from '../lib/method-guide';
 import { renderFigures } from '../atlas/figures.mjs';
 import '../atlas/figures.css';
 import '../atlas/pager.css';
+import '../atlas/fullscreen.css';
 interface Props {
   code?: string | undefined;
   analysis?: boolean;
@@ -68,6 +69,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
   <article
     data-atlas-page
     data-atlas-code={code}
+    data-atlas-initial={e ? '' : undefined}
     data-method-targets={code ? JSON.stringify(destinations) : undefined}
     data-pagefind-meta={e ? 'context:Measurement Atlas · ' + e.population + ' · ' + e.tech : undefined}
     data-pagefind-body={e ? '' : undefined}
@@ -103,7 +105,7 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
     <div class="page-head">
       {!e && (
         <span class="page-head__icon">
-          <AtlasIcon kind="atlas" />
+          <CategoryIcon id="atlas" />
         </span>
       )}
       <h1 data-pagefind-meta="title" data-atlas-heading tabindex="-1">
@@ -112,7 +114,13 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
     </div>
     {!e && !analysis && (
       <>
-        <p class="lead">Explore {rows.length} illustrated TTE methods by clinical topic or technique.</p>
+        <p class="lead">
+          Explore {rows.length} illustrated TTE methods by clinical topic or technique, or browse the{' '}
+          <a data-analysis-hub href={hub}>
+            Signal analysis
+          </a>{' '}
+          collection.
+        </p>
         <ApprovedAtlasBrowser surface="atlas" />
       </>
     )}
@@ -173,7 +181,9 @@ const related = e?.related.flatMap((c) => rows.filter((r) => r.code === c)) ?? [
         )}
         {e.template ? (
           <div>
-            <iframe title={e.title} src={url('atlas-assets/' + e.code + '.html')} height="1180"></iframe>
+            <div data-template-stage>
+              <iframe title={e.title} src={url('atlas-assets/' + e.code + '.html')} height="1180"></iframe>
+            </div>
             <p class="aux">
               <a href={url('atlas-assets/' + e.code + '.html')}>Open full illustration</a>
             </p>
