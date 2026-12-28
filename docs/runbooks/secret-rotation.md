@@ -11,7 +11,7 @@
 |---|---|---|---|
 | `GITHUB_TOKEN` | Issued per workflow run by GitHub | CI, deploy (`pages: write`, `id-token: write` in the deploy job only) | Automatic; nothing to rotate |
 | Claude Code GitHub Action credential (API key or OAuth token) | Repository secret | Content drafting and verification run (EP-06) | Not set up yet (TS-08.3) |
-| `VALVIA_GOATCOUNTER` / `VALVIA_CF_BEACON_TOKEN` | Repository **variables** | Analytics beacon | Public by design (shipped in the page); not secrets |
+| Private Insights access | Private service only | Report and receiver settings | Revoke individual credentials using the private operations guide. Keep them out of Git and public builds. |
 | `VALVIA_SITE`, `VALVIA_BASE` | Repository variables | Build | Not secrets |
 | Renovate | GitHub App installation | Dependency PRs | Managed by the app; no token in the repo |
 | GitHub accounts (engineer, SME) | GitHub | Push, approvals | 2FA required |

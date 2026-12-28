@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { expect, test } from '@playwright/test';
 const coverage = [
   ['paediatric-echocardiography', 'Partial coverage'],
@@ -23,6 +24,7 @@ test('coverage badges agree between References and root headers', async ({ page 
 });
 test('390px at 200% text and cached navigation retain badges and exact chooser', async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await downloadOffline(page);
   await page.goto('./');
   await page.locator('[data-home-section=references] summary').click();
   await page.evaluate(() => {

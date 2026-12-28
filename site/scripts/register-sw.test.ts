@@ -7,23 +7,25 @@ function required<T>(value: T | null): T {
 }
 
 function fakeWorker() {
-  const waiting = Object.assign(new EventTarget(), { postMessage: vi.fn() });
-  const installing = new EventTarget();
+  const scope = new URL(document.documentElement.dataset.base ?? '/', location.origin).href;
+  const scriptURL = scope + 'sw.js?offline=1';
+  const waiting = Object.assign(new EventTarget(), { postMessage: vi.fn(), scriptURL });
+  const installing = Object.assign(new EventTarget(), { scriptURL });
   const registration = Object.assign(new EventTarget(), {
+    active: { scriptURL },
+    scope,
+    update: vi.fn().mockResolvedValue(undefined),
     waiting: null as typeof waiting | null,
     installing: null as EventTarget | null,
   });
   const container = Object.assign(new EventTarget(), {
     controller: null as EventTarget | null,
     register: vi.fn().mockResolvedValue(registration),
+    getRegistration: vi.fn().mockResolvedValue(registration),
   });
   Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: container });
   return { waiting, installing, registration, container };
 }
-
-const flush = async (): Promise<void> => {
-  await Promise.resolve();
-};
 
 describe('registration and update prompt', () => {
   it('never registers a worker for a private Atlas review', async () => {
@@ -40,14 +42,27 @@ describe('registration and update prompt', () => {
     await import('./register-sw');
     expect('serviceWorker' in navigator).toBe(false);
   });
-  it('registers against the deployed base, suppresses first-install prompts and prompts on a waiting update', async () => {
+  it('does not install a worker on a first visit', async () => {
+    vi.resetModules();
+    document.body.replaceChildren();
+    const { container } = fakeWorker();
+    await import('./register-sw');
+    expect(container.getRegistration).not.toHaveBeenCalled();
+    expect(container.register).not.toHaveBeenCalled();
+  });
+  it('updates existing installations against the deployed base and prompts only for a waiting update', async () => {
     vi.resetModules();
     document.documentElement.dataset.base = '/valvia/preview/';
     document.body.innerHTML = '<div data-update-prompt hidden><button>Refresh</button></div>';
     const { waiting, installing, registration, container } = fakeWorker();
+    container.controller = new EventTarget();
     await import('./register-sw');
-    await flush();
-    expect(container.register).toHaveBeenCalledWith('/valvia/preview/sw.js', { scope: '/valvia/preview/' });
+    await vi.waitFor(() => {
+      expect(registration.update).toHaveBeenCalledOnce();
+    });
+    expect(container.getRegistration).toHaveBeenCalledWith(location.origin + '/valvia/preview/');
+    expect(container.register).not.toHaveBeenCalled();
+    container.controller = null;
     const prompt = required(document.querySelector<HTMLElement>('[data-update-prompt]'));
     expect(prompt.hidden).toBe(true);
     // First install may claim the page, but must not reload before the user requests it.
@@ -75,7 +90,7 @@ describe('registration and update prompt', () => {
     container.dispatchEvent(new Event('controllerchange'));
     log.mockRestore();
   });
-  it('tolerates pages without an update prompt or button and registers under the root base', async () => {
+  it('tolerates pages without a prompt and checks only the deployed root scope', async () => {
     vi.resetModules();
     delete document.documentElement.dataset.base;
     document.body.replaceChildren();
@@ -83,12 +98,28 @@ describe('registration and update prompt', () => {
     registration.waiting = waiting;
     container.controller = new EventTarget();
     await import('./register-sw');
-    await flush();
-    expect(container.register).toHaveBeenCalledWith('/sw.js', { scope: '/' });
+    await vi.waitFor(() => {
+      expect(container.getRegistration).toHaveBeenCalledWith(location.origin + '/');
+    });
+    expect(container.register).not.toHaveBeenCalled();
     document.body.innerHTML = '<div data-update-prompt hidden></div>';
     registration.installing = installing;
     registration.dispatchEvent(new Event('updatefound'));
     installing.dispatchEvent(new Event('statechange'));
     expect(document.querySelector<HTMLElement>('[data-update-prompt]')?.hidden).toBe(true);
   });
+});
+
+it('keeps settings disabled when the browser denies registration access', async () => {
+  vi.resetModules();
+  document.body.innerHTML =
+    '<button data-offline-enable disabled></button><button data-offline-disable disabled></button><p data-offline-status></p>';
+  const { container } = fakeWorker();
+  container.getRegistration.mockRejectedValue(new Error('Unavailable'));
+  await import('./register-sw');
+  await vi.waitFor(() => {
+    expect(document.querySelector('[data-offline-status]')?.textContent).toContain('unavailable');
+  });
+  expect(container.register).not.toHaveBeenCalled();
+  expect(document.querySelector('button:enabled')).toBeNull();
 });

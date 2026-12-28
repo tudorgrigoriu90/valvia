@@ -1,56 +1,62 @@
-import { describe, expect, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { analyticsConfig, contentSecurityPolicy } from './analytics';
-
-describe('analyticsConfig (TS-07.5.1)', () => {
-  it('is off unless a cookieless provider is configured', () => {
-    expect(analyticsConfig({})).toBeUndefined();
-    expect(analyticsConfig({ VALVIA_GOATCOUNTER: '', VALVIA_CF_BEACON_TOKEN: '' })).toBeUndefined();
+const config = {
+  VALVIA_SITE: 'https://public.invalid',
+  VALVIA_INSIGHTS_ORIGIN: 'https://collector.invalid',
+  VALVIA_INSIGHTS_OPERATOR: 'Test operator',
+  VALVIA_INSIGHTS_PROCESSOR: 'Example processor',
+  VALVIA_PRIVACY_EMAIL: 'privacy@example.invalid',
+  VALVIA_INSIGHTS_NOTICE: 'Synthetic release policy',
+  VALVIA_INSIGHTS_REVISION: '1',
+  VALVIA_INSIGHTS_MODE: 'active',
+  VALVIA_INSIGHTS_APPROVAL: 'reviewed-v1',
+};
+describe('Insights release boundaries', () => {
+  it('ignores both legacy switches and leaves all network sources local', () => {
+    for (const env of [{}, { VALVIA_CF_BEACON_TOKEN: 'token', VALVIA_GOATCOUNTER: 'legacy' }]) {
+      expect(analyticsConfig(env)).toBeUndefined();
+      const policy = contentSecurityPolicy(analyticsConfig(env));
+      expect(policy).toContain("connect-src 'self';");
+      expect(policy).not.toContain('https://');
+    }
   });
-
-  it('configures GoatCounter from its site code', () => {
-    expect(analyticsConfig({ VALVIA_GOATCOUNTER: 'valvia' })).toEqual({
-      provider: 'GoatCounter',
-      src: 'https://gc.zgo.at/count.js',
-      attributes: { 'data-goatcounter': 'https://valvia.goatcounter.com/count' },
-      scriptOrigin: 'https://gc.zgo.at',
-      connectOrigin: 'https://valvia.goatcounter.com',
-    });
+  it('fails incomplete or malformed enabled configurations', () => {
+    for (const key of Object.keys(config)) {
+      if (key !== 'VALVIA_INSIGHTS_MODE') expect(() => analyticsConfig({ ...config, [key]: '' })).toThrow();
+    }
+    for (const value of [
+      'https://public.invalid',
+      'https://collector.invalid/',
+      'https://user@collector.invalid',
+      'https://collector.invalid?bad',
+      'http://collector.invalid',
+      'https://collector.invalid/submit',
+      'https://collector.invalid; img-src *',
+    ]) {
+      expect(() => analyticsConfig({ ...config, VALVIA_INSIGHTS_ORIGIN: value })).toThrow();
+    }
+    expect(() => analyticsConfig({ ...config, VALVIA_INSIGHTS_MODE: 'on' })).toThrow();
   });
-
-  it('configures Cloudflare Web Analytics from its beacon token', () => {
-    expect(analyticsConfig({ VALVIA_CF_BEACON_TOKEN: 'abc123DEF' })).toEqual({
-      provider: 'Cloudflare Web Analytics',
-      src: 'https://static.cloudflareinsights.com/beacon.min.js',
-      attributes: { 'data-cf-beacon': '{"token":"abc123DEF"}' },
-      scriptOrigin: 'https://static.cloudflareinsights.com',
-      connectOrigin: 'https://cloudflareinsights.com',
-    });
-  });
-
-  it('rejects malformed codes so nothing can be injected into the page or the CSP', () => {
-    expect(() => analyticsConfig({ VALVIA_GOATCOUNTER: 'evil.com/x' })).toThrow(/VALVIA_GOATCOUNTER/);
-    expect(() => analyticsConfig({ VALVIA_CF_BEACON_TOKEN: '"};alert(1)' })).toThrow(/VALVIA_CF_BEACON_TOKEN/);
-  });
-
-  it('refuses two providers at once', () => {
-    expect(() => analyticsConfig({ VALVIA_GOATCOUNTER: 'valvia', VALVIA_CF_BEACON_TOKEN: 'abc' })).toThrow(/only one/);
-  });
-});
-
-describe('contentSecurityPolicy', () => {
-  it('allows only the site itself without analytics', () => {
-    const policy = contentSecurityPolicy(undefined);
+  it('authorises only fetch and binds approval to the public purpose and recipient', () => {
+    const base = analyticsConfig(config);
+    expect(base?.revision).toMatch(/^v1-[0-9a-f]{20}$/);
+    const policy = contentSecurityPolicy(base);
     expect(policy).toContain("script-src 'self' 'wasm-unsafe-eval';");
-    expect(policy).toContain("connect-src 'self';");
     expect(policy).toContain("img-src 'self' data:;");
-    expect(policy).not.toContain('https://');
+    expect(policy).toContain("connect-src 'self' https://collector.invalid;");
+    for (const key of ['VALVIA_INSIGHTS_PROCESSOR', 'VALVIA_INSIGHTS_NOTICE', 'VALVIA_INSIGHTS_REVISION']) {
+      expect(analyticsConfig({ ...config, [key]: '2' })?.revision).not.toBe(base?.revision);
+    }
   });
-
-  it('adds exactly the analytics script and beacon origins when configured', () => {
-    const policy = contentSecurityPolicy(analyticsConfig({ VALVIA_GOATCOUNTER: 'valvia' }));
-    expect(policy).toContain("script-src 'self' 'wasm-unsafe-eval' https://gc.zgo.at;");
-    expect(policy).toContain("connect-src 'self' https://valvia.goatcounter.com;");
-    expect(policy).toContain("img-src 'self' data: https://valvia.goatcounter.com;");
-    expect(policy).toContain("style-src 'self';");
+  it('protects disabled, retired, rehearsal and private builds', () => {
+    for (const flag of [
+      'VALVIA_ATLAS_PRIVATE_PREVIEW',
+      'VALVIA_DRAFT_RELEASE_CANDIDATE',
+      'VALVIA_DRAFT_RELEASE_REHEARSAL',
+    ])
+      expect(analyticsConfig({ ...config, [flag]: '1' })).toBeUndefined();
+    const retired = analyticsConfig({ ...config, VALVIA_INSIGHTS_MODE: 'retired' });
+    expect(retired?.operator).toBe(config.VALVIA_INSIGHTS_OPERATOR);
+    expect(contentSecurityPolicy(retired)).not.toContain('https://');
   });
 });

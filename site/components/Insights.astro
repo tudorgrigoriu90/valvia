@@ -1,0 +1,149 @@
+---
+import type { InsightsConfig } from '../../core/site/analytics';
+import { withBase } from '../../core/site/base-path';
+interface Props {
+  config: InsightsConfig;
+}
+const { config } = Astro.props;
+const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
+---
+
+<aside class="ins-note" data-ins-invite hidden data-pagefind-ignore aria-labelledby="ins-invite-name">
+  <div class="ins-top">
+    <strong id="ins-invite-name">Help us spot gaps in Valvia</strong>
+    <button class="ins-close" type="button" aria-label="Close statistics invitation" data-ins-close>
+      ×
+    </button>
+  </div>
+  <p>
+    May we count topics, searches with no results and guides opened to plan updates? Your search words stay out of
+    Insights.
+  </p>
+  <p>
+    <strong>We’ll never sell your data.</strong> Only authorised Valvia staff see combined reports.
+  </p>
+  <details class="ins-detail">
+    <summary>Who processes the counts?</summary>
+    <p>
+      {config.operator} uses {config.processor}. Your IP address is visible during delivery. Change your choice anytime
+      in Privacy &amp; settings.
+    </p>
+  </details>
+  <div class="ins-actions">
+    <button type="button" data-ins-allow>
+      Allow statistics
+    </button>
+    <button type="button" data-ins-decline>
+      No thanks
+    </button>
+  </div>
+  <p class="ins-detail">
+    Saved for six months. <a href={settings}>How it works</a>
+  </p>
+</aside>
+<aside class="container ins-note" data-ins-reminder data-pagefind-ignore hidden aria-labelledby="ins-remind-name">
+  <strong id="ins-remind-name">Usage statistics are off</strong>
+  <p>
+    We’ve saved your choice. Optional statistics help us spot searches that return no results and decide which echo
+    guides to add. Only the Valvia team can view the combined reports. We’ll never sell your data.
+  </p>
+  <div class="ins-actions">
+    <a href={settings}>Privacy &amp; settings</a>
+    <button type="button" data-ins-dismiss>
+      Dismiss
+    </button>
+  </div>
+</aside>
+<span class="visually-hidden" data-ins-message role="status" data-pagefind-ignore></span>
+<style is:global>
+  .ins-note {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-inline-start: 4px solid var(--color-accent);
+    margin-block: 0.65rem;
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    font-size: 0.93rem;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+  }
+  .ins-note p {
+    margin: 0 0 0.3rem;
+  }
+  .ins-actions + p {
+    margin: 0.45rem 0 0;
+  }
+  .ins-actions button {
+    flex: 1 1 7rem;
+  }
+  .ins-detail summary {
+    cursor: pointer;
+    color: var(--color-accent);
+    padding: 0.3rem 0 0.45rem;
+  }
+  .ins-detail {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .ins-actions,
+  .ins-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .ins-top {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .ins-actions button,
+  .ins-close {
+    min-height: 44px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    border: 1px solid currentColor;
+    border-radius: 0.55rem;
+    font: inherit;
+    font-weight: 650;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+  }
+  .ins-actions button:hover,
+  .ins-close:hover {
+    text-decoration: underline;
+  }
+  .ins-actions a {
+    padding: 0.65rem 0.3rem;
+  }
+  .ins-close {
+    min-width: 44px;
+    font-size: 1.35rem;
+    line-height: 1;
+    border: 0;
+  }
+  .ins-note[hidden] {
+    display: none;
+  }
+  @media (max-width: 28rem) {
+    .ins-actions button {
+      flex: 1 1 6rem;
+      padding: 0.3rem;
+    }
+    .ins-note {
+      font-size: 0.875rem;
+      line-height: 1.35;
+      padding: 0.15rem 0.65rem 0.55rem;
+    }
+  }
+  @media print {
+    .ins-note,
+    .ins-actions {
+      display: none !important;
+    }
+  }
+</style>
+<script>
+  import { startInsights } from '../scripts/insights';
+  startInsights();
+</script>

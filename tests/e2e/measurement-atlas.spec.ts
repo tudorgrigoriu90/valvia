@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { MVP_LOCKED } from '../../core/site/mvp';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
@@ -127,7 +128,7 @@ test.describe('Legacy standalone method layout', () => {
       await expect(page.locator('#atlas-card-' + method.id)).toBeVisible();
     });
     test(`${method.id}: standalone share controls and labelled figure offline`, async ({ page, context }) => {
-      test.setTimeout(60_000);
+      await downloadOffline(page);
       const path = directory + method.id + '/';
       await page.addInitScript(() =>
         Object.defineProperty(navigator, 'clipboard', {

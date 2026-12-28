@@ -1,12 +1,29 @@
 /**
  * Service worker generation (TS-05.3.2, NFR-03): after the build, every page, asset and the Pagefind index
- * are precached so the whole site and search work offline after the first visit. The worker version is a
+ * are precached for installations requested by the user or already present before migration. The worker version is a
  * hash of all file contents, so any content change installs a new cache.
  */
 import { createHash } from 'node:crypto';
 
 /** Not needed offline: the worker itself, source maps, and files only crawlers and link previews read (CH-96). */
 const EXCLUDED = /(^|\/)sw\.js$|\.map$|^og-image\.png$|^sitemap\.xml$|^llms\.txt$/;
+
+/** Astro emits a bundled component script even when the component is not rendered.
+ * Do not publish or precache the dormant Insights transport in inactive builds.
+ * Fail closed if bundling changes or a document/script still references it.
+ */
+export function inactiveInsightsAssets(files: readonly string[], read: (file: string) => string): string[] {
+  const dormant = files.filter((file) => /^_astro\/Insights\.astro_[a-zA-Z0-9._-]+\.js$/.test(file));
+  const unused = new Set(dormant);
+  const names = dormant.map((file) => file.slice(file.lastIndexOf('/') + 1));
+  for (const file of files) {
+    if (unused.has(file) || !/\.(?:html|m?js|css)$/.test(file)) continue;
+    const content = read(file);
+    if (names.some((name) => content.includes(name)) || (/\.m?js$/.test(file) && content.includes('/v1/count')))
+      throw new Error('Inactive Insights transport referenced by ' + file);
+  }
+  return dormant;
+}
 
 export function precacheUrls(files: readonly string[], base: string): string[] {
   return files
@@ -30,9 +47,16 @@ export function renderServiceWorker(urls: readonly string[], version: string, ba
 const VERSION = ${JSON.stringify(version)};
 const BASE = ${JSON.stringify(base)};
 const PRECACHE = ${JSON.stringify(urls)};
-const CACHE = 'valvia-' + VERSION;
+const PREFIX = 'valvia-offline:' + BASE + ':';
+const CACHE = PREFIX + VERSION;
 
 self.addEventListener('install', (event) => {
+  // A stale pre-migration page must not silently reinstall after removal.
+  // Existing automatic installations remain covered by safety updates.
+  if (!self.registration.active && self.location.search !== '?offline=1') {
+    event.waitUntil(Promise.reject(new Error('Offline access must be requested')));
+    return;
+  }
   // A clinical safety correction must not wait behind an obsolete cached release.
   // Revalidate all resources, then activate only after the entire new snapshot is ready.
   event.waitUntil(
@@ -43,7 +67,11 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter((key) => key.startsWith('valvia-') && key !== CACHE);
+    const old = [];
+    for (const key of await caches.keys()) {
+      if (key !== CACHE && (key.startsWith(PREFIX) ||
+          (/^valvia-[0-9a-f]{12}$/.test(key) && await caches.match(BASE, {cacheName: key})))) old.push(key);
+    }
     await Promise.all(old.map((key) => caches.delete(key)));
     await self.clients.claim();
     if (old.length > 0) {
@@ -64,16 +92,18 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  // Do not reopen an empty cache in a tab still controlled after unregister().
+  const lookup = (resource) => caches.match(resource, { cacheName: CACHE, ignoreSearch: true });
   if (request.mode === 'navigate') {
     // Network first for pages so online users always get the latest content; cache when offline.
     event.respondWith(
       fetch(request, { cache: 'no-store' }).catch(() =>
-        caches.open(CACHE).then(async (cache) => (await cache.match(url.pathname, { ignoreSearch: true })) || cache.match(BASE + '404.html')),
+        lookup(url.pathname).then(hit => hit || lookup(BASE + '404.html')),
       ),
     );
     return;
   }
-  event.respondWith(caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true })).then((hit) => hit || fetch(request)));
+  event.respondWith(lookup(request).then((hit) => hit || fetch(request)));
 });
 `;
 }

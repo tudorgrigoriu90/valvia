@@ -30,7 +30,7 @@
 - [x] Lighthouse budgets (NFR-02) blocking — CI, 2026-11-13.
 - [x] Internal links in docs and the built site — CI, 2026-11-13.
 - [ ] Manual screen-reader pass with VoiceOver and TalkBack (TS-07.4.1) (engineer).
-- [ ] Real-device check on iOS Safari and Android Chrome, light and dark mode, offline after first visit (TS-05.1.1) (engineer).
+- [ ] Real-device check on iOS Safari and Android Chrome, light and dark mode, offline after explicitly downloading a copy (TS-05.1.1) (engineer).
 - [ ] Closed beta: SME + 3–5 colleagues for 2 weeks, zero critical content defects (TS-08.7, R1 exit criterion) (PO).
 
 ## 4. Security
@@ -46,7 +46,7 @@
 - [x] Custom domain `valvia-echo.se` serves the site (checked 2026-11-10).
 - [ ] *Enforce HTTPS* ticked in *Settings → Pages*; `http://` and `www.` redirect to `https://valvia-echo.se/` (engineer).
 - [ ] Uptime monitor on `https://valvia-echo.se/` with alerts to the engineer (TS-08.5) (engineer).
-- [ ] Analytics enabled (or explicitly not) via repository variable (TS-08.5); steps in [analytics and search](analytics-and-search.md) (PO).
+- [ ] Confirm the private mailbox, statistics-off release and separate approval procedure in [analytics and search](analytics-and-search.md) (PO).
 - [x] Runbooks for content update, emergency rollback and secret rotation ([runbooks](README.md)) — 2026-11-13.
 - [ ] Rollback rehearsed once: revert a test commit and see it deployed, footer version updated (engineer).
 - [ ] "Report an issue" link reaches someone who triages it (TS-06.5.1) (engineer).

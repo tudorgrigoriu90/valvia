@@ -1,69 +1,81 @@
-/**
- * Cookieless analytics (TS-07.5.1, NFR-11). Off unless the build sets exactly one provider:
- * VALVIA_GOATCOUNTER (site code) or VALVIA_CF_BEACON_TOKEN (Cloudflare Web Analytics token).
- * The beacon is the only third-party script (TS-05.2.2); the CSP admits only its origins.
- */
-export interface AnalyticsConfig {
-  provider: 'GoatCounter' | 'Cloudflare Web Analytics';
-  src: string;
-  attributes: Record<string, string>;
-  scriptOrigin: string;
-  connectOrigin: string;
-}
+import { createHash } from 'node:crypto';
+import { contactEmail } from './report';
 
 type Env = Readonly<Record<string, string | undefined>>;
+export interface InsightsConfig {
+  mode: 'active' | 'retired';
+  operator: string;
+  processor: string;
+  contact: string;
+  notice: string;
+  site: string;
+  origin: string;
+  revision: string;
+}
 
-const GOATCOUNTER_CODE = /^[a-z0-9-]{1,63}$/;
-const CF_TOKEN = /^[A-Za-z0-9]{1,64}$/;
-
-function setting(env: Env, name: string, pattern: RegExp): string | undefined {
-  const value = env[name];
-  if (value === undefined || value === '') return undefined;
-  if (!pattern.test(value)) throw new Error(`${name} has an invalid format: expected ${pattern.source}`);
+export function privacyContact(env: Env) {
+  return contactEmail({ VALVIA_CONTACT_EMAIL: env.VALVIA_PRIVACY_EMAIL });
+}
+function required(env: Env, key: string) {
+  const value = env[key]?.trim();
+  if (!value || value.length > 1800 || /[<>]/.test(value)) throw new Error('Review the public setting ' + key);
   return value;
 }
-
-export function analyticsConfig(env: Env): AnalyticsConfig | undefined {
-  const code = setting(env, 'VALVIA_GOATCOUNTER', GOATCOUNTER_CODE);
-  const token = setting(env, 'VALVIA_CF_BEACON_TOKEN', CF_TOKEN);
-  if (code !== undefined && token !== undefined) {
-    throw new Error('Configure only one analytics provider (VALVIA_GOATCOUNTER or VALVIA_CF_BEACON_TOKEN)');
-  }
-  if (code !== undefined) {
-    const endpoint = `https://${code}.goatcounter.com`;
-    return {
-      provider: 'GoatCounter',
-      src: 'https://gc.zgo.at/count.js',
-      attributes: { 'data-goatcounter': `${endpoint}/count` },
-      scriptOrigin: 'https://gc.zgo.at',
-      connectOrigin: endpoint,
-    };
-  }
-  if (token !== undefined) {
-    return {
-      provider: 'Cloudflare Web Analytics',
-      src: 'https://static.cloudflareinsights.com/beacon.min.js',
-      attributes: { 'data-cf-beacon': JSON.stringify({ token }) },
-      scriptOrigin: 'https://static.cloudflareinsights.com',
-      connectOrigin: 'https://cloudflareinsights.com',
-    };
-  }
-  return undefined;
+function origin(env: Env, key: string) {
+  const raw = required(env, key);
+  const url = new URL(raw);
+  if (
+    url.origin !== raw ||
+    url.protocol !== 'https:' ||
+    !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(url.hostname) ||
+    url.port ||
+    url.hostname.endsWith('.')
+  )
+    throw new Error('Expected an HTTPS origin for ' + key);
+  return raw;
 }
 
-/**
- * Content Security Policy delivered as a <meta> tag (ADR 0002; 'wasm-unsafe-eval' for Pagefind, ADR 0004).
- * No 'unsafe-inline': scripts are never inlined and inline styles get hashes after the build (pipeline/csp).
- * frame-ancestors cannot be set via meta.
- */
-export function contentSecurityPolicy(analytics: AnalyticsConfig | undefined): string {
-  const extra = (origin: string | undefined): string => (origin === undefined ? '' : ` ${origin}`);
+// Private builds cannot inherit a production collection configuration. The former
+// beacon variables are never read. No flag by itself is sufficient to activate.
+export function analyticsConfig(env: Env): InsightsConfig | undefined {
+  if (
+    env.VALVIA_ATLAS_PRIVATE_PREVIEW === '1' ||
+    env.VALVIA_DRAFT_RELEASE_REHEARSAL === '1' ||
+    env.VALVIA_DRAFT_RELEASE_CANDIDATE === '1'
+  )
+    return;
+  const mode = env.VALVIA_INSIGHTS_MODE;
+  if (!mode || mode === 'off') return;
+  if (mode !== 'active' && mode !== 'retired') throw new Error('Unrecognised Insights release mode');
+  const contact = privacyContact(env);
+  if (!contact) throw new Error('Supply a confirmed private mailbox in VALVIA_PRIVACY_EMAIL');
+  const operator = required(env, 'VALVIA_INSIGHTS_OPERATOR');
+  const processor = required(env, 'VALVIA_INSIGHTS_PROCESSOR');
+  const notice = required(env, 'VALVIA_INSIGHTS_NOTICE');
+  const site = origin(env, 'VALVIA_SITE');
+  const receiver = origin(env, 'VALVIA_INSIGHTS_ORIGIN');
+  if (receiver === site) throw new Error('Use a dedicated collector origin');
+  const version = required(env, 'VALVIA_INSIGHTS_REVISION');
+  if (!/^[1-9]\d{0,7}$/.test(version) || (mode === 'active' && env.VALVIA_INSIGHTS_APPROVAL !== 'reviewed-v1'))
+    throw new Error('Check the Insights revision and release approval');
+  // One public version for the whole release. No browser or user input.
+  const revision =
+    'v1-' +
+    createHash('sha256')
+      .update(JSON.stringify([operator, processor, notice, site, receiver, contact, version]))
+      .digest('hex')
+      .slice(0, 20);
+  return { mode, operator, processor, contact, notice, site, origin: receiver, revision };
+}
+
+export function contentSecurityPolicy(config: InsightsConfig | undefined): string {
+  const collector = config?.mode === 'active' ? ' ' + config.origin : '';
   return [
     "default-src 'self'",
-    `script-src 'self' 'wasm-unsafe-eval'${extra(analytics?.scriptOrigin)}`,
+    "script-src 'self' 'wasm-unsafe-eval'",
     "style-src 'self'",
-    `img-src 'self' data:${extra(analytics?.connectOrigin)}`,
-    `connect-src 'self'${extra(analytics?.connectOrigin)}`,
+    "img-src 'self' data:",
+    `connect-src 'self'${collector}`,
     "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

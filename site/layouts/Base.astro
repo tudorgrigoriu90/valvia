@@ -4,6 +4,7 @@ import '../styles/convenience.css';
 import '../styles/context-navigation.css';
 import { withBase } from '../../core/site/base-path';
 import Logo from '../components/Logo.astro';
+import Insights from '../components/Insights.astro';
 import Search from '../components/Search.astro';
 import ReviewBanner from '../components/ReviewBanner.astro';
 import PrintContext from '../components/PrintContext.astro';
@@ -47,6 +48,7 @@ const version = contentVersion(process.env);
 const showReviewBanner = !clinicallyReviewedTopic && !ownReviewBanner && hasUnreviewedContent(getContent().bundle);
 const builtOn = new Date().toISOString().slice(0, 10);
 const analytics = privateAtlas ? undefined : analyticsConfig(process.env);
+const insights = analytics?.mode === 'active' ? analytics : undefined;
 const csp = contentSecurityPolicy(analytics);
 const pageTitle = searchTitle ?? (title === 'Valvia' ? title : `${title} · Valvia`);
 // CH-96: canonical URL and link previews; Astro.site comes from VALVIA_SITE (astro.config.mjs).
@@ -72,6 +74,9 @@ const structuredData = privateAtlas
 <!doctype html>
 <html
   lang="en"
+  data-insights={insights?.origin}
+  data-insights-site={insights?.site}
+  data-insights-revision={insights?.revision}
   data-home={isHome ? '' : undefined}
   data-base={base}
   data-build={version}
@@ -105,9 +110,6 @@ const structuredData = privateAtlas
     <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)" />
     <title>{pageTitle}</title>
-    {import.meta.env.PROD && analytics !== undefined && (
-      <script is:inline defer src={analytics.src} {...analytics.attributes} />
-    )}
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -129,9 +131,10 @@ const structuredData = privateAtlas
         </div>
       </div>
     </header>
+    {insights && <Insights config={insights} />}
     {showReviewBanner && <ReviewBanner />}
     <p class="offline-indicator" role="status" data-offline-indicator hidden>
-      <span class="container">Offline: showing saved content.</span>
+      <span class="container">Offline. Some pages may be unavailable.</span>
     </p>
     <div class="update-prompt" role="status" data-update-prompt hidden>
       <div class="container">
@@ -160,7 +163,7 @@ const structuredData = privateAtlas
         <p>
           <a href={withBase(base, 'about/')}>About Valvia: intended use and disclaimer</a> ·
           <a href={withBase(base, 'status/')}>Content status</a> ·<a href={withBase(base, 'whats-new/')}>What's new</a>{' '}
-          ·<a href={withBase(base, 'privacy/')}>Privacy</a>
+          ·<a href={withBase(base, 'privacy/')}>Privacy &amp; settings</a>
         </p>
         <p class="site-footer__version">
           Content version {version} · built {builtOn}

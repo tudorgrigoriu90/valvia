@@ -14,8 +14,8 @@ Live site: <https://valvia-echo.se/>
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
-| Last completed task | CH-156 · Combined QoL 1–5 integration candidate |
-| Next task | Complete the combined QoL validation and obtain deployment approval. The candidate is not yet published. |
+| Last completed task | CH-156 · Combined QoL 1–5 live and verified |
+| Next task | CH-157 · Review the Insights notice and independent offline settings with all statistics disabled. Obtain release authorisation before publication. |
 | Full plan | [`docs/TASK_PLAN.md`](docs/TASK_PLAN.md) |
 
 UX release: [implementation and clinical preservation record](docs/safety/ux-audit-471cd12-disposition.md). The catalogue finder, exact row links, global search, responsive tables, print, glossary, saved references and pathway revision improve navigation only.
@@ -38,9 +38,7 @@ Outstanding human review and configuration decisions (details in [`docs/TASK_PLA
 - **Source PDFs** for remaining empty leaves (mostly ESC/EACVI and congenital documents), placed in `docs/resources/`.
 - **Repository settings:** `main` ruleset letting `github-actions[bot]` push (audit log, source watcher), CODEOWNERS review,
   auto-merge (TS-01.3.5, TS-06.3.2).
-- **Analytics and search engines:** create the Cloudflare Web Analytics site and set the repository variable
-  `VALVIA_CF_BEACON_TOKEN`; verify the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap
-  ([runbook](docs/runbooks/analytics-and-search.md)).
+- **Privacy and search** — configure the private contact and follow the [Insights release checks](docs/runbooks/analytics-and-search.md). Statistics stay off by default. Search Console and Ads exports are handled separately.
 - **Reviews before go-live:** MDR memo and copyright assessment (now also the catalogue, PO-9), screen-reader and
   real-device checks ([go-live checklist](docs/runbooks/go-live-checklist.md)).
 

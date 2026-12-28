@@ -1,55 +1,63 @@
-# Runbook: page-view analytics and search-engine registration
+# Insights and search-engine registration
 
-> **Purpose:** turn on Cloudflare Web Analytics and register Valvia with search engines, so the product owner can see how
-> many people use the site and search engines and AI assistants find it (CH-99, decision PO-10).
-> **Audience:** product owner, engineer. **Last updated:** 2026-11-30
+## 1. Privacy and deployment
 
-## What the build already does
+This patch replaces the optional third-party analytics code. The old GoatCounter and Cloudflare variables have no effect. Remove obsolete values from repository settings when authorised. Keep the public workflows in `off` mode. Search Console verification and search engine indexing work independently.
 
-| Piece | Where | Since |
-|---|---|---|
-| Every page indexable (404 and slug redirects excluded) | `site/layouts/Base.astro` | CH-95 |
-| `robots.txt` (all crawlers, AI crawlers included) and `sitemap.xml` | `pipeline/seo` | CH-95 |
-| Canonical URL, descriptions from content, Open Graph preview | `core/site/seo.ts`, `site/public/og-image.png` | CH-96 |
-| schema.org structured data (MedicalWebPage, citations, breadcrumbs) | `core/site/structured-data.ts` | CH-97 |
-| `llms.txt` for AI assistants | `site/pages/llms.txt.ts` | CH-98 |
-| Cookieless analytics beacon, its CSP origins and the privacy text | `core/site/analytics.ts`, `site/pages/privacy.astro` | TS-07.5.1 |
+### Notice release
 
-The analytics beacon is only added when a repository variable holds the token. Nothing below needs a code change.
+- Set `VALVIA_PRIVACY_EMAIL` to the verified mailbox for private enquiries. This address is public. Rebuild when it changes. The separate optional `VALVIA_CONTACT_EMAIL` continues to control the issue-report fallback.
+- The public workflow sets `VALVIA_INSIGHTS_MODE=off`. A missing mode is also off. The footer opens one **Privacy & settings** page. No statistics invitation, preference read, event processing, collector permission in CSP or request should occur. A dormant static script can be among the offline files. It cannot run without an enabled page and an eligible origin.
+- New offline copies require a separate user action. Keep existing safety updates available and test upgrading a prior installation. See the [storage inventory](../insights-storage.md) for all trigger, persistence and clearance details. Ordinary hosting and indexing requests continue. A decision about analytics does not control these.
+- Verify the live HTML, headers, injected scripts, hosting and the operator’s no-sale commitment before publishing. See [GitHub Pages data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- Use the separately delivered private import and reporting tools with approved aggregates. Keep the receiver closed. Never place private code, owner tokens, data files or reports under the site, in public artifacts or in the offline cache.
 
-```mermaid
-flowchart LR
-  CF["Cloudflare dashboard:<br/>add site, copy token"] --> Var["GitHub repository variable<br/>VALVIA_CF_BEACON_TOKEN"]
-  Var --> CI["CI on main<br/>(push or Run workflow)"]
-  CI --> Site["valvia-echo.se:<br/>beacon + CSP + privacy text"]
-  Site --> Stats["Cloudflare Web Analytics<br/>page views"]
-  Site --> GSC["Google Search Console /<br/>Bing Webmaster Tools<br/>(sitemap.xml)"]
-```
+### Optional statistics release
 
-## 1. Cloudflare Web Analytics (product owner, about 10 minutes)
+Make a separate reviewed workflow change. Do not copy fixture settings, allow untrusted URLs, enable PR builds or publish a local test fixture. Keep private, draft and rehearsal profiles off. The client also checks the deployed origin, automation state and whether it is running in a top-level document. The test override is limited to loopback and two reserved `.invalid` origins. Automated production checks must use controlled browsers and keep statistics off.
 
-1. Sign in to (or create) a free Cloudflare account. Turn on two-factor authentication (go-live checklist).
-2. Open **Analytics & Logs → Web Analytics → Add a site**, enter the hostname `valvia-echo.se` and confirm.
-   Choose the **JavaScript snippet** (manual) option. The site is hosted on GitHub Pages, not behind Cloudflare, so
-   automatic setup does not apply.
-3. From the snippet, copy only the **token**: the value after `"token": ` in `data-cf-beacon='{"token": "…"}'` (letters and
-   digits, about 32 characters). Ignore the rest of the snippet; the build writes the script tag itself.
-4. In GitHub: **repository → Settings → Secrets and variables → Actions → Variables tab → New repository variable**.
-   Name `VALVIA_CF_BEACON_TOKEN`, value the token. Use a *variable*, not a secret: the token is public in every page's
-   HTML. Make sure `VALVIA_GOATCOUNTER` is not also set (the build refuses two providers).
-5. Deploy: **Actions → CI → Run workflow** on `main` (or wait for the next push).
-6. Check, after the deploy job is green:
-   - The page source of <https://valvia-echo.se/> contains `static.cloudflareinsights.com/beacon.min.js`.
-   - <https://valvia-echo.se/privacy/> says page views are counted with Cloudflare Web Analytics.
-   - Open a few pages; visits appear in the Cloudflare dashboard within minutes.
-7. Tick "Analytics enabled" in the [go-live checklist](go-live-checklist.md).
+Before switching on, record the operator, intended markets, approved concepts, actual processors and sub-processors, network and error logging, data locations, access policy, contracts, retention and deletion jobs. Confirm legal bases, user rights, complaint routes, transfers and safeguards, any health-data implications and the need for a privacy impact assessment with the responsible reviewer. Evaluate the separate reminder flag, the legacy offline migration and any remaining functional storage independently. Keep combined-report language. Low counts, repeated activity and network metadata can still be sensitive. This design does not establish anonymity or legal compliance.
 
-Notes:
+| Public build setting | Meaning |
+|---|---|
+| `VALVIA_SITE` | The canonical public HTTPS origin without a trailing slash. |
+| `VALVIA_PRIVACY_EMAIL` | Confirmed mailbox for private requests. |
+| `VALVIA_INSIGHTS_MODE` | `off` by default. `active` enables the opt-in interface. `retired` keeps historical disclosures after shutdown. |
+| `VALVIA_INSIGHTS_OPERATOR`, `VALVIA_INSIGHTS_PROCESSOR` | Reviewed public operator name and the provider processing requests. |
+| `VALVIA_INSIGHTS_ORIGIN` | Dedicated HTTPS intake origin, distinct from the site and report host. Only `/v1/count` is used. |
+| `VALVIA_INSIGHTS_NOTICE` | Approved supplementary public text covering processing, recipients, legal bases, rights, complaints, transfers and retention. Keep under 1,800 characters. Insert no markup or secrets. |
+| `VALVIA_INSIGHTS_REVISION` | New positive integer on every material change, including wording, codebook, purpose or recipient. Never reuse an earlier revision, including after rollback. |
+| `VALVIA_INSIGHTS_APPROVAL` | Set to `reviewed-v1` only after separate documented approval. The value alone cannot enable anything. |
 
-- Counts are a lower bound: content blockers block the beacon, and visits served offline by the service worker are not
-  counted.
-- To turn analytics off, delete the variable and run the workflow again; the beacon, its CSP origins and the privacy
-  text disappear together.
+Each active page contains a single public revision derived from release configuration. It is constant across visitors. Use the private verifier to compare the compiled origin pair, CSP and revision with receiver settings. The receiver must accept only the new revision. Turn off the old receiver first. Keep its credentials, control files and reverse proxy separate from the public site.
+
+### Decisions and evidence
+
+Keep a controlled record of the reviewed text, purpose and permission version, release commit, activation period, recipients, tests and operator approval for each release. The receipt on the device contains the answer, expiry and public revision. The receiver holds no per-person consent log. Obtain approval of this evidence model before activation. A request using the right revision is not proof of consent or identity.
+
+A successful completed global search can show an invitation inside the results. It does not count that search. A positive choice authorises future eligible actions for six calendar months. Neither page loads nor ordinary usage extend expiry. A refusal stays in effect across permission versions until it expires. A different version invalidates a prior yes. Changing the setting from another tab cancels unsent work. Counts already received cannot be retrieved by visitor. Clear site data to remove the choice.
+
+A first-invitation refusal permits one informational notice. A session flag, a same-origin channel and a shared Web Lock group overlapping tabs. The first eligible new visible document with an unused flag can claim it under an exclusive lock. Mark it consumed at display. An overlapping tab, page restore or uncertain session suppresses the confirmation. Restored tabs may count as the original visit. Settings, a prior withdrawal, an unavailable API or disabled browser storage must never force a prompt. There is no enable action on the confirmation. Display and dismissal are never measured.
+
+### What can be counted
+
+| Action | Code and boundary |
+|---|---|
+| Global search | `search` on an explicit successful lookup or eligible result selection. Local complete-phrase matching groups LAVI, LVOT VTI and their reviewed synonyms. `unknown` covers the rest. The lookup must succeed across the required indexes. |
+| No matches | `zero` for a completed lookup with no results. Errors and unclicked results do not qualify. |
+| First result | One `selected` marginal cell for `reference` or `atlas`. A separate service request contains no topic and no navigation trail. |
+| Content page | One `open` cell for a visible new Reference article or Atlas guide. Skip index listings without content, reloads, restores, iframes, prerender and hidden pages. |
+
+Search typing, the standalone Atlas filter, model suggestions, clinical values and answer choices are outside scope. The collector accepts only ten metric/code combinations. A packet contains exactly `version`, `metric`, `code` and an integer `count` from 1 through 20. Fetch uses no credentials, no referrer and no redirects. Normal delivery still exposes technical metadata. The browser does not attach user identifiers. A short in-memory batch flushes on a timer, a full cell, page exit or explicit result selection. There is no durable queue, retry or offline replay. Closing a tab, network failure or withdrawal can drop cells. Treat rates as directional estimates for the participating sample. Counts cannot identify a number of people or establish clinical outcomes.
+
+### Shutdown and recovery
+
+Remove the private enable file, set the receiver switch off, then publish `retired` with the former operator, contact, processor and appropriate historical notice while totals remain. Stale cached clients can try to deliver until refreshed. The receiver must reject them. Check offline updates and retain the pruning job. After all relevant records expire and the disclosure is reviewed, return to `off`. Never roll back to legacy third-party beacons.
+
+### Checks before activation
+
+Run the repository suite, the separate synthetic browser job and private service tests from the handoff. Check the first and return banners, refusal across tabs, another-tab withdrawal, expired or changed permissions, rapid search changes, unreachable indexes, hidden pages, offline safety updates and actual phones. Inspect requests and storage before and after each choice. Test suppression in both the dashboard and export. Verify private access denial for a missing, invalid or revoked owner credential. Keep the receiver off until all release checks and publication approval are recorded.
+
 
 ## 2. Search engines (product owner, about 20 minutes, then days to weeks)
 

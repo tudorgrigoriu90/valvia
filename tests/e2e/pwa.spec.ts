@@ -1,3 +1,4 @@
+import { downloadOffline } from './offline-helper';
 import { expect, test } from '@playwright/test';
 
 // TS-05.3.1: web app manifest ("Valvia"), icon, installability basics. Paths follow the build's base path.
@@ -36,13 +37,36 @@ test('pages declare an icon and theme colour', async ({ page }) => {
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', /#[0-9a-f]{6}/i);
 });
 
-// TS-05.3.2: all pages and search work offline after one online visit.
+// TS-05.3.2: all pages and search work offline after an explicit download.
 
-test('after one online visit, pages and search work in airplane mode', async ({ page, context }) => {
-  await page.goto('./');
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
+test('after explicit download, pages and search work in airplane mode', async ({ page, context, baseURL }) => {
+  const off = process.env.VALVIA_INSIGHTS_MODE !== 'active';
+  const external: string[] = [];
+  if (off) {
+    context.on('request', (request) => {
+      if (
+        /^https?:/.test(request.url()) &&
+        new URL(request.url()).origin !== new URL(baseURL ?? 'http://localhost').origin
+      )
+        external.push(request.url());
+    });
+    await page.addInitScript(() => {
+      for (const method of ['getItem', 'removeItem', 'setItem'] as const) {
+        const original = Object.getOwnPropertyDescriptor(Storage.prototype, method)?.value as (
+          key: string,
+          value?: string,
+        ) => unknown;
+        Object.defineProperty(Storage.prototype, method, {
+          value: function (this: Storage, key: string, value: string) {
+            if (key.startsWith('valvia.insights.')) document.documentElement.dataset.storageTouched = 'yes';
+            return Reflect.apply(original, this, [key, value]);
+          },
+        });
+      }
+    });
+  }
+  await downloadOffline(page);
+  if (off) await expect(page.locator('[data-storage-touched],[data-insights]')).toHaveCount(0);
   await page.reload();
   await context.setOffline(true);
   await page.goto('valvular-heart-disease/mitral-valve-disease/mitral-regurgitation/primary-mr-severity-grading/');
@@ -50,7 +74,15 @@ test('after one online visit, pages and search work in airplane mode', async ({ 
   await page.goto('./');
   await page.getByRole('combobox', { name: 'Search' }).fill('TAPSE');
   await expect(page.getByRole('search').getByRole('link').first()).toBeVisible();
+  if (off) await expect(page.locator('[data-storage-touched],[data-insights]')).toHaveCount(0);
   await context.setOffline(false);
+  if (off) {
+    await page.goto('privacy/');
+    await expect(page.locator('#analytics + p')).toContainText('statistics are off');
+    await expect(page.locator('[data-ins-yes],[data-storage-touched],[data-insights]')).toHaveCount(0);
+    expect(external).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+  }
 });
 
 // TS-05.3.3: the update prompt stays hidden on a first visit (shown only when a new version is waiting).
@@ -71,7 +103,7 @@ test('shows an offline indicator while the connection is lost', async ({ page, c
   await expect(indicator).toBeHidden();
   await context.setOffline(true);
   await expect(indicator).toBeVisible();
-  await expect(indicator).toHaveText('Offline: showing saved content.');
+  await expect(indicator).toHaveText('Offline. Some pages may be unavailable.');
   await context.setOffline(false);
   await expect(indicator).toBeHidden();
 });
@@ -81,24 +113,25 @@ test('a reinstalled release drops an obsolete cached safety result before servin
   context,
 }) => {
   test.setTimeout(150_000);
-  await page.goto('./');
+  await downloadOffline(page);
   await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
-    const old = await caches.open('valvia-obsolete-safety-fixture');
+    const old = await caches.open('valvia-deadbeef0001');
     const base = document.documentElement.dataset.base ?? '/';
+    await old.put(base, new Response('Prior Valvia snapshot'));
     await old.put(
       `${base}valvular-heart-disease/aortic-valve-disease/aortic-stenosis/aortic-stenosis-discordant-grading/`,
       new Response('<h1>Obsolete non-severe AS outcome</h1>', { headers: { 'Content-Type': 'text/html' } }),
     );
     await registration.unregister();
+    for (const name of await caches.keys()) if (name.startsWith('valvia-offline:')) await caches.delete(name);
   });
   await page.close();
   const fresh = await context.newPage();
-  await fresh.goto('./');
+  await downloadOffline(fresh);
   await expect
     .poll(
-      async () =>
-        fresh.evaluate(async () => (await caches.keys()).includes('valvia-obsolete-safety-fixture')).catch(() => true),
+      async () => fresh.evaluate(async () => (await caches.keys()).includes('valvia-deadbeef0001')).catch(() => true),
       { timeout: 60_000 },
     )
     .toBe(false);
@@ -112,4 +145,33 @@ test('a reinstalled release drops an obsolete cached safety result before servin
   await expect(fresh.getByRole('heading', { level: 1, name: /discordant grading/ })).toBeVisible();
   await expect(fresh.getByText('Obsolete non-severe AS outcome')).toHaveCount(0);
   await context.setOffline(false);
+});
+
+test('fresh browsing never installs a worker or fills the offline cache', async ({ page }) => {
+  const downloads: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === BASE + 'sw.js') downloads.push(request.url());
+  });
+  for (const path of ['./', 'privacy/', 'measurement-atlas/']) {
+    await page.goto(path);
+    if (path === 'privacy/') await expect(page.locator('[data-offline-enable]')).toBeEnabled();
+    expect(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()))).toBe(false);
+    expect(await page.evaluate(() => caches.keys())).toEqual([]);
+  }
+  expect(downloads).toEqual([]);
+});
+
+test('removing the offline copy leaves separate preferences and unrelated caches intact', async ({ page }) => {
+  await downloadOffline(page);
+  await page.evaluate(async () => {
+    await caches.open('valvia-other');
+    await caches.open('valvia-offline:/other/:deadbeef0002');
+    localStorage.setItem('valvia.society', 'esc');
+  });
+  await page.locator('[data-offline-disable]').click();
+  await expect(page.locator('[data-offline-status]')).toContainText('Offline copy removed');
+  await page.goto('./');
+  expect(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()))).toBe(false);
+  expect(await page.evaluate(() => caches.keys())).toEqual(['valvia-other', 'valvia-offline:/other/:deadbeef0002']);
+  expect(await page.evaluate(() => localStorage.getItem('valvia.society'))).toEqual('esc');
 });

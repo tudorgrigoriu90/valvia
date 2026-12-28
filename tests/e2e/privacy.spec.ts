@@ -1,44 +1,59 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// TS-07.5.1: privacy notice; analytics are off unless a cookieless provider is configured at build time.
-const analyticsConfigured = [process.env.VALVIA_GOATCOUNTER, process.env.VALVIA_CF_BEACON_TOKEN].some(
-  (value) => value !== undefined && value !== '',
-);
-
-test('every footer links to the privacy notice', async ({ page }) => {
+test('every footer links to a single privacy notice with stable anchors', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
-  await expect(page.locator('#summary + p')).toContainText('sets no cookies');
-  await expect(page.locator('#analytics + p')).toContainText(
-    analyticsConfigured ? 'cookieless service' : 'does not measure usage',
-  );
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
+  await expect(page.locator('#summary + p')).toContainText('never sell');
+  await expect(page.locator('article')).not.toContainText('collects no personal data');
+  await expect(page.locator('#hosting + p')).toContainText('IP addresses');
+  await expect(page.locator('#problem-reports')).toHaveText('Reporting a problem');
+  await expect(page.locator('#reports')).toHaveText('Reporting a problem');
+  expect(
+    await page.locator('[id]').evaluateAll((nodes) => new Set(nodes.map((el) => el.id)).size === nodes.length),
+  ).toBe(true);
 });
 
-test('the default build loads no third-party script and sets no cookie', async ({ page, context }) => {
-  test.skip(analyticsConfigured, 'an analytics beacon is configured for this build');
+test('disabled release never loads beacons or accesses a choice', async ({ page, context, baseURL }) => {
+  test.skip(process.env.VALVIA_INSIGHTS_MODE === 'active', 'Separate explicitly enabled local fixture');
+  const external: string[] = [];
+  page.on('request', (req) => {
+    if (/^https?:/.test(req.url()) && new URL(req.url()).origin !== new URL(baseURL ?? 'http://localhost').origin)
+      external.push(req.url());
+  });
+  await page.addInitScript(() => {
+    for (const method of ['getItem', 'removeItem', 'setItem'] as const) {
+      const original = Object.getOwnPropertyDescriptor(Storage.prototype, method)?.value as (
+        key: string,
+        value?: string,
+      ) => unknown;
+      Object.defineProperty(Storage.prototype, method, {
+        value: function (this: Storage, key: string, value: string) {
+          if (key.startsWith('valvia.insights.')) document.documentElement.dataset.storageTouched = 'yes';
+          return Reflect.apply(original, this, [key, value]);
+        },
+      });
+    }
+  });
   await page.goto('./');
-  const external = await page
-    .locator('script[src]')
-    .evaluateAll((scripts) =>
-      scripts.map((s) => (s as HTMLScriptElement).src).filter((src) => new URL(src).origin !== location.origin),
-    );
+  await page.locator('#search-input').fill('LAVI');
+  await page.locator('#search-input').press('Enter');
+  await expect(page.locator('[data-search-results] a').first()).toBeVisible();
+  await expect(
+    page.locator('[data-storage-touched],[data-insights],[data-ins-invite],[data-ins-reminder]'),
+  ).toHaveCount(0);
+  await page.goto('privacy/');
+  await expect(page.locator('#analytics + p')).toContainText('statistics are off');
+  await expect(page.locator('[data-ins-yes], [data-storage-touched]')).toHaveCount(0);
   expect(external).toEqual([]);
   expect(await context.cookies()).toEqual([]);
 });
-
-test('the privacy page has no detectable accessibility violations', async ({ page }) => {
+test('privacy controls have accessible names and reflow at small sizes', async ({ page }) => {
   await page.goto('privacy/');
+  await expect(page.getByRole('button', { name: 'Download for offline use' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remove offline copy' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
-});
-
-test('problem reporting and report privacy headings have unique stable anchors', async ({ page }) => {
-  await page.goto('privacy/#reports');
-  await expect(page.locator('#reports')).toHaveText('Reporting a problem');
-  await expect(page.locator('#problem-reports')).toHaveText('Problem reports');
-  expect(
-    await page.locator('[id]').evaluateAll((elements) => new Set(elements.map((el) => el.id)).size === elements.length),
-  ).toBe(true);
 });

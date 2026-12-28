@@ -745,4 +745,6 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 
 | 2026-12-27 | CH-155 | Prepared on the integration branch. Replace 43 existing routes, add 121 articles, preserve approved figures and 333 reference connections. No main-branch push or production deployment. | `CH-155: replace the complete TTE atlas with 164 clinically approved methods` |
 
-| 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks. No production push. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |
+| 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks; follow-up resolved new viewer reliability findings. Live revision `616862f`: CI #257 passed, 1,487 files byte-identical to the official artifact. Clinical content unchanged. Three older sealed-template reliability flags remain. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |
+
+| 2026-12-28 | CH-157 | Stage Insights notice-only handoff with accurate hosting and storage disclosures, an explicit offline download, and legacy analytics providers disabled. Keep report service and synthetic verification outside the public checkout. Collector activation and production push require separate approval. | `CH-157: prepare inactive Valvia Insights release` |
