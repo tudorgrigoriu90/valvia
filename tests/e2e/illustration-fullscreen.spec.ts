@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { approvedAtlas } from '../../site/lib/tte-atlas';
 
+// Draft builds intentionally lack the approved TTE reader; its production tests run when the release is enabled.
 test.skip(!approvedAtlas(), 'These controls belong to the approved TTE reader');
 
 async function fullscreen(page: Page) {

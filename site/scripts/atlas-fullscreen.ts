@@ -29,8 +29,8 @@ export function enterFullscreen(host: HTMLElement, trigger: HTMLElement, onExit?
     host.setAttribute('aria-label', heading.textContent);
   }
   host.setAttribute('aria-modal', 'true');
-  host.setAttribute('data-atlas-fullscreen', '');
-  doc.documentElement.setAttribute('data-ig-expanded', '');
+  host.dataset.atlasFullscreen = '';
+  doc.documentElement.dataset.igExpanded = '';
   host.prepend(bar);
   for (let node: Element = host; node.parentElement; node = node.parentElement) {
     for (const other of node.parentElement.children) {
@@ -49,8 +49,8 @@ export function enterFullscreen(host: HTMLElement, trigger: HTMLElement, onExit?
     events.abort();
     current = undefined;
     bar.remove();
-    host.removeAttribute('data-atlas-fullscreen');
-    doc.documentElement.removeAttribute('data-ig-expanded');
+    delete host.dataset.atlasFullscreen;
+    delete doc.documentElement.dataset.igExpanded;
     for (const [name, value] of restore) {
       if (value === null) host.removeAttribute(name);
       else host.setAttribute(name, value);
@@ -104,15 +104,15 @@ export function mountAtlasFullscreen(root: HTMLElement) {
   let previous: Map<HTMLElement, boolean>;
 
   function activate(plate: HTMLElement) {
-    selected?.removeAttribute('data-fullscreen-plate');
+    if (selected) delete selected.dataset.fullscreenPlate;
     selected = plate;
-    plate.setAttribute('data-fullscreen-plate', '');
+    plate.dataset.fullscreenPlate = '';
     const tools = plate.querySelector<HTMLDetailsElement>('.vf-tools');
     if (tools) tools.open = true;
     plate.scrollTop = 0;
   }
   function restore() {
-    selected?.removeAttribute('data-fullscreen-plate');
+    if (selected) delete selected.dataset.fullscreenPlate;
     selected = undefined;
     for (const [plate, open] of previous) {
       const tools = plate.querySelector<HTMLDetailsElement>('.vf-tools');

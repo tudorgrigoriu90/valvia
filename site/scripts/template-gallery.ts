@@ -312,7 +312,8 @@ export function readerTemplateGallery(
         alternate: !acquiring && alternate(doc, target),
       });
     };
-    const index = switching || sample ? 0 : selected(set) * (biplane ? 2 : 1);
+    const stride = biplane ? 2 : 1;
+    const index = switching || sample ? 0 : selected(set) * stride;
     show(index);
     if (titles.length > 1)
       pager = mountPager(container, {

@@ -289,15 +289,29 @@
   content: '';
   width: 0.9rem;
   height: 0.9rem;
-  background:
-    linear-gradient(currentColor 0 0) 0 0 / 40% 2px,
-    linear-gradient(currentColor 0 0) 0 0 / 2px 40%,
-    linear-gradient(currentColor 0 0) 100% 0 / 40% 2px,
-    linear-gradient(currentColor 0 0) 100% 0 / 2px 40%,
-    linear-gradient(currentColor 0 0) 0 100% / 40% 2px,
-    linear-gradient(currentColor 0 0) 0 100% / 2px 40%,
-    linear-gradient(currentColor 0 0) 100% 100% / 40% 2px,
-    linear-gradient(currentColor 0 0) 100% 100% / 2px 40%;
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-position:
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-size:
+    40% 2px,
+    2px 40%,
+    40% 2px,
+    2px 40%,
+    40% 2px,
+    2px 40%,
+    40% 2px,
+    2px 40%;
   background-repeat: no-repeat;
 }
 .vf-figures button[data-open-fullscreen]:hover {
