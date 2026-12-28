@@ -148,7 +148,7 @@ if (root && slot && payload) {
         viewLinks: !!root.querySelector('[data-release-origin]'),
       });
       mountAtlasFullscreen(root);
-      root.removeAttribute('data-atlas-initial');
+      delete root.dataset.atlasInitial;
       for (const plate of root.querySelectorAll<HTMLElement>('.plate')) plate.classList.remove('loading-method');
       const from = params.getAll('fromview');
       if (!selected && from.length === 1 && !params.has('view')) {
@@ -173,7 +173,7 @@ if (root && slot && payload) {
         note.textContent = 'Showing the initial illustration. Reload to restore interactive controls.';
         slot.append(note);
       }
-      root.removeAttribute('data-atlas-initial');
+      delete root.dataset.atlasInitial;
     });
 }
 const frame = root?.querySelector('iframe');

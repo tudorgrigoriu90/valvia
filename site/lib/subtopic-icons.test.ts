@@ -93,7 +93,7 @@ describe('subtopic pictogram rollout (CH-147)', () => {
       for (const el of elements) {
         const attrs = allowed.get(el.localName);
         expect(attrs).toBeDefined();
-        if (el.localName !== 'g') expect(el.children.length).toBe(0);
+        if (el.localName !== 'g') expect(el.children).toHaveLength(0);
         for (const attr of Array.from(el.attributes)) {
           expect(attrs?.has(attr.name)).toBe(true);
           if (attr.name === 'd') expect(attr.value).toMatch(/^[MmZzLlHhVvCcSsQqTtAa0-9. ,+-]+$/);

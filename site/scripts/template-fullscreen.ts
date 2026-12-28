@@ -33,15 +33,16 @@ export function mountTemplateFullscreen(frame: HTMLIFrameElement, doc: Document,
   };
 
   const show = (section: HTMLElement, second = false) => {
-    active?.removeAttribute('data-tf-active');
+    if (active) delete active.dataset.tfActive;
     active = section;
-    section.setAttribute('data-tf-active', '');
+    section.dataset.tfActive = '';
     pane(section, second);
     win.scrollTo(0, 0);
     observer?.disconnect();
     observer = new ResizeObserver(fit);
     for (const child of section.children) {
-      if (!child.hasAttribute('data-tf-media')) observer.observe(child);
+      if (!('dataset' in child) || (child as HTMLElement | SVGElement).dataset.tfMedia === undefined)
+        observer.observe(child);
     }
     fit();
   };
@@ -53,10 +54,10 @@ export function mountTemplateFullscreen(frame: HTMLIFrameElement, doc: Document,
     exit = enterFullscreen(host, trigger, () => {
       observer?.disconnect();
       win.removeEventListener('resize', fit);
-      doc.body.removeAttribute('data-tf-fullscreen');
+      delete doc.body.dataset.tfFullscreen;
       for (const part of sections) {
-        part.removeAttribute('data-tf-active');
-        part.removeAttribute('data-tf-pane');
+        delete part.dataset.tfActive;
+        delete part.dataset.tfPane;
         part.style.removeProperty('--tf-available');
       }
       active = undefined;
@@ -77,7 +78,7 @@ export function mountTemplateFullscreen(frame: HTMLIFrameElement, doc: Document,
     );
     const heading = section.querySelector<HTMLElement>('.ig-section-head, .row');
     if (!heading || !media) continue;
-    media.setAttribute('data-tf-media', '');
+    media.dataset.tfMedia = '';
     const trigger = doc.createElement('button');
     trigger.type = 'button';
     trigger.dataset.openFullscreen = '';
@@ -92,13 +93,10 @@ export function mountTemplateFullscreen(frame: HTMLIFrameElement, doc: Document,
     heading.append(trigger);
     triggers.set(section, trigger);
 
-    const labels = media.querySelector('.detail')
-      ? ['Full view', 'Detail']
-      : code === 'M10'
-        ? ['A4C', 'A2C']
-        : media.querySelector('#map')
-          ? ['Strain curves', 'Segment map']
-          : undefined;
+    let labels: string[] | undefined;
+    if (media.querySelector('.detail')) labels = ['Full view', 'Detail'];
+    else if (code === 'M10') labels = ['A4C', 'A2C'];
+    else if (media.querySelector('#map')) labels = ['Strain curves', 'Segment map'];
     if (labels) {
       const row = doc.createElement('div');
       row.className = 'ig-tf-options';

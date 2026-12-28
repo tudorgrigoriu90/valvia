@@ -56,7 +56,7 @@ export function presentIllustrations(scope) {
 // The seven self-contained layouts can also open directly outside an iframe.
 // Run inside their own document so every later radio selection is covered.
 const template = globalThis.document?.body;
-if (template?.hasAttribute('data-atlas-initial')) {
+if (template?.dataset.atlasInitial !== undefined) {
   presentIllustrations(template);
-  template.removeAttribute('data-atlas-initial');
+  delete template.dataset.atlasInitial;
 }
