@@ -70,26 +70,42 @@ test('visible first-visit invitation does not obscure keyboard footer focus or s
   const invite = page.locator('[data-ins-invite]');
   await expect(invite).toBeVisible();
   const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
-  // Reproduce a browser that regards an obscured footer as already in view.
-  await link.evaluate((element) => {
-    window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
-    if (element instanceof HTMLElement) element.focus({ preventScroll: true });
-  });
-  await expect(link).toBeFocused();
-  const focusVisible = () =>
+  // Inline links can wrap differently with platform fonts. The center of a
+  // multi-line bounding box can be blank space. Check each actual line box,
+  // and report the geometry on failure so a genuine obstruction isn't masked.
+  const focusGeometry = () =>
     page.evaluate(() => {
       const el = document.activeElement;
-      if (!(el instanceof HTMLElement)) return false;
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-      return r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit);
+      if (!(el instanceof HTMLElement)) return { visible: false, rectangles: [] };
+      const rectangles = Array.from(el.getClientRects())
+        .filter((r) => r.width > 0 && r.height > 0)
+        .map((r) => {
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return {
+            top: r.top,
+            bottom: r.bottom,
+            hit: hit?.tagName,
+            visible: r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit),
+          };
+        });
+      return { visible: rectangles.length > 0 && rectangles.every((r) => r.visible), rectangles };
     });
-  await expect.poll(focusVisible).toBe(true);
-  await page.keyboard.press('Shift+Tab');
-  await expect.poll(focusVisible).toBe(true);
-  await page.keyboard.press('Tab');
-  await expect(link).toBeFocused();
-  await expect.poll(focusVisible).toBe(true);
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    // Reproduce a browser that regards an obscured footer as already in view.
+    await link.evaluate((element) => {
+      if (element instanceof HTMLElement) element.blur();
+      window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
+      if (element instanceof HTMLElement) element.focus({ preventScroll: true });
+    });
+    await expect(link).toBeFocused();
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+    await page.keyboard.press('Shift+Tab');
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+  }
   await expect(invite).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
   await page.setViewportSize({ width: 667, height: 375 });
