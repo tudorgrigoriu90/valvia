@@ -15,6 +15,30 @@ import type { SearchRequest, SearchResponse } from './search-worker';
 const MAX_RESULTS = 10;
 const SEARCH_TIMEOUT = 30_000;
 
+// Keep the full optional runtime off the initial load for fresh readers. A saved
+// choice or the settings page needs it immediately; an unconsented lookup does not.
+const insightsActive = document.documentElement.hasAttribute('data-insights');
+let insightsLoad: Promise<void> | undefined;
+function loadInsights(initialChoice: string | null = null) {
+  return (insightsLoad ??= import('./insights')
+    .then(({ startInsights }) => {
+      startInsights(initialChoice);
+    })
+    .catch(() => {
+      insightsLoad = undefined;
+    }));
+}
+if (insightsActive) {
+  if (document.querySelector('[data-ins-status]')) void loadInsights();
+  else
+    try {
+      const saved = localStorage.getItem('valvia.insights.choice');
+      if (saved !== null) void loadInsights(saved);
+    } catch {
+      // Unavailable storage cannot authorize analytics.
+    }
+}
+
 function renderItem(item: ResultItem): HTMLElement {
   const li = document.createElement('li');
   const link = document.createElement('a');
@@ -195,9 +219,21 @@ for (const form of document.querySelectorAll<SearchForm>('[data-search]')) {
   let lastLink: HTMLAnchorElement | null = null;
   let focusAfterMore = false;
 
+  // Before the optional runtime loads, remember only whether this exact lookup
+  // was submitted and completed. Never retain or replay its words or counters.
+  let lazyState = 0; // 0 inactive, 1 pending, 2 submitted, 3 results ready
+  const offerLazy = () => {
+    const ticket = latest;
+    lazyState = 0;
+    void loadInsights().then(() => {
+      if (ticket === latest) document.dispatchEvent(new Event('valvia:invite-search'));
+    });
+  };
   form.hidden = false;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (lazyState === 1) lazyState = 2;
+    else if (lazyState === 3) offerLazy();
   });
 
   const renderPage = (): void => {
@@ -234,6 +270,7 @@ for (const form of document.querySelectorAll<SearchForm>('[data-search]')) {
   };
 
   const failed = (): void => {
+    lazyState = 0;
     form.valviaSearch?.reset();
     worker.reset();
     // Finder results are independent; never imply that they represent the full general index.
@@ -316,8 +353,14 @@ for (const form of document.querySelectorAll<SearchForm>('[data-search]')) {
         renderPage();
         // Only a successful first page settles an explicit submission. Later pages share it.
         if (initial) {
-          if (finderFailed || algorithmFailed || input.value.trim() !== query) form.valviaSearch?.reset();
-          else form.valviaSearch?.ready(shown === 0);
+          if (finderFailed || algorithmFailed || input.value.trim() !== query) {
+            lazyState = 0;
+            form.valviaSearch?.reset();
+          } else {
+            form.valviaSearch?.ready(shown === 0);
+            if (lazyState === 2) offerLazy();
+            else if (lazyState === 1) lazyState = 3;
+          }
         }
       }
     } catch {
@@ -350,6 +393,7 @@ for (const form of document.querySelectorAll<SearchForm>('[data-search]')) {
     more.hidden = true;
     errorPanel.hidden = true;
     const query = input.value.trim();
+    lazyState = query && insightsActive && !form.valviaSearch && !composingSuggestion ? 1 : 0;
     if (compact && panel) panel.hidden = query === '';
     status.textContent = query === '' ? '' : 'Searching…';
     if (query === '') {

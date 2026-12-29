@@ -154,6 +154,8 @@ jobs:
         run: ./node_modules/.bin/playwright install --with-deps chromium
       - name: Test consent, wording, privacy and offline behaviour
         run: npm run test:e2e -- tests/e2e/insights.spec.ts tests/e2e/misses.spec.ts tests/e2e/privacy.spec.ts tests/e2e/pwa.spec.ts tests/e2e/search-ui.spec.ts
+      - name: Lighthouse budgets with active consent
+        run: npm run lighthouse
 
   deploy:
     name: Deploy to GitHub Pages
