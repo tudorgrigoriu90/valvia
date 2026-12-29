@@ -1,11 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+const active = process.env.VALVIA_INSIGHTS_MODE === 'active';
+const fixture =
+  active &&
+  process.env.VALVIA_INSIGHTS_ORIGIN === 'https://insights.invalid' &&
+  process.env.VALVIA_SITE === 'https://fixture.invalid';
+
 test('every footer links to a single privacy notice with stable anchors', async ({ page }) => {
   await page.goto('./');
-  if (process.env.VALVIA_INSIGHTS_MODE === 'active') {
-    await expect(page.locator('[data-ins-invite]')).toBeVisible();
+  if (active) {
     await expect(page.locator('link[rel=modulepreload][href*="/insights."]')).toHaveCount(1);
+    // Real-site configuration intentionally refuses localhost/WebDriver execution.
+    if (fixture) await expect(page.locator('[data-ins-invite]')).toBeVisible();
+    else await expect(page.locator('[data-ins-invite]')).toBeHidden();
   }
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
@@ -54,6 +62,32 @@ test('disabled release never loads beacons or accesses a choice', async ({ page,
   expect(external).toEqual([]);
   expect(await context.cookies()).toEqual([]);
 });
+test('compiled production analytics stays inactive in a local automated browser', async ({ page, context }) => {
+  test.skip(!active || fixture, 'Only the actual production configuration requires the origin and WebDriver guard');
+  const requests: string[] = [];
+  // Even a regression must not transmit real analytics during CI.
+  await context.route('https://counts.valvia-echo.se/**', async (route) => {
+    requests.push(route.request().url());
+    await route.abort();
+  });
+  const runtime = page.waitForResponse((response) => /\/_astro\/insights\.[\w-]+\.js$/.test(response.url()));
+  await page.goto('./');
+  expect((await runtime).ok()).toBe(true);
+  const invite = page.locator('[data-ins-invite]');
+  await expect(page.locator('html')).toHaveAttribute('data-insights-site', 'https://valvia-echo.se');
+  await expect(invite).toHaveCount(1);
+  const search = page.locator('#search-input');
+  await search.fill('ValviaSyntheticLocalGuardCheck');
+  await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  await page.waitForTimeout(2100);
+  await search.press('Enter');
+  await page.waitForTimeout(2100);
+  await expect(invite).toBeHidden();
+  await expect(page.locator('[data-ins-invite][data-mounted]')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+  expect(requests).toEqual([]);
+});
+
 test('privacy controls have accessible names and reflow at small sizes', async ({ page }) => {
   await page.goto('privacy/');
   await expect(page.getByRole('button', { name: 'Download for offline use' })).toBeVisible();
@@ -66,7 +100,7 @@ test('privacy controls have accessible names and reflow at small sizes', async (
 test('visible first-visit invitation does not obscure keyboard footer focus or short-screen navigation', async ({
   page,
 }) => {
-  test.skip(process.env.VALVIA_INSIGHTS_MODE !== 'active', 'Separate active consent fixture');
+  test.skip(!fixture, 'Visible invitation is verified only in the synthetic consent fixture');
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('./');
   const invite = page.locator('[data-ins-invite]');
