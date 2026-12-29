@@ -62,31 +62,34 @@ test('disabled release never loads beacons or accesses a choice', async ({ page,
   expect(external).toEqual([]);
   expect(await context.cookies()).toEqual([]);
 });
-test('compiled production analytics stays inactive in a local automated browser', async ({ page, context }) => {
-  test.skip(!active || fixture, 'Only the actual production configuration requires the origin and WebDriver guard');
-  const requests: string[] = [];
-  // Even a regression must not transmit real analytics during CI.
-  await context.route('https://counts.valvia-echo.se/**', async (route) => {
-    requests.push(route.request().url());
-    await route.abort();
+// The real collector is never exercised by the synthetic or disabled builds.
+if (active && !fixture) {
+  test('compiled production analytics stays inactive in a local automated browser', async ({ page, context }) => {
+    const requests: string[] = [];
+    // Even a regression must not transmit real analytics during CI.
+    await context.route('https://counts.valvia-echo.se/**', async (route) => {
+      requests.push(route.request().url());
+      await route.abort();
+    });
+    await page.clock.install();
+    const runtime = page.waitForResponse((response) => /\/_astro\/insights\.[\w-]+\.js$/.test(response.url()));
+    await page.goto('./');
+    expect((await runtime).ok()).toBe(true);
+    const invite = page.locator('[data-ins-invite]');
+    await expect(page.locator('html')).toHaveAttribute('data-insights-site', 'https://valvia-echo.se');
+    await expect(invite).toHaveCount(1);
+    const search = page.locator('#search-input');
+    await search.fill('ValviaSyntheticLocalGuardCheck');
+    await expect(page.locator('[data-search-status]')).toHaveText('No results');
+    await page.clock.runFor(2100);
+    await search.press('Enter');
+    await page.clock.runFor(2100);
+    await expect(invite).toBeHidden();
+    await expect(page.locator('[data-ins-invite][data-mounted]')).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+    expect(requests).toEqual([]);
   });
-  const runtime = page.waitForResponse((response) => /\/_astro\/insights\.[\w-]+\.js$/.test(response.url()));
-  await page.goto('./');
-  expect((await runtime).ok()).toBe(true);
-  const invite = page.locator('[data-ins-invite]');
-  await expect(page.locator('html')).toHaveAttribute('data-insights-site', 'https://valvia-echo.se');
-  await expect(invite).toHaveCount(1);
-  const search = page.locator('#search-input');
-  await search.fill('ValviaSyntheticLocalGuardCheck');
-  await expect(page.locator('[data-search-status]')).toHaveText('No results');
-  await page.waitForTimeout(2100);
-  await search.press('Enter');
-  await page.waitForTimeout(2100);
-  await expect(invite).toBeHidden();
-  await expect(page.locator('[data-ins-invite][data-mounted]')).toHaveCount(0);
-  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
-  expect(requests).toEqual([]);
-});
+}
 
 test('privacy controls have accessible names and reflow at small sizes', async ({ page }) => {
   await page.goto('privacy/');
@@ -97,56 +100,58 @@ test('privacy controls have accessible names and reflow at small sizes', async (
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
 
-test('visible first-visit invitation does not obscure keyboard footer focus or short-screen navigation', async ({
-  page,
-}) => {
-  test.skip(!fixture, 'Visible invitation is verified only in the synthetic consent fixture');
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('./');
-  const invite = page.locator('[data-ins-invite]');
-  await expect(invite).toBeVisible();
-  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
-  // Inline links can wrap differently with platform fonts. The center of a
-  // multi-line bounding box can be blank space. Check each actual line box,
-  // and report the geometry on failure so a genuine obstruction isn't masked.
-  const focusGeometry = () =>
-    page.evaluate(() => {
-      const el = document.activeElement;
-      if (!(el instanceof HTMLElement)) return { visible: false, rectangles: [] };
-      const rectangles = Array.from(el.getClientRects())
-        .filter((r) => r.width > 0 && r.height > 0)
-        .map((r) => {
-          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-          return {
-            top: r.top,
-            bottom: r.bottom,
-            hit: hit?.tagName,
-            visible: r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit),
-          };
-        });
-      return { visible: rectangles.length > 0 && rectangles.every((r) => r.visible), rectangles };
-    });
-  for (const width of [360, 320]) {
-    await page.setViewportSize({ width, height: 800 });
-    // Reproduce a browser that regards an obscured footer as already in view.
-    await link.evaluate((element) => {
-      if (element instanceof HTMLElement) element.blur();
-      window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
-      if (element instanceof HTMLElement) element.focus({ preventScroll: true });
-    });
-    await expect(link).toBeFocused();
-    await expect.poll(focusGeometry).toMatchObject({ visible: true });
-    await page.keyboard.press('Shift+Tab');
-    await expect.poll(focusGeometry).toMatchObject({ visible: true });
-    await page.keyboard.press('Tab');
-    await expect(link).toBeFocused();
-    await expect.poll(focusGeometry).toMatchObject({ visible: true });
-  }
-  await expect(invite).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
-  await page.setViewportSize({ width: 667, height: 375 });
-  await expect(invite).toHaveCSS('position', 'static');
-  await link.click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
-});
+// Only the reserved synthetic origin permits an automated browser to mount the invitation.
+if (fixture) {
+  test('visible first-visit invitation does not obscure keyboard footer focus or short-screen navigation', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('./');
+    const invite = page.locator('[data-ins-invite]');
+    await expect(invite).toBeVisible();
+    const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
+    // Inline links can wrap differently with platform fonts. The center of a
+    // multi-line bounding box can be blank space. Check each actual line box,
+    // and report the geometry on failure so a genuine obstruction isn't masked.
+    const focusGeometry = () =>
+      page.evaluate(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLElement)) return { visible: false, rectangles: [] };
+        const rectangles = Array.from(el.getClientRects())
+          .filter((r) => r.width > 0 && r.height > 0)
+          .map((r) => {
+            const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return {
+              top: r.top,
+              bottom: r.bottom,
+              hit: hit?.tagName,
+              visible: r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit),
+            };
+          });
+        return { visible: rectangles.length > 0 && rectangles.every((r) => r.visible), rectangles };
+      });
+    for (const width of [360, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      // Reproduce a browser that regards an obscured footer as already in view.
+      await link.evaluate((element) => {
+        if (element instanceof HTMLElement) element.blur();
+        window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
+        if (element instanceof HTMLElement) element.focus({ preventScroll: true });
+      });
+      await expect(link).toBeFocused();
+      await expect.poll(focusGeometry).toMatchObject({ visible: true });
+      await page.keyboard.press('Shift+Tab');
+      await expect.poll(focusGeometry).toMatchObject({ visible: true });
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await expect.poll(focusGeometry).toMatchObject({ visible: true });
+    }
+    await expect(invite).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+    await page.setViewportSize({ width: 667, height: 375 });
+    await expect(invite).toHaveCSS('position', 'static');
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+  });
+}
