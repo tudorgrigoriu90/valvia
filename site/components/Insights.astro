@@ -10,45 +10,34 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
 
 <aside class="ins-note" data-ins-invite hidden data-pagefind-ignore aria-labelledby="ins-invite-name">
   <div class="ins-top">
-    <strong id="ins-invite-name">Help us spot gaps in Valvia</strong>
+    <strong id="ins-invite-name">Help us improve Valvia</strong>
     <button class="ins-close" type="button" aria-label="Close statistics invitation" data-ins-close>
       ×
     </button>
   </div>
   <p>
-    May we count topics, searches with no results and guides opened to plan updates? These counts exclude your search
-    words.
+    Allow optional usage statistics to help us identify useful resources and gaps in our content. These counts exclude
+    your search words.
   </p>
+  {config.misses && <p>You can also share the exact words of future searches you submit that return no results.</p>}
   <p>
-    <strong>We’ll never sell your data.</strong> Only authorised Valvia staff see combined reports.
+    <strong>We’ll never sell your data.</strong> Please keep patient details out of searches.
+    <a href={settings}>Privacy &amp; settings</a>.
   </p>
-  {config.misses && (
-    <div class="ins-wording">
-      <input id="ins-share-words" type="checkbox" data-ins-share-misses autocomplete="off" />
-      <label for="ins-share-words">
-        Also share the exact words of future searches I submit that find nothing. Valvia editors can read them for up to
-        30 days to improve search and content. <strong>Never enter patient details.</strong>
-      </label>
-    </div>
-  )}
-  <details class="ins-detail">
-    <summary>Who processes this information?</summary>
-    <p>
-      {config.operator} uses {config.processor}. Your IP address is visible during delivery. Change your choice anytime
-      in Privacy &amp; settings.
-    </p>
-  </details>
-  <div class="ins-actions">
+  <div class:list={['ins-actions', { 'ins-three-choices': config.misses }]}>
+    {config.misses && (
+      <button type="button" data-ins-share-misses>
+        Statistics + search words
+      </button>
+    )}
     <button type="button" data-ins-allow>
-      Allow statistics
+      {config.misses ? 'Statistics only' : 'Allow statistics'}
     </button>
     <button type="button" data-ins-decline>
       No thanks
     </button>
   </div>
-  <p class="ins-detail">
-    Your choices last up to six months. <a href={settings}>How it works</a>
-  </p>
+  <p class="ins-detail">Change your choices any time. They last up to six months.</p>
 </aside>
 <aside class="container ins-note" data-ins-reminder data-pagefind-ignore hidden aria-labelledby="ins-remind-name">
   <strong id="ins-remind-name">Usage statistics are off</strong>
@@ -77,24 +66,6 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     line-height: 1.42;
     overflow-wrap: anywhere;
   }
-  .ins-wording {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    cursor: pointer;
-    margin-block: 0.65rem;
-    font-size: 0.9rem;
-  }
-  .search .ins-wording input[type='checkbox'] {
-    min-height: 0;
-    appearance: auto;
-    flex: 0 0 auto;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: 0.1rem 0 0;
-    padding: 0;
-    accent-color: var(--color-accent);
-  }
   .ins-note p {
     margin: 0 0 0.3rem;
   }
@@ -103,11 +74,6 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
   }
   .ins-actions button {
     flex: 1 1 7rem;
-  }
-  .ins-detail summary {
-    cursor: pointer;
-    color: var(--color-accent);
-    padding: 0.3rem 0 0.45rem;
   }
   .ins-detail {
     color: var(--color-text-muted);
@@ -119,6 +85,11 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     align-items: center;
     gap: 0.45rem;
     flex-wrap: wrap;
+  }
+  .ins-three-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
   }
   .ins-top {
     justify-content: space-between;

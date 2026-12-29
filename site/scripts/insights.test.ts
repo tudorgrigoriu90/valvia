@@ -110,3 +110,43 @@ it('attaches once, counts future actions, stops on withdrawal and checks restore
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
+
+it('offers one-tap combined consent while keeping counts-only and refusal independent', () => {
+  vi.useFakeTimers();
+  mockBrowser();
+  const send = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+  vi.stubGlobal('fetch', send);
+  vi.spyOn(performance, 'getEntriesByType').mockReturnValue([{ type: 'navigate' }] as unknown as PerformanceEntry[]);
+  sessionStorage.clear();
+  localStorage.clear();
+  Object.assign(document.documentElement.dataset, {
+    insights: 'https://insights.invalid',
+    insightsSite: 'https://fixture.invalid',
+    insightsRevision: revision,
+    insightsMisses: 'reviewed-v1',
+  });
+  document.body.innerHTML = `<form data-search><input type="search"/><div data-search-panel><p data-search-status></p></div></form>
+ <aside data-ins-invite hidden><button type="button" data-ins-close></button><button type="button" data-ins-decline></button><button type="button" data-ins-allow></button><button type="button" data-ins-share-misses></button></aside>
+ <aside data-ins-reminder hidden><button data-ins-dismiss></button></aside><span data-ins-message></span>`;
+  try {
+    startInsights();
+    const click = (key: string) => document.querySelector<HTMLButtonElement>('[data-ins-' + key + ']')?.click();
+    expect(readChoice(revision)).toBeNull();
+    expect(document.querySelector<HTMLButtonElement>('[data-ins-share-misses]')?.disabled).toBe(false);
+    click('share-misses');
+    expect(readChoice(revision)).toMatchObject({ allowed: true, misses: true });
+    click('allow');
+    expect(readChoice(revision)?.allowed).toBe(true);
+    expect(readChoice(revision)?.misses).not.toBe(true);
+    click('decline');
+    expect(readChoice(revision)?.allowed).toBe(false);
+    expect(readChoice(revision)?.misses).not.toBe(true);
+    expect(send).not.toHaveBeenCalled();
+    window.dispatchEvent(new PageTransitionEvent('pagehide'));
+  } finally {
+    delete document.documentElement.dataset.insightsMisses;
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});

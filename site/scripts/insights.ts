@@ -38,8 +38,8 @@ export function startInsights() {
   const wording =
     document.documentElement.dataset.insightsMisses === 'reviewed-v1' &&
     (fixture || (site === 'https://valvia-echo.se' && origin === 'https://counts.valvia-echo.se'));
-  const box = document.querySelector<HTMLInputElement>('[data-ins-share-misses]');
-  if (box) box.checked = false;
+  const combined = button('share-misses');
+  if (combined) combined.disabled = !wording;
   const allOff = button('stop-all');
   const wordsOn = button('miss-yes');
   const wordsOff = button('miss-no');
@@ -62,7 +62,6 @@ export function startInsights() {
   });
   function close() {
     generation++;
-    if (box) box.checked = false;
     if (invite?.contains(document.activeElement)) input?.focus({ preventScroll: true });
     if (invite) invite.hidden = true;
     if (reminder) reminder.hidden = true;
@@ -158,8 +157,11 @@ export function startInsights() {
   allOff?.addEventListener('click', () => {
     decide(false);
   });
+  combined?.addEventListener('click', () => {
+    if (wording && !combined.disabled) decide(true, false, true);
+  });
   button('allow')?.addEventListener('click', () => {
-    decide(true, false, box?.checked === true);
+    decide(true);
   });
   button('decline')?.addEventListener('click', () => {
     decide(false, true);

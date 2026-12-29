@@ -64,7 +64,9 @@ async function invite(page: Page) {
   await submit(page, first);
   const choice = page.locator('[data-ins-invite] [data-ins-share-misses]');
   await expect(choice).toBeVisible();
-  await expect(choice).not.toBeChecked();
+  await expect(choice).toHaveText('Statistics + search words');
+  await expect(page.locator('[data-ins-invite] input[type=checkbox]')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
   return choice;
 }
 
@@ -84,10 +86,9 @@ test('sharing words is separate from sharing counters', async ({ context, page, 
   await expect.poll(() => misses.length).toBe(1);
 });
 
-test('declining never shares a phrase even when the box was checked', async ({ page, context, baseURL }) => {
+test('declining never shares a phrase when the combined option is available', async ({ page, context, baseURL }) => {
   const { counts, misses } = await capture(context, baseURL);
-  const choice = await invite(page);
-  await choice.check();
+  await invite(page);
   await page.locator('[data-ins-decline]').click();
   await submit(page, gibberish);
   await expect(page.locator('[data-search-status]')).toHaveText('No results');
@@ -100,8 +101,7 @@ test('declining never shares a phrase even when the box was checked', async ({ p
 test('only future submitted zeroes send wording, once per lookup', async ({ page, context, baseURL }) => {
   const { counts, misses } = await capture(context, baseURL);
   const choice = await invite(page);
-  await choice.check();
-  await page.locator('[data-ins-allow]').click();
+  await choice.click();
   const version = await page.locator('html').getAttribute('data-insights-revision');
   expect(version).toMatch(/^v1-[0-9a-f]{20}$/);
   await submit(page, 'LAVI');
@@ -142,8 +142,7 @@ test('only future submitted zeroes send wording, once per lookup', async ({ page
 test('a failed index cannot contribute a miss', async ({ context, page, baseURL }) => {
   const { counts, misses } = await capture(context, baseURL);
   const choice = await invite(page);
-  await choice.check();
-  await page.locator('[data-ins-allow]').click();
+  await choice.click();
   await context.route('**/pagefind/**', (route) => route.abort());
   await page.reload();
   await submit(page, gibberish);
@@ -191,10 +190,9 @@ test('wording-only choice is independent, consent expires, and stop-all prevents
   expect(counts).toEqual([]);
 });
 
-test('closing the invitation with wording checked does not grant consent', async ({ context, page, baseURL }) => {
+test('closing the invitation without a selection does not grant consent', async ({ context, page, baseURL }) => {
   const { counts, misses } = await capture(context, baseURL);
-  const choice = await invite(page);
-  await choice.check();
+  await invite(page);
   await page.locator('[data-ins-close]').click();
   await submit(page, gibberish);
   await expect(page.locator('[data-search-status]')).toHaveText('No results');

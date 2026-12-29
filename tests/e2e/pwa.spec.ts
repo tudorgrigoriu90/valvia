@@ -175,3 +175,75 @@ test('removing the offline copy leaves separate preferences and unrelated caches
   expect(await page.evaluate(() => caches.keys())).toEqual(['valvia-other', 'valvia-offline:/other/:deadbeef0002']);
   expect(await page.evaluate(() => localStorage.getItem('valvia.society'))).toEqual('esc');
 });
+
+test('a warmed offline copy never inherits phrase consent or replays offline searches', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const origin = 'https://insights.invalid';
+  test.skip(
+    process.env.VALVIA_INSIGHTS_ORIGIN !== origin ||
+      process.env.VALVIA_SITE !== 'https://fixture.invalid' ||
+      process.env.VALVIA_INSIGHTS_MODE !== 'active' ||
+      process.env.VALVIA_INSIGHTS_MISSES !== 'reviewed-v1',
+    'Only the synthetic search wording fixture is eligible.',
+  );
+  expect(['localhost', '127.0.0.1']).toContain(new URL(baseURL ?? 'about:blank').hostname);
+  const words: string[] = [];
+  await context.route(origin + '/**', async (route) => {
+    const req = route.request();
+    expect([origin + '/v1/count', origin + '/v1/miss']).toContain(req.url());
+    if (req.method() === 'POST' && req.url() === origin + '/v1/miss') {
+      words.push((JSON.parse(req.postData() ?? '{}') as { query: string }).query);
+    }
+    await route.fulfill({
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': new URL(baseURL ?? 'about:blank').origin,
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'POST',
+      },
+    });
+  });
+  await downloadOffline(page);
+  await page.evaluate(() => {
+    localStorage.setItem(
+      'valvia.insights.choice',
+      JSON.stringify({ allowed: true, version: 'v1-00000000000000000000', expires: Date.now() + 86400000 }),
+    );
+  });
+  await page.goto('./');
+  expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+  async function submit(query: string) {
+    const input = page.locator('#search-input');
+    await input.fill(query);
+    await input.press('Enter');
+    await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  }
+  await submit('UnlistedSyntheticOldConsent');
+  expect(words).toEqual([]);
+
+  await page.goto('privacy/');
+  await page.locator('[data-ins-miss-yes]').click();
+  await page.goto('./');
+  await submit('UnlistedSyntheticOnline');
+  await expect.poll(() => words).toEqual(['UnlistedSyntheticOnline']);
+
+  await context.setOffline(true);
+  await expect(page.locator('[data-offline-indicator]')).toBeVisible();
+  await submit('UnlistedSyntheticOffline');
+  await context.setOffline(false);
+  await expect(page.locator('[data-offline-indicator]')).toBeHidden();
+  await submit('UnlistedSyntheticAfterReconnect');
+  await expect.poll(() => words).toEqual(['UnlistedSyntheticOnline', 'UnlistedSyntheticAfterReconnect']);
+
+  await page.goto('privacy/');
+  await page.locator('[data-ins-miss-no]').click();
+  await page.goto('./');
+  await submit('UnlistedSyntheticAfterWithdrawal');
+  expect(words).toEqual(['UnlistedSyntheticOnline', 'UnlistedSyntheticAfterReconnect']);
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain(
+    'UnlistedSyntheticOffline',
+  );
+});
