@@ -4,6 +4,7 @@ const VISIT = 'valvia.insights.seen';
 const LOCK = 'valvia.insights.notice';
 export interface Decision {
   allowed: boolean;
+  misses?: true;
   version: string;
   expires: number;
 }
@@ -34,7 +35,9 @@ export function readChoice(version: string, now = Date.now()): Decision | null |
       !('allowed' in parsed) ||
       !('version' in parsed) ||
       !('expires' in parsed) ||
-      Object.keys(parsed).length !== 3
+      ('misses' in parsed
+        ? parsed.misses !== true || Object.keys(parsed).length !== 4
+        : Object.keys(parsed).length !== 3)
     )
       return null;
     const { allowed, version: saved, expires } = parsed;
@@ -47,15 +50,27 @@ export function readChoice(version: string, now = Date.now()): Decision | null |
       expires > expiresAfterSixMonths(now)
     )
       return null;
-    if (allowed && saved !== version) return null;
-    return { allowed, version: saved, expires };
+    const share = 'misses' in parsed;
+    if ((allowed || share) && saved !== version) return null;
+    const result: Decision = { allowed, version: saved, expires };
+    if (share) result.misses = true;
+    return result;
   } catch {
     return;
   }
 }
 
-export function storeChoice(version: string, allowed: boolean, remind: boolean, now = Date.now()): boolean {
-  const record = { allowed, version, expires: expiresAfterSixMonths(now) };
+export function storeChoice(
+  version: string,
+  allowed: boolean,
+  remind: boolean,
+  now = Date.now(),
+  share = false,
+): boolean {
+  // Editing one permission must never extend the other.
+  const current = readChoice(version, now);
+  const record: Decision = { allowed, version, expires: current?.expires ?? expiresAfterSixMonths(now) };
+  if (share) record.misses = true;
   try {
     // Cancel an older display instruction before writing any new decision.
     localStorage.removeItem(REMINDER);
@@ -63,7 +78,7 @@ export function storeChoice(version: string, allowed: boolean, remind: boolean, 
     if (localStorage.getItem(CHOICE) !== JSON.stringify(record)) return false;
   } catch {
     // Failed withdrawal must not leave the old opt-in usable when removal works.
-    if (!allowed)
+    if (!allowed || !share)
       try {
         localStorage.removeItem(CHOICE);
       } catch {
@@ -71,7 +86,7 @@ export function storeChoice(version: string, allowed: boolean, remind: boolean, 
       }
     return false;
   }
-  if (remind && !allowed) {
+  if (remind && !allowed && !share) {
     try {
       localStorage.setItem(REMINDER, 'once');
     } catch {
@@ -84,7 +99,13 @@ export function storeChoice(version: string, allowed: boolean, remind: boolean, 
 export function pendingConfirmation(version: string, consume = false) {
   try {
     const current = readChoice(version);
-    if (!current || current.allowed || current.version !== version || localStorage.getItem(REMINDER) !== 'once')
+    if (
+      !current ||
+      current.allowed ||
+      current.misses ||
+      current.version !== version ||
+      localStorage.getItem(REMINDER) !== 'once'
+    )
       return false;
     if (consume) {
       localStorage.removeItem(REMINDER);

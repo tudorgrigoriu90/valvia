@@ -1,4 +1,5 @@
 import { CHOICE, createVisit, pendingConfirmation, readChoice, storeChoice } from './insights-choice';
+import { phraseTransport } from './insights-phrases';
 import { makeCounters } from './insights-counts';
 import { mountSearchInsights, resetSearchInsights, type LookupDetail, type ResultDetail } from './insights-search';
 
@@ -34,8 +35,24 @@ export function startInsights() {
     return !blocked && readChoice(version)?.allowed === true;
   }
   const counters = makeCounters(origin, version, allowed);
+  const wording =
+    document.documentElement.dataset.insightsMisses === 'reviewed-v1' &&
+    (fixture || (site === 'https://valvia-echo.se' && origin === 'https://counts.valvia-echo.se'));
+  const box = document.querySelector<HTMLInputElement>('[data-ins-share-misses]');
+  if (box) box.checked = false;
+  const allOff = button('stop-all');
+  const wordsOn = button('miss-yes');
+  const wordsOff = button('miss-no');
+  const wordsStatus = find('miss-status');
+  const grant = () => {
+    if (!wording || blocked || document.visibilityState !== 'visible' || !navigator.onLine) return;
+    const choice = readChoice(version);
+    return choice?.misses === true ? choice.expires : undefined;
+  };
+  const phrases = phraseTransport(origin, version, () => grant() !== undefined);
   function stop() {
     counters.clear();
+    phrases.clear();
     resetSearchInsights();
   }
   const visit = createVisit(() => {
@@ -45,13 +62,18 @@ export function startInsights() {
   });
   function close() {
     generation++;
+    if (box) box.checked = false;
     if (invite?.contains(document.activeElement)) input?.focus({ preventScroll: true });
     if (invite) invite.hidden = true;
     if (reminder) reminder.hidden = true;
   }
   function sync() {
     const choice = readChoice(version);
-    if (previous?.allowed && (!choice?.allowed || previous.expires !== choice.expires)) stop();
+    if (
+      previous &&
+      (previous.allowed !== choice?.allowed || previous.misses !== choice.misses || previous.expires !== choice.expires)
+    )
+      stop();
     previous = choice;
     if (choice || blocked || choice === undefined) close();
     window.clearTimeout(expiry);
@@ -59,9 +81,18 @@ export function startInsights() {
     if (!status || !yes || !no) return;
     const unavailable = choice === undefined;
     const on = !blocked && choice?.allowed === true;
+    if (wording && wordsStatus && wordsOn && wordsOff) {
+      const shared = !blocked && choice?.misses === true;
+      wordsOn.disabled = unavailable || shared;
+      wordsOff.disabled = unavailable || !shared;
+      wordsStatus.textContent = shared
+        ? 'Sharing unsuccessful search wording is on.'
+        : 'Sharing unsuccessful search wording is off.';
+    }
     yes.disabled = unavailable || on;
     no.disabled = unavailable;
     no.textContent = on ? 'Turn statistics off' : 'Keep statistics off';
+    if (allOff) allOff.disabled = unavailable || !(on || choice?.misses);
     status.textContent =
       unavailable || blocked
         ? 'Statistics are off here. We couldn’t verify your choice. Clear site data in your browser if you want to remove a previously saved choice.'
@@ -70,9 +101,9 @@ export function startInsights() {
             ? ' Saved until ' + new Date(choice.expires).toLocaleDateString('en-GB', { dateStyle: 'long' }) + '.'
             : '');
   }
-  function decide(allow: boolean, remind = false) {
+  function decide(allow: boolean, remind = false, share = false) {
     stop();
-    const saved = storeChoice(version, allow, remind);
+    const saved = storeChoice(version, allow, remind, Date.now(), wording && share);
     blocked = !saved;
     if (!saved) visit.off();
     visit.mark(true);
@@ -80,9 +111,8 @@ export function startInsights() {
     sync();
     announce(
       saved
-        ? allow
-          ? 'Statistics enabled for future actions.'
-          : 'Statistics are off.'
+        ? (allow ? 'Statistics enabled for future actions.' : 'Statistics are off.') +
+            (wording && share ? ' Sharing unsuccessful search wording is on.' : '')
         : 'Choice unavailable. Statistics are off on this page.',
     );
   }
@@ -112,14 +142,24 @@ export function startInsights() {
       },
     );
   }
+  const currentSharing = () => !blocked && readChoice(version)?.misses === true;
+  wordsOn?.addEventListener('click', () => {
+    decide(allowed(), false, true);
+  });
+  wordsOff?.addEventListener('click', () => {
+    decide(allowed());
+  });
   button('yes')?.addEventListener('click', () => {
-    decide(true);
+    decide(true, false, currentSharing());
   });
   button('no')?.addEventListener('click', () => {
+    decide(false, false, currentSharing());
+  });
+  allOff?.addEventListener('click', () => {
     decide(false);
   });
   button('allow')?.addEventListener('click', () => {
-    decide(true);
+    decide(true, false, box?.checked === true);
   });
   button('decline')?.addEventListener('click', () => {
     decide(false, true);
@@ -147,6 +187,7 @@ export function startInsights() {
   window.addEventListener('offline', stop);
   window.addEventListener('pagehide', () => {
     counters.flush();
+    phrases.clear();
     resetSearchInsights();
     visit.leave();
     window.clearTimeout(expiry);
@@ -159,8 +200,11 @@ export function startInsights() {
     }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') counters.flush();
-    else {
+    if (document.visibilityState === 'hidden') {
+      counters.flush();
+      phrases.clear();
+      if (wording) resetSearchInsights();
+    } else {
       sync();
       offerReminder();
     }
@@ -181,7 +225,7 @@ export function startInsights() {
   });
   visit.enter();
   sync();
-  mountSearchInsights(counters.permitted);
+  mountSearchInsights(counters.permitted, wording ? { grant, send: phrases.send } : undefined);
   if (document.visibilityState === 'visible') offerReminder();
   // Exclude restores, prerendering, background opens, and in-page rerenders.
   // Only the two broad content classes are exposed to the counter.

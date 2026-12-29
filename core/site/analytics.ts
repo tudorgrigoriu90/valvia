@@ -11,6 +11,7 @@ export interface InsightsConfig {
   site: string;
   origin: string;
   revision: string;
+  misses: boolean;
 }
 
 export function privacyContact(env: Env) {
@@ -55,6 +56,12 @@ export function analyticsConfig(env: Env): InsightsConfig | undefined {
   const site = origin(env, 'VALVIA_SITE');
   const receiver = origin(env, 'VALVIA_INSIGHTS_ORIGIN');
   if (receiver === site) throw new Error('Use a dedicated collector origin');
+  const wording = env.VALVIA_INSIGHTS_MISSES ?? 'off';
+  if (!['off', 'reviewed-v1'].includes(wording)) throw new Error('Review VALVIA_INSIGHTS_MISSES');
+  const misses = wording === 'reviewed-v1';
+  const production = site === 'https://valvia-echo.se' && receiver === 'https://counts.valvia-echo.se';
+  const synthetic = site === 'https://fixture.invalid' && receiver === 'https://insights.invalid';
+  if (misses && !production && !synthetic) throw new Error('Unapproved search wording origin pair');
   const version = required(env, 'VALVIA_INSIGHTS_REVISION');
   if (!/^[1-9]\d{0,7}$/.test(version) || (mode === 'active' && env.VALVIA_INSIGHTS_APPROVAL !== 'reviewed-v1'))
     throw new Error('Check the Insights revision and release approval');
@@ -62,10 +69,10 @@ export function analyticsConfig(env: Env): InsightsConfig | undefined {
   const revision =
     'v1-' +
     createHash('sha256')
-      .update(JSON.stringify([operator, processor, notice, site, receiver, contact, version]))
+      .update(JSON.stringify([operator, processor, notice, site, receiver, contact, version, wording]))
       .digest('hex')
       .slice(0, 20);
-  return { mode, operator, processor, contact, notice, site, origin: receiver, revision };
+  return { mode, operator, processor, contact, notice, site, origin: receiver, revision, misses };
 }
 
 export function contentSecurityPolicy(config: InsightsConfig | undefined): string {

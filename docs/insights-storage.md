@@ -34,10 +34,17 @@ Only the optional release starts this client. The visitor’s browser handles th
 
 | Operation | Trigger, duration and review |
 |---|---|
-| `valvia.insights.choice` in local storage | An explicit decision records a Boolean, a release-wide purpose and recipient version, and a fixed six-month expiry. Reads verify eligibility and synchronize settings. No rolling renewal. Invalid, missing or expired permission cannot enable counting. A changed purpose or recipient invalidates an allowance and preserves an existing refusal. Clearing site data removes the record. Check clock changes and the handling of expired physical keys before deployment. |
+| `valvia.insights.choice` in local storage | An explicit decision records a Boolean for counts, an optional affirmative `misses` flag for submitted search wording, a release-wide purpose and recipient version, and a fixed six-month expiry. Reads verify eligibility and synchronize settings. No rolling renewal. Invalid, missing or expired permission cannot enable counting. A changed purpose or recipient invalidates an allowance and preserves an existing refusal. Clearing site data removes the record. Check clock changes and the handling of expired physical keys before deployment. |
 | `valvia.insights.reminder` in local storage | An initial refusal can set one display flag. A subsequent eligible display consumes it. A new decision cancels the previous flag. A reminder requires a valid matching refusal and is never needed for clinical content or counting. Review this flag separately before enabling it in each market. |
 | `valvia.insights.seen` in session storage, plus same-origin communication | A Boolean suppresses repeated notices in one tab. A shared Web Lock and BroadcastChannel coordinate overlapping tabs. No session identifier or navigation log is required. Closing a tab normally ends its session, but browser restoration can preserve it. Missing coordination capabilities must fail conservatively. |
 | Measurement counters in page memory | Only after a valid opt-in, an eligible action on a visible online page increments a predefined marginal counter. Batches are short-lived and delivery is best effort. Withdrawal or going offline drops pending counts. No local or session storage of counts and no service worker replay. The operator must complete sensitivity, consent and receiver reviews before enabling statistics. |
+
+### Unsuccessful wording
+
+The optional wording transport has no browser storage, history, service-worker queue or replay. It reads the current
+main-search input for an eligible submission only. It never writes wording to the choice. Only a separate, current
+`misses: true` grant can enable this path. The earlier expiry is preserved when a choice is edited. The private
+inbox has its own 30-day maximum retention from the first UTC date and no downloadable report.
 
 ## Before publishing
 

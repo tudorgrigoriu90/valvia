@@ -16,14 +16,23 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     </button>
   </div>
   <p>
-    May we count topics, searches with no results and guides opened to plan updates? Your search words stay out of
-    Insights.
+    May we count topics, searches with no results and guides opened to plan updates? These counts exclude your search
+    words.
   </p>
   <p>
     <strong>We’ll never sell your data.</strong> Only authorised Valvia staff see combined reports.
   </p>
+  {config.misses && (
+    <div class="ins-wording">
+      <input id="ins-share-words" type="checkbox" data-ins-share-misses autocomplete="off" />
+      <label for="ins-share-words">
+        Also share the exact words of future searches I submit that find nothing. Valvia editors can read them for up to
+        30 days to improve search and content. <strong>Never enter patient details.</strong>
+      </label>
+    </div>
+  )}
   <details class="ins-detail">
-    <summary>Who processes the counts?</summary>
+    <summary>Who processes this information?</summary>
     <p>
       {config.operator} uses {config.processor}. Your IP address is visible during delivery. Change your choice anytime
       in Privacy &amp; settings.
@@ -38,7 +47,7 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     </button>
   </div>
   <p class="ins-detail">
-    Saved for six months. <a href={settings}>How it works</a>
+    Your choices last up to six months. <a href={settings}>How it works</a>
   </p>
 </aside>
 <aside class="container ins-note" data-ins-reminder data-pagefind-ignore hidden aria-labelledby="ins-remind-name">
@@ -67,6 +76,24 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     font-size: 0.93rem;
     line-height: 1.42;
     overflow-wrap: anywhere;
+  }
+  .ins-wording {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    margin-block: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .search .ins-wording input[type='checkbox'] {
+    min-height: 0;
+    appearance: auto;
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.1rem 0 0;
+    padding: 0;
+    accent-color: var(--color-accent);
   }
   .ins-note p {
     margin: 0 0 0.3rem;
