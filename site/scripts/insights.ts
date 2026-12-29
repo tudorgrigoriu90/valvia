@@ -64,6 +64,7 @@ export function startInsights(initialChoice: string | null | true = true) {
     generation++;
     if (invite?.contains(document.activeElement)) input?.focus({ preventScroll: true });
     if (invite) invite.hidden = true;
+    document.documentElement.removeAttribute('data-ins-invitation-visible');
     if (reminder) reminder.hidden = true;
   }
   function sync() {
@@ -128,16 +129,13 @@ export function startInsights(initialChoice: string | null | true = true) {
   }
   function offerInvitation() {
     if (!invite || blocked || readChoice(version) !== null) return;
-    const anchor = document.querySelector<HTMLElement>('[data-search-status]');
-    const panel = anchor?.closest<HTMLElement>('[data-search-panel]');
-    if (!anchor || !panel || panel.hidden) return;
     const trigger = generation;
     visit.claim(
-      () => generation === trigger && !blocked && readChoice(version) === null && !panel.hidden,
+      () => generation === trigger && !blocked && readChoice(version) === null,
       () => {
-        anchor.after(invite);
         invite.hidden = false;
-        announce('You can choose whether to share optional statistics after the search status.');
+        document.documentElement.setAttribute('data-ins-invitation-visible', '');
+        announce('Choose whether to allow optional analytics.');
       },
     );
   }
@@ -168,16 +166,22 @@ export function startInsights(initialChoice: string | null | true = true) {
   });
   button('close')?.addEventListener('click', close);
   button('dismiss')?.addEventListener('click', close);
-  input?.addEventListener('input', () => {
-    generation++;
-    invite.hidden = true;
+  // Some browser engines scroll focused controls into the viewport but ignore
+  // scroll-padding if they already appeared visible behind a fixed notice.
+  document.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || invite.hidden || invite.contains(target)) return;
+    window.requestAnimationFrame(() => {
+      if (invite.hidden || document.activeElement !== target || getComputedStyle(invite).position !== 'fixed') return;
+      const rect = target.getBoundingClientRect();
+      const overlay = invite.getBoundingClientRect();
+      if (rect.right < overlay.left || rect.left > overlay.right) return;
+      if (rect.bottom > overlay.top - 8 && rect.top < overlay.bottom) {
+        const offset = rect.height < overlay.top - 16 ? rect.bottom - overlay.top + 8 : rect.top - 8;
+        window.scrollBy({ top: offset, behavior: 'instant' });
+      }
+    });
   });
-  // Closing the search flyout also closes the invitation for this visit.
-  const flyout = document.querySelector<HTMLElement>('[data-search-panel]');
-  if (flyout)
-    new MutationObserver(() => {
-      if (flyout.hidden) invite.hidden = true;
-    }).observe(flyout, { attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('storage', (event) => {
     if (event.key !== CHOICE && event.key !== null) return;
     stop();
@@ -209,6 +213,7 @@ export function startInsights(initialChoice: string | null | true = true) {
     } else {
       sync();
       offerReminder();
+      offerInvitation();
     }
   });
   document.addEventListener('valvia:invite-search', () => {
@@ -228,7 +233,10 @@ export function startInsights(initialChoice: string | null | true = true) {
   visit.enter();
   sync();
   mountSearchInsights(counters.permitted, wording ? { grant, send: phrases.send } : undefined);
-  if (document.visibilityState === 'visible') offerReminder();
+  if (document.visibilityState === 'visible') {
+    offerReminder();
+    offerInvitation();
+  }
   // Exclude restores, prerendering, background opens, and in-page rerenders.
   // Only the two broad content classes are exposed to the counter.
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;

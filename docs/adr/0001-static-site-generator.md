@@ -8,7 +8,7 @@
 
 Valvia is a static, mobile-first reference site (backlog §2). The generator must:
 
-- ship almost no JavaScript by default (NFR-02: ≤ 50 KB gzipped JS per topic page, Lighthouse ≥ 95, LCP ≤ 1.5 s on 4G);
+- ship almost no JavaScript by default (NFR-02: ≤ 50 KiB gzipped JS per topic page (64 KiB only in approved active Insights builds), Lighthouse ≥ 95, LCP ≤ 1.5 s on 4G);
 - allow small interactive islands (society filter, adult/paediatric switch, citation popovers, prosthetic picker, search UI);
 - render from our own typed content model (YAML validated by JSON Schema, see ADR 0003) at build time;
 - produce plain static files for GitHub Pages (NFR-12 portability);

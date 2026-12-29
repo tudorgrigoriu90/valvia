@@ -68,6 +68,7 @@ function destinationOf(link: HTMLAnchorElement): ResultDetail['destination'] | u
 }
 
 const enabled = () => document.documentElement.dataset.insights !== undefined;
+const ZERO_SETTLE_MS = 2000;
 /** Called on choice changes, loss of connectivity, and when leaving the current document. */
 export function resetSearchInsights(): void {
   for (const form of document.querySelectorAll<SearchForm>('form[data-search]')) {
@@ -91,6 +92,10 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
     let grant: number | undefined;
     let original: string | undefined;
     let submitted = false;
+    let settleTimer: number | undefined;
+    const cancelSettle = () => {
+      window.clearTimeout(settleTimer);
+    };
     // The local callback is independent of analytics events. Never dispatch raw text.
     const finishMiss = (zero: boolean) => {
       const initial = grant;
@@ -108,6 +113,7 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
       }
     };
     const complete = (zero: boolean, count: boolean) => {
+      cancelSettle();
       finishMiss(zero);
       // Without aggregate permission emit only a constant invitation trigger. No topic matching, no count,
       // and the clicked destination cannot later be attributed to this search.
@@ -126,12 +132,14 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
     };
     form.valviaSearch = {
       begin() {
+        cancelSettle();
         grant = composing ? undefined : misses?.grant();
         original = grant === undefined ? undefined : input.value;
         submitted = false;
         state = 'pending';
       },
       reset() {
+        cancelSettle();
         grant = undefined;
         original = undefined;
         submitted = false;
@@ -142,8 +150,27 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
           grant = undefined;
           original = undefined;
         }
-        if (state === 'pending') state = zero ? 'empty' : 'matches';
-        else if (state === 'submitted' || state === 'invitation') {
+        if (state === 'pending') {
+          state = zero ? 'empty' : 'matches';
+          // A stable empty result is a completed search after two seconds, even
+          // without Enter. Changing input cancels; no failed result or pre-consent replay.
+          if (zero && (allowed() || grant !== undefined)) {
+            const count = allowed();
+            settleTimer = window.setTimeout(() => {
+              if (
+                state !== 'empty' ||
+                composing ||
+                document.visibilityState !== 'visible' ||
+                !navigator.onLine ||
+                count !== allowed()
+              )
+                return;
+              if (!count && (grant === undefined || grant !== misses?.grant())) return;
+              submitted = true;
+              complete(true, count);
+            }, ZERO_SETTLE_MS);
+          }
+        } else if (state === 'submitted' || state === 'invitation') {
           // A permission change during debounce or asynchronous loading invalidates the intent.
           const count = state === 'submitted';
           state = 'idle';
@@ -152,6 +179,7 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
       },
     };
     input.addEventListener('compositionstart', () => {
+      cancelSettle();
       composing = true;
       original = undefined;
       grant = undefined;

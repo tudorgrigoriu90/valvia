@@ -65,6 +65,9 @@ export function analyticsConfig(env: Env): InsightsConfig | undefined {
   const version = required(env, 'VALVIA_INSIGHTS_REVISION');
   if (!/^[1-9]\d{0,7}$/.test(version) || (mode === 'active' && env.VALVIA_INSIGHTS_APPROVAL !== 'reviewed-v1'))
     throw new Error('Check the Insights revision and release approval');
+  // Settled zero-result searches expand the previous explicitly submitted scope.
+  // Require a new consent revision so an earlier grant is never reused.
+  if (mode === 'active' && misses && Number(version) < 2) throw new Error('Review the new Insights consent revision');
   // One public version for the whole release. No browser or user input.
   const revision =
     'v1-' +

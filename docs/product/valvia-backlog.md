@@ -124,7 +124,7 @@ sequenceDiagram
 | ID | Requirement | Measure / acceptance |
 |---|---|---|
 | NFR-01 | Mobile rendering | Fully usable from 360 px width; tables readable without pinch-zoom; touch targets ≥ 44 px |
-| NFR-02 | Performance | LCP ≤ 1.5 s on mid-range Android over 4G; ≤ 50 KB gzipped JS per topic page; Lighthouse perf ≥ 95 (blocking in CI) |
+| NFR-02 | Performance | LCP ≤ 1.5 s on mid-range Android over 4G; ≤ 50 KiB gzipped JS per topic page (64 KiB only in approved active Insights builds); Lighthouse perf ≥ 95 (blocking in CI) |
 | NFR-03 | Offline | All published content and search usable offline after first visit; user prompted when new content is available |
 | NFR-04 | Running cost | No servers or paid databases in v1; infra cost = domain only; Claude usage capped by a monthly spending limit |
 | NFR-05 | Maintainability | Content changes need no code changes; readable schema errors; dependency updates automated; conventions in `CLAUDE.md`; one-command local setup |

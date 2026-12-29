@@ -67,10 +67,12 @@ describe('optional unsuccessful text', () => {
     VALVIA_SITE: 'https://valvia-echo.se',
     VALVIA_INSIGHTS_ORIGIN: 'https://counts.valvia-echo.se',
     VALVIA_INSIGHTS_MISSES: 'reviewed-v1',
+    VALVIA_INSIGHTS_REVISION: '2',
   };
   it('pins real and synthetic origins and changes the permission version', () => {
     const active = analyticsConfig(mode);
     expect(active?.misses).toBe(true);
+    expect(() => analyticsConfig({ ...mode, VALVIA_INSIGHTS_REVISION: '1' })).toThrow();
     expect(analyticsConfig({ ...mode, VALVIA_INSIGHTS_MISSES: 'off' })?.revision).not.toBe(active?.revision);
     expect(analyticsConfig({ ...mode, VALVIA_INSIGHTS_MODE: 'off' })).toBeUndefined();
     expect(() => analyticsConfig({ ...mode, VALVIA_INSIGHTS_ORIGIN: 'https://insights.valvia-echo.se' })).toThrow();

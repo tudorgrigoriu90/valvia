@@ -3,6 +3,10 @@ import { expect, test } from '@playwright/test';
 
 test('every footer links to a single privacy notice with stable anchors', async ({ page }) => {
   await page.goto('./');
+  if (process.env.VALVIA_INSIGHTS_MODE === 'active') {
+    await expect(page.locator('[data-ins-invite]')).toBeVisible();
+    await expect(page.locator('link[rel=modulepreload][href*="/insights."]')).toHaveCount(1);
+  }
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
   await expect(page.locator('#summary + p')).toContainText('never sell');
@@ -37,6 +41,7 @@ test('disabled release never loads beacons or accesses a choice', async ({ page,
     }
   });
   await page.goto('./');
+  await expect(page.locator('link[rel=modulepreload][href*="/insights."]')).toHaveCount(0);
   await page.locator('#search-input').fill('LAVI');
   await page.locator('#search-input').press('Enter');
   await expect(page.locator('[data-search-results] a').first()).toBeVisible();
@@ -56,4 +61,58 @@ test('privacy controls have accessible names and reflow at small sizes', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
+});
+
+test('visible first-visit invitation does not obscure keyboard footer focus or short-screen navigation', async ({
+  page,
+}) => {
+  test.skip(process.env.VALVIA_INSIGHTS_MODE !== 'active', 'Separate active consent fixture');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./');
+  const invite = page.locator('[data-ins-invite]');
+  await expect(invite).toBeVisible();
+  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
+  // Inline links can wrap differently with platform fonts. The center of a
+  // multi-line bounding box can be blank space. Check each actual line box,
+  // and report the geometry on failure so a genuine obstruction isn't masked.
+  const focusGeometry = () =>
+    page.evaluate(() => {
+      const el = document.activeElement;
+      if (!(el instanceof HTMLElement)) return { visible: false, rectangles: [] };
+      const rectangles = Array.from(el.getClientRects())
+        .filter((r) => r.width > 0 && r.height > 0)
+        .map((r) => {
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return {
+            top: r.top,
+            bottom: r.bottom,
+            hit: hit?.tagName,
+            visible: r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit),
+          };
+        });
+      return { visible: rectangles.length > 0 && rectangles.every((r) => r.visible), rectangles };
+    });
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    // Reproduce a browser that regards an obscured footer as already in view.
+    await link.evaluate((element) => {
+      if (element instanceof HTMLElement) element.blur();
+      window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
+      if (element instanceof HTMLElement) element.focus({ preventScroll: true });
+    });
+    await expect(link).toBeFocused();
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+    await page.keyboard.press('Shift+Tab');
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    await expect.poll(focusGeometry).toMatchObject({ visible: true });
+  }
+  await expect(invite).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(invite).toHaveCSS('position', 'static');
+  await link.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
 });

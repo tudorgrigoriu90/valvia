@@ -97,6 +97,7 @@ jobs:
         with:
           name: lighthouse
           path: .lighthouseci/
+          include-hidden-files: true
           retention-days: 14
 
       - name: Upload Playwright report
@@ -135,7 +136,7 @@ jobs:
       VALVIA_INSIGHTS_OPERATOR: Synthetic operator
       VALVIA_INSIGHTS_PROCESSOR: Synthetic processor
       VALVIA_INSIGHTS_NOTICE: Synthetic consent test. No real data is collected.
-      VALVIA_INSIGHTS_REVISION: '1'
+      VALVIA_INSIGHTS_REVISION: '2'
       VALVIA_INSIGHTS_APPROVAL: reviewed-v1
       VALVIA_PRIVACY_EMAIL: privacy@example.invalid
     steps:
@@ -156,6 +157,14 @@ jobs:
         run: npm run test:e2e -- tests/e2e/insights.spec.ts tests/e2e/misses.spec.ts tests/e2e/privacy.spec.ts tests/e2e/pwa.spec.ts tests/e2e/search-ui.spec.ts
       - name: Lighthouse budgets with active consent
         run: npm run lighthouse
+      - name: Upload active consent Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-insights-fixture
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
 
   deploy:
     name: Deploy to GitHub Pages
