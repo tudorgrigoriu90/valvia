@@ -20,8 +20,15 @@ env:
   # Repository variables override the defaults (e.g. VALVIA_BASE=/ once a custom domain is set, TS-08.2).
   VALVIA_SITE: ${{ vars.VALVIA_SITE || 'https://tudorgrigoriu90.github.io' }}
   VALVIA_BASE: ${{ vars.VALVIA_BASE || '/valvia/' }}
-  # Notice-only release. Keep statistics off in every build until the separate activation review.
-  VALVIA_INSIGHTS_MODE: 'off'
+  # Public settings only. PR and manual builds cannot activate the live hosts.
+  VALVIA_INSIGHTS_MODE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VALVIA_INSIGHTS_MODE || 'off' }}
+  VALVIA_INSIGHTS_MISSES: ${{ vars.VALVIA_INSIGHTS_MISSES || 'off' }}
+  VALVIA_INSIGHTS_ORIGIN: 'https://counts.valvia-echo.se'
+  VALVIA_INSIGHTS_OPERATOR: ${{ vars.VALVIA_INSIGHTS_OPERATOR }}
+  VALVIA_INSIGHTS_PROCESSOR: ${{ vars.VALVIA_INSIGHTS_PROCESSOR }}
+  VALVIA_INSIGHTS_NOTICE: ${{ vars.VALVIA_INSIGHTS_NOTICE }}
+  VALVIA_INSIGHTS_REVISION: ${{ vars.VALVIA_INSIGHTS_REVISION }}
+  VALVIA_INSIGHTS_APPROVAL: ${{ vars.VALVIA_INSIGHTS_APPROVAL }}
   VALVIA_PRIVACY_EMAIL: ${{ vars.VALVIA_PRIVACY_EMAIL }}
   # Optional e-mail fallback for "Report a problem" (TS-06.5.1); off unless set.
   VALVIA_CONTACT_EMAIL: ${{ vars.VALVIA_CONTACT_EMAIL }}
@@ -114,9 +121,43 @@ jobs:
         with:
           path: dist/
 
+  insights-fixture:
+    name: Verify Insights consent fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Separate local-only build with reserved addresses. Never upload to Pages.
+    env:
+      VALVIA_SITE: https://fixture.invalid
+      VALVIA_BASE: /
+      VALVIA_INSIGHTS_ORIGIN: https://insights.invalid
+      VALVIA_INSIGHTS_MODE: active
+      VALVIA_INSIGHTS_MISSES: reviewed-v1
+      VALVIA_INSIGHTS_OPERATOR: Synthetic operator
+      VALVIA_INSIGHTS_PROCESSOR: Synthetic processor
+      VALVIA_INSIGHTS_NOTICE: Synthetic consent test. No real data is collected.
+      VALVIA_INSIGHTS_REVISION: '1'
+      VALVIA_INSIGHTS_APPROVAL: reviewed-v1
+      VALVIA_PRIVACY_EMAIL: privacy@example.invalid
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build synthetic consent fixture
+        run: npm run build
+      - name: Install Playwright browser
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Test consent, wording, privacy and offline behaviour
+        run: npm run test:e2e -- tests/e2e/insights.spec.ts tests/e2e/misses.spec.ts tests/e2e/privacy.spec.ts tests/e2e/pwa.spec.ts
+
   deploy:
     name: Deploy to GitHub Pages
-    needs: verify
+    needs: [verify, insights-fixture]
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

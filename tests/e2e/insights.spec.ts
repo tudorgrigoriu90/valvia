@@ -42,7 +42,7 @@ test('one refusal, one distinct return and no further invitation', async ({ page
   await expect(invite).toBeHidden();
   await search(page);
   await expect(invite).toBeVisible();
-  await expect(invite.getByRole('button', { name: 'Allow statistics' })).toBeVisible();
+  await expect(invite.locator('[data-ins-allow]')).toBeVisible();
   expect(await saved(page)).toBeNull();
   await invite.getByRole('button', { name: 'No thanks' }).click();
   const first = await saved(page);
