@@ -3,6 +3,9 @@ import { expect, test } from '@playwright/test';
 
 test('every footer links to a single privacy notice with stable anchors', async ({ page }) => {
   await page.goto('./');
+  if (process.env.VALVIA_INSIGHTS_MODE === 'active') {
+    await expect(page.locator('[data-ins-invite]')).toBeVisible();
+  }
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
   await expect(page.locator('#summary + p')).toContainText('never sell');
@@ -56,4 +59,38 @@ test('privacy controls have accessible names and reflow at small sizes', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
+});
+
+test('visible first-visit invitation does not obscure keyboard footer focus or short-screen navigation', async ({
+  page,
+}) => {
+  test.skip(process.env.VALVIA_INSIGHTS_MODE !== 'active', 'Separate active consent fixture');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('./');
+  const invite = page.locator('[data-ins-invite]');
+  await expect(invite).toBeVisible();
+  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
+  await link.focus();
+  await expect(link).toBeFocused();
+  const focusVisible = () =>
+    page.evaluate(() => {
+      const el = document.activeElement;
+      if (!(el instanceof HTMLElement)) return false;
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return r.top >= 0 && r.bottom <= innerHeight && !!hit && el.contains(hit);
+    });
+  await expect.poll(focusVisible).toBe(true);
+  await page.keyboard.press('Shift+Tab');
+  await expect.poll(focusVisible).toBe(true);
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
+  await expect.poll(focusVisible).toBe(true);
+  await expect(invite).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(invite).toHaveCSS('position', 'static');
+  await link.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
 });

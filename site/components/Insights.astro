@@ -17,7 +17,7 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
   </div>
   <p>
     Allow limited analytics to help us improve Valvia: usage statistics
-    {config.misses && ' and the words of future searches that return no results'}.
+    {config.misses && ' and search words when No results stays unchanged for two seconds, even without Enter'}.
   </p>
   <p>
     <strong>We'll never sell your data.</strong> Please keep patient details out of searches.
@@ -66,13 +66,24 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     line-height: 1.42;
     overflow-wrap: anywhere;
   }
+  /* Reserve scroll space only while the nonmodal invitation is visible, so
+     the footer and focused controls can move above it without consent. */
+  html:has([data-ins-invite]:not([hidden])) {
+    --ins-invite-height: min(22rem, 55dvh);
+    --ins-invite-inset: max(0.75rem, env(safe-area-inset-bottom));
+    --ins-invite-clearance: calc(var(--ins-invite-height) + var(--ins-invite-inset) + 0.5rem);
+    scroll-padding-bottom: var(--ins-invite-clearance);
+  }
+  html:has([data-ins-invite]:not([hidden])) body {
+    padding-bottom: var(--ins-invite-clearance);
+  }
   [data-ins-invite] {
     position: fixed;
     z-index: 20;
     inset-inline: 0;
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    bottom: var(--ins-invite-inset, 0.75rem);
     width: min(44rem, calc(100% - 1.5rem));
-    max-height: calc(100dvh - 2rem);
+    max-height: var(--ins-invite-height, 55dvh);
     margin: 0 auto;
     overflow: auto;
     box-shadow: 0 4px 20px rgb(0 0 0 / 14%);
@@ -140,7 +151,24 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
       padding: 0.15rem 0.65rem 0.55rem;
     }
   }
+  @media (max-height: 420px) {
+    html:has([data-ins-invite]:not([hidden])) {
+      scroll-padding-bottom: 0;
+    }
+    html:has([data-ins-invite]:not([hidden])) body {
+      padding-bottom: 0;
+    }
+    [data-ins-invite] {
+      position: static;
+      max-height: none;
+      margin-block: 0.65rem;
+      box-shadow: none;
+    }
+  }
   @media print {
+    html:has([data-ins-invite]:not([hidden])) body {
+      padding-bottom: 0;
+    }
     .ins-note,
     .ins-actions {
       display: none !important;

@@ -153,7 +153,7 @@ export function mountSearchInsights(mayCount: () => boolean = () => true, misses
         if (state === 'pending') {
           state = zero ? 'empty' : 'matches';
           // A stable empty result is a completed search after two seconds, even
-          // without Enter. No partial input, failed result, or pre-consent replay.
+          // without Enter. Changing input cancels; no failed result or pre-consent replay.
           if (zero && (allowed() || grant !== undefined)) {
             const count = allowed();
             settleTimer = window.setTimeout(() => {
