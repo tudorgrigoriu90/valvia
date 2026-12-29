@@ -98,7 +98,9 @@ test('Q8 F3 F5: exact glossary, canonical section copy, exact document reuse', a
 
 test('F4: saved-only filter is explicit and bounded', async ({ page }) => {
   await page.goto(IE);
-  await page.locator('#other-indications [data-save-id]').click();
+  const save = page.locator('#other-indications [data-save-id]');
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
   await page.goto('whats-new/');
   await page.locator('[data-change-saved]').check();
   await expect(page.locator('[data-change-count]')).toContainText(/changes/);

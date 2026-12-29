@@ -34,6 +34,7 @@ test('U14: two saved model positions, reordered, cleared independently of histor
   for (const position of ['aortic', 'mitral']) {
     await page.goto(BASE_CATALOGUE + position + '/bioprosthetic/medtronic/mosaic/');
     await page.getByRole('button', { name: /^Save model:/ }).click();
+    await expect(page.getByRole('button', { name: /^Remove saved model:/ })).toHaveAttribute('aria-pressed', 'true');
   }
   await page.goto('saved/');
   const section = page.getByRole('region', { name: 'Saved references' });
@@ -56,6 +57,12 @@ test('U14: outdated saved section falls back to original topic', async ({ page }
     .first()
     .getByRole('button', { name: /^Save section:/ })
     .click();
+  await expect(
+    page
+      .locator('section.block')
+      .first()
+      .getByRole('button', { name: /^Remove saved section:/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
   await page.evaluate(() => {
     const list = JSON.parse(localStorage.getItem('valvia.saved') ?? '[]') as { id: string; anchor: string }[];
     if (list[0]) list[0].anchor = 'retired-anchor';
