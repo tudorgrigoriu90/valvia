@@ -39,10 +39,10 @@ test('one refusal, one distinct return and no further invitation', async ({ page
   const requests = await intercept(context);
   await page.goto('./');
   const invite = page.locator('[data-ins-invite]');
-  await expect(invite).toBeHidden();
-  await search(page);
   await expect(invite).toBeVisible();
-  await expect(invite.locator('[data-ins-allow]')).toBeVisible();
+  await expect(invite.getByRole('button', { name: 'Allow analytics' })).toBeVisible();
+  await expect(invite.locator('[data-ins-share-misses]')).toHaveCount(1);
+  await expect(invite.locator('[data-ins-allow]')).toHaveCount(0);
   expect(await saved(page)).toBeNull();
   await invite.getByRole('button', { name: 'No thanks' }).click();
   const first = await saved(page);
@@ -82,9 +82,8 @@ test('opt-in covers future actions, never sends text and stops on withdrawal in 
   context,
 }) => {
   const requests = await intercept(context);
-  await page.goto('./');
-  await search(page);
-  await page.locator('[data-ins-allow]').click();
+  await page.goto('privacy/');
+  await page.locator('[data-ins-yes]').click();
   expect(await saved(page)).toContain('"allowed":true');
   await page.goto('./');
   expect(requests).toEqual([]);
@@ -128,8 +127,9 @@ test('opt-in covers future actions, never sends text and stops on withdrawal in 
 test('closing never counts, prompts once per visit, expires without renewal', async ({ page, context }) => {
   const requests = await intercept(context);
   await page.goto('./');
-  await search(page, 'LVOT VTI');
+  await expect(page.locator('[data-ins-invite]')).toBeVisible();
   await page.locator('[data-ins-close]').click();
+  await search(page, 'LVOT VTI');
   await page.reload();
   await search(page);
   await expect(page.locator('[data-search-results] a').first()).toBeVisible();
@@ -171,10 +171,7 @@ test('storage unavailable or obsolete permission cannot authorise requests', asy
   expect(requests).toEqual([]);
 });
 
-test('fresh pages defer the Insights transport and a slow first lookup never replays text', async ({
-  page,
-  context,
-}) => {
+test('a slow first invitation never replays a search before consent', async ({ page, context }) => {
   const requests = await intercept(context);
   const loaded: string[] = [];
   let release!: () => void;
@@ -191,19 +188,14 @@ test('fresh pages defer the Insights transport and a slow first lookup never rep
     const invite = page.locator('[data-ins-invite]');
     const box = page.locator('#search-input');
     await expect(invite).toBeHidden();
-    expect(loaded).toEqual([]);
+    await expect.poll(() => loaded.length).toBeGreaterThan(0);
     await box.fill('SyntheticLazyInitialGap');
     await expect(page.locator('[data-search-status]')).toHaveText('No results');
-    expect(loaded).toEqual([]);
     await box.press('Enter');
-    await expect.poll(() => loaded.length).toBeGreaterThan(0);
-    // A changed generation while the module is downloading is not a submission.
     await box.fill('SyntheticLazyReplacementGap');
     await expect(page.locator('[data-search-status]')).toHaveText('No results');
     release();
     await expect(invite).toHaveAttribute('data-mounted', '');
-    await expect(invite).toBeHidden();
-    await box.press('Enter');
     await expect(invite).toBeVisible();
     expect(requests).toEqual([]);
     expect(await saved(page)).toBeNull();

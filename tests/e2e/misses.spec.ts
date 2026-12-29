@@ -61,10 +61,11 @@ async function submit(page: Page, query: string) {
 
 async function invite(page: Page) {
   await page.goto('./');
-  await submit(page, first);
   const choice = page.locator('[data-ins-invite] [data-ins-share-misses]');
   await expect(choice).toBeVisible();
-  await expect(choice).toHaveText('Statistics + search words');
+  await expect(choice).toHaveText('Allow analytics');
+  await expect(page.locator('[data-ins-invite] [data-ins-allow]')).toHaveCount(0);
+  await expect(page.locator('[data-ins-invite] .ins-actions button')).toHaveCount(2);
   await expect(page.locator('[data-ins-invite] input[type=checkbox]')).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
   return choice;
@@ -72,8 +73,9 @@ async function invite(page: Page) {
 
 test('sharing words is separate from sharing counters', async ({ context, page, baseURL }) => {
   const { counts, misses } = await capture(context, baseURL);
-  await invite(page);
-  await page.locator('[data-ins-allow]').click();
+  await page.goto('privacy/');
+  await page.locator('[data-ins-yes]').click();
+  await page.goto('./');
   await submit(page, gibberish);
   await expect.poll(() => counts.some((body) => body.includes('"zero"'))).toBe(true);
   expect(misses).toEqual([]);
@@ -199,4 +201,76 @@ test('closing the invitation without a selection does not grant consent', async 
   expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
   expect(counts).toEqual([]);
   expect(misses).toEqual([]);
+});
+
+test('cold deep links invite before search without stealing focus or sharing data', async ({
+  context,
+  page,
+  baseURL,
+}) => {
+  const { counts, misses } = await capture(context, baseURL);
+  await page.goto('measurement-atlas/mr-volume/');
+  const banner = page.locator('[data-ins-invite]');
+  await expect(banner).toBeVisible();
+  await expect(banner.getByRole('button', { name: 'Allow analytics' })).toBeVisible();
+  await expect(banner.getByRole('button', { name: 'No thanks' })).toBeVisible();
+  await expect(banner.getByRole('link', { name: 'Privacy & settings' })).toBeVisible();
+  expect(await banner.evaluate((element) => element.contains(document.activeElement))).toBe(false);
+  expect(await page.evaluate(() => localStorage.getItem('valvia.insights.choice'))).toBeNull();
+  expect(counts).toEqual([]);
+  expect(misses).toEqual([]);
+  await banner.getByRole('button', { name: 'Allow analytics' }).click();
+  const choice = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('valvia.insights.choice') ?? '{}') as unknown,
+  );
+  expect(choice).toMatchObject({ allowed: true, misses: true });
+  await expect(banner).toBeHidden();
+  expect(counts).toEqual([]);
+  expect(misses).toEqual([]);
+});
+
+test('settled zero results collect once without Enter; editing cancels prior result', async ({
+  context,
+  page,
+  baseURL,
+}) => {
+  const { counts, misses } = await capture(context, baseURL);
+  const choice = await invite(page);
+  await choice.click();
+  const box = page.locator('#search-input');
+  await box.fill('UnlistedSyntheticDraft');
+  await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  await box.fill('LAVI');
+  await expect(page.locator('[data-search-results] a').first()).toBeVisible();
+  await box.fill(gibberish);
+  await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  expect(misses).toEqual([]);
+  await expect.poll(() => misses.length).toBe(1);
+  expect(misses).toEqual([
+    { version: await page.locator('html').getAttribute('data-insights-revision'), query: gibberish },
+  ]);
+  await box.press('Enter');
+  await expect.poll(() => counts.filter((body) => body.includes('"zero"')).length).toBe(1);
+  expect(misses).toHaveLength(1);
+});
+
+test('accepting after a settled no-result lookup never replays it', async ({ context, page, baseURL }) => {
+  const { counts, misses } = await capture(context, baseURL);
+  const choice = await invite(page);
+  const box = page.locator('#search-input');
+  await box.fill(first);
+  await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  await page.waitForTimeout(2200);
+  expect(misses).toEqual([]);
+  expect(counts).toEqual([]);
+  await choice.click();
+  await page.waitForTimeout(2200);
+  expect(misses).toEqual([]);
+  expect(counts).toEqual([]);
+  await box.fill(gibberish);
+  await expect(page.locator('[data-search-status]')).toHaveText('No results');
+  await expect.poll(() => misses.length).toBe(1);
+  expect(misses).toEqual([
+    { version: await page.locator('html').getAttribute('data-insights-revision'), query: gibberish },
+  ]);
 });

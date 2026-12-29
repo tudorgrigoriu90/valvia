@@ -135,7 +135,7 @@ jobs:
       VALVIA_INSIGHTS_OPERATOR: Synthetic operator
       VALVIA_INSIGHTS_PROCESSOR: Synthetic processor
       VALVIA_INSIGHTS_NOTICE: Synthetic consent test. No real data is collected.
-      VALVIA_INSIGHTS_REVISION: '1'
+      VALVIA_INSIGHTS_REVISION: '2'
       VALVIA_INSIGHTS_APPROVAL: reviewed-v1
       VALVIA_PRIVACY_EMAIL: privacy@example.invalid
     steps:

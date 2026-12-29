@@ -3,6 +3,17 @@
  * Pages are served by the E2E static server under the production base path.
  */
 const base = `http://localhost:4323${process.env.VALVIA_BASE ?? '/valvia/'}`;
+// Owner-approved 2026-12-29: first-visit Insights invitation needs a small
+// extra script budget. Keep the 50 KiB cap for every other build and all
+// existing Lighthouse timing, score and layout thresholds unchanged.
+const activeInsights =
+  process.env.VALVIA_INSIGHTS_MODE === 'active' &&
+  process.env.VALVIA_INSIGHTS_APPROVAL === 'reviewed-v1' &&
+  process.env.VALVIA_INSIGHTS_MISSES === 'reviewed-v1' &&
+  Number(process.env.VALVIA_INSIGHTS_REVISION) >= 2 &&
+  process.env.VALVIA_ATLAS_PRIVATE_PREVIEW !== '1' &&
+  process.env.VALVIA_DRAFT_RELEASE_REHEARSAL !== '1' &&
+  process.env.VALVIA_DRAFT_RELEASE_CANDIDATE !== '1';
 module.exports = {
   ci: {
     collect: {
@@ -25,7 +36,7 @@ module.exports = {
         'categories:performance': ['error', { minScore: 0.95 }],
         'largest-contentful-paint': ['error', { maxNumericValue: 1500 }],
         'cumulative-layout-shift': ['error', { maxNumericValue: 0.1 }],
-        'resource-summary:script:size': ['error', { maxNumericValue: 51200 }],
+        'resource-summary:script:size': ['error', { maxNumericValue: activeInsights ? 65536 : 51200 }],
       },
     },
     upload: { target: 'filesystem', outputDir: '.lighthouseci' },

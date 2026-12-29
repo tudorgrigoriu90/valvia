@@ -128,16 +128,12 @@ export function startInsights(initialChoice: string | null | true = true) {
   }
   function offerInvitation() {
     if (!invite || blocked || readChoice(version) !== null) return;
-    const anchor = document.querySelector<HTMLElement>('[data-search-status]');
-    const panel = anchor?.closest<HTMLElement>('[data-search-panel]');
-    if (!anchor || !panel || panel.hidden) return;
     const trigger = generation;
     visit.claim(
-      () => generation === trigger && !blocked && readChoice(version) === null && !panel.hidden,
+      () => generation === trigger && !blocked && readChoice(version) === null,
       () => {
-        anchor.after(invite);
         invite.hidden = false;
-        announce('You can choose whether to share optional statistics after the search status.');
+        announce('Choose whether to allow optional analytics.');
       },
     );
   }
@@ -168,16 +164,6 @@ export function startInsights(initialChoice: string | null | true = true) {
   });
   button('close')?.addEventListener('click', close);
   button('dismiss')?.addEventListener('click', close);
-  input?.addEventListener('input', () => {
-    generation++;
-    invite.hidden = true;
-  });
-  // Closing the search flyout also closes the invitation for this visit.
-  const flyout = document.querySelector<HTMLElement>('[data-search-panel]');
-  if (flyout)
-    new MutationObserver(() => {
-      if (flyout.hidden) invite.hidden = true;
-    }).observe(flyout, { attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('storage', (event) => {
     if (event.key !== CHOICE && event.key !== null) return;
     stop();
@@ -209,6 +195,7 @@ export function startInsights(initialChoice: string | null | true = true) {
     } else {
       sync();
       offerReminder();
+      offerInvitation();
     }
   });
   document.addEventListener('valvia:invite-search', () => {
@@ -228,7 +215,10 @@ export function startInsights(initialChoice: string | null | true = true) {
   visit.enter();
   sync();
   mountSearchInsights(counters.permitted, wording ? { grant, send: phrases.send } : undefined);
-  if (document.visibilityState === 'visible') offerReminder();
+  if (document.visibilityState === 'visible') {
+    offerReminder();
+    offerInvitation();
+  }
   // Exclude restores, prerendering, background opens, and in-page rerenders.
   // Only the two broad content classes are exposed to the counter.
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;

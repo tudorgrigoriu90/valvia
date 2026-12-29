@@ -74,13 +74,14 @@ const email = privacyContact(process.env);
         <h2 id="miss-heading">Unsuccessful search words</h2>
         <p>
           If you opt in, Valvia automatically sends the exact words of future searches that return no results when you
-          press Enter or Search in the main search box. We use them to improve search and choose topics to add. This
-          choice is optional and separate from sharing counts. You can use Valvia with both choices off.
+          press Enter or Search in the main search box, or when a no-results search stays unchanged for two seconds. We
+          use them to improve search and choose topics to add. This choice is optional and separate from sharing counts.
+          You can use Valvia with both choices off.
         </p>
         <p>
           <strong>Never enter names, patient details or contact information.</strong> We skip some text that looks
-          personal, but these checks can miss details. We exclude searches that find results, unfinished typing and
-          search errors. We send no visitor identifier with the words.
+          personal, but these checks can miss details. We exclude searches that find results, changing input and search
+          errors. A pause while typing can still be counted as a search. We send no visitor identifier with the words.
         </p>
         <p>
           The private list shows the first wording and a count of repeats. Authorised Valvia editors can read a phrase

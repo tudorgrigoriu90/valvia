@@ -16,7 +16,7 @@
 
 Pull requests: the `verify` job attaches the built site as artifact `site-pr-N` (14 days). No hosted previews.
 
-CI also runs **Lighthouse budgets** ([`lighthouserc.cjs`](../lighthouserc.cjs), TS-05.2.1) on the home page and two leaf pages at mobile settings: performance score ≥ 0.95, LCP ≤ 1.5 s, CLS ≤ 0.1 and JavaScript ≤ 50 KB are all blocking. Run locally with `CHROME_PATH=/opt/pw-browsers/chromium npm run lighthouse` after a build.
+CI also runs **Lighthouse budgets** ([`lighthouserc.cjs`](../lighthouserc.cjs), TS-05.2.1) on the home page and two leaf pages at mobile settings: performance score ≥ 0.95, LCP ≤ 1.5 s, CLS ≤ 0.1 and JavaScript ≤ 50 KiB (64 KiB only in approved active Insights builds with the first-visit invitation) are all blocking. Run locally with `CHROME_PATH=/opt/pw-browsers/chromium npm run lighthouse` after a build.
 
 Planned: content path guard. When the `main` ruleset is set up (TS-01.3.5), allow `github-actions[bot]` to push (bypass list), or the content audit cannot record merged PRs.
 
