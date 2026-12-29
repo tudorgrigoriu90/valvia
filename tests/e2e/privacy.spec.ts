@@ -70,7 +70,11 @@ test('visible first-visit invitation does not obscure keyboard footer focus or s
   const invite = page.locator('[data-ins-invite]');
   await expect(invite).toBeVisible();
   const link = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' });
-  await link.focus();
+  // Reproduce a browser that regards an obscured footer as already in view.
+  await link.evaluate((element) => {
+    window.scrollBy({ top: element.getBoundingClientRect().bottom - innerHeight + 8, behavior: 'instant' });
+    if (element instanceof HTMLElement) element.focus({ preventScroll: true });
+  });
   await expect(link).toBeFocused();
   const focusVisible = () =>
     page.evaluate(() => {

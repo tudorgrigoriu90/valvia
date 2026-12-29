@@ -164,6 +164,22 @@ export function startInsights(initialChoice: string | null | true = true) {
   });
   button('close')?.addEventListener('click', close);
   button('dismiss')?.addEventListener('click', close);
+  // Some browser engines scroll focused controls into the viewport but ignore
+  // scroll-padding if they already appeared visible behind a fixed notice.
+  document.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || invite.hidden || invite.contains(target)) return;
+    window.requestAnimationFrame(() => {
+      if (invite.hidden || document.activeElement !== target || getComputedStyle(invite).position !== 'fixed') return;
+      const rect = target.getBoundingClientRect();
+      const overlay = invite.getBoundingClientRect();
+      if (rect.right < overlay.left || rect.left > overlay.right) return;
+      if (rect.bottom > overlay.top - 8 && rect.top < overlay.bottom) {
+        const offset = rect.height < overlay.top - 16 ? rect.bottom - overlay.top + 8 : rect.top - 8;
+        window.scrollBy({ top: offset, behavior: 'instant' });
+      }
+    });
+  });
   window.addEventListener('storage', (event) => {
     if (event.key !== CHOICE && event.key !== null) return;
     stop();
