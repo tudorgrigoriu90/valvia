@@ -15,24 +15,6 @@ import type { SearchRequest, SearchResponse } from './search-worker';
 const MAX_RESULTS = 10;
 const SEARCH_TIMEOUT = 30_000;
 
-// Keep the analytics module separate from the search engine. The invitation is
-// available on entry; the initial choice snapshot prevents retrospective counts.
-declare const __VALVIA_INSIGHTS_ACTIVE__: boolean;
-const compiledInsights = typeof __VALVIA_INSIGHTS_ACTIVE__ === 'undefined' || __VALVIA_INSIGHTS_ACTIVE__;
-if (compiledInsights && document.documentElement.hasAttribute('data-insights')) {
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem('valvia.insights.choice');
-  } catch {
-    // Unavailable storage cannot authorize analytics.
-  }
-  void import('./insights')
-    .then(({ startInsights }) => {
-      startInsights(saved);
-    })
-    .catch(() => undefined);
-}
-
 function renderItem(item: ResultItem): HTMLElement {
   const li = document.createElement('li');
   const link = document.createElement('a');

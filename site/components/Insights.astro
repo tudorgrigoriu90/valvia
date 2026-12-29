@@ -175,3 +175,24 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     }
   }
 </style>
+
+<script>
+  // The consent invitation should not wait for the full search engine or other
+  // deferred page scripts. The build prioritizes this tiny independent entry.
+  declare const __VALVIA_INSIGHTS_ACTIVE__: boolean;
+  if (__VALVIA_INSIGHTS_ACTIVE__ && document.documentElement.hasAttribute('data-insights')) {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('valvia.insights.choice');
+    } catch {
+      // Unavailable storage cannot authorize analytics.
+    }
+    void import('../scripts/insights')
+      .then(({ startInsights }) => {
+        const mount = () => startInsights(saved);
+        if (document.readyState === 'loading') document.addEventListener('readystatechange', mount, { once: true });
+        else mount();
+      })
+      .catch(() => undefined);
+  }
+</script>

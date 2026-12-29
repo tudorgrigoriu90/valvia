@@ -2,22 +2,39 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { withBase } from '../../core/site/base-path';
 
-/** Discover the optional module at HTML parse time, but leave execution and consent to the search entry. */
+/** Start the independent notice bootstrap as soon as the active page is parsed. */
 export function preloadInsights(root: string, base: string): number {
-  const chunks = readdirSync(join(root, '_astro')).filter((name) => /^insights\.[\w-]+\.js$/.test(name));
-  if (chunks.length !== 1 || !chunks[0]) throw new Error('Expected exactly one active Insights module');
-  const href = withBase(base, '_astro/' + chunks[0]);
-  const link = `<link rel="modulepreload" href="${href}">`;
+  const chunks = readdirSync(join(root, '_astro'));
+  function asset(pattern: RegExp) {
+    const matches = chunks.filter((name) => pattern.test(name));
+    if (matches.length !== 1 || !matches[0])
+      throw new Error('Expected exactly one active Insights asset: ' + pattern.source);
+    return withBase(base, '_astro/' + matches[0]);
+  }
+  const entry = asset(/^Insights\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/);
+  const dependencies = [
+    asset(/^insights\.[\w-]+\.js$/),
+    asset(/^base-path\.[\w-]+\.js$/),
+    asset(/^preload-helper\.[\w-]+\.js$/),
+  ];
+  const original = `<script type="module" src="${entry}"></script>`;
+  const prioritized = `<script type="module" async src="${entry}"></script>`;
+  const links = dependencies.map((href) => `<link rel="modulepreload" href="${href}">`).join('');
+  const csp = /<meta\s+http-equiv="Content-Security-Policy"[^>]*>/i;
   let count = 0;
   function walk(directory: string) {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) walk(path);
-      else if (entry.isFile() && entry.name.endsWith('.html')) {
+    for (const item of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, item.name);
+      if (item.isDirectory()) walk(path);
+      else if (item.isFile() && item.name.endsWith('.html')) {
         const html = readFileSync(path, 'utf8');
         if (!/<html\b[^>]*\bdata-insights="https:\/\//.test(html)) continue;
-        if (!html.includes('</head>')) throw new Error('Active Insights page has no head');
-        if (!html.includes(link)) writeFileSync(path, html.replace('</head>', link + '</head>'));
+        if (!csp.test(html) || html.split(original).length !== 2)
+          throw new Error('Missing unique active Insights entry');
+        writeFileSync(
+          path,
+          html.replace(original, '').replace(csp, (meta) => meta + links + prioritized),
+        );
         count++;
       }
     }

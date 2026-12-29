@@ -205,3 +205,31 @@ test('a slow first invitation never replays a search before consent', async ({ p
     release();
   }
 });
+
+test('first invitation is usable while the ordinary search engine is still loading', async ({ page, context }) => {
+  const requests = await intercept(context);
+  let release!: () => void;
+  const delayed = new Promise<void>((done) => {
+    release = done;
+  });
+  let waiting = false;
+  await context.route('**/_astro/Search.astro*.js', async (route) => {
+    waiting = true;
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await page.goto('./', { waitUntil: 'commit' });
+    await expect.poll(() => waiting).toBe(true);
+    const invite = page.locator('[data-ins-invite]');
+    await expect(invite).toBeVisible();
+    await invite.getByRole('button', { name: 'No thanks' }).click();
+    expect(requests).toEqual([]);
+    await expect(invite).toBeHidden();
+    release();
+    await expect(page.locator('#search-input')).toBeVisible();
+    expect(requests).toEqual([]);
+  } finally {
+    release();
+  }
+});
