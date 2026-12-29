@@ -90,6 +90,10 @@ test('a saved and copied local scope reopens the precise paediatric dataset', as
   const a = page.locator('#rims');
   await a.getByRole('radio', { name: 'Children' }).check();
   await a.getByRole('button', { name: /Save section:.*Paediatric/ }).click();
+  await expect(a.getByRole('button', { name: /Remove saved section:.*Paediatric/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await page.goto('saved/');
   await page.locator('[data-saved-links] a').filter({ hasText: 'Paediatric' }).click();
   await expect(page).toHaveURL(/\?section=rims&age=paediatric#rims$/);

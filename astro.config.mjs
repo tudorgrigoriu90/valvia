@@ -67,6 +67,12 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   vite: {
+    // Compile out all transport references in notice-only and private builds.
+    define: {
+      __VALVIA_INSIGHTS_ACTIVE__: JSON.stringify(
+        !privateAtlas && !releaseRehearsal && !releaseCandidate && process.env.VALVIA_INSIGHTS_MODE === 'active',
+      ),
+    },
     build: {
       assetsInlineLimit: 0,
     },

@@ -6,7 +6,7 @@ import { mountSearchInsights, resetSearchInsights, type LookupDetail, type Resul
 const find = (key: string) => document.querySelector<HTMLElement>('[data-ins-' + key + ']');
 const button = (key: string) => document.querySelector<HTMLButtonElement>('[data-ins-' + key + ']');
 
-export function startInsights() {
+export function startInsights(initialChoice: string | null | true = true) {
   const { insights: origin, insightsRevision: version = '', insightsSite: site } = document.documentElement.dataset;
   if (!origin || !version || !/^v1-[a-f0-9]{20}$/.test(version) || !site) return;
   const fixture =
@@ -232,7 +232,16 @@ export function startInsights() {
   // Exclude restores, prerendering, background opens, and in-page rerenders.
   // Only the two broad content classes are exposed to the counter.
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  let countOpen = initialChoice === true;
+  if (typeof initialChoice === 'string') {
+    try {
+      countOpen = localStorage.getItem(CHOICE) === initialChoice;
+    } catch {
+      countOpen = false;
+    }
+  }
   if (
+    countOpen &&
     navigation?.type === 'navigate' &&
     !('activationStart' in navigation && navigation.activationStart) &&
     counters.permitted()

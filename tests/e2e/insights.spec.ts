@@ -170,3 +170,46 @@ test('storage unavailable or obsolete permission cannot authorise requests', asy
   await expect(page.locator('[data-ins-invite]')).toBeHidden();
   expect(requests).toEqual([]);
 });
+
+test('fresh pages defer the Insights transport and a slow first lookup never replays text', async ({
+  page,
+  context,
+}) => {
+  const requests = await intercept(context);
+  const loaded: string[] = [];
+  let release!: () => void;
+  const delayed = new Promise<void>((done) => {
+    release = done;
+  });
+  await context.route('**/_astro/insights.*.js', async (route) => {
+    loaded.push(route.request().url());
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await page.goto('./');
+    const invite = page.locator('[data-ins-invite]');
+    const box = page.locator('#search-input');
+    await expect(invite).toBeHidden();
+    expect(loaded).toEqual([]);
+    await box.fill('SyntheticLazyInitialGap');
+    await expect(page.locator('[data-search-status]')).toHaveText('No results');
+    expect(loaded).toEqual([]);
+    await box.press('Enter');
+    await expect.poll(() => loaded.length).toBeGreaterThan(0);
+    // A changed generation while the module is downloading is not a submission.
+    await box.fill('SyntheticLazyReplacementGap');
+    await expect(page.locator('[data-search-status]')).toHaveText('No results');
+    release();
+    await expect(invite).toHaveAttribute('data-mounted', '');
+    await expect(invite).toBeHidden();
+    await box.press('Enter');
+    await expect(invite).toBeVisible();
+    expect(requests).toEqual([]);
+    expect(await saved(page)).toBeNull();
+    await invite.getByRole('button', { name: 'No thanks' }).click();
+    expect(requests).toEqual([]);
+  } finally {
+    release();
+  }
+});
