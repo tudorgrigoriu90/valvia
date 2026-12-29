@@ -32,10 +32,12 @@ test('results name the society and year of their sources, so two protocols are t
 test('says so when nothing matches and clears results when the box is emptied', async ({ page }) => {
   await page.goto('./');
   const box = page.getByRole('combobox', { name: 'Search' });
+  const status = page.locator('[data-search-status]');
   await box.fill('qwertyzz');
-  await expect(page.getByText('No results')).toBeVisible();
+  await expect(status).toHaveText('No results');
+  await expect(status).toBeVisible();
   await box.fill('');
-  await expect(page.getByText('No results')).toHaveCount(0);
+  await expect(status).toHaveText('');
 });
 
 test('pressing Enter does not reload the page', async ({ page }) => {
