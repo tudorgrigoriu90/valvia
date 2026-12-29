@@ -17,9 +17,13 @@ const SEARCH_TIMEOUT = 30_000;
 
 // Keep the full optional runtime off the initial load for fresh readers. A saved
 // choice or the settings page needs it immediately; an unconsented lookup does not.
-const insightsActive = document.documentElement.hasAttribute('data-insights');
+declare const __VALVIA_INSIGHTS_ACTIVE__: boolean;
+// The undefined fallback is only for the jsdom unit runner, which has no Astro build definition.
+const compiledInsights = typeof __VALVIA_INSIGHTS_ACTIVE__ === 'undefined' || __VALVIA_INSIGHTS_ACTIVE__;
+const insightsActive = compiledInsights && document.documentElement.hasAttribute('data-insights');
 let insightsLoad: Promise<void> | undefined;
 function loadInsights(initialChoice: string | null = null) {
+  if (!compiledInsights) return Promise.resolve();
   return (insightsLoad ??= import('./insights')
     .then(({ startInsights }) => {
       startInsights(initialChoice);
