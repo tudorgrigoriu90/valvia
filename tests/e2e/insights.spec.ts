@@ -184,7 +184,7 @@ test('a slow first invitation never replays a search before consent', async ({ p
     await route.continue();
   });
   try {
-    await page.goto('./');
+    await page.goto('./', { waitUntil: 'domcontentloaded' });
     const invite = page.locator('[data-ins-invite]');
     const box = page.locator('#search-input');
     await expect(invite).toBeHidden();

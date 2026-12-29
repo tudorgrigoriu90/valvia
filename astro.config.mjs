@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { MVP_LOCKED } from './core/site/mvp.ts';
 import { excludePrivateAssets } from './pipeline/build/private-exclusion.mjs';
+import { analyticsConfig } from './core/site/analytics.ts';
+import { preloadInsights } from './pipeline/build/preload-insights.ts';
 
 /**
  * Valvia site configuration (ADR 0001, ADR 0002).
@@ -54,6 +56,10 @@ export default defineConfig({
                 MVP_LOCKED,
               );
               logger.info(`Excluded ${String(removed.length)} private-only bundles before production indexing`);
+              if (analyticsConfig(process.env)?.mode === 'active') {
+                const count = preloadInsights(fileURLToPath(dir), base);
+                logger.info(`Preloaded optional Insights on ${String(count)} active pages`);
+              }
             },
           },
         },

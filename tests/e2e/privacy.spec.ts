@@ -5,6 +5,7 @@ test('every footer links to a single privacy notice with stable anchors', async 
   await page.goto('./');
   if (process.env.VALVIA_INSIGHTS_MODE === 'active') {
     await expect(page.locator('[data-ins-invite]')).toBeVisible();
+    await expect(page.locator('link[rel=modulepreload][href*="/insights."]')).toHaveCount(1);
   }
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy & settings' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy & settings' })).toBeVisible();
@@ -40,6 +41,7 @@ test('disabled release never loads beacons or accesses a choice', async ({ page,
     }
   });
   await page.goto('./');
+  await expect(page.locator('link[rel=modulepreload][href*="/insights."]')).toHaveCount(0);
   await page.locator('#search-input').fill('LAVI');
   await page.locator('#search-input').press('Enter');
   await expect(page.locator('[data-search-results] a').first()).toBeVisible();

@@ -68,14 +68,14 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
   }
   /* Reserve scroll space only while the nonmodal invitation is visible, so
      the footer and focused controls can move above it without consent. */
-  html:has([data-ins-invite]:not([hidden])) {
+  html[data-ins-invitation-visible] {
     --ins-invite-height: min(22rem, 55dvh);
     --ins-invite-inset: max(0.75rem, env(safe-area-inset-bottom));
     --ins-invite-clearance: calc(var(--ins-invite-height) + var(--ins-invite-inset) + 0.5rem);
     scroll-padding-bottom: var(--ins-invite-clearance);
   }
-  html:has([data-ins-invite]:not([hidden])) body {
-    padding-bottom: var(--ins-invite-clearance);
+  html[data-ins-invitation-visible] .site-footer {
+    padding-bottom: calc(var(--space-5) + var(--ins-invite-clearance));
   }
   [data-ins-invite] {
     position: fixed;
@@ -152,11 +152,11 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     }
   }
   @media (max-height: 420px) {
-    html:has([data-ins-invite]:not([hidden])) {
+    html[data-ins-invitation-visible] {
       scroll-padding-bottom: 0;
     }
-    html:has([data-ins-invite]:not([hidden])) body {
-      padding-bottom: 0;
+    html[data-ins-invitation-visible] .site-footer {
+      padding-bottom: var(--space-5);
     }
     [data-ins-invite] {
       position: static;
@@ -166,8 +166,8 @@ const settings = withBase(import.meta.env.BASE_URL, 'privacy/#analytics');
     }
   }
   @media print {
-    html:has([data-ins-invite]:not([hidden])) body {
-      padding-bottom: 0;
+    html[data-ins-invitation-visible] .site-footer {
+      padding-bottom: var(--space-5);
     }
     .ins-note,
     .ins-actions {

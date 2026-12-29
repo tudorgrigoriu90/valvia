@@ -64,6 +64,7 @@ export function startInsights(initialChoice: string | null | true = true) {
     generation++;
     if (invite?.contains(document.activeElement)) input?.focus({ preventScroll: true });
     if (invite) invite.hidden = true;
+    document.documentElement.removeAttribute('data-ins-invitation-visible');
     if (reminder) reminder.hidden = true;
   }
   function sync() {
@@ -133,6 +134,7 @@ export function startInsights(initialChoice: string | null | true = true) {
       () => generation === trigger && !blocked && readChoice(version) === null,
       () => {
         invite.hidden = false;
+        document.documentElement.setAttribute('data-ins-invitation-visible', '');
         announce('Choose whether to allow optional analytics.');
       },
     );
