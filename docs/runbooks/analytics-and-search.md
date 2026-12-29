@@ -24,7 +24,7 @@ Before switching on, record the operator, intended markets, approved concepts, a
 | `VALVIA_PRIVACY_EMAIL` | Confirmed mailbox for private requests. |
 | `VALVIA_INSIGHTS_MODE` | `off` by default. `active` enables the opt-in interface. `retired` keeps historical disclosures after shutdown. |
 | `VALVIA_INSIGHTS_OPERATOR`, `VALVIA_INSIGHTS_PROCESSOR` | Reviewed public operator name and the provider processing requests. |
-| `VALVIA_INSIGHTS_ORIGIN` | Dedicated HTTPS intake origin, distinct from the site and report host. Only `/v1/count` is used. |
+| `VALVIA_INSIGHTS_ORIGIN` | Dedicated HTTPS intake origin, distinct from the site and report host. The aggregate route is `/v1/count`. Optional search wording uses `/v1/miss` on the same host. |
 | `VALVIA_INSIGHTS_NOTICE` | Approved supplementary public text covering processing, recipients, legal bases, rights, complaints, transfers and retention. Keep under 1,800 characters. Insert no markup or secrets. |
 | `VALVIA_INSIGHTS_REVISION` | New positive integer on every material change, including wording, codebook, purpose or recipient. Never reuse an earlier revision, including after rollback. |
 | `VALVIA_INSIGHTS_APPROVAL` | Set to `reviewed-v1` only after separate documented approval. The value alone cannot enable anything. |
@@ -39,6 +39,22 @@ A successful completed global search can show an invitation inside the results. 
 
 A first-invitation refusal permits one informational notice. A session flag, a same-origin channel and a shared Web Lock group overlapping tabs. The first eligible new visible document with an unused flag can claim it under an exclusive lock. Mark it consumed at display. An overlapping tab, page restore or uncertain session suppresses the confirmation. Restored tabs may count as the original visit. Settings, a prior withdrawal, an unavailable API or disabled browser storage must never force a prompt. There is no enable action on the confirmation. Display and dismissal are never measured.
 
+### Optional unsuccessful search wording
+
+Set `VALVIA_INSIGHTS_MISSES=reviewed-v1` only for an approved active release or the synthetic fixture.
+Without it, the wording control and transport are disabled. Keep this setting in retired mode if historical
+wording disclosures are still needed. The production pair is `https://valvia-echo.se` and
+`https://counts.valvia-echo.se`. Never publish the localhost fixture. Use a new release revision. A prior
+grant for counts alone does not grant access to text. Either purpose can be withdrawn independently.
+
+After a separate opt-in, the first completed main-search submission with zero results in a given search
+generation can POST `{version, query}` to `/v1/miss`. Aggregate packets and DOM events exclude the phrase. Drop failed indexes,
+unsubmitted typing, stale results and obvious personal identifiers. Do not retain client payloads, body logs
+or error traces. The separate private inbox at `https://insights.valvia-echo.se/misses` contains raw text.
+Restrict it to named editors. Keep it out of backups and exports. Remove entries within 30 days of first receipt.
+Use the separate receiver gates and stop instructions in the private handoff. Confirm any additional providers
+and the actual data path before making a public statement. This release adds no Google Analytics scripts.
+
 ### What can be counted
 
 | Action | Code and boundary |
@@ -48,7 +64,7 @@ A first-invitation refusal permits one informational notice. A session flag, a s
 | First result | One `selected` marginal cell for `reference` or `atlas`. A separate service request contains no topic and no navigation trail. |
 | Content page | One `open` cell for a visible new Reference article or Atlas guide. Skip index listings without content, reloads, restores, iframes, prerender and hidden pages. |
 
-Search typing, the standalone Atlas filter, model suggestions, clinical values and answer choices are outside scope. The collector accepts only ten metric/code combinations. A packet contains exactly `version`, `metric`, `code` and an integer `count` from 1 through 20. Fetch uses no credentials, no referrer and no redirects. Normal delivery still exposes technical metadata. The browser does not attach user identifiers. A short in-memory batch flushes on a timer, a full cell, page exit or explicit result selection. There is no durable queue, retry or offline replay. Closing a tab, network failure or withdrawal can drop cells. Treat rates as directional estimates for the participating sample. Counts cannot identify a number of people or establish clinical outcomes.
+Search typing, the standalone Atlas filter, model suggestions, clinical values and answer choices are outside scope. The aggregate route accepts only ten metric/code combinations. A packet contains exactly `version`, `metric`, `code` and an integer `count` from 1 through 20. Fetch uses no credentials, no referrer and no redirects. Normal delivery still exposes technical metadata. The browser does not attach user identifiers. A short in-memory batch flushes on a timer, a full cell, page exit or explicit result selection. There is no durable queue, retry or offline replay. Closing a tab, network failure or withdrawal can drop cells. Treat rates as directional estimates for the participating sample. Counts cannot identify a number of people or establish clinical outcomes.
 
 ### Shutdown and recovery
 

@@ -17,10 +17,10 @@ const email = privacyContact(process.env);
     <h1>Privacy &amp; settings</h1>
     <h2 id="summary">Summary</h2>
     <p>
-      Valvia is free to use without an account. <strong>We’ll never sell your data.</strong> We don’t use Google
-      Analytics or track your activity across websites.{' '}
-      {!active && 'We currently have no on-site usage analytics enabled.'} Please don’t enter patient information in
-      searches, filters or feedback.
+      Valvia is free to use without an account. <strong>We’ll never sell your data.</strong> We do not give other
+      organisations your searches for their own use. We do not track you across websites.{' '}
+      {!active && 'We currently have no on-site usage analytics enabled.'} Please keep patient details and personal
+      information out of searches, filters and feedback.
     </p>
     <h2 id="analytics" tabindex="-1">
       Usage statistics
@@ -45,7 +45,8 @@ const email = privacyContact(process.env);
         <p>
           If you allow statistics, your browser sends predefined topic or page codes and counts of actions. These
           include completed searches, searches with no results, the first result selected and guides opened.
-          Unrecognised searches add to a general count. Your search words, answers and measurements are excluded.
+          Unrecognised searches add to a general count. These counters exclude your search words, answers and
+          measurements.
         </p>
         <p>
           We use combined reports to improve Valvia and understand how to reach echo teams. Only authorised Valvia team
@@ -57,21 +58,72 @@ const email = privacyContact(process.env);
           notice flag and a tab setting to avoid repeated prompts. Clearing site data removes them.
         </p>
         <p>
-          Turning statistics off stops future counting and clears unsent counts. Totals already received contain no
-          visitor identifier that would let us separate your contribution. They expire according to the retention period
-          below.
+          Turning statistics off stops future counting and clears unsent counts. The totals already received have no
+          visitor identifier that would let us separate your contribution. They expire as described below.
+          {config.misses && ' You can control unsuccessful search wording separately below.'}
         </p>
       </>
     ) : (
-      <p>Usage statistics are off. No action is needed to read references, search or use the Atlas.</p>
+      <p>
+        Usage statistics are off. Valvia is not collecting unsuccessful search words. No action is needed to read
+        references, search or use the Atlas.
+      </p>
+    )}
+    {active && config.misses && (
+      <section id="unsuccessful-searches" aria-labelledby="miss-heading" data-pagefind-ignore>
+        <h2 id="miss-heading">Unsuccessful search words</h2>
+        <p>
+          If you opt in, Valvia automatically sends the exact words of future searches that return no results when you
+          press Enter or Search in the main search box. We use them to improve search and choose topics to add. This
+          choice is optional and separate from sharing counts. You can use Valvia with both choices off.
+        </p>
+        <p>
+          <strong>Never enter names, patient details or contact information.</strong> We skip some text that looks
+          personal, but these checks can miss details. We exclude searches that find results, unfinished typing and
+          search errors. We send no visitor identifier with the words.
+        </p>
+        <p>
+          The private list shows the first wording and a count of repeats. Authorised Valvia editors can read a phrase
+          even if it occurs only once. We remove entries when reviewed or within 30 days of first receipt. Repeats do
+          not extend that time. We do not attach your IP address to an entry, include the words in report downloads or
+          send them to advertisers.
+        </p>
+        <div class="privacy-panel">
+          <p data-ins-miss-status role="status">
+            Sharing unsuccessful search wording is off by default.
+          </p>
+          <div class="ins-actions">
+            <button type="button" data-ins-miss-yes disabled>
+              Share unsuccessful search words
+            </button>
+            <button type="button" data-ins-miss-no disabled>
+              Stop sharing search words
+            </button>
+            <button type="button" data-ins-stop-all disabled>
+              Turn off both choices
+            </button>
+          </div>
+        </div>
+        <p>
+          Both choices expire together within six months in this browser. You can withdraw either choice here at any
+          time. Stopping sharing prevents future submissions. It cannot recall words already received. To request
+          removal, <a href="#privacy-contact">contact us privately</a> without repeating patient details.
+        </p>
+      </section>
+    )}
+    {config?.mode === 'retired' && config.misses && (
+      <p>
+        Sharing unsuccessful search words is off. Previously shared phrases and repeat counts remain accessible only to
+        authorised Valvia editors until removed or for up to 30 days from first receipt.
+      </p>
     )}
     {config && (
       <>
-        <h3>Who handles statistics</h3>
+        <h3>Who handles Insights</h3>
         <p>
           {config.operator} is responsible for Insights. {config.processor} {active ? 'processes' : 'processed'}{' '}
           requests at {config.origin}. Network delivery exposes technical information such as IP addresses and browser
-          headers. Weekly totals are kept for up to 12 months. Small groups are withheld from reports.
+          headers. Weekly totals are kept for up to 12 months. Small groups are withheld from aggregate reports.
         </p>
         <p>{config.notice}</p>
       </>

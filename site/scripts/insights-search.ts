@@ -75,13 +75,31 @@ export function resetSearchInsights(): void {
   }
 }
 
-export function mountSearchInsights(mayCount: () => boolean = () => true): void {
+interface MissConsent {
+  // A local expiry guard ties the current search to the same grant, never to a user.
+  grant: () => number | undefined;
+  send: (value: string) => Promise<void>;
+}
+
+export function mountSearchInsights(mayCount: () => boolean = () => true, misses?: MissConsent): void {
   if (!enabled()) return;
   for (const form of document.querySelectorAll<SearchForm>('form[data-search]')) {
     const input = form.querySelector<HTMLInputElement>('input[type=search]');
     if (!input || form.valviaSearch) continue;
     let state: 'idle' | 'pending' | 'submitted' | 'invitation' | 'matches' | 'empty' | 'complete' = 'idle';
     let composing = false;
+    let grant: number | undefined;
+    let original: string | undefined;
+    let submitted = false;
+    // The local callback is independent of analytics events. Never dispatch raw text.
+    const finishMiss = (zero: boolean) => {
+      const initial = grant;
+      const sameInput = original === input.value;
+      grant = undefined;
+      original = undefined;
+      if (!zero || !sameInput || !submitted || composing || initial === undefined || !misses) return;
+      if (initial === misses.grant()) void misses.send(input.value.trim());
+    };
     const allowed = () => {
       try {
         return mayCount();
@@ -90,7 +108,8 @@ export function mountSearchInsights(mayCount: () => boolean = () => true): void 
       }
     };
     const complete = (zero: boolean, count: boolean) => {
-      // Before opt-in emit only a constant invitation trigger. No topic matching, no count,
+      finishMiss(zero);
+      // Without aggregate permission emit only a constant invitation trigger. No topic matching, no count,
       // and the clicked destination cannot later be attributed to this search.
       state = count && !zero ? 'complete' : 'idle';
       if (!count) {
@@ -107,12 +126,22 @@ export function mountSearchInsights(mayCount: () => boolean = () => true): void 
     };
     form.valviaSearch = {
       begin() {
+        grant = composing ? undefined : misses?.grant();
+        original = grant === undefined ? undefined : input.value;
+        submitted = false;
         state = 'pending';
       },
       reset() {
+        grant = undefined;
+        original = undefined;
+        submitted = false;
         state = 'idle';
       },
       ready(zero) {
+        if (!zero) {
+          grant = undefined;
+          original = undefined;
+        }
         if (state === 'pending') state = zero ? 'empty' : 'matches';
         else if (state === 'submitted' || state === 'invitation') {
           // A permission change during debounce or asynchronous loading invalidates the intent.
@@ -124,11 +153,17 @@ export function mountSearchInsights(mayCount: () => boolean = () => true): void 
     };
     input.addEventListener('compositionstart', () => {
       composing = true;
+      original = undefined;
+      grant = undefined;
     });
     input.addEventListener('compositionend', () => {
       composing = false;
     });
-    form.addEventListener('submit', commit);
+    form.addEventListener('submit', () => {
+      if (composing || state === 'idle' || !input.value.trim()) return;
+      submitted = true;
+      commit();
+    });
     const select = (event: MouseEvent) => {
       if (!enabled() || composing || !(event.target instanceof Element)) return;
       if (state !== 'matches' && state !== 'complete') return;
