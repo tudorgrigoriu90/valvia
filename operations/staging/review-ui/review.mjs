@@ -46,9 +46,9 @@ if (banner) {
     selected = null;
   async function getState() {
     const response = await fetch('/_review/current', { cache: 'no-store' });
-    if (!response.ok) throw Error('Review session unavailable');
+    if (!response.ok) throw new Error('Review session unavailable');
     state = await response.json();
-    if (state.candidate !== banner.dataset.valviaStage) throw Error('Candidate changed; reload before reviewing');
+    if (state.candidate !== banner.dataset.valviaStage) throw new Error('Candidate changed; reload before reviewing');
     info.textContent =
       'Synthetic only · ' +
       state.candidate +

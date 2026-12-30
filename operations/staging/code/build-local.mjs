@@ -4,6 +4,14 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {
+  repoRoot,
+  fixtureRoot,
+  node22 as pinnedNode,
+  npmCache as pinnedCache,
+  compareCanonical,
+  inside,
+} from './local-paths.mjs';
 import { inspectStage } from './inspect-stage.mjs';
 import { fileManifest } from './manifest.mjs';
 import { digest } from './release.mjs';
@@ -13,7 +21,7 @@ export const stageSite = 'https://staging.valvia-echo.se';
 const embedded = /^atlas-assets\/(?:M01|M05|M06|M08|M09|M10|S13)\.html$/;
 const candidatePattern = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$/;
 const fail = (msg) => {
-  throw Error(msg);
+  throw new Error(msg);
 };
 
 export function replaceExactly(input, old, updated) {
@@ -33,7 +41,7 @@ function edit(root, path, transform) {
 function replaceSection(text, before, after, replacement) {
   const start = text.indexOf(before),
     end = text.indexOf(after, start + before.length);
-  if (start < 0 || end < 0 || text.indexOf(before, start + before.length) !== -1)
+  if (start < 0 || end < 0 || text.includes(before, start + before.length))
     fail('Could not isolate staging-only section');
   return text.slice(0, start) + replacement + text.slice(end);
 }
@@ -90,7 +98,7 @@ function paths(root, relative = '') {
       if (!entry.isFile()) fail('Nonregular staged file: ' + rel);
       return [rel];
     })
-    .sort();
+    .sort(compareCanonical);
 }
 
 export function wrapStage(source, output, candidate) {
@@ -98,7 +106,7 @@ export function wrapStage(source, output, candidate) {
     !candidatePattern.test(candidate) ||
     existsSync(output) ||
     resolve(source) === resolve(output) ||
-    resolve(output).startsWith(resolve(source) + '/')
+    inside(source, output)
   )
     fail('Invalid fresh staging destination or ID');
   // Validate source before copying, reject linked/ambiguous entries.
@@ -155,22 +163,25 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
   repo = resolve(repo);
   root = resolve(root);
   node22 = resolve(node22);
-  if (existsSync(root) || root.startsWith(repo + '/') || root === repo)
+  if (existsSync(root) || inside(repo, root) || root === repo)
     fail('Use a new sibling directory outside the source checkout');
   if (!candidatePattern.test(candidate)) fail('Invalid candidate ID');
-  const revision = execFileSync('git', ['rev-parse', 'main'], { cwd: repo, encoding: 'utf8' }).trim();
+  const revision = execFileSync('/usr/bin/git', ['rev-parse', 'main'], { cwd: repo, encoding: 'utf8' }).trim();
   if (revision !== baseline) fail('Baseline moved; re-review adapter assumptions');
   if (execFileSync(node22, ['--version'], { encoding: 'utf8' }).trim() !== 'v22.23.4')
     fail('Expected pinned site Node 22.23.4');
   mkdirSync(root, { mode: 0o700 });
   const checkout = join(root, 'build-source'),
     stage = join(root, 'staging-only');
-  run('git', ['clone', '--no-hardlinks', '--local', '--branch', 'main', repo, checkout], root, process.env);
-  if (execFileSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim() !== revision)
+  run('/usr/bin/git', ['clone', '--no-hardlinks', '--local', '--branch', 'main', repo, checkout], root, {
+    PATH: '/usr/bin:/bin',
+    HOME: root,
+  });
+  if (execFileSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim() !== revision)
     fail('Wrong source checkout');
   // Never inherit a collection origin, secret or deployment configuration.
   const env = {
-    PATH: dirname(node22) + ':' + process.env.PATH,
+    PATH: '/usr/bin:/bin',
     HOME: join(root, 'home'),
     LANG: 'C.UTF-8',
     TZ: 'UTC',
@@ -182,7 +193,8 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
   };
   mkdirSync(env.HOME, { mode: 0o700 });
   // Offline only: the caller prepopulates the cache via an authorised npm ci.
-  run('npm', ['ci', '--offline', '--ignore-scripts', '--cache', resolve(npmCache)], checkout, env);
+  const npmCli = join(dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js');
+  run(node22, [npmCli, 'ci', '--offline', '--ignore-scripts', '--cache', resolve(npmCache)], checkout, env);
   prepareSource(checkout, { editorialFixture: true });
   // Same ordered steps as package.json build, with the tsx loader rather than
   // its CLI IPC server (the sandbox disallows opening that socket).
@@ -221,7 +233,7 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
     published: false,
     candidate,
     baseline: revision,
-    sourceTree: execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { cwd: checkout, encoding: 'utf8' }).trim(),
+    sourceTree: execFileSync('/usr/bin/git', ['rev-parse', 'HEAD^{tree}'], { cwd: checkout, encoding: 'utf8' }).trim(),
     lockfile: digest(readFileSync(join(checkout, 'package-lock.json'))),
     node: '22.23.4',
     stageSite,
@@ -229,15 +241,19 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
     manifest,
     report,
     // Source substitutions and synthetic editorial edit are not committed or deployable.
-    changes: execFileSync('git', ['diff', '--stat'], { cwd: checkout, encoding: 'utf8' }).trim(),
+    changes: execFileSync('/usr/bin/git', ['diff', '--stat'], { cwd: checkout, encoding: 'utf8' }).trim(),
   };
   writeFileSync(join(root, 'stage-record.json'), JSON.stringify(record, null, 2));
   return { candidate, files: manifest.files.length, stageDigest: manifest.digest, report };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [repo, root, node22, npmCache, candidate] = process.argv.slice(2);
-  if (!repo || !root || !node22 || !npmCache)
-    fail('Usage: node build-local.mjs REPO NEW_SIBLING_DIR PINNED_NODE22 NPM_CACHE [CANDIDATE]');
-  process.stdout.write(JSON.stringify(buildLocal({ repo, root, node22, npmCache, candidate }), null, 2) + '\n');
+  if (process.argv.length !== 2) fail('Usage: node operations/staging/code/build-local.mjs (fixed local paths)');
+  process.stdout.write(
+    JSON.stringify(
+      buildLocal({ repo: repoRoot, root: fixtureRoot, node22: pinnedNode, npmCache: pinnedCache }),
+      null,
+      2,
+    ) + '\n',
+  );
 }

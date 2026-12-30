@@ -1,7 +1,7 @@
 // Trusted build adapter utilities. Only operate on frozen, already unpacked trees.
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { compareCanonical, regularFile } from './local-paths.mjs';
 import { digest } from './release.mjs';
 
 // Canonical representation for JSON data parsed in this process only.
@@ -21,12 +21,12 @@ function ordered(x) {
     return (
       '{' +
       Object.keys(x)
-        .sort()
+        .sort(compareCanonical)
         .map((k) => JSON.stringify(k) + ':' + ordered(x[k]))
         .join(',') +
       '}'
     );
-  throw Error('unrepresentable input, expected plain JSON data');
+  throw new Error('unrepresentable input, expected plain JSON data');
 }
 
 export function targetDigest(kind, payload) {
@@ -38,7 +38,7 @@ export function targetDigest(kind, payload) {
     Array.isArray(payload) ||
     !Object.keys(payload).length
   )
-    throw Error('missing target kind or payload');
+    throw new Error('missing target kind or payload');
   return digest(ordered(['valvia.payload.v1', kind, payload]));
 }
 
@@ -53,30 +53,29 @@ export function fileManifest(root) {
         if (
           !Buffer.from(name).equals(raw) ||
           name.includes('\\') ||
-          Array.from(name).some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127) ||
+          Array.from(name).some((c) => c.codePointAt(0) < 32 || c.codePointAt(0) === 127) ||
           name !== name.normalize('NFC')
         )
-          throw Error('ambiguous file name');
+          throw new Error('ambiguous file name');
         const key = relative ? relative + '/' + name : name;
-        if (seen.has(key.toLowerCase())) throw Error('ambiguous case variant');
+        if (seen.has(key.toLowerCase())) throw new Error('ambiguous case variant');
         seen.add(key.toLowerCase());
         visit(join(path, name), key);
       }
     } else {
-      if (!stat.isFile() || !relative || stat.nlink !== 1) throw Error('only regular, unlinked site files allowed');
-      const data = readFileSync(path);
+      if (!stat.isFile() || !relative || stat.nlink !== 1) throw new Error('only regular, unlinked site files allowed');
+      const data = readFileSync(regularFile(root, relative));
       files.push({ path: relative, bytes: data.length, sha256: digest(data) });
     }
   }
   visit(root, '');
-  if (!files.length) throw Error('empty tree');
-  files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  if (!files.length) throw new Error('empty tree');
+  files.sort((a, b) => compareCanonical(a.path, b.path));
   return { format: 'valvia.tree.v1', digest: digest(ordered(['valvia.tree.v1', files])), files };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (!process.argv[2]) throw Error('Usage: node code/manifest.mjs FROZEN_SITE_DIRECTORY [EXPECTED_TREE_DIGEST]');
-  const manifest = fileManifest(process.argv[2]);
-  if (process.argv[3] && process.argv[3] !== manifest.digest) throw Error('tree digest mismatch');
-  process.stdout.write(JSON.stringify(manifest, null, 2) + '\n');
+export function verifyManifest(root, expectedDigest) {
+  const manifest = fileManifest(root);
+  if (expectedDigest !== undefined && manifest.digest !== expectedDigest) throw new Error('tree digest mismatch');
+  return manifest;
 }

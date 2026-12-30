@@ -1,47 +1,24 @@
 // Local-only browser smoke. Supply a Playwright-compatible Chromium binary
 // if the pinned download is unavailable; this does not replace full CI.
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { join, resolve, extname } from 'node:path';
 import { chromium } from 'playwright';
 import { FAC_ROUTE, FAC_ROW, FAC_ATLAS } from '../code/real-targets.mjs';
+import { requireFixture, chromiumExecutable, regularFile } from '../code/local-paths.mjs';
+import { staticSnapshot, serveStatic, closedHeaders } from '../code/static-fixture.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const root = resolve(process.argv[2] ?? '');
-const executablePath = process.argv[3] || undefined;
-const types = {
-  '.html': 'text/html;charset=utf-8',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.mjs': 'text/javascript',
-  '.svg': 'image/svg+xml',
-  '.json': 'application/json',
-  '.png': 'image/png',
-  '.wasm': 'application/wasm',
-  '.woff2': 'font/woff2',
-};
+const root = requireFixture();
+const record = JSON.parse(readFileSync(regularFile(root, 'stage-record.json'), 'utf8'));
+assert.equal(record.simulation, true);
+const files = staticSnapshot(join(root, 'staging-only'), record.manifest.digest);
 const server = createServer((req, res) => {
   try {
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      res.writeHead(405).end();
-      return;
-    }
-    const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const file = resolve(root, '.' + pathname);
-    if (file !== root && !file.startsWith(root + '/')) {
-      res.writeHead(400).end();
-      return;
-    }
-    const path = statSync(file).isDirectory() ? join(file, 'index.html') : file;
-    const bytes = readFileSync(path);
-    res.writeHead(200, {
-      'Content-Type': types[extname(path)] ?? 'application/octet-stream',
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex,nofollow',
-    });
-    res.end(req.method === 'HEAD' ? undefined : bytes);
+    serveStatic(files, req, res);
   } catch {
-    res.writeHead(404, { 'Cache-Control': 'no-store' }).end();
+    if (!res.headersSent) res.writeHead(400, closedHeaders);
+    res.end();
   }
 });
 await new Promise((ok, fail) => {
@@ -52,7 +29,7 @@ const origin = 'http://127.0.0.1:' + server.address().port;
 let browser;
 try {
   browser = await chromium.launch({
-    executablePath,
+    executablePath: chromiumExecutable(),
     headless: true,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
@@ -82,7 +59,7 @@ try {
       );
       assert.equal(
         await page.evaluate(async () =>
-          typeof globalThis.caches === 'undefined' ? 0 : (await globalThis.caches.keys()).length,
+          globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length,
         ),
         0,
       );
@@ -123,7 +100,7 @@ try {
       );
       assert.equal(
         await page.evaluate(async () =>
-          typeof globalThis.caches === 'undefined' ? 0 : (await globalThis.caches.keys()).length,
+          globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length,
         ),
         0,
       );

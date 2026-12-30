@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-const html = readFileSync(new URL('../Valvia_Release_Rehearsal.html', import.meta.url), 'utf8');
+const generate = () =>
+  execFileSync(process.execPath, [fileURLToPath(new URL('../examples/report.mjs', import.meta.url))], {
+    encoding: 'utf8',
+  });
+const html = generate();
 
 test('offline report is reproducible and contains all eight steps without scripts', () => {
   const generated = execFileSync(
@@ -13,6 +17,10 @@ test('offline report is reproducible and contains all eight steps without script
     { encoding: 'utf8' },
   );
   assert.equal(generated, html);
+  assert.equal(
+    createHash('sha256').update(html).digest('hex'),
+    '1574252f0b3cbdf65209873d3396e1b608eb525a165c121cbf8acbb2b9461728',
+  );
   assert.equal((html.match(/<section class="frame" aria-label="Step \d">/g) || []).length, 8);
   assert.doesNotMatch(html, /<(?:link|img|iframe|form)\b|<script\s|\bfetch\s*\(|url\s*\(/i);
   assert.match(html, /The fix reopens two items/);

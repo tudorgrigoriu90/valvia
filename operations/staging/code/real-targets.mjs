@@ -1,7 +1,7 @@
 // Phase-one extraction of two actual Valvia review contexts. It intentionally
 // does not pretend to enumerate the whole clinical review graph.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { regularFile } from './local-paths.mjs';
 import { JSDOM } from 'jsdom';
 import { targetDigest } from './manifest.mjs';
 import { digest } from './release.mjs';
@@ -21,14 +21,14 @@ export const RENDERER_FILES = [
   'site/lib/method-targets.ts',
 ];
 const need = (ok, message) => {
-  if (!ok) throw Error(message);
+  if (!ok) throw new Error(message);
 };
 function read(root, path) {
   need(
     typeof path === 'string' && /^\/?[a-zA-Z0-9._/-]+$/.test(path) && !path.includes('..') && !path.includes('//'),
     'invalid local path',
   );
-  return readFileSync(join(root, path.replace(/^\//, '')));
+  return readFileSync(regularFile(root, path.replace(/^\//, '')));
 }
 function doc(root, route) {
   return JSDOM.fragment(read(root, route + 'index.html').toString('utf8'));
@@ -48,7 +48,7 @@ export function realTargets(root, source, { fixtureRenderer = 'rehearsal-a' } = 
   const ref = doc(root, FAC_ROUTE);
   const el = one(ref, '#' + FAC_ROW);
   const link = one(el, 'a[data-method-guides]');
-  const guides = JSON.parse(link.getAttribute('data-method-guides'));
+  const guides = JSON.parse(link.dataset.methodGuides);
   need(guides.length === 1 && guides[0].target.code === 'M04', 'FAC guide changed');
   const g = guides[0];
   const url = new URL(g.url, 'https://staging.valvia-echo.se');
@@ -69,7 +69,7 @@ export function realTargets(root, source, { fixtureRenderer = 'rehearsal-a' } = 
   need(frames.map((f) => f.frame).join(',') === '13A,13C', 'FAC phase pair changed');
   const atlas = doc(root, FAC_ATLAS);
   const targetHost = one(atlas, '[data-method-targets]');
-  const destinations = JSON.parse(targetHost.getAttribute('data-method-targets'));
+  const destinations = JSON.parse(targetHost.dataset.methodTargets);
   need(
     Array.isArray(destinations) && destinations.some((d) => d.id === g.target.id),
     'Exact destination unavailable in Atlas',

@@ -56,10 +56,8 @@ const linkTarget = {
 This is adapter pseudocode. Populate variables from the repository. Include all clinically meaningful inputs and source locators, policy versions and relevant shared assets. For rendered numbers preserve the display text as well as the machine value. Feed plain JSON payloads only. Independently validate rendering, required scope and graph completeness before recording any pass.
 
 ```sh
-node code/inspect-stage.mjs dist-staging
-node code/manifest.mjs dist-staging > stage-manifest.json
-node code/manifest.mjs dist-public > public-manifest.json
-node code/manifest.mjs unpacked-public "$EXPECTED_PUBLIC_TREE" > checked-manifest.json
+# Local fixed-path rehearsal only
+node examples/inspect-local.mjs > stage-check.json
 ```
 
 Use fresh read-only trees on a case-sensitive filesystem. Keep outputs outside those trees. A tree digest covers relative paths and file bytes. Record the archive digest separately. Validate the archive, origin, exact file list and provenance **before** extraction to the isolated job. Refuse unexpected entries, links, devices, absolute paths and unsafe traversal. Confirm the trusted manifest again after transfer. A digest measures equality and cannot establish who built the package.

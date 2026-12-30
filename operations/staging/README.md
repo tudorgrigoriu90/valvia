@@ -24,7 +24,7 @@ The second command produces the same synthetic trace as `examples/rehearsal-outp
 | [Service contract](docs/integration.md) | Release state, trusted inputs, API, concurrency, staging access and evidence |
 | [Ledger](docs/ledger.md) | Review history, dependency mapping, carry-over and invalidation |
 | [Stage preflight](docs/build-checks.md) | Generated HTML constraints and checks that still require a browser |
-| [Offline walkthrough](Valvia_Release_Rehearsal.html) | Read the eight states of the spelling correction on a phone or desktop |
+| Offline walkthrough (generate with `node examples/report.mjs > ../../../Valvia_Release_Rehearsal.html`) | Read the eight states of the spelling correction on a phone or desktop |
 
 ## What has been implemented
 

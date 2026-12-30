@@ -4,7 +4,7 @@
  */
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { compareCanonical, regularFile } from './local-paths.mjs';
 
 const origin = 'https://staging.valvia-echo.se';
 const embedded = /^atlas-assets\/(?:M01|M05|M06|M08|M09|M10|S13)\.html$/;
@@ -13,16 +13,28 @@ const extensions = /\.(?:html?|js|mjs|cjs|js.map|css|json|webmanifest|xml|svg|tx
 const blocked = [
   [/\b(?:counts|insights)\.valvia-echo\.se\b/i, 'production Insights host'],
   [/\/v1\/(?:count|miss)\b/i, 'Insights submission route'],
-  [/\bserviceWorker\b|\bcaches\s*(?:\.|\[)|\bimportScripts\s*\(/, 'offline API or worker code'],
+  [/\bserviceWorker\b|\bcaches\s*[.[]|\bimportScripts\s*\(/, 'offline API or worker code'],
 ];
 
 function attributes(text) {
   const values = new Map();
-  for (const match of text.matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
-    const [, name, double, single, plain] = match;
-    const k = name.toLowerCase();
-    if (values.has(k)) throw new Error('duplicate attribute ' + k);
-    values.set(k, double ?? single ?? plain ?? '');
+  let rest = text.trim();
+  while (rest && rest !== '/') {
+    const name = /^[^\s=/>]+/.exec(rest)?.[0];
+    if (!name) throw new Error('malformed attribute');
+    rest = rest.slice(name.length).trimStart();
+    let value = '';
+    if (rest.startsWith('=')) {
+      rest = rest.slice(1).trimStart();
+      const raw = /^(?:"[^"]*"|'[^']*'|[^\s>]+)/.exec(rest)?.[0];
+      if (!raw) throw new Error('missing attribute value');
+      value = raw;
+      if (raw.startsWith('"') || raw.startsWith("'")) value = raw.slice(1, -1);
+      rest = rest.slice(raw.length).trimStart();
+    }
+    const key = name.toLowerCase();
+    if (values.has(key)) throw new Error('duplicate attribute ' + key);
+    values.set(key, value);
   }
   return values;
 }
@@ -41,10 +53,7 @@ function tags(content) {
   return { visible, parsed };
 }
 
-function checkDocument(file, source, paths, redirects, report) {
-  const { visible, parsed } = tags(source);
-  const elements = (name) => parsed.filter((x) => !x.close && x.name === name);
-  const attrsOf = (name) => elements(name).map((t) => attributes(t.attrs));
+function documentShape(parsed, elements, report) {
   const head = elements('head')[0];
   const end = parsed.find((t) => t.name === 'head' && t.close);
   const body = elements('body')[0];
@@ -55,8 +64,8 @@ function checkDocument(file, source, paths, redirects, report) {
     .filter((t) => t.name === 'meta' && !t.close && t.start > head?.start && t.end < end?.end)
     .map((t) => attributes(t.attrs));
   const robots = inHead.filter((a) => a.get('name')?.toLowerCase() === 'robots');
-  const directives = (robots[0]?.get('content') ?? '').toLowerCase().split(/[\s,]+/);
-  if (robots.length !== 1 || !directives.includes('noindex') || directives.includes('index')) {
+  const directives = new Set((robots[0]?.get('content') ?? '').toLowerCase().split(/[\s,]+/));
+  if (robots.length !== 1 || !directives.has('noindex') || directives.has('index')) {
     report('one explicit noindex directive required in head');
   }
   if (elements('base').length) report('unexpected base tag');
@@ -64,6 +73,9 @@ function checkDocument(file, source, paths, redirects, report) {
     report('Insights attributes present');
   }
 
+  return body;
+}
+function checkRoute(file, paths, redirects, elements, attrsOf, report) {
   const pagePath = '/' + file.replace(/(^|\/)index\.html$/, '$1');
   let canonicalPath = pagePath;
   const refresh = attrsOf('meta').filter((a) => a.get('http-equiv')?.toLowerCase() === 'refresh');
@@ -87,8 +99,9 @@ function checkDocument(file, source, paths, redirects, report) {
   if (canonicals.length > 1 || (canonicals.length && canonicals[0].get('href') !== origin + canonicalPath)) {
     report('canonical must be absent or name this staging route');
   }
-  if (refresh.length || embedded.test(file)) return null;
-
+  return refresh.length > 0;
+}
+function checkBanner(visible, parsed, elements, body, report) {
   const banners = parsed.filter((t) => !t.close && /(?:^|\s)data-valvia-stage(?:=|\s|$)/i.test(t.attrs));
   if (banners.length !== 1) {
     report('expected one stage banner');
@@ -104,7 +117,7 @@ function checkDocument(file, source, paths, redirects, report) {
   const closing = parsed.find((t) => t.start >= banner.end && t.name === banner.name && t.close);
   const plain = visible
     .slice(banner.end, closing?.start)
-    .replace(/<[^>]*>/g, ' ')
+    .replace(/<[^<>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   if (
@@ -124,6 +137,55 @@ function checkDocument(file, source, paths, redirects, report) {
   return id;
 }
 
+function checkDocument(file, source, paths, redirects, report) {
+  const { visible, parsed } = tags(source);
+  const elements = (name) => parsed.filter((x) => !x.close && x.name === name);
+  const attrsOf = (name) => elements(name).map((t) => attributes(t.attrs));
+  const body = documentShape(parsed, elements, report);
+  if (checkRoute(file, paths, redirects, elements, attrsOf, report) || embedded.test(file)) return null;
+  return checkBanner(visible, parsed, elements, body, report);
+}
+
+function collectPaths(directory, paths, report) {
+  function walk(rel) {
+    try {
+      const current = join(directory, rel);
+      const stat = lstatSync(current);
+      if (stat.isSymbolicLink()) return report(rel || '.', 'symlinks are forbidden');
+      if (stat.isDirectory()) {
+        for (const name of readdirSync(current).sort(compareCanonical)) walk(rel ? rel + '/' + name : name);
+      } else if (rel && stat.isFile()) {
+        if (rel.includes('\\')) report(rel, 'nonportable file path');
+        else paths.add(rel);
+      } else report(rel || '.', 'expected a directory tree of regular files');
+    } catch (e) {
+      report(rel || '.', e.code ?? 'cannot inspect directory');
+    }
+  }
+  walk('');
+}
+
+function inspectFile(directory, file, paths, redirects, fail) {
+  if (/^(?:sw|service[-_]?worker)(?:[.-].*)?\.(?:m?js)$/i.test(basename(file))) fail('worker file');
+  if (/^sitemap.*\.xml(?:\.gz)?$/i.test(basename(file))) fail('sitemap in staging');
+  if (/\.(?:br|gz|xhtml|shtml|php)$/i.test(file)) fail('uninspected compressed or non-static output');
+  if (!extensions.test(file)) {
+    if (!/\.(?:png|avif|gif|webp|jpe?g|ico|woff2?|ttf|pf_fragment|pf_index|pagefind|pf_meta|wasm)$/i.test(file)) {
+      fail('unrecognised file type');
+    }
+    return null;
+  }
+
+  const source = readFileSync(regularFile(directory, file), 'utf8');
+  if (source.includes('\uFFFD')) fail('invalid or ambiguous text encoding');
+  for (const [pattern, detail] of blocked) if (pattern.test(source)) fail(detail);
+  if (file === 'robots.txt' && !/^User-agent:\s*\*\s+Disallow:\s*\/$/i.test(source.trim())) {
+    fail('expected User-agent: * and Disallow: / only');
+  }
+  if (!/\.html?$/i.test(file)) return null;
+  return checkDocument(file, source, paths, redirects, fail);
+}
+
 export function inspectStage(directory) {
   const issues = [];
   const paths = new Set();
@@ -135,43 +197,12 @@ export function inspectStage(directory) {
     issueCount++;
     if (issues.length < maxExamples) issues.push(file + ': ' + message);
   };
-  function walk(rel) {
-    try {
-      const current = join(directory, rel);
-      const stat = lstatSync(current);
-      if (stat.isSymbolicLink()) return report(rel || '.', 'symlinks are forbidden');
-      if (stat.isDirectory()) {
-        for (const name of readdirSync(current).sort()) walk(rel ? rel + '/' + name : name);
-      } else if (rel && stat.isFile()) {
-        if (rel.includes('\\')) report(rel, 'nonportable file path');
-        else paths.add(rel);
-      } else report(rel || '.', 'expected a directory tree of regular files');
-    } catch (e) {
-      report(rel || '.', e.code ?? 'cannot inspect directory');
-    }
-  }
-  walk('');
+  collectPaths(directory, paths, report);
   if (!paths.has('index.html')) report('index.html', 'no root document');
   for (const file of paths) {
     const fail = (message) => report(file, message);
-    if (/^(?:sw|service[-_]?worker)(?:[.-].*)?\.(?:m?js)$/i.test(basename(file))) fail('worker file');
-    if (/^sitemap.*\.xml(?:\.gz)?$/i.test(basename(file))) fail('sitemap in staging');
-    if (/\.(?:br|gz|xhtml|shtml|php)$/i.test(file)) fail('uninspected compressed or non-static output');
-    if (!extensions.test(file)) {
-      if (!/\.(?:png|avif|gif|webp|jpe?g|ico|woff2?|ttf|pf_fragment|pf_index|pagefind|pf_meta|wasm)$/i.test(file)) {
-        fail('unrecognised file type');
-      }
-      continue;
-    }
     try {
-      const source = readFileSync(join(directory, file), 'utf8');
-      if (source.includes('\uFFFD')) fail('invalid or ambiguous text encoding');
-      for (const [pattern, detail] of blocked) if (pattern.test(source)) fail(detail);
-      if (file === 'robots.txt' && !/^User-agent:\s*\*\s+Disallow:\s*\/$/i.test(source.trim())) {
-        fail('expected User-agent: * and Disallow: / only');
-      }
-      if (!/\.html?$/i.test(file)) continue;
-      const id = checkDocument(file, source, paths, redirects, fail);
+      const id = inspectFile(directory, file, paths, redirects, fail);
       if (id) {
         pages++;
         candidate ??= id;
@@ -186,15 +217,4 @@ export function inspectStage(directory) {
   }
   if (!pages) report('.', 'no reviewable staging pages');
   return { ok: issueCount === 0, issues, issueCount, files: paths.size, pages, candidate };
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (!process.argv[2]) {
-    console.error('Usage: node code/inspect-stage.mjs <generated-directory>');
-    process.exitCode = 2;
-  } else {
-    const result = inspectStage(process.argv[2]);
-    process.stdout.write(JSON.stringify(result, null, 2) + '\n');
-    process.exitCode = result.ok ? 0 : 1;
-  }
 }

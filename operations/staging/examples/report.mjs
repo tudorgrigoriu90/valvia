@@ -1,4 +1,4 @@
-// node examples/report.mjs > Valvia_Release_Rehearsal.html
+// node examples/report.mjs > ../../../Valvia_Release_Rehearsal.html
 import { rehearse } from './rehearsal.mjs';
 import { readFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
@@ -42,13 +42,12 @@ const ids = ['about.spelling', 'atlas.frame-selector', 'reference.fac.link'];
 const labels = ['About page spelling', 'Atlas frame selector', 'FAC reference shortcut'];
 const states = rows.map((r, i) => {
   const mode = r.lane === 'full' ? 'Full regression' : 'Focused review';
-  const flag = r.eligible
-    ? 'Cleared'
-    : r.blockers.includes('frames')
-      ? 'Stopped'
-      : r.outstanding
-        ? 'In review'
-        : 'Owner decision';
+  let flag = 'Owner decision';
+  if (r.outstanding) flag = 'In review';
+  if (r.blockers.includes('frames')) flag = 'Stopped';
+  if (r.eligible) flag = 'Cleared';
+  let flagClass = flag === 'Stopped' ? 'stop' : '';
+  if (r.eligible) flagClass = 'go';
   return (
     '<section class="frame" aria-label="Step ' +
     (i + 1) +
@@ -58,7 +57,7 @@ const states = rows.map((r, i) => {
     ' / 8 &nbsp; · &nbsp; ' +
     r.candidate.toUpperCase() +
     '</span><span class="flag ' +
-    (r.eligible ? 'go' : flag === 'Stopped' ? 'stop' : '') +
+    flagClass +
     '">' +
     flag +
     '</span></div>' +
@@ -78,15 +77,9 @@ const states = rows.map((r, i) => {
     ids
       .map((k, j) => {
         const yes = r.approvals.includes(k);
-        return (
-          '<li><span>' +
-          labels[j] +
-          '</span><b class="' +
-          (yes ? 'yes' : 'pending') +
-          '">' +
-          (yes ? (i >= 4 && !j ? 'Retained' : 'Approved') : i === 4 ? 'Reopened' : 'Pending') +
-          '</b></li>'
-        );
+        let status = i === 4 ? 'Reopened' : 'Pending';
+        if (yes) status = i >= 4 && !j ? 'Retained' : 'Approved';
+        return '<li><span>' + labels[j] + '</span><b class="' + (yes ? 'yes' : 'pending') + '">' + status + '</b></li>';
       })
       .join('') +
     '</ul></section>'

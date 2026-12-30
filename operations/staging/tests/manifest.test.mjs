@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync, symlinkSync, linkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileManifest, targetDigest } from '../code/manifest.mjs';
+import { fileManifest, targetDigest, verifyManifest } from '../code/manifest.mjs';
+import { inspectStage } from '../code/inspect-stage.mjs';
 function dir(t) {
   const root = mkdtempSync(join(tmpdir(), 'valvia-tree-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -49,23 +50,16 @@ test('rejects empty output, symbolic links, hard links and case collisions', (t)
   assert.throws(() => fileManifest(c));
 });
 
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-test('operator commands pass a conforming fixture and refuse a different tree or malformed stage', (t) => {
+test('operator verification rejects malformed stage and a different frozen tree', (t) => {
   const root = dir(t);
-  const cmd = (file, ...args) =>
-    spawnSync(process.execPath, [fileURLToPath(new URL('../code/' + file + '.mjs', import.meta.url)), ...args], {
-      encoding: 'utf8',
-    });
-  assert.equal(cmd('inspect-stage').status, 2);
-  assert.equal(cmd('inspect-stage', root).status, 1);
+  assert.equal(inspectStage(root).ok, false);
   writeFileSync(
     join(root, 'index.html'),
     '<html><head><meta name="robots" content="noindex"></head><body><aside data-valvia-stage="rc1">Valvia Staging · rc1</aside><main>Review</main></body></html>',
   );
-  assert.equal(cmd('inspect-stage', root).status, 0);
-  const expected = JSON.parse(cmd('manifest', root).stdout).digest;
-  assert.equal(cmd('manifest', root, expected).status, 0);
+  assert.equal(inspectStage(root).ok, true);
+  const expected = verifyManifest(root).digest;
+  assert.equal(verifyManifest(root, expected).digest, expected);
   writeFileSync(join(root, 'index.html'), 'Another build');
-  assert.equal(cmd('manifest', root, expected).status, 1);
+  assert.throws(() => verifyManifest(root, expected), /tree digest mismatch/);
 });

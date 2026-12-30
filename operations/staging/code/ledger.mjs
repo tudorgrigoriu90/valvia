@@ -4,6 +4,7 @@
  */
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
+import { compareCanonical } from './local-paths.mjs';
 
 const assert = (ok, message) => {
   if (!ok) throw new Error(message);
@@ -39,10 +40,15 @@ function prepare(raw) {
       Array.isArray(dependsOn) && dependsOn.every(idOK) && new Set(dependsOn).size === dependsOn.length,
       'Invalid dependency list',
     );
-    targets.set(id, { id, digest, required, scope, dependsOn: [...dependsOn].sort() });
+    targets.set(id, { id, digest, required, scope, dependsOn: [...dependsOn].sort(compareCanonical) });
     waiting.set(id, dependsOn.length);
     downstream.set(id, []);
   }
+  orderDependencies(targets, waiting, downstream);
+  return targets;
+}
+
+function orderDependencies(targets, waiting, downstream) {
   const queue = [];
   for (const t of targets.values()) {
     if (!t.dependsOn.length) queue.push(t);
@@ -68,7 +74,6 @@ function prepare(raw) {
     }
   }
   assert(queue.length === targets.size, 'Cyclic dependencies');
-  return targets;
 }
 
 const ddl = `
@@ -130,12 +135,29 @@ function transition(current, action, actor, note) {
   } else if (action !== 'investigate') {
     assert(reviewer && ['changes', 'rejected'].includes(action), 'Invalid action or role');
   }
+  let issue = action === 'ready' ? current.issue : action;
+  if (approved) issue = null;
   return {
     status: action,
-    issue: approved ? null : action === 'ready' ? current.issue : action,
+    issue,
     approvedBy: approved ? actor.id : null,
     approvedOn: approved ? current.candidate : null,
   };
+}
+
+function compareScope(required, expectedRequired, blockers) {
+  if (expectedRequired !== undefined) {
+    assert(
+      Array.isArray(expectedRequired) &&
+        expectedRequired.length &&
+        expectedRequired.every(idOK) &&
+        new Set(expectedRequired).size === expectedRequired.length,
+      'Invalid external scope',
+    );
+    const wanted = new Set(expectedRequired);
+    for (const key of wanted) if (!required.has(key)) blockers.push('missing:' + key);
+    for (const key of required) if (!wanted.has(key)) blockers.push('unexpected:' + key);
+  }
 }
 
 export class Ledger {
@@ -232,7 +254,9 @@ export class Ledger {
               approvedOn: null,
             };
         put.run(id, t.id, t.digest, t.effective, t.scope, Number(t.required), JSON.stringify(t.dependsOn));
-        this.#append(id, t.id, 0, same ? 'carried' : old ? 'invalidated' : 'created', actor, '', state);
+        let event = old ? 'invalidated' : 'created';
+        if (same) event = 'carried';
+        this.#append(id, t.id, 0, event, actor, '', state);
       }
       return id;
     });
@@ -277,18 +301,7 @@ export class Ledger {
       if (this.#head() !== candidate) blockers.push('superseded');
       const required = new Set(targets.filter((t) => t.required).map((t) => t.id));
       assert(required.size > 0, 'No required targets');
-      if (expectedRequired !== undefined) {
-        assert(
-          Array.isArray(expectedRequired) &&
-            expectedRequired.length &&
-            expectedRequired.every(idOK) &&
-            new Set(expectedRequired).size === expectedRequired.length,
-          'Invalid external scope',
-        );
-        const wanted = new Set(expectedRequired);
-        for (const key of wanted) if (!required.has(key)) blockers.push('missing:' + key);
-        for (const key of required) if (!wanted.has(key)) blockers.push('unexpected:' + key);
-      }
+      compareScope(required, expectedRequired, blockers);
       for (const t of targets) {
         if (t.issue || (t.required && t.status !== 'approved')) blockers.push(t.id + ':' + t.status);
       }

@@ -3,7 +3,8 @@
 // synthetic perturbation, not a finding of a real clinical or software defect.
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { requireFixture, compareCanonical, regularFile } from '../code/local-paths.mjs';
 import { Desk } from '../code/desk.mjs';
 import { fileManifest } from '../code/manifest.mjs';
 import { wrapStage } from '../code/build-local.mjs';
@@ -11,8 +12,8 @@ import { realTargets } from '../code/real-targets.mjs';
 import { DryPublisher } from '../code/dry-publisher.mjs';
 import { engineer, reviewer, owner, event, approvePending, simulateChecks, authorize } from './rehearsal.mjs';
 
-const root = resolve(process.argv[2] ?? '');
-const record = JSON.parse(readFileSync(join(root, 'stage-record.json'), 'utf8'));
+const root = requireFixture();
+const record = JSON.parse(readFileSync(regularFile(root, 'stage-record.json'), 'utf8'));
 assert.equal(record.simulation, true);
 assert.equal(record.published, false);
 const fixture = join(root, 'build-source'),
@@ -115,7 +116,7 @@ try {
     .current()
     .review.targets.filter((t) => t.status === 'pending')
     .map((t) => t.id)
-    .sort();
+    .sort(compareCanonical);
   assert.deepEqual(pending, ['atlas.frame-selector', 'reference.fac.link']);
   assert.equal(d.current().review.targets.find((t) => t.id === 'about.spelling').status, 'approved');
   row('Replacement invalidates FAC and shared renderer only');

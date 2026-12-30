@@ -4,14 +4,14 @@ The local checker is a preflight for a proposed **normal staging** profile. It r
 
 ## Local check
 
-From the package root with Node 24, pass the path to the standalone staging output.
+From the package root with Node 24, run the fixed local fixture inspector after the build.
 
 ```sh
 node --test tests/inspect-stage.test.mjs
-node code/inspect-stage.mjs ./dist-staging
+node examples/inspect-local.mjs
 ```
 
-The command exits with 0 for a matching profile, 1 for a failed inspection and 2 for a missing argument. The export `inspectStage(directory)` is synchronous. Inspect `ok`, compare `candidate` to the expected candidate and check the route manifest separately. `issueCount` counts all detected conditions. `issues` contains up to 100 examples. Missing release evidence must block promotion even when this check passes.
+The command exits nonzero for a failed inspection, wrong digest, or missing fixture. It accepts no path arguments. The export `inspectStage(directory)` is synchronous. Inspect `ok`, compare `candidate` to the expected candidate and check the route manifest separately. `issueCount` counts all detected conditions. `issues` contains up to 100 examples. Missing release evidence must block promotion even when this check passes.
 
 ### Markup contract
 

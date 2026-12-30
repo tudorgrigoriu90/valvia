@@ -15,14 +15,20 @@ const rank = (...lanes) => order[Math.max(...lanes.map((l) => order.indexOf(l)))
 const token = (v) => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._:/@#-]{0,255}$/.test(v);
 const hash = (v) => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
 const need = (ok, why) => {
-  if (!ok) throw Error(why);
+  if (!ok) throw new Error(why);
 };
 const note = (s) => typeof s === 'string' && s.trim().length > 0 && s.length <= 1000;
 const unique = (list) => Array.isArray(list) && list.length > 0 && new Set(list).size === list.length;
 const roles = (actor, ...allowed) =>
   need(token(actor?.id) && allowed.includes(actor.role), 'role or actor is not allowed');
 const revisionRE = /^[a-f0-9]{40}$/;
-const rootRisks = ['clinical', 'security', 'privacy', 'behavior', 'infrastructure', 'unknown', 'major'];
+const rootRisks = new Set(['clinical', 'security', 'privacy', 'behavior', 'infrastructure', 'unknown', 'major']);
+function copyPath(p) {
+  return (
+    /^site\/(components|pages|styles)\/[A-Za-z0-9._/-]+\.(astro|css|md)$/.test(p) ||
+    /^docs\/[A-Za-z0-9._/-]+\.md$/.test(p)
+  );
+}
 export function classify(build) {
   const b = build;
   need(
@@ -40,13 +46,13 @@ export function classify(build) {
     'supply complete changed path set',
   );
   need([...rootRisks, 'copy', 'ui'].includes(b.impact), 'unknown impact label');
-  if (rootRisks.includes(b.impact)) return 'full';
+  if (rootRisks.has(b.impact)) return 'full';
   // Paths can raise risk but cannot prove a prose-only change. Positive evidence
   // is an independent semantic check and human judgement, never a diff-size rule.
   if (
     b.paths.some(
       (p) =>
-        !/^(site\/(components|pages|styles)\/[A-Za-z0-9._/-]+\.(astro|css|md)|docs\/[A-Za-z0-9._/-]+\.md)$/.test(p) ||
+        !copyPath(p) ||
         p.includes('..') ||
         p.includes('//') ||
         /clinical|consent|privacy|analytics|insights|algorithm|atlas|measurement|reference|glossary|evidence|method|target|offline|valve|patient|grade|source|parameter|deploy|safety|security|search|service.?worker|review|release|auth/i.test(
@@ -155,6 +161,40 @@ export function assess(s, review) {
     canRelease: canRelease === true,
   };
 }
+function recordTest(s, e, actor) {
+  roles(actor, 'ci');
+  const accepted = e.result === 'fail' ? checks('full') : checks(s.lane);
+  need(accepted.includes(e.name) && token(e.evidence) && ['pass', 'fail'].includes(e.result), 'invalid evidence');
+  if (e.result === 'fail') {
+    s.findings.push({
+      key: 'failed:' + s.epoch + ':' + e.name,
+      level: 'serious',
+      openedBy: actor.id,
+      at: s.current.id,
+    });
+    reset(s, 'full');
+  } else {
+    s.proofs[e.name] = e.evidence;
+    s.authorization = null;
+  }
+}
+function replaceCandidate(s, e, actor) {
+  roles(actor, 'engineer');
+  need(!s.used.includes(e.build?.id), 'candidate already used');
+  need(
+    s.current.required.every((x) => e.build?.required?.includes(x)),
+    'required item removed without tombstone',
+  );
+  reset(s, classify(e.build));
+  // Release-wide findings lack a dependency graph. A new build needs
+  // confirmation again, even if the previous one had a resolution.
+  for (const f of s.findings) {
+    delete f.proposal;
+    delete f.resolution;
+  }
+  s.current = structuredClone(e.build);
+  s.used.push(s.current.id);
+}
 export function transition(prior, event, actor, review = null) {
   const negative =
     event?.type === 'finding' || event?.type === 'revoke' || (event?.type === 'test' && event.result === 'fail');
@@ -165,21 +205,7 @@ export function transition(prior, event, actor, review = null) {
   const found = (k) => s.findings.find((f) => f.key === k);
   switch (e.type) {
     case 'replace':
-      roles(actor, 'engineer');
-      need(!s.used.includes(e.build?.id), 'candidate already used');
-      need(
-        s.current.required.every((x) => e.build?.required?.includes(x)),
-        'required item removed without tombstone',
-      );
-      reset(s, classify(e.build));
-      // Release-wide findings lack a dependency graph. A new build needs
-      // confirmation again, even if the previous one had a resolution.
-      for (const f of s.findings) {
-        delete f.proposal;
-        delete f.resolution;
-      }
-      s.current = structuredClone(e.build);
-      s.used.push(s.current.id);
+      replaceCandidate(s, e, actor);
       break;
     case 'review-block': {
       // Internal signal from an atomic ledger write. The target's own issue
@@ -209,24 +235,9 @@ export function transition(prior, event, actor, review = null) {
       s.findings.push({ key: e.key, level: e.level, openedBy: actor.id, at: s.current.id });
       reset(s, e.level === 'bounded' ? 'standard' : 'full');
       break;
-    case 'test': {
-      roles(actor, 'ci');
-      const accepted = e.result === 'fail' ? checks('full') : checks(s.lane);
-      need(accepted.includes(e.name) && token(e.evidence) && ['pass', 'fail'].includes(e.result), 'invalid evidence');
-      if (e.result === 'fail') {
-        s.findings.push({
-          key: 'failed:' + s.epoch + ':' + e.name,
-          level: 'serious',
-          openedBy: actor.id,
-          at: s.current.id,
-        });
-        reset(s, 'full');
-      } else {
-        s.proofs[e.name] = e.evidence;
-        s.authorization = null;
-      }
+    case 'test':
+      recordTest(s, e, actor);
       break;
-    }
     case 'disposition': {
       roles(actor, 'engineer');
       const issue = found(e.key);
@@ -262,7 +273,7 @@ export function transition(prior, event, actor, review = null) {
       reset(s, s.lane);
       break;
     default:
-      throw Error('unsupported event');
+      throw new Error('unsupported event');
   }
   return log(s, actor, e);
 }

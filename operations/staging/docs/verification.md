@@ -2,7 +2,7 @@
 
 **30 December 2026 · Node 24.24.0 · Linux, case-sensitive filesystem**
 
-The local suite contains 60 passing tests. Run `node --test tests/*.test.mjs` from the extracted package. Run `node examples/rehearsal.mjs` to see the eight-state trace, or open `Valvia_Release_Rehearsal.html`. The trace uses a fictional Atlas defect.
+The local suite contains 60 passing tests. Run `node --test tests/*.test.mjs` from the extracted package. Run `node examples/rehearsal.mjs` to see the eight-state trace, or generate the standalone walkthrough with `node examples/report.mjs > ../../../Valvia_Release_Rehearsal.html`. The trace uses a fictional Atlas defect.
 
 | Tested locally | What was verified |
 |---|---|

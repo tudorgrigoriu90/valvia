@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { fileManifest } from './manifest.mjs';
 
 const need = (ok, why) => {
-  if (!ok) throw Error(why);
+  if (!ok) throw new Error(why);
 };
 export class DryPublisher {
   #root;

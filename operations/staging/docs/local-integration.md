@@ -17,15 +17,20 @@ UpCloud.
 
 ```sh
 node --test operations/staging/tests/*.test.mjs
-node operations/staging/code/build-local.mjs \
-  . ../fresh-local-staging-fixture /absolute/path/to/node22 \
-  /absolute/path/to/npm-cache dry-rc1
-node operations/staging/examples/real-rehearsal.mjs ../fresh-local-staging-fixture
-node operations/staging/examples/browser-smoke.mjs ../fresh-local-staging-fixture/staging-only
+node operations/staging/code/build-local.mjs
+node operations/staging/examples/inspect-local.mjs
+node operations/staging/examples/real-rehearsal.mjs
+node operations/staging/examples/browser-smoke.mjs
 ```
 
-The optional second argument to the browser smoke is a verified compatible
-Chromium executable. The regular CI browser remains mandatory. The adapter
+The operator commands accept no filesystem path or executable argument. The
+fixed fresh sibling directory is `../.valvia-staging-rehearsal`; prepare the pinned
+toolchain in `../valvia-staging-toolchain` (`package/bin/node` and `npm-cache`).
+For a supplemental compatible Chromium, place the verified executable at
+`../valvia-staging-toolchain/browser/chromium`, otherwise the Playwright default
+is used. The programmatic trusted-caller APIs remain available, including
+`inspectStage` and `verifyManifest`. The real staging publisher must provide
+an independently validated artifact root, not unchecked request paths. The regular CI browser remains mandatory. The adapter
 refuses GitHub Actions, a moved baseline, an existing output, or an unexpected
 source substitution. Reconcile the adapter with a newer baseline, rather than
 overriding the check. It uses a fresh local clone, no inherited analytics or
@@ -120,7 +125,7 @@ the SQLite file outside the served tree. The user-facing actions are real local
 ledger mutations, not simulated clicks. They are **not clinical approvals**.
 
 ```sh
-node operations/staging/examples/review-browser.mjs ../fresh-local-staging-fixture
+node operations/staging/examples/review-browser.mjs
 ```
 
 With the same supplemental Chromium, the test denied anonymous direct page,
@@ -144,3 +149,22 @@ pre-existing tooling deprecation hint), all 1,536 existing unit tests with
 unchanged coverage requirements, and Markdown link validation passed on the
 local integration branch. The supplemental review UI is also linted and
 formatted. Full hosted production CI and real deployment remain separate.
+
+## Review-only Sonar correction
+
+After the first hosted PR verification passed, Sonar identified traversal and
+executable-search-path risks in the local demonstration and duplication between
+its HTML template and generated report. The rehearsal now takes no filesystem
+path arguments, uses fixed local tool paths and immutable verified static byte
+snapshots for request routing. The generated walkthrough is produced on demand
+outside the checkout from the single maintained template; reproducibility and
+all eight scenario states remain tested. The user already has the original
+standalone walkthrough. The revised tests also cover encoded traversal and
+absolute/cross-host request forms. No quality gate thresholds or scanner
+exclusions were changed, and no production behavior was modified.
+
+The corrected full staging build retained the same 1,484-file digest and all
+564 markers, all guide and navigation checks, zero external requests and the
+synthetic reviewer checks. The new operator snapshot test raises the separate
+local operations suite from 64 to 65 tests. The hosted root CI and Sonar gates
+must still pass on the corrected exact branch revision.

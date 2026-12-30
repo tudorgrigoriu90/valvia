@@ -2,14 +2,15 @@
 // Only synthetic credentials and synthetic notes; cannot publish.
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { requireFixture, chromiumExecutable, regularFile } from '../code/local-paths.mjs';
 import { chromium } from 'playwright';
 import { Desk } from '../code/desk.mjs';
 import { addReviewShell, reviewFixture } from '../code/review-fixture.mjs';
 import { realTargets, FAC_ROUTE, FAC_ROW } from '../code/real-targets.mjs';
 
-const root = resolve(process.argv[2] ?? '');
-const record = JSON.parse(readFileSync(join(root, 'stage-record.json'), 'utf8'));
+const root = requireFixture();
+const record = JSON.parse(readFileSync(regularFile(root, 'stage-record.json'), 'utf8'));
 assert.equal(record.simulation, true);
 const directory = mkdtempSync(join(root, 'review-browser-'));
 const stage = join(directory, 'staging-ui');
@@ -43,7 +44,7 @@ const server = await reviewFixture({ root: stage, desk, simulation: true });
 let browser;
 try {
   browser = await chromium.launch({
-    executablePath: process.argv[3] || undefined,
+    executablePath: chromiumExecutable(),
     headless: true,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
@@ -108,9 +109,7 @@ try {
     0,
   );
   assert.equal(
-    await page.evaluate(async () =>
-      typeof globalThis.caches === 'undefined' ? 0 : (await globalThis.caches.keys()).length,
-    ),
+    await page.evaluate(async () => (globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length)),
     0,
   );
   server.revoke();

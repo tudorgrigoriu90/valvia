@@ -251,7 +251,7 @@
       }
       button:disabled {
         background: #f2f4f4;
-        color: #768686;
+        color: #536161;
         cursor: default;
       }
       button:focus-visible,
@@ -479,7 +479,8 @@
           track.replaceChildren(
             ...frames.map((_, j) => {
               const s = document.createElement('span');
-              s.className = j === i ? 'on' : j < i ? 'done' : '';
+              s.className = j < i ? 'done' : '';
+              if (j === i) s.className = 'on';
               return s;
             }),
           );

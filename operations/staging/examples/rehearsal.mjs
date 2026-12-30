@@ -34,7 +34,7 @@ export function sample(index = 1) {
   try {
     writeFileSync(join(root, 'index.html'), html);
     const result = inspectStage(root);
-    if (!result.ok || result.candidate !== id) throw Error(JSON.stringify(result));
+    if (!result.ok || result.candidate !== id) throw new Error(JSON.stringify(result));
     stage = fileManifest(root).digest;
   } finally {
     rmSync(root, { recursive: true, force: true });

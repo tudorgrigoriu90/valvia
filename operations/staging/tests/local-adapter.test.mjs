@@ -117,3 +117,22 @@ test('tampered frozen artifact cannot dispatch or rollback; synthetic rollback r
   assert.equal(d.current().canRelease, false);
   assert.throws(() => p.queue(d), /No exact owner clearance/);
 });
+
+import { staticSnapshot, lookupStatic } from '../code/static-fixture.mjs';
+test('untrusted request paths can only select pre-verified static snapshot entries', (t) => {
+  const root = local(t),
+    clean = dir(root, 'safe', 'fixture');
+  const snapshot = staticSnapshot(clean, fileManifest(clean).digest);
+  for (const unsafe of [
+    '../index.html',
+    '/../index.html',
+    '/%2e%2e/index.html',
+    '/%2findex.html',
+    '/a%5c..%5cindex.html',
+    '//other/index.html',
+    '/missing',
+  ]) {
+    assert.equal(lookupStatic(snapshot, unsafe), undefined);
+  }
+  assert.equal(lookupStatic(snapshot, '/?v=1').bytes.toString(), 'fixture');
+});

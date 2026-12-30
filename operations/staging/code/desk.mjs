@@ -5,7 +5,7 @@ import { Ledger } from './ledger.mjs';
 import { begin, transition, assess } from './release.mjs';
 
 const requireThat = (ok, explanation) => {
-  if (!ok) throw Error(explanation);
+  if (!ok) throw new Error(explanation);
 };
 const allowed = new Set(['test', 'finding', 'disposition', 'resolve', 'authorize', 'revoke']);
 const blocking = new Set(['investigate', 'changes', 'rejected']);
@@ -115,6 +115,18 @@ export class Desk {
       return this.#save(s, row.version + 1);
     });
   }
+  #independentHandoff(candidate, target, actor) {
+    const actions = this.#ledger.history(candidate, target);
+    // The handoff can have been carried over from an unchanged item.
+    let previous = candidate;
+    let last = actions.findLast((e) => e.action === 'ready');
+    while (!last) {
+      previous = this.#db.prepare('SELECT previous FROM candidate WHERE id=?').get(previous)?.previous;
+      if (!previous) break;
+      last = this.#ledger.history(previous, target).findLast((e) => e.action === 'ready');
+    }
+    requireThat(last && last.actor !== actor.id, 'independent re-review required');
+  }
   review({ candidate, target, version, action, note = '', level }, actor) {
     return this.#atomic((row) => {
       requireThat(row && row.s.current.id === candidate, 'stale review candidate');
@@ -125,18 +137,7 @@ export class Desk {
         this.#ledger.comment(candidate, target, version, note, actor);
       } else {
         const before = this.#summary(s).targets.find((t) => t.id === target);
-        if (action === 'approved' && before?.issue) {
-          const actions = this.#ledger.history(candidate, target);
-          // The handoff can have been carried over from an unchanged item.
-          let previous = candidate;
-          let last = actions.findLast((e) => e.action === 'ready');
-          while (!last) {
-            previous = this.#db.prepare('SELECT previous FROM candidate WHERE id=?').get(previous)?.previous;
-            if (!previous) break;
-            last = this.#ledger.history(previous, target).findLast((e) => e.action === 'ready');
-          }
-          requireThat(last && last.actor !== actor.id, 'independent re-review required');
-        }
+        if (action === 'approved' && before?.issue) this.#independentHandoff(candidate, target, actor);
         this.#ledger.decide(candidate, target, version, action, actor, note);
         if (blocking.has(action)) {
           // Uncertainty, investigation and rejection escalate by default.
