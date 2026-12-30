@@ -86,7 +86,8 @@ Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 
 - Code, config, tests and docs: commit **directly to `main`**, one task per push.
 - Clinical data (`/content/**`, source registry): **pull request**, approved only by the SME.
-- TDD, coverage ≥ 80 %, docs in Markdown with Mermaid diagrams, README and task plan updated with every change.
+- Document every technical decision and feature design in `docs/` with Markdown and UML diagrams (see [engineering guidelines §7](CLAUDE.md#7-documentation)).
+- TDD, coverage ≥ 80 %, README and task plan updated with every change.
 
 ## Documentation
 
