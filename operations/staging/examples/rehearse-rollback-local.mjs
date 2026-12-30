@@ -4,10 +4,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { readFileSync, statSync } from 'node:fs';
-import { extname, resolve, sep } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { extname, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyManifest } from '../code/manifest.mjs';
+import { regularFile } from '../code/local-paths.mjs';
 
 const [directory, expected] = process.argv.slice(2);
 assert.ok(
@@ -16,7 +17,24 @@ assert.ok(
 );
 const root = resolve(directory);
 const manifest = verifyManifest(root, expected);
-const sw = readFileSync(resolve(root, 'sw.js'), 'utf8');
+// Read and verify every file before binding the loopback socket. An HTTP
+// request can only select an in-memory entry from this exact manifest; it
+// cannot name a filesystem path or trigger any further file reads.
+const snapshot = new Map();
+function remember(url, record) {
+  assert.ok(!snapshot.has(url), 'ambiguous snapshot route');
+  snapshot.set(url, record);
+}
+for (const file of manifest.files) {
+  const data = readFileSync(regularFile(root, file.path));
+  assert.equal(data.length, file.bytes, 'snapshot file size changed');
+  assert.equal(createHash('sha256').update(data).digest('hex'), file.sha256, 'snapshot file digest changed');
+  const url = '/' + file.path,
+    record = { data, extension: extname(file.path) };
+  remember(url, record);
+  if (url.endsWith('/index.html')) remember(url.slice(0, -'index.html'.length), record);
+}
+const sw = snapshot.get('/sw.js').data.toString('utf8');
 const version = /const VERSION = "([a-f0-9]{12})";/.exec(sw)?.[1];
 assert.ok(version, 'unexpected worker format');
 const syntheticVersion = createHash('sha256')
@@ -24,7 +42,7 @@ const syntheticVersion = createHash('sha256')
   .digest('hex')
   .slice(0, 12);
 assert.notEqual(syntheticVersion, version);
-const home = readFileSync(resolve(root, 'index.html'), 'utf8');
+const home = snapshot.get('/').data.toString('utf8');
 const changedHome = home.replace('<html ', '<html data-rollback-fixture="synthetic-b" ');
 assert.notEqual(changedHome, home);
 const changedSw = sw.replace(`const VERSION = "${version}";`, `const VERSION = "${syntheticVersion}";`);
@@ -46,24 +64,25 @@ const contentType = {
   '.woff2': 'font/woff2',
 };
 let phase = 'A';
+function responseData(pathname, entry) {
+  if (phase === 'B') {
+    if (pathname === '/' || pathname === '/index.html') return changedHome;
+    if (pathname === '/sw.js') return changedSw;
+  }
+  return entry.data;
+}
 const server = createServer((req, res) => {
   try {
     assert.ok(req.method === 'GET' || req.method === 'HEAD');
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const path = resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
-    assert.ok(path.startsWith(root + sep) && statSync(path).isFile());
-    const data =
-      phase === 'B' && pathname === '/'
-        ? changedHome
-        : phase === 'B' && pathname === '/sw.js'
-          ? changedSw
-          : readFileSync(path);
+    const entry = snapshot.get(pathname);
+    assert.ok(entry, 'route outside the exact verified snapshot');
     res.writeHead(200, {
-      'Content-Type': contentType[extname(path)] ?? 'application/octet-stream',
+      'Content-Type': contentType[entry.extension] ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
     });
-    res.end(req.method === 'HEAD' ? undefined : data);
+    res.end(req.method === 'HEAD' ? undefined : responseData(pathname, entry));
   } catch {
     res.writeHead(404);
     res.end('Not found');
@@ -110,6 +129,16 @@ const external = [];
 try {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const origin = `http://127.0.0.1:${server.address().port}`;
+  for (const path of [
+    '/../.git/config',
+    '/%2e%2e/%2e%2e/etc/passwd',
+    '/%2e%2e%2farchive.zip',
+    '/nonexistent-rehearsal-file',
+    '/%00',
+  ]) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 404, 'unlisted route must be denied');
+  }
   browser = await chromium.launch({
     executablePath: process.env.VALVIA_REHEARSAL_CHROMIUM || undefined,
     args: [

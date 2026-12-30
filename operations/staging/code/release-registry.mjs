@@ -449,38 +449,45 @@ export class ReleaseRegistry {
       return this.#status();
     });
   }
-  #status() {
-    const row = this.#row(),
-      now = this.#clock(),
-      receipts = {};
+  #readCurrentReceipt(record, candidate, now) {
+    try {
+      const r = receiptValid(record, this.#trust, candidate, now);
+      if (negativeReceipt(r) || !evidenceMatches(r, candidate)) return null;
+      if (r.kind === 'protection' && r.payload.ownerId !== this.#owner) return null;
+      return r;
+    } catch {
+      // Latest evidence of a kind is invalid, expired or no longer trusted.
+      // Never silently fall back to an older passing observation.
+      return null;
+    }
+  }
+  #currentReceipts(row, now) {
+    const receipts = {};
     for (const entry of this.#db
       .prepare('SELECT body FROM receipt WHERE candidateKey=? ORDER BY rowid DESC')
       .all(row.key)) {
       const record = JSON.parse(entry.body);
       if (Object.hasOwn(receipts, record.receipt.kind)) continue;
-      try {
-        const r = receiptValid(record, this.#trust, row.candidate, now);
-        receipts[r.kind] =
-          !negativeReceipt(r) &&
-          evidenceMatches(r, row.candidate) &&
-          (r.kind !== 'protection' || r.payload.ownerId === this.#owner)
-            ? r
-            : null;
-      } catch {
-        // Latest evidence of a kind is invalid, expired or no longer trusted.
-        // Never silently fall back to an older passing observation.
-        receipts[record.receipt.kind] = null;
-      }
+      receipts[record.receipt.kind] = this.#readCurrentReceipt(record, row.candidate, now);
     }
+    return receipts;
+  }
+  #missingEvidence(row, receipts) {
     const missing = requiredKinds.filter((k) => !receipts[k]);
-    if (!missing.length) {
-      if (!crossCheck(receipts, row.candidate)) missing.push('review-scope-mismatch');
-      if (
-        receipts.transport.payload.publisherWorkflowDigest !== receipts.protection.payload.publisherWorkflowDigest ||
-        receipts.transport.payload.sourceExpiresAt !== receipts.ci.payload.expiresAt
-      )
-        missing.push('transport-protection-mismatch');
-    }
+    if (missing.length) return missing;
+    if (!crossCheck(receipts, row.candidate)) missing.push('review-scope-mismatch');
+    if (
+      receipts.transport.payload.publisherWorkflowDigest !== receipts.protection.payload.publisherWorkflowDigest ||
+      receipts.transport.payload.sourceExpiresAt !== receipts.ci.payload.expiresAt
+    )
+      missing.push('transport-protection-mismatch');
+    return missing;
+  }
+  #status() {
+    const row = this.#row(),
+      now = this.#clock();
+    const receipts = this.#currentReceipts(row, now);
+    const missing = this.#missingEvidence(row, receipts);
     const blockers = this.#unresolved(),
       incidentSnapshot = this.#incidentSnapshot();
     const ready = blockers.length === 0 && missing.length === 0;
