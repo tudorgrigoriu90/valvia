@@ -1,7 +1,7 @@
 // Provisional private review data only. This store has no release authorization
 // or clinical approval import. The live server does not enable it yet.
 import { DatabaseSync } from 'node:sqlite';
-import { lstatSync, openSync, closeSync } from 'node:fs';
+import { lstatSync, openSync, closeSync, realpathSync } from 'node:fs';
 import { dirname, isAbsolute } from 'node:path';
 import { targetDigest } from '../code/manifest.mjs';
 import { validateTargetCensus } from '../code/compare-target-censuses.mjs';
@@ -16,15 +16,26 @@ const need = (condition, message) => {
 function openPrivate(filename) {
   if (filename === ':memory:') return new DatabaseSync(filename);
   need(isAbsolute(filename), 'absolute private database path required');
-  const dir = lstatSync(dirname(filename));
-  need(dir.isDirectory() && (dir.mode & 0o077) === 0, 'private database directory required');
+  const directory = dirname(filename);
+  need(realpathSync(directory) === directory, 'linked database directory');
+  const dir = lstatSync(directory);
+  need(
+    dir.isDirectory() && (dir.mode & 0o077) === 0 && (process.getuid === undefined || dir.uid === process.getuid()),
+    'private database directory required',
+  );
   try {
     closeSync(openSync(filename, 'wx', 0o600));
   } catch (error) {
     if (error.code !== 'EEXIST') throw error;
   }
   const file = lstatSync(filename);
-  need(file.isFile() && file.nlink === 1 && (file.mode & 0o077) === 0, 'unsafe review database');
+  need(
+    file.isFile() &&
+      file.nlink === 1 &&
+      (file.mode & 0o077) === 0 &&
+      (process.getuid === undefined || file.uid === process.getuid()),
+    'unsafe review database',
+  );
   return new DatabaseSync(filename);
 }
 function payloadValid(p) {
@@ -92,12 +103,14 @@ export class ReviewStore {
       this.#db.exec(`
         PRAGMA synchronous=FULL;
         PRAGMA trusted_schema=OFF;
+        PRAGMA max_page_count=16384;
         CREATE TABLE IF NOT EXISTS binding(singleton INTEGER PRIMARY KEY CHECK(singleton=1), context TEXT NOT NULL) STRICT;
         CREATE TABLE IF NOT EXISTS review_event(
           actor TEXT NOT NULL, request_key TEXT NOT NULL, payload TEXT NOT NULL,
           target TEXT NOT NULL, version INTEGER NOT NULL, detail TEXT NOT NULL, result TEXT NOT NULL,
           PRIMARY KEY(actor, request_key)
         ) STRICT;
+        CREATE INDEX IF NOT EXISTS review_target_history ON review_event(target, version);
         CREATE TABLE IF NOT EXISTS target_state(
           target TEXT PRIMARY KEY, version INTEGER NOT NULL, status TEXT NOT NULL, blocked INTEGER NOT NULL
         ) STRICT;

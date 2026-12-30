@@ -3,7 +3,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import {
   repoRoot,
   fixtureRoot,
@@ -46,8 +46,10 @@ function replaceSection(text, before, after, replacement) {
   return text.slice(0, start) + replacement + text.slice(end);
 }
 
-export function prepareSource(root, { editorialFixture = false, privatePreview = false } = {}) {
+export function prepareSource(root, { editorialFixture = false, privatePreview = false, privateReview = false } = {}) {
+  if (privateReview && !privatePreview) fail('Review shell requires private preview');
   if (editorialFixture && privatePreview) fail('Fictional edits are forbidden in real previews');
+  if (privateReview) prepareReviewContext(root);
   edit(root, 'site/layouts/Base.astro', (text) => {
     text = replaceExactly(text, "      import '../scripts/register-sw';\n", '');
     text = replaceExactly(text, "      import '../scripts/offline-indicator';\n", '');
@@ -93,6 +95,31 @@ export function prepareSource(root, { editorialFixture = false, privatePreview =
   });
 }
 
+// Stable frame and method IDs are emitted from the exact selected model in
+// the disposable staging build only; no positional inference in the browser.
+export function prepareReviewContext(root) {
+  edit(root, 'site/atlas/figures.mjs', (text) => {
+    text = replaceExactly(
+      text,
+      'return `<figure>\n    <div class="vf-window',
+      'return `<figure data-stage-frame-id="${esc(entry.art[index].id)}">\n    <div class="vf-window',
+    );
+    text = replaceExactly(
+      text,
+      '    <figure>\n      <div class="vf-trace',
+      '    <figure data-stage-panel-id="${esc(item.id)}">\n      <div class="vf-trace',
+    );
+    return replaceExactly(text, "  'data-vf',\n", "  'data-vf',\n  'data-stage-frame-id',\n  'data-stage-panel-id',\n");
+  });
+  edit(root, 'site/scripts/approved-tte.ts', (text) =>
+    replaceExactly(
+      text,
+      '  if (name) name.textContent = t?.label ?? title;',
+      '  if (name) { name.textContent = t?.label ?? title; if(t) name.dataset.stageMethodId = t.id; else delete name.dataset.stageMethodId; }',
+    ),
+  );
+}
+
 function paths(root, relative = '') {
   return readdirSync(join(root, relative), { withFileTypes: true })
     .flatMap((entry) => {
@@ -104,7 +131,7 @@ function paths(root, relative = '') {
     .sort(compareCanonical);
 }
 
-function wrapDocument(output, rel, candidate, privatePreview) {
+function wrapDocument(output, rel, candidate, privatePreview, privateReview) {
   const file = join(output, rel);
   let html = readFileSync(file, 'utf8');
   // Generated HTML uses one robots meta per noindex page. Keep all other
@@ -113,6 +140,12 @@ function wrapDocument(output, rel, candidate, privatePreview) {
   html = replaceExactly(html, '</head>', '<meta name="robots" content="noindex,nofollow"></head>');
   if (!embedded.test(rel) && !/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) {
     html = replaceExactly(html, '</head>', '<link rel="stylesheet" href="/stage-rehearsal.css"></head>');
+    if (privateReview)
+      html = replaceExactly(
+        html,
+        '</head>',
+        '<link rel="stylesheet" href="/stage-review/private-review.css"><script type="module" src="/stage-review/private-review.mjs"></script></head>',
+      );
     const body = html.match(/<body\b[^>]*>/i)?.[0];
     if (!body) fail('Missing body: ' + rel);
     html = replaceExactly(
@@ -131,7 +164,8 @@ function wrapDocument(output, rel, candidate, privatePreview) {
   writeFileSync(file, html);
 }
 
-export function wrapStage(source, output, candidate, { privatePreview = false } = {}) {
+export function wrapStage(source, output, candidate, { privatePreview = false, privateReview = false } = {}) {
+  if (privateReview && !privatePreview) fail('Review requires private preview');
   if (
     !candidatePattern.test(candidate) ||
     existsSync(output) ||
@@ -152,8 +186,18 @@ export function wrapStage(source, output, candidate, { privatePreview = false } 
     join(output, 'stage-rehearsal.css'),
     '[data-valvia-stage]{position:sticky;top:0;z-index:90;background:#ffd39e;color:#261c12;padding:.5rem 1rem;text-align:center;font:600 0.9rem/1.35 system-ui,sans-serif;} [data-stage-review-target]{display:inline-block;margin:.4rem;font:inherit;border:1px solid currentColor;padding:.25rem .5rem;border-radius:.3rem;color:inherit;}\n',
   );
+  if (privateReview) {
+    const dir = join(output, 'stage-review');
+    if (existsSync(dir)) fail('Review shell already present');
+    mkdirSync(dir);
+    for (const name of ['private-review.mjs', 'private-review.css', 'context.mjs'])
+      cpSync(fileURLToPath(new URL('../review-ui/' + name, import.meta.url)), join(dir, name), {
+        errorOnExist: true,
+        force: false,
+      });
+  }
   for (const rel of paths(output).filter((p) => p.endsWith('.html')))
-    wrapDocument(output, rel, candidate, privatePreview);
+    wrapDocument(output, rel, candidate, privatePreview, privateReview);
   if (fileManifest(source).digest !== sourceManifest.digest) fail('Source tree changed during wrapping');
   const report = inspectStage(output);
   if (!report.ok || report.candidate !== candidate) fail('Staging preflight failed: ' + JSON.stringify(report));
@@ -165,7 +209,7 @@ function run(cmd, args, cwd, env) {
   if (result.error || result.status !== 0) fail(cmd + ' failed: ' + (result.error ?? result.status));
 }
 
-function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview }) {
+function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview, privateReview = false }) {
   if (process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true')
     fail('Local rehearsal must never run in Actions');
   repo = resolve(repo);
@@ -203,7 +247,7 @@ function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview
   // Offline only: the caller prepopulates the cache via an authorised npm ci.
   const npmCli = join(dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js');
   run(node22, [npmCli, 'ci', '--offline', '--ignore-scripts', '--cache', resolve(npmCache)], checkout, env);
-  prepareSource(checkout, { editorialFixture: !privatePreview, privatePreview });
+  prepareSource(checkout, { editorialFixture: !privatePreview, privatePreview, privateReview });
   // Same ordered steps as package.json build, with the tsx loader rather than
   // its CLI IPC server (the sandbox disallows opening that socket).
   const buildSteps = [
@@ -220,7 +264,11 @@ function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview
     ['--import', 'tsx', 'pipeline/links/cli.ts', '--site'],
   ];
   for (const step of buildSteps) run(node22, step, checkout, env);
-  const { source, stage: manifest, report } = wrapStage(join(checkout, 'dist'), stage, candidate, { privatePreview });
+  const {
+    source,
+    stage: manifest,
+    report,
+  } = wrapStage(join(checkout, 'dist'), stage, candidate, { privatePreview, privateReview });
   // Check the wrapped tree as well as clean build. Keep the existing link
   // checker unchanged, with a different directory argument.
   run(
@@ -238,6 +286,7 @@ function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview
   );
   const record = {
     simulation: !privatePreview,
+    ...(privateReview ? { provisionalReview: true, publicationEligible: false } : {}),
     ...(privatePreview ? { kind: 'private-preview', publicationAuthorized: false } : {}),
     published: false,
     candidate,
@@ -270,6 +319,18 @@ export function buildPrivatePreview({ repo, root, node22, npmCache }) {
     npmCache,
     candidate: 'baseline-' + baseline.slice(0, 8),
     privatePreview: true,
+  });
+}
+
+export function buildPrivateReview({ repo, root, node22, npmCache }) {
+  return buildIsolated({
+    repo,
+    root,
+    node22,
+    npmCache,
+    candidate: 'review-baseline-' + baseline.slice(0, 8),
+    privatePreview: true,
+    privateReview: true,
   });
 }
 

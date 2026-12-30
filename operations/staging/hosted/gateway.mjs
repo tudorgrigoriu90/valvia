@@ -200,7 +200,8 @@ function authenticatedRoute(req, res, route, sessions, member, files, review) {
   if (!session) return loginPage(req, res, files);
   if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session);
   if (path === '/auth/logout') return endSession(req, res, sessions, id, session);
-  if (review && path.startsWith('/_review/')) return reviewRoute(req, res, route, session, review);
+  if (review && path.startsWith('/_review/'))
+    return reviewRoute(req, res, route, session, review, () => sessions.get(id, member));
   if (path.startsWith('/auth/') || path.startsWith('/_review/') || path.startsWith('/_release/'))
     return blank(res, 404);
   return serveStatic(files, req, res);

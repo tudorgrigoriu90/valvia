@@ -37,3 +37,26 @@ directory and ancestor ownership, add storage bounds and retention/recovery,
 validate server configuration and package, audit role revalidation and
 deployment defenses, verify browser behavior, and explicitly authorize the
 server transition. These are not completed by the API unit tests.
+
+## Local, real-content review surface
+
+The fixed `prepare-review-preview.mjs` adapter builds a **new** candidate,
+`review-baseline-5f4f178f`, from the same immutable clinical source, never
+modifying the existing browse-only artifact. The disposable staging copy
+adds stable frame and signal-panel IDs to the actual selected renderer model
+and tracks selected method IDs. These annotations and the review-only shell
+are absent from the public build. The UI lists only targets identified by
+exact current DOM context, refuses ambiguous/missing/hidden contexts, and
+rechecks that the selected element still exists before any submission.
+After a picture changes, refresh the target list and select the new target.
+Review history is visible only to the owner; the viewer retains ordinary
+browse access. Target-level review remains provisional and cannot clear a
+blocker or authorize a release.
+
+The separate `server-review.mjs` entry point requires a root-owned review
+binding and SHA-256-verified census that match the independently verified
+stage record and source tree. Its proposed service template has a dedicated
+700 state directory, not access to the site or Insights storage. The browse-only
+server remains the deployed entry point. The operator must install the exact
+review runtime and immutable candidate, verify isolation, and be able to
+restore the existing preview before any live staging transition.

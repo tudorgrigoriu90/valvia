@@ -31,7 +31,7 @@ async function requestJson(req) {
     return undefined;
   }
 }
-export async function reviewRoute(req, res, route, session, store) {
+export async function reviewRoute(req, res, route, session, store, revalidate) {
   if (session.actor.role !== 'owner') return reply(res, 403, { error: 'review-forbidden' });
   if (route.path === '/_review/page' && req.method === 'GET') {
     const paths = route.query.getAll('route');
@@ -52,7 +52,14 @@ export async function reviewRoute(req, res, route, session, store) {
       return reply(res, 403, { error: 'invalid-provenance' });
     const p = await requestJson(req);
     if (!p) return reply(res, 400, { error: 'invalid-request' });
-    const result = store.submit(p, session.actor);
+    const current = revalidate();
+    if (
+      current?.actor.role !== 'owner' ||
+      current.actor.id !== session.actor.id ||
+      !sameToken(current.csrf, session.csrf)
+    )
+      return reply(res, 403, { error: 'review-session-revoked' });
+    const result = store.submit(p, current.actor);
     return reply(res, result.status, result);
   }
   return reply(res, 404, { error: 'unknown-review-route' });
