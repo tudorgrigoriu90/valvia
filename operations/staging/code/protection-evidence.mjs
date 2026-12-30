@@ -77,6 +77,8 @@ export function verifyProtectionObservations(candidate, observations, policy) {
       typeof policy.ownerId === 'string' &&
       policy.ownerId.length > 0 &&
       policy.workflowDigest === candidate.workflowDigest &&
+      /^[a-f0-9]{64}$/.test(policy.publisherWorkflowDigest ?? '') &&
+      policy.publisherWorkflowDigest !== policy.workflowDigest &&
       policy.separateFrozenArtifactDeployment === true,
     'independent administrator policy missing',
   );
@@ -87,7 +89,9 @@ export function verifyProtectionObservations(candidate, observations, policy) {
   protection(observations.branch, observations.branchProtection, candidate.revision);
   environment(observations.pagesEnvironment, observations.branchPolicies, policy.ownerGithubId);
   need(
-    observations.workflowDigest === policy.workflowDigest && observations.denialRehearsed === true,
+    observations.workflowDigest === policy.workflowDigest &&
+      observations.publisherWorkflowDigest === policy.publisherWorkflowDigest &&
+      observations.denialRehearsed === true,
     'approved workflow and denied-deployment rehearsal required',
   );
   return {
@@ -99,5 +103,6 @@ export function verifyProtectionObservations(candidate, observations, policy) {
     separateFrozenArtifactDeployment: true,
     denialRehearsed: true,
     workflowDigest: candidate.workflowDigest,
+    publisherWorkflowDigest: policy.publisherWorkflowDigest,
   };
 }

@@ -56,7 +56,7 @@ Keys are distinct, no real trust key is shipped, and no caller may introduce
 a key during a release. A valid signed receipt is candidate-bound, non-replayable,
 time-limited and records its issuing identity. CI, independent changed scope,
 current nonprovisional review, production parity, required regression lane,
-branch/environment protections and last-good rollback rehearsal are all
+branch/environment protections, exact frozen transport and last-good rollback rehearsal are all
 required. Signed stale negative evidence is retained and freezes the gate.
 A later pass cannot erase a blocker. An informational new receipt invalidates
 the old owner confirmation. Missing or expired newest observations do not
@@ -69,8 +69,7 @@ and reviewed snapshot in a serialized transaction immediately before a
 or permits production action. A newer finding blocks the rehearsal.
 A separate trusted release controller must re-observe current GitHub,
 clinical review and incident state while holding the final lock, connect the
-private review ledger to the trusted snapshot, carry unresolved blockers
-across registry rotation, and bind actual identity and signers. Private
+private review ledger to the trusted snapshot, bind actual identity and signers, and connect durable incident reconciliation to real review and engineering records. The offline registry now carries unresolved blockers across rotation within one persistent database; known superseded-candidate negative receipts freeze its successor. Separate configured synthetic engineer/reviewer roles must record distinct current resolution evidence on a full successor; no same-candidate passing receipt clears a serious incident. Private
 storage, backup, retention, recovery and deployment boundaries require
 separate integration tests.
 

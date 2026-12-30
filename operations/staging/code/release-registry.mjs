@@ -15,6 +15,7 @@ const roles = {
   protection: 'release-admin',
   rollback: 'rollback-verifier',
   regression: 'regression-verifier',
+  transport: 'transport-verifier',
 };
 const requiredKinds = Object.keys(roles);
 const MAX_RECEIPT_MS = 60 * 60 * 1000;
@@ -24,6 +25,7 @@ const need = (condition, message) => {
 };
 const hash = (v, size = 64) => typeof v === 'string' && v.length === size && /^[a-f0-9]+$/.test(v);
 const id = (v) => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$/.test(v);
+const incidentId = (v) => typeof v === 'string' && /^(?:owner|signed):[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/.test(v);
 const positive = (n) => Number.isSafeInteger(n) && n > 0;
 const digest = (kind, payload) => targetDigest(kind, payload);
 export function candidateKey(c) {
@@ -212,10 +214,14 @@ function evidenceMatches(r, c) {
         p.noRoutineBypass === true &&
         p.separateFrozenArtifactDeployment === true &&
         p.denialRehearsed === true &&
-        p.workflowDigest === c.workflowDigest
+        p.workflowDigest === c.workflowDigest &&
+        hash(p.publisherWorkflowDigest) &&
+        p.publisherWorkflowDigest !== p.workflowDigest
       );
     case 'regression':
       return regressionMatches(p, c);
+    case 'transport':
+      return transportMatches(p, c, r.expiresAt);
     case 'rollback':
       return (
         p.lastGood === c.lastGood &&
@@ -226,6 +232,33 @@ function evidenceMatches(r, c) {
     default:
       return false;
   }
+}
+function transportMatches(p, c, expiry) {
+  return (
+    p.repositoryId === 1443394608 &&
+    p.revision === c.revision &&
+    p.sourceRun === c.run &&
+    p.sourceAttempt === c.attempt &&
+    p.sourceArtifactId === c.artifactId &&
+    p.sourceArchiveSha256 === c.archiveSha256 &&
+    p.production === c.production &&
+    positive(p.publisherRun) &&
+    p.publisherRun !== c.run &&
+    positive(p.publisherAttempt) &&
+    positive(p.transportArtifactId) &&
+    p.transportArtifactId !== c.artifactId &&
+    ['tarSha256', 'transportArchiveSha256', 'publisherWorkflowDigest'].every((k) => hash(p[k])) &&
+    positive(p.expiresAt) &&
+    positive(p.sourceExpiresAt) &&
+    expiry <= p.expiresAt &&
+    expiry <= p.sourceExpiresAt &&
+    p.exactTarVerified === true &&
+    p.publicationEligible === false
+  );
+}
+function actorSet(values) {
+  need(Array.isArray(values) && values.every(id) && new Set(values).size === values.length, 'invalid trusted actors');
+  return new Set(values);
 }
 function crossCheck(receipts, c) {
   const match = receipts.scope?.payload,
@@ -244,21 +277,67 @@ export class ReleaseRegistry {
   #trust;
   #owner;
   #clock;
-  constructor({ filename = ':memory:', verifiers = [], ownerId, clock = Date.now }) {
+  #engineers;
+  #reviewers;
+  constructor({
+    filename = ':memory:',
+    verifiers = [],
+    ownerId,
+    clock = Date.now,
+    engineerIds = [],
+    reviewerIds = [],
+  }) {
     need(id(ownerId), 'explicit trusted owner required');
     this.#owner = ownerId;
     this.#trust = keyring(verifiers);
     this.#clock = clock;
+    this.#engineers = actorSet(engineerIds);
+    this.#reviewers = actorSet(reviewerIds);
+    need(
+      !this.#engineers.has(ownerId) && [...this.#engineers].every((v) => !this.#reviewers.has(v)),
+      'independent remediation actors required',
+    );
     this.#db = openPrivate(filename);
+    const version = this.#db.prepare('PRAGMA user_version').get().user_version;
+    const existing = this.#db
+      .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")
+      .all();
+    const requiredTables = [
+      'candidate_history',
+      'candidate',
+      'receipt',
+      'confirmation',
+      'incident',
+      'remediation',
+      'resolution',
+    ];
+    const names = new Set(existing.map((row) => row.name));
+    const knownV2 =
+      version === 2 && names.size === requiredTables.length && requiredTables.every((name) => names.has(name));
+    if (!knownV2 && (version !== 0 || existing.length)) {
+      this.#db.close();
+      throw new Error('registry schema requires explicit reconciliation');
+    }
     this.#db.exec(`PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF; PRAGMA max_page_count=16384;
-      CREATE TABLE IF NOT EXISTS candidate(singleton INTEGER PRIMARY KEY CHECK(singleton=1), body TEXT NOT NULL, version INTEGER NOT NULL, blocked INTEGER NOT NULL) STRICT;
-      CREATE TABLE IF NOT EXISTS receipt(nonce TEXT PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL) STRICT;
+      PRAGMA foreign_keys=ON; PRAGMA busy_timeout=2500;
+      CREATE TABLE IF NOT EXISTS candidate_history(seq INTEGER PRIMARY KEY, key TEXT UNIQUE NOT NULL, identity TEXT UNIQUE NOT NULL, body TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS candidate(singleton INTEGER PRIMARY KEY CHECK(singleton=1), key TEXT NOT NULL REFERENCES candidate_history(key), version INTEGER NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS receipt(nonce TEXT PRIMARY KEY, candidateKey TEXT NOT NULL REFERENCES candidate_history(key), kind TEXT NOT NULL, body TEXT NOT NULL) STRICT;
+      CREATE INDEX IF NOT EXISTS receipt_scope ON receipt(candidateKey,kind);
+      CREATE TRIGGER IF NOT EXISTS immutable_candidate_update BEFORE UPDATE ON candidate_history BEGIN SELECT RAISE(ABORT,'immutable candidate'); END;
+      CREATE TRIGGER IF NOT EXISTS immutable_candidate_delete BEFORE DELETE ON candidate_history BEGIN SELECT RAISE(ABORT,'immutable candidate'); END;
       CREATE TABLE IF NOT EXISTS confirmation(singleton INTEGER PRIMARY KEY CHECK(singleton=1), body TEXT NOT NULL) STRICT;
-      CREATE TABLE IF NOT EXISTS incident(id TEXT PRIMARY KEY, reason TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS incident(id TEXT PRIMARY KEY, candidateKey TEXT NOT NULL REFERENCES candidate_history(key), reason TEXT NOT NULL, issuer TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS remediation(id TEXT PRIMARY KEY, incident TEXT NOT NULL REFERENCES incident(id), candidateKey TEXT NOT NULL REFERENCES candidate_history(key), engineer TEXT NOT NULL, evidence TEXT NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS resolution(incident TEXT PRIMARY KEY REFERENCES incident(id), proposal TEXT UNIQUE NOT NULL REFERENCES remediation(id), reviewer TEXT NOT NULL, evidence TEXT NOT NULL) STRICT;
+      CREATE TRIGGER IF NOT EXISTS immutable_remediation_update BEFORE UPDATE ON remediation BEGIN SELECT RAISE(ABORT,'immutable remediation'); END;
+      CREATE TRIGGER IF NOT EXISTS immutable_remediation_delete BEFORE DELETE ON remediation BEGIN SELECT RAISE(ABORT,'immutable remediation'); END;
+      CREATE TRIGGER IF NOT EXISTS immutable_resolution_update BEFORE UPDATE ON resolution BEGIN SELECT RAISE(ABORT,'immutable resolution'); END;
+      CREATE TRIGGER IF NOT EXISTS immutable_resolution_delete BEFORE DELETE ON resolution BEGIN SELECT RAISE(ABORT,'immutable resolution'); END;
       CREATE TRIGGER IF NOT EXISTS immutable_receipt_update BEFORE UPDATE ON receipt BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
       CREATE TRIGGER IF NOT EXISTS immutable_receipt_delete BEFORE DELETE ON receipt BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
       CREATE TRIGGER IF NOT EXISTS immutable_incident_update BEFORE UPDATE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END;
-      CREATE TRIGGER IF NOT EXISTS immutable_incident_delete BEFORE DELETE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END;`);
+      CREATE TRIGGER IF NOT EXISTS immutable_incident_delete BEFORE DELETE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END; PRAGMA user_version=2;`);
   }
   close() {
     this.#db.close();
@@ -275,69 +354,148 @@ export class ReleaseRegistry {
     }
   }
   freeze(candidate) {
-    candidateKey(candidate);
+    const key = candidateKey(candidate);
     return this.#atomic(() => {
       need(
-        !this.#db.prepare('SELECT singleton FROM candidate').get(),
+        !this.#db.prepare('SELECT singleton FROM candidate').get() &&
+          !this.#db.prepare('SELECT key FROM candidate_history LIMIT 1').get(),
         'registry already bound; new registry requires reconciliation',
       );
-      this.#db.prepare('INSERT INTO candidate VALUES(1,?,0,0)').run(JSON.stringify(candidate));
+      this.#db
+        .prepare('INSERT INTO candidate_history(key,identity,body) VALUES(?,?,?)')
+        .run(key, candidate.candidate, JSON.stringify(candidate));
+      this.#db.prepare('INSERT INTO candidate VALUES(1,?,0)').run(key);
       return this.#status();
     });
   }
   #row() {
-    const row = this.#db.prepare('SELECT body,version,blocked FROM candidate WHERE singleton=1').get();
+    const row = this.#db
+      .prepare('SELECT h.body,c.key,c.version FROM candidate c JOIN candidate_history h USING(key) WHERE c.singleton=1')
+      .get();
     need(row, 'no sealed candidate');
     return { ...row, candidate: JSON.parse(row.body) };
   }
   #invalidate() {
     this.#db.exec('UPDATE candidate SET version=version+1 WHERE singleton=1; DELETE FROM confirmation;');
   }
+  #unresolved() {
+    return this.#db
+      .prepare(
+        'SELECT i.id FROM incident i LEFT JOIN resolution r ON r.incident=i.id WHERE r.incident IS NULL ORDER BY i.id',
+      )
+      .all()
+      .map((v) => v.id);
+  }
+  #incidentSnapshot() {
+    const incidents = this.#db
+      .prepare('SELECT * FROM incident ORDER BY id')
+      .all()
+      .map((row) => ({ ...row }));
+    const proposals = this.#db
+      .prepare('SELECT * FROM remediation ORDER BY id')
+      .all()
+      .map((row) => ({ ...row }));
+    const resolutions = this.#db
+      .prepare('SELECT * FROM resolution ORDER BY incident')
+      .all()
+      .map((row) => ({ ...row }));
+    return digest('incident-snapshot', { incidents, proposals, resolutions });
+  }
+  rotate(candidate, actor) {
+    need(actor?.role === 'engineer' && this.#engineers.has(actor.id), 'trusted engineer required for rotation');
+    const key = candidateKey(candidate);
+    return this.#atomic(() => {
+      const prior = this.#row();
+      need(candidate.lastGood === prior.candidate.lastGood, 'last-good change requires independent live verification');
+      need(this.#unresolved().length === 0 || candidate.lane === 'full', 'unresolved incident requires full lane');
+      this.#db
+        .prepare('INSERT INTO candidate_history(key,identity,body) VALUES(?,?,?)')
+        .run(key, candidate.candidate, JSON.stringify(candidate));
+      this.#db.prepare('UPDATE candidate SET key=? WHERE singleton=1').run(key);
+      this.#invalidate();
+      return this.#status();
+    });
+  }
   accept(record) {
     return this.#atomic(() => {
-      const { candidate } = this.#row();
+      const current = this.#row();
+      const key = record?.receipt?.candidateKey;
+      need(hash(key), 'invalid evidence candidate');
+      const priorCandidate = this.#db.prepare('SELECT body FROM candidate_history WHERE key=?').get(key);
+      need(priorCandidate, 'unknown evidence candidate');
+      const candidate = JSON.parse(priorCandidate.body);
       const r = receiptValid(record, this.#trust, candidate, this.#clock());
       const negative = negativeReceipt(r);
+      need(negative || key === current.key, 'superseded positive receipt');
       if (!negative) {
         need(evidenceMatches(r, candidate), 'receipt does not prove required evidence');
         if (r.kind === 'protection')
           need(r.payload.ownerId === this.#owner, 'protection gate is not tied to trusted owner');
-        const prior = this.#db.prepare('SELECT body FROM receipt WHERE kind=? ORDER BY rowid DESC LIMIT 1').get(r.kind);
+        const prior = this.#db
+          .prepare('SELECT body FROM receipt WHERE candidateKey=? AND kind=? ORDER BY rowid DESC LIMIT 1')
+          .get(key, r.kind);
         need(
           !prior || JSON.parse(prior.body).receipt.issuedAt <= r.issuedAt,
           'older observation may not replace newer evidence',
         );
       }
       need(!this.#db.prepare('SELECT nonce FROM receipt WHERE nonce=?').get(r.nonce), 'replayed receipt');
-      this.#db.prepare('INSERT INTO receipt VALUES(?,?,?)').run(r.nonce, r.kind, JSON.stringify(record));
-      if (negative) this.#db.exec('UPDATE candidate SET blocked=1 WHERE singleton=1;');
+      this.#db.prepare('INSERT INTO receipt VALUES(?,?,?,?)').run(r.nonce, key, r.kind, JSON.stringify(record));
+      if (negative)
+        this.#db
+          .prepare('INSERT INTO incident VALUES(?,?,?,?)')
+          .run('signed:' + r.nonce, key, r.payload.reasonCode, r.issuer);
       this.#invalidate();
       return this.#status();
     });
   }
-  #status() {
-    const row = this.#row(),
-      now = this.#clock(),
-      receipts = {};
-    for (const entry of this.#db.prepare('SELECT body FROM receipt ORDER BY rowid DESC').all()) {
+  #readCurrentReceipt(record, candidate, now) {
+    try {
+      const r = receiptValid(record, this.#trust, candidate, now);
+      if (negativeReceipt(r) || !evidenceMatches(r, candidate)) return null;
+      if (r.kind === 'protection' && r.payload.ownerId !== this.#owner) return null;
+      return r;
+    } catch {
+      // Latest evidence of a kind is invalid, expired or no longer trusted.
+      // Never silently fall back to an older passing observation.
+      return null;
+    }
+  }
+  #currentReceipts(row, now) {
+    const receipts = {};
+    for (const entry of this.#db
+      .prepare('SELECT body FROM receipt WHERE candidateKey=? ORDER BY rowid DESC')
+      .all(row.key)) {
       const record = JSON.parse(entry.body);
       if (Object.hasOwn(receipts, record.receipt.kind)) continue;
-      try {
-        const r = receiptValid(record, this.#trust, row.candidate, now);
-        receipts[r.kind] = !negativeReceipt(r) && evidenceMatches(r, row.candidate) ? r : null;
-      } catch {
-        // Latest evidence of a kind is invalid, expired or no longer trusted.
-        // Never silently fall back to an older passing observation.
-        receipts[record.receipt.kind] = null;
-      }
+      receipts[record.receipt.kind] = this.#readCurrentReceipt(record, row.candidate, now);
     }
+    return receipts;
+  }
+  #missingEvidence(row, receipts) {
     const missing = requiredKinds.filter((k) => !receipts[k]);
-    if (!missing.length && !crossCheck(receipts, row.candidate)) missing.push('review-scope-mismatch');
-    const ready = !row.blocked && missing.length === 0;
+    if (missing.length) return missing;
+    if (!crossCheck(receipts, row.candidate)) missing.push('review-scope-mismatch');
+    if (
+      receipts.transport.payload.publisherWorkflowDigest !== receipts.protection.payload.publisherWorkflowDigest ||
+      receipts.transport.payload.sourceExpiresAt !== receipts.ci.payload.expiresAt
+    )
+      missing.push('transport-protection-mismatch');
+    return missing;
+  }
+  #status() {
+    const row = this.#row(),
+      now = this.#clock();
+    const receipts = this.#currentReceipts(row, now);
+    const missing = this.#missingEvidence(row, receipts);
+    const blockers = this.#unresolved(),
+      incidentSnapshot = this.#incidentSnapshot();
+    const ready = blockers.length === 0 && missing.length === 0;
     const snapshot = ready
       ? digest('owner-review-snapshot', {
           candidate: row.candidate,
           version: row.version,
+          incidentSnapshot,
           receipts: requiredKinds.map((k) => receiptDigest(receipts[k])),
         })
       : null;
@@ -346,7 +504,9 @@ export class ReleaseRegistry {
     return {
       candidate: row.candidate,
       version: row.version,
-      blocked: !!row.blocked,
+      blocked: blockers.length > 0,
+      blockers,
+      incidentSnapshot,
       missing,
       ready,
       snapshot,
@@ -362,7 +522,7 @@ export class ReleaseRegistry {
   status() {
     return this.#atomic(() => this.#status());
   }
-  reportConcern(key, reason, actor) {
+  reportConcern(key, reason, actor, sourceCandidateKey) {
     need(
       id(key) &&
         typeof reason === 'string' &&
@@ -373,9 +533,68 @@ export class ReleaseRegistry {
       'authenticated owner concern required',
     );
     return this.#atomic(() => {
-      this.#row();
-      this.#db.prepare('INSERT INTO incident VALUES(?,?)').run(key, reason);
-      this.#db.exec('UPDATE candidate SET blocked=1 WHERE singleton=1;');
+      const current = this.#row();
+      const source = sourceCandidateKey ?? current.key;
+      need(
+        hash(source) && this.#db.prepare('SELECT key FROM candidate_history WHERE key=?').get(source),
+        'unknown concern candidate',
+      );
+      this.#db.prepare('INSERT INTO incident VALUES(?,?,?,?)').run('owner:' + key, source, reason, actor.id);
+      this.#invalidate();
+      return this.#status();
+    });
+  }
+  proposeRemediation({ incident, proposal, evidence, candidateKey: key }, actor) {
+    need(
+      actor?.role === 'engineer' &&
+        this.#engineers.has(actor.id) &&
+        incidentId(incident) &&
+        id(proposal) &&
+        hash(evidence),
+      'trusted engineer remediation evidence required',
+    );
+    return this.#atomic(() => {
+      const current = this.#row();
+      const source = this.#db.prepare('SELECT candidateKey FROM incident WHERE id=?').get(incident);
+      need(
+        key === current.key &&
+          current.candidate.lane === 'full' &&
+          source &&
+          source.candidateKey !== key &&
+          this.#unresolved().includes(incident),
+        'incident must be independently addressed in a full successor',
+      );
+      this.#db.prepare('INSERT INTO remediation VALUES(?,?,?,?,?)').run(proposal, incident, key, actor.id, evidence);
+      this.#invalidate();
+      return this.#status();
+    });
+  }
+  verifyRemediation({ incident, proposal, evidence, candidateKey: key }, actor) {
+    need(
+      actor?.role === 'reviewer' &&
+        this.#reviewers.has(actor.id) &&
+        incidentId(incident) &&
+        id(proposal) &&
+        hash(evidence),
+      'independent reviewer evidence required',
+    );
+    return this.#atomic(() => {
+      const current = this.#row();
+      const row = this.#db
+        .prepare('SELECT * FROM remediation WHERE incident=? AND candidateKey=? ORDER BY rowid DESC LIMIT 1')
+        .get(incident, key);
+      need(
+        key === current.key &&
+          current.candidate.lane === 'full' &&
+          row?.candidateKey === key &&
+          row.id === proposal &&
+          row.incident === incident &&
+          row.engineer !== actor.id &&
+          row.evidence !== evidence &&
+          this.#unresolved().includes(incident),
+        'current independent remediation proposal required',
+      );
+      this.#db.prepare('INSERT INTO resolution VALUES(?,?,?,?)').run(incident, proposal, actor.id, evidence);
       this.#invalidate();
       return this.#status();
     });
@@ -398,11 +617,17 @@ export class ReleaseRegistry {
   // Explicit local rehearsal, not a deploy grant. Consume the same exact
   // owner confirmation atomically after rechecking current proof and incident
   // state. No action outside this private registry is possible here.
-  rehearseDispatch({ snapshot, run, attempt, artifactId, archiveSha256, reviewSnapshot }) {
+  rehearseDispatch({ snapshot, run, attempt, artifactId, archiveSha256, reviewSnapshot, transport }) {
     return this.#atomic(() => {
       const current = this.#status();
       const c = current.candidate;
-      const latest = this.#db.prepare("SELECT body FROM receipt WHERE kind='review' ORDER BY rowid DESC LIMIT 1").get();
+      const latest = this.#db
+        .prepare("SELECT body FROM receipt WHERE candidateKey=? AND kind='review' ORDER BY rowid DESC LIMIT 1")
+        .get(candidateKey(c));
+      const copied = this.#db
+        .prepare("SELECT body FROM receipt WHERE candidateKey=? AND kind='transport' ORDER BY rowid DESC LIMIT 1")
+        .get(candidateKey(c));
+      const bound = copied && JSON.parse(copied.body).receipt.payload;
       need(
         current.confirmCurrent &&
           snapshot === current.snapshot &&
@@ -411,7 +636,17 @@ export class ReleaseRegistry {
           artifactId === c.artifactId &&
           archiveSha256 === c.archiveSha256 &&
           latest &&
-          JSON.parse(latest.body).receipt.payload.snapshot === reviewSnapshot,
+          JSON.parse(latest.body).receipt.payload.snapshot === reviewSnapshot &&
+          bound &&
+          transport &&
+          [
+            'publisherRun',
+            'publisherAttempt',
+            'publisherWorkflowDigest',
+            'transportArtifactId',
+            'transportArchiveSha256',
+            'tarSha256',
+          ].every((k) => transport[k] === bound[k]),
         'owner clearance, artifact or review snapshot changed',
       );
       this.#db.exec('DELETE FROM confirmation; UPDATE candidate SET version=version+1 WHERE singleton=1;');
@@ -419,6 +654,8 @@ export class ReleaseRegistry {
         simulation: true,
         wouldDispatch: c.candidate,
         archiveSha256: c.archiveSha256,
+        transportArtifactId: bound.transportArtifactId,
+        transportArchiveSha256: bound.transportArchiveSha256,
         publicationEligible: false,
       };
     });
