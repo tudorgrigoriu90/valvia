@@ -108,10 +108,7 @@ try {
     ),
     0,
   );
-  assert.equal(
-    await page.evaluate(async () => (globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length)),
-    0,
-  );
+  assert.equal(await page.evaluate(async () => (await globalThis.caches.keys()).length), 0);
   server.revoke();
   for (const path of ['/', '/atlas-assets/M04.json', '/_review/current', '/404.html']) {
     assert.equal((await context.request.get(server.origin + path)).status(), 401);

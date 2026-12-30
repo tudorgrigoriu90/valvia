@@ -57,12 +57,7 @@ try {
         ),
         0,
       );
-      assert.equal(
-        await page.evaluate(async () =>
-          globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length,
-        ),
-        0,
-      );
+      assert.equal(await page.evaluate(async () => (await globalThis.caches.keys()).length), 0);
       await page.goto(origin + '/privacy/');
       assert.equal(await page.locator('[data-offline-enable]').count(), 0);
       assert.equal(await page.locator('[data-offline-disable]').count(), 0);
@@ -98,12 +93,7 @@ try {
         ),
         0,
       );
-      assert.equal(
-        await page.evaluate(async () =>
-          globalThis.caches === undefined ? 0 : (await globalThis.caches.keys()).length,
-        ),
-        0,
-      );
+      assert.equal(await page.evaluate(async () => (await globalThis.caches.keys()).length), 0);
       assert.deepEqual(blocked, [], 'Unexpected external or submission request');
       // no-store and no worker: the already displayed document is not a cache.
       // Block network before a new navigation rather than claiming current pixels vanish.
