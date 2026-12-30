@@ -12,8 +12,7 @@ and perform **no deployment**. Preserve all existing live-build environment
 variables and exact consent configuration, checkout history, Node version,
 lockfile, validation, browser tests and Lighthouse gates. Set an explicit
 artifact retention window (proposal: 14 days, subject to repository limits),
-archive the verified build independently before expiry, and label by exact run,
-attempt and source SHA. Never treat a successful PR build as final-main proof.
+archive the verified build independently before expiry, and record its exact run, attempt and source SHA. Never treat a successful PR build as final-main proof.
 
 The independently operated release coordinator observes and verifies the final
 main run, successful exact jobs, Sonar provider/check, repository ID, workflow
@@ -62,7 +61,7 @@ does not substitute for the independent API observer or an owner authorization.
    exact source/tree, current required review and changes, receipts, clinical and
    engineering clearance, rollback target and both approved workflows. The
    existing registry rehearsal deliberately lacks real trust keys and authority.
-   Add a transport receipt bound to this same snapshot before actual integration.
+   The offline registry now requires an independent transport receipt bound to this same snapshot; its planned publisher-run observer remains shape validation only.
 2. The explicit GitHub `github-pages` environment independently requires the
    release owner's approval, disallows self-approval of the initiating run and
    has no routine bypass. Set the snapshot confirmation to occur once the exact
@@ -97,7 +96,7 @@ does not substitute for the independent API observer or an owner authorization.
    clinical and illustration targets, search, consent, algorithm and installed
    offline behavior; only then update last-good. Preserve the previous last-good
    archive even if a new release is not accepted. The owner must separately
-   authorize any actual rollback, with current privacy and safety checks.
+   authorize any actual rollback, with current privacy and safety checks. Record the archived build’s consent revision and the current receiver compatibility; a rejected legacy revision is intentional, not permission to restore outdated analytics consent or rewind Insights state. Rehearse a fresh reader and an installed B offline copy through A → B → archived A, including an offline return after A has been fetched and activated. Disconnected clients cannot be recalled remotely.
 6. Use a durable incident ledger outside rotating candidates. Every unresolved
    serious concern has its own identity, source candidate, affected scope and
    severity; carry it forward fail-closed. Only separate documented resolution
@@ -105,6 +104,19 @@ does not substitute for the independent API observer or an owner authorization.
    blocker with a new candidate ID, reinstall, fresh signature or general pass.
    Superseded candidate late negative evidence must still freeze an overlapping
    successor; ambiguous impact freezes the successor until scope is reconciled.
+
+## Local rollback runtime drill
+
+After independently verifying the saved archive, extract it privately and run
+`node operations/staging/examples/rehearse-rollback-local.mjs <verified-directory> <tree-sha256>`.
+A locally installed test browser is required (optional executable override:
+`VALVIA_REHEARSAL_CHROMIUM`). The example serves the exact original on loopback,
+adds an invented B marker and worker version only in server memory, and switches
+back to archived A. It checks the original tree after the drill, an installed
+reader's worker/cache replacement, offline search, fresh reader and zero external
+requests. This is not a Pages deployment or rollback permission. It does not
+exercise a different live consent configuration, so the receiving service and
+archived consent-revision compatibility remain independent prerequisites.
 
 ## Administrator migration checklist (for Tudor/repository administrator)
 
