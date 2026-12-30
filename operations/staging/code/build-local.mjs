@@ -46,7 +46,53 @@ function replaceSection(text, before, after, replacement) {
   return text.slice(0, start) + replacement + text.slice(end);
 }
 
-export function prepareSource(root, { editorialFixture = false, privatePreview = false, privateReview = false } = {}) {
+// The public site and the Google-protected private preview have different
+// hosting and account boundaries. Never display the public-only notice as a
+// description of the private service. Apply these substitutions on the
+// disposable private build only; no production privacy source is changed.
+function privatePolicy(text, privateReview) {
+  text = replaceSection(
+    text,
+    '    <h2 id="summary">',
+    '    <h2 id="analytics"',
+    '    <h2 id="summary">Summary</h2>\n' +
+      '    <p>This is the private Valvia staging preview, not the public website. Access requires an individually approved Google account. The public Valvia website remains free to use without an account. Private staging does not submit usage statistics or unsuccessful search words to Valvia Insights. Please keep patient details and personal information out of searches, filters and review notes.</p>\n',
+  );
+  text = replaceSection(
+    text,
+    '    <h2 id="hosting">',
+    '    <h2 id="reports">',
+    '    <h2 id="hosting">Private hosting and sign-in</h2>\n' +
+      '    <p>The private staging service is hosted by UpCloud in Stockholm, Sweden. Google handles sign-in. Valvia verifies the Google account identifier against the private access list and keeps its assigned role. A restricted session cookie is used to keep you signed in. Network delivery exposes technical information such as IP addresses and browser headers.</p>\n' +
+      (privateReview
+        ? '    <p>Private review records keep provisional comments, decisions, reviewer identity, timestamps and the exact staging candidate and target as part of the project review history. They are separate from the public site, cannot authorise publication, and are not sent to production Insights or public issue trackers.</p>\n'
+        : '') +
+      '    <p>The public Valvia website is hosted separately on GitHub Pages. Public search and advertising reports do not measure searches within this private preview.</p>\n',
+  );
+  text = replaceExactly(
+    text,
+    'Closing the tab normally ends its session. Clearing site data can remove preferences, saved references and offline\n      content. Clear browser history separately to remove history entries.',
+    'Closing a tab normally ends its tab-specific state. Use Account / sign out to end the private login session. Clearing site data can remove preferences and saved references on this staging origin; it does not erase server-side review records. Clear browser history separately to remove history entries.',
+  );
+  text = replaceSection(
+    text,
+    '    <h2 id="privacy-contact">',
+    "    <p>\n      <a href={withBase(base, '/')}>Back to the home page</a>",
+    '    <h2 id="privacy-contact">Privacy requests</h2>\n    <p>For a private request about Valvia staging, contact the owner at <a href="mailto:valvia.echo@gmail.com">valvia.echo@gmail.com</a>. Google provides this mailbox through Gmail. Do not include patient information. Do not use a public issue tracker for a private request.</p>\n',
+  );
+  text = replaceExactly(
+    text,
+    "import { analyticsConfig, privacyContact } from '../../core/site/analytics';",
+    "import { analyticsConfig } from '../../core/site/analytics';",
+  );
+  return replaceExactly(text, 'const email = privacyContact(process.env);\n', '');
+}
+
+export function prepareSource(
+  root,
+  { editorialFixture = false, privatePreview = false, privateReview = false, privacyNoticeRevision = false } = {},
+) {
+  if (privacyNoticeRevision && !privatePreview) fail('Private policy requires private preview');
   if (privateReview && !privatePreview) fail('Review shell requires private preview');
   if (editorialFixture && privatePreview) fail('Fictional edits are forbidden in real previews');
   if (privateReview) prepareReviewContext(root);
@@ -65,12 +111,13 @@ export function prepareSource(root, { editorialFixture = false, privatePreview =
         ? '    <h2 id="offline">Offline access</h2>\n    <p>Offline storage is disabled in private staging.</p>\n'
         : '    <h2 id="offline">Offline access</h2>\n    <p>Offline storage is disabled in this local staging rehearsal.</p>\n',
     );
-    return replaceSection(
+    text = replaceSection(
       text,
       '    <h2 id="reports">',
       '    <h2 id="privacy-contact">',
       '    <h2 id="reports"><span id="problem-reports">Reporting a problem</span></h2>\n    <p>Public reporting is disabled during staging review.</p>\n',
     );
+    return privacyNoticeRevision ? privatePolicy(text, privateReview) : text;
   });
   edit(
     root,
@@ -209,7 +256,18 @@ function run(cmd, args, cwd, env) {
   if (result.error || result.status !== 0) fail(cmd + ' failed: ' + (result.error ?? result.status));
 }
 
-function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview, privateReview = false }) {
+function buildIsolated({
+  repo,
+  root,
+  node22,
+  npmCache,
+  candidate,
+  privatePreview,
+  privateReview = false,
+  privacyNoticeRevision = false,
+}) {
+  if (privacyNoticeRevision && (!privatePreview || !candidate.endsWith('-policy-v3')))
+    fail('New private policy requires its own candidate identity');
   if (process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true')
     fail('Local rehearsal must never run in Actions');
   repo = resolve(repo);
@@ -247,7 +305,7 @@ function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview
   // Offline only: the caller prepopulates the cache via an authorised npm ci.
   const npmCli = join(dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js');
   run(node22, [npmCli, 'ci', '--offline', '--ignore-scripts', '--cache', resolve(npmCache)], checkout, env);
-  prepareSource(checkout, { editorialFixture: !privatePreview, privatePreview, privateReview });
+  prepareSource(checkout, { editorialFixture: !privatePreview, privatePreview, privateReview, privacyNoticeRevision });
   // Same ordered steps as package.json build, with the tsx loader rather than
   // its CLI IPC server (the sandbox disallows opening that socket).
   const buildSteps = [
@@ -331,6 +389,21 @@ export function buildPrivateReview({ repo, root, node22, npmCache }) {
     candidate: 'review-baseline-' + baseline.slice(0, 8),
     privatePreview: true,
     privateReview: true,
+  });
+}
+
+// Separate local candidate. Existing hosted binding and review database are
+// deliberately not replaced; the current hosted runtime will deny this ID.
+export function buildPrivateReviewPolicyPreview({ repo, root, node22, npmCache }) {
+  return buildIsolated({
+    repo,
+    root,
+    node22,
+    npmCache,
+    candidate: 'review-baseline-' + baseline.slice(0, 8) + '-policy-v3',
+    privatePreview: true,
+    privateReview: true,
+    privacyNoticeRevision: true,
   });
 }
 
