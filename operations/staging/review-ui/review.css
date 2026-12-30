@@ -1,0 +1,50 @@
+.stage-review-panel {
+  max-width: 76rem;
+  margin: 0.5rem auto;
+  padding: 1rem;
+  border: 2px solid #b66b20;
+  background: #fff6e8;
+  color: #261c12;
+  border-radius: 0.5rem;
+}
+.stage-review-panel[hidden],
+.stage-review-panel form[hidden] {
+  display: none;
+}
+.stage-review-panel a {
+  color: #174c77;
+}
+.stage-review-panel h2,
+.stage-review-panel h3 {
+  margin: 0.4rem 0;
+}
+.stage-review-panel textarea {
+  width: 100%;
+  min-height: 4rem;
+  display: block;
+}
+.stage-review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.3rem;
+}
+.stage-review-controls button,
+[data-stage-review-target] {
+  border: 1px solid currentColor;
+  background: #fff;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.3rem;
+  color: #261c12;
+  cursor: pointer;
+}
+[data-stage-review-target] {
+  margin: 0.35rem;
+  display: inline-block;
+  font-size: 0.85rem;
+}
+
+[data-stage-review-target][hidden] {
+  display: none;
+}
