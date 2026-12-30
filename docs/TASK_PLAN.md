@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-28
+> **Last updated:** 2026-12-30
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -14,6 +14,10 @@ Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `
 | Release in progress | **R0: Walking skeleton** |
 | Last completed | CH-156 · Combined QoL 1–5 integration candidate |
 | Next up | Complete the combined QoL validation and obtain deployment approval. The candidate is not yet published. |
+
+### CH-158 · Technical documentation standard
+
+**Status** · done. Require Markdown and UML diagrams under `docs/` for every technical decision and feature design. See [the documentation rules](../CLAUDE.md#7-documentation).
 
 ### CH-156 · Combined QoL 1–5
 
@@ -748,3 +752,4 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks; follow-up resolved new viewer reliability findings. Live revision `616862f`: CI #257 passed, 1,487 files byte-identical to the official artifact. Clinical content unchanged. Three older sealed-template reliability flags remain. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |
 
 | 2026-12-28 | CH-157 | Stage Insights notice-only handoff with accurate hosting and storage disclosures, an explicit offline download, and legacy analytics providers disabled. Keep report service and synthetic verification outside the public checkout. Collector activation and production push require separate approval. | `CH-157: prepare inactive Valvia Insights release` |
+| 2026-12-30 | CH-158 | Add the Markdown and UML requirement to the engineering rules, completion checklist and contributor guide. | `CH-158: require Markdown and UML for technical decisions and designs` |
