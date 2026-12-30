@@ -123,18 +123,18 @@ function parsePage(root, path) {
   need(marks.length === 1, 'ambiguous stage identity: ' + path);
   const main = d.querySelectorAll('main');
   need(main.length === 1, 'missing or ambiguous main: ' + path);
-  return { route: routeFor(path), candidate: marks[0].getAttribute('data-valvia-stage'), main: main[0] };
+  return { route: routeFor(path), candidate: marks[0].dataset.valviaStage, main: main[0] };
 }
 
 function atlasSource(source, add, code, deps) {
-  need(/^[A-Z][0-9]{2,3}$/.test(code), 'ambiguous Atlas code');
+  need(/^[A-Z]\d{2,3}$/.test(code), 'ambiguous Atlas code');
   const raw = read(source, 'release/tte-atlas/data/entries/' + code + '.json');
   return add('atlas-source', '/internal-source/atlas/', code, { raw }, deps, false);
 }
 
 function atlasFrames(a, assets, add, route, sourceDep, renderer, payload) {
   const { entry, images } = payload;
-  need(entry.code === a.getAttribute('data-atlas-code'), 'Atlas payload code mismatch');
+  need(entry.code === a.dataset.atlasCode, 'Atlas payload code mismatch');
   const deps = [sourceDep, renderer];
   const imageHashes = Object.fromEntries(
     Object.keys(images)
@@ -162,13 +162,13 @@ function atlasFrames(a, assets, add, route, sourceDep, renderer, payload) {
 function atlasTargets(page, source, sources, assets, add) {
   const a = page.main.querySelector('[data-atlas-code][data-method-targets]');
   if (!a) return new Map();
-  const code = a.getAttribute('data-atlas-code');
+  const code = a.dataset.atlasCode;
   const src = atlasSource(source, add, code, [sources.evidence]);
   const payloadHost = a.querySelector('[data-payload][data-payload-sha]');
   const frameTargets = [];
   if (payloadHost) {
-    const path = payloadHost.getAttribute('data-payload');
-    need(assets.hash(path) === payloadHost.getAttribute('data-payload-sha'), 'Atlas payload digest mismatch');
+    const path = payloadHost.dataset.payload;
+    need(assets.hash(path) === payloadHost.dataset.payloadSha, 'Atlas payload digest mismatch');
     frameTargets.push(...atlasFrames(a, assets, add, page.route, src, sources.renderer, assets.json(path)));
   } else {
     // The seven immutable embedded acquisition documents have no JSON frame
@@ -198,7 +198,7 @@ function atlasTargets(page, source, sources, assets, add) {
       );
   }
   const destinations = new Map();
-  const raw = JSON.parse(a.getAttribute('data-method-targets'));
+  const raw = JSON.parse(a.dataset.methodTargets);
   need(Array.isArray(raw), 'Atlas destination registry missing');
   for (const target of raw) {
     need(
@@ -218,10 +218,10 @@ function guideTargets(page, node, destinations, assets, add, deps) {
   const row = node.closest('[id][data-age-content]');
   need(row && page.main.contains(row), 'method link missing structural row');
   const block = row.closest('section.block[id]');
-  const topic = page.route.split('/').filter(Boolean).at(-1);
+  const topic = page.route.split('/').findLast(Boolean);
   need(block && topic, 'method link missing structural block or topic');
   const from = topic + '/' + block.id + '/' + row.id;
-  const guides = JSON.parse(node.getAttribute('data-method-guides'));
+  const guides = JSON.parse(node.dataset.methodGuides);
   need(
     Array.isArray(guides) && guides.length && node.getAttribute('href') === guides[0].url,
     'method guide registry or primary href differs',
@@ -275,7 +275,7 @@ function pageDetails(page, deps, destinations, assets, add) {
     // inserted/reordered rows. Topic-source invalidates all rows on that topic.
     const kind = row.id.includes('-fn-') ? 'footnote' : 'reference-row';
     result.push(
-      add(kind, page.route, row.id, { rendered: fragment(row), age: row.getAttribute('data-age-content') }, [
+      add(kind, page.route, row.id, { rendered: fragment(row), age: row.dataset.ageContent }, [
         ...deps,
         ...(guidesByRow.get(row.id) ?? []),
       ]),
@@ -286,7 +286,7 @@ function pageDetails(page, deps, destinations, assets, add) {
     need(heading?.id, 'algorithm node missing structural heading');
     result.push(
       add('algorithm-node', page.route, heading.id, { rendered: fragment(node) }, deps, true, {
-        node: node.getAttribute('data-dt-node'),
+        node: node.dataset.dtNode,
         block: node.closest('section[id]')?.id ?? '',
       }),
     );
@@ -302,6 +302,44 @@ function pageDetails(page, deps, destinations, assets, add) {
   return result;
 }
 
+function scanDocuments(root, files, candidate) {
+  const fallback = { unanchoredBlocks: 0, missingTopicSource: 0, legacyEmbeddedDocuments: 0, redirectDocuments: 0 };
+  const html = files.filter((p) => p.path.endsWith('.html'));
+  const pages = [];
+  const nonPages = [];
+  for (const f of html) {
+    const page = parsePage(root, f.path);
+    if (page) {
+      need(page.candidate === candidate, 'mixed candidate marker');
+      pages.push(page);
+    } else {
+      const kind = f.path.startsWith('atlas-assets/') ? 'embedded-atlas' : 'redirect';
+      if (kind === 'embedded-atlas') fallback.legacyEmbeddedDocuments++;
+      else fallback.redirectDocuments++;
+      nonPages.push({ path: f.path, digest: f.sha256, kind });
+    }
+  }
+  return { pages, nonPages, fallback };
+}
+
+function collectPage(page, sources, fallback, destinations, assets, add, source) {
+  const slug = page.route
+    .split('/')
+    .findLast(Boolean)
+    ?.replace(/\.html$/, '');
+  const evidence = sources.topics.get(slug);
+  if (!evidence && page.main.querySelector('section.block[id]')) fallback.missingTopicSource++;
+  fallback.unanchoredBlocks += page.main.querySelectorAll('section.block:not([id])').length;
+  const deps = evidence ? [sources.renderer, evidence] : [sources.renderer, sources.fallback];
+  const children = pageDetails(page, deps, destinations, assets, add);
+  const methods = [...(destinations.get(page.route)?.values() ?? [])].map((x) => x.id);
+  // Whole main is always reviewable as a fallback for prose, non-anchored
+  // blocks, tables and controls. It does not claim per-element completeness.
+  const pagePayload = { rendered: fragment(page.main) };
+  if (page.route === '/about/') pagePayload.copySource = read(source, 'site/pages/about.astro');
+  add('page', page.route, 'main', pagePayload, [...deps, ...children, ...methods]);
+}
+
 export function targetCensus({ root, record, source }) {
   need(
     record.kind === 'private-preview' &&
@@ -315,45 +353,13 @@ export function targetCensus({ root, record, source }) {
   const { add, targets } = registry();
   const sources = sourceIndex(source, add);
   const assets = assetIndex(root, manifest);
-  const fallback = { unanchoredBlocks: 0, missingTopicSource: 0, legacyEmbeddedDocuments: 0, redirectDocuments: 0 };
-  const html = manifest.files.filter((p) => p.path.endsWith('.html'));
-  const pages = [];
-  const nonPages = [];
-  for (const f of html) {
-    const page = parsePage(root, f.path);
-    if (page) {
-      need(page.candidate === record.candidate, 'mixed candidate marker');
-      pages.push(page);
-    } else {
-      const kind = f.path.startsWith('atlas-assets/') ? 'embedded-atlas' : 'redirect';
-      if (kind === 'embedded-atlas') fallback.legacyEmbeddedDocuments++;
-      else fallback.redirectDocuments++;
-      nonPages.push({ path: f.path, digest: f.sha256, kind });
-    }
-  }
+  const { pages, nonPages, fallback } = scanDocuments(root, manifest.files, record.candidate);
   const destinations = new Map();
   for (const page of pages) {
     const items = atlasTargets(page, source, sources, assets, add);
     if (items.size) destinations.set(page.route, items);
   }
-  for (const page of pages) {
-    const slug = page.route
-      .split('/')
-      .filter(Boolean)
-      .at(-1)
-      ?.replace(/\.html$/, '');
-    const evidence = sources.topics.get(slug);
-    if (!evidence && page.main.querySelector('section.block[id]')) fallback.missingTopicSource++;
-    fallback.unanchoredBlocks += page.main.querySelectorAll('section.block:not([id])').length;
-    const deps = evidence ? [sources.renderer, evidence] : [sources.renderer, sources.fallback];
-    const children = pageDetails(page, deps, destinations, assets, add);
-    const methods = [...(destinations.get(page.route)?.values() ?? [])].map((x) => x.id);
-    // Whole main is always reviewable as a fallback for prose, non-anchored
-    // blocks, tables and controls. It does not claim per-element completeness.
-    const pagePayload = { rendered: fragment(page.main) };
-    if (page.route === '/about/') pagePayload.copySource = read(source, 'site/pages/about.astro');
-    add('page', page.route, 'main', pagePayload, [...deps, ...children, ...methods]);
-  }
+  for (const page of pages) collectPage(page, sources, fallback, destinations, assets, add, source);
   const entries = [...targets.values()].sort((a, b) => compareCanonical(a.id, b.id));
   const counts = {};
   for (const t of entries) counts[t.kind] = (counts[t.kind] ?? 0) + 1;
