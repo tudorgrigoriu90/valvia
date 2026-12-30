@@ -72,7 +72,7 @@ function authIdentityHeader(req) {
 function permittedTransport(req) {
   const remote = req.socket.remoteAddress;
   return (
-    (remote === '127.0.0.1' || remote === '::ffff:127.0.0.1') &&
+    remote === '127.0.0.1' &&
     req.headers.host === host &&
     req.headers['x-forwarded-proto'] === 'https' &&
     !authIdentityHeader(req)
@@ -192,33 +192,44 @@ async function endSession(req, res, sessions, id, session) {
   res.setHeader('Clear-Site-Data', '"cache", "storage"');
   redirect(res, '/');
 }
-export function gateway({ provider, member, mayEnroll = () => false, files, sessions = new Sessions() }) {
+function authenticatedRoute(req, res, route, sessions, member, files) {
+  const { path } = route;
+  const id = readCookie(req.headers.cookie, cookies.session);
+  const session = sessions.get(id, member);
+  if (!session) return loginPage(req, res, files);
+  if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session);
+  if (path === '/auth/logout') return endSession(req, res, sessions, id, session);
+  if (path.startsWith('/auth/') || path.startsWith('/_review/') || path.startsWith('/_release/'))
+    return blank(res, 404);
+  return serveStatic(files, req, res);
+}
+
+// The same handler is exercised by an isolated HTTPS test listener; the
+// deployed entry point always uses the loopback HTTP gateway below.
+export function gatewayHandler({ provider, member, mayEnroll = () => false, files, sessions = new Sessions() }) {
+  return async (req, res) => {
+    for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
+    try {
+      if (!permittedTransport(req)) return blank(res, 403);
+      const route = requestPath(req.url);
+      if (!route) return blank(res, 400);
+      const { path, query } = route;
+      if (path === '/_health' && req.method === 'GET') return blank(res, 204);
+      if (path === '/auth/start') return startLogin(req, res, query, sessions, provider, files);
+      if (path === '/auth/callback') return await finishLogin(req, res, query, sessions, provider, member, mayEnroll);
+      return await authenticatedRoute(req, res, route, sessions, member, files);
+    } catch {
+      // No callback codes, identities, paths, query strings or review detail in logs or responses.
+      if (!res.headersSent) blank(res, 403);
+      else res.end();
+    }
+  };
+}
+
+export function gateway(options) {
   const server = createServer(
     { requestTimeout: 15000, headersTimeout: 10000, maxHeaderSize: 16384 },
-    async (req, res) => {
-      for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
-      try {
-        if (!permittedTransport(req)) return blank(res, 403);
-        const route = requestPath(req.url);
-        if (!route) return blank(res, 400);
-        const { path, query } = route;
-        if (path === '/_health' && req.method === 'GET') return blank(res, 204);
-        if (path === '/auth/start') return startLogin(req, res, query, sessions, provider, files);
-        if (path === '/auth/callback') return await finishLogin(req, res, query, sessions, provider, member, mayEnroll);
-        const id = readCookie(req.headers.cookie, cookies.session);
-        const session = sessions.get(id, member);
-        if (!session) return loginPage(req, res, files);
-        if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session);
-        if (path === '/auth/logout') return await endSession(req, res, sessions, id, session);
-        if (path.startsWith('/auth/') || path.startsWith('/_review/') || path.startsWith('/_release/'))
-          return blank(res, 404);
-        return serveStatic(files, req, res);
-      } catch {
-        // No callback codes, identities, paths, query strings or review detail in logs or responses.
-        if (!res.headersSent) blank(res, 403);
-        else res.end();
-      }
-    },
+    gatewayHandler(options),
   );
   server.maxConnections = 64;
   return server;

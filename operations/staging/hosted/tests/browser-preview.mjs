@@ -1,15 +1,15 @@
-// Real baseline tree + real gateway routing on a test-only loopback HTTPS proxy.
+// Real baseline tree + real gateway routing on a test-only loopback HTTPS listener.
 // A synthetic session is created directly for these browser checks only; it is
 // NOT an actual Google login and cannot run as the deployed entry point.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:https';
-import { request } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { staticSnapshot } from '../../code/static-fixture.mjs';
 import { FAC_ROUTE, FAC_ROW, FAC_ATLAS } from '../../code/real-targets.mjs';
-import { gateway } from '../gateway.mjs';
+import { gatewayHandler } from '../gateway.mjs';
+import { chromiumExecutable } from '../../code/local-paths.mjs';
 import { Sessions, cookies } from '../sessions.mjs';
 import { issuer, origin } from '../google.mjs';
 const root = new URL('../../../../../.valvia-private-preview/', import.meta.url);
@@ -28,53 +28,38 @@ const provider = {
     throw new Error('test has no Google credentials');
   },
 };
-const server = gateway({
+const handler = gatewayHandler({
   provider,
   member: (i) => (i.subject === identity.subject ? { id: i.subject, role: 'viewer' } : undefined),
   files,
   sessions,
 });
+const tls = new URL('../../../../../valvia-preview-browser/tls/', import.meta.url);
+// The test listener calls the real gateway directly. No request-derived
+// upstream destination, copied response headers, or network proxy is needed.
+let testOrigin = '';
+const server = createServer(
+  { key: readFileSync(new URL('staging-test.key', tls)), cert: readFileSync(new URL('staging-test.crt', tls)) },
+  (req, res) => {
+    // Normalize only the test transport's trusted, fixed Host and Origin.
+    req.headers.host = new URL(origin).host;
+    req.headers['x-forwarded-proto'] = 'https';
+    if (req.headers.origin === testOrigin) req.headers.origin = origin;
+    return handler(req, res);
+  },
+);
 await new Promise((ok, fail) => {
   server.once('error', fail);
   server.listen(0, '127.0.0.1', ok);
 });
-const tls = new URL('../../../../../valvia-preview-browser/tls/', import.meta.url);
-const proxy = createServer(
-  { key: readFileSync(new URL('staging-test.key', tls)), cert: readFileSync(new URL('staging-test.crt', tls)) },
-  (req, res) => {
-    const upstream = request(
-      {
-        host: '127.0.0.1',
-        port: server.address().port,
-        path: req.url,
-        method: req.method,
-        headers: {
-          ...req.headers,
-          Host: new URL(origin).host,
-          'X-Forwarded-Proto': 'https',
-          ...(req.headers.origin === testOrigin ? { Origin: origin } : {}),
-        },
-      },
-      (r) => {
-        res.writeHead(r.statusCode, r.headers);
-        r.pipe(res);
-      },
-    );
-    upstream.on('error', () => res.destroy());
-    req.pipe(upstream);
-  },
-);
-await new Promise((ok, fail) => {
-  proxy.once('error', fail);
-  proxy.listen(0, '127.0.0.1', ok);
-});
-// The isolated TLS listener cannot bind port 443 in this environment.
-// The production Host and Origin checks are separately exercised exactly in gateway.test.mjs.
-const testOrigin = 'https://127.0.0.1:' + proxy.address().port;
+// Exact production Host/Origin checks are separately exercised in gateway.test.mjs.
+testOrigin = 'https://127.0.0.1:' + server.address().port;
+const executablePath = chromiumExecutable();
+assert.ok(executablePath, 'The isolated browser binary must be present in the protected toolchain');
 let browser;
 try {
   browser = await chromium.launch({
-    executablePath: '/tmp/chromium',
+    executablePath,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--no-proxy-server'],
   });
   for (const viewport of [
@@ -153,6 +138,5 @@ try {
   }
 } finally {
   await browser?.close();
-  await new Promise((ok) => proxy.close(ok));
   await new Promise((ok) => server.close(ok));
 }

@@ -104,6 +104,33 @@ function paths(root, relative = '') {
     .sort(compareCanonical);
 }
 
+function wrapDocument(output, rel, candidate, privatePreview) {
+  const file = join(output, rel);
+  let html = readFileSync(file, 'utf8');
+  // Generated HTML uses one robots meta per noindex page. Keep all other
+  // serialized bytes (including CSP style hashes) untouched.
+  html = html.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, '');
+  html = replaceExactly(html, '</head>', '<meta name="robots" content="noindex,nofollow"></head>');
+  if (!embedded.test(rel) && !/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) {
+    html = replaceExactly(html, '</head>', '<link rel="stylesheet" href="/stage-rehearsal.css"></head>');
+    const body = html.match(/<body\b[^>]*>/i)?.[0];
+    if (!body) fail('Missing body: ' + rel);
+    html = replaceExactly(
+      html,
+      body,
+      body +
+        '<aside data-valvia-stage="' +
+        candidate +
+        '" data-pagefind-ignore>Valvia Staging · ' +
+        candidate +
+        (privatePreview
+          ? ' · private preview · publication disabled <form method="get" action="/auth/session"><button type="submit">Account / sign out</button></form></aside>'
+          : ' · local rehearsal only</aside>'),
+    );
+  }
+  writeFileSync(file, html);
+}
+
 export function wrapStage(source, output, candidate, { privatePreview = false } = {}) {
   if (
     !candidatePattern.test(candidate) ||
@@ -125,32 +152,8 @@ export function wrapStage(source, output, candidate, { privatePreview = false } 
     join(output, 'stage-rehearsal.css'),
     '[data-valvia-stage]{position:sticky;top:0;z-index:90;background:#ffd39e;color:#261c12;padding:.5rem 1rem;text-align:center;font:600 0.9rem/1.35 system-ui,sans-serif;} [data-stage-review-target]{display:inline-block;margin:.4rem;font:inherit;border:1px solid currentColor;padding:.25rem .5rem;border-radius:.3rem;color:inherit;}\n',
   );
-  for (const rel of paths(output).filter((p) => p.endsWith('.html'))) {
-    const file = join(output, rel);
-    let html = readFileSync(file, 'utf8');
-    // Generated HTML uses one robots meta per noindex page. Keep all other
-    // serialized bytes (including CSP style hashes) untouched.
-    html = html.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, '');
-    html = replaceExactly(html, '</head>', '<meta name="robots" content="noindex,nofollow"></head>');
-    if (!embedded.test(rel) && !/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) {
-      html = replaceExactly(html, '</head>', '<link rel="stylesheet" href="/stage-rehearsal.css"></head>');
-      const body = html.match(/<body\b[^>]*>/i)?.[0];
-      if (!body) fail('Missing body: ' + rel);
-      html = replaceExactly(
-        html,
-        body,
-        body +
-          '<aside data-valvia-stage="' +
-          candidate +
-          '" data-pagefind-ignore>Valvia Staging · ' +
-          candidate +
-          (privatePreview
-            ? ' · private preview · publication disabled <form method="get" action="/auth/session"><button type="submit">Account / sign out</button></form></aside>'
-            : ' · local rehearsal only</aside>'),
-      );
-    }
-    writeFileSync(file, html);
-  }
+  for (const rel of paths(output).filter((p) => p.endsWith('.html')))
+    wrapDocument(output, rel, candidate, privatePreview);
   if (fileManifest(source).digest !== sourceManifest.digest) fail('Source tree changed during wrapping');
   const report = inspectStage(output);
   if (!report.ok || report.candidate !== candidate) fail('Staging preflight failed: ' + JSON.stringify(report));

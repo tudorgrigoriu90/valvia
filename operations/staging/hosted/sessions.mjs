@@ -45,7 +45,7 @@ export function localReturn(raw) {
   const allowed = new Set(['view', 'panel', 'signal', 'picture', 'teaching']);
   const safeQuery = new URLSearchParams();
   for (const [key, value] of url.searchParams) {
-    if (allowed.has(key) && /^[1-9][0-9]{0,2}$/.test(value) && !safeQuery.has(key)) safeQuery.set(key, value);
+    if (allowed.has(key) && /^[1-9]\d{0,2}$/.test(value) && !safeQuery.has(key)) safeQuery.set(key, value);
   }
   return url.pathname + (safeQuery.size ? '?' + safeQuery.toString() : '');
 }
