@@ -1,0 +1,22 @@
+# Independent site block, not a replacement Caddy configuration.
+# Before applying: verify actual shared Caddy service/config and existing host health.
+# Validate the complete candidate configuration; reload gracefully, never restart Insights.
+staging.valvia-echo.se {
+    # No access log on this host: callbacks and search queries are sensitive.
+    reverse_proxy 127.0.0.1:7402 {
+        header_up Host staging.valvia-echo.se
+        header_up X-Forwarded-Proto https
+        header_up -Authorization
+        header_up -Proxy-Authorization
+        header_up -X-Auth-Request-User
+        header_up -X-Auth-Request-Email
+        header_up -X-Auth-Request-Groups
+        header_up -X-Forwarded-User
+        header_up -X-Forwarded-Email
+        header_up -X-Forwarded-Groups
+        header_up -X-Remote-User
+        header_up -Remote-User
+        header_up -X-Valvia-Role
+        header_up -X-Valvia-User
+    }
+}

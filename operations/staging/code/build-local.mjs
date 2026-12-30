@@ -46,7 +46,8 @@ function replaceSection(text, before, after, replacement) {
   return text.slice(0, start) + replacement + text.slice(end);
 }
 
-export function prepareSource(root, { editorialFixture = false } = {}) {
+export function prepareSource(root, { editorialFixture = false, privatePreview = false } = {}) {
+  if (editorialFixture && privatePreview) fail('Fictional edits are forbidden in real previews');
   edit(root, 'site/layouts/Base.astro', (text) => {
     text = replaceExactly(text, "      import '../scripts/register-sw';\n", '');
     text = replaceExactly(text, "      import '../scripts/offline-indicator';\n", '');
@@ -58,7 +59,9 @@ export function prepareSource(root, { editorialFixture = false } = {}) {
       text,
       '    <h2 id="offline">',
       '    <h2 id="hosting">',
-      '    <h2 id="offline">Offline access</h2>\n    <p>Offline storage is disabled in this local staging rehearsal.</p>\n',
+      privatePreview
+        ? '    <h2 id="offline">Offline access</h2>\n    <p>Offline storage is disabled in private staging.</p>\n'
+        : '    <h2 id="offline">Offline access</h2>\n    <p>Offline storage is disabled in this local staging rehearsal.</p>\n',
     );
     return replaceSection(
       text,
@@ -101,7 +104,7 @@ function paths(root, relative = '') {
     .sort(compareCanonical);
 }
 
-export function wrapStage(source, output, candidate) {
+export function wrapStage(source, output, candidate, { privatePreview = false } = {}) {
   if (
     !candidatePattern.test(candidate) ||
     existsSync(output) ||
@@ -141,7 +144,9 @@ export function wrapStage(source, output, candidate) {
           candidate +
           '" data-pagefind-ignore>Valvia Staging · ' +
           candidate +
-          ' · local rehearsal only</aside>',
+          (privatePreview
+            ? ' · private preview · publication disabled <form method="get" action="/auth/session"><button type="submit">Account / sign out</button></form></aside>'
+            : ' · local rehearsal only</aside>'),
       );
     }
     writeFileSync(file, html);
@@ -157,7 +162,7 @@ function run(cmd, args, cwd, env) {
   if (result.error || result.status !== 0) fail(cmd + ' failed: ' + (result.error ?? result.status));
 }
 
-export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1' }) {
+function buildIsolated({ repo, root, node22, npmCache, candidate, privatePreview }) {
   if (process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true')
     fail('Local rehearsal must never run in Actions');
   repo = resolve(repo);
@@ -195,7 +200,7 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
   // Offline only: the caller prepopulates the cache via an authorised npm ci.
   const npmCli = join(dirname(process.execPath), '../lib/node_modules/npm/bin/npm-cli.js');
   run(node22, [npmCli, 'ci', '--offline', '--ignore-scripts', '--cache', resolve(npmCache)], checkout, env);
-  prepareSource(checkout, { editorialFixture: true });
+  prepareSource(checkout, { editorialFixture: !privatePreview, privatePreview });
   // Same ordered steps as package.json build, with the tsx loader rather than
   // its CLI IPC server (the sandbox disallows opening that socket).
   const buildSteps = [
@@ -212,7 +217,7 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
     ['--import', 'tsx', 'pipeline/links/cli.ts', '--site'],
   ];
   for (const step of buildSteps) run(node22, step, checkout, env);
-  const { source, stage: manifest, report } = wrapStage(join(checkout, 'dist'), stage, candidate);
+  const { source, stage: manifest, report } = wrapStage(join(checkout, 'dist'), stage, candidate, { privatePreview });
   // Check the wrapped tree as well as clean build. Keep the existing link
   // checker unchanged, with a different directory argument.
   run(
@@ -229,7 +234,8 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
     env,
   );
   const record = {
-    simulation: true,
+    simulation: !privatePreview,
+    ...(privatePreview ? { kind: 'private-preview', publicationAuthorized: false } : {}),
     published: false,
     candidate,
     baseline: revision,
@@ -245,6 +251,23 @@ export function buildLocal({ repo, root, node22, npmCache, candidate = 'dry-rc1'
   };
   writeFileSync(join(root, 'stage-record.json'), JSON.stringify(record, null, 2));
   return { candidate, files: manifest.files.length, stageDigest: manifest.digest, report };
+}
+
+export function buildLocal({ candidate = 'dry-rc1', ...options }) {
+  return buildIsolated({ ...options, candidate, privatePreview: false });
+}
+
+// An actual baseline preview: no synthetic content, no review authority,
+// no deploy capability. The artifact manifest is still independently checked.
+export function buildPrivatePreview({ repo, root, node22, npmCache }) {
+  return buildIsolated({
+    repo,
+    root,
+    node22,
+    npmCache,
+    candidate: 'baseline-' + baseline.slice(0, 8),
+    privatePreview: true,
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
