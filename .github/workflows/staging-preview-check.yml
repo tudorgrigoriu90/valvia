@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   staging-verification:
-    if: github.head_ref == 'review/staging-private-preview-v1' || github.head_ref == 'review/staging-target-census-v1' || github.head_ref == 'review/staging-provisional-review-v1' || github.head_ref == 'review/staging-release-registry-v1'
+    if: github.head_ref == 'review/staging-private-preview-v1' || github.head_ref == 'review/staging-target-census-v1' || github.head_ref == 'review/staging-provisional-review-v1' || github.head_ref == 'review/staging-release-registry-v1' || github.head_ref == 'review/staging-frozen-publisher-v1'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,4 +26,4 @@ jobs:
       - name: Execute the offline staging and authentication tests
         run: node --test operations/staging/tests/*.test.mjs operations/staging/hosted/tests/*.test.mjs
       - name: Validate frozen artifact archive boundary
-        run: python3 -B -m unittest discover -s operations/staging/tests -p test_release_archive.py
+        run: python3 -B -m unittest discover -s operations/staging/tests -p 'test_*.py'

@@ -100,7 +100,7 @@ def tar_manifest(stream):
             "files": len(files), "bytes": total, "publicationEligible": False}
 
 
-def inspect(path, expected_archive, expected_tree):
+def inspect(path, expected_archive, expected_tree, *, include_tar=False):
     require(HASH.fullmatch(expected_archive) and HASH.fullmatch(expected_tree), "expected independent digests required")
     s = path.lstat()
     require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and 0 < s.st_size <= MAX_BYTES,
@@ -117,8 +117,13 @@ def inspect(path, expected_archive, expected_tree):
             require(not info.is_dir() and not info.flag_bits & 1 and stat.S_IFMT(mode) in (0, stat.S_IFREG)
                     and info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                     and 0 < info.file_size <= MAX_BYTES, "invalid Pages envelope entry")
+            if include_tar:
+                with envelope.open(info) as tar:
+                    tar_hash = sha(tar)
             with envelope.open(info) as tar:
                 result = tar_manifest(tar)
+            if include_tar:
+                result["tarSha256"] = tar_hash
         require(result["digest"] == expected_tree, "frozen Pages tree checksum differs")
     result["archiveSha256"] = actual
     return result
