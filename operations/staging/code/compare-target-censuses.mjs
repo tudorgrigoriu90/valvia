@@ -67,6 +67,10 @@ function effective(census) {
   return nodes;
 }
 
+export function validateTargetCensus(census) {
+  effective(census);
+}
+
 export function compareTargetCensuses(previous, candidate) {
   need(previous.candidate !== candidate.candidate, 'fresh candidate identity required');
   const a = effective(previous),

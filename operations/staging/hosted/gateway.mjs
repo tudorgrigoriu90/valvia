@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { cookies, cookie, readCookie, localReturn, unsafeUrlText, Sessions } from './sessions.mjs';
 import { origin, issuer } from './google.mjs';
+import { reviewRoute } from './review-api.mjs';
 import { closedHeaders, serveStatic, lookupStatic } from '../code/static-fixture.mjs';
 
 const host = new URL(origin).host;
@@ -192,13 +193,14 @@ async function endSession(req, res, sessions, id, session) {
   res.setHeader('Clear-Site-Data', '"cache", "storage"');
   redirect(res, '/');
 }
-function authenticatedRoute(req, res, route, sessions, member, files) {
+function authenticatedRoute(req, res, route, sessions, member, files, review) {
   const { path } = route;
   const id = readCookie(req.headers.cookie, cookies.session);
   const session = sessions.get(id, member);
   if (!session) return loginPage(req, res, files);
   if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session);
   if (path === '/auth/logout') return endSession(req, res, sessions, id, session);
+  if (review && path.startsWith('/_review/')) return reviewRoute(req, res, route, session, review);
   if (path.startsWith('/auth/') || path.startsWith('/_review/') || path.startsWith('/_release/'))
     return blank(res, 404);
   return serveStatic(files, req, res);
@@ -206,7 +208,14 @@ function authenticatedRoute(req, res, route, sessions, member, files) {
 
 // The same handler is exercised by an isolated HTTPS test listener; the
 // deployed entry point always uses the loopback HTTP gateway below.
-export function gatewayHandler({ provider, member, mayEnroll = () => false, files, sessions = new Sessions() }) {
+export function gatewayHandler({
+  provider,
+  member,
+  mayEnroll = () => false,
+  files,
+  sessions = new Sessions(),
+  review,
+}) {
   return async (req, res) => {
     for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
     try {
@@ -217,7 +226,7 @@ export function gatewayHandler({ provider, member, mayEnroll = () => false, file
       if (path === '/_health' && req.method === 'GET') return blank(res, 204);
       if (path === '/auth/start') return startLogin(req, res, query, sessions, provider, files);
       if (path === '/auth/callback') return await finishLogin(req, res, query, sessions, provider, member, mayEnroll);
-      return await authenticatedRoute(req, res, route, sessions, member, files);
+      return await authenticatedRoute(req, res, route, sessions, member, files, review);
     } catch {
       // No callback codes, identities, paths, query strings or review detail in logs or responses.
       if (!res.headersSent) blank(res, 403);
