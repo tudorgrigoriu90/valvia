@@ -135,12 +135,12 @@ function mount(banner, initial) {
           note: note.value,
         }),
       });
-      feedback.textContent =
-        result.status === 409
-          ? result.disposition === 'quarantined'
+      if (result.status === 409)
+        feedback.textContent =
+          result.disposition === 'quarantined'
             ? 'Late concern saved privately and blocked.'
-            : 'Review changed; select again.'
-          : 'Provisional review saved' + (result.blocked ? '; blocker remains.' : '.');
+            : 'Review changed; select again.';
+      else feedback.textContent = 'Provisional review saved' + (result.blocked ? '; blocker remains.' : '.');
       clear();
       await refresh();
     } catch {
@@ -177,11 +177,10 @@ function mount(banner, initial) {
 }
 const banner = document.querySelector('[data-valvia-stage]');
 if (banner) {
-  request('/_review/page?route=' + encodeURIComponent(location.pathname))
-    .then((data) => {
-      if (data.candidate === banner.dataset.valviaStage && data.publicationEligible === false) mount(banner, data);
-    })
-    .catch(() => {
-      /* viewer or unavailable review: retain baseline browse-only */
-    });
+  try {
+    const data = await request('/_review/page?route=' + encodeURIComponent(location.pathname));
+    if (data.candidate === banner.dataset.valviaStage && data.publicationEligible === false) mount(banner, data);
+  } catch {
+    // Viewer or unavailable review: retain baseline browse-only.
+  }
 }

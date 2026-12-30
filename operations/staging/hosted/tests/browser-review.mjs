@@ -46,12 +46,11 @@ const handler = gatewayHandler({
   files,
   sessions,
   review,
-  member: (i) =>
-    i.subject === identity.subject
-      ? { id: i.subject, role: 'owner' }
-      : i.subject === viewer.subject
-        ? { id: i.subject, role: 'viewer' }
-        : undefined,
+  member: (i) => {
+    if (i.subject === identity.subject) return { id: i.subject, role: 'owner' };
+    if (i.subject === viewer.subject) return { id: i.subject, role: 'viewer' };
+    return undefined;
+  },
 });
 const tls = new URL('../../../../../valvia-preview-browser/tls/', import.meta.url);
 let testOrigin = '';

@@ -31,36 +31,35 @@ async function requestJson(req) {
     return undefined;
   }
 }
+function readContext(res, route, session, store) {
+  const page = route.path === '/_review/page';
+  const values = route.query.getAll(page ? 'route' : 'target');
+  if (values.length !== 1 || route.query.size !== 1) return reply(res, 400, { error: 'invalid-context' });
+  const data = page ? store.page(values[0], session.actor) : store.history(values[0], session.actor);
+  if (!data) return reply(res, 404, { error: 'unknown-context' });
+  return reply(res, 200, page ? { ...data, csrf: session.csrf } : { entries: data, publicationEligible: false });
+}
+async function submitDecision(req, res, session, store, revalidate) {
+  if (req.headers.origin !== origin || !sameToken(req.headers['x-review-csrf'], session.csrf))
+    return reply(res, 403, { error: 'invalid-provenance' });
+  const p = await requestJson(req);
+  if (!p) return reply(res, 400, { error: 'invalid-request' });
+  const current = revalidate();
+  if (
+    current?.actor.role !== 'owner' ||
+    current.actor.id !== session.actor.id ||
+    !sameToken(current.csrf, session.csrf)
+  )
+    return reply(res, 403, { error: 'review-session-revoked' });
+  const result = store.submit(p, current.actor);
+  return reply(res, result.status, result);
+}
 export async function reviewRoute(req, res, route, session, store, revalidate) {
   if (session.actor.role !== 'owner') return reply(res, 403, { error: 'review-forbidden' });
-  if (route.path === '/_review/page' && req.method === 'GET') {
-    const paths = route.query.getAll('route');
-    if (paths.length !== 1 || route.query.size !== 1) return reply(res, 400, { error: 'invalid-context' });
-    const data = store.page(paths[0], session.actor);
-    if (!data) return reply(res, 404, { error: 'unknown-context' });
-    return reply(res, 200, { ...data, csrf: session.csrf });
+  if (req.method === 'GET' && ['/_review/page', '/_review/history'].includes(route.path)) {
+    return readContext(res, route, session, store);
   }
-  if (route.path === '/_review/history' && req.method === 'GET') {
-    const targets = route.query.getAll('target');
-    if (targets.length !== 1 || route.query.size !== 1) return reply(res, 400, { error: 'invalid-context' });
-    const data = store.history(targets[0], session.actor);
-    if (!data) return reply(res, 404, { error: 'unknown-context' });
-    return reply(res, 200, { entries: data, publicationEligible: false });
-  }
-  if (route.path === '/_review/decision' && req.method === 'POST' && !route.query.size) {
-    if (req.headers.origin !== origin || !sameToken(req.headers['x-review-csrf'], session.csrf))
-      return reply(res, 403, { error: 'invalid-provenance' });
-    const p = await requestJson(req);
-    if (!p) return reply(res, 400, { error: 'invalid-request' });
-    const current = revalidate();
-    if (
-      current?.actor.role !== 'owner' ||
-      current.actor.id !== session.actor.id ||
-      !sameToken(current.csrf, session.csrf)
-    )
-      return reply(res, 403, { error: 'review-session-revoked' });
-    const result = store.submit(p, current.actor);
-    return reply(res, result.status, result);
-  }
+  if (route.path === '/_review/decision' && req.method === 'POST' && !route.query.size)
+    return submitDecision(req, res, session, store, revalidate);
   return reply(res, 404, { error: 'unknown-review-route' });
 }
