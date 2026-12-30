@@ -5,6 +5,8 @@ import { gateway } from '../gateway.mjs';
 import { GoogleProvider, issuer, origin } from '../google.mjs';
 import { Sessions, cookies, localReturn } from '../sessions.mjs';
 import { allowedMember } from '../allowlist.mjs';
+import { ReviewStore } from '../review-store.mjs';
+import { targetDigest } from '../../code/manifest.mjs';
 const identity = { issuer, subject: 'synthetic-owner-123', email: 'synthetic-owner@gmail.com' };
 const initialRoster = [{ subject: identity.subject, email: identity.email, role: 'owner' }];
 const files = new Map([
@@ -15,7 +17,7 @@ const files = new Map([
 function co(response, name) {
   return response.headers['set-cookie']?.find((c) => c.startsWith(name + '='))?.split(';')[0];
 }
-async function isolated(t) {
+async function isolated(t, review) {
   let roster = initialRoster;
   let granted = identity;
   let exchanges = 0;
@@ -38,6 +40,7 @@ async function isolated(t) {
     member: (i) => allowedMember(roster, i),
     mayEnroll: (e) => e === identity.email,
     files,
+    review,
   });
   await new Promise((ok, fail) => {
     server.once('error', fail);
@@ -246,4 +249,79 @@ test('sessions expire idle and absolutely; flow expires; only safe local return 
   ])
     assert.equal(localReturn(path), '/');
   assert.equal(localReturn('/measurement-atlas/rv-fac-adult/?view=2'), '/measurement-atlas/rv-fac-adult/?view=2');
+});
+
+test('optional review API requires exact session role, origin, CSRF, candidate context; no release endpoint', async (t) => {
+  const target = {
+    id: 'page:fixture',
+    kind: 'page',
+    route: '/',
+    anchor: 'main',
+    digest: 'c'.repeat(64),
+    required: true,
+    scope: 'synthetic',
+    dependsOn: [],
+  };
+  const expected = {
+    candidate: 'fixture-only',
+    stage: 'a'.repeat(64),
+    graph: targetDigest('target-census', { entries: [target] }),
+    revision: 'b'.repeat(40),
+  };
+  const census = {
+    schema: 'valvia.target-census.v1',
+    publicationEligible: false,
+    independentScopeVerified: false,
+    candidate: expected.candidate,
+    stage: expected.stage,
+    graphDigest: expected.graph,
+    revision: expected.revision,
+    targets: [target],
+  };
+  const review = new ReviewStore({ filename: ':memory:', expected, census });
+  t.after(() => review.close());
+  const { send, login, setRoster } = await isolated(t, review);
+  assert.equal((await send('/_review/page?route=%2F')).status, 401);
+  const { session } = await login();
+  const headers = { Cookie: session };
+  const result = await send('/_review/page?route=%2F', { headers });
+  const state = JSON.parse(result.body);
+  assert.equal(result.status, 200);
+  assert.equal(state.publicationEligible, false);
+  assert.equal(state.targets[0].id, target.id);
+  const post = {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json', Origin: origin, 'X-Review-CSRF': state.csrf },
+    body: JSON.stringify({
+      candidate: expected.candidate,
+      graph: expected.graph,
+      digest: target.digest,
+      target: target.id,
+      version: 0,
+      key: 'synthetic-request-00000001',
+      action: 'changes',
+      note: 'Synthetic fixture only',
+    }),
+  };
+  assert.equal(
+    (await send('/_review/decision', { ...post, headers: { ...post.headers, Origin: 'https://other.invalid' } }))
+      .status,
+    403,
+  );
+  assert.equal(
+    (await send('/_review/decision', { ...post, headers: { ...post.headers, 'X-Review-CSRF': 'invalid' } })).status,
+    403,
+  );
+  assert.equal(
+    (await send('/_review/decision', { ...post, headers: { ...post.headers, 'X-Valvia-Role': 'owner' } })).status,
+    403,
+  );
+  assert.equal((await send('/_review/decision', post)).status, 200);
+  const history = await send('/_review/history?target=page%3Afixture', { headers });
+  assert.equal(JSON.parse(history.body).entries[0].note, 'Synthetic fixture only');
+  assert.equal((await send('/_release/authorize', post)).status, 404);
+  setRoster([{ ...initialRoster[0], role: 'viewer' }]);
+  assert.equal((await send('/_review/page?route=%2F', { headers })).status, 403);
+  assert.equal((await send('/_review/decision', post)).status, 403);
+  assert.equal((await send('/', { headers })).status, 200);
 });

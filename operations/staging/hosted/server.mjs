@@ -1,6 +1,8 @@
 // Real UpCloud preview entry point. Fixed private paths; no caller-supplied
 // executables, filenames, fake identity provider, deploy keys, or release API.
 import { readFileSync, lstatSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 import { GoogleProvider } from './google.mjs';
 import { gateway } from './gateway.mjs';
 import { loadRoster, allowedMember } from './allowlist.mjs';
@@ -11,30 +13,56 @@ import { baseline } from '../code/build-local.mjs';
 const config = '/etc/valvia-staging';
 const stage = '/srv/valvia-staging/site';
 const roster = config + '/members.json';
-function rootFile(path, maxBytes) {
+function readTrustedRootFile(path, maxBytes) {
   const s = lstatSync(path);
   if (!s.isFile() || s.nlink !== 1 || s.uid !== 0 || (s.mode & 0o027) !== 0 || s.size > maxBytes)
     throw new Error('Untrusted configuration file');
-  return JSON.parse(readFileSync(path, 'utf8'));
+  return readFileSync(path);
+}
+function rootFile(path, maxBytes) {
+  return JSON.parse(readTrustedRootFile(path, maxBytes).toString('utf8'));
 }
 function trustedDirectory(path) {
   const s = lstatSync(path);
   if (!s.isDirectory() || s.uid !== 0 || (s.mode & 0o022) !== 0) throw new Error('Untrusted private directory');
 }
-function start() {
+export function verifyReviewBinding(record, binding, bytes) {
+  if (
+    binding.candidate !== record.candidate ||
+    binding.stage !== record.manifest.digest ||
+    binding.revision !== baseline ||
+    binding.sourceTree !== record.sourceTree ||
+    createHash('sha256').update(bytes).digest('hex') !== binding.censusSha256
+  )
+    throw new Error('Review binding differs from verified configuration');
+  const census = JSON.parse(bytes.toString('utf8'));
+  if (census.sourceTree !== binding.sourceTree) throw new Error('Review source tree mismatch');
+  return census;
+}
+function initializeReview(createReview, record) {
+  const binding = rootFile(config + '/review-binding.json', 16384);
+  const bytes = readTrustedRootFile(config + '/review-census.json', 8 * 1024 * 1024);
+  return createReview({ census: verifyReviewBinding(record, binding, bytes), expected: binding });
+}
+
+export function start({ createReview } = {}) {
   trustedDirectory(config);
   trustedDirectory(stage);
   if (process.argv.length !== 2) throw new Error('Unexpected arguments');
   const oauth = rootFile(config + '/oauth.json', 16384);
   const record = rootFile(config + '/candidate.json', 1048576);
   const report = inspectStage(stage);
+  const expectedCandidate = (createReview ? 'review-baseline-' : 'baseline-') + baseline.slice(0, 8);
   if (
     record.kind !== 'private-preview' ||
     record.simulation !== false ||
     record.published !== false ||
     record.publicationAuthorized !== false ||
     record.baseline !== baseline ||
-    record.candidate !== 'baseline-' + baseline.slice(0, 8) ||
+    record.candidate !== expectedCandidate ||
+    (createReview
+      ? record.provisionalReview !== true || record.publicationEligible !== false
+      : record.provisionalReview === true) ||
     !/^[a-f0-9]{64}$/.test(record.manifest?.digest ?? '') ||
     !report.ok ||
     report.candidate !== record.candidate ||
@@ -63,18 +91,23 @@ function start() {
     return pending.includes(email);
   };
   loadRoster(roster);
-  const server = gateway({ provider, member, mayEnroll, files });
+  const review = createReview ? initializeReview(createReview, record) : undefined;
+  const server = gateway({ provider, member, mayEnroll, files, review });
   server.on('error', () => {
     process.stderr.write('Staging listener failed\n');
     process.exitCode = 1;
   });
   server.listen(7402, '127.0.0.1', () =>
-    process.stdout.write('Private baseline preview ready; publication disabled\n'),
+    process.stdout.write(
+      (review ? 'Private provisional review ready' : 'Private baseline preview ready') + '; publication disabled\n',
+    ),
   );
 }
-try {
-  start();
-} catch {
-  process.stderr.write('Private staging refused unsafe configuration or candidate\n');
-  process.exitCode = 1;
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    start();
+  } catch {
+    process.stderr.write('Private staging refused unsafe configuration or candidate\n');
+    process.exitCode = 1;
+  }
 }

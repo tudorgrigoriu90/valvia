@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   staging-verification:
-    if: github.head_ref == 'review/staging-private-preview-v1' || github.head_ref == 'review/staging-target-census-v1'
+    if: github.head_ref == 'review/staging-private-preview-v1' || github.head_ref == 'review/staging-target-census-v1' || github.head_ref == 'review/staging-provisional-review-v1'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
