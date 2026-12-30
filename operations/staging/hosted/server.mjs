@@ -39,20 +39,59 @@ export function verifyReviewBinding(record, binding, bytes) {
   if (census.sourceTree !== binding.sourceTree) throw new Error('Review source tree mismatch');
   return census;
 }
-function initializeReview(createReview, record) {
+const rotationCandidate = 'review-baseline-' + baseline.slice(0, 8) + '-policy-v3';
+const hex = (v) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
+function contextShape(context) {
+  return (
+    context &&
+    Object.keys(context).length === 4 &&
+    typeof context.candidate === 'string' &&
+    hex(context.graph) &&
+    hex(context.stage) &&
+    context.publicationEligible === false
+  );
+}
+// The separately authorized operator must create this root-owned record from
+// the exact stopped predecessor and the verified local successor migration.
+// This fixed policy successor is not a general upload/activation mechanism.
+export function verifyRotationBinding(record, binding, rotation) {
+  if (
+    !rotation ||
+    Object.keys(rotation).length !== 3 ||
+    !contextShape(rotation.from) ||
+    !contextShape(rotation.to) ||
+    rotation.from.candidate !== 'review-baseline-' + baseline.slice(0, 8) ||
+    rotation.to.candidate !== rotationCandidate ||
+    rotation.to.candidate !== record.candidate ||
+    rotation.to.candidate !== binding.candidate ||
+    rotation.to.stage !== record.manifest.digest ||
+    rotation.to.stage !== binding.stage ||
+    rotation.to.graph !== binding.graph ||
+    rotation.from.stage === rotation.to.stage ||
+    !hex(rotation.receiptDigest)
+  )
+    throw new Error('Untrusted private rotation binding');
+  return rotation.receiptDigest;
+}
+function initializeReview(createReview, record, policyRotation) {
   const binding = rootFile(config + '/review-binding.json', 16384);
   const bytes = readTrustedRootFile(config + '/review-census.json', 8 * 1024 * 1024);
-  return createReview({ census: verifyReviewBinding(record, binding, bytes), expected: binding });
+  const expectedRotation = policyRotation
+    ? verifyRotationBinding(record, binding, rootFile(config + '/review-rotation.json', 16384))
+    : undefined;
+  return createReview({ census: verifyReviewBinding(record, binding, bytes), expected: binding, expectedRotation });
 }
 
-export function start({ createReview } = {}) {
+export function start({ createReview, policyRotation = false } = {}) {
+  if (policyRotation && !createReview) throw new Error('Review rotation requires separate review entry point');
   trustedDirectory(config);
   trustedDirectory(stage);
   if (process.argv.length !== 2) throw new Error('Unexpected arguments');
   const oauth = rootFile(config + '/oauth.json', 16384);
   const record = rootFile(config + '/candidate.json', 1048576);
   const report = inspectStage(stage);
-  const expectedCandidate = (createReview ? 'review-baseline-' : 'baseline-') + baseline.slice(0, 8);
+  const originalCandidate = (createReview ? 'review-baseline-' : 'baseline-') + baseline.slice(0, 8);
+  const expectedCandidate = policyRotation ? rotationCandidate : originalCandidate;
   if (
     record.kind !== 'private-preview' ||
     record.simulation !== false ||
@@ -91,7 +130,7 @@ export function start({ createReview } = {}) {
     return pending.includes(email);
   };
   loadRoster(roster);
-  const review = createReview ? initializeReview(createReview, record) : undefined;
+  const review = createReview ? initializeReview(createReview, record, policyRotation) : undefined;
   const server = gateway({ provider, member, mayEnroll, files, review });
   server.on('error', () => {
     process.stderr.write('Staging listener failed\n');
