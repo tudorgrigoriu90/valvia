@@ -136,7 +136,7 @@ test('all static, API and error paths require authentication; only liveness is c
   assert.equal(health.status, 204);
   assert.equal(health.body, '');
   for (const h of [
-    { Host: '145.225.88.152' },
+    { Host: '192.0.2.1' },
     { 'X-Forwarded-Proto': 'http' },
     { 'X-Forwarded-Email': identity.email },
     { Authorization: 'Bearer bogus' },

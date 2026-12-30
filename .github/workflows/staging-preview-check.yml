@@ -1,0 +1,21 @@
+name: Private staging review checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  staging-verification:
+    if: github.head_ref == 'review/staging-private-preview-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install isolated preview dependencies
+        run: npm ci --ignore-scripts --prefix operations/staging/hosted
+      - name: Audit production preview dependencies
+        run: npm audit --omit=dev --audit-level=moderate --prefix operations/staging/hosted
+      - name: Execute the offline staging and authentication tests
+        run: node --test operations/staging/tests/*.test.mjs operations/staging/hosted/tests/*.test.mjs
