@@ -29,8 +29,8 @@ Read these before starting any task:
 3. **TDD.** Write a failing test first, make it pass with the simplest code, then refactor (§5).
 4. **Test coverage ≥ 80 %** (lines, branches, functions, statements), enforced by the test
    runner and CI. Safety-critical modules have higher targets (§6).
-5. **Documentation in Markdown** under `docs/`, with Mermaid diagrams, covering everything
-   needed for maintenance and onboarding (§7).
+5. **Thoroughly document every technical decision and every feature’s technical design** in
+   Markdown files under `docs/`. Include UML diagrams for each decision and design (§7).
 6. **`README.md` is updated on every turn that changes the repository** (§8).
 7. **`docs/TASK_PLAN.md` is updated in every push** (§9).
 
@@ -118,6 +118,7 @@ Tick all of these before `git push`:
 - [ ] Lint, format, typecheck and build pass locally (`npm run verify`).
 - [ ] Docs in `docs/` updated (architecture, ADR, runbook, content guide, diagrams) if behaviour,
       structure or conventions changed.
+- [ ] Every technical decision and feature design is documented in `docs/` with Markdown and UML diagrams (§7).
 - [ ] `README.md` updated (§8).
 - [ ] `docs/TASK_PLAN.md` updated: task status + push log entry (§9).
 - [ ] `CLAUDE.md` updated if a convention changed.
@@ -187,8 +188,14 @@ Rules:
 
 - Docs change in the **same push** as the behaviour they describe.
 - Each doc starts with purpose, audience and last-updated date.
-- Use diagrams where structure or flow matters: architecture (C4-style flowchart), content model
-  (`erDiagram` / `classDiagram`), update and approval flow (`sequenceDiagram`), CI/CD pipeline (`flowchart`).
+- For every technical decision, record the problem, constraints, alternatives, rationale and trade-offs.
+- For every feature, describe the technical design, including affected components, interfaces,
+  data flow, failure handling and how to verify the implementation.
+- Include at least one relevant UML diagram for each decision and feature design. Use Mermaid
+  class, sequence or state diagrams. Embed the diagram in the Markdown document or link to a
+  shared diagram under `docs/` that covers the decision or design. Keep both in sync with the code.
+- Supplement UML with C4-style architecture views, entity-relationship diagrams or CI/CD flowcharts
+  where useful.
 - A new engineer or a fresh Claude session must be able to set up, run, test, deploy and maintain
   the project from `README.md` + `docs/` alone.
 - Architecture decisions get an ADR in `docs/adr/` and are linked from §10 below.
