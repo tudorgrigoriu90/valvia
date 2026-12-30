@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Valvia · Release rehearsal</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #112f3a;
+        --sub: #45616a;
+        --teal: #02665e;
+        --line: #d5e0df;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f5;
+        color: var(--ink);
+        font:
+          16px/1.53 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      header {
+        background: #102e38;
+        color: white;
+      }
+      main,
+      header > div,
+      footer {
+        max-width: 1070px;
+        margin: auto;
+        padding: 0 28px;
+      }
+      header > div,
+      .topline,
+      nav,
+      li,
+      .track {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header > div {
+        height: 68px;
+      }
+      header strong {
+        font:
+          600 26px Georgia,
+          serif;
+        letter-spacing: -0.7px;
+      }
+      header small {
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        font-size: 11px;
+        color: #c2dbd8;
+      }
+      header small:before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #ffb057;
+        border-radius: 50%;
+        margin-right: 8px;
+        vertical-align: 1px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 0.87fr 1.24fr;
+        gap: 50px;
+        padding-top: 48px;
+        padding-bottom: 32px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(40px, 4.1vw, 56px)/1.07 Georgia,
+          serif;
+        letter-spacing: -1.6px;
+        margin: 12px 0 17px;
+      }
+      .lead > p,
+      .story,
+      details p,
+      footer {
+        color: var(--sub);
+      }
+      .kicker,
+      h3,
+      .topline,
+      .stats span {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--teal);
+      }
+      .intro {
+        padding-top: 7px;
+      }
+      .lead > p {
+        max-width: 39ch;
+        font-size: 17px;
+      }
+      .guide {
+        margin-top: 24px;
+        padding: 20px 0;
+        border-top: 1px solid #bdceca;
+      }
+      .guide p {
+        font-size: 15px;
+        margin-top: 8px;
+      }
+      .guide p strong {
+        color: var(--teal);
+      }
+      .panel {
+        background: white;
+        border: 1px solid #d6e0de;
+        border-radius: 20px;
+        align-self: start;
+        box-shadow: 0 9px 26px #173a4109;
+        overflow: hidden;
+      }
+      .frame {
+        padding: 24px 28px 12px;
+      }
+      .frame + .frame {
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-size: 26px;
+        line-height: 1.2;
+        letter-spacing: -0.55px;
+        margin: 17px 0 11px;
+      }
+      .story {
+        min-height: 100px;
+      }
+      .flag {
+        background: #e8f0f3;
+        color: #254d61;
+        padding: 5px 11px;
+        border-radius: 18px;
+        letter-spacing: 0.05em;
+      }
+      .go {
+        background: #daf2e9;
+        color: #046550;
+      }
+      .stop {
+        background: #ffe5d9;
+        color: #94330a;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid #dfe9e6;
+        border-radius: 12px;
+        background: #f6faf8;
+        padding: 15px 0;
+        margin: 20px 0;
+      }
+      .stats div {
+        padding: 0 16px;
+      }
+      .stats div + div {
+        border-left: 1px solid var(--line);
+      }
+      .stats span {
+        display: block;
+        color: var(--sub);
+        font-size: 10px;
+      }
+      .stats strong {
+        font-size: 17px;
+      }
+      h3 {
+        margin-bottom: 5px;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        gap: 8px;
+        padding: 8px 0;
+        font-size: 14px;
+      }
+      li + li {
+        border-top: 1px solid #e8efed;
+      }
+      li b {
+        font-size: 13px;
+      }
+      .yes {
+        color: #077052;
+      }
+      .pending {
+        color: #904600;
+      }
+      .track {
+        gap: 4px;
+        padding: 3px 28px 14px;
+      }
+      .track span {
+        height: 5px;
+        flex: 1;
+        background: #e2ebe9;
+        border-radius: 6px;
+      }
+      .track .done {
+        background: #177e74;
+      }
+      .track .on {
+        background: #c66c18;
+      }
+      nav {
+        padding: 15px 28px 22px;
+      }
+      button {
+        border: none;
+        background: var(--teal);
+        color: white;
+        min-height: 45px;
+        padding: 12px 20px;
+        font: inherit;
+        font-weight: 650;
+        font-size: 15px;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+      button:first-child {
+        background: #ebf3f1;
+        color: var(--teal);
+      }
+      button:disabled {
+        background: #f2f4f4;
+        color: #768686;
+        cursor: default;
+      }
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #b5560e;
+        outline-offset: 3px;
+      }
+      #jump {
+        background: transparent;
+        padding: 0 4px;
+        min-height: 42px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: #954500;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+        font-size: 15px;
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        padding: 8px 0 0;
+      }
+      footer {
+        padding-bottom: 30px;
+        font-size: 13px;
+      }
+      footer div {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 799px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding-top: 22px;
+        }
+        .intro {
+          display: contents;
+        }
+        .lead {
+          order: 1;
+        }
+        .panel {
+          order: 2;
+        }
+        .more {
+          order: 3;
+        }
+        h1 {
+          font-size: 37px;
+          line-height: 1.06;
+          margin: 8px 0 10px;
+        }
+        .intro p {
+          font-size: 15px;
+        }
+        .guide {
+          margin: 0;
+          padding: 14px 0;
+          border: 0;
+        }
+        header > div {
+          height: 55px;
+        }
+        .story {
+          min-height: 0;
+        }
+        main,
+        header > div,
+        footer {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .frame {
+          padding: 16px 16px 8px;
+        }
+        h2 {
+          font-size: 22px;
+          margin-top: 12px;
+        }
+        .stats {
+          margin: 14px 0;
+          padding: 12px 0;
+        }
+        .stats div {
+          padding: 0 9px;
+        }
+        .stats strong {
+          font-size: 15px;
+        }
+        .stats span {
+          font-size: 9px;
+          letter-spacing: 0.055em;
+        }
+        li {
+          font-size: 13px;
+        }
+        nav {
+          padding: 8px 16px 16px;
+        }
+        .track {
+          padding: 8px 16px;
+        }
+        button {
+          padding: 10px 14px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        header {
+          color: var(--ink);
+          background: white;
+        }
+        main {
+          display: block;
+          padding: 0;
+        }
+        section.frame[hidden] {
+          display: block !important;
+        }
+        section {
+          break-inside: avoid;
+        }
+        nav,
+        .track,
+        #jump {
+          display: none;
+        }
+        header small {
+          color: var(--ink);
+        }
+        .story {
+          min-height: 0;
+        }
+        .panel {
+          box-shadow: none;
+          border: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><strong>Valvia</strong><small>OFFLINE REHEARSAL</small></div>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="lead">
+          <div class="kicker">Release architecture &nbsp; / &nbsp; 01</div>
+          <h1>When a typo uncovers a bigger problem</h1>
+          <p>Follow a spelling correction through review. Just before release, someone spots a problem in the Atlas.</p>
+          <button id="jump" hidden>Jump to the discovery</button>
+        </div>
+        <div class="more">
+          <div class="guide">
+            <div class="kicker">What stays live?</div>
+            <p>
+              <strong>The last good version.</strong> The team can keep revising the candidate until the owner clears a
+              specific build.
+            </p>
+          </div>
+          <details>
+            <summary>How staging would work</summary>
+            <p>
+              Short-lived branches stay in the public repository. You sign in to the proposed UpCloud staging site with
+              Google. An orange strip tells you which version you are looking at. Staging sends no searches or visits to
+              the live counters.
+            </p>
+          </details>
+          <details>
+            <summary>What happens to my comments?</summary>
+            <p>
+              Select the exact row, image or algorithm step and add a private decision. If a changed illustration also
+              affects a shortcut in References, both return to your queue. An unchanged, unrelated item keeps its
+              decision.
+            </p>
+          </details>
+          <details>
+            <summary>Why does the number change?</summary>
+            <p>
+              Five baseline requirements include Valvia’s existing test suite. Full regression adds seven requirements
+              covering user journeys, different devices, clinical impact, shared features, offline updates, a second
+              browser and rollback. Each requirement can represent many tests.
+            </p>
+          </details>
+        </div>
+      </div>
+      <article class="panel" aria-label="Eight-step release rehearsal">
+        <div id="steps" aria-live="polite" aria-atomic="true"><!--STEPS--></div>
+        <div class="track" aria-hidden="true" hidden></div>
+        <nav aria-label="Rehearsal steps" hidden>
+          <button id="prev">Previous</button><button id="next">Next step →</button>
+        </nav>
+      </article>
+    </main>
+    <footer>
+      <div>
+        30 December 2026 &nbsp; · &nbsp; Generated from the local release test. The FAC scenario is fictional. Test
+        receipts and people are simulated. No site is connected and nothing can be published here.
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const frames = [...document.querySelectorAll('.frame')],
+          track = document.querySelector('.track'),
+          next = document.querySelector('#next'),
+          prev = document.querySelector('#prev'),
+          jump = document.querySelector('#jump');
+        let index = 0;
+        function show(i) {
+          index = i;
+          frames.forEach((f, j) => (f.hidden = j !== i));
+          prev.disabled = i === 0;
+          next.textContent = i === frames.length - 1 ? 'Restart' : 'Next step →';
+          track.replaceChildren(
+            ...frames.map((_, j) => {
+              const s = document.createElement('span');
+              s.className = j === i ? 'on' : j < i ? 'done' : '';
+              return s;
+            }),
+          );
+          jump.textContent = i === 3 ? 'Back to the beginning' : 'Jump to the discovery';
+        }
+        show(0);
+        document.querySelector('nav').hidden = jump.hidden = track.hidden = false;
+        function move(i) {
+          show(i);
+          if (matchMedia('(max-width:799px)').matches)
+            document.querySelector('.panel').scrollIntoView({ block: 'nearest' });
+        }
+        prev.onclick = () => move(Math.max(index - 1, 0));
+        next.onclick = () => move((index + 1) % frames.length);
+        jump.onclick = () => move(index === 3 ? 0 : 3);
+      })();
+    </script>
+  </body>
+</html>
