@@ -8,9 +8,9 @@
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on the first day of the month"] },
   "packageRules": [
     {
-      "description": "Patch and minor updates merge automatically when CI is green (backlog TS-01.2.4).",
+      "description": "Patch and minor updates require independent review during the protected-release cutover.",
       "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
-      "automerge": true,
+      "automerge": false,
       "automergeType": "pr",
       "platformAutomerge": true
     },
