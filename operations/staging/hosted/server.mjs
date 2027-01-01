@@ -73,16 +73,23 @@ export function verifyRotationBinding(record, binding, rotation) {
     throw new Error('Untrusted private rotation binding');
   return rotation.receiptDigest;
 }
-function initializeReview(createReview, record, policyRotation) {
+function initializeReview(createReview, record, policyRotation, createWorkspace) {
   const binding = rootFile(config + '/review-binding.json', 16384);
   const bytes = readTrustedRootFile(config + '/review-census.json', 8 * 1024 * 1024);
   const expectedRotation = policyRotation
     ? verifyRotationBinding(record, binding, rootFile(config + '/review-rotation.json', 16384))
     : undefined;
-  return createReview({ census: verifyReviewBinding(record, binding, bytes), expected: binding, expectedRotation });
+  const census = verifyReviewBinding(record, binding, bytes);
+  const review = createReview({ census, expected: binding, expectedRotation });
+  if (!createWorkspace) return { review };
+  const catalog = rootFile(config + '/workspace.json', 262144);
+  const art = readTrustedRootFile(config + '/workspace-art.json', 786432);
+  const workspace = createWorkspace({ review, census, expected: binding, catalog, art });
+  return { review, workspace };
 }
 
-export function start({ createReview, policyRotation = false } = {}) {
+export function start({ createReview, policyRotation = false, createWorkspace } = {}) {
+  if (createWorkspace && !createReview) throw new Error('Workspace requires review mode');
   if (policyRotation && !createReview) throw new Error('Review rotation requires separate review entry point');
   trustedDirectory(config);
   trustedDirectory(stage);
@@ -130,8 +137,10 @@ export function start({ createReview, policyRotation = false } = {}) {
     return pending.includes(email);
   };
   loadRoster(roster);
-  const review = createReview ? initializeReview(createReview, record, policyRotation) : undefined;
-  const server = gateway({ provider, member, mayEnroll, files, review });
+  const { review, workspace } = createReview
+    ? initializeReview(createReview, record, policyRotation, createWorkspace)
+    : {};
+  const server = gateway({ provider, member, mayEnroll, files, review, workspace });
   server.on('error', () => {
     process.stderr.write('Staging listener failed\n');
     process.exitCode = 1;

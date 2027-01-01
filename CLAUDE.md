@@ -224,6 +224,7 @@ Static first, near-zero cost (backlog §2). Every row links to its ADR; new arch
 | Site generator | Astro 7, static output, TypeScript strict; logic stays framework-free | [ADR 0001](docs/adr/0001-static-site-generator.md) |
 | Hosting | GitHub Pages via Actions deploy (no `gh-pages` branch, no hosted previews); base path from env; meta CSP, no inline scripts (JSON-LD data blocks only), inline styles only with SHA-256 hashes (`pipeline/csp`); indexable, sitemap and robots.txt from `pipeline/seo` (PO-10); static redirect pages | [ADR 0002](docs/adr/0002-hosting-github-pages.md), [ADR 0005](docs/adr/0005-pages-actions-deploy-no-previews.md) |
 | Content | YAML in Git, one entity per file; JSON Schema 2020-12 is the source of truth; generated TS types; own loader with line-precise errors | [ADR 0003](docs/adr/0003-content-as-code.md) |
+| Private staging | Proposed owner workspace and independent public artifact check | [ADR 0006](docs/adr/0006-private-review-workspace.md) |
 | Search | Pagefind post-build index, own search UI, synonyms indexed, precached offline | [ADR 0004](docs/adr/0004-client-side-search-pagefind.md) |
 | Offline | Own generated service worker (`pipeline/pwa`): precache all pages, assets and the search index; pages network-first | — |
 | Analytics | Cookieless (GoatCounter or Cloudflare Web Analytics), opt-in per build via a repository variable; CSP admits only its origins (`core/site/analytics.ts`) | — |

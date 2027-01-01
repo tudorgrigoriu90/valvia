@@ -66,6 +66,72 @@ class PublicTreeIsolation(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.equivalent_tar(root, Path(d) / "frozen.tar")
 
+    def test_workspace_markers_paths_and_structural_records(self):
+        cases = [
+            ("assets/example.js", b'fetch("/_workspace/access")'),
+            ("assets/example.js", b'fetch("%252f%255fworkspace%252f")'),
+            ("assets/example.js", rb'fetch("\u002F\x5fworkspace\u002f")'),
+            ("assets/example.svg", b'href="&#47;&#95;workspace&#x2f;"'),
+            ("assets/example.bin", 'href="/_workspace/"'.encode("utf-16le")),
+            ("assets/example.js", b"x" * (m.CHUNK - 2) + b"VALVIA-REVIEW-WORKSPACE.v1"),
+            ("assets/example.js", b'<button type="button">Under Review</button>'),
+            ("assets/example.json", b'{"revision":1,"renderer":"text","archived":false,"question":"demo"}'),
+            ("assets/example.json", b'{"revision":1,"renderer":"text"}' + b"x" * m.CHUNK + b'{"archived":false,"question":"demo"}'),
+            ("assets/example.json", b'{"publicationEligible":false,"csrf":"fake","records":[],"routes":[]}'),
+            ("assets/example.json", b'{"revision":1,"blocked":true,"history":[{"action":"changes","context":"text"}]}'),
+            ("assets/example.json", b'{"drafts":{},"events":[],"workspace":"original"}'),
+            ("assets/example.mjs", b"valvia.offline-feedback.v1"),
+            ("assets/example.bin", b"SQLite format 3\x00"),
+            ("assets/example.bin", bytes.fromhex("504b0304")),
+            ("assets/example.js.br", b"uninspected compressed data"),
+            ("assets/example.js.gz", b"invalid declared compression"),
+            ("assets/example.js.gz", gzip.compress(gzip.compress(b"nested payload"))),
+            ("assets/%5fworkspace/site.css", b"ordinary file"),
+            ("assets/workspace-art.json", b"ordinary file"),
+            ("assets/prototypes.sqlite-wal", b"ordinary file"),
+            ("assets/Valvia_Under_Review_v1_1.html", b"ordinary file"),
+            ("nested/.backup/saved", b"ordinary file"),
+            ("assets/backup.tgz", b"ordinary file"),
+            ("pagefind/fragment.pf_fragment", gzip.compress(b"data-valvia-workspace")),
+        ]
+        for name, data in cases:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as d:
+                root = Path(d) / "dist"
+                self.tree(root, [(name, data)])
+                with self.assertRaises(ValueError):
+                    m.inspect_public_tree(root)
+                with self.assertRaises(ValueError):
+                    self.equivalent_tar(root, Path(d) / "frozen.tar")
+
+    def test_independent_public_change_is_not_permission_to_include_other_work(self):
+        # Clean expected A output is authored separately from the mixed candidate.
+        # Legitimate disabled TEE placeholder and ordinary text stay public.
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "dist"
+            self.tree(root, [("nav.json", b'{"tee":"under development","enabled":false}'),
+                             ("search.json", b'["reference"]')])
+            (root / "index.html").write_bytes(b"Invented wording correction; TEE under development")
+            expected = m.inspect_public_tree(root)
+            self.assertEqual(expected, self.equivalent_tar(root, Path(d) / "clean.tar"))
+            for name, content in (
+                ("nav.json", b'{"tee":"/tee/new-method/","enabled":true}'),
+                ("search.json", b'["reference","new method"]'),
+                ("tee/new-method/index.html", b"ordinary new technique"),
+                ("assets/new-method.txt", b"ordinary new asset"),
+            ):
+                target = root / name
+                previous = target.read_bytes() if target.exists() else None
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+                # The private-marker guard is not a feature selector.
+                self.assertNotEqual(m.inspect_public_tree(root), expected)
+                self.assertNotEqual(self.equivalent_tar(root, Path(d) / "mixed.tar"), expected)
+                if previous is None:
+                    target.unlink()
+                else:
+                    target.write_bytes(previous)
+            self.assertEqual(m.inspect_public_tree(root), expected)
+
     def test_reject_links_and_case_aliases(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / "dist"
