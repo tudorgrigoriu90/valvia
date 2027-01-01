@@ -112,42 +112,6 @@ fixture. It is not proof that the actual host has been migrated.
    unchanged. Owner reauthenticates and finds their existing provisional note;
    no real blocker or clinical approval synthetic test on the hosted ledger.
 
-## Controlled production release remains a separate admin migration
+## Production release is separate
 
-The currently public repository has an unprotected `main` and the old CI
-workflow auto-deploys on a successful main push. None of the stacked drafts
-should be merged before an explicitly agreed protected cutover. The operation
-requires verified repository administration (Tudor or authorized administrator),
-not additional generic GitHub credentials from the reviewer. Refer to
-`operations/staging/docs/frozen-publisher-cutover.md` for the detailed checklist.
-
-- Agree the migration window; freeze old publication and scheduled writers.
-  Record actual settings and preserve the already verified live archive.
-  Establish the exact `main` PR protections and `github-pages` owner-only
-  environment (prevent self-review, no routine admin bypass) before removing
-  automatic deployment. Never approve a pending legacy deployment. Reconcile
-  audit/source-watcher writes and Renovate automerge without broad bypass.
-- Prepare a separate reviewable migration PR: final-main CI seals the tested
-  artifact, no auto deployment; explicit retention and last-good archival; a
-  separately initiated owner-gated publisher accepts only the frozen artifact.
-  Both build and publisher workflow/action hashes require independent review.
-  This source work must remain detached until admin authorizes the migration.
-- Install separately trusted read-only GitHub observations and distinct evidence
-  signer roles outside candidate code. Connect actual review and independent
-  clinical scope to private durable incident history and signed receipts. Do not
-  treat fixture signatures or shape checks as verified production identity.
-  The existing registry, transport and rollback code are isolated rehearsals,
-  not a live signing/dispatch service. Bind owner confirmation to exact source
-  and transported artifact, incident history, current environment and one-use
-  dispatch; recheck while holding the final lock. No PR/candidate code receives
-  any publishing credential or signer key.
-- Rehearse platform-level rejection, expired or changed proof, stale incident,
-  unequal archive, source supersession, unknown result and separate rollback
-  approval against an explicitly authorized isolated target before any live
-  cutover. Keep real data, notes and credentials separate. The first actual
-  production change must be separately authorized; verify the exact deployed
-  bytes and current receipt/consent boundary before marking live.
-
-**Current user action:** none until the owner/admin next agrees the controlled
-transition. No unrequested contact with Tudor or change to repository settings.
-The alternative improved review workspace remains expressly deferred.
+Private candidate rotation does not require merging main, modifying GitHub settings or authorizing publication. Retain the review ledger and known-good previous private candidate during rotation. Public publishing follows the [simple staging and release workflow](simple-staging-release.md), with automated tests and one explicit native owner approval. Do not approve old deployment requests. No additional coordinator or independent release registry is required for routine operation.

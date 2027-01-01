@@ -40,16 +40,7 @@ Suggested order (one push each):
 
 ## Workflow changes vs backlog v0.3
 
-The user set the following rules on 2026-11-02 (recorded in `CLAUDE.md`); they supersede backlog §0 working rules 1–2:
-
-- Code, config, tests and docs are committed **directly to `main`**; only **data updates** (`/content/**`, source registry) go through PRs, approved by the SME.
-- One task per push; TDD; coverage ≥ 80 %; README updated every turn; this plan updated every push.
-
-Content PRs target `main` as base and are reviewed in the PR (summary + diff); no hosted previews and no `gh-pages` branch (ADR 0005, 2026-11-02).
-
-Initial content seed (PO-3, 2026-11-02): Claude fetches the sources and pushes the first content directly to `main` as `status: draft`, labelled "Not yet clinically reviewed" on the site; later changes go through SME-reviewed PRs.
-
-Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must allow direct pushes to `main` while a CI path guard rejects direct changes to `/content/**`; the engineer reviews code after it lands on `main`.
+Current policy (1 January 2027, [simple staging and release](decisions/simple-staging-release.md)): private candidate iteration is independent of main. All public-source changes use protected PRs and existing automated checks. The product owner explicitly authorizes publication via GitHub Pages; major engineering changes are discussed with Tudor rather than blocking routine PRs. Clinical content still requires SME approval before its reviewed status changes. Historical direct-main/no-preview and draft-seeding decisions are superseded in their Git mechanics only, not clinical evidence or draft-label requirements. Keep TDD, coverage, README and task plan updates.
 
 ## Backlog
 

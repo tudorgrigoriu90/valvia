@@ -22,8 +22,8 @@ Read these before starting any task:
 
 ## 2. Golden rules (non-negotiable)
 
-1. **Work directly on `main`** for code, configuration, tests and documentation.
-   **Open a pull request only for data updates** (see §3.2).
+1. **Experiment in private staging; submit every public-source change through a PR to protected `main`.**
+   Retain SME clinical review for changes to clinical facts (§3.2).
 2. **One task per git push.** A push delivers exactly one task from `docs/TASK_PLAN.md`
    (one `TS-…` key), complete with tests and docs. Never bundle unrelated work; never push half a task.
 3. **TDD.** Write a failing test first, make it pass with the simplest code, then refactor (§5).
@@ -34,27 +34,13 @@ Read these before starting any task:
 6. **`README.md` is updated on every turn that changes the repository** (§8).
 7. **`docs/TASK_PLAN.md` is updated in every push** (§9).
 
-These rules supersede backlog §0 working rules 1–2 ("every change is a PR", "one task = one PR").
-Code no longer goes through PRs; content still does, and the SME remains the only content approver
-(except the initial content seed, §3.3).
+The current [simple staging and release decision](docs/decisions/simple-staging-release.md) supersedes the former direct-main policy. Private candidate work is independent of main. Automated checks and owner publication approval protect production; routine code changes do not require Tudor's approval. Major architectural and security changes are discussed with the engineer as before.
 
 ## 3. Git workflow
 
-### 3.1 Code, config, tests, docs → straight to `main`
+### 3.1 Code, config, tests, docs → protected PR
 
-```bash
-git checkout main && git pull --ff-only origin main
-# … TDD cycle, docs, README, task plan …
-npm run verify          # lint + typecheck + tests with coverage + build (once tooling exists)
-git add -A && git commit
-git push origin main
-```
-
-- Keep history linear: `git pull --rebase` if `main` moved; never force-push `main`.
-- Run the full local check (`npm run verify`) before every push. A red `main` is fixed immediately
-  as the next push (the fix is its own task entry in the plan log).
-- If the session environment pins you to a designated branch (e.g. `claude/...`), push there instead,
-  and tell the user the commit must be fast-forwarded to `main`. Never push to a branch you were not given.
+Branch from current main, use private staging for experiments, run checks, and submit a PR only when the change is ready. Merge through the active main rule after all required CI checks pass, within the owner's authorization. Do not direct-push, force-push or bypass protection. A successful merge does not publish: the tested public build waits for the owner's explicit GitHub Pages environment approval. See the [release workflow](docs/decisions/simple-staging-release.md).
 
 ### 3.2 Data updates → pull request (SME approval required)
 
@@ -69,34 +55,32 @@ Rules:
 - Branch from `main` and open the PR **with `main` as base**: `content/<node-id>-<short-slug>` (e.g. `content/3.2.1.2-primary-mr-grading`),
   or `source/<source-id>` for registry changes.
 - **One PR per subcategory** (backlog FT-03 flow). The PR contains only data (plus its generated
-  artefacts, if any). Schema or code changes needed by the data are pushed to `main` first, as their own task.
+  artefacts, if any). Schema or code changes needed by the data are merged via a separate protected PR first.
 - Use the content PR template ([`.github/pull_request_template.md`](.github/pull_request_template.md)); the body starts with the clinical change summary table
-  (parameter, population, society, old → new, locator). There are no hosted previews (ADR 0005): the summary
-  and the YAML diff must make the clinical change reviewable on their own; the built site is attached as a CI artifact.
+  (parameter, population, society, old → new, locator). The summary and YAML diff make the clinical change reviewable; the private hosted staging candidate can be used to explore implementation.
 - The verification run (Claude clinical-reviewer persona) is a required check. It is advisory:
   it can block, never approve.
-- **Only the SME approves content.** Claude Code never approves, merges or force-merges a content PR,
+- **Only the SME approves content.** Automation never approves its own clinical content or force-merges a content PR,
   and never pushes data directly to `main`. Each merge is recorded automatically in [`CHANGELOG.md`](CHANGELOG.md)
   (audit trail, TS-06.4.2); never edit its rows by hand.
-- Emergency exception (engineer only): revert a published content change via the admin bypass.
-  A revert only removes content; corrections go through a normal content PR.
+- Emergency revert: use a protected PR and the owner publication gate; no regular admin bypass. A revert only removes content; corrections go through a normal content PR.
 
 ### 3.3 Exception: initial content seed (decision PO-3)
 
 For the **initial** content the product owner waived approval (2026-11-02, [`docs/decisions/`](docs/decisions/README.md)):
 
 - Claude Code fetches the source documents (or uses PDFs supplied in the session), builds the content and pushes it
-  **directly to `main`**, one subcategory per push, recorded in the task plan like any task.
+  through a protected PR, one subcategory per task, recorded in the task plan.
 - Every seeded topic has `status: draft`; the site must label draft topics **"Not yet clinically reviewed"**.
 - Values are transcribed only from a document actually read in the session, each with its locator. If a document
   cannot be obtained, its values are not entered (no values from memory, no placeholders).
 - Once seeded, a topic becomes `published` only after SME review; changes to **published** topics go through the PR flow in §3.2.
 - **Draft corrections (decision PO-7):** while a topic is still `draft`, corrections requested by the product owner or the
-  SME (comments on issues or PRs, erratum notices) are applied by Claude and pushed directly to `main`, one task per push,
+  SME (comments on issues or PRs, erratum notices) are applied by Claude and submitted through a protected PR, one task per push,
   with a reply on the issue. A scheduled Claude task reads new comments by the SME (`ovidiu40k`) and applies them
   ([runbook](docs/runbooks/sme-comments.md)).
 
-**Measurement Atlas initial preview exception (product owner, 2026-12-23):** the product owner explicitly deferred clinical validation and requested publication with the original yellow review ribbon. The three exact CH-149 initial draft candidates, identified by their source-record and figure digests in `core/measurements/atlas.ts`, may be seeded directly to main as unvalidated educational previews under the same principle as PO-3. This is not SME approval. Public preview methods remain `draft`, are excluded from indexing, and carry the review ribbon on the directory, method pages and standalone figures. Changed or additional drafts are not published by this exception. Clinical approval, revisions, other new content and all existing reviewed reference content continue under §3.2; the SME alone approves and merges clinical PRs.
+**Measurement Atlas initial preview exception (product owner, 2026-12-23):** the product owner explicitly deferred clinical validation and requested publication with the original yellow review ribbon. The three exact CH-149 initial draft candidates, identified by their source-record and figure digests in `core/measurements/atlas.ts`, may be seeded through protected PRs as unvalidated educational previews under the same principle as PO-3. This is not SME approval. Public preview methods remain `draft`, are excluded from indexing, and carry the review ribbon on the directory, method pages and standalone figures. Changed or additional drafts are not published by this exception. Clinical approval, revisions, other new content and all existing reviewed reference content continue under §3.2; the SME alone approves and merges clinical PRs.
 
 ### 3.4 Commit messages
 

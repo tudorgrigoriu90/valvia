@@ -1,6 +1,6 @@
 # CI (TS-01.3.1): runs the same gate as `npm run verify` on every push to main and on every pull request.
-# Freeze only: verified main builds yield a retained Pages artifact; this workflow cannot deploy.
-# Separate, independently authorized publisher required. PR builds are review artifacts only.
+# PRs verify only. A successful current-main build can publish only after the
+# native github-pages environment receives the owner's explicit approval.
 name: CI
 
 on:
@@ -20,8 +20,8 @@ env:
   # Repository variables override the defaults (e.g. VALVIA_BASE=/ once a custom domain is set, TS-08.2).
   VALVIA_SITE: ${{ vars.VALVIA_SITE || 'https://tudorgrigoriu90.github.io' }}
   VALVIA_BASE: ${{ vars.VALVIA_BASE || '/valvia/' }}
-  # Public settings only. PR and manual builds cannot activate the live hosts.
-  VALVIA_INSIGHTS_MODE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VALVIA_INSIGHTS_MODE || 'off' }}
+  # Public settings only. PRs and non-main manual builds cannot activate live hosts.
+  VALVIA_INSIGHTS_MODE: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.VALVIA_INSIGHTS_MODE || 'off' }}
   VALVIA_INSIGHTS_MISSES: ${{ vars.VALVIA_INSIGHTS_MISSES || 'off' }}
   VALVIA_INSIGHTS_ORIGIN: 'https://counts.valvia-echo.se'
   VALVIA_INSIGHTS_OPERATOR: ${{ vars.VALVIA_INSIGHTS_OPERATOR }}
@@ -132,7 +132,7 @@ jobs:
           retention-days: 14
 
       - name: Upload site for GitHub Pages
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.public_isolation_final.outcome == 'success' }}
+        if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.run_attempt == 1 && steps.public_isolation_final.outcome == 'success' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1, official Pages wrapper's uploader
         with:
           name: github-pages
@@ -215,3 +215,30 @@ jobs:
         run: node --test operations/staging/tests/*.test.mjs operations/staging/hosted/tests/*.test.mjs
       - name: Validate frozen artifact archive boundary
         run: python3 -B -m unittest discover -s operations/staging/tests -p 'test_*.py'
+
+  deploy:
+    name: Publish verified current main (owner approval)
+    needs: [verify, insights-fixture, staging-verification]
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Confirm this is still the current protected main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha + " " + (.protected | tostring)')
+          test "$current" = "$GITHUB_SHA true" || { echo 'Current main changed or is not protected; do not publish'; exit 1; }
+      - name: Deploy exact tested Pages artifact from this run
+        id: deployment
+        uses: actions/deploy-pages@v5
