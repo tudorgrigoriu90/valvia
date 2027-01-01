@@ -40,3 +40,26 @@ test('sealed build cannot automatically deploy and every public output requires 
   assert.equal(upload.with.path, '${{ runner.temp }}/valvia-sealed/artifact.tar');
   assert.equal(upload.with['if-no-files-found'], 'error');
 });
+
+test('inert environment rehearsal template cannot publish or obtain credentials', () => {
+  const template = parse(
+    readFileSync(new URL('../examples/protected-environment-rehearsal.yml', import.meta.url), 'utf8'),
+  );
+  assert.deepEqual(Object.keys(template.on), ['workflow_dispatch']);
+  assert.deepEqual(template.permissions, {});
+  assert.deepEqual(template.concurrency, {
+    group: 'valvia-protected-environment-rehearsal',
+    'cancel-in-progress': false,
+  });
+  assert.deepEqual(Object.keys(template.jobs), ['synthetic-owner-gate']);
+  const job = template.jobs['synthetic-owner-gate'];
+  assert.equal(job.environment, 'valvia-publisher-rehearsal');
+  assert.deepEqual(job.permissions, {});
+  assert.equal(job.if, "github.ref == 'refs/heads/main' && github.run_attempt == 1");
+  assert.equal(job.steps.length, 1);
+  assert.deepEqual(Object.keys(job.steps[0]).sort(), ['name', 'run']);
+  assert.equal(
+    job.steps[0].run,
+    "printf '%s\\n' 'Synthetic owner gate passed; no site artifact, credential, or publication.'",
+  );
+});

@@ -626,6 +626,22 @@ export class ReleaseRegistry {
       return this.#status();
     });
   }
+  // Private operator-only snapshot for an independent rehearsal coordinator.
+  // No caller-supplied run, artifact or review identity selects its inputs.
+  rehearsalContext(snapshot) {
+    return this.#atomic(() => {
+      const current = this.#status();
+      need(current.confirmCurrent && snapshot === current.snapshot, 'current owner confirmation required');
+      const receipts = this.#currentReceipts(this.#row(), this.#clock());
+      return {
+        candidate: current.candidate,
+        snapshot: current.snapshot,
+        review: receipts.review.payload,
+        transport: receipts.transport.payload,
+        publicationEligible: false,
+      };
+    });
+  }
   // Explicit local rehearsal, not a deploy grant. Consume the same exact
   // owner confirmation atomically after rechecking current proof and incident
   // state. No action outside this private registry is possible here.
@@ -664,7 +680,7 @@ export class ReleaseRegistry {
       );
       if (freshEvidence !== undefined) {
         const signed = this.#currentReceipts(this.#row(), this.#clock());
-        for (const kind of ['ci', 'protection', 'transport'])
+        for (const kind of ['ci', 'protection', 'transport', 'review'])
           need(
             signed[kind] &&
               freshEvidence[kind] &&

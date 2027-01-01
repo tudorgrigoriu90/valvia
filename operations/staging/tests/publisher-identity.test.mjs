@@ -94,3 +94,26 @@ test('refuses untrusted keys, self-initiator policy and altered signature', () =
   parts[1] = wire({ ...claims, jti: 'tampered' });
   assert.throws(() => verifyPublisherIdentity(parts.join('.'), jwks, policy, attempt, now));
 });
+
+test('issuer key reader pins public HTTPS endpoint and refuses invalid or oversized key responses', async () => {
+  const { readGithubIssuerJwks } = await import('../code/github-issuer-jwks.mjs');
+  const good = async (url, options) => {
+    assert.equal(url, 'https://token.actions.githubusercontent.com/.well-known/jwks');
+    assert.equal(options.method, 'GET');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.headers.Authorization, undefined);
+    assert.equal(options.headers['Cache-Control'], 'no-cache');
+    return new Response(JSON.stringify(jwks), { status: 200 });
+  };
+  const keys = await readGithubIssuerJwks(good);
+  assert.equal(verifyPublisherIdentity(token(), keys, policy, attempt, now).publicationEligible, false);
+  for (const response of [
+    new Response('', { status: 403 }),
+    new Response('x', { status: 200, headers: { 'content-length': '999999' } }),
+    new Response('x'.repeat(131073), { status: 200 }),
+    new Response(JSON.stringify({ keys: [] }), { status: 200 }),
+    new Response(JSON.stringify({ keys: [...jwks.keys, ...jwks.keys] }), { status: 200 }),
+  ]) {
+    await assert.rejects(readGithubIssuerJwks(async () => response));
+  }
+});

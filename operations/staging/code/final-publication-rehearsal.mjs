@@ -63,6 +63,6 @@ export function rehearseFinalPublication({
     archiveSha256: source.archiveSha256,
     reviewSnapshot: request.reviewSnapshot,
     transport: { ...transport, publisherJobId: identity.checkRunId },
-    freshEvidence: { ci: source, protection, transport: transportProof },
+    freshEvidence: { ci: source, protection, transport: transportProof, review: observations.review },
   });
 }
