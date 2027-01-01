@@ -13,18 +13,31 @@ const verifySteps = [
   'Unit tests with coverage',
   'Validate content',
   'Build',
+  'Verify public build isolation',
   'Internal links (docs and built site)',
   'Install Playwright browser',
   'E2E tests',
   'Lighthouse budgets',
+  'Reverify exact public build',
+  'Seal exact public tar',
   'Upload site for GitHub Pages',
 ];
 const insightsSteps = [
   'Install dependencies',
   'Build synthetic consent fixture',
+  'Verify isolated synthetic fixture build',
   'Install Playwright browser',
   'Test consent, wording, privacy and offline behaviour',
   'Lighthouse budgets with active consent',
+  'Reverify synthetic fixture build',
+];
+const stagingSteps = [
+  'Verify the exact CI revision',
+  'Install existing test dependencies',
+  'Install isolated preview dependencies',
+  'Audit production preview dependencies',
+  'Execute the offline staging and authentication tests',
+  'Validate frozen artifact archive boundary',
 ];
 const repository = 'tudorgrigoriu90/valvia';
 const repoId = 1443394608;
@@ -137,13 +150,24 @@ export function verifyReleaseObservations(candidate, observations, policy, now =
   exactRun(candidate, observations, policy);
   const jobs = observations.jobs;
   need(
-    Array.isArray(jobs) && observations.jobCount === jobs.length && jobs.length === 2,
+    Array.isArray(jobs) && observations.jobCount === jobs.length && jobs.length === 3,
     'incomplete job list or automatic deployment job still present',
   );
   const verifyId = exactJob(jobs, 'Verify', candidate, verifySteps);
   const insightsId = exactJob(jobs, 'Verify Insights consent fixture', candidate, insightsSteps);
+  const stagingId = exactJob(jobs, 'staging-verification', candidate, stagingSteps);
   const expiresAt = exactArtifact(candidate, observations, now);
   const sonarId = exactSonar(candidate, observations);
+  const bytes = observations.publicArtifact;
+  need(
+    bytes?.publicationEligible === false &&
+      bytes.archiveSha256 === candidate.archiveSha256 &&
+      bytes.digest === candidate.production &&
+      hex(bytes.tarSha256, 64) &&
+      positive(bytes.files) &&
+      positive(bytes.bytes),
+    'independently inspected frozen public tar missing',
+  );
   return {
     revision: candidate.revision,
     run: candidate.run,
@@ -153,7 +177,10 @@ export function verifyReleaseObservations(candidate, observations, policy, now =
     workflowDigest: candidate.workflowDigest,
     verifyId,
     insightsId,
+    stagingId,
     sonarId,
+    publicTreeDigest: bytes.digest,
+    tarSha256: bytes.tarSha256,
     expiresAt,
     publicationEligible: false,
   };

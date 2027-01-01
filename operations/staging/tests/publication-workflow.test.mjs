@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+
+const workflow = parse(readFileSync(new URL('../../../.github/workflows/ci.yml', import.meta.url), 'utf8'));
+const jobs = workflow.jobs;
+
+test('sealed build cannot automatically deploy and every public output requires an isolation pass', () => {
+  assert.deepEqual(Object.keys(jobs).sort(), ['insights-fixture', 'staging-verification', 'verify']);
+  assert.deepEqual(workflow.permissions, { contents: 'read' });
+  for (const [name, job] of Object.entries(jobs)) {
+    assert.equal(job.environment, undefined);
+    assert.equal(job.permissions?.pages, undefined);
+    assert.equal(job.permissions?.['id-token'], undefined);
+    assert.ok(job.steps.every((step) => !String(step.uses ?? '').includes('deploy-pages')));
+    if (name === 'staging-verification') {
+      assert.equal(job.if, undefined);
+      assert.equal(job.steps[1].name, 'Verify the exact CI revision');
+      continue;
+    }
+    const first = name === 'verify' ? 'public_isolation' : 'fixture_isolation';
+    const final = first + '_final';
+    const firstIndex = job.steps.findIndex((step) => step.id === first);
+    const finalIndex = job.steps.findIndex((step) => step.id === final);
+    const browserIndex = job.steps.findIndex((step) => /Install Playwright browser/.test(step.name));
+    assert.ok(firstIndex > 0 && browserIndex > firstIndex && finalIndex > browserIndex);
+    assert.match(job.steps[finalIndex].if, new RegExp(`steps\\.${first}\\.outcome == 'success'`));
+    for (const step of job.steps.filter((step) => String(step.uses ?? '').includes('upload-artifact'))) {
+      assert.match(step.if, new RegExp(`steps\\.${final}\\.outcome == 'success'`));
+    }
+  }
+  const seal = jobs.verify.steps.find((step) => step.name === 'Seal exact public tar');
+  const upload = jobs.verify.steps.find((step) => step.name === 'Upload site for GitHub Pages');
+  assert.match(seal.if, /steps\.public_isolation_final\.outcome == 'success'/);
+  assert.doesNotMatch(seal.if, /github\.event_name/);
+  assert.match(upload.if, /github\.event_name == 'push'/);
+  assert.match(upload.if, /github\.ref == 'refs\/heads\/main'/);
+  assert.match(upload.if, /steps\.public_isolation_final\.outcome == 'success'/);
+  assert.equal(upload.with.path, '${{ runner.temp }}/valvia-sealed/artifact.tar');
+  assert.equal(upload.with['if-no-files-found'], 'error');
+});

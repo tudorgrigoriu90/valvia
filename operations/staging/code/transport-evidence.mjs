@@ -24,7 +24,7 @@ function verifyRun(candidate, observations, policy) {
       run.path === policy.path &&
       positive(run.id) &&
       run.id !== candidate.run &&
-      positive(run.run_attempt) &&
+      run.run_attempt === 1 &&
       run.actor?.id === policy.initiatorGithubId &&
       run.triggering_actor?.id === policy.initiatorGithubId &&
       run.status === 'in_progress' &&
@@ -34,7 +34,7 @@ function verifyRun(candidate, observations, policy) {
   );
   return run;
 }
-function verifyJobs(observations, run) {
+function verifyJobs(observations, run, afterOwner) {
   const jobs = observations.jobs;
   need(
     Array.isArray(jobs) && observations.jobCount === jobs.length && jobs.length === 2,
@@ -47,8 +47,9 @@ function verifyJobs(observations, run) {
     );
   const prepare = jobs.find((x) => x.name === 'Prepare sealed transport');
   const publish = jobs.find((x) => x.name === 'Publish approved frozen artifact');
+  const expectedStatuses = afterOwner ? ['in_progress'] : ['queued', 'waiting', 'pending'];
   need(
-    successful(prepare) && ['queued', 'waiting', 'pending'].includes(publish?.status) && publish.conclusion === null,
+    successful(prepare) && expectedStatuses.includes(publish?.status) && publish.conclusion === null,
     'transport preparation incomplete or publication already started',
   );
   const completed = prepare.steps;
@@ -65,6 +66,7 @@ function verifyJobs(observations, run) {
       completed.some((step) => step.name === name && successful(step)),
       'missing preparation step: ' + name,
     );
+  return publish.id;
 }
 function verifyArtifact(observations, run, now) {
   need(
@@ -118,7 +120,7 @@ function verifyExactBytes(candidate, observations, artifact) {
   );
   return { tarSha256: source.tarSha256, transportArchiveSha256: transfer.archiveSha256 };
 }
-export function verifyTransportObservations(candidate, sourceProof, observations, policy, now = Date.now()) {
+function verifyTransport(candidate, sourceProof, observations, policy, now, afterOwner) {
   need(
     policy?.repositoryId === repoId &&
       positive(policy.workflowId) &&
@@ -143,10 +145,14 @@ export function verifyTransportObservations(candidate, sourceProof, observations
     'source seal expires or differs',
   );
   const run = verifyRun(candidate, observations, policy);
-  verifyJobs(observations, run);
+  const publisherJobId = verifyJobs(observations, run, afterOwner);
   const { a, expires } = verifyArtifact(observations, run, now);
   need(a.id !== candidate.artifactId, 'transport must have its independently observed identity');
   const bytes = verifyExactBytes(candidate, observations, a);
+  need(
+    sourceProof.tarSha256 === bytes.tarSha256 && sourceProof.publicTreeDigest === candidate.production,
+    'transport tar does not match independently observed CI seal',
+  );
   return {
     repositoryId: repoId,
     revision: candidate.revision,
@@ -157,6 +163,7 @@ export function verifyTransportObservations(candidate, sourceProof, observations
     production: candidate.production,
     publisherRun: run.id,
     publisherAttempt: run.run_attempt,
+    publisherJobId,
     publisherWorkflowDigest: policy.workflowDigest,
     transportArtifactId: a.id,
     ...bytes,
@@ -165,4 +172,29 @@ export function verifyTransportObservations(candidate, sourceProof, observations
     exactTarVerified: true,
     publicationEligible: false,
   };
+}
+
+export function verifyTransportObservations(candidate, sourceProof, observations, policy, now = Date.now()) {
+  return verifyTransport(candidate, sourceProof, observations, policy, now, false);
+}
+
+// Final live observations after the native environment approval. The review
+// history endpoint is run-scoped, not attempt-scoped; only the first publisher
+// attempt is eligible, and any ambiguous/rejected review stops the release.
+export function verifyApprovedTransport(candidate, sourceProof, observations, policy, now = Date.now()) {
+  const proof = verifyTransport(candidate, sourceProof, observations, policy, now, true);
+  const approvals = observations.approvals;
+  need(
+    positive(policy.environmentId) &&
+      Array.isArray(approvals) &&
+      approvals.length === 1 &&
+      approvals[0].state === 'approved' &&
+      approvals[0].user?.id === policy.ownerGithubId &&
+      Array.isArray(approvals[0].environments) &&
+      approvals[0].environments.length === 1 &&
+      approvals[0].environments[0].name === 'github-pages' &&
+      approvals[0].environments[0].id === policy.environmentId,
+    'exact owner environment approval not independently observed',
+  );
+  return { ...proof, ownerEnvironmentApproved: true, publicationEligible: false };
 }

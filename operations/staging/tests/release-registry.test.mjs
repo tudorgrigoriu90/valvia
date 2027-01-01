@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { ReleaseRegistry, candidateKey, receiptDigest } from '../code/release-registry.mjs';
 import { verifyReleaseObservations } from '../code/github-release-evidence.mjs';
-import { verifyTransportObservations } from '../code/transport-evidence.mjs';
+import { verifyTransportObservations, verifyApprovedTransport } from '../code/transport-evidence.mjs';
 
 const H = (c) => c.repeat(64),
   S = (c) => c.repeat(40);
@@ -72,7 +72,7 @@ function observation() {
     main: candidate.revision,
     workflowDigest: candidate.workflowDigest,
     run,
-    jobCount: 2,
+    jobCount: 3,
     jobs: [
       job('Verify', 1, [
         'Install dependencies',
@@ -82,18 +82,31 @@ function observation() {
         'Unit tests with coverage',
         'Validate content',
         'Build',
+        'Verify public build isolation',
         'Internal links (docs and built site)',
         'Install Playwright browser',
         'E2E tests',
         'Lighthouse budgets',
+        'Reverify exact public build',
+        'Seal exact public tar',
         'Upload site for GitHub Pages',
       ]),
       job('Verify Insights consent fixture', 2, [
         'Install dependencies',
         'Build synthetic consent fixture',
+        'Verify isolated synthetic fixture build',
         'Install Playwright browser',
         'Test consent, wording, privacy and offline behaviour',
         'Lighthouse budgets with active consent',
+        'Reverify synthetic fixture build',
+      ]),
+      job('staging-verification', 3, [
+        'Verify the exact CI revision',
+        'Install existing test dependencies',
+        'Install isolated preview dependencies',
+        'Audit production preview dependencies',
+        'Execute the offline staging and authentication tests',
+        'Validate frozen artifact archive boundary',
       ]),
     ],
     artifactCount: 1,
@@ -115,6 +128,14 @@ function observation() {
       },
     ],
     archiveSha256: candidate.archiveSha256,
+    publicArtifact: {
+      archiveSha256: candidate.archiveSha256,
+      digest: candidate.production,
+      tarSha256: H('8'),
+      publicationEligible: false,
+      files: 1,
+      bytes: 100,
+    },
     checkCount: 1,
     checkRuns: [
       {
@@ -135,6 +156,7 @@ const transportPolicy = {
   workflowDigest: H('7'),
   initiatorGithubId: 111,
   ownerGithubId: 222,
+  environmentId: 333,
 };
 function transportObservation() {
   const repo = { id: 1443394608, full_name: 'tudorgrigoriu90/valvia' };
@@ -318,6 +340,10 @@ test('exact trusted observations require final main push, complete required jobs
     (x) => (x.jobs[0].run_attempt = 1),
     (x) => (x.jobs[0].steps[0].conclusion = 'skipped'),
     (x) => x.jobs.push({ name: 'Deploy to GitHub Pages' }),
+    (x) => (x.jobs[2].conclusion = 'skipped'),
+    (x) => (x.jobs[2].head_sha = S('e')),
+    (x) => (x.publicArtifact.tarSha256 = 'missing'),
+    (x) => (x.publicArtifact.digest = H('9')),
     (x) => (x.artifacts[0].expires_at = new Date(time).toISOString()),
     (x) => (x.archiveSha256 = H('9')),
     (x) => (x.checkRuns[0].app.slug = 'unknown'),
@@ -436,11 +462,15 @@ test('final simulated dispatch rechecks exact artifact, review snapshot and owne
     publicationEligible: false,
   });
   assert.equal(r.status().confirmCurrent, false);
+  assert.ok(r.status().missing.includes('publisher-run-consumed'));
+  assert.throws(() => r.confirm(r.status().snapshot, owner), /current/);
   assert.throws(() => r.rehearseDispatch(request), /changed/);
+  const newTransport = { ...f.payloads.transport, publisherRun: 9006, publisherJobId: 9007, transportArtifactId: 9008 };
+  r.accept(f.signed('transport', newTransport));
   const next = r.status().snapshot;
   r.confirm(next, owner);
   r.reportConcern('late-synthetic', 'A serious synthetic concern arrived', owner);
-  assert.throws(() => r.rehearseDispatch({ ...request, snapshot: next }), /changed/);
+  assert.throws(() => r.rehearseDispatch({ ...request, snapshot: next, transport: newTransport }), /changed/);
   r.close();
 });
 
@@ -471,6 +501,7 @@ test('protection checker refuses missing main protection, stale review bypass, w
     workflowDigest: candidate.workflowDigest,
     separateFrozenArtifactDeployment: true,
     publisherWorkflowDigest: H('7'),
+    protectionMode: 'classic',
   };
   const fixture = () => ({
     repository: { id: 1443394608 },
@@ -482,6 +513,7 @@ test('protection checker refuses missing main protection, stale review bypass, w
         checks: [
           { context: 'Verify', app_id: 15368 },
           { context: 'Verify Insights consent fixture', app_id: 15368 },
+          { context: 'staging-verification', app_id: 15368 },
           { context: 'SonarCloud Code Analysis', app_id: 12526 },
         ],
       },
@@ -494,6 +526,7 @@ test('protection checker refuses missing main protection, stale review bypass, w
       enforce_admins: { enabled: true },
       allow_force_pushes: { enabled: false },
       allow_deletions: { enabled: false },
+      required_conversation_resolution: { enabled: true },
     },
     pagesEnvironment: {
       name: 'github-pages',
@@ -513,6 +546,70 @@ test('protection checker refuses missing main protection, stale review bypass, w
     denialRehearsed: true,
   });
   assert.equal(verifyProtectionObservations(candidate, fixture(), admin).ownerEnvironmentGate, true);
+  const rulesetAdmin = { ...admin, protectionMode: 'ruleset', rulesetId: 31028704 };
+  const rules = [
+    { type: 'deletion' },
+    { type: 'non_fast_forward' },
+    {
+      type: 'pull_request',
+      parameters: {
+        dismiss_stale_reviews_on_push: true,
+        require_last_push_approval: true,
+        required_review_thread_resolution: true,
+        required_approving_review_count: 1,
+      },
+    },
+    {
+      type: 'required_status_checks',
+      parameters: {
+        strict_required_status_checks_policy: true,
+        do_not_enforce_on_create: false,
+        required_status_checks: [
+          { context: 'Verify', integration_id: 15368 },
+          { context: 'Verify Insights consent fixture', integration_id: 15368 },
+          { context: 'staging-verification', integration_id: 15368 },
+          { context: 'SonarCloud Code Analysis', integration_id: 12526 },
+        ],
+      },
+    },
+  ];
+  const rulesetFixture = () => ({
+    ...fixture(),
+    branchProtection: undefined,
+    ruleset: {
+      id: 31028704,
+      target: 'branch',
+      source_type: 'Repository',
+      source: candidate.repository,
+      enforcement: 'active',
+      bypass_actors: [],
+      conditions: { ref_name: { include: ['refs/heads/main'], exclude: [] } },
+      rules: structuredClone(rules),
+    },
+    effectiveRuleCount: rules.length,
+    effectiveBranchRules: rules.map((r) => ({
+      ...structuredClone(r),
+      ruleset_id: 31028704,
+      ruleset_source_type: 'Repository',
+      ruleset_source: candidate.repository,
+    })),
+  });
+  assert.equal(verifyProtectionObservations(candidate, rulesetFixture(), rulesetAdmin).mainProtected, true);
+  for (const change of [
+    (x) => (x.ruleset.enforcement = 'disabled'),
+    (x) => delete x.ruleset.bypass_actors,
+    (x) => x.ruleset.bypass_actors.push({ actor_id: 1, actor_type: 'RepositoryRole' }),
+    (x) => x.ruleset.conditions.ref_name.exclude.push('refs/heads/main'),
+    (x) => (x.ruleset.rules[3].parameters.strict_required_status_checks_policy = false),
+    (x) => x.ruleset.rules[3].parameters.required_status_checks.splice(2, 1),
+    (x) => (x.effectiveBranchRules[2].ruleset_id = 123),
+    (x) => x.effectiveBranchRules.splice(0, 1),
+  ]) {
+    const x = rulesetFixture();
+    change(x);
+    assert.throws(() => verifyProtectionObservations(candidate, x, rulesetAdmin));
+  }
+
   for (const change of [
     (x) => (x.branch.protected = false),
     (x) => (x.branchProtection.required_status_checks.checks[0].app_id = -1),
@@ -541,6 +638,7 @@ test('transport receipt requires exact source run, transfer id, tar and independ
     { ...f.payloads.transport, sourceArtifactId: 1 },
     { ...f.payloads.transport, sourceArchiveSha256: H('0') },
     { ...f.payloads.transport, publisherRun: candidate.run },
+    { ...f.payloads.transport, publisherAttempt: 2 },
     { ...f.payloads.transport, transportArtifactId: candidate.artifactId },
     { ...f.payloads.transport, exactTarVerified: false },
     { ...f.payloads.transport, publicationEligible: true },
@@ -552,7 +650,14 @@ test('transport receipt requires exact source run, transfer id, tar and independ
   assert.equal(r.status().ready, true);
   const prior = r.status().snapshot;
   r.confirm(prior, owner);
-  r.accept(f.signed('transport', { ...f.payloads.transport, publisherAttempt: 2, transportArtifactId: 9003 }));
+  r.accept(
+    f.signed('transport', {
+      ...f.payloads.transport,
+      publisherRun: 9003,
+      publisherJobId: 9004,
+      transportArtifactId: 9005,
+    }),
+  );
   assert.equal(r.status().confirmCurrent, false);
   assert.notEqual(r.status().snapshot, prior);
   r.close();
@@ -625,7 +730,14 @@ test('durable release rotation carries unresolved and late signed incidents, rej
   // Resolving incidents alone cannot synthesize any fresh evidence or authority.
   assert.equal(r.status().ready, false);
   const remap = {
-    ci: { ...f.payloads.ci, revision: next.revision, run: next.run, artifactId: next.artifactId },
+    ci: {
+      ...f.payloads.ci,
+      revision: next.revision,
+      run: next.run,
+      artifactId: next.artifactId,
+      publicTreeDigest: next.production,
+      tarSha256: H('a'),
+    },
     parity: { ...f.payloads.parity, revision: next.revision, stage: next.stage, production: next.production },
     protection: { ...f.payloads.protection, revision: next.revision },
     transport: {
@@ -634,6 +746,7 @@ test('durable release rotation carries unresolved and late signed incidents, rej
       sourceRun: next.run,
       sourceArtifactId: next.artifactId,
       production: next.production,
+      tarSha256: H('a'),
     },
   };
   for (const kind of f.kinds) r.accept(f.signed(kind, remap[kind] ?? f.payloads[kind], { candidateKey: key }));
@@ -655,10 +768,35 @@ test('independently observed publisher transport refuses old or wrong runs, inco
   const valid = verifyTransportObservations(candidate, source, transportObservation(), transportPolicy, time);
   assert.equal(valid.publicationEligible, false);
   assert.equal(valid.transportArtifactId, 9002);
+  const approved = () => {
+    const x = transportObservation();
+    x.jobs[1].status = 'in_progress';
+    x.approvals = [{ state: 'approved', user: { id: 222 }, environments: [{ id: 333, name: 'github-pages' }] }];
+    return x;
+  };
+  const final = verifyApprovedTransport(candidate, source, approved(), transportPolicy, time);
+  assert.equal(final.ownerEnvironmentApproved, true);
+  assert.equal(final.publisherJobId, valid.publisherJobId);
+  assert.equal(final.publicationEligible, false);
+  for (const change of [
+    (x) => x.approvals.pop(),
+    (x) => (x.approvals[0].user.id = 111),
+    (x) => (x.approvals[0].environments[0].id = 334),
+    (x) => (x.approvals[0].state = 'rejected'),
+    (x) => x.approvals.push(structuredClone(x.approvals[0])),
+    (x) => (x.jobs[1].status = 'waiting'),
+    (x) => (x.run.run_attempt = 2),
+  ]) {
+    const x = approved();
+    change(x);
+    assert.throws(() => verifyApprovedTransport(candidate, source, x, transportPolicy, time));
+  }
+
   for (const change of [
     (x) => (x.run.event = 'pull_request'),
     (x) => (x.run.actor.id = 222),
     (x) => (x.run.triggering_actor.id = 222),
+    (x) => (x.run.run_attempt = 2),
     (x) => (x.run.head_sha = S('0')),
     (x) => (x.publisherWorkflowDigest = H('0')),
     (x) => (x.jobs[0].run_attempt = 2),
@@ -703,4 +841,147 @@ test('older or partial private registry schema cannot silently erase incident hi
   db.exec('CREATE TABLE candidate(singleton INTEGER PRIMARY KEY); PRAGMA user_version=1;');
   db.close();
   assert.throws(() => new ReleaseRegistry({ filename, ownerId: owner.id }), /explicit reconciliation/);
+});
+
+test('final OIDC and owner approved transport rehearsal consumes the exact new run permanently', async (t) => {
+  const { rehearseFinalPublication } = await import('../code/final-publication-rehearsal.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'valvia-gate-fixture-'));
+  chmodSync(dir, 0o700);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const f = signedFixture();
+  const options = {
+    filename: join(dir, 'registry.sqlite'),
+    ownerId: owner.id,
+    verifiers: f.verifiers,
+    clock: () => time,
+  };
+  let registry = new ReleaseRegistry(options);
+  registry.freeze(candidate);
+  for (const kind of f.kinds) registry.accept(f.signed(kind));
+  registry.confirm(registry.status().snapshot, owner);
+  const request = { snapshot: registry.status().snapshot, reviewSnapshot: f.payloads.review.snapshot };
+  const observations = {
+    source: observation(),
+    protection: {
+      repository: { id: 1443394608 },
+      pages: { build_type: 'workflow' },
+      branch: { name: 'main', protected: true, commit: { sha: candidate.revision } },
+      branchProtection: {
+        required_status_checks: {
+          strict: true,
+          checks: [
+            { context: 'Verify', app_id: 15368 },
+            { context: 'Verify Insights consent fixture', app_id: 15368 },
+            { context: 'staging-verification', app_id: 15368 },
+            { context: 'SonarCloud Code Analysis', app_id: 12526 },
+          ],
+        },
+        required_pull_request_reviews: {
+          dismiss_stale_reviews: true,
+          require_last_push_approval: true,
+          required_approving_review_count: 1,
+          bypass_pull_request_allowances: { users: [], teams: [], apps: [] },
+        },
+        enforce_admins: { enabled: true },
+        allow_force_pushes: { enabled: false },
+        allow_deletions: { enabled: false },
+        required_conversation_resolution: { enabled: true },
+      },
+      pagesEnvironment: {
+        name: 'github-pages',
+        can_admins_bypass: false,
+        protection_rules: [
+          {
+            type: 'required_reviewers',
+            prevent_self_review: true,
+            reviewers: [{ type: 'User', reviewer: { id: transportPolicy.ownerGithubId } }],
+          },
+        ],
+        deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
+      },
+      branchPolicies: [{ type: 'branch', name: 'main' }],
+      workflowDigest: candidate.workflowDigest,
+      publisherWorkflowDigest: transportPolicy.workflowDigest,
+      denialRehearsed: true,
+    },
+    transport: transportObservation(),
+  };
+  observations.transport.jobs[1].status = 'in_progress';
+  observations.transport.approvals = [
+    {
+      state: 'approved',
+      user: { id: transportPolicy.ownerGithubId },
+      environments: [{ id: transportPolicy.environmentId, name: 'github-pages' }],
+    },
+  ];
+  const policies = {
+    source: policy,
+    transport: transportPolicy,
+    protection: {
+      repositoryId: 1443394608,
+      ownerGithubId: transportPolicy.ownerGithubId,
+      ownerId: owner.id,
+      workflowDigest: candidate.workflowDigest,
+      publisherWorkflowDigest: transportPolicy.workflowDigest,
+      protectionMode: 'classic',
+      separateFrozenArtifactDeployment: true,
+    },
+    identity: {
+      repositoryId: 1443394608,
+      repositoryOwnerId: 279998062,
+      initiatorGithubId: transportPolicy.initiatorGithubId,
+      ownerGithubId: transportPolicy.ownerGithubId,
+      subject: 'synthetic-exact-publisher',
+    },
+  };
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const trustedJwks = { keys: [{ ...publicKey.export({ format: 'jwk' }), kid: 'fixture-key', alg: 'RS256' }] };
+  const encode = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const claims = {
+    iss: 'https://token.actions.githubusercontent.com',
+    aud: 'valvia-frozen-publisher',
+    sub: policies.identity.subject,
+    repository: candidate.repository,
+    repository_id: '1443394608',
+    repository_owner_id: '279998062',
+    sha: candidate.revision,
+    ref: 'refs/heads/main',
+    ref_type: 'branch',
+    environment: 'github-pages',
+    event_name: 'workflow_dispatch',
+    workflow_ref: candidate.repository + '/.github/workflows/publish-frozen.yml@refs/heads/main',
+    workflow_sha: candidate.revision,
+    actor_id: String(transportPolicy.initiatorGithubId),
+    run_id: String(f.payloads.transport.publisherRun),
+    run_attempt: '1',
+    check_run_id: String(f.payloads.transport.publisherJobId),
+    runner_environment: 'github-hosted',
+    jti: 'fictional-final-token',
+    iat: time / 1000 - 1,
+    nbf: time / 1000 - 1,
+    exp: time / 1000 + 120,
+  };
+  const wire = encode({ alg: 'RS256', kid: 'fixture-key' }) + '.' + encode(claims);
+  const jwt = wire + '.' + sign('RSA-SHA256', Buffer.from(wire), privateKey).toString('base64url');
+  const input = { registry, request, observations, policies, jwt, trustedJwks, now: time };
+  const wrongOwner = structuredClone(observations);
+  wrongOwner.transport.approvals[0].user.id = transportPolicy.initiatorGithubId;
+  assert.throws(() => rehearseFinalPublication({ ...input, observations: wrongOwner }), /owner environment approval/);
+  const wrongArtifact = structuredClone(observations);
+  wrongArtifact.transport.artifacts[0].id = 9999;
+  assert.throws(() => rehearseFinalPublication({ ...input, observations: wrongArtifact }), /changed/);
+  const changedPassingCheck = structuredClone(observations);
+  changedPassingCheck.source.checkRuns[0].id = 9999;
+  assert.throws(
+    () => rehearseFinalPublication({ ...input, observations: changedPassingCheck }),
+    /fresh independently observed evidence/,
+  );
+  assert.equal(registry.status().confirmCurrent, true);
+  assert.equal(rehearseFinalPublication(input).publicationEligible, false);
+  assert.ok(registry.status().missing.includes('publisher-run-consumed'));
+  registry.close();
+  registry = new ReleaseRegistry(options);
+  assert.ok(registry.status().missing.includes('publisher-run-consumed'));
+  assert.throws(() => rehearseFinalPublication({ ...input, registry }), /confirmation/);
+  registry.close();
 });

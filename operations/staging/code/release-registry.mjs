@@ -171,6 +171,9 @@ function evidenceMatches(r, c) {
         p.workflowDigest === c.workflowDigest &&
         positive(p.verifyId) &&
         positive(p.insightsId) &&
+        positive(p.stagingId) &&
+        p.publicTreeDigest === c.production &&
+        hash(p.tarSha256) &&
         positive(p.sonarId) &&
         r.expiresAt <= p.expiresAt &&
         p.publicationEligible === false
@@ -244,7 +247,8 @@ function transportMatches(p, c, expiry) {
     p.production === c.production &&
     positive(p.publisherRun) &&
     p.publisherRun !== c.run &&
-    positive(p.publisherAttempt) &&
+    p.publisherAttempt === 1 &&
+    positive(p.publisherJobId) &&
     positive(p.transportArtifactId) &&
     p.transportArtifactId !== c.artifactId &&
     ['tarSha256', 'transportArchiveSha256', 'publisherWorkflowDigest'].every((k) => hash(p[k])) &&
@@ -310,11 +314,12 @@ export class ReleaseRegistry {
       'incident',
       'remediation',
       'resolution',
+      'dispatch_attempt',
     ];
     const names = new Set(existing.map((row) => row.name));
-    const knownV2 =
-      version === 2 && names.size === requiredTables.length && requiredTables.every((name) => names.has(name));
-    if (!knownV2 && (version !== 0 || existing.length)) {
+    const knownV3 =
+      version === 3 && names.size === requiredTables.length && requiredTables.every((name) => names.has(name));
+    if (!knownV3 && (version !== 0 || existing.length)) {
       this.#db.close();
       throw new Error('registry schema requires explicit reconciliation');
     }
@@ -337,7 +342,11 @@ export class ReleaseRegistry {
       CREATE TRIGGER IF NOT EXISTS immutable_receipt_update BEFORE UPDATE ON receipt BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
       CREATE TRIGGER IF NOT EXISTS immutable_receipt_delete BEFORE DELETE ON receipt BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
       CREATE TRIGGER IF NOT EXISTS immutable_incident_update BEFORE UPDATE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END;
-      CREATE TRIGGER IF NOT EXISTS immutable_incident_delete BEFORE DELETE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END; PRAGMA user_version=2;`);
+      CREATE TRIGGER IF NOT EXISTS immutable_incident_delete BEFORE DELETE ON incident BEGIN SELECT RAISE(ABORT,'immutable incident'); END;
+      CREATE TABLE IF NOT EXISTS dispatch_attempt(run INTEGER PRIMARY KEY, job INTEGER NOT NULL, candidateKey TEXT NOT NULL REFERENCES candidate_history(key), snapshot TEXT NOT NULL) STRICT;
+      CREATE TRIGGER IF NOT EXISTS immutable_dispatch_update BEFORE UPDATE ON dispatch_attempt BEGIN SELECT RAISE(ABORT,'immutable dispatch'); END;
+      CREATE TRIGGER IF NOT EXISTS immutable_dispatch_delete BEFORE DELETE ON dispatch_attempt BEGIN SELECT RAISE(ABORT,'immutable dispatch'); END;
+      PRAGMA user_version=3;`);
   }
   close() {
     this.#db.close();
@@ -478,9 +487,12 @@ export class ReleaseRegistry {
     if (!crossCheck(receipts, row.candidate)) missing.push('review-scope-mismatch');
     if (
       receipts.transport.payload.publisherWorkflowDigest !== receipts.protection.payload.publisherWorkflowDigest ||
-      receipts.transport.payload.sourceExpiresAt !== receipts.ci.payload.expiresAt
+      receipts.transport.payload.sourceExpiresAt !== receipts.ci.payload.expiresAt ||
+      receipts.transport.payload.tarSha256 !== receipts.ci.payload.tarSha256
     )
       missing.push('transport-protection-mismatch');
+    if (this.#db.prepare('SELECT run FROM dispatch_attempt WHERE run=?').get(receipts.transport.payload.publisherRun))
+      missing.push('publisher-run-consumed');
     return missing;
   }
   #status() {
@@ -617,7 +629,7 @@ export class ReleaseRegistry {
   // Explicit local rehearsal, not a deploy grant. Consume the same exact
   // owner confirmation atomically after rechecking current proof and incident
   // state. No action outside this private registry is possible here.
-  rehearseDispatch({ snapshot, run, attempt, artifactId, archiveSha256, reviewSnapshot, transport }) {
+  rehearseDispatch({ snapshot, run, attempt, artifactId, archiveSha256, reviewSnapshot, transport, freshEvidence }) {
     return this.#atomic(() => {
       const current = this.#status();
       const c = current.candidate;
@@ -642,6 +654,7 @@ export class ReleaseRegistry {
           [
             'publisherRun',
             'publisherAttempt',
+            'publisherJobId',
             'publisherWorkflowDigest',
             'transportArtifactId',
             'transportArchiveSha256',
@@ -649,6 +662,20 @@ export class ReleaseRegistry {
           ].every((k) => transport[k] === bound[k]),
         'owner clearance, artifact or review snapshot changed',
       );
+      if (freshEvidence !== undefined) {
+        const signed = this.#currentReceipts(this.#row(), this.#clock());
+        for (const kind of ['ci', 'protection', 'transport'])
+          need(
+            signed[kind] &&
+              freshEvidence[kind] &&
+              digest('fresh-dispatch-evidence', freshEvidence[kind]) ===
+                digest('fresh-dispatch-evidence', signed[kind].payload),
+            'fresh independently observed evidence differs from owner snapshot: ' + kind,
+          );
+      }
+      this.#db
+        .prepare('INSERT INTO dispatch_attempt VALUES(?,?,?,?)')
+        .run(bound.publisherRun, bound.publisherJobId, candidateKey(c), snapshot);
       this.#db.exec('DELETE FROM confirmation; UPDATE candidate SET version=version+1 WHERE singleton=1;');
       return {
         simulation: true,
