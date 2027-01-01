@@ -59,3 +59,16 @@ Check repository Actions policy and fork-trigger permissions individually;
 do not change them or grant a broad token or bypass by default. Confirm
 no pending legacy deployment can publish during cutover. The existing
 protected publisher integration and final owner approval remain separate.
+
+## Required staging check coverage
+
+The `staging-verification` job runs on every pull request, including a newly
+named branch and a narrow automation proposal. It uses no branch-name allowlist
+or path skip; a skipped job is not evidence that tests passed. Before dependencies
+are installed, verify that checkout HEAD is exactly the event's PR test-merge
+SHA and that its parent commits match the recorded base and head. A required
+strict/up-to-date branch rule and independent review remain necessary to prevent
+an old test merge from authorizing a newer revision. Rehearse a failing fixture,
+a bot-created proposal (including separate workflow-start approval if required),
+and a fresh test merge after the base changes. Publication remains prohibited
+during all PR checks.
