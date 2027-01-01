@@ -1,0 +1,22 @@
+# INERT TEMPLATE. Not a GitHub workflow while stored here. A reviewed,
+# separately authorized operator may install it only for a no-deploy test.
+# The administrator must create/configure this exact rehearsal environment
+# first. Never substitute github-pages or request publication permissions.
+name: Protected environment rehearsal
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: valvia-protected-environment-rehearsal
+  cancel-in-progress: false
+jobs:
+  synthetic-owner-gate:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    name: Synthetic owner approval gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: valvia-publisher-rehearsal
+    permissions: {}
+    steps:
+      - name: Confirm synthetic gate only
+        run: printf '%s\n' 'Synthetic owner gate passed; no site artifact, credential, or publication.'

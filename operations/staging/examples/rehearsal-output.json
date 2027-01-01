@@ -1,0 +1,86 @@
+{
+  "simulation": true,
+  "published": false,
+  "steps": [
+    {
+      "step": "Spelling correction submitted",
+      "candidate": "rc1",
+      "lane": "copy",
+      "epoch": 1,
+      "outstanding": 5,
+      "blockers": ["review-incomplete"],
+      "approvals": [],
+      "eligible": false
+    },
+    {
+      "step": "Checks complete, owner decision pending",
+      "candidate": "rc1",
+      "lane": "copy",
+      "epoch": 1,
+      "outstanding": 0,
+      "blockers": [],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": false
+    },
+    {
+      "step": "Owner authorised the first build",
+      "candidate": "rc1",
+      "lane": "copy",
+      "epoch": 1,
+      "outstanding": 0,
+      "blockers": [],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": true
+    },
+    {
+      "step": "Serious defect found before publication",
+      "candidate": "rc1",
+      "lane": "full",
+      "epoch": 2,
+      "outstanding": 12,
+      "blockers": ["frames"],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": false
+    },
+    {
+      "step": "Frame selector corrected, dependent link reopened",
+      "candidate": "rc2",
+      "lane": "full",
+      "epoch": 3,
+      "outstanding": 12,
+      "blockers": ["frames", "review-incomplete"],
+      "approvals": ["about.spelling"],
+      "eligible": false
+    },
+    {
+      "step": "Resolution confirmed, full regression still required",
+      "candidate": "rc2",
+      "lane": "full",
+      "epoch": 5,
+      "outstanding": 12,
+      "blockers": [],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": false
+    },
+    {
+      "step": "Full regression simulated, owner decision pending",
+      "candidate": "rc2",
+      "lane": "full",
+      "epoch": 5,
+      "outstanding": 0,
+      "blockers": [],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": false
+    },
+    {
+      "step": "New authorisation for corrected build only",
+      "candidate": "rc2",
+      "lane": "full",
+      "epoch": 5,
+      "outstanding": 0,
+      "blockers": [],
+      "approvals": ["about.spelling", "atlas.frame-selector", "reference.fac.link"],
+      "eligible": true
+    }
+  ]
+}

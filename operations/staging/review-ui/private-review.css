@@ -1,0 +1,33 @@
+.stage-private-review {
+  padding: 1rem;
+  color: #172f46;
+  background: #fff3dd;
+  border-bottom: 1px solid #975d23;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+.stage-private-review[hidden],
+.stage-private-review section[hidden] {
+  display: none;
+}
+.stage-private-review button {
+  margin: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+}
+.stage-private-review ul {
+  max-height: 16rem;
+  overflow: auto;
+}
+.stage-private-review textarea {
+  display: block;
+  width: min(100%, 35rem);
+  min-height: 5rem;
+  font: inherit;
+}
+.stage-private-review button:focus-visible,
+.stage-private-review textarea:focus-visible {
+  outline: 3px solid #007b79;
+  outline-offset: 2px;
+}

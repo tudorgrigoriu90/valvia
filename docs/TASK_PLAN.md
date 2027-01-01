@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-28
+> **Last updated:** 2027-01-01
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -235,6 +235,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | TS-08.6 | Runbooks: content update, emergency rollback, rotating secrets | 2 | done |  |
 | TS-08.7 | Closed beta (SME + 3–5 colleagues), feedback collection, triage | 3 | todo |  |
 | TS-08.8 | Go-live checklist | 2 | done |  |
+| TS-08.9 | Private staging workspace and public artifact isolation | — | in progress | [Integration and verification](under-review-workspace.md). Awaiting full CI and separate host acceptance. |
 
 ### EP-09: User accounts (v2)
 
@@ -748,3 +749,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks; follow-up resolved new viewer reliability findings. Live revision `616862f`: CI #257 passed, 1,487 files byte-identical to the official artifact. Clinical content unchanged. Three older sealed-template reliability flags remain. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |
 
 | 2026-12-28 | CH-157 | Stage Insights notice-only handoff with accurate hosting and storage disclosures, an explicit offline download, and legacy analytics providers disabled. Keep report service and synthetic verification outside the public checkout. Collector activation and production push require separate approval. | `CH-157: prepare inactive Valvia Insights release` |
+
+| 2027-01-01 | TS-08.9 | Reconciled Under Review v1.2 against protected-release draft #78; owner-only workspace, independent prototype history and shared public-tree/tar guard. Private activation requires verified host acceptance; no main push or production deployment. | `TS-08.9: integrate private Under Review workspace` |
