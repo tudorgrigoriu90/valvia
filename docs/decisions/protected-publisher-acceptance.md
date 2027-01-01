@@ -54,16 +54,18 @@ an actual dispatch; no such platform lock exists in this source-only draft.
 
 Repository: `tudorgrigoriu90/valvia`. Existing production is independent of
 staging and must remain unchanged throughout the rehearsal. Administrator
-access belongs to the repository owner, not a write-only collaborator. January 1 read-only
-observation: main remained at the known-good revision with the rule Disabled;
-current connected collaborator had push permission but not admin. The public
-Pages environment fields matched this checklist and the waiting-run list was
-empty. The administrator-only workflow permission flag was not observable.
+access belongs to the repository owner, not a write-only collaborator. January 1
+20:49 UTC read-only observation: main remained at the known-good revision with
+the rule Active and all four required checks effective. The rehearsal and Pages
+environments both had main-only policy, Ovi as sole reviewer, self-review and
+administrator bypass disabled; no waiting runs. The connected collaborator
+had push permission but not admin; the administrator-only workflow permission
+flag and complete main-rule bypass list were not observable.
 These observations are not proof of future protection; repeat immediately
 before cutover.
 
 - **Settings → Rules → Rulesets → main** (`31028704`): inspect the saved rule;
-  leave Disabled until the final coordinated checklist. Confirm exact
+  retain Active enforcement and confirm exact
   `refs/heads/main`, no exclusions, empty bypass list, restrict deletions,
   block force pushes, require a pull request, at least one independent approval,
   dismiss stale approvals, last-push approval and conversation resolution.
@@ -102,7 +104,8 @@ before cutover.
 A workflow-dispatch file must exist on the default branch before it can be
 manually run. Do **not** dispatch a real publisher or create a placeholder that
 could publish. The inert `operations/staging/examples/protected-environment-rehearsal.yml`
-provides the exact first synthetic environment-gate template. First review a
+provides the exact first synthetic environment-gate template. The consolidated
+cutover draft installs its identical parsed job as a manual-only workflow. First review a
 harmless no-deploy workflow (no `pages: write`,
 no Pages API/action, no site artifact, no secrets), through a coordinated
 consolidated PR based on current main, with the old auto-deploy removed.
@@ -117,14 +120,16 @@ independent initiator cannot be the owner who approves. Test denied attempts
 first, then an explicitly authorized synthetic approval. No real sensitive
 records, tokens, credentials or protected production site are involved.
 
-Before enabling the active main rule, have an independent maintainer review
+With the active main rule verified, have an independent maintainer review
 and test the consolidated final cutover PR against current main, verify all
 four required checks can be observed at the exact revision and disable legacy
 writer behavior in the rehearsed changes. Verify no queued legacy Pages run
-can be approved; Ovi must not approve it. Coordinate the protected merge with
+can be approved; Ovi must not approve it. Historical CI reruns can still use
+the original main SHA/ref even after cutover: refuse old workflow revisions,
+run attempts, jobs and artifact identities. Never test via a real legacy rerun. Coordinate the protected merge with
 Tudor or a verified administrator, never use a direct main push or force merge.
-After activation confirm no bypass and the effective rule on main, verify the
-actual final-main CI run and its archived bytes, then rehearse the safe bot PR
+Before merging confirm no bypass and the effective rule on main. Verify the
+actual final-main CI run after merge and its archived bytes, then rehearse the safe bot PR
 with an explicitly agreed synthetic no-content change. Observe workflow-start
 approval, CI, branch-only writes and no automatic deployment. Close the
 synthetic PR without merging unless separately requested. A failed gate stops

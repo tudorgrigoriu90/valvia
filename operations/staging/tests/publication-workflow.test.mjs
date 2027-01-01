@@ -41,10 +41,14 @@ test('sealed build cannot automatically deploy and every public output requires 
   assert.equal(upload.with['if-no-files-found'], 'error');
 });
 
-test('inert environment rehearsal template cannot publish or obtain credentials', () => {
+test('manual environment rehearsal matches inert template and cannot publish or obtain credentials', () => {
   const template = parse(
     readFileSync(new URL('../examples/protected-environment-rehearsal.yml', import.meta.url), 'utf8'),
   );
+  const installed = parse(
+    readFileSync(new URL('../../../.github/workflows/protected-environment-rehearsal.yml', import.meta.url), 'utf8'),
+  );
+  assert.deepEqual(installed, template);
   assert.deepEqual(Object.keys(template.on), ['workflow_dispatch']);
   assert.deepEqual(template.permissions, {});
   assert.deepEqual(template.concurrency, {

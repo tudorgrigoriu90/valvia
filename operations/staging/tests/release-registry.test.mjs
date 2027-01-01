@@ -367,6 +367,15 @@ test('exact trusted observations require final main push, complete required jobs
     /policy/,
   );
 });
+test('a later attempt of historical main CI cannot authorize a frozen candidate', () => {
+  const legacy = observation();
+  // Invented historical run metadata; no actual old GitHub run is dispatched.
+  legacy.run.head_sha = S('0');
+  legacy.run.run_attempt = 3;
+  legacy.workflowDigest = H('0');
+  legacy.jobs.push({ name: 'Deploy to GitHub Pages', status: 'waiting' });
+  assert.throws(() => verifyReleaseObservations(candidate, legacy, policy, time), /exact successful final main run/);
+});
 test('independent verified receipts, exact review scope and session-derived owner confirmation; expiry and incident freeze', () => {
   const f = signedFixture();
   let now = time;
