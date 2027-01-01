@@ -1,14 +1,43 @@
 /* global document, window */
 // valvia-review-workspace. This client cannot publish or post implementation decisions.
 const el = (id) => document.getElementById(id);
-const esc = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
-  );
-const btn = (action, title, css = '', attr = '') =>
-  `<button type="button" class="${css}" data-action="${esc(action)}" ${attr}>${esc(title)}</button>`;
-const chip = (action, title, current) => btn(action, title, '', `aria-pressed="${current}"`);
+// Dynamic response data is rendered as text and DOM nodes, never HTML.
+function element(tag, css = '', text) {
+  const node = document.createElement(tag);
+  if (css) node.className = css;
+  if (text !== undefined) node.textContent = String(text);
+  return node;
+}
+function group(tag, css, ...children) {
+  const node = element(tag, css);
+  node.append(...children);
+  return node;
+}
+function btn(action, title, css = '', options = {}) {
+  const node = element('button', css, title);
+  node.type = 'button';
+  node.dataset.action = action;
+  node.disabled = Boolean(options.disabled);
+  if (options.label) node.setAttribute('aria-label', options.label);
+  if (options.pressed !== undefined) node.setAttribute('aria-pressed', String(options.pressed));
+  if (options.expanded !== undefined) node.setAttribute('aria-expanded', String(options.expanded));
+  return node;
+}
+const chip = (action, title, current) => btn(action, title, '', { pressed: current });
+const ART = Object.freeze({
+  ed: '/_workspace/art/ed.svg',
+  'ed-zoom': '/_workspace/art/ed-zoom.svg',
+  'ed-clean': '/_workspace/art/ed-clean.svg',
+  'ed-clean-zoom': '/_workspace/art/ed-clean-zoom.svg',
+  'ed-labels': '/_workspace/art/ed-labels.svg',
+  'ed-labels-zoom': '/_workspace/art/ed-labels-zoom.svg',
+  es: '/_workspace/art/es.svg',
+  'es-zoom': '/_workspace/art/es-zoom.svg',
+  'es-clean': '/_workspace/art/es-clean.svg',
+  'es-clean-zoom': '/_workspace/art/es-clean-zoom.svg',
+  'es-labels': '/_workspace/art/es-labels.svg',
+  'es-labels-zoom': '/_workspace/art/es-labels-zoom.svg',
+});
 const tabs = { designs: 'Prototypes', checks: 'Implemented changes', archive: 'Archive' };
 const labels = {
   approved: 'Approved',
@@ -26,7 +55,6 @@ const phases = { ed: 'End-diastole', es: 'End-systole' };
 const layers = { marks: 'Measurements', labels: 'Labels', clean: 'Clean' };
 const drafts = new Map();
 let model,
-  images,
   section = 'designs',
   current,
   preview,
@@ -43,15 +71,19 @@ let generation = 0,
 const key = (r) => r.id + '/' + r.revision;
 const active = () => model.states.find((t) => t.id === current.id);
 const draft = () => drafts.get(key(current)) || { note: '', action: 'comment' };
-const titleState = (s) =>
-  `<span class="badge ${s === 'approved' || s === 'provisional' ? 'good' : ['changes', 'investigate', 'rejected', 'hold'].includes(s) ? 'hold' : ''}">${esc(labels[s] || s)}</span>`;
+function titleState(s) {
+  let css = 'badge';
+  if (s === 'approved' || s === 'provisional') css += ' good';
+  else if (['changes', 'investigate', 'rejected', 'hold'].includes(s)) css += ' hold';
+  return element('span', css, labels[s] || s);
+}
 function flash(message, error = false) {
   el('status').className = error ? 'error' : '';
   el('status').textContent = message;
 }
 function stop(message) {
   halted = true;
-  model = images = current = packet = history = undefined;
+  model = current = packet = history = undefined;
   drafts.clear();
   generation++;
   el('brand').hidden = true;
@@ -72,11 +104,11 @@ async function request(path, body) {
   });
   if (res.status === 401 || res.status === 403) {
     stop('Session or access changed. Sign in again to continue.');
-    throw Error('Access unavailable');
+    throw new Error('Access unavailable');
   }
   const data = await res.json();
-  if (!res.ok) throw Error(data.disposition || 'unavailable');
-  if (halted) throw Error('Closed');
+  if (!res.ok) throw new Error(data.disposition || 'unavailable');
+  if (halted) throw new Error('Closed');
   return data;
 }
 function visible() {
@@ -102,9 +134,8 @@ function context() {
 }
 function sidebar() {
   const rows = visible();
-  return (
-    rows
-      .map((r) =>
+  return rows.length
+    ? rows.map((r) =>
         btn(
           'select:' + key(r),
           r.title +
@@ -114,121 +145,215 @@ function sidebar() {
             (r.archived ? 'Archived' : labels[model.states.find((t) => t.id === r.id).status]) +
             (drafts.get(key(r))?.note ? ' · Draft' : ''),
           '',
-          `aria-pressed="${current === r}"`,
+          { pressed: current === r },
         ),
       )
-      .join('') || '<p class="fine">No matching records.</p>'
-  );
+    : [element('p', 'fine', 'No matching records.')];
 }
 function figure(big = false) {
   const k = state.phase + (state.layer === 'marks' ? '' : '-' + state.layer) + (state.zoom ? '-zoom' : '');
-  return `<div class="row"><div class="pair">${Object.entries(phases)
-    .map(([v, n]) => chip('phase:' + v, n, v === state.phase))
-    .join('')}</div>
-    <small>${state.phase === 'ed' ? '1' : '2'} / 2</small></div>
-    <div class="picture">${btn('phase:ed', '‹', 'prev', 'aria-label="Previous illustration" ' + (state.phase === 'ed' ? 'disabled' : ''))}
-    <img alt="RV FAC · ${phases[state.phase]} · ${layers[state.layer]}" src="${esc(images[k])}">
-    ${btn('phase:es', '›', 'next', 'aria-label="Next illustration" ' + (state.phase === 'es' ? 'disabled' : ''))}</div>
-    <div class="pair">${Object.entries(layers)
-      .map(([v, n]) => chip('layer:' + v, n, v === state.layer))
-      .join('')}
-    ${btn('zoom', state.zoom ? 'Full frame' : 'Detail')}${btn(big ? 'close' : 'expand', big ? 'Close' : 'Enlarge')}</div>`;
+  const img = element('img');
+  img.alt = 'RV FAC · ' + phases[state.phase] + ' · ' + layers[state.layer];
+  if (!Object.hasOwn(ART, k)) throw new Error('Unverified artwork variant');
+  img.src = ART[k];
+  return [
+    group(
+      'div',
+      'row',
+      group('div', 'pair', ...Object.entries(phases).map(([v, n]) => chip('phase:' + v, n, v === state.phase))),
+      element('small', '', (state.phase === 'ed' ? '1' : '2') + ' / 2'),
+    ),
+    group(
+      'div',
+      'picture',
+      btn('phase:ed', '‹', 'prev', { label: 'Previous illustration', disabled: state.phase === 'ed' }),
+      img,
+      btn('phase:es', '›', 'next', { label: 'Next illustration', disabled: state.phase === 'es' }),
+    ),
+    group(
+      'div',
+      'pair',
+      ...Object.entries(layers).map(([v, n]) => chip('layer:' + v, n, v === state.layer)),
+      btn('zoom', state.zoom ? 'Full frame' : 'Detail'),
+      btn(big ? 'close' : 'expand', big ? 'Close' : 'Enlarge'),
+    ),
+  ];
 }
 function display() {
-  const p = preview;
-  let content = '';
-  if (p.renderer.startsWith('fac')) content = figure();
-  if (p.renderer === 'library')
-    content =
-      btn('toggle', 'Aortic stenosis assessment · 3 entry points', 'wide', `aria-expanded="${state.more}"`) +
-      (state.more ? '<ol><li>Severity assessment</li><li>Discordant findings</li><li>Further testing</li></ol>' : '');
-  return `<p>${esc(p.body)}</p>${content}`;
+  const nodes = [element('p', '', preview.body)];
+  if (preview.renderer.startsWith('fac')) nodes.push(...figure());
+  if (preview.renderer === 'library') {
+    nodes.push(btn('toggle', 'Aortic stenosis assessment · 3 entry points', 'wide', { expanded: state.more }));
+    if (state.more)
+      nodes.push(
+        group(
+          'ol',
+          '',
+          ...['Severity assessment', 'Discordant findings', 'Further testing'].map((t) => element('li', '', t)),
+        ),
+      );
+  }
+  return nodes;
+}
+function label(forId, text) {
+  const node = element('label', '', text);
+  node.htmlFor = forId;
+  return node;
+}
+function selectBox(id, accessible, values, selected) {
+  const node = element('select');
+  node.id = id;
+  if (accessible) node.setAttribute('aria-label', accessible);
+  for (const k of values) {
+    const opt = element('option', '', labels[k] || 'All statuses');
+    opt.value = k;
+    opt.selected = k === selected;
+    node.append(opt);
+  }
+  return node;
 }
 function notePanel() {
   const d = draft();
-  return `<div class="card"><h3>Feedback</h3><p class="fine">Approve applies to this design alone. Add suggestions as comments. Requests for changes, investigations and rejections place a persistent hold.</p>
-    <label for="action">Action</label><select id="action">${['comment', 'changes', 'investigate', 'rejected']
-      .map((k) => `<option value="${k}" ${d.action === k ? 'selected' : ''}>${esc(labels[k])}</option>`)
-      .join('')}</select>
-    <label for="note">Note</label><textarea maxlength="1000" id="note" placeholder="Omit patient information and personal identifiers.">${esc(d.note)}</textarea>
-    <small id="anchor">${esc(d.context || context())}</small>
-    ${btn('repin', 'Use visible view', 'text')}
-    ${btn('save', 'Save feedback', 'wide')}<p class="fine">Unsent drafts stay in memory until you leave this page.</p>
-    <div role="alert" id="problem"></div></div>`;
+  const note = element('textarea');
+  note.id = 'note';
+  note.maxLength = 1000;
+  note.placeholder = 'Omit patient information and personal identifiers.';
+  note.value = d.note;
+  const anchor = element('small', '', d.context || context());
+  anchor.id = 'anchor';
+  const problem = element('div');
+  problem.setAttribute('role', 'alert');
+  problem.id = 'problem';
+  return group(
+    'div',
+    'card',
+    element('h3', '', 'Feedback'),
+    element(
+      'p',
+      'fine',
+      'Approve applies to this design alone. Add suggestions as comments. Requests for changes, investigations and rejections place a persistent hold.',
+    ),
+    label('action', 'Action'),
+    selectBox('action', '', ['comment', 'changes', 'investigate', 'rejected'], d.action),
+    label('note', 'Note'),
+    note,
+    anchor,
+    btn('repin', 'Use visible view', 'text'),
+    btn('save', 'Save feedback', 'wide'),
+    element('p', 'fine', 'Unsent drafts stay in memory until you leave this page.'),
+    problem,
+  );
 }
 function renderHistory() {
   const rows = active().history.filter((e) => !current.archived || e.revision === current.revision);
-  return `<section class="card"><h3>Review history</h3><ol>${
-    rows
-      .map(
-        (e, i) =>
-          `<li><b>v${e.revision} · ${esc(labels[e.action])}</b><small>${esc(e.at)} · ${esc(e.context)}</small><p>${esc(e.note)}</p>${btn('locate:' + i, 'Show this view', 'text')}</li>`,
-      )
-      .join('') || '<li>No feedback recorded.</li>'
-  }</ol></section>`;
+  const items = rows.map((e, i) =>
+    group(
+      'li',
+      '',
+      element('b', '', 'v' + e.revision + ' · ' + labels[e.action]),
+      element('small', '', e.at + ' · ' + e.context),
+      element('p', '', e.note),
+      btn('locate:' + i, 'Show this view', 'text'),
+    ),
+  );
+  return group(
+    'section',
+    'card',
+    element('h3', '', 'Review history'),
+    group('ol', '', ...(items.length ? items : [element('li', '', 'No feedback recorded.')])),
+  );
 }
 function neighbours() {
   const rows = visible(),
     i = rows.indexOf(current);
-  const control = (row, label) =>
-    row ? btn('select:' + key(row), label, 'text') : btn('none', label, 'text', 'disabled');
-  if (i < 0) return '<small>Selected design outside the current filter.</small>';
-  return (
-    control(rows[i - 1], '‹ Previous item') +
-    '<small>' +
-    (i + 1) +
-    ' / ' +
-    rows.length +
-    '</small>' +
-    control(rows[i + 1], 'Next item ›')
-  );
+  const control = (row, title) =>
+    row ? btn('select:' + key(row), title, 'text') : btn('none', title, 'text', { disabled: true });
+  if (i < 0) return [element('small', '', 'Selected design outside the current filter.')];
+  return [
+    control(rows[i - 1], '‹ Previous item'),
+    element('small', '', i + 1 + ' / ' + rows.length),
+    control(rows[i + 1], 'Next item ›'),
+  ];
 }
 function detail() {
-  if (!current) return '<div class="card">No proposals in this section.</div>';
+  if (!current) return [element('div', 'card', 'No proposals in this section.')];
   const s = active(),
     old = current !== preview || current.archived;
   const earlier = model.records.filter((r) => r.id === current.id && r.revision < current.revision);
   const allow = !old && !s.blocked && s.status === 'pending';
-  return `<div class="row title"><div><div class="kicker">${esc(current.id)} / Version ${preview.revision}</div>
-    <h2>${esc(preview.title)}</h2></div>
-    ${allow ? btn('approve', '✓ Approve', 'primary', draft().action !== 'comment' ? 'disabled' : '') : titleState(old ? 'Archived' : s.status)}</div>
-    <div class="row" id="neighbours">${neighbours()}</div>
-    <p>${esc(preview.question)}</p>
-    <div class="review"><div class="card">
-    ${earlier.length ? `<div class="pair">${[current, ...earlier].map((r) => chip('compare:' + key(r), r === current ? 'Current' : 'Version ' + r.revision, r === preview)).join('')}</div>` : ''}
-    <div id="view">${display()}</div></div>
-    <div>${old ? '<div class="card">Read-only revision</div>' : notePanel()}${renderHistory()}</div></div>
-    <dialog id="large" aria-label="Enlarged illustration"></dialog>`;
+  const status = allow
+    ? btn('approve', '✓ Approve', 'primary', { disabled: draft().action !== 'comment' })
+    : titleState(old ? 'Archived' : s.status);
+  const title = group(
+    'div',
+    'row title',
+    group(
+      'div',
+      '',
+      element('div', 'kicker', current.id + ' / Version ' + preview.revision),
+      element('h2', '', preview.title),
+    ),
+    status,
+  );
+  const nav = group('div', 'row', ...neighbours());
+  nav.id = 'neighbours';
+  const view = group('div', '', ...display());
+  view.id = 'view';
+  const card = element('div', 'card');
+  if (earlier.length)
+    card.append(
+      group(
+        'div',
+        'pair',
+        ...[current, ...earlier].map((r) =>
+          chip('compare:' + key(r), r === current ? 'Current' : 'Version ' + r.revision, r === preview),
+        ),
+      ),
+    );
+  card.append(view);
+  const review = group(
+    'div',
+    'review',
+    card,
+    group('div', '', old ? element('div', 'card', 'Read-only revision') : notePanel(), renderHistory()),
+  );
+  const dialog = element('dialog');
+  dialog.id = 'large';
+  dialog.setAttribute('aria-label', 'Enlarged illustration');
+  return [title, nav, element('p', '', preview.question), review, dialog];
+}
+function searchBox(placeholder) {
+  const input = element('input');
+  input.id = 'search';
+  input.type = 'search';
+  input.setAttribute('aria-label', placeholder);
+  input.placeholder = placeholder;
+  input.value = query;
+  return input;
 }
 function render() {
   if (halted) return;
-  el('tabs').innerHTML = Object.entries(tabs)
-    .map(([id, title]) => chip('tab:' + id, title, id === section))
-    .join('');
+  el('tabs').replaceChildren(...Object.entries(tabs).map(([id, title]) => chip('tab:' + id, title, id === section)));
   if (section === 'checks') {
     renderChecks();
     return;
   }
-  el('app').innerHTML =
-    `<div class="layout"><aside class="card"><h3>${section === 'archive' ? 'Archive' : 'Review queue'}</h3>
-    <input id="search" type="search" aria-label="Find a design" placeholder="Find a design" value="${esc(query)}">
-    ${
-      section === 'archive'
-        ? ''
-        : `<select aria-label="Status" id="filter">${[
-            'all',
-            'pending',
-            'approved',
-            'changes',
-            'investigate',
-            'rejected',
-          ]
-            .map(
-              (k) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${labels[k] || 'All statuses'}</option>`,
-            )
-            .join('')}</select>`
-    }
-    <div id="list">${sidebar()}</div></aside><div id="detail">${detail()}</div></div>`;
+  const aside = group(
+    'aside',
+    'card',
+    element('h3', '', section === 'archive' ? 'Archive' : 'Review queue'),
+    searchBox('Find a design'),
+  );
+  if (section !== 'archive')
+    aside.append(
+      selectBox('filter', 'Status', ['all', 'pending', 'approved', 'changes', 'investigate', 'rejected'], filter),
+    );
+  const list = group('div', '', ...sidebar());
+  list.id = 'list';
+  aside.append(list);
+  const panel = group('div', '', ...detail());
+  panel.id = 'detail';
+  el('app').replaceChildren(group('div', 'layout', aside, panel));
 }
 function remember() {
   const prev = draft(),
@@ -237,7 +362,7 @@ function remember() {
   drafts.set(key(current), { note, action, context: prev.note.trim() ? prev.context : context() });
   const quick = el('app').querySelector('[data-action="approve"]');
   if (quick) quick.disabled = action !== 'comment';
-  el('list').innerHTML = sidebar();
+  el('list').replaceChildren(...sidebar());
   el('anchor').textContent = draft().context;
   el('problem').textContent =
     action !== 'comment' ? 'Switch to Comment to re-enable approval on a pending design.' : '';
@@ -282,10 +407,10 @@ async function submit(positive) {
           t.id === s.id && t.digest === s.digest && t.revision === s.revision && !t.archived && t.version > s.version,
       )
     )
-      throw Error('stale');
+      throw new Error('stale');
     model = updated;
     const matched = model.records.find((r) => r.digest === s.digest);
-    if (!matched || matched.archived) throw Error('stale');
+    if (!matched || matched.archived) throw new Error('stale');
     if (!positive || !d.note.trim()) drafts.delete(key(current));
     current = preview = matched;
     filter = 'all';
@@ -308,33 +433,80 @@ async function submit(positive) {
 }
 
 function routePicker() {
-  return (
-    model.routes
-      .filter((r) => r.route.toLowerCase().includes(query.toLowerCase()))
-      .map((r) => btn('route:' + r.route, r.route + ' · ' + r.count, '', `aria-pressed="${route === r.route}"`))
-      .join('') || '<p>No matching pages.</p>'
+  const rows = model.routes.filter((r) => r.route.toLowerCase().includes(query.toLowerCase()));
+  return rows.length
+    ? rows.map((r) => btn('route:' + r.route, r.route + ' · ' + r.count, '', { pressed: route === r.route }))
+    : [element('p', '', 'No matching pages.')];
+}
+function candidateLink(r) {
+  // All actual routes are root-relative, verified by the server census. Refuse
+  // schemes, traversal, encoded separators, and external destinations again.
+  if (typeof r !== 'string' || !/^\/(?:[A-Za-z0-9_-]+\/)*(?:404\.html)?$/.test(r))
+    throw new Error('Invalid candidate route');
+  const url = new URL(r, window.location.origin);
+  if (url.origin !== window.location.origin || url.pathname !== r) throw new Error('Invalid candidate origin');
+  const link = element('a', '', 'Open actual candidate page ↗');
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+function implementationHistory() {
+  const rows = history.map((e) =>
+    group(
+      'li',
+      '',
+      element('strong', '', e.action + ' · ' + e.disposition),
+      element('small', '', recorded(e.recordedAt) + ' · ' + e.candidate),
+      element('p', '', e.note),
+    ),
   );
+  return group('ol', '', ...(rows.length ? rows : [element('li', '', 'No history')]));
+}
+function implementationRow(t) {
+  const row = group(
+    'li',
+    '',
+    group('div', 'row', element('b', '', t.kind), titleState(t.bucket)),
+    element('small', '', (t.anchor || 'Page') + ' · Version ' + t.version),
+    btn('history:' + t.id, 'History', 'text'),
+  );
+  if (t.id === selection && history) row.append(implementationHistory());
+  return row;
 }
 function renderChecks() {
-  const rows = packet?.rows || [];
-  const counts = packet?.counts;
-  const target = rows.find((t) => t.id === selection);
-  const links = packet
-    ? `<h2>${esc(route)}</h2><p>${counts.pending} pending · ${counts.hold} on hold · ${counts.provisional} reviewed provisionally</p>
-  <a href="${esc(route)}" target="_blank" rel="noopener noreferrer">Open actual candidate page ↗</a>
-  ${btn('refresh', 'Refresh checks', 'text')}
-  <p class="fine">Choose the exact item on the candidate page to record a review. Counts cover this page only. Neither completeness nor publication approval is implied.</p>
-  <ol>${rows
-    .map(
-      (t) => `<li><div class="row"><b>${esc(t.kind)}</b>${titleState(t.bucket)}</div>
-  <small>${esc(t.anchor || 'Page')} · Version ${t.version}</small>${btn('history:' + t.id, 'History', 'text')}
-  ${target === t && history ? `<ol>${history.map((e) => `<li><strong>${esc(e.action)} · ${esc(e.disposition)}</strong><small>${esc(recorded(e.recordedAt))} · ${esc(e.candidate)}</small><p>${esc(e.note)}</p></li>`).join('') || '<li>No history</li>'}</ol>` : ''}</li>`,
-    )
-    .join('')}</ol>`
-    : '<h2>Check an implementation</h2><p>Select a page from the verified candidate. The existing review tools remain on that page.</p>';
-  el('app').innerHTML = `<div class="layout"><aside class="card"><h3>${model.routes.length} candidate pages</h3>
-   <input type="search" aria-label="Find a page" id="search" value="${esc(query)}" placeholder="Find a route">
-   <div id="list">${routePicker()}</div></aside><div class="card" id="detail">${links}</div></div>`;
+  const list = group('div', '', ...routePicker());
+  list.id = 'list';
+  const aside = group(
+    'aside',
+    'card',
+    element('h3', '', model.routes.length + ' candidate pages'),
+    searchBox('Find a page'),
+    list,
+  );
+  const panel = element('div', 'card');
+  panel.id = 'detail';
+  if (packet) {
+    const c = packet.counts;
+    panel.append(
+      element('h2', '', route),
+      element('p', '', c.pending + ' pending · ' + c.hold + ' on hold · ' + c.provisional + ' reviewed provisionally'),
+      candidateLink(route),
+      btn('refresh', 'Refresh checks', 'text'),
+      element(
+        'p',
+        'fine',
+        'Choose the exact item on the candidate page to record a review. Counts cover this page only. Neither completeness nor publication approval is implied.',
+      ),
+      group('ol', '', ...packet.rows.map(implementationRow)),
+    );
+  } else {
+    panel.append(
+      element('h2', '', 'Check an implementation'),
+      element('p', '', 'Select a page from the verified candidate. The existing review tools remain on that page.'),
+    );
+  }
+  el('app').replaceChildren(group('div', 'layout', aside, panel));
 }
 async function inspect(r, target) {
   const n = ++generation;
@@ -353,11 +525,12 @@ async function inspect(r, target) {
       view.stage !== model.stage ||
       view.publicationEligible !== false
     )
-      throw Error('Changed context');
+      throw new Error('Changed context');
     if (target && view.rows.some((t) => t.id === target)) {
       const answer = await request('/_review/history?target=' + encodeURIComponent(target));
       if (n !== generation) return;
-      if (answer.publicationEligible !== false || !Array.isArray(answer.entries)) throw Error('History unavailable');
+      if (answer.publicationEligible !== false || !Array.isArray(answer.entries))
+        throw new Error('History unavailable');
       history = answer.entries;
       selection = target;
     }
@@ -369,8 +542,8 @@ async function inspect(r, target) {
   }
 }
 function redraw() {
-  el('view').innerHTML = display();
-  if (el('large')?.open) el('large').innerHTML = figure(true);
+  el('view').replaceChildren(...display());
+  if (el('large')?.open) el('large').replaceChildren(...figure(true));
   if (el('anchor')) el('anchor').textContent = draft().note.trim() ? draft().context : context();
 }
 function dispatch(cmd) {
@@ -430,7 +603,7 @@ function dispatch(cmd) {
   }
   if (a === 'approve' || a === 'save') return void submit(a === 'approve');
   if (a === 'expand') {
-    el('large').innerHTML = figure(true);
+    el('large').replaceChildren(...figure(true));
     el('large').showModal();
     return;
   }
@@ -456,16 +629,16 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'note') remember();
   if (e.target.id === 'search') {
     query = e.target.value;
-    el('list').innerHTML = section === 'checks' ? routePicker() : sidebar();
-    if (el('neighbours')) el('neighbours').innerHTML = neighbours();
+    el('list').replaceChildren(...(section === 'checks' ? routePicker() : sidebar()));
+    if (el('neighbours')) el('neighbours').replaceChildren(...neighbours());
   }
 });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'action') remember();
   if (e.target.id === 'filter') {
     filter = e.target.value;
-    el('list').innerHTML = sidebar();
-    if (el('neighbours')) el('neighbours').innerHTML = neighbours();
+    el('list').replaceChildren(...sidebar());
+    if (el('neighbours')) el('neighbours').replaceChildren(...neighbours());
   }
 });
 window.addEventListener('pagehide', () => stop('Reload to continue.'));
@@ -474,12 +647,10 @@ window.addEventListener('pageshow', (event) => {
 });
 async function start() {
   try {
-    [model, images] = await Promise.all([request('/_workspace/data'), request('/_workspace/art')]);
-    if (model.publicationEligible !== false || !model.csrf) throw Error('Invalid binding');
-    if (images.logo) {
-      el('brand').src = images.logo;
-      el('brand').hidden = false;
-    }
+    model = await request('/_workspace/data');
+    if (model.publicationEligible !== false || !model.csrf) throw new Error('Invalid binding');
+    el('brand').src = '/_workspace/art/logo.svg';
+    el('brand').hidden = false;
     el('binding').textContent = 'Private staging · ' + model.candidate + ' · No publication controls';
     choose(visible()[0]);
     render();
@@ -487,4 +658,4 @@ async function start() {
     stop('Unable to open the private workspace. Check the active staging session.');
   }
 }
-void start();
+await start();

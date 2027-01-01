@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
+import { readFileSync } from 'node:fs';
 import { targetDigest } from '../../code/manifest.mjs';
 import { ReviewStore } from '../review-store.mjs';
 import { PrototypeStore } from '../workspace/prototype-store.mjs';
@@ -110,6 +111,11 @@ test('all workspace surfaces require owner identity and private responses', asyn
     assert.doesNotMatch(result.headers['Content-Security-Policy'], /unsafe-inline|unsafe-eval/);
     assert.equal(result.headers['X-Frame-Options'], 'DENY');
   }
+  for (const path of ['art/logo.svg', 'art/ed.svg', 'art/unknown.svg']) {
+    assert.equal((await send(path, { actor: viewer })).status, 403);
+    assert.equal((await send(path, { actor: null })).status, 403);
+    assert.equal((await send(path)).status, 404); // No art in this synthetic fixture.
+  }
   const access = (await send('access')).data;
   assert.deepEqual(Object.keys(access).sort(), ['candidate', 'graph', 'publicationEligible', 'stage']);
   for (const path of ['upload', 'release', 'authorize', 'publish', 'db', '../example'])
@@ -198,4 +204,13 @@ test('native review status and late blocker remain visible with no change to pro
   );
   assert.equal(await check(), 'hold');
   assert.equal((await send('data')).data.states[0].status, 'pending');
+});
+
+test('workspace renderers use safe DOM construction and fixed art routes', () => {
+  const script = readFileSync(new URL('../workspace/ui.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(script, /\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b/);
+  assert.match(script, /createElement/);
+  assert.match(script, /textContent/);
+  assert.match(script, /\/_workspace\/art\/logo\.svg/);
+  assert.doesNotMatch(script, /images\.logo/);
 });

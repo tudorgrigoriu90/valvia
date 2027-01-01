@@ -22,9 +22,9 @@ const exact = (obj, keys) =>
 const text = (s, max) => typeof s === 'string' && s.trim().length && s.length <= max && s.isWellFormed();
 const asset = (name) => readFileSync(new URL(name, import.meta.url));
 const csp =
-  "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
 const fields = ['id', 'revision', 'title', 'question', 'renderer', 'body', 'archived'];
-const renderers = ['text', 'fac', 'fac-detail', 'library'];
+const renderers = new Set(['text', 'fac', 'fac-detail', 'library']);
 function prepare(catalog, expected, rendererDigest) {
   need(
     exact(catalog, ['schema', 'candidate', 'graph', 'stage', 'items']) &&
@@ -47,7 +47,7 @@ function prepare(catalog, expected, rendererDigest) {
         text(record.question, 360) &&
         text(record.body, 3200) &&
         typeof record.archived === 'boolean' &&
-        renderers.includes(record.renderer),
+        renderers.has(record.renderer),
     );
     // Archive status is a lifecycle transition. Content and renderer identity are immutable.
     const digest = hash(
@@ -118,6 +118,37 @@ async function parseBody(req) {
     return;
   }
 }
+// The exact root-owned art bundle is validated by hash before these fixed
+// image routes are created. No response JSON can supply a browser URL.
+const artNames = [
+  'logo',
+  'ed',
+  'ed-zoom',
+  'ed-clean',
+  'ed-clean-zoom',
+  'ed-labels',
+  'ed-labels-zoom',
+  'es',
+  'es-zoom',
+  'es-clean',
+  'es-clean-zoom',
+  'es-labels',
+  'es-labels-zoom',
+];
+function addArtFiles(files, art) {
+  if (!art) return;
+  const parsed = JSON.parse(art.toString('utf8'));
+  need(exact(parsed, ['schema', ...artNames]) && parsed.schema === 'valvia-review-workspace.art.v1');
+  for (const name of artNames) {
+    const value = parsed[name];
+    const prefix = 'data:image/svg+xml;base64,';
+    need(typeof value === 'string' && value.startsWith(prefix));
+    const encoded = value.slice(prefix.length);
+    const bytes = Buffer.from(encoded, 'base64');
+    need(bytes.length > 0 && bytes.length < 65536 && bytes.toString('base64') === encoded);
+    files.set(root + 'art/' + name + '.svg', ['image/svg+xml', bytes]);
+  }
+}
 function reply(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json;charset=utf-8' });
   res.end(JSON.stringify(data));
@@ -154,6 +185,7 @@ export function createWorkspace({ review, census, expected, catalog, art }, make
     [root + 'ui.css', ['text/css;charset=utf-8', style]],
     [root + 'art', ['application/json;charset=utf-8', art ?? '{}']],
   ]);
+  addArtFiles(files, art);
   const store = makeStore({ items, priorItems });
   const binding = { candidate: expected.candidate, stage: expected.stage, graph: expected.graph };
   const routes = Array.from(byRoute, ([route, targets]) => ({ route, count: targets.length }));
@@ -165,6 +197,7 @@ export function createWorkspace({ review, census, expected, catalog, art }, make
     if (req.method === 'GET') {
       if (files.has(path)) {
         const [type, body] = files.get(path);
+        if (type === 'image/svg+xml') res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
         res.writeHead(200, { 'Content-Type': type });
         return res.end(body);
       }

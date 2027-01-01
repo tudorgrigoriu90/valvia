@@ -34,7 +34,7 @@ MARKERS = (
 )
 PRIVATE_ROUTE = re.compile(rb"(?<![a-z0-9])_(?:workspace|review|release)(?![a-z0-9_-])")
 PRIVATE_SLUG = re.compile(rb"""(?:^|[/'"`])under-review(?:$|[/?#.'"`])""")
-PRIVATE_SAVED = re.compile(rb"valvia[_-](?:review|feedback)[_-][0-9]{4}-[0-9]{2}")
+PRIVATE_SAVED = re.compile(rb"valvia[_-](?:review|feedback)[_-]\d{4}-\d{2}")
 PRIVATE_CONTROL = re.compile(rb"<(?:a|button)\b[^>]{0,1024}>\s{0,64}under review\s{0,64}</")
 PRIVATE_SCHEMA_FIELDS = (
     (b'"events"', b'"drafts"', b'"workspace"'),
@@ -43,7 +43,7 @@ PRIVATE_SCHEMA_FIELDS = (
     (b'"revision"', b'"action"', b'"context"', b'"blocked"', b'"history"'),
 )
 FIELD_NAMES = frozenset(field for group in PRIVATE_SCHEMA_FIELDS for field in group)
-ESCAPED_BYTE = re.compile(rb"(?:%|\\x)([0-9a-f]{2})|\\u00([0-9a-f]{2})|&#x0{0,4}([0-9a-f]{1,2});|&#0{0,4}([0-9]{1,3});")
+ESCAPED_BYTE = re.compile(rb"(?:%|\\x)([0-9a-f]{2})|\\u00([0-9a-f]{2})|&#x0{0,4}([0-9a-f]{1,2});|&#0{0,4}(\d{1,3});")
 # More than the longest marker, including two levels of bounded encoding or wide ASCII.
 OVERLAP = 8192
 MAX_EXPANDED_MEMBER = 64 * 1024 * 1024
@@ -189,6 +189,13 @@ class GzipScanner:
         require(self.decoder.eof, "truncated gzip in public artifact")
 
 
+def compressed_member(first_block, declared_gzip, budget):
+    reject_archive_header(first_block)
+    is_gzip = first_block.startswith(b"\x1f\x8b")
+    require(not declared_gzip or is_gzip, "invalid declared gzip public member")
+    return GzipScanner(budget if budget is not None else ExpansionBudget()) if is_gzip else None
+
+
 def hash_file(source, announced, budget=None, name=""):
     h = hashlib.sha256()
     total = 0
@@ -200,11 +207,7 @@ def hash_file(source, announced, budget=None, name=""):
     declared_gzip = name.lower().endswith((".gz", ".gzip"))
     for block in iter(lambda: source.read(CHUNK), b""):
         if total == 0:
-            reject_archive_header(block)
-            is_gzip = block.startswith(b"\x1f\x8b")
-            require(not declared_gzip or is_gzip, "invalid declared gzip public member")
-            if is_gzip:
-                compressed = GzipScanner(budget if budget is not None else ExpansionBudget())
+            compressed = compressed_member(block, declared_gzip, budget)
         nonblank = nonblank or bool(block.strip())
         total += len(block)
         require(total <= announced, "member exceeds declared size")

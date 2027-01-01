@@ -40,6 +40,8 @@ p {
 }
 h1 {
   font-size: 25px;
+  display: flex;
+  align-items: center;
 }
 h1 span {
   font-size: 19px;
@@ -413,14 +415,10 @@ li p {
 #view img {
   cursor: zoom-in;
 }
-h1 {
-  display: flex;
-  align-items: center;
-}
 #filters {
   margin: 8px 0;
 }
-#status[role='status'] {
+#status {
   overflow-wrap: anywhere;
 }
 #problem {
