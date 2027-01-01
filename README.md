@@ -11,6 +11,8 @@ Live site: <https://valvia-echo.se/>
 
 ## Current status
 
+Private staging work in progress · [Under Review design and operations](docs/under-review-workspace.md). The optional owner workspace requires separate host verification and activation. Public deployment remains independent.
+
 | | |
 |---|---|
 | Release | R0: Walking skeleton |
@@ -84,7 +86,7 @@ Local Playwright browsers: `npx playwright install chromium` once. See [testing 
 
 Read [`CLAUDE.md`](CLAUDE.md) first. In short:
 
-- Code, config, tests and docs: commit **directly to `main`**, one task per push.
+- Experiment in private staging; submit all code, config, tests and docs through protected PRs to `main`. Automated checks and a single explicit owner publication approval protect the live site. See [simple staging and release](docs/decisions/simple-staging-release.md).
 - Clinical data (`/content/**`, source registry): **pull request**, approved only by the SME.
 - TDD, coverage ≥ 80 %, docs in Markdown with Mermaid diagrams, README and task plan updated with every change.
 

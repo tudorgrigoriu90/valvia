@@ -1,5 +1,5 @@
 # Source watcher (EP-06, TS-06.1.1): weekly, finds new ESC/EACVI and ASE documents (PubMed) and errata of registered
-# sources (Crossref), opens one issue per new candidate and commits the watcher state. On failure it opens (or comments
+# sources (Crossref), opens one issue per new candidate and proposes the watcher state in a reviewed PR. On failure it opens (or comments
 # on) a `watcher-failure` issue. Fetched metadata is untrusted: it reaches the shell only through files and quoted
 # variables, never through ${{ }} expressions.
 name: Source watch
@@ -19,11 +19,13 @@ concurrency:
 jobs:
   watch:
     name: Watch sources
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
       issues: write
+      pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
       VALVIA_SITE: ${{ vars.VALVIA_SITE || 'https://tudorgrigoriu90.github.io' }}
@@ -41,18 +43,41 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Check for unmerged watcher state
+        id: pending
+        run: |
+          set -euo pipefail
+          pending=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" | jq --arg repository "$GITHUB_REPOSITORY" '[.[][] | select(.head.repo.full_name == $repository and (.head.ref | startswith("automation/source-watch/")))] | length')
+          if [ "$pending" != 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Previous source-watch state needs review; retaining the current baseline."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run watcher
+        if: steps.pending.outputs.skip == 'false'
         run: ./node_modules/.bin/tsx pipeline/watch/cli.ts
 
       - name: Ensure labels
+        if: steps.pending.outputs.skip == 'false'
         run: |
           gh label create source-candidate --color 0E8A16 --description "Possible new or updated source (watcher)" 2>/dev/null || true
           gh label create erratum --color D93F0B --description "Correction notice for a registered source" 2>/dev/null || true
           gh label create watcher-failure --color B60205 --description "The source watcher failed" 2>/dev/null || true
 
-      - name: Open one issue per candidate
+      - name: Reconcile prior issue writes
+        if: steps.pending.outputs.skip == 'false'
         run: |
-          jq -c '.[]' ".valvia-reports/source-watch/issues.json" | while read -r issue; do
+          set -euo pipefail
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/issues?state=all&per_page=100" | jq 'add // []' > "$RUNNER_TEMP/existing-issues.json"
+          ./node_modules/.bin/tsx pipeline/watch/reconcile-cli.ts .valvia-reports/source-watch/issues.json "$RUNNER_TEMP/existing-issues.json" "$RUNNER_TEMP/unreported-issues.json"
+
+      - name: Open one issue per candidate
+        if: steps.pending.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          jq -c '.[]' "$RUNNER_TEMP/unreported-issues.json" | while read -r issue; do
             title=$(jq -r '.title' <<<"$issue")
             labels=$(jq -r '.labels | join(",")' <<<"$issue")
             jq -r '.body' <<<"$issue" > ".valvia-reports/source-watch/body.md"
@@ -60,20 +85,9 @@ jobs:
             sleep 2
           done
 
-      - name: Commit watcher state
-        run: |
-          if git diff --quiet -- pipeline/watch/state.json && git ls-files --error-unmatch pipeline/watch/state.json >/dev/null 2>&1; then
-            echo "state unchanged"; exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/watch/state.json
-          git commit -m "CH-watch: source watcher state $(date -u +%F)"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            sleep $((attempt * 10))
-          done
-          exit 1
+      - name: Propose watcher state
+        if: steps.pending.outputs.skip == 'false'
+        run: bash pipeline/automation/open-reviewed-pr.sh source-watch
 
       - name: Report failure
         if: ${{ failure() }}
@@ -86,5 +100,5 @@ jobs:
             gh issue comment "$open" --body "Failed again: $RUN_URL"
           else
             gh issue create --title "Source watcher failed" --label watcher-failure \
-              --body "The weekly source watcher failed: $RUN_URL. The state file was not updated if the run stopped before the commit, so the next run retries the same window. See docs/source-watchers.md."
+              --body "The weekly source watcher failed: $RUN_URL. The authoritative state changes only through an approved PR. The next run reconciles prior issue writes; an unmerged state PR remains pending. See docs/source-watchers.md."
           fi

@@ -1,0 +1,36 @@
+# Do not install before capacity, pinned runtime, roster, candidate and credential checks.
+[Unit]
+Description=Valvia private staging (separate from Insights)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=valvia-staging
+Group=valvia-staging
+WorkingDirectory=/opt/valvia-staging/operations/staging/hosted
+ExecStart=/opt/valvia-staging/node/bin/node /opt/valvia-staging/operations/staging/hosted/server.mjs
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+# No write access to site or Insights storage; do not add shared write paths.
+# Limits must be checked against measured baseline RSS and host headroom.
+MemoryHigh=256M
+MemoryMax=384M
+TasksMax=64
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

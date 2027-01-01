@@ -1,0 +1,14 @@
+import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { requireFixture, regularFile } from '../code/local-paths.mjs';
+import { inspectStage } from '../code/inspect-stage.mjs';
+import { verifyManifest } from '../code/manifest.mjs';
+if (process.argv.length !== 2) throw new Error('Inspector takes no path arguments');
+const root = requireFixture();
+const record = JSON.parse(readFileSync(regularFile(root, 'stage-record.json'), 'utf8'));
+if (record.simulation !== true || record.published !== false) throw new Error('Expected local-only fixture');
+const stage = join(root, 'staging-only');
+const report = inspectStage(stage);
+const manifest = verifyManifest(stage, record.manifest.digest);
+process.stdout.write(JSON.stringify({ report, manifest }, null, 2) + '\n');
+if (!report.ok || report.candidate !== record.candidate) process.exitCode = 1;

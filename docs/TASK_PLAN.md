@@ -2,7 +2,7 @@
 
 > **Purpose:** single source of truth for task status and the push log. Updated in **every push** (see `CLAUDE.md` §9).
 > **Audience:** Claude Code sessions, software engineer, product owner.
-> **Last updated:** 2026-12-28
+> **Last updated:** 2027-01-01
 > **Task details and acceptance criteria:** [`product/valvia-backlog.md`](product/valvia-backlog.md)
 
 Status values: `todo` · `in progress` · `done` · `blocked` (with reason) · `dropped` (with reason) · `manual` (engineer task; Claude prepares checklists and verifies where possible).
@@ -40,16 +40,7 @@ Suggested order (one push each):
 
 ## Workflow changes vs backlog v0.3
 
-The user set the following rules on 2026-11-02 (recorded in `CLAUDE.md`); they supersede backlog §0 working rules 1–2:
-
-- Code, config, tests and docs are committed **directly to `main`**; only **data updates** (`/content/**`, source registry) go through PRs, approved by the SME.
-- One task per push; TDD; coverage ≥ 80 %; README updated every turn; this plan updated every push.
-
-Content PRs target `main` as base and are reviewed in the PR (summary + diff); no hosted previews and no `gh-pages` branch (ADR 0005, 2026-11-02).
-
-Initial content seed (PO-3, 2026-11-02): Claude fetches the sources and pushes the first content directly to `main` as `status: draft`, labelled "Not yet clinically reviewed" on the site; later changes go through SME-reviewed PRs.
-
-Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must allow direct pushes to `main` while a CI path guard rejects direct changes to `/content/**`; the engineer reviews code after it lands on `main`.
+Current policy (1 January 2027, [simple staging and release](decisions/simple-staging-release.md)): private candidate iteration is independent of main. All public-source changes use protected PRs and existing automated checks. The product owner explicitly authorizes publication via GitHub Pages; major engineering changes are discussed with Tudor rather than blocking routine PRs. Clinical content still requires SME approval before its reviewed status changes. Historical direct-main/no-preview and draft-seeding decisions are superseded in their Git mechanics only, not clinical evidence or draft-label requirements. Keep TDD, coverage, README and task plan updates.
 
 ## Backlog
 
@@ -235,6 +226,7 @@ Consequences: TS-01.2.5 needs only a content PR template; TS-01.3.5 ruleset must
 | TS-08.6 | Runbooks: content update, emergency rollback, rotating secrets | 2 | done |  |
 | TS-08.7 | Closed beta (SME + 3–5 colleagues), feedback collection, triage | 3 | todo |  |
 | TS-08.8 | Go-live checklist | 2 | done |  |
+| TS-08.9 | Private staging workspace and public artifact isolation | — | in progress | [Integration and verification](under-review-workspace.md). Awaiting full CI and separate host acceptance. |
 
 ### EP-09: User accounts (v2)
 
@@ -748,3 +740,5 @@ One row per push (newest last). Content PRs are logged when opened and when merg
 | 2026-12-28 | CH-156 | Integrated the five-goal handoff on a local review branch; 256 package checksums and all 42 staged paths verified. Additional illustration race and inline-vector regression checks; follow-up resolved new viewer reliability findings. Live revision `616862f`: CI #257 passed, 1,487 files byte-identical to the official artifact. Clinical content unchanged. Three older sealed-template reliability flags remain. | `CH-156: Improve Atlas navigation, loading and approved navigation art` |
 
 | 2026-12-28 | CH-157 | Stage Insights notice-only handoff with accurate hosting and storage disclosures, an explicit offline download, and legacy analytics providers disabled. Keep report service and synthetic verification outside the public checkout. Collector activation and production push require separate approval. | `CH-157: prepare inactive Valvia Insights release` |
+
+| 2027-01-01 | TS-08.9 | Reconciled Under Review v1.2 against protected-release draft #78; owner-only workspace, independent prototype history and shared public-tree/tar guard. Private activation requires verified host acceptance; no main push or production deployment. | `TS-08.9: integrate private Under Review workspace` |
