@@ -7,6 +7,7 @@ const need = (condition, message) => {
 const requiredChecks = [
   ['Verify', 15368],
   ['Verify Insights consent fixture', 15368],
+  ['staging-verification', 15368],
   ['SonarCloud Code Analysis', 12526],
 ];
 const emptyBypass = (value) =>
@@ -38,8 +39,79 @@ function protection(branch, p, source) {
   need(
     p.enforce_admins?.enabled === true &&
       p.allow_force_pushes?.enabled === false &&
-      p.allow_deletions?.enabled === false,
+      p.allow_deletions?.enabled === false &&
+      p.required_conversation_resolution?.enabled === true,
     'branch protection permits administrator or destructive bypass',
+  );
+}
+
+// GitHub's active-rules endpoint reports which ruleset enforces each rule.
+// A disabled/evaluate rule, missing bypass list (non-admin observation), or
+// merely a matching ruleset name is not proof of enforcement.
+const exactMain = (names) => Array.isArray(names) && names.length === 1 && names[0] === 'refs/heads/main';
+const empty = (array) => Array.isArray(array) && array.length === 0;
+const oneRule = (rules, kind) => {
+  const found = rules.filter((r) => r.type === kind);
+  need(found.length === 1, 'missing or duplicated effective rule: ' + kind);
+  return found[0];
+};
+
+function validateRequiredRules(rules) {
+  need(Array.isArray(rules), 'ruleset rules missing');
+  oneRule(rules, 'deletion');
+  oneRule(rules, 'non_fast_forward');
+  const pr = oneRule(rules, 'pull_request').parameters;
+  need(
+    pr?.dismiss_stale_reviews_on_push === true &&
+      pr.require_last_push_approval === true &&
+      pr.required_review_thread_resolution === true &&
+      Number.isInteger(pr.required_approving_review_count) &&
+      pr.required_approving_review_count >= 1,
+    'ruleset independent current PR review missing',
+  );
+  const status = oneRule(rules, 'required_status_checks').parameters;
+  need(
+    status?.strict_required_status_checks_policy === true &&
+      status.do_not_enforce_on_create === false &&
+      Array.isArray(status.required_status_checks) &&
+      requiredChecks.every(([context, integration_id]) =>
+        status.required_status_checks.some((c) => c.context === context && c.integration_id === integration_id),
+      ),
+    'ruleset strict trusted status checks missing',
+  );
+}
+
+function rulesetProtection(candidate, observations, policy) {
+  const { branch, ruleset, effectiveBranchRules } = observations;
+  need(
+    branch?.name === 'main' && branch.protected === true && branch.commit?.sha === candidate.revision,
+    'main not protected at exact final source',
+  );
+  need(
+    Number.isSafeInteger(policy.rulesetId) &&
+      policy.rulesetId > 0 &&
+      ruleset?.id === policy.rulesetId &&
+      ruleset.target === 'branch' &&
+      ruleset.source_type === 'Repository' &&
+      ruleset.source === candidate.repository &&
+      ruleset.enforcement === 'active' &&
+      empty(ruleset.bypass_actors) &&
+      exactMain(ruleset.conditions?.ref_name?.include) &&
+      empty(ruleset.conditions?.ref_name?.exclude),
+    'exact active no-bypass main ruleset not independently observed',
+  );
+  validateRequiredRules(ruleset.rules);
+  need(
+    Array.isArray(effectiveBranchRules) && observations.effectiveRuleCount === effectiveBranchRules.length,
+    'incomplete effective rules observation',
+  );
+  validateRequiredRules(
+    effectiveBranchRules.filter(
+      (r) =>
+        r.ruleset_id === policy.rulesetId &&
+        r.ruleset_source_type === 'Repository' &&
+        r.ruleset_source === candidate.repository,
+    ),
   );
 }
 
@@ -86,7 +158,11 @@ export function verifyProtectionObservations(candidate, observations, policy) {
     observations.repository?.id === policy.repositoryId && observations.pages?.build_type === 'workflow',
     'wrong repository or Pages source',
   );
-  protection(observations.branch, observations.branchProtection, candidate.revision);
+  if (policy.protectionMode === 'ruleset') rulesetProtection(candidate, observations, policy);
+  else {
+    need(policy.protectionMode === 'classic', 'protection mode not independently pinned');
+    protection(observations.branch, observations.branchProtection, candidate.revision);
+  }
   environment(observations.pagesEnvironment, observations.branchPolicies, policy.ownerGithubId);
   need(
     observations.workflowDigest === policy.workflowDigest &&

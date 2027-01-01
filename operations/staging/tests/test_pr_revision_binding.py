@@ -31,6 +31,14 @@ class RevisionBinding(unittest.TestCase):
         self.assertFalse(self.check(commit_text=self.commit.replace(self.head, "e" * 40)))
         self.assertFalse(self.check(commit_text=self.commit.replace(f"parent {self.head}\n", "")))
 
+    def test_final_main_revision_must_match_push_event(self):
+        ref = "refs/heads/main"
+        event = {"ref": ref, "after": self.merge}
+        self.assertTrue(self.check(event_name="push", ref=ref, event=event))
+        self.assertFalse(self.check(event_name="push", ref=ref, event={**event, "after": self.head}))
+        self.assertFalse(self.check(event_name="push", ref="refs/heads/review", event=event))
+        self.assertTrue(self.check(event_name="workflow_dispatch", ref=ref, event={}))
+
     def test_commit_message_cannot_spoof_parent(self):
         forged = f"tree {'d' * 40}\nparent {self.base}\n\nparent {self.head}"
         self.assertFalse(self.check(commit_text=forged))
