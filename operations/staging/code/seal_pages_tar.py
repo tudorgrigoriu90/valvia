@@ -11,6 +11,9 @@ from inspect_pages_artifact import (
 )
 
 
+from public_cli_paths import fixed_tar, public_root, tree_record
+
+
 def seal_public_tar(root, target, expected):
     require(inspect_public_tree(root) == expected, "public build differs from verified tree")
     require(not target.exists() and not target.is_symlink(), "sealed tar already exists")
@@ -47,12 +50,12 @@ def seal_public_tar(root, target, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
-    parser.add_argument("tar", type=Path)
-    parser.add_argument("--match-record", required=True, type=Path)
+    parser.add_argument("directory", type=str)
+    parser.add_argument("tar", type=str)
+    parser.add_argument("--match-record", required=True, type=str)
     args = parser.parse_args()
-    expected = json.loads(args.match_record.read_text())
-    print(json.dumps(seal_public_tar(args.directory, args.tar, expected), sort_keys=True))
+    expected = json.loads(tree_record(args.match_record).read_text())
+    print(json.dumps(seal_public_tar(public_root(args.directory), fixed_tar(args.tar), expected), sort_keys=True))
 
 
 if __name__ == "__main__":

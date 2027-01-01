@@ -19,6 +19,9 @@ a verified public build, not to decide that it is clinically approved.
   tree again before any build or report artifact upload. A failed or skipped
   isolation check prevents every upload on that job, including diagnostics.
   The synthetic Insights fixture has its own identical isolation boundary.
+- Bind CLI path assertions to fixed workspace `dist` and trusted `RUNNER_TEMP`
+  public/fixture records, sealed tar and transport paths. Reject arbitrary
+  source names, output destinations, linked records and linked tar directories.
 - On every successful PR and final main build, create a deterministic, checked
   `artifact.tar` from the exact isolated public tree and inspect its contents
   again. Only a final main push uploads that single tar as `github-pages` with seven-day retention.

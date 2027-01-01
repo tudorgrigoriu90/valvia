@@ -38,12 +38,12 @@ class PublicTreeIsolation(unittest.TestCase):
             initial = m.inspect_public_tree(root)
             self.assertEqual(initial, self.equivalent_tar(root, Path(d) / "frozen.tar"))
             self.assertFalse(initial["publicationEligible"])
-            record = Path(d) / "seal.json"
+            record = Path(d) / "public-tree.json"
             record.write_text(__import__("json").dumps(initial))
             command = [sys.executable, "-B", str(CODE / "inspect_public_tree.py"), str(root), "--match-record", str(record)]
-            subprocess.run(command, check=True, capture_output=True)
+            subprocess.run(command, check=True, capture_output=True, cwd=d, env={**os.environ, "RUNNER_TEMP": d})
             (root / "index.html").write_text("different public bytes")
-            changed = subprocess.run(command, capture_output=True)
+            changed = subprocess.run(command, capture_output=True, cwd=d, env={**os.environ, "RUNNER_TEMP": d})
             self.assertNotEqual(changed.returncode, 0)
             self.assertIn(b"public tree changed", changed.stderr)
 
