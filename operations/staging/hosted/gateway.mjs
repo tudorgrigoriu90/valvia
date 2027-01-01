@@ -96,13 +96,14 @@ function requestPath(raw) {
     query: new URLSearchParams(split < 0 ? '' : raw.slice(split + 1)),
   };
 }
-function validReturn(raw, files) {
+function validReturn(raw, files, workspace) {
+  if (workspace && raw === '/_workspace/') return raw;
   const next = localReturn(raw);
   return lookupStatic(files, next) ? next : '/';
 }
-function loginPage(req, res, files) {
+function loginPage(req, res, files, workspace) {
   if (req.method !== 'GET' || !(req.headers.accept ?? '').includes('text/html')) return blank(res, 401);
-  const next = encodeURIComponent(validReturn(req.url, files));
+  const next = encodeURIComponent(validReturn(req.url, files, workspace));
   html(
     res,
     401,
@@ -128,7 +129,7 @@ async function form(req) {
   }
   return new URLSearchParams(body);
 }
-function signOutPage(res, session) {
+function signOutPage(res, session, workspace) {
   // Browsers send Origin: null on navigation POST with no-referrer. Keep
   // same-origin provenance for the CSRF-protected logout form only.
   res.setHeader('Referrer-Policy', 'same-origin');
@@ -138,14 +139,19 @@ function signOutPage(res, session) {
     'Staging account',
     '<p>You are signed in as an authorised ' +
       htmlEscape(session.actor.role) +
-      '.</p><p><a href="/">Return to candidate</a></p><form method="post" action="/auth/logout"><input type="hidden" name="csrf" value="' +
+      '.</p>' +
+      (workspace && session.actor.role === 'owner' ? '<p><a href="/_workspace/">Under Review</a></p>' : '') +
+      '<p><a href="/">Return to candidate</a></p><form method="post" action="/auth/logout"><input type="hidden" name="csrf" value="' +
       htmlEscape(session.csrf) +
       '"><button type="submit">Sign out</button></form>',
   );
 }
-function startLogin(req, res, query, sessions, provider, files) {
+function startLogin(req, res, query, sessions, provider, files, workspace) {
   if (req.method !== 'GET') return blank(res, 405);
-  const flow = sessions.begin(validReturn(query.get('next'), files), readCookie(req.headers.cookie, cookies.flow));
+  const flow = sessions.begin(
+    validReturn(query.get('next'), files, workspace),
+    readCookie(req.headers.cookie, cookies.flow),
+  );
   if (!flow) return blank(res, 429);
   res.setHeader('Set-Cookie', cookie(cookies.flow, flow.flow, 300));
   const url = provider.authorization(flow);
@@ -193,13 +199,17 @@ async function endSession(req, res, sessions, id, session) {
   res.setHeader('Clear-Site-Data', '"cache", "storage"');
   redirect(res, '/');
 }
-function authenticatedRoute(req, res, route, sessions, member, files, review) {
+function authenticatedRoute(req, res, route, sessions, member, files, review, workspace) {
   const { path } = route;
   const id = readCookie(req.headers.cookie, cookies.session);
   const session = sessions.get(id, member);
-  if (!session) return loginPage(req, res, files);
-  if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session);
+  if (!session) return loginPage(req, res, files, workspace);
+  if (path === '/auth/session' && req.method === 'GET') return signOutPage(res, session, workspace);
   if (path === '/auth/logout') return endSession(req, res, sessions, id, session);
+  if (path === '/_workspace' || path.startsWith('/_workspace/')) {
+    if (!workspace) return blank(res, 404);
+    return workspace(req, res, route, session, () => sessions.get(id, member));
+  }
   if (review && path.startsWith('/_review/'))
     return reviewRoute(req, res, route, session, review, () => sessions.get(id, member));
   if (path.startsWith('/auth/') || path.startsWith('/_review/') || path.startsWith('/_release/'))
@@ -216,7 +226,12 @@ export function gatewayHandler({
   files,
   sessions = new Sessions(),
   review,
+  workspace,
 }) {
+  if (workspace && !review) throw new Error('Workspace requires a verified review service');
+  for (const key of files.keys()) {
+    if (key === '/_workspace' || key.startsWith('/_workspace/')) throw new Error('Reserved workspace route');
+  }
   return async (req, res) => {
     for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
     try {
@@ -225,9 +240,9 @@ export function gatewayHandler({
       if (!route) return blank(res, 400);
       const { path, query } = route;
       if (path === '/_health' && req.method === 'GET') return blank(res, 204);
-      if (path === '/auth/start') return startLogin(req, res, query, sessions, provider, files);
+      if (path === '/auth/start') return startLogin(req, res, query, sessions, provider, files, workspace);
       if (path === '/auth/callback') return await finishLogin(req, res, query, sessions, provider, member, mayEnroll);
-      return await authenticatedRoute(req, res, route, sessions, member, files, review);
+      return await authenticatedRoute(req, res, route, sessions, member, files, review, workspace);
     } catch {
       // No callback codes, identities, paths, query strings or review detail in logs or responses.
       if (!res.headersSent) blank(res, 403);

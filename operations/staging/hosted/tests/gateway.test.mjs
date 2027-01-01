@@ -17,7 +17,7 @@ const files = new Map([
 function co(response, name) {
   return response.headers['set-cookie']?.find((c) => c.startsWith(name + '='))?.split(';')[0];
 }
-async function isolated(t, review) {
+async function isolated(t, review, workspace) {
   let roster = initialRoster;
   let granted = identity;
   let exchanges = 0;
@@ -41,6 +41,7 @@ async function isolated(t, review) {
     mayEnroll: (e) => e === identity.email,
     files,
     review,
+    workspace,
   });
   await new Promise((ok, fail) => {
     server.once('error', fail);
@@ -121,6 +122,8 @@ test('all static, API and error paths require authentication; only liveness is c
     '/image.png',
     '/404.html',
     '/_review/current',
+    '/_workspace/',
+    '/_workspace/ui.mjs',
     '/_release/authorize',
     '/unknown',
     '/%2e%2e/image.png',
@@ -324,4 +327,45 @@ test('optional review API requires exact session role, origin, CSRF, candidate c
   assert.equal((await send('/_review/page?route=%2F', { headers })).status, 403);
   assert.equal((await send('/_review/decision', post)).status, 403);
   assert.equal((await send('/', { headers })).status, 200);
+});
+
+test('workspace stays off by default and cannot shadow any candidate bytes', async (t) => {
+  const { send, login } = await isolated(t);
+  const { session } = await login();
+  const headers = { Cookie: session };
+  assert.equal((await send('/_workspace/', { headers })).status, 404);
+  assert.doesNotMatch((await send('/auth/session', { headers })).body, /_workspace/);
+  assert.throws(() => gateway({ files: new Map([['/_workspace/index.html', {}]]) }), /Reserved/);
+  assert.throws(
+    () =>
+      gateway({
+        files,
+        workspace: () => {
+          throw new Error('unreachable');
+        },
+      }),
+    /verified review/,
+  );
+});
+
+test('owner can use a separate workspace through account navigation without altering the candidate', async (t) => {
+  const handler = (_req, res, _route, current, revalidate) => {
+    assert.equal(current.actor.id, revalidate().actor.id);
+    res.writeHead(current.actor.role === 'owner' ? 200 : 403).end();
+  };
+  const { send, login, setRoster } = await isolated(t, {}, handler);
+  assert.equal((await send('/_workspace/')).status, 401);
+  assert.equal((await login('/_workspace/ui.mjs')).res.headers.location, '/');
+  const { res, session } = await login('/_workspace/');
+  assert.equal(res.headers.location, '/_workspace/');
+  const headers = { Cookie: session };
+  assert.match((await send('/auth/session', { headers })).body, /href="\/_workspace\/"/);
+  assert.equal((await send('/_workspace/', { headers })).status, 200);
+  assert.equal((await send('/%5Fworkspace/', { headers })).status, 404);
+  assert.equal((await send('/', { headers })).body, 'PRIVATE PAGE');
+  setRoster([{ ...initialRoster[0], role: 'viewer' }]);
+  assert.doesNotMatch((await send('/auth/session', { headers })).body, /_workspace/);
+  assert.equal((await send('/_workspace/', { headers })).status, 403);
+  setRoster([]);
+  assert.equal((await send('/_workspace/', { headers })).status, 401);
 });

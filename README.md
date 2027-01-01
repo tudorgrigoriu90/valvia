@@ -11,6 +11,8 @@ Live site: <https://valvia-echo.se/>
 
 ## Current status
 
+Private staging work in progress · [Under Review design and operations](docs/under-review-workspace.md). The optional owner workspace requires separate host verification and activation. Public deployment remains independent.
+
 | | |
 |---|---|
 | Release | R0: Walking skeleton |

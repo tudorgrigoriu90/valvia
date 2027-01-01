@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
 > **Purpose:** index of the architecture decisions for Valvia and the template for new ones.
-> **Audience:** software engineer, Claude Code sessions. **Last updated:** 2026-11-02
+> **Audience:** software engineer, Claude Code sessions. **Last updated:** 2027-01-01
 
 Every ADR states its **cost** and **exit strategy** (backlog FT-01.1). ADRs are immutable once accepted:
 to change a decision, add a new ADR that supersedes the old one and update the old one's status.
@@ -13,6 +13,7 @@ to change a decision, add a new ADR that supersedes the old one and update the o
 | [0003](0003-content-as-code.md) | Content as code: YAML in Git, JSON Schema, own loader | Accepted | TS-01.1.3 |
 | [0004](0004-client-side-search-pagefind.md) | Client-side search: Pagefind | Accepted | TS-01.1.4 |
 | [0005](0005-pages-actions-deploy-no-previews.md) | Deploy with GitHub Actions Pages; no hosted PR previews | Accepted | TS-01.3.2, TS-01.3.3 |
+| [0006](0006-private-review-workspace.md) | Private owner workspace and independent public artifact check | Proposed | TS-08.9 |
 
 ## Template
 
