@@ -3,7 +3,8 @@
  * correct, and the Valvia topics to check. Titles come from external services and are untrusted: mentions, HTML
  * and line breaks are neutralised before they reach GitHub.
  */
-import type { Candidate } from './state';
+import { createHash } from 'node:crypto';
+import { candidateKeys, type Candidate } from './state';
 
 export interface SourceSummary {
   id: string;
@@ -97,6 +98,12 @@ function issueTitle(candidate: Candidate): string {
   return `${prefix}${title}${suffix}`;
 }
 
+export function sourceKeyMarkers(candidate: Candidate): string[] {
+  return candidateKeys(candidate).map(
+    (key) => `<!-- valvia-source-key-v1:${createHash('sha256').update(key).digest('hex')} -->`,
+  );
+}
+
 export function candidateIssue(candidate: Candidate, context: IssueContext): Issue {
   const rows = [
     `| Title | ${safeText(candidate.title).replaceAll('|', '\\|')} |`,
@@ -149,7 +156,7 @@ export function candidateIssue(candidate: Candidate, context: IssueContext): Iss
   );
   return {
     title: issueTitle(candidate),
-    body: `${sections.join('\n\n')}\n`,
+    body: `${sections.join('\n\n')}\n\n${sourceKeyMarkers(candidate).join('\n')}\n`,
     labels: candidate.updates === undefined ? ['source-candidate'] : ['source-candidate', 'erratum'],
   };
 }
