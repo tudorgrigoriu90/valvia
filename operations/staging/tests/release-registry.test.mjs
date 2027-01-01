@@ -862,6 +862,7 @@ test('final OIDC and owner approved transport rehearsal consumes the exact new r
   const request = { snapshot: registry.status().snapshot, reviewSnapshot: f.payloads.review.snapshot };
   const observations = {
     source: observation(),
+    review: f.payloads.review,
     protection: {
       repository: { id: 1443394608 },
       pages: { build_type: 'workflow' },
@@ -976,12 +977,111 @@ test('final OIDC and owner approved transport rehearsal consumes the exact new r
     () => rehearseFinalPublication({ ...input, observations: changedPassingCheck }),
     /fresh independently observed evidence/,
   );
+  const wrongReview = structuredClone(observations);
+  wrongReview.review.snapshot = H('0');
+  assert.throws(
+    () => rehearseFinalPublication({ ...input, observations: wrongReview }),
+    /fresh independently observed evidence differs from owner snapshot: review/,
+  );
   assert.equal(registry.status().confirmCurrent, true);
-  assert.equal(rehearseFinalPublication(input).publicationEligible, false);
+
+  const { PublicationCoordinatorRehearsal } = await import('../code/coordinator-rehearsal.mjs');
+  let requestedArchives = 0;
+  let freshReview = observations.review;
+  let denial = true;
+  let gate;
+  let clock = time;
+  const adapters = {
+    registry,
+    policies,
+    clock: () => clock,
+    readIssuerJwks: async () => trustedJwks,
+    inspectArchives: async (context) => {
+      requestedArchives++;
+      assert.equal(context.candidate.artifactId, candidate.artifactId);
+      assert.equal(context.transport.transportArtifactId, f.payloads.transport.transportArtifactId);
+      if (gate) await gate;
+      return structuredClone(observations.transport.byteProof);
+    },
+    observer: {
+      observeSource: async (c, byteProof) => {
+        assert.deepEqual(c, candidate);
+        assert.deepEqual(byteProof, observations.transport.byteProof.source);
+        return {
+          ...structuredClone(observations.source),
+          publicArtifact: byteProof,
+          archiveSha256: byteProof.archiveSha256,
+        };
+      },
+      observeProtection: async () => structuredClone(observations.protection),
+      observeTransport: async (c, run, attempt, bytes) => {
+        assert.deepEqual(c, candidate);
+        assert.equal(run, f.payloads.transport.publisherRun);
+        assert.equal(attempt, f.payloads.transport.publisherAttempt);
+        assert.deepEqual(bytes, observations.transport.byteProof);
+        return structuredClone(observations.transport);
+      },
+    },
+    observeReview: async () => structuredClone(freshReview),
+    observeDenial: async () => denial,
+  };
+  const coordinator = new PublicationCoordinatorRehearsal(adapters);
+  const wireRequest = { snapshot: request.snapshot, jwt };
+  await assert.rejects(coordinator.rehearse({ ...wireRequest, artifactId: 9999 }), /only exact/);
+  await assert.rejects(coordinator.rehearse({ ...wireRequest, observations }), /only exact/);
+  await assert.rejects(coordinator.rehearse({ ...wireRequest, jwt: jwt.slice(0, -1) + '!' }), /malformed/);
+  assert.equal(requestedArchives, 0);
+  freshReview = { ...observations.review, snapshot: H('0'), ready: false, blockers: 1 };
+  await assert.rejects(coordinator.rehearse(wireRequest), /fresh independently observed evidence/);
+  freshReview = observations.review;
+  denial = false;
+  await assert.rejects(coordinator.rehearse(wireRequest), /denied-deployment/);
+  denial = true;
+  assert.equal(registry.status().confirmCurrent, true);
+
+  let releaseGate;
+  gate = new Promise((resolve) => {
+    releaseGate = resolve;
+  });
+  const first = coordinator.rehearse(wireRequest);
+  await assert.rejects(coordinator.rehearse(wireRequest), /already in progress/);
+  releaseGate();
+  const simulated = await first;
+  assert.equal(simulated.publicationEligible, false);
+  assert.equal(simulated.simulation, true);
+  await assert.rejects(coordinator.rehearse(wireRequest), /confirmation/);
   assert.ok(registry.status().missing.includes('publisher-run-consumed'));
   registry.close();
   registry = new ReleaseRegistry(options);
   assert.ok(registry.status().missing.includes('publisher-run-consumed'));
   assert.throws(() => rehearseFinalPublication({ ...input, registry }), /confirmation/);
+  registry.close();
+
+  registry = new ReleaseRegistry({ ...options, filename: join(dir, 'late.sqlite') });
+  registry.freeze(candidate);
+  for (const kind of f.kinds) registry.accept(f.signed(kind));
+  registry.confirm(registry.status().snapshot, owner);
+  const lateRequest = { snapshot: registry.status().snapshot, jwt };
+  const slow = new PublicationCoordinatorRehearsal({
+    ...adapters,
+    registry,
+    observeReview: async () => {
+      clock = time + 120001;
+      return observations.review;
+    },
+  });
+  await assert.rejects(slow.rehearse(lateRequest), /observation window expired/);
+  clock = time;
+  assert.equal(registry.status().confirmCurrent, true);
+  const changed = new PublicationCoordinatorRehearsal({
+    ...adapters,
+    registry,
+    observeReview: async () => {
+      registry.reportConcern('late-concern', 'synthetic concern during observations', owner);
+      return observations.review;
+    },
+  });
+  await assert.rejects(changed.rehearse(lateRequest), /confirmation/);
+  assert.equal(registry.status().blocked, true);
   registry.close();
 });
